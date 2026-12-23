@@ -124,7 +124,8 @@ class ResourcesAuditTest {
         val t = thread { a.use { inside.countDown(); go.await(5, TimeUnit.SECONDS) } }
         inside.await()
         put("b")
-        assertEquals(peak * mb, broker.heldBytes)
+        assertEquals(2, peak)
+        assertEquals(2 * mb, broker.heldBytes)
         go.countDown(); t.join()
         assertEquals(1, alive)
         assertEquals(mb, broker.heldBytes)

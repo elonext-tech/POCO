@@ -60,22 +60,28 @@ public class AllocationCoordinator internal constructor(
 
     /** Pedido vindo do hospedeiro: a sessão que ele usa pode já estar contada em [hostedHeld]. */
     internal fun reserveNow(request: MemoryRequest, hosted: Boolean): MemoryGrant = synchronized(lock) {
-        grant(request, hosted, waiting).also { if (it is HeldLease) passed(request) }
+        grant(request, hosted, waiting).also { if (it is HeldLease && request.bytes > 0) passed(request) }
     }
 
     /** Quanto o Neural Engine informa ter em sessões; null quando ele deixa de ser acompanhado. */
     internal fun hostedHeld(bytes: Long?) {
         synchronized(lock) {
             bridged = bytes != null
-            val now = bytes?.coerceAtLeast(0) ?: 0
-            if (grownAtNs <= sampledAtNs()) grown = 0
-            grown = (grown + now - hostedBytes).coerceAtLeast(0)
-            if (now > hostedBytes) grownAtNs = clock.monotonicNs()
-            hostedBytes = now
+            sessions(bytes?.coerceAtLeast(0) ?: 0)
             recount()
         }
         pump()
     }
+
+    private fun sessions(now: Long) {
+        if (seen(sampledAtNs())) grown = 0
+        grown = (grown + now - hostedBytes).coerceAtLeast(0)
+        if (now > hostedBytes) grownAtNs = clock.monotonicNs()
+        hostedBytes = now
+    }
+
+    /** A sessão é registrada antes de carregar: só uma leitura bem posterior já mostra a memória dela como usada. */
+    private fun seen(sampledNs: Long) = grownAtNs == Long.MIN_VALUE || sampledNs == Long.MAX_VALUE || sampledNs - grownAtNs >= SETTLE_NS
 
     override suspend fun reserve(request: MemoryRequest, timeoutMs: Long): MemoryGrant {
         require(timeoutMs >= 0) { "timeoutMs=$timeoutMs" }
@@ -146,17 +152,21 @@ public class AllocationCoordinator internal constructor(
             val sampled = sampledAtNs()
             fun unseen(ofHost: Boolean) = held.sumOf { if (it.hosted != ofHost || it.free || it.committedNs?.let { at -> at <= sampled } == true) 0L else it.bytes }
             // A sessão aberta e a admissão que a pediu são a mesma memória.
-            val unseen = unseen(false) + maxOf(unseen(true), if (grownAtNs > sampled) grown else 0)
+            val unseen = unseen(false) + maxOf(unseen(true), if (seen(sampled)) 0 else grown)
             if (adds > free - unseen) return no(RefusalReason.NO_FREE_MEMORY, "$adds bytes pedidos, ${(free - unseen).coerceAtLeast(0)} livres no aparelho")
         }
         if (request.kind == MemoryKind.JAVA_HEAP) javaFreeBytes()?.let { free ->
             if (request.bytes > free) return no(RefusalReason.NO_FREE_MEMORY, "${request.bytes} bytes pedidos, $free livres no heap Java")
         }
         return no(RefusalReason.LEVEL, AHEAD).takeIf {
-            // Quem nem no orçamento vazio caberia espera sem segurar a fila.
-            ahead.any { it.passes >= MAX_PASSES && it.request.task <= request.task && it.request.task in limits.tasks && it.request.bytes <= limits.budgetBytes }
+            ahead.any { it.passes >= MAX_PASSES && it.request.task <= request.task && lacksOnlyRoom(it.request, limits) }
         }
     }
+
+    /** Só segura a fila quem passaria a caber com a devolução do que está reservado. */
+    private fun lacksOnlyRoom(request: MemoryRequest, limits: MemoryLimits) = request.task in limits.tasks && request.bytes <= limits.budgetBytes &&
+        !(request.heavy && held.count { it.request.heavy } >= limits.maxHeavy) &&
+        !(request.kind == MemoryKind.JAVA_HEAP && javaFreeBytes()?.let { request.bytes > it } == true)
 
     private fun passed(request: MemoryRequest) { waiting.forEach { if (it.request.task <= request.task) it.passes++ } }
 
@@ -216,9 +226,9 @@ public class AllocationCoordinator internal constructor(
         override fun close() {
             synchronized(lock) {
                 if (!open) return
-                open = false
                 // A sessão continua aberta depois do pedido: segue contada até o Neural Engine informar de novo.
-                if (hosted && bridged) hostedBytes = maxOf(hostedBytes, hostedLeases())
+                if (hosted && bridged) sessions(maxOf(hostedBytes, hostedLeases()))
+                open = false
                 held -= this
                 recount()
             }
@@ -234,7 +244,6 @@ public class AllocationCoordinator internal constructor(
     }
 
     /** Voz essencial não conta como pesada: continua possível em nível elevado. */
-    private val MemoryRequest.heavy: Boolean get() = kind == MemoryKind.MODEL && task > TaskClass.VOICE
 
     internal companion object {
         /** Modelo e cache ficam guardados depois do comando: nunca são gratuitos. */
@@ -242,9 +251,13 @@ public class AllocationCoordinator internal constructor(
         fun quick(request: MemoryRequest) = request.task == TaskClass.LOCAL_COMMAND && request.bytes <= LOCAL_COMMAND_MAX_BYTES && request.kind !in LASTING
 
         const val MAX_LOCAL = 8
+        const val SETTLE_NS = 2_000_000_000L
         const val MAX_PASSES = 8
         const val CLOSED = "Smart RAM encerrado"
         private val ORDER = compareBy<Waiter>({ it.request.task }, { it.sequence })
         const val AHEAD = "Há pedido na frente"
     }
 }
+
+/** Modelo de tarefa abaixo de voz: é o que os níveis altos e o jogo suspendem. */
+internal val MemoryRequest.heavy: Boolean get() = kind == MemoryKind.MODEL && task > TaskClass.VOICE

@@ -40,7 +40,9 @@ class MappedModelRepositoryTest {
     )
 
     private fun repository(source: MappedSource? = null, directory: File? = folder.root) = MappedModelRepository(directory, fallback, source)
-    private fun direct(bytes: ByteArray): ByteBuffer = ByteBuffer.allocateDirect(bytes.size).put(bytes).also { it.flip() }
+    private fun stream(bytes: ByteArray) = java.io.FileInputStream(File.createTempFile("asset", null, folder.root).apply { writeBytes(bytes) })
+    /** O modelo no meio de um arquivo maior, como um asset dentro do APK. */
+    private fun region(bytes: ByteArray) = FileRegion(stream(ByteArray(33) + bytes + ByteArray(7)), 33, bytes.size.toLong())
     private fun untrusted(block: () -> Unit) {
         assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, assertThrows(NeuralException::class.java) { block() }.error.code)
         assertEquals("conteúdo recusado nunca vai para o carregamento alternativo", 0, copies)
@@ -81,7 +83,7 @@ class MappedModelRepositoryTest {
     @Test fun `sem mapa possivel vale o carregamento do pilar 02 com motivo`() {
         val sources = listOf(
             MappedSource { null }, MappedSource { throw IOException("x") }, MappedSource { throw IllegalStateException("x") },
-            MappedSource { throw OutOfMemoryError("x") }, MappedSource { ByteBuffer.wrap(content) },
+            MappedSource { throw OutOfMemoryError("x") }, MappedSource { FileRegion(stream(content), -1, 10) },
         )
         sources.forEach {
             val repository = repository(it)
@@ -95,10 +97,10 @@ class MappedModelRepositoryTest {
     }
 
     @Test fun `origem externa passa pela mesma conferencia`() {
-        val bytes = repository(MappedSource { direct(content) }).model(manifest())
-        assertTrue(bytes.isReadOnly)
+        val bytes = repository(MappedSource { region(content) }).model(manifest())
+        assertTrue(bytes is MappedByteBuffer && bytes.isDirect && bytes.isReadOnly)
         assertEquals(ByteBuffer.wrap(content), bytes)
-        untrusted { repository(MappedSource { direct(content.copyOf().also { it[0]++ }) }).model(manifest()) }
-        untrusted { repository(MappedSource { direct(content.copyOf(10)) }).model(manifest()) }
+        untrusted { repository(MappedSource { region(content.copyOf().also { it[0]++ }) }).model(manifest()) }
+        untrusted { repository(MappedSource { region(content.copyOf(10)) }).model(manifest()) }
     }
 }

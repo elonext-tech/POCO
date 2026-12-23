@@ -28,6 +28,7 @@ import com.elonext.poco.memory.contracts.SampleDepth
 import com.elonext.poco.memory.contracts.Support
 import com.elonext.poco.memory.contracts.TaskClass
 import com.elonext.poco.memory.contracts.TrimKind
+import com.elonext.poco.memory.governor.heavy
 import com.elonext.poco.memory.governor.AllocationCoordinator
 import com.elonext.poco.memory.governor.ForegroundMode
 import com.elonext.poco.memory.governor.MemoryBudget
@@ -54,6 +55,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import java.util.EnumMap
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.CoroutineContext
@@ -114,7 +116,7 @@ public class MemoryController(
         val level: MemoryLevel, val sample: MemorySample?, val reserve: Long, val mode: ForegroundMode, val recovery: Int, val profile: RamProfile,
     )
 
-    private class RunningTask(val job: Job, val task: TaskClass) { var started = false; @Volatile var interrupted: MemoryLevel? = null }
+    private class RunningTask(val job: Job, val request: MemoryRequest) { var started = false; @Volatile var interrupted: MemoryLevel? = null }
 
     /** Entrega limites um de cada vez e sempre termina no mais novo, sem trava durante a chamada. */
     private class Registered(val consumer: MemoryConsumer) {
@@ -131,7 +133,12 @@ public class MemoryController(
             }
             while (true) {
                 val now = synchronized(this) { next?.also { next = null; last = it.sequence } ?: run { busy = false; return } }
-                call(now.limits)
+                try {
+                    call(now.limits)
+                } catch (e: Throwable) {
+                    synchronized(this) { busy = false }
+                    throw e
+                }
             }
         }
     }
@@ -142,7 +149,8 @@ public class MemoryController(
     private val machine = PressureStateMachine(clock)
     private var reserve = SystemReserve(profile ?: RamProfiles.CONSERVATIVE)
     private var reasons = listOf(PressureReason.NO_READING)
-    private var trim: Pair<TrimKind, Long>? = null
+    /** Hora do último aviso de cada tipo ainda válido; vale o mais grave. */
+    private val trims = EnumMap<TrimKind, Long>(TrimKind::class.java)
     private var foreground: Boolean? = null
     private var stage = STAGES.lastIndex
     private var stageSinceNs = 0L
@@ -164,6 +172,8 @@ public class MemoryController(
     @Volatile private var temperature: () -> Int = { 100 }
     /** Lido fora das travas, porque [temperature] é código de quem integra. */
     @Volatile private var percentNow = 100
+    private val percentTurns = AtomicLong()
+    private var percentDone = 0L
     private val pendingWaits = AtomicInteger()
     /** Conferências que ainda faltam depois de uma admissão do Neural Engine: a sessão abre depois dela, sem aviso. */
     private var hostedChecks = 0
@@ -234,7 +244,12 @@ public class MemoryController(
         allocations.limitsChanged()
     }
 
-    private fun percent() { percentNow = try { temperature().coerceIn(1, 100) } catch (_: RuntimeException) { 1 } }
+    private fun percent() {
+        val turn = percentTurns.incrementAndGet()
+        val value = try { temperature().coerceIn(1, 100) } catch (_: Exception) { 1 }
+        // Quem consultou antes e demorou não apaga a resposta mais nova.
+        synchronized(percentTurns) { if (turn > percentDone) { percentDone = turn; percentNow = value } }
+    }
 
     private fun limits(f: Facts, level: MemoryLevel, percent: Int): MemoryLimits = MemoryBudget.limits(
         f.profile, level, f.sample, f.reserve, allocations.heldBytes, ceilings.minOfOrNull { it.policy.value.memoryBudgetMb * MB }?.let { it * percent / 100 }, f.mode,
@@ -271,7 +286,7 @@ public class MemoryController(
             generation++
             timer?.cancel(); timer = null
             machine.pause()
-            trim = null
+            trims.clear()
             listener.also { listener = null }
         }
         release(handle)
@@ -303,8 +318,10 @@ public class MemoryController(
         val entered = synchronized(lock) { (facts.mode != mode).also { if (it) facts = facts.let { f -> Facts(f.level, f.sample, reserve.bytes(f.sample, mode), mode, f.recovery, f.profile) } } }
         if (!entered) return
         evaluate()
-        if (mode == ForegroundMode.GAME) cancel(_state.value.level) { it !in limits().tasks }
-        if (mode == ForegroundMode.GAME) release(ReleaseStage.entries, Long.MAX_VALUE, _state.value.level)
+        if (mode != ForegroundMode.GAME) return
+        val allowed = limits()
+        cancel(_state.value.level) { it.task !in allowed.tasks || it.heavy && it.task > TaskClass.VOICE && allowed.maxHeavy == 0 }
+        release(ReleaseStage.entries, Long.MAX_VALUE, _state.value.level)
     }
 
     /** Registra quem guarda memória descartável. Feche para retirar. */
@@ -342,7 +359,7 @@ public class MemoryController(
         var entry: RunningTask? = null
         try {
             return coroutineScope {
-                val task = RunningTask(coroutineContext.job, request.task)
+                val task = RunningTask(coroutineContext.job, request)
                 val accepted = synchronized(lock) { (!closed && (tasks.size < MAX_TASKS || AllocationCoordinator.quick(request))).also { if (it) tasks += task } }
                 if (!accepted) return@coroutineScope TaskOutcome.Refused(MemoryGrant.Refused(RefusalReason.QUEUE_FULL, "Tarefas demais em andamento"))
                 entry = task
@@ -391,11 +408,7 @@ public class MemoryController(
         val released = when (signal) {
             is MemorySignal.Foreground -> { synchronized(lock) { foreground = signal.visible }; emptyList() }
             is MemorySignal.Trim -> {
-                synchronized(lock) {
-                    // Sair da tela não encerra um aviso de falta de memória que ainda vale; evaluate() descarta os vencidos.
-                    val live = trim?.let { !hidden(it.first) && clock.monotonicNs() - it.second < config.signalLifeMs * 1_000_000 } == true
-                    if (!hidden(signal.kind) || !live) trim = signal.kind to clock.monotonicNs()
-                }
+                synchronized(lock) { trims[signal.kind] = clock.monotonicNs() }
                 when (signal.kind) {
                     // Fora da tela, o descartável não faz falta e reduz a chance de o processo ser escolhido.
                     TrimKind.UI_HIDDEN -> listOf(ReleaseStage.CACHE, ReleaseStage.POOL)
@@ -439,9 +452,10 @@ public class MemoryController(
         percent()
         synchronized(lock) {
             val now = clock.monotonicNs()
-            trim = trim?.takeIf { now - it.second in 0 until config.signalLifeMs * 1_000_000 }
+            trims.values.removeAll { now - it !in 0 until config.signalLifeMs * 1_000_000 }
+            val trim = trims.keys.maxByOrNull { PressureClassifier.signal(it)?.severity ?: -1 }
             val sample = gate.current()
-            val assessment = PressureClassifier.assess(sample, trim?.first, gate.stale(), gate.inconsistent)
+            val assessment = PressureClassifier.assess(sample, trim, gate.stale(), gate.inconsistent)
             reasons = assessment.reasons
             before = facts.level
             if (running) machine.update(assessment.level)
@@ -479,7 +493,7 @@ public class MemoryController(
     /** Os limites novos já estão valendo quando isto roda, então nada pesado entra no meio. Cada passo fica registrado. */
     private fun emergency(level: MemoryLevel) {
         diagnostics.step(EmergencyStep.BLOCK, 0)
-        diagnostics.step(EmergencyStep.CANCEL, cancel(level) { it > TaskClass.VOICE }.toLong())
+        diagnostics.step(EmergencyStep.CANCEL, cancel(level) { it.task > TaskClass.VOICE }.toLong())
         diagnostics.step(EmergencyStep.CACHE, release(listOf(ReleaseStage.CACHE), Long.MAX_VALUE, level))
         diagnostics.step(EmergencyStep.POOL, release(listOf(ReleaseStage.POOL), Long.MAX_VALUE, level))
         diagnostics.step(EmergencyStep.IDLE_MODEL, release(listOf(ReleaseStage.IDLE_MODEL), Long.MAX_VALUE, level))
@@ -488,8 +502,8 @@ public class MemoryController(
     }
 
     /** Cada tarefa é cancelada uma vez só; a reserva volta quando ela de fato parar. */
-    private fun cancel(level: MemoryLevel, which: (TaskClass) -> Boolean): Int {
-        val victims = synchronized(lock) { tasks.filter { it.interrupted == null && which(it.task) }.onEach { it.interrupted = level } }
+    private fun cancel(level: MemoryLevel, which: (MemoryRequest) -> Boolean): Int {
+        val victims = synchronized(lock) { tasks.filter { it.interrupted == null && which(it.request) }.onEach { it.interrupted = level } }
         victims.forEach { it.job.cancel() }
         return victims.size
     }
@@ -532,7 +546,7 @@ public class MemoryController(
     private fun nextWaitMs(): Long? {
         val now = clock.monotonicNs()
         val recovering = if (stage < STAGES.lastIndex && facts.level.severity < MemoryLevel.ELEVATED.severity) config.recoveryStageMs - (now - stageSinceNs) / 1_000_000 else null
-        val signal = trim?.takeIf { !hidden(it.first) }?.let { config.signalLifeMs - (now - it.second) / 1_000_000 }
+        val signal = trims.filterKeys { PressureClassifier.signal(it) != null }.values.minOrNull()?.let { config.signalLifeMs - (now - it) / 1_000_000 }
         return listOfNotNull(SamplingPlanner.nextMs(facts.level, if (allocations.heldBytes > 0 || pendingWaits.get() > 0 || hostedChecks > 0) 1 else 0, machine.holdRemainingMs()), recovering, signal).minOrNull()
     }
 
@@ -542,8 +556,6 @@ public class MemoryController(
         synchronized(lock) { consumers.toList() }.forEach { safely("consumidor", Unit) { it.consumer.expire() } }
         hosted()
     }
-
-    private fun hidden(kind: TrimKind) = kind == TrimKind.UI_HIDDEN || kind == TrimKind.BACKGROUND
 
     private fun wakeUp() {
         synchronized(lock) { if (hostedChecks > 0) hostedChecks-- }
@@ -574,7 +586,7 @@ public class MemoryController(
     /** O contrato proíbe exceção, mas um serviço de fabricante ou um consumidor pode surpreender: vira falha registrada. */
     private inline fun <T> safely(source: String, absent: T, call: () -> T): T = try {
         call().also { synchronized(lock) { failures -= source } }
-    } catch (_: RuntimeException) {
+    } catch (_: Exception) {
         synchronized(lock) { failures += source }
         absent
     }

@@ -38,7 +38,6 @@ public class MemoryHost internal constructor(
     private val lock = Any()
     /** Vagas ocupadas por um instante por [fits]. */
     private val probes = ConcurrentLinkedQueue<Admission.Granted>()
-    @Volatile private var probing = false
     private val _policy = MutableStateFlow(adjusted())
     override val policy: StateFlow<ResourcePolicy> = _policy.asStateFlow()
     override val capabilities: StateFlow<CapabilitySnapshot> get() = host.capabilities
@@ -86,8 +85,8 @@ public class MemoryHost internal constructor(
     private fun quick(request: WorkRequest): Admission {
         var answer = host.admit(request)
         while (answer is Admission.Refused) { (probes.poll() ?: break).close(); answer = host.admit(request) }
-        if (answer is Admission.Refused && probing) answer = synchronized(lock) { host.admit(request) }
-        return answer
+        // A sonda pode ter acabado entre a recusa e a consulta acima.
+        return if (answer is Admission.Refused) synchronized(lock) { host.admit(request) } else answer
     }
 
     /** O que a falta de memória retirou precisa continuar livre no POCO Engine depois desta admissão. Sonda e devolve na hora. */
@@ -97,12 +96,10 @@ public class MemoryHost internal constructor(
         val wanted = List(maxOf(1, heavy, if (spareSlot) 2 else 1)) {
             WorkRequest("memory-probe", WorkPriority.CRITICAL, if (it == 0) request.memoryMb + withheld else 0, heavy = it < heavy)
         }
-        probing = true
         try {
             return wanted.all { probe -> (host.admit(probe) as? Admission.Granted)?.let(probes::add) == true }
         } finally {
             while (true) (probes.poll() ?: break).close()
-            probing = false
         }
     }
 
@@ -124,7 +121,7 @@ public class MemoryHost internal constructor(
 public class NeuralMemory(private val engine: NeuralEngine, private val clock: EngineClock = EngineClock.System) : MemoryConsumer, NamedModels {
     private val lock = Any()
     private var idleMs = Long.MAX_VALUE
-    private var executions = -1L
+    private var activity = -1L
     private var sinceNs = 0L
 
     override val name: String get() = "neural-engine"
@@ -145,10 +142,11 @@ public class NeuralMemory(private val engine: NeuralEngine, private val clock: E
 
     /** Sem nenhuma execução durante o prazo do perfil, as sessões ociosas são devolvidas. */
     override fun expire() {
-        val total = engine.diagnostics().executions
+        // Um modelo recém-aberto conta como uso, mesmo antes da primeira execução.
+        val total = engine.diagnostics().let { it.executions + it.sessions.opened }
         val now = clock.monotonicNs()
         val due = synchronized(lock) {
-            if (total != executions) { executions = total; sinceNs = now }
+            if (total != activity) { activity = total; sinceNs = now }
             (now - sinceNs) / 1_000_000 >= idleMs
         }
         if (due) engine.trim()

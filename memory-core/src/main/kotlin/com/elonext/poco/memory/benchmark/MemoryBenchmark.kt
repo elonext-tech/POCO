@@ -28,6 +28,29 @@ public data class MemoryCostReport(
     val residentAfterKb: Long?,
 )
 
+/** Memória do processo num instante. Campo que o sistema não informa fica vazio. */
+@Serializable
+public data class ProcessMemory(val pssKb: Long?, val rssKb: Long?, val javaUsedKb: Long?, val nativeKb: Long?)
+
+/** Ciclos completos de um modelo: carregar, primeira execução, execuções seguintes e descarregar. */
+@Serializable
+public data class ModelCycleReport(
+    val environment: MeasurementEnvironment,
+    val cycles: Int,
+    val load: MemoryPercentiles,
+    /** Primeira execução depois de cada carga. */
+    val cold: MemoryPercentiles,
+    val warm: MemoryPercentiles,
+    val unload: MemoryPercentiles,
+    val before: ProcessMemory,
+    /** O maior valor de cada campo, com o modelo carregado e já usado. */
+    val peak: ProcessMemory,
+    /** Depois do primeiro ciclo e do último: a diferença entre os dois mostra crescimento contínuo. */
+    val afterFirst: ProcessMemory,
+    val afterLast: ProcessMemory,
+    val heldBytesAfter: Long,
+)
+
 public class MemoryBenchmark(
     private val controller: MemoryController,
     private val clock: EngineClock,
@@ -46,10 +69,57 @@ public class MemoryBenchmark(
         )
     }
 
+    /**
+     * [load] abre o modelo, [use] executa uma vez e [unload] fecha. A memória vem de [MemoryController.measure]; para uma leitura
+     * por etapa, crie o controlador com `processSampleGapMs = 0`.
+     */
+    public suspend fun <T> model(cycles: Int, warmRuns: Int, load: suspend () -> T, use: suspend (T) -> Unit, unload: suspend (T) -> Unit): ModelCycleReport {
+        require(cycles in 1..10_000 && warmRuns in 1..10_000) { "cycles=$cycles warmRuns=$warmRuns" }
+        val times = List(4) { ArrayList<Long>() }
+        val before = process()
+        var peak = ProcessMemory(null, null, null, null)
+        var first = before
+        repeat(cycles) { n ->
+            val start = clock.monotonicNs()
+            val model = load()
+            var opened = clock.monotonicNs()
+            times[0] += opened - start
+            try {
+                repeat(warmRuns + 1) { run ->
+                    opened = clock.monotonicNs()
+                    use(model)
+                    times[if (run == 0) 1 else 2] += clock.monotonicNs() - opened
+                }
+                peak = highest(peak, process())
+            } finally {
+                val closing = clock.monotonicNs()
+                unload(model)
+                times[3] += clock.monotonicNs() - closing
+            }
+            if (n == 0) first = process()
+        }
+        val (loads, cold, warm, unloads) = times.map { percentiles(it.toLongArray()) }
+        return ModelCycleReport(environment, cycles, loads, cold, warm, unloads, before, peak, first, process(), controller.allocations.heldBytes)
+    }
+
+    private fun process() = controller.measure().let { ProcessMemory(it.pssBytes.kb(), it.rssBytes.kb(), it.javaUsedBytes.kb(), it.nativeAllocatedBytes.kb()) }
+
+    private fun Long?.kb() = this?.div(1024)
+
+    private fun highest(a: ProcessMemory, b: ProcessMemory): ProcessMemory {
+        fun top(x: Long?, y: Long?) = listOfNotNull(x, y).maxOrNull()
+        return ProcessMemory(top(a.pssKb, b.pssKb), top(a.rssKb, b.rssKb), top(a.javaUsedKb, b.javaUsedKb), top(a.nativeKb, b.nativeKb))
+    }
+
     private fun cycle(request: MemoryRequest) { (controller.broker.tryReserve(request) as? MemoryGrant.Lease)?.close() }
 
     private inline fun measure(samples: Int, block: () -> Unit): MemoryPercentiles {
-        val sorted = LongArray(samples) { val start = clock.monotonicNs(); block(); clock.monotonicNs() - start }.apply { sort() }
+        return percentiles(LongArray(samples) { val start = clock.monotonicNs(); block(); clock.monotonicNs() - start })
+    }
+
+    private fun percentiles(sorted: LongArray): MemoryPercentiles {
+        val samples = sorted.size
+        sorted.sort()
         return MemoryPercentiles(samples, sorted[(samples - 1) / 2], sorted[((samples * 95 + 99) / 100 - 1).coerceAtLeast(0)])
     }
 

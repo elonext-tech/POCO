@@ -9,13 +9,18 @@ import java.io.FileInputStream
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
 import java.security.MessageDigest
 
-/** Outra origem de mapas, por exemplo os assets não comprimidos do APK. null = este arquivo não pode ser mapeado. */
+/** Trecho de um arquivo aberto. O repositório faz o mapa e fecha [stream]. */
+public class FileRegion(public val stream: FileInputStream, public val start: Long, public val size: Long)
+
+/**
+ * Outra origem de arquivos, por exemplo os assets não comprimidos do APK (`openFd(nome).run { FileRegion(createInputStream(), startOffset, length) }`).
+ * Entrega o arquivo, e não um buffer, para que uma cópia em memória não passe por mapa. null = não pode ser mapeado.
+ */
 public fun interface MappedSource {
-    public fun map(name: String): ByteBuffer?
+    public fun open(name: String): FileRegion?
 }
 
 /**
@@ -73,7 +78,7 @@ public class MappedModelRepository(
     private fun fromSource(manifest: ModelManifest): ByteBuffer? {
         if (source == null) return null
         val mapped = try {
-            source.map(manifest.file)
+            source.open(manifest.file)?.let { region -> region.stream.channel.use { it.map(FileChannel.MapMode.READ_ONLY, region.start, region.size) } }
         } catch (e: IOException) {
             return note(manifest, "origem recusou: ${e.javaClass.simpleName}")
         } catch (e: RuntimeException) {
@@ -81,8 +86,7 @@ public class MappedModelRepository(
         } catch (e: OutOfMemoryError) {
             return note(manifest, "sem espaço de endereços para o mapa")
         } ?: return note(manifest, "origem não mapeia este arquivo")
-        // Qualquer outro buffer é cópia do arquivo; o carregamento do pilar 02 é melhor do que isso.
-        return if (mapped is MappedByteBuffer && mapped.isDirect) mapped else note(manifest, "origem devolveu uma cópia, não um mapa")
+        return mapped
     }
 
     private fun verify(manifest: ModelManifest, mapped: ByteBuffer): ByteBuffer {

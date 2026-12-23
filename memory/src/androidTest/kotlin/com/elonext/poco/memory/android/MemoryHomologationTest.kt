@@ -9,6 +9,7 @@ import com.elonext.poco.core.benchmark.MeasurementEnvironment
 import com.elonext.poco.memory.MemoryController
 import com.elonext.poco.memory.benchmark.MemoryBenchmark
 import com.elonext.poco.memory.benchmark.MemoryCostReport
+import com.elonext.poco.memory.benchmark.ModelCycleReport
 import com.elonext.poco.memory.contracts.MemoryGrant
 import com.elonext.poco.memory.contracts.MemoryKind
 import com.elonext.poco.memory.contracts.MemoryLevel
@@ -74,6 +75,16 @@ class MemoryHomologationTest {
                 assertTrue("$report", report.rssAfterKb < before + bytes / 1024 / 2)
                 assertEquals(0, report.leaks)
                 assertEquals(0L, report.heldBytes)
+
+                val timed = MemoryBenchmark(ram, MemoryClock, if (virtual) MeasurementEnvironment.EMULATOR else MeasurementEnvironment.PHYSICAL_DEVICE).model(
+                    minOf(cycles, 20), 3,
+                    { native.open("modelo", bytes, task, { SharedMemory.create("modelo", bytes.toInt()).let { it to it.mapReadWrite() } }) { (memory, map) -> SharedMemory.unmap(map); memory.close() } },
+                    { handle -> handle.use { (_, map) -> touch(map) } }, { it.close() },
+                )
+                emit("MODEL", Json.encodeToString(ModelCycleReport.serializer(), timed))
+                assertTrue("$timed", checkNotNull(timed.peak.pssKb) > 0 && checkNotNull(timed.peak.javaUsedKb) > 0 && checkNotNull(timed.peak.nativeKb) > 0)
+                assertTrue("$timed", checkNotNull(timed.afterLast.rssKb) < checkNotNull(timed.afterFirst.rssKb) + bytes / 1024 / 2)
+                assertEquals(0L, timed.heldBytesAfter)
             }
         }
     }

@@ -1,5 +1,6 @@
 package com.elonext.poco.memory.model
 
+import com.elonext.poco.core.contracts.EngineClock
 import com.elonext.poco.memory.contracts.MemoryBroker
 import com.elonext.poco.memory.contracts.MemoryConsumer
 import com.elonext.poco.memory.contracts.MemoryGrant
@@ -85,6 +86,7 @@ public class KvCacheManager(
     private val maxBytes: () -> Long,
     private val timeoutMs: Long = 2_000,
     private val provenQuantization: Set<KvQuantization> = emptySet(),
+    private val clock: EngineClock = EngineClock.System,
     private val allocate: (Int) -> ByteBuffer = { ByteBuffer.allocateDirect(it) },
 ) : MemoryConsumer, AutoCloseable {
     internal class Cache(
@@ -94,6 +96,7 @@ public class KvCacheManager(
         var busy = true
         var doomed = false
         var lastUse = 0L
+        var idleSinceNs = 0L
         var count = 0
         private var tokens = IntArray(0)
 
@@ -129,6 +132,7 @@ public class KvCacheManager(
     private var uses = 0L
     private var closed = false
     @Volatile private var contextPercent = 100
+    @Volatile private var idleMs = Long.MAX_VALUE
 
     init { require(maxContextTokens > 0 && timeoutMs >= 0) { "Limites inválidos" } }
 
@@ -232,6 +236,7 @@ public class KvCacheManager(
         val gone = synchronized(lock) {
             cache.busy = false
             cache.lastUse = ++uses
+            cache.idleSinceNs = clock.monotonicNs()
             val gone = wipe || closed || cache.doomed || cache.count == 0
             if (gone) caches.remove(cache.key)
             gone
@@ -265,7 +270,14 @@ public class KvCacheManager(
     }
 
     /** O contexto menor vale para caches novos; os abertos mantêm a capacidade que já têm. */
-    override fun limits(limits: MemoryLimits) { contextPercent = limits.contextPercent }
+    override fun limits(limits: MemoryLimits) { contextPercent = limits.contextPercent; idleMs = limits.idleModelMs }
+
+    /** Apaga as sessões paradas há mais tempo que o prazo do nível; a conversa recomeça relendo o contexto. */
+    override fun expire() {
+        val now = clock.monotonicNs()
+        val gone = synchronized(lock) { caches.values.filter { !it.busy && (now - it.idleSinceNs) / 1_000_000 >= idleMs }.onEach { caches.remove(it.key) } }
+        gone.forEach { it.dispose() }
+    }
 
     override fun close() {
         synchronized(lock) { closed = true }

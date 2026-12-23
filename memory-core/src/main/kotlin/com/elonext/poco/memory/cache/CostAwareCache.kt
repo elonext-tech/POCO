@@ -44,6 +44,7 @@ public class CostAwareCache<K : Any, V : Any>(
     private var total = 0L
     private var accesses = 0L
     private var ceiling = Long.MAX_VALUE
+    private var idleMs = Long.MAX_VALUE
     private var closed = false
 
     init { require(name.isNotBlank() && name.length <= 80 && maxEntries > 0) { "Cache inválido" } }
@@ -68,9 +69,9 @@ public class CostAwareCache<K : Any, V : Any>(
         val room = synchronized(lock) { !closed && clear(key, gone) && makeRoom(bytes, declared, gone) }
         val renewed = gone.any { it.value === value }
         drop(gone, value)
-        if (!room) return false.also { if (renewed) onDropped(value) }
+        if (!room) return false.also { if (renewed) discard(value) }
         val grant = when (val g = broker?.tryReserve(MemoryRequest("cache:$name", bytes, priority, MemoryKind.CACHE))) {
-            is MemoryGrant.Refused -> return false.also { if (renewed) onDropped(value) }
+            is MemoryGrant.Refused -> return false.also { if (renewed) discard(value) }
             is MemoryGrant.Lease -> g
             null -> null
         }
@@ -86,7 +87,7 @@ public class CostAwareCache<K : Any, V : Any>(
         }
         if (stored) grant?.commit() else grant?.close()
         drop(gone, value.takeIf { stored })
-        if (!stored && renewed) onDropped(value)
+        if (!stored && renewed) discard(value)
         return stored
     }
 
@@ -111,6 +112,17 @@ public class CostAwareCache<K : Any, V : Any>(
         entries.remove(entry.key)
         total -= entry.bytes
         return entry
+    }
+
+    /** Solta o que está livre e sem acesso há mais tempo que o prazo de ociosidade do nível. */
+    override fun expire() {
+        val now = clock.monotonicNs()
+        drop(synchronized(lock) { entries.values.filter { it.pins == 0 && (now - it.atNs) / 1_000_000 >= idleMs }.map(::take) })
+    }
+
+    /** Outra thread pode ter guardado o mesmo objeto nesse meio-tempo: aí ele continua em uso. */
+    private fun discard(value: V) {
+        if (synchronized(lock) { entries.values.none { it.value === value } }) onDropped(value)
     }
 
     private fun touch(entry: Entry<K, V>) {
@@ -198,7 +210,7 @@ public class CostAwareCache<K : Any, V : Any>(
     override fun release(level: MemoryLevel, bytes: Long): Long = evictWhile { it < bytes }
 
     override fun limits(limits: MemoryLimits) {
-        synchronized(lock) { ceiling = limits.cacheBytes }
+        synchronized(lock) { ceiling = limits.cacheBytes; idleMs = limits.idleModelMs }
         fit()
     }
 

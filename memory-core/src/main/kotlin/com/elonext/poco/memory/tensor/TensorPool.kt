@@ -48,7 +48,10 @@ public class TensorPool(
     private val allocate: (Int) -> ByteBuffer = { ByteBuffer.allocateDirect(it) },
 ) : MemoryConsumer, AutoCloseable {
     private data class Key(val bytes: Int, val type: ElementType, val alignment: Int)
-    private class Block(val key: Key, val buffer: ByteBuffer, val grant: MemoryGrant.Lease, val reserved: Long, val keep: Boolean)
+    private class Block(val key: Key, val buffer: ByteBuffer, val grant: MemoryGrant.Lease, val reserved: Long, val keep: Boolean) {
+        /** Já estava parado na última conferência. */
+        var seen = false
+    }
 
     private val lock = Any()
 
@@ -72,13 +75,16 @@ public class TensorPool(
         require(bytes > 0) { "bytes=$bytes" }
         require(alignment in 1..MAX_ALIGNMENT && alignment.countOneBits() == 1) { "alignment=$alignment" }
         val key = Key(bytes, type, alignment)
-        if (synchronized(lock) { idle.any { it.key == key } }) suspended(task)?.let { return TensorResult.Refused(it) }
         val reused = synchronized(lock) {
             if (closed) return TensorResult.Refused(MemoryGrant.Refused(RefusalReason.CLOSED, "Reserva de buffers encerrada"))
             val at = idle.indexOfLast { it.key == key }
             if (at < 0) null else idle.removeAt(at).also { idleBytes -= it.reserved }
         }
-        if (reused != null) return ready(reused)
+        if (reused != null) {
+            val no = suspended(task) ?: return ready(reused)
+            store(reused)
+            return TensorResult.Refused(no)
+        }
 
         val padding = if (alignment > NATURAL_ALIGNMENT) 2L * alignment else 0L
         val request = MemoryRequest("tensor", bytes + padding, task, MemoryKind.TENSOR)
@@ -126,6 +132,11 @@ public class TensorPool(
 
     private fun giveBack(block: Block) {
         block.buffer.wipe()
+        block.seen = false
+        store(block)
+    }
+
+    private fun store(block: Block) {
         // A reserva de comando local pode estar fora do orçamento: guardá-la ocuparia a vaga dos próximos comandos.
         val kept = synchronized(lock) {
             (!closed && block.keep).also {
@@ -161,6 +172,18 @@ public class TensorPool(
     override fun limits(limits: MemoryLimits) {
         synchronized(lock) { ceiling = limits.cacheBytes }
         fit()
+    }
+
+    /** Solta o que ficou parado de uma conferência até a seguinte. */
+    override fun expire() {
+        val out = synchronized(lock) {
+            val old = idle.filter { it.seen }
+            idle.removeAll(old)
+            idleBytes -= old.sumOf { it.reserved }
+            idle.forEach { it.seen = true }
+            old
+        }
+        out.forEach { it.grant.close() }
     }
 
     /** Solta os parados; os emprestados são soltos na devolução. */

@@ -75,7 +75,7 @@ public object PressureClassifier {
         }
     }
 
-    private fun signal(kind: TrimKind): MemoryLevel? = when (kind) {
+    internal fun signal(kind: TrimKind): MemoryLevel? = when (kind) {
         TrimKind.RUNNING_CRITICAL -> MemoryLevel.CRITICAL
         TrimKind.RUNNING_LOW, TrimKind.BACKGROUND_PRESSURE -> MemoryLevel.ELEVATED
         TrimKind.RUNNING_MODERATE -> MemoryLevel.MODERATE

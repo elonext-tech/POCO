@@ -19,6 +19,7 @@ import java.nio.ByteBuffer
 
 class KvCacheManagerTest {
     private val broker = FakeBroker()
+    private val clock = TestClock()
     private val allocated = ArrayList<ByteBuffer>()
     private val shape = KvShape(layers = 2, heads = 2, headDim = 4, bytesPerValue = 2) // 64 bytes por posição
     private val key = KvKey("s1", "m", "1", "c")
@@ -26,7 +27,7 @@ class KvCacheManagerTest {
     private val kv = manager()
 
     private fun manager(proven: Set<KvQuantization> = emptySet()) =
-        KvCacheManager(broker, 100, { maxBytes }, provenQuantization = proven) { ByteBuffer.allocateDirect(it).also(allocated::add) }
+        KvCacheManager(broker, 100, { maxBytes }, provenQuantization = proven, clock = clock) { ByteBuffer.allocateDirect(it).also(allocated::add) }
 
     private suspend fun open(k: KvKey = key, prompt: IntArray = intArrayOf(1, 2, 3), tokens: Int = 10, m: KvCacheManager = kv) = m.open(k, shape, prompt, tokens)
     private fun KvResult.ready() = this as KvResult.Ready
@@ -141,5 +142,22 @@ class KvCacheManagerTest {
         assertEquals(KvRefusal.MEMORY, open(m = broken).reason())
         broker.assertSettled()
         open().ready()
+    }
+
+    @Test fun `sessao parada vence no prazo do nivel e e apagada`() = runTest {
+        kv.limits(limits().copy(idleModelMs = 1_000))
+        val lease = open().ready().lease
+        fill(lease, 1, 2, 3)
+        clock.advanceMs(5_000)
+        kv.expire()
+        assertEquals("em uso não vence", 640L, broker.held)
+        lease.close()
+        clock.advanceMs(999)
+        kv.expire()
+        assertEquals(640L, broker.held)
+        clock.advanceMs(1)
+        kv.expire()
+        assertEquals(0L, broker.held)
+        assertTrue(allocated.all { it.isZero() })
     }
 }

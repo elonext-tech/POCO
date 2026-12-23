@@ -139,4 +139,23 @@ class CostAwareCacheTest {
         shared.close()
         broker.assertSettled()
     }
+
+    @Test fun `entrada livre sem acesso vence no prazo do nivel e a que esta em uso nao`() {
+        put("a"); put("b")
+        val pinned = checkNotNull(cache.pin("b"))
+        cache.limits(com.elonext.poco.memory.model.limits().copy(idleModelMs = 1_000, cacheBytes = 300))
+        clock.advanceMs(999)
+        cache.expire()
+        assertEquals(emptyList<String>(), dropped)
+        clock.advanceMs(1)
+        cache.expire()
+        assertEquals(listOf("a"), dropped)
+        pinned.close()
+        cache.expire()
+        assertEquals("o prazo conta desde a devolução", 1, cache.size)
+        clock.advanceMs(1_000)
+        cache.expire()
+        assertEquals(0, cache.size)
+        assertEquals(0L, broker.held)
+    }
 }

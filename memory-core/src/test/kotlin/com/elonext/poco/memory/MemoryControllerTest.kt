@@ -314,4 +314,18 @@ class MemoryControllerTest {
         assertTrue(lab.ram.diagnostics.history().isEmpty())
         lab.ram.close()
     }
+
+    @Test
+    fun `jogo interrompe conversa com modelo pesado e mantem a leve`() = runTest {
+        val lab = Lab(this)
+        lab.ram.start()
+        val heavy = backgroundScope.async { lab.ram.run(MemoryRequest("m", 100 * MB, TaskClass.CONVERSATION, MemoryKind.MODEL), 0) { awaitCancellation() } }
+        val light = backgroundScope.async { lab.ram.run(MemoryRequest("t", MB, TaskClass.CONVERSATION, MemoryKind.TENSOR), 0) { awaitCancellation() } }
+        runCurrent()
+        lab.ram.mode(ForegroundMode.GAME)
+        runCurrent()
+        assertTrue("${heavy.isCompleted}", heavy.await() is TaskOutcome.Interrupted)
+        assertTrue(light.isActive)
+        lab.ram.close()
+    }
 }
