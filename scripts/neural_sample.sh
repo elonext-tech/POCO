@@ -18,7 +18,10 @@ while [[ -z $result ]]; do
   result=$("${adb[@]}" logcat -d --pid="$pid" -s PocoNeuralSample | tr -d '\r' | sed -nE 's/.*PocoNeuralSample: ((APROVADO|REPROVADO|FALHA).*)/\1/p' | tail -1)
 done
 "${adb[@]}" logcat -d -v threadtime --pid="$pid" -s PocoNeuralSample:* PocoNeural:* tflite:* litert:* | tr -d '\r' > "$3/logcat-homologation.txt"
-"${adb[@]}" shell dumpsys activity "$package/com.elonext.poco.neural.sample.NeuralActivity" --neural-evidence | tr -d '\r' | python3 -c '
+# Conforme a versão, o Android procura a tela pelo atalho que a abriu ou pela classe real.
+for screen in Homologation NeuralActivity; do
+  "${adb[@]}" shell dumpsys activity "$package/com.elonext.poco.neural.sample.$screen" --neural-evidence || true
+done | tee "$3/dumpsys.txt" | tr -d '\r' | python3 -c '
 import json, re, sys
 from pathlib import Path
 found = dict(re.findall(r"^\s*POCO_EVIDENCE (\S+) (.+)$", sys.stdin.read(), re.M))
