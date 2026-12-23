@@ -39,6 +39,24 @@
    "at": "2026-12-23T18:35:57Z",
    "type": "criteria.locked",
    "actor": "cli"
+  },
+  {
+   "seq": 224,
+   "at": "2026-12-23T19:20:47Z",
+   "type": "audit.recorded",
+   "actor": "quality-auditor"
+  },
+  {
+   "seq": 225,
+   "at": "2026-12-23T19:20:49Z",
+   "type": "audit.recorded",
+   "actor": "quality-auditor"
+  },
+  {
+   "seq": 226,
+   "at": "2026-12-23T19:22:24Z",
+   "type": "docs.declared",
+   "actor": "poco-master"
   }
  ],
  "approval": null,

@@ -1,0 +1,12 @@
+Regressão dos pilares 01 a 03, executada em 23/12/2026 entre 19:05 e 19:09 UTC, sem cache, com o código do pilar 04 presente. Os fontes desses pilares não mudaram.
+core:test testes 321 falhas 0 pulados 0
+engine:testDebugUnitTest testes 231 falhas 0 pulados 0
+neural-core:test testes 158 falhas 0 pulados 0
+neural:testDebugUnitTest testes 32 falhas 0 pulados 0
+instant-core:test testes 153 falhas 0 pulados 0
+instant:testDebugUnitTest testes 24 falhas 0 pulados 0
+python politica: Ran 10 tests in 0.024s OK
+python instant: Ran 60 tests in 0.285s OK
+python catalogo: Ran 25 tests in 0.657s OK
+python homologacao: Ran 39 tests in 0.033s OK
+python orquestracao: Ran 43 tests in 20.487s OK

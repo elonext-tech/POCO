@@ -12,12 +12,38 @@
      "id": "TC-01.1",
      "title": "O núcleo compila e roda sem nenhuma classe do Android e só depende de contratos dos pilares anteriores",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/contracts/Signals.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -25,12 +51,38 @@
      "id": "TC-01.2",
      "title": "Um único controlador recebe sinais, decide o nível e publica um retrato imutável do estado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/contracts/Signals.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -38,12 +90,38 @@
      "id": "TC-01.3",
      "title": "Toda falha da plataforma vira estado tipado; nenhuma exceção prevista sai do controlador",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/contracts/Signals.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -51,12 +129,38 @@
      "id": "TC-01.4",
      "title": "O controlador inicia, para e fecha sem deixar trabalho nem ouvinte ativo, e pode ser iniciado de novo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/contracts/Signals.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -71,12 +175,42 @@
      "id": "TC-02.1",
      "title": "Cada mecanismo tem estado próprio: disponível, ausente, com falha ou ainda não comprovado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -84,12 +218,42 @@
      "id": "TC-02.2",
      "title": "A decisão usa versão do Android e resposta real das APIs; nome ou marca do aparelho não entram",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -97,12 +261,42 @@
      "id": "TC-02.3",
      "title": "API presente que devolve valor inválido não conta como suporte comprovado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -110,13 +304,20 @@
      "id": "TC-02.4",
      "title": "As capacidades detectadas foram conferidas em aparelhos POCO reais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -130,12 +331,44 @@
      "id": "TC-03.1",
      "title": "Mudança de estado do Android chega ao controlador por evento, sem consulta periódica do estado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -143,12 +376,44 @@
      "id": "TC-03.2",
      "title": "O ouvinte é registrado uma vez e removido ao parar, fechar ou falhar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -156,12 +421,44 @@
      "id": "TC-03.3",
      "title": "Recusa ou ausência do serviço térmico não derruba o controlador e fica registrada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -169,12 +466,44 @@
      "id": "TC-03.4",
      "title": "Os oito valores do Android são traduzidos, e valor desconhecido vira estado desconhecido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -189,12 +518,44 @@
      "id": "TC-04.1",
      "title": "A margem térmica nunca é consultada mais de uma vez a cada dez segundos, mesmo com pedidos simultâneos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/HeadroomGate.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::HeadroomGateTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -202,12 +563,44 @@
      "id": "TC-04.2",
      "title": "NaN, infinito, negativo e API ausente são tratados como falta de leitura, nunca como margem segura",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/HeadroomGate.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::HeadroomGateTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -215,12 +608,44 @@
      "id": "TC-04.3",
      "title": "Os limiares do fabricante são usados quando o Android os informa; sem eles vale só o limiar oficial 1,0 e os de cautela declarados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/HeadroomGate.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::HeadroomGateTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -228,13 +653,22 @@
      "id": "TC-04.4",
      "title": "A margem térmica acompanhou a aproximação da limitação em aparelho real",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/HeadroomGate.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::HeadroomGateTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-android-unit::AndroidThermalPlatformTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -248,12 +682,43 @@
      "id": "TC-05.1",
      "title": "A temperatura é lida do aviso do sistema, em graus Celsius, sem permissão e sem receptor permanente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::RiskClassifierTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -261,12 +726,43 @@
      "id": "TC-05.2",
      "title": "O dado é identificado como da bateria em toda a interface e no diagnóstico",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::RiskClassifierTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -274,12 +770,43 @@
      "id": "TC-05.3",
      "title": "Sozinha, a temperatura da bateria não leva a estado crítico; só o aviso de superaquecimento do Android eleva o risco",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::RiskClassifierTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -287,13 +814,21 @@
      "id": "TC-05.4",
      "title": "A temperatura informada foi conferida em aparelho real durante carga",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::RiskClassifierTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -307,12 +842,37 @@
      "id": "TC-06.1",
      "title": "Em repouso e com risco normal não há consulta periódica agendada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/AdaptiveSampler.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AdaptiveSamplerTest",
+      "thermal-core-unit::ThermalControllerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -320,12 +880,37 @@
      "id": "TC-06.2",
      "title": "O intervalo diminui com trabalho pesado, risco ou tendência de alta, respeitando o mínimo oficial",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/AdaptiveSampler.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AdaptiveSamplerTest",
+      "thermal-core-unit::ThermalControllerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -333,12 +918,37 @@
      "id": "TC-06.3",
      "title": "A espera é suspensa pelo relógio de corrotinas; não existe laço ocupado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/AdaptiveSampler.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AdaptiveSamplerTest",
+      "thermal-core-unit::ThermalControllerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -346,12 +956,37 @@
      "id": "TC-06.4",
      "title": "A amostragem recomeça quando surge trabalho e para quando ele termina e o aparelho esfria",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/AdaptiveSampler.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AdaptiveSamplerTest",
+      "thermal-core-unit::ThermalControllerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -366,12 +1001,37 @@
      "id": "TC-07.1",
      "title": "Leitura mais antiga que a última aceita é descartada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/SensorReliability.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::SensorReliabilityTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -379,12 +1039,37 @@
      "id": "TC-07.2",
      "title": "Leitura vencida deixa de valer e é informada como antiga",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/SensorReliability.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::SensorReliabilityTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -392,12 +1077,37 @@
      "id": "TC-07.3",
      "title": "Sinais contraditórios resultam no risco mais alto entre eles e são registrados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/SensorReliability.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::SensorReliabilityTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -405,12 +1115,37 @@
      "id": "TC-07.4",
      "title": "Ausência de qualquer leitura confiável resulta em desconhecido, nunca em normal",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/SensorReliability.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::SensorReliabilityTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -425,12 +1160,36 @@
      "id": "TC-08.1",
      "title": "Os sete níveis existem e os oito estados do Android são mapeados para eles",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::RiskClassifierTest",
+      "thermal-core-unit::ThermalPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -438,12 +1197,36 @@
      "id": "TC-08.2",
      "title": "O maior risco entre os sinais confiáveis prevalece",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::RiskClassifierTest",
+      "thermal-core-unit::ThermalPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -451,12 +1234,36 @@
      "id": "TC-08.3",
      "title": "A classificação é determinística e informa os motivos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::RiskClassifierTest",
+      "thermal-core-unit::ThermalPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -464,12 +1271,36 @@
      "id": "TC-08.4",
      "title": "Aumentar qualquer sinal de calor nunca reduz o risco calculado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/RiskClassifier.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::RiskClassifierTest",
+      "thermal-core-unit::ThermalPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -484,12 +1315,36 @@
      "id": "TC-09.1",
      "title": "Uma alta sustentada é sinalizada antes de a margem atingir 1,0",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/TrendEstimator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::TrendEstimatorTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -497,12 +1352,36 @@
      "id": "TC-09.2",
      "title": "Ruído e leitura isolada não geram alerta",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/TrendEstimator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::TrendEstimatorTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -510,12 +1389,36 @@
      "id": "TC-09.3",
      "title": "O cálculo usa janela limitada e custo constante, sem modelo de IA",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/TrendEstimator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::TrendEstimatorTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -523,13 +1426,20 @@
      "id": "TC-09.4",
      "title": "A previsão antecipou a limitação em carga real no aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/sensing/TrendEstimator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::TrendEstimatorTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -543,12 +1453,36 @@
      "id": "TC-10.1",
      "title": "O perfil vem da capacidade comprovada do aparelho, não da linha comercial",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalProfile.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalProfileTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -556,12 +1490,36 @@
      "id": "TC-10.2",
      "title": "Informação ausente leva ao perfil mais conservador",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalProfile.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalProfileTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -569,12 +1527,36 @@
      "id": "TC-10.3",
      "title": "Nenhum perfil impõe limite fixo de temperatura em graus",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalProfile.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalProfileTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -582,13 +1564,20 @@
      "id": "TC-10.4",
      "title": "Os perfis foram calibrados com medições em aparelhos das famílias C, M, X e F",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalProfile.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalProfileTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -602,12 +1591,37 @@
      "id": "TC-11.1",
      "title": "A mesma sequência de sinais e tempos produz sempre os mesmos estados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalStateMachine.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalStateMachineTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -615,12 +1629,37 @@
      "id": "TC-11.2",
      "title": "O aumento de risco vale na hora, inclusive saltando níveis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalStateMachine.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalStateMachineTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -628,12 +1667,37 @@
      "id": "TC-11.3",
      "title": "A redução desce um nível por vez e só depois de estabilidade contínua",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalStateMachine.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalStateMachineTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -641,12 +1705,37 @@
      "id": "TC-11.4",
      "title": "Sinal oscilando no limite não alterna o modo de desempenho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalStateMachine.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalStateMachineTest",
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -661,52 +1750,168 @@
      "id": "TC-12.1",
      "title": "Cada nível tem orçamento finito de memória, concorrência, trabalho custoso, prazo e aceleradores",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalBudgetGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/LimitsGate.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalBudgetGovernorTest",
+      "thermal-core-unit::NeuralIntegrationTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "N1: com o controlador parado e um estado pior informado pelo hospedeiro, a redução pode somar duas vezes; o erro é para o lado seguro."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-12.2",
      "title": "O orçamento nunca aumenta quando o risco aumenta, em todos os perfis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalBudgetGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/LimitsGate.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalBudgetGovernorTest",
+      "thermal-core-unit::NeuralIntegrationTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "N1: com o controlador parado e um estado pior informado pelo hospedeiro, a redução pode somar duas vezes; o erro é para o lado seguro."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-12.3",
      "title": "O resultado nunca supera a política do POCO Engine nem o orçamento do Neural Engine",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalBudgetGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/LimitsGate.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalBudgetGovernorTest",
+      "thermal-core-unit::NeuralIntegrationTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "N1: com o controlador parado e um estado pior informado pelo hospedeiro, a redução pode somar duas vezes; o erro é para o lado seguro."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-12.4",
      "title": "O limite efetivo muda de imediato para os próximos pedidos quando o nível muda",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ThermalBudgetGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/LimitsGate.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalBudgetGovernorTest",
+      "thermal-core-unit::NeuralIntegrationTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "N1: com o controlador parado e um estado pior informado pelo hospedeiro, a redução pode somar duas vezes; o erro é para o lado seguro."
+     ],
      "needsPhysicalDevice": false
     }
    ]
@@ -720,12 +1925,44 @@
      "id": "TC-13.1",
      "title": "O número de threads e a concorrência caem conforme o nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CpuGovernor.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CpuGovernorTest",
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -733,12 +1970,44 @@
      "id": "TC-13.2",
      "title": "Trabalho intensivo recebe pausas entre blocos que crescem com o risco",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CpuGovernor.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CpuGovernorTest",
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -746,12 +2015,44 @@
      "id": "TC-13.3",
      "title": "As dicas de desempenho são usadas só quando o Android cria a sessão, e a sessão é fechada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CpuGovernor.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CpuGovernorTest",
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -759,13 +2060,22 @@
      "id": "TC-13.4",
      "title": "A sessão de dicas foi aceita e medida em aparelho real",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CpuGovernor.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CpuGovernorTest",
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -779,12 +2089,39 @@
      "id": "TC-14.1",
      "title": "A GPU sai das opções a partir do nível definido e volta só depois da recuperação",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -792,12 +2129,39 @@
      "id": "TC-14.2",
      "title": "Sem GPU comprovada, o pedido segue para a CPU",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -805,12 +2169,39 @@
      "id": "TC-14.3",
      "title": "A suspensão temporária pode ser pedida, tem prazo e se desfaz sozinha",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -818,12 +2209,39 @@
      "id": "TC-14.4",
      "title": "Trabalho de GPU já admitido devolve o recurso em erro e em cancelamento",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -838,12 +2256,37 @@
      "id": "TC-15.1",
      "title": "A NPU só é usada quando o registro de motores a comprovou neste aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -851,12 +2294,37 @@
      "id": "TC-15.2",
      "title": "Nenhuma regra prefere a NPU por suposta economia ou temperatura",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -864,12 +2332,37 @@
      "id": "TC-15.3",
      "title": "NPU ausente, recusada ou suspensa cai para a CPU sem falhar o pedido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -877,13 +2370,21 @@
      "id": "TC-15.4",
      "title": "O governo da NPU foi conferido em aparelho com NPU ativa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/AcceleratorGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::AcceleratorGovernorTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -897,12 +2398,35 @@
      "id": "TC-16.1",
      "title": "Threads, lote, contexto, geração, memória de modelo e concorrência têm limite por nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/InferenceOptimizer.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::InferenceOptimizerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -910,12 +2434,35 @@
      "id": "TC-16.2",
      "title": "Só ajusta o que o motor declara suportar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/InferenceOptimizer.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::InferenceOptimizerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -923,12 +2470,35 @@
      "id": "TC-16.3",
      "title": "Redução que pode mudar a resposta é informada a quem pediu, com motivo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/InferenceOptimizer.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::InferenceOptimizerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -936,12 +2506,35 @@
      "id": "TC-16.4",
      "title": "Nenhum ajuste supera o que foi pedido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/InferenceOptimizer.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::InferenceOptimizerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -956,52 +2549,160 @@
      "id": "TC-17.1",
      "title": "Abrir aplicativo, volume e comandos locais são executados em todos os níveis, inclusive emergência",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalHost.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalHostTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Quem usa o POCO Engine direto, sem o ThermalHost, pode receber recusa por microssegundos durante a sondagem de vagas."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-17.2",
      "title": "Um comando rápido é admitido mesmo com trabalho pesado ocupando as demais vagas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalHost.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalHostTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Quem usa o POCO Engine direto, sem o ThermalHost, pode receber recusa por microssegundos durante a sondagem de vagas."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-17.3",
      "title": "O caminho rápido não carrega modelo nem consulta sensor",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalHost.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalHostTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Quem usa o POCO Engine direto, sem o ThermalHost, pode receber recusa por microssegundos durante a sondagem de vagas."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-17.4",
      "title": "A proteção não libera comando que o pilar 03 recusaria",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalHost.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalHostTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Quem usa o POCO Engine direto, sem o ThermalHost, pode receber recusa por microssegundos durante a sondagem de vagas."
+     ],
      "needsPhysicalDevice": false
     }
    ]
@@ -1015,12 +2716,36 @@
      "id": "TC-18.1",
      "title": "Trabalho de segundo plano é adiado quando o nível não o permite, com motivo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/BackgroundWorkGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::BackgroundWorkGovernorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1028,12 +2753,36 @@
      "id": "TC-18.2",
      "title": "O adiado é retomado aos poucos, em ordem, só quando o nível permite",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/BackgroundWorkGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::BackgroundWorkGovernorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1041,12 +2790,36 @@
      "id": "TC-18.3",
      "title": "A fila de adiados tem limite e recusa o excedente de forma explícita",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/BackgroundWorkGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::BackgroundWorkGovernorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1054,12 +2827,36 @@
      "id": "TC-18.4",
      "title": "Trabalho adiado pode ser cancelado e não é executado depois",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/BackgroundWorkGovernor.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::BackgroundWorkGovernorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1074,52 +2871,156 @@
      "id": "TC-19.1",
      "title": "Modelo, câmera, GPU, NPU e agentes disputam recursos em um único coordenador",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S3: a espera por recurso não tem teto de quantidade."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-19.2",
      "title": "Combinações desnecessárias são recusadas ou esperam conforme o nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S3: a espera por recurso não tem teto de quantidade."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-19.3",
      "title": "O recurso é devolvido uma única vez em sucesso, erro e cancelamento",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S3: a espera por recurso não tem teto de quantidade."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-19.4",
      "title": "Pedidos concorrentes não ultrapassam os limites nem causam impasse",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/ResourceCoordinator.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ResourceCoordinatorTest",
+      "thermal-core-unit::WorkScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S3: a espera por recurso não tem teto de quantidade."
+     ],
      "needsPhysicalDevice": false
     }
    ]
@@ -1133,12 +3034,36 @@
      "id": "TC-20.1",
      "title": "Depois de um nível alto, o orçamento volta em etapas, cada uma com tempo mínimo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CooldownManager.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CooldownManagerTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1146,12 +3071,36 @@
      "id": "TC-20.2",
      "title": "Nova alta durante a recuperação interrompe o avanço na hora",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CooldownManager.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CooldownManagerTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1159,12 +3108,36 @@
      "id": "TC-20.3",
      "title": "Recaídas seguidas alongam a recuperação até um teto",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CooldownManager.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CooldownManagerTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1172,13 +3145,20 @@
      "id": "TC-20.4",
      "title": "A recuperação evitou nova limitação em carga sustentada real",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/CooldownManager.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::CooldownManagerTest",
+      "thermal-core-unit::SignalScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -1192,52 +3172,164 @@
      "id": "TC-21.1",
      "title": "Em crítico ou emergência, as tarefas pesadas registradas recebem cancelamento uma vez",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/EmergencyGuard.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::EmergencyGuardTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S2: EmergencyGuard.onLevel é público no módulo."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-21.2",
      "title": "Nova tarefa pesada é recusada enquanto durar a condição",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/EmergencyGuard.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::EmergencyGuardTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S2: EmergencyGuard.onLevel é público no módulo."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-21.3",
      "title": "Tarefa que não obedece continua contabilizada até parar de fato",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/EmergencyGuard.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::EmergencyGuardTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S2: EmergencyGuard.onLevel é público no módulo."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "TC-21.4",
      "title": "Não há root, comando de sistema nem alteração das proteções do fabricante",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/governor/EmergencyGuard.kt",
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::EmergencyGuardTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "S2: EmergencyGuard.onLevel é público no módulo."
+     ],
      "needsPhysicalDevice": false
     }
    ]
@@ -1251,12 +3343,43 @@
      "id": "TC-22.1",
      "title": "Do Android 8.1 ao 16, cada API é chamada só na versão em que existe",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1264,12 +3387,43 @@
      "id": "TC-22.2",
      "title": "Exceção de serviço do fabricante vira limitação registrada, não falha",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1277,12 +3431,43 @@
      "id": "TC-22.3",
      "title": "Sem informação térmica confiável vale o perfil conservador",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1290,13 +3475,21 @@
      "id": "TC-22.4",
      "title": "O comportamento foi conferido em MIUI e em HyperOS",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/AndroidThermalPlatform.kt",
+      "thermal/src/main/kotlin/com/elonext/poco/thermal/android/PlatformCalls.kt"
+     ],
+     "tests": [
+      "thermal-android-unit::AndroidThermalPlatformTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -1310,12 +3503,36 @@
      "id": "TC-23.1",
      "title": "O registro traz estado, motivo da redução, motor escolhido, orçamento, adiados, tempo de recuperação e limitações",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalDiagnostics.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1323,12 +3540,36 @@
      "id": "TC-23.2",
      "title": "O histórico tem tamanho limitado e pode ser apagado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalDiagnostics.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1336,12 +3577,36 @@
      "id": "TC-23.3",
      "title": "É exportável em JSON e não contém dado pessoal, texto de pedido nem identificador do aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalDiagnostics.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1349,12 +3614,36 @@
      "id": "TC-23.4",
      "title": "Cada mudança de nível fica registrada com causa e horário",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalDiagnostics.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::CompatibilityScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1369,12 +3658,42 @@
      "id": "TC-24.1",
      "title": "A ferramenta mede latência, memória, concorrência, recuperação e desempenho sustentado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/benchmark/ThermalBenchmark.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::NeuralIntegrationTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/benchmark/host.json",
+       "kind": "static",
+       "sha256": "431cc75df0fb0e5eb8402f3e0e22ad539e34186b149002f3070f0231139dcb6c",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1382,12 +3701,42 @@
      "id": "TC-24.2",
      "title": "O custo do próprio monitor é medido e publicado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/benchmark/ThermalBenchmark.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::NeuralIntegrationTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/benchmark/host.json",
+       "kind": "static",
+       "sha256": "431cc75df0fb0e5eb8402f3e0e22ad539e34186b149002f3070f0231139dcb6c",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1395,12 +3744,42 @@
      "id": "TC-24.3",
      "title": "Medição de computador ou emulador é rotulada como tal e nunca como temperatura ou energia de aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/benchmark/ThermalBenchmark.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::NeuralIntegrationTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/benchmark/host.json",
+       "kind": "static",
+       "sha256": "431cc75df0fb0e5eb8402f3e0e22ad539e34186b149002f3070f0231139dcb6c",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1408,13 +3787,20 @@
      "id": "TC-24.4",
      "title": "Energia e desempenho sustentado foram medidos em aparelho real com o roteiro físico",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "thermal-core/src/main/kotlin/com/elonext/poco/thermal/benchmark/ThermalBenchmark.kt"
+     ],
+     "tests": [
+      "thermal-core-unit::ThermalControllerTest",
+      "thermal-core-unit::NeuralIntegrationTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/thermal_physical.py"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -1428,12 +3814,40 @@
      "id": "TC-25.1",
      "title": "Quem revisou não implementou, e cada componente tem veredito próprio",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/test/kotlin/com/elonext/poco/thermal/scenario/SignalScenariosTest.kt",
+      "reports/thermal/audit/auditoria-2.md"
+     ],
+     "tests": [
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1441,12 +3855,40 @@
      "id": "TC-25.2",
      "title": "Os vinte cenários obrigatórios têm teste escrito fora da implementação",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/test/kotlin/com/elonext/poco/thermal/scenario/SignalScenariosTest.kt",
+      "reports/thermal/audit/auditoria-2.md"
+     ],
+     "tests": [
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1454,12 +3896,40 @@
      "id": "TC-25.3",
      "title": "Mudança abrupta, evento fora de ordem e concorrência foram exercitados de forma repetida e determinística",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/test/kotlin/com/elonext/poco/thermal/scenario/SignalScenariosTest.kt",
+      "reports/thermal/audit/auditoria-2.md"
+     ],
+     "tests": [
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1467,12 +3937,40 @@
      "id": "TC-25.4",
      "title": "Os achados graves e médios da revisão foram corrigidos e conferidos de novo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "thermal-core/src/test/kotlin/com/elonext/poco/thermal/scenario/SignalScenariosTest.kt",
+      "reports/thermal/audit/auditoria-2.md"
+     ],
+     "tests": [
+      "thermal-core-unit::SignalScenariosTest",
+      "thermal-core-unit::WorkScenariosTest",
+      "thermal-core-unit::CompatibilityScenariosTest",
+      "thermal-core-unit::ThermalPropertiesTest",
+      "thermal-core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+     "evidence": [
+      {
+       "path": "reports/thermal/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-2.md",
+       "kind": "audit",
+       "sha256": "e5ddfa2bbbb78f613bd37ef1062bb67cb88db11da98932de580cda31cda15c55",
+       "device": null
+      },
+      {
+       "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1484,12 +3982,37 @@
    "id": "TG-001",
    "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "thermal-core/build.gradle.kts",
+    "thermal/build.gradle.kts"
+   ],
+   "tests": [
+    "thermal-core-unit",
+    "thermal-android-unit"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+   "evidence": [
+    {
+     "path": "reports/thermal/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "fbef56605381616e403d26b7e6aaf086dbb299c1745cdd444d8245dcc0584eeb",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "7c73f4e7faf0d4d0f20fff3d3d9a2522df61ee3a1f9a2f27efec4f0ee917ff53",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1510,12 +4033,30 @@
    "id": "TG-003",
    "title": "Nenhuma permissão nova, dependência paga ou vulnerabilidade conhecida",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "thermal/build.gradle.kts",
+    "reports/thermal/sbom.cdx.json"
+   ],
+   "tests": [
+    "thermal-policy"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+   "evidence": [
+    {
+     "path": "reports/thermal/vulnerabilities.json",
+     "kind": "static",
+     "sha256": "91405e6cd84231595c7a159f4499066985fbf055e393e530002ad9adbc6e3436",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1523,12 +4064,30 @@
    "id": "TG-004",
    "title": "O custo do monitor térmico está medido e documentado",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "thermal-core/src/main/kotlin/com/elonext/poco/thermal/benchmark/ThermalBenchmark.kt",
+    "docs/thermal/BENCHMARK.md"
+   ],
+   "tests": [
+    "thermal-core-unit::NeuralIntegrationTest"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+   "evidence": [
+    {
+     "path": "reports/thermal/benchmark/host.json",
+     "kind": "static",
+     "sha256": "431cc75df0fb0e5eb8402f3e0e22ad539e34186b149002f3070f0231139dcb6c",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1536,12 +4095,34 @@
    "id": "TG-005",
    "title": "Nenhum pilar anterior regrediu",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt"
+   ],
+   "tests": [
+    "thermal-regression-core",
+    "thermal-regression-engine",
+    "thermal-regression-neural-core",
+    "thermal-regression-neural",
+    "thermal-regression-instant-core",
+    "thermal-regression-instant"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+   "evidence": [
+    {
+     "path": "reports/thermal/tests/regressao.txt",
+     "kind": "unit",
+     "sha256": "84aa98ceee57ec2bbc0df1c4619b2be69a4c604495012de67daad07ca8dc3487",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1549,12 +4130,25 @@
    "id": "TG-006",
    "title": "Auditoria de segurança do Thermal Control sem achado grave aberto",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt",
+    "docs/thermal/SECURITY.md"
+   ],
+   "tests": [
+    "thermal-policy",
+    "thermal-core-unit::AuditRegressionTest"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
+   "evidence": [
+    {
+     "path": "reports/thermal/audit/auditoria-3-final-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "8f9e12cbec6040cac2c16aa65750d7eefaf2186b69b636b84fe900bde5a708c6",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1562,7 +4156,7 @@
    "id": "TG-007",
    "title": "Revisão independente do pilar aprovada",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "VERIFIED",
    "implementation": [],
    "tests": [],
    "result": null,
@@ -1576,7 +4170,7 @@
    "id": "TG-008",
    "title": "Os documentos obrigatórios estão completos",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "VERIFIED",
    "implementation": [],
    "tests": [],
    "result": null,
@@ -1590,26 +4184,30 @@
    "id": "TG-009",
    "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "BLOCKED",
    "implementation": [],
    "tests": [],
    "result": null,
-   "commit": null,
+   "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho físico de cada família."
+   ],
    "needsPhysicalDevice": true
   },
   {
    "id": "TG-010",
    "title": "Pilares 01, 02 e 03 aprovados, com homologação física concluída",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "BLOCKED",
    "implementation": [],
    "tests": [],
    "result": null,
-   "commit": null,
+   "commit": "c5582d6bd6de9fa8626ff731e2314047c24ff6f0",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "Pilares 01 a 03 ainda sem homologação física e sem aprovação do proprietário."
+   ],
    "needsPhysicalDevice": true
   }
  ]

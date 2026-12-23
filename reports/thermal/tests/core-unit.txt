@@ -1,0 +1,193 @@
+commit c5582d6bd6de9fa8626ff731e2314047c24ff6f0 aprovados 192 falhas 0 pulados 0 executado 2026-12-23T19:09:53.031Z
+PASS AcceleratorGovernorTest :: CPU basica fica mesmo quando so havia acelerador
+PASS AcceleratorGovernorTest :: GPU e NPU saem juntas no nivel elevado
+PASS AcceleratorGovernorTest :: pedido menor nao encurta e prazo tem teto
+PASS AcceleratorGovernorTest :: preserva a ordem e nao inclui o que nao foi comprovado
+PASS AcceleratorGovernorTest :: suspensoes sao independentes e vencem sozinhas
+PASS AdaptiveSamplerTest :: failedSensorIsRetriedSlowlyOnlyDuringWork
+PASS AdaptiveSamplerTest :: intervalShrinksWithWorkRiskAndTrendWithinTheOfficialMinimum
+PASS AdaptiveSamplerTest :: missingSensorIsNeverScheduled
+PASS AdaptiveSamplerTest :: restWhileHotKeepsSamplingSlowly
+PASS AdaptiveSamplerTest :: restWithoutKnownHeatSchedulesNothing
+PASS AuditRegressionTest :: B1 trabalho ainda na fila e recusado e nao interrompido
+PASS AuditRegressionTest :: G1 consulta antiga nao apaga evento severo mais novo
+PASS AuditRegressionTest :: G2 parado o nivel critico permanece mesmo com uso
+PASS AuditRegressionTest :: G2 sem leitura o nivel critico permanece e o trabalho pesado segue recusado
+PASS AuditRegressionTest :: G3 evento desconhecido tira o nivel do normal na hora
+PASS AuditRegressionTest :: M1 aceleradores voltam so depois da recuperacao
+PASS AuditRegressionTest :: M2 parar e iniciar frio mantem o orcamento cheio
+PASS AuditRegressionTest :: M3 passar pelo hospedeiro e pelo controle reduz uma vez so
+PASS AuditRegressionTest :: M4 o mesmo engine tem um so hospedeiro e o comando rapido nunca e recusado
+PASS AuditRegressionTest :: M5 bloco que troca o cancelamento por outro erro ainda e interrupcao
+PASS AuditRegressionTest :: M6 suspensao se desfaz tambem com o controlador parado
+PASS AuditRegressionTest :: M7 coletor imediato pode esperar outra thread que usa o controlador
+PASS AuditRegressionTest :: M8 aviso atrasado encontra o nivel atual
+PASS AuditRegressionTest :: N2 sem ouvinte o nivel alto volta a ser conferido depois de uma falha
+PASS AuditRegressionTest :: controle nao usa root comando de sistema nem frequencia
+PASS AuditRegressionTest :: falha passageira sai das limitacoes quando o servico volta
+PASS AuditRegressionTest :: sessao de dicas acompanha a mudanca de nivel
+PASS BackgroundWorkGovernorTest :: adia com motivo e retoma um por vez em ordem
+PASS BackgroundWorkGovernorTest :: cancelado nunca roda
+PASS BackgroundWorkGovernorTest :: escopo encerrado recusa
+PASS BackgroundWorkGovernorTest :: falha fica registrada e nao derruba os demais
+PASS BackgroundWorkGovernorTest :: fechar cancela tudo e recusa novos
+PASS BackgroundWorkGovernorTest :: limite de pesados vale para o segundo plano
+PASS BackgroundWorkGovernorTest :: recusa excedente e identificador repetido
+PASS BackgroundWorkGovernorTest :: roda na hora quando o nivel permite
+PASS CompatibilityScenariosTest :: cenario 19 - a protecao nunca libera o que o anfitriao recusou
+PASS CompatibilityScenariosTest :: cenario 19 - abrir aplicativo e volume funcionam em todos os niveis sem consultar sensor
+PASS CompatibilityScenariosTest :: cenario 19 - comandos funcionam tambem sem leitura termica
+PASS CompatibilityScenariosTest :: cenario 19 - o que o pilar 03 recusa continua recusado em todos os niveis
+PASS CompatibilityScenariosTest :: cenario 19 - trabalho pesado ocupando as vagas nao barra o comando rapido
+PASS CompatibilityScenariosTest :: cenario 20 - o estado mais severo entre o nivel e o informado e o que vale
+PASS CompatibilityScenariosTest :: cenario 20 - o orcamento dos pilares 01 e 02 nunca e ampliado em nenhuma combinacao
+PASS CooldownManagerTest :: descer mais um nivel nao reinicia a etapa
+PASS CooldownManagerTest :: nova alta volta a primeira etapa na hora e conta uma recaida
+PASS CooldownManagerTest :: orcamento volta em etapas com tempo minimo
+PASS CooldownManagerTest :: parada em nivel alto e recomeca ao sair dele
+PASS CooldownManagerTest :: partida normal nao e recuperacao
+PASS CooldownManagerTest :: recaidas alongam ate o teto e estabilidade longa perdoa
+PASS CooldownManagerTest :: reset apaga recuperacao e penalidade
+PASS CpuGovernorTest :: falha na dica nao chega ao trabalho
+PASS CpuGovernorTest :: pausa cresce com o risco e pode ser cancelada
+PASS CpuGovernorTest :: sem sessao do Android nao ha dica
+PASS CpuGovernorTest :: sessao fecha uma vez e ignora chamadas depois
+PASS CpuGovernorTest :: threads e concorrencia caem com o nivel sem passar do pedido
+PASS EmergencyGuardTest :: cancela uma vez por tarefa
+PASS EmergencyGuardTest :: cancelamento pode fechar o proprio registro e consultar o guarda
+PASS EmergencyGuardTest :: erro em um cancelamento nao impede os demais
+PASS EmergencyGuardTest :: nivel que sobe durante o registro tambem recusa
+PASS EmergencyGuardTest :: recusa nova tarefa pesada durante a condicao
+PASS EmergencyGuardTest :: tarefa conta ate fechar
+PASS HeadroomGateTest :: allowsOneQueryPerTenSeconds
+PASS HeadroomGateTest :: rejectsIntervalBelowTheMinimum
+PASS HeadroomGateTest :: simultaneousRequestsGetASingleQuery
+PASS InferenceOptimizerTest :: ausente continua ausente
+PASS InferenceOptimizerTest :: nunca passa do pedido nem cai abaixo de um
+PASS InferenceOptimizerTest :: prioridade nunca sobe
+PASS InferenceOptimizerTest :: so mexe no que o motor suporta
+PASS InferenceOptimizerTest :: todos os parametros caem no nivel elevado e sao relatados
+PASS NeuralIntegrationTest :: Neural Engine real muda o orcamento na hora e so para menos
+PASS NeuralIntegrationTest :: custo do monitor e medido com relogio real
+PASS ResourceCoordinatorTest :: CRITICAL leve passa com tudo ocupado e em emergencia
+PASS ResourceCoordinatorTest :: cancelar no instante da concessao nao perde o recurso
+PASS ResourceCoordinatorTest :: carga concorrente respeita limites e termina
+PASS ResourceCoordinatorTest :: combinacao formada por pedidos separados tambem e barrada
+PASS ResourceCoordinatorTest :: combinacoes so em nivel baixo
+PASS ResourceCoordinatorTest :: concede tudo ou nada e fechar duas vezes devolve uma
+PASS ResourceCoordinatorTest :: erro e cancelamento devolvem o recurso
+PASS ResourceCoordinatorTest :: espera por prioridade e chegada
+PASS ResourceCoordinatorTest :: pedido impedido pelo nivel nao segura a fila
+PASS ResourceCoordinatorTest :: prazo esgotado recusa e sai da fila
+PASS ResourceCoordinatorTest :: quem desiste libera a vez de quem estava atras
+PASS ResourceCoordinatorTest :: reduzir o limite mantem quem ja tem e barra novos
+PASS RiskClassifierTest :: batteryDegreesNeverBecomeRisk
+PASS RiskClassifierTest :: everyAndroidStateMapsToALevel
+PASS RiskClassifierTest :: fastBatteryRiseOnlyCallsAttentionWithReliableReading
+PASS RiskClassifierTest :: forecastAndTrendRaiseAtMostToModerate
+PASS RiskClassifierTest :: highestSignalPrevailsAndReasonsStartWithIt
+PASS RiskClassifierTest :: marginWithoutVendorThresholdsUsesDeclaredLimitsAndStopsAtElevated
+PASS RiskClassifierTest :: moreHeatInAnySignalNeverReducesRisk
+PASS RiskClassifierTest :: overheatedBatteryWithoutReadingIsNotMilderThanWithNormalReading
+PASS RiskClassifierTest :: vendorThresholdsAreUsedButNeverSoftenTheOfficialLimit
+PASS RiskClassifierTest :: withoutReliableReadingRiskIsUnknown
+PASS SensorReliabilityTest :: batteryAloneIsNotReliable
+PASS SensorReliabilityTest :: brokenBatterySensorKeepsOnlyTheAndroidDiagnosis
+PASS SensorReliabilityTest :: contradictionsAreReported
+PASS SensorReliabilityTest :: eachSourceExpiresAtItsOwnAge
+PASS SensorReliabilityTest :: forecastDoesNotReplaceTheCurrentMargin
+PASS SensorReliabilityTest :: futureReadingIsDiscarded
+PASS SensorReliabilityTest :: invalidMarginIsAbsenceAndNeverSafety
+PASS SensorReliabilityTest :: nothingReadIsNotReliable
+PASS SensorReliabilityTest :: olderReadingIsDiscarded
+PASS SensorReliabilityTest :: resetForgetsEverything
+PASS SensorReliabilityTest :: unknownStatusErasesThePreviousOneOnlyWhenNewer
+PASS SignalScenariosTest :: cenario 01 - temperatura normal mantem o nivel normal e o orcamento cheio
+PASS SignalScenariosTest :: cenario 02 - aumento gradual da margem e avisado antes do limiar severo e nunca recua
+PASS SignalScenariosTest :: cenario 02 - aumento gradual do estado do Android sobe nivel a nivel na hora
+PASS SignalScenariosTest :: cenario 03 - aumento repentino salta direto para o critico sem esperar
+PASS SignalScenariosTest :: cenario 03 - pico isolado da margem abaixo do limiar nao leva a nivel alto
+PASS SignalScenariosTest :: cenario 06 - nova alta durante a recuperacao vale na hora e reinicia a espera
+PASS SignalScenariosTest :: cenario 06 - recuperacao gradual desce um nivel por vez e devolve o orcamento em etapas
+PASS SignalScenariosTest :: cenario 06 - sinal oscilando no limite nao alterna o nivel
+PASS SignalScenariosTest :: cenario 07 - plataforma que lanca em tudo nao derruba o controlador nem deixa ouvinte
+PASS SignalScenariosTest :: cenario 07 - sem margem nem bateria o estado do Android continua valendo
+PASS SignalScenariosTest :: cenario 07 - sensor indisponivel leva a desconhecido com limites de cautela
+PASS SignalScenariosTest :: cenario 08 - margem NaN nao baixa o nivel dado pelo Android
+PASS SignalScenariosTest :: cenario 08 - margem invalida e falta de leitura e nunca margem segura
+PASS SignalScenariosTest :: cenario 09 - em repouso o normal obtido so pela margem tambem vence
+PASS SignalScenariosTest :: cenario 09 - estado recebido por ouvinte ativo nao vence por idade
+PASS SignalScenariosTest :: cenario 09 - margem vencida deixa de valer durante o trabalho
+PASS SignalScenariosTest :: cenario 10 - evento fora de ordem ou do futuro e descartado e registrado
+PASS SignalScenariosTest :: cenario 11 - Android frio e margem estourada resultam no maior risco com registro
+PASS SignalScenariosTest :: cenario 11 - bateria quente sozinha nao vira critico
+PASS SignalScenariosTest :: cenario 11 - margem folgada e bateria fria nao baixam o critico do Android
+PASS ThermalBudgetGovernorTest :: limite efetivo nunca sobe quando o risco sobe
+PASS ThermalBudgetGovernorTest :: nunca amplia a politica em nenhuma combinacao
+PASS ThermalBudgetGovernorTest :: orcamento do Neural Engine tambem so diminui
+PASS ThermalBudgetGovernorTest :: recuperacao reduz e nunca passa do limite do nivel
+PASS ThermalBudgetGovernorTest :: reducao tem motivo e politica intacta volta igual
+PASS ThermalBudgetGovernorTest :: suspensao temporaria aparece nos limites e termina sozinha
+PASS ThermalBudgetGovernorTest :: vale o mais severo e desconhecido do pilar 01 nao anula nivel conhecido
+PASS ThermalControllerTest :: cancelar quem pediu cancela o trabalho e nao vira resultado
+PASS ThermalControllerTest :: diagnostico registra causa e horario, tem limite e nao guarda o nome do trabalho
+PASS ThermalControllerTest :: estado critico interrompe o trabalho em curso e recusa o proximo
+PASS ThermalControllerTest :: medicao fora de aparelho fisico nunca traz energia nem temperatura
+PASS ThermalControllerTest :: parar nao relaxa o nivel e fechar e definitivo
+PASS ThermalControllerTest :: recuperacao medida so depois de aquecer
+PASS ThermalControllerTest :: repouso normal nao agenda nada e trabalho retoma a amostragem
+PASS ThermalControllerTest :: trabalho pesado devolve o resultado e o recurso
+PASS ThermalHostTest :: calor recusa trabalho pesado sem tocar no governador e devolve a politica depois
+PASS ThermalHostTest :: comando rapido e admitido em todos os niveis
+PASS ThermalHostTest :: escolha do pilar 01 perde o acelerador suspenso e continua na CPU
+PASS ThermalHostTest :: sobra vaga para o comando rapido com o trabalho pesado no maximo
+PASS ThermalHostTest :: sondagem nao deixa vaga presa
+PASS ThermalProfileTest :: aceleradores pesados e prioridades seguem o nivel
+PASS ThermalProfileTest :: informacao ausente leva ao perfil C
+PASS ThermalProfileTest :: limites nao mencionam graus
+PASS ThermalProfileTest :: perfil vem da capacidade comprovada
+PASS ThermalProfileTest :: tabela incompleta ou que afrouxa e recusada
+PASS ThermalProfileTest :: todo limite fica igual ou mais restrito quando o risco aumenta
+PASS ThermalPropertiesTest :: a consulta comeca com o trabalho e para quando ele termina
+PASS ThermalPropertiesTest :: a margem nunca e consultada em menos de dez segundos mesmo com mil pedidos
+PASS ThermalPropertiesTest :: a mesma sequencia de sinais produz sempre os mesmos estados
+PASS ThermalPropertiesTest :: antes de iniciar o nivel tambem nao e normal
+PASS ThermalPropertiesTest :: em repouso e normal nada e consultado durante uma hora
+PASS ThermalPropertiesTest :: o limite efetivo do controlador nunca cresce enquanto o calor sobe
+PASS ThermalPropertiesTest :: o orcamento nunca cresce com a severidade em nenhum perfil
+PASS ThermalPropertiesTest :: parar e iniciar nao fura o intervalo minimo da margem
+PASS ThermalPropertiesTest :: sem leitura confiavel o nivel nunca e normal
+PASS ThermalStateMachineTest :: alta vale na hora e salta niveis
+PASS ThermalStateMachineTest :: atraso longo do relogio desce so um nivel
+PASS ThermalStateMachineTest :: desce um nivel por espera completa
+PASS ThermalStateMachineTest :: mesma sequencia produz os mesmos niveis e nunca desce mais de um
+PASS ThermalStateMachineTest :: parte de desconhecido e aceita direto a primeira leitura
+PASS ThermalStateMachineTest :: perder o sensor nunca relaxa um nivel alto
+PASS ThermalStateMachineTest :: relogio que recua recomeca a espera
+PASS ThermalStateMachineTest :: sinal igual ou maior reinicia a espera e oscilacao nao alterna
+PASS TrendEstimatorTest :: batteryRiseIsSeparateAndIgnoresAnIsolatedReading
+PASS TrendEstimatorTest :: fewSamplesOrShortIntervalGiveNothing
+PASS TrendEstimatorTest :: invalidForecastAndOutOfOrderSamplesDoNotEnter
+PASS TrendEstimatorTest :: isolatedReadingIsIgnoredInAnyPosition
+PASS TrendEstimatorTest :: noiseIsIgnored
+PASS TrendEstimatorTest :: pastTheLimitThereIsNoTimeLeft
+PASS TrendEstimatorTest :: slightNoiseDoesNotHideARealRise
+PASS TrendEstimatorTest :: stableAndCoolingHaveNoForecast
+PASS TrendEstimatorTest :: sustainedRiseIsFlaggedBeforeTheSevereLimit
+PASS TrendEstimatorTest :: timeSinceTheLastReadingCountsAndOldTrendExpires
+PASS TrendEstimatorTest :: windowIsLimitedToTheNewestSamples
+PASS WorkScenariosTest :: cenario 04 - critico cancela a tarefa pesada uma vez e recusa novas
+PASS WorkScenariosTest :: cenario 05 - desligamento iminente e tratado como emergencia
+PASS WorkScenariosTest :: cenario 05 - emergencia cancela a tarefa pesada uma vez e recusa novas
+PASS WorkScenariosTest :: cenario 12 - CPU sob carga perde threads e concorrencia e ganha pausas conforme o nivel
+PASS WorkScenariosTest :: cenario 13 - GPU indisponivel segue para a CPU em todos os niveis
+PASS WorkScenariosTest :: cenario 13 - GPU sai no calor e a suspensao pedida se desfaz sozinha no prazo
+PASS WorkScenariosTest :: cenario 14 - NPU ausente ou suspensa cai para a CPU e nunca e acrescentada nem preferida
+PASS WorkScenariosTest :: cenario 15 - erro na inferencia e fechamento repetido tambem devolvem o recurso
+PASS WorkScenariosTest :: cenario 15 - inferencia cancelada devolve o recurso uma unica vez
+PASS WorkScenariosTest :: cenario 15 - quem cancela esperando na fila nao deixa vaga presa
+PASS WorkScenariosTest :: cenario 16 - muitas threads reais nunca passam do limite nem travam
+PASS WorkScenariosTest :: cenario 16 - niveis mudando durante a disputa nao travam nem vazam recurso ou ouvinte
+PASS WorkScenariosTest :: cenario 17 - parar tambem encerra ouvinte e consultas
+PASS WorkScenariosTest :: cenario 17 - servico encerrado nao deixa ouvinte nem tarefa nem consulta
+PASS WorkScenariosTest :: cenario 18 - reiniciar volta a ouvir sem duplicar o ouvinte

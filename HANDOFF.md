@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 196, 2026-12-23T18:48:29Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 227, 2026-12-23T19:23:31Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-04-thermal-control` |
-| Commit na geração | `9c0ad86 Pilar 04: 100 critérios travados antes da implementação e contratos do Thermal Control` |
-| Última atividade | 2026-12-23T18:48:29Z |
+| Commit na geração | `c5582d6 Pilar 04: auditoria final e de segurança, achados baixos em aberto documentados` |
+| Última atividade | 2026-12-23T19:23:31Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
+Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Não iniciar o Pilar 05 sem pedido do proprietário. Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
 
 ## Em andamento
 
@@ -173,39 +173,24 @@ Pendências por componente:
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 0.0% (0/110 obrigatórios)
-- Homologação: 0.0% (0/110 obrigatórios)
+- Implementação: 88.2% (97/110 obrigatórios)
+- Homologação: 88.2% (97/110 obrigatórios)
 - Tarefas em andamento: T-0010 poco-master: Contratos, controlador e integração
-- Bloqueios abertos: nenhum
+- Bloqueios abertos: BUG-0006 S1 a S3 e N1: achados baixos em aberto, descritos em docs/thermal/SECURITY.md e auditoria-2.md; B-0006 Homologação física do Thermal Control: 10 critérios dependem de aparelhos POCO das famílias C, M, X e F
 
 Pendências por componente:
 
-- TC-01: NOT_STARTED 1, 2, 3, 4
-- TC-02: NOT_STARTED 1, 2, 3, 4
-- TC-03: NOT_STARTED 1, 2, 3, 4
-- TC-04: NOT_STARTED 1, 2, 3, 4
-- TC-05: NOT_STARTED 1, 2, 3, 4
-- TC-06: NOT_STARTED 1, 2, 3, 4
-- TC-07: NOT_STARTED 1, 2, 3, 4
-- TC-08: NOT_STARTED 1, 2, 3, 4
-- TC-09: NOT_STARTED 1, 2, 3, 4
-- TC-10: NOT_STARTED 1, 2, 3, 4
-- TC-11: NOT_STARTED 1, 2, 3, 4
-- TC-12: NOT_STARTED 1, 2, 3, 4
-- TC-13: NOT_STARTED 1, 2, 3, 4
-- TC-14: NOT_STARTED 1, 2, 3, 4
-- TC-15: NOT_STARTED 1, 2, 3, 4
-- TC-16: NOT_STARTED 1, 2, 3, 4
-- TC-17: NOT_STARTED 1, 2, 3, 4
-- TC-18: NOT_STARTED 1, 2, 3, 4
-- TC-19: NOT_STARTED 1, 2, 3, 4
-- TC-20: NOT_STARTED 1, 2, 3, 4
-- TC-21: NOT_STARTED 1, 2, 3, 4
-- TC-22: NOT_STARTED 1, 2, 3, 4
-- TC-23: NOT_STARTED 1, 2, 3, 4
-- TC-24: NOT_STARTED 1, 2, 3, 4
-- TC-25: NOT_STARTED 1, 2, 3, 4
-- PG: NOT_STARTED TG-001, TG-002, TG-003, TG-004, TG-005, TG-006, TG-007, TG-008, TG-009, TG-010
+- TC-02: BLOCKED 4
+- TC-04: BLOCKED 4
+- TC-05: BLOCKED 4
+- TC-09: BLOCKED 4
+- TC-10: BLOCKED 4
+- TC-13: BLOCKED 4
+- TC-15: BLOCKED 4
+- TC-20: BLOCKED 4
+- TC-22: BLOCKED 4
+- TC-24: BLOCKED 4
+- PG: NOT_STARTED TG-002; BLOCKED TG-009, TG-010
 
 ## Testes (última execução registrada)
 
@@ -258,6 +243,18 @@ Pendências por componente:
 - instant-sample-r8: 2 ok, 0 falhas, 0 pulados (2026-12-23T17:25:21Z)
 - instant-rehearsal: 46 ok, 6 falhas, 0 pulados (2026-12-23T17:25:22Z)
 - instant-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T17:27:30Z)
+- thermal-core-unit: 192 ok, 0 falhas, 0 pulados (2026-12-23T19:16:41Z)
+- thermal-android-unit: 32 ok, 0 falhas, 0 pulados (2026-12-23T19:16:43Z)
+- thermal-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-23T19:18:14Z)
+- thermal-regression-engine: 231 ok, 0 falhas, 0 pulados (2026-12-23T19:18:17Z)
+- thermal-regression-neural-core: 158 ok, 0 falhas, 0 pulados (2026-12-23T19:18:19Z)
+- thermal-regression-neural: 32 ok, 0 falhas, 0 pulados (2026-12-23T19:18:22Z)
+- thermal-regression-instant-core: 153 ok, 0 falhas, 0 pulados (2026-12-23T19:18:25Z)
+- thermal-regression-instant: 24 ok, 0 falhas, 0 pulados (2026-12-23T19:18:28Z)
+- thermal-policy: 10 ok, 0 falhas, 0 pulados (2026-12-23T19:18:30Z)
+- thermal-homologation-tool: 39 ok, 0 falhas, 0 pulados (2026-12-23T19:18:33Z)
+- thermal-instrumented-api27: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:20:03Z)
+- thermal-instrumented-api36: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:20:05Z)
 
 ## Evidências
 
@@ -327,6 +324,18 @@ Pendências por componente:
 - `reports/tests/orchestration.txt` (testes orchestration)
 - `reports/tests/policy.txt` (static)
 - `reports/tests/policy.txt` (testes policy)
+- `reports/thermal/instrumented/api27/instrumentacao.txt` (testes thermal-instrumented-api27)
+- `reports/thermal/instrumented/api36/instrumentacao.txt` (testes thermal-instrumented-api36)
+- `reports/thermal/tests/android-unit.txt` (testes thermal-android-unit)
+- `reports/thermal/tests/core-unit.txt` (testes thermal-core-unit)
+- `reports/thermal/tests/regressao.txt` (testes thermal-homologation-tool)
+- `reports/thermal/tests/regressao.txt` (testes thermal-policy)
+- `reports/thermal/tests/regressao.txt` (testes thermal-regression-core)
+- `reports/thermal/tests/regressao.txt` (testes thermal-regression-engine)
+- `reports/thermal/tests/regressao.txt` (testes thermal-regression-instant)
+- `reports/thermal/tests/regressao.txt` (testes thermal-regression-instant-core)
+- `reports/thermal/tests/regressao.txt` (testes thermal-regression-neural)
+- `reports/thermal/tests/regressao.txt` (testes thermal-regression-neural-core)
 - `reports/vulnerabilities.json` (static)
 - `reports/vulnerabilities.json` (testes supply-chain)
 
