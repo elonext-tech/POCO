@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 169,
- "eventHash": "f79cc1f3220da14e299b32222d80bcd458d26bc848adddbc2b0d6b7210736efe",
- "updatedAt": "2026-12-23T17:30:48Z",
+ "seq": 170,
+ "eventHash": "3161efa502a1552a47ee0fe7cedf886be600fcc36b06f0c0b9d04a81bb15b6f0",
+ "updatedAt": "2026-12-23T17:33:11Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -13530,5 +13530,5 @@
   }
  ],
  "note": "Pilar 02: rodar 3 rodadas frias na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh) para encerrar o BUG-0001. Pilar 03: ampliar a linguagem pelos erros dos conjuntos 5 a 7 e medir uma vez em conjunto inédito (IR-002.4); medir o despacho de telas em aparelho (IR-024.3). Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. O proprietário decide sobre a licença do runtime QNN e os riscos residuais de docs/instant/SECURITY.md.",
- "checksum": "b5818b461146f0fe7081765c8faf72f5a9db48c54bcb7aaff5741f1b1350cf7d"
+ "checksum": "e7b4a28924279d99a411a1830e81d924a11a43c40a3d9e58e42af9761023957f"
 }

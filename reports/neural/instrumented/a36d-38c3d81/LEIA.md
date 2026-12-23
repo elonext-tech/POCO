@@ -18,3 +18,7 @@ A auditoria independente (`reports/neural/audit/bug-0001-3.md`) mostrou que, na 
 - Uma rodada de cada código, a do antigo primeiro. A carga do sistema pode ter ajudado a segunda. Nas APIs 27 e 30 o código corrigido passou em 3 de 3 rodadas com cache frio.
 - O Android 16 emulado reiniciava a cada 3 minutos, porque o vigia do próprio sistema vencia sem aceleração de hardware. Para ele ficar de pé foram usados 3 núcleos e `ro.hw_timeout_multiplier=20`, que alonga prazos do Android. Os prazos do Neural Engine não usam essa propriedade.
 - As tentativas anteriores a isso não chegaram a instalar o app (`nao-instalou/`). Não são resultado do Neural Engine, nem a favor nem contra. Entre elas está a imagem com página de 16 KB, que **não foi repetida** com o código corrigido.
+
+## Segunda rodada do código corrigido (`frio-2`, 17:28 a 17:33)
+
+APROVADO 6 modelos, mas a política ficou conservadora e só liberou `CPU_BASIC`: tudo rodou na CPU de referência e o LiteRT não foi tentado. Mostra que a alternativa por CPU funciona. **Não conta** para encerrar o BUG-0001, que segue com 1 rodada válida das 3 pedidas pela auditoria.
