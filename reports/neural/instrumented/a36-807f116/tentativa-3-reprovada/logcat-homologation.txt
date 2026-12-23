@@ -1,0 +1,37 @@
+--------- beginning of main
+12-23 13:30:12.008  5810  5879 I PocoNeural: open 1549311244977
+12-23 13:30:12.865  5810  5879 I tflite  : Initialized TensorFlow Lite runtime.
+12-23 13:30:13.009  5810  5879 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-23 13:30:13.052  5810  5879 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 13:30:13.299  5810  5879 I PocoNeural: opened 1549311244977
+12-23 13:30:15.708  5810  5858 W PocoNeuralSample: litert-xnnpack/digits-cnn-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.715  5810  5858 W PocoNeuralSample: referencia-kotlin/digits-cnn-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.717  5810  5861 W PocoNeuralSample: litert-builtin/digits-cnn-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.723  5810  5861 W PocoNeuralSample: referencia-basica/digits-cnn-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.725  5810  5861 W PocoNeuralSample: litert-xnnpack/digits-cnn-fp16: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.731  5810  5858 W PocoNeuralSample: referencia-kotlin/digits-cnn-fp16: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.732  5810  5860 W PocoNeuralSample: litert-builtin/digits-cnn-fp16: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.745  5810  5861 W PocoNeuralSample: referencia-basica/digits-cnn-fp16: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.756  5810  5861 W PocoNeuralSample: litert-xnnpack/digits-cnn-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.759  5810  5861 W PocoNeuralSample: referencia-kotlin/digits-cnn-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.762  5810  5861 W PocoNeuralSample: litert-builtin/digits-cnn-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.764  5810  5861 W PocoNeuralSample: referencia-basica/digits-cnn-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.767  5810  5861 W PocoNeuralSample: litert-xnnpack/digits-cnn-int4: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.768  5810  5861 W PocoNeuralSample: referencia-kotlin/digits-cnn-int4: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.776  5810  5861 W PocoNeuralSample: litert-builtin/digits-cnn-int4: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.782  5810  5861 W PocoNeuralSample: referencia-basica/digits-cnn-int4: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.784  5810  5861 W PocoNeuralSample: litert-xnnpack/digits-mlp-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.790  5810  5861 W PocoNeuralSample: referencia-kotlin/digits-mlp-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.791  5810  5861 W PocoNeuralSample: litert-builtin/digits-mlp-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.797  5810  5861 W PocoNeuralSample: referencia-basica/digits-mlp-fp32: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.799  5810  5861 W PocoNeuralSample: litert-xnnpack/digits-mlp-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.801  5810  5861 W PocoNeuralSample: referencia-kotlin/digits-mlp-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.811  5810  5861 W PocoNeuralSample: litert-builtin/digits-mlp-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:15.813  5810  5861 W PocoNeuralSample: referencia-basica/digits-mlp-int8: NE-COR-002: Limite de 1 operações simultâneas
+12-23 13:30:16.791  5810  5810 I PocoNeuralSample: ERRO digits-cnn-fp32 NeuralError(code=TIMEOUT, cause=acima de 613 ms, type=)
+12-23 13:30:16.793  5810  5810 I PocoNeuralSample: ERRO digits-cnn-fp16 NeuralError(code=ADMISSION_REFUSED, cause=Limite de 1 operações simultâneas, type=)
+12-23 13:30:16.794  5810  5810 I PocoNeuralSample: ERRO digits-cnn-int8 NeuralError(code=ADMISSION_REFUSED, cause=Limite de 1 operações simultâneas, type=)
+12-23 13:30:16.794  5810  5810 I PocoNeuralSample: ERRO digits-cnn-int4 NeuralError(code=ADMISSION_REFUSED, cause=Limite de 1 operações simultâneas, type=)
+12-23 13:30:16.794  5810  5810 I PocoNeuralSample: ERRO digits-mlp-fp32 NeuralError(code=ADMISSION_REFUSED, cause=Limite de 1 operações simultâneas, type=)
+12-23 13:30:16.794  5810  5810 I PocoNeuralSample: ERRO digits-mlp-int8 NeuralError(code=ADMISSION_REFUSED, cause=Limite de 1 operações simultâneas, type=)
+12-23 13:30:16.795  5810  5810 I PocoNeuralSample: REPROVADO 6

@@ -1,0 +1,5 @@
+boot 13:09:28
+carga 12.88 12.47 7.65 12/1238 3355 host 3.31 3.34 3.29 2/438 17874 13:18:24
+REPROVADO 6; modelos medidos: 5
+amostra saida 1 13:21:53
+FIM

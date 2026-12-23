@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 103,
- "eventHash": "cbef6c4670896c058657cebbd9302cb339aff26b814b3822e081e0d5cd1ce48a",
- "updatedAt": "2026-12-23T12:38:58Z",
+ "seq": 108,
+ "eventHash": "3e608b3419dcb83309bddeb5a29a7cbc67aa9041577e6f781dc02ed687669c2e",
+ "updatedAt": "2026-12-23T13:34:21Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -7944,10 +7944,10 @@
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": "reports/neural/instrumented/a27/instrumentation.txt",
-   "commit": "face1e5",
+   "evidence": "reports/neural/instrumented/a27-807f116/instrumentation.txt",
+   "commit": "807f116",
    "durationSeconds": null,
-   "at": "2026-12-23T11:13:48Z"
+   "at": "2026-12-23T13:34:16Z"
   },
   "neural-instrumented-api30": {
    "suite": "neural-instrumented-api30",
@@ -7972,24 +7972,24 @@
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": "reports/neural/instrumented/a36/instrumentation.txt",
-   "commit": "face1e5",
+   "evidence": "reports/neural/instrumented/a36-807f116/instrumentation.txt",
+   "commit": "807f116",
    "durationSeconds": null,
-   "at": "2026-12-23T11:13:49Z"
+   "at": "2026-12-23T13:34:17Z"
   },
   "neural-sample-r8": {
    "suite": "neural-sample-r8",
-   "command": "scripts/neural_sample.sh <serial> neural-sample-cpu-minified.apk reports/neural/instrumented/a36",
+   "command": "scripts/neural_sample.sh <serial> neural-sample-cpu-minified.apk reports/neural/instrumented/a36-807f116",
    "environment": "emulator",
    "passed": 6,
    "failed": 0,
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": "reports/neural/instrumented/a36/homologation.txt",
-   "commit": "16a2227",
+   "evidence": "reports/neural/instrumented/a36-807f116/logcat-homologation.txt",
+   "commit": "807f116",
    "durationSeconds": null,
-   "at": "2026-12-23T11:13:50Z"
+   "at": "2026-12-23T13:34:18Z"
   },
   "neural-docs": {
    "suite": "neural-docs",
@@ -8801,6 +8801,45 @@
    "commit": "8637655",
    "durationSeconds": null,
    "at": "2026-12-23T12:38:43Z"
+  },
+  {
+   "suite": "neural-instrumented-api27",
+   "command": "adb shell am instrument -w -r com.elonext.poco.neural.android.test/androidx.test.runner.AndroidJUnitRunner",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/instrumented/a27-807f116/instrumentation.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T13:34:16Z"
+  },
+  {
+   "suite": "neural-instrumented-api36",
+   "command": "adb shell am instrument -w -r com.elonext.poco.neural.android.test/androidx.test.runner.AndroidJUnitRunner",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/instrumented/a36-807f116/instrumentation.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T13:34:17Z"
+  },
+  {
+   "suite": "neural-sample-r8",
+   "command": "scripts/neural_sample.sh <serial> neural-sample-cpu-minified.apk reports/neural/instrumented/a36-807f116",
+   "environment": "emulator",
+   "passed": 6,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/instrumented/a36-807f116/logcat-homologation.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T13:34:18Z"
   }
  ],
  "issues": {
@@ -8825,6 +8864,18 @@
    "mandatory": true,
    "status": "OPEN",
    "openedAt": "2026-12-23T10:41:51Z",
+   "resolvedAt": null,
+   "resolution": null
+  },
+  "BUG-0001": {
+   "id": "BUG-0001",
+   "kind": "bug",
+   "title": "Com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT pode vencer o prazo do pedido e segurar a única vaga",
+   "pillar": "02",
+   "component": "NE-019",
+   "mandatory": true,
+   "status": "OPEN",
+   "openedAt": "2026-12-23T13:34:19Z",
    "resolvedAt": null,
    "resolution": null
   }
@@ -8882,6 +8933,6 @@
    "seq": 101
   }
  ],
- "note": "Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. Antes do gate do 02, repetir as suítes das APIs 27 e 36",
- "checksum": "5638ef607527aa90e547195865e3e7ea9036919ebc9fb46815e660c3e40b2cd4"
+ "note": "Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. O pilar 03 segue na branch claude/pilar-03-instant-response",
+ "checksum": "a5fc82983ef922cb7033816ffa9cd0cde0037897b384dbdbef2c4268c56ddbe1"
 }
