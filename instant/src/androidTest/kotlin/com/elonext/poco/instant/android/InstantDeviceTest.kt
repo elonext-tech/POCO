@@ -166,7 +166,7 @@ class InstantDeviceTest {
             "Abre o Zap" to "app.open", "Abre FF" to "app.open", "Abre a câmera" to "panel.camera", "Abre configurações" to "panel.settings",
             "Liga a lanterna" to "light.on", "Desliga a lanterna" to "light.off", "Coloca o volume em 30%" to "volume.set",
             "Aumenta o volume" to "volume.up", "Baixa o volume" to "volume.down", "Pausa a música" to "media.pause", "Próxima música" to "media.next",
-            "Que horas são?" to "util.time", "Qual é a data de hoje?" to "util.date", "Calcula 25 vezes 12" to "util.calc", "Quanto é 15% de 200?" to "util.calc",
+            "Que horas são?" to "util.time", "Qual é a data de hoje?" to "util.date", "Calcula 25 vezes 12" to "util.calc", "Quanto é 15% de 200?" to "util.calc", "raiz de 2,25" to "util.calc",
             "quantos metros tem 3 km" to "util.convert", "quantos dias faltam para 25 de dezembro" to "util.days_until",
             "Coloca um temporizador de cinco minutos" to "timer.set", "Me acorda às sete" to "alarm.set", "procura gols no youtube" to "link.youtube_search",
             "Abre um aplicativo inexistente" to "app.open", "Cancela o comando anterior" to "control.cancel", "qual a minha senha" to "system.password",

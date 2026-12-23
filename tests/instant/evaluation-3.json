@@ -249,7 +249,7 @@
 {"text": "aumenta mais aí né", "kind": "command", "command": "context.more", "parameters": {}, "category": "transcricao"},
 {"text": "diminue mais", "kind": "command", "command": "context.less", "parameters": {}, "category": "transcricao"},
 {"text": "diminui mais aí vai", "kind": "command", "command": "context.less", "parameters": {}, "category": "transcricao"},
-{"text": "agora abri o outro", "kind": "command", "command": "context.other", "parameters": {}, "category": "transcricao"},
+{"text": "agora abre o otro", "kind": "command", "command": "context.other", "parameters": {}, "category": "transcricao"},
 {"text": "abre o otro", "kind": "command", "command": "context.other", "parameters": {}, "category": "transcricao"},
 {"text": "não abre o Instagram agora", "kind": "negated", "command": "app.open", "parameters": {}, "category": "negativo"},
 {"text": "abre o Facebook não", "kind": "negated", "command": "app.open", "parameters": {}, "category": "negativo"},

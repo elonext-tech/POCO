@@ -16,7 +16,7 @@ CONTRACT = HERE.parents[1] / "instant-core" / "COMMANDS.md"
 # Congelado: só muda com justificativa registrada no README.
 SHA256 = "1978fcf724c34d24274a45f649a1127f61696b2ddb3375d4bd66301d5d95d134"
 SECOND_SHA256 = "8b7aff3ad81a5a1ed05bda9ce4625ab5b0f0631e7dc90196a4147e46adcfea2e"
-THIRD_SHA256 = "68502e8f7a87f12e1474cd1deffd3b8a76c451d2bfe0edbf8091fbd63d73f01c"
+THIRD_SHA256 = "b507d747a56cdea9fe9e5794e280a21f1191ace9d23f207c039c86cf92f3c576"
 
 MINIMUMS = {"obrigatorio": 23, "variacao": 230, "transcricao": 60, "negativo": 60, "sensivel": 45, "ambiguo": 20}
 SECOND_MINIMUMS = {"variacao": 200, "transcricao": 60, "negativo": 60, "sensivel": 50, "ambiguo": 25}

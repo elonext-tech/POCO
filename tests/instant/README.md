@@ -73,6 +73,8 @@ Contestações: nenhuma.
 - Destinatário ou busca com mais de uma forma aceitável não traz `to` nem `query`.
 - Vale a mesma regra: depois da primeira medição o arquivo não muda, e a contestação entra abaixo.
 
+Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da primeira medição: 461 casos lidos, 1 alterado. Em `transcricao`, "agora abri o outro" virou "agora abre o otro", com o mesmo rótulo (`context.other`), porque "abri" também se lê como passado.
+
 Contestações: nenhuma.
 
 `python3 -m unittest discover -s tests/instant` confere a integridade dos três conjuntos, não a precisão do interpretador.
