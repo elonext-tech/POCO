@@ -37,6 +37,7 @@ class SecureModelStoreTest {
     private fun sign(b: ByteArray, key: java.security.PrivateKey = keys.private) = Signature.getInstance("SHA256withECDSA").run { initSign(key); update(b); sign() }
     private fun install(version: String, vararg m: ModelManifest) = bytes(version, *m).let { store.installCatalog(it, sign(it)) }
     private fun code(block: () -> Unit) = assertThrows(NeuralException::class.java) { block() }.error.code
+    private fun stored(m: ModelManifest) = File(directory, "${m.sha256}.tflite")
     private fun put(id: String = "digits", b: ByteArray = body, r: ByteArray = refs) = store.installModel(id, b.inputStream(), r.inputStream())
 
     @Test fun `instala, le de fora do APK e confere a cada leitura`() {
@@ -44,12 +45,12 @@ class SecureModelStoreTest {
         assertTrue(store.manifests().isEmpty())
         val m = put()
         assertEquals(listOf(m), store.manifests()); assertEquals(body.size, store.model(m).remaining()); assertTrue(store.model(m).isDirect && store.model(m).isReadOnly)
-        assertEquals(setOf("catalog.signed", "digits.ref", "digits.tflite"), directory.list()!!.toSet())
-        File(directory, m.file).writeBytes(body.clone().also { it[500] = 0 })
+        assertEquals(setOf("catalog.signed", "catalog.floor", "${m.sha256}.tflite", "${m.referencesSha256}.ref"), directory.list()!!.toSet())
+        stored(m).writeBytes(body.clone().also { it[500] = 0 })
         assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { store.model(m) })
-        File(directory, m.file).writeBytes(body.copyOf(999)); assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { store.model(m) })
-        File(directory, m.file).writeBytes(body + 1); assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { store.model(m) })
-        File(directory, m.file).delete(); assertEquals(NeuralErrorCode.MODEL_NOT_FOUND, code { store.model(m) })
+        stored(m).writeBytes(body.copyOf(999)); assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { store.model(m) })
+        stored(m).writeBytes(body + 1); assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { store.model(m) })
+        stored(m).delete(); assertEquals(NeuralErrorCode.MODEL_NOT_FOUND, code { store.model(m) })
     }
 
     @Test fun `conteudo recusado nao deixa resto nem substitui o anterior`() {
@@ -74,12 +75,13 @@ class SecureModelStoreTest {
     }
 
     @Test fun `versao anterior ou repetida e recusada e a nova remove o que saiu do catalogo`() {
-        install("1.2", entry(version = "2.0"), entry("old")); put(); put("old")
+        val other = body.clone().also { it[7] = 99 }; val old = entry("old") { it.copy(sha256 = sha(other)) }
+        install("1.2", entry(version = "2.0"), old); put(); put("old", other); assertTrue(stored(old).exists())
         for (v in listOf("1.2", "1.1", "1")) assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { install(v, entry(version = "2.0")) })
         assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { install("1.3", entry(version = "1.9")) })
         install("1.10", entry(version = "2.0"))
         assertEquals(listOf("digits"), store.manifests().map { it.id })
-        assertTrue(!File(directory, "old.tflite").exists())
+        assertTrue(!stored(old).exists())
         store.remove("digits"); assertTrue(store.manifests().isEmpty())
     }
 
@@ -98,7 +100,7 @@ class SecureModelStoreTest {
     @Test fun `link simbolico para fora do diretorio e recusado`() {
         install("1.0", entry()); val m = put()
         val outside = folder.newFile("fora.tflite").apply { writeBytes(body) }
-        File(directory, m.file).delete(); Files.createSymbolicLink(File(directory, m.file).toPath(), outside.toPath())
+        stored(m).delete(); Files.createSymbolicLink(stored(m).toPath(), outside.toPath())
         assertEquals(NeuralErrorCode.MODEL_UNTRUSTED, code { store.model(m) })
     }
 

@@ -93,14 +93,23 @@ public class BackendRegistry(
     public fun facts(manifest: ModelManifest, graph: ModelGraph?): List<EngineFacts> {
         val all = synchronized(lock) { entries.values.toList() }
         return all.map { e ->
-            val availability = availability(e.backend)
+            var availability = availability(e.backend)
+            val unsupported = if (graph == null || !availability.available) emptySet() else try {
+                e.backend.unsupported(graph)
+            } catch (x: Exception) {
+                availability = broken(x)
+                emptySet()
+            } catch (x: LinkageError) {
+                availability = broken(x)
+                emptySet()
+            }
             synchronized(lock) {
                 val calibration = calibrations[e.backend.name to manifest.sha256]
                 EngineFacts(
                     engine = e.backend.name,
                     backend = e.backend.backend,
                     unavailable = if (availability.available) null else availability.reason,
-                    unsupported = if (graph != null && availability.available) e.backend.unsupported(graph) else emptySet(),
+                    unsupported = unsupported,
                     suspended = e.breaker.state.let { it == CircuitBreaker.State.OPEN || it == CircuitBreaker.State.DISABLED },
                     accepted = calibration?.precision?.accepted,
                     medianNs = e.latencies[manifest.sha256]?.takeIf { it.size >= MIN_LATENCIES }?.sorted()?.let { it[it.size / 2] } ?: calibration?.medianNs,
@@ -109,6 +118,8 @@ public class BackendRegistry(
             }
         }
     }
+
+    private fun broken(e: Throwable) = Availability(false, "consulta de operadores falhou: ${e.javaClass.simpleName}")
 
     private fun availability(backend: InferenceBackend) = try {
         backend.availability()
@@ -121,7 +132,12 @@ public class BackendRegistry(
     public fun calibration(engine: String, sha256: String): Calibration? = synchronized(lock) { calibrations[engine to sha256] }
 
     public fun record(calibration: Calibration) {
-        val all = synchronized(lock) { calibrations[calibration.engine to calibration.modelSha256] = calibration; calibrations.values.toList() }
+        val all = synchronized(lock) {
+            calibrations[calibration.engine to calibration.modelSha256] = calibration
+            // Uma comprovação nova, pedida pelo usuário, encerra a suspensão por falhas antigas.
+            if (calibration.precision.accepted) entries[calibration.engine]?.breaker?.reset()
+            calibrations.values.toList()
+        }
         // Perder a gravação custa apenas repetir a validação.
         runCatching { store.save(all) }
     }
@@ -140,7 +156,7 @@ public class BackendRegistry(
         val e = entries.getValue(engine)
         if (countsForBreaker) e.breaker.failure() else e.breaker.release()
         e.failures++
-        e.recent += error
+        e.recent += error.withoutText()
         if (e.recent.size > MAX_RECENT) e.recent.removeFirst()
     }
 
@@ -174,3 +190,8 @@ public class BackendRegistry(
 }
 
 internal fun neuralError(code: NeuralErrorCode, t: Throwable) = NeuralError(code, "${t.javaClass.simpleName}: ${t.message.orEmpty()}".take(200))
+
+private val FAILURE_CLASS = Regex("^[A-Za-z0-9_$]+(Exception|Error)(?=:|$)")
+
+/** Para o que fica guardado: mensagens de exceção e nomes vindos do chamador podem conter dados dele. Resta o tipo da falha. */
+internal fun NeuralError.withoutText() = NeuralError(code, FAILURE_CLASS.find(cause)?.value.orEmpty())

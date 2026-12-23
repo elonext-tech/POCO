@@ -16,7 +16,10 @@ import com.elonext.poco.neural.backend.BackendRegistry
 import com.elonext.poco.neural.backend.Calibration
 import com.elonext.poco.neural.backend.CalibrationStore
 import com.elonext.poco.neural.backend.neuralError
+import com.elonext.poco.neural.backend.withoutText
 import com.elonext.poco.neural.benchmark.MemoryProbe
+import com.elonext.poco.neural.benchmark.NeuralBenchmark
+import com.elonext.poco.neural.benchmark.NeuralMeasurement
 import com.elonext.poco.neural.benchmark.ProcMemoryProbe
 import com.elonext.poco.neural.benchmark.directTensor
 import com.elonext.poco.neural.budget.BudgetControls
@@ -53,10 +56,12 @@ import com.elonext.poco.neural.session.SessionManager
 import com.elonext.poco.neural.store.ModelLoader
 import com.elonext.poco.neural.store.ModelRepository
 import com.elonext.poco.neural.tensor.TensorManager
-import com.elonext.poco.neural.tensor.checkTensors
 import com.elonext.poco.neural.tensor.toFloats
 import com.elonext.poco.neural.tensor.writeFloats
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -117,10 +122,10 @@ public class NeuralEngine(
         if (backends.any { it.backend == Backend.CPU_BASIC }) backends else backends + ReferenceCpuBackend(), environment, clock, calibrations,
     )
     public val tensors: TensorManager = TensorManager(config.pooledTensorBytes)
-    private val loader = ModelLoader(models)
-    private val sessions = SessionManager({ budget().memoryMb }, config.sessionIdleMs, clock, loader::forget)
+    private val loader = ModelLoader(models, clock)
+    private val sessions = SessionManager({ budget().memoryMb }, config.sessionIdleMs, clock, loader::keep, loader::forget)
     private val scheduler = InferenceScheduler(
-        config.maxConcurrency, config.queueCapacity, { budget().concurrency }, config.cancelGraceMs, idle = sessions::releaseIdle,
+        config.maxConcurrency, config.queueCapacity, { budget().concurrency }, config.cancelGraceMs, idle = ::releaseIdle,
     )
     private val log = ExecutionLog(config.historySize)
     private val _state = MutableStateFlow(NeuralState.READY)
@@ -129,6 +134,12 @@ public class NeuralEngine(
 
     public fun budget(): NeuralBudget =
         ResourceBudget.derive(platform.host.policy.value, platform.hardware(), platform.state(), platform.memory(), config.controls)
+
+    private fun releaseIdle(): Long? {
+        val session = sessions.releaseIdle()
+        val model = loader.forgetIdle(sessions.modelIds, config.sessionIdleMs)
+        return if (session == null) model else minOf(session, model ?: session)
+    }
 
     public fun models(): List<ModelManifest> = loader.manifests()
 
@@ -143,6 +154,55 @@ public class NeuralEngine(
         )
     }
 
+    /** Uma vaga do POCO Engine. Só é devolvida quando o pedido a largou e o trabalho feito nela parou de fato. */
+    private class Seat(private val ticket: Admission.Granted, val heavy: Boolean) {
+        private var owned = true
+        private var jobs = 0
+
+        val working: Boolean @Synchronized get() = jobs > 0
+
+        /** Largada antes de o trabalho começar, a vaga já não cobre ninguém: o trabalho não roda. */
+        fun <T> work(block: () -> T): T {
+            synchronized(this) { if (!owned) throw CancellationException("vaga devolvida"); jobs++ }
+            try { return block() } finally { change { jobs-- } }
+        }
+
+        fun leave() = change { owned = false }
+
+        private fun change(step: () -> Unit) {
+            val over = synchronized(this) { step(); !owned && jobs == 0 }
+            // Fechar a vaga duas vezes é inofensivo.
+            if (over) ticket.close()
+        }
+    }
+
+    /** A vaga vigente de um pedido, trocada quando o próximo motor exige outro tipo ou o anterior não largou a sua. */
+    private inner class Seats(private val manifest: ModelManifest, private val priority: WorkPriority, private val deadline: Long) {
+        private var seat: Seat? = null
+        val current: Seat get() = checkNotNull(seat)
+
+        /** Devolve o motivo da recusa, ou null quando há vaga. */
+        suspend fun take(heavy: Boolean): String? {
+            var stuck: Seat? = null
+            seat?.let {
+                if (!it.working && (it.heavy || !heavy)) return null
+                if (it.working) stuck = it
+                leave()
+            }
+            while (true) {
+                // Lido antes da tentativa: se parou, a vaga já voltou e a recusa é definitiva.
+                val waiting = stuck?.working == true && clock.monotonicNs() < deadline
+                when (val admission = admit(manifest, priority, heavy)) {
+                    is Admission.Granted -> { seat = Seat(admission, heavy); return null }
+                    is Admission.Refused -> if (!waiting) return admission.reason
+                }
+                delay(STOP_POLL_MS)
+            }
+        }
+
+        fun leave() { seat?.leave(); seat = null }
+    }
+
     private class Produced(val outputs: List<Tensor>, val placement: Placement, val ns: Long, val reused: Boolean)
 
     public suspend fun run(request: InferenceRequest): NeuralResult {
@@ -150,20 +210,25 @@ public class NeuralEngine(
         val result = try {
             if (state.value == NeuralState.CLOSED) throw NeuralException(NeuralErrorCode.ENGINE_CLOSED, "")
             val budget = budget()
-            val (manifest, why) = choose(request, budget)
+            // O catálogo pode estar em disco e exigir conferência de assinatura; quem chama pode ser a thread principal.
+            val (manifest, why) = withContext(Dispatchers.IO) { choose(request, budget) }
             execute(request, budget, Execution(manifest, why).also { execution = it })
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             NeuralResult.Failure(classify(e), execution?.report())
+        } catch (e: LinkageError) {
+            NeuralResult.Failure(classify(e), execution?.report())
         } catch (e: OutOfMemoryError) {
             trim()
             NeuralResult.Failure(neuralError(NeuralErrorCode.MEMORY_EXHAUSTED, e), execution?.report())
         }
-        log.add(when (result) {
-            is NeuralResult.Success -> ExecutionRecord(clock.wallMs(), result.report, null)
-            is NeuralResult.Failure -> ExecutionRecord(clock.wallMs(), result.report, result.error)
-        })
+        val (report, error) = when (result) {
+            is NeuralResult.Success -> result.report to null
+            is NeuralResult.Failure -> result.report to result.error
+        }
+        // O histórico guarda códigos e tipos de falha, nunca o texto delas.
+        log.add(ExecutionRecord(clock.wallMs(), report?.let { r -> r.copy(attempts = r.attempts.map { it.copy(error = it.error?.withoutText()) }) }, error?.withoutText()))
         return result
     }
 
@@ -183,37 +248,41 @@ public class NeuralEngine(
         val manifest = execution.manifest
         var budget = granted
         val accelerated = Router.order(registry.facts(manifest, null), budget, platform.state()).order.firstOrNull()?.backend?.accelerator == true
-        var admission = admit(manifest, request.priority, heavy = accelerated)
-        if (accelerated && admission is Admission.Refused) {
-            // Sem vaga para trabalho custoso ainda pode haver para a CPU.
-            budget = budget.copy(backends = budget.backends.filter { !it.accelerator })
-            admission = admit(manifest, request.priority, heavy = false)
-        }
-        val ticket = when (admission) {
-            is Admission.Refused -> throw NeuralException(NeuralErrorCode.ADMISSION_REFUSED, admission.reason)
-            is Admission.Granted -> admission
-        }
+        val deadline = execution.startNs + minOf(request.timeoutMs ?: budget.timeoutMs, budget.timeoutMs) * 1_000_000
+        val seats = Seats(manifest, request.priority, deadline)
         try {
-            val deadline = execution.startNs + minOf(request.timeoutMs ?: budget.timeoutMs, budget.timeoutMs) * 1_000_000
-            val model = load(manifest, request.priority, deadline)
+            var refused = seats.take(heavy = accelerated)
+            if (accelerated && refused != null) {
+                // Sem vaga para trabalho custoso ainda pode haver para a CPU.
+                budget = budget.copy(backends = budget.backends.filter { !it.accelerator })
+                refused = seats.take(heavy = false)
+            }
+            if (refused != null) throw NeuralException(NeuralErrorCode.ADMISSION_REFUSED, refused)
+            val model = load(manifest, request.priority, deadline, seats.current)
             // Pela tarefa, quem chama não sabe qual variante será usada: fala em FLOAT32 e o engine converte.
             val converts = request.task != null && request.inputs.any { it.spec.type == ElementType.FLOAT32 } &&
                 request.inputs.map { it.spec.type } != model.graph.inputSpecs.map { it.type }
-            val inputs = if (converts) fromFloats(model.graph.inputSpecs, request.inputs) else request.inputs
-            tensors.check(model.graph.inputSpecs, inputs)
+            tensors.check(if (converts) model.graph.inputSpecs.map(::floatSpec) else model.graph.inputSpecs, request.inputs)
             val route = Router.order(registry.facts(manifest, model.graph), budget, platform.state())
             execution.skipped = route.rejected.map { Attempt(it.backend, it.engine, NeuralError(it.code, it.reason)) }
-            return attempts(request, inputs, converts, budget, execution, model, route, deadline)
+            return attempts(request, converts, budget, execution, model, route, deadline, seats)
         } finally {
-            ticket.close()
+            seats.leave()
         }
     }
 
     private suspend fun attempts(
-        request: InferenceRequest, inputs: List<Tensor>, converts: Boolean, budget: NeuralBudget, execution: Execution, model: LoadedModel, route: Route, deadline: Long,
+        request: InferenceRequest, converts: Boolean, budget: NeuralBudget, execution: Execution, model: LoadedModel, route: Route, deadline: Long, seats: Seats,
     ): NeuralResult {
         var last: NeuralError? = null
         for ((index, facts) in route.order.withIndex()) {
+            val refused = seats.take(facts.backend.accelerator)
+            if (refused != null) {
+                val error = NeuralError(NeuralErrorCode.ADMISSION_REFUSED, refused)
+                execution.attempts += Attempt(facts.backend, facts.engine, error)
+                last = last ?: error
+                continue
+            }
             val leftMs = (deadline - clock.monotonicNs()) / 1_000_000
             if (leftMs <= 0) { last = NeuralError(NeuralErrorCode.TIMEOUT, "prazo do pedido esgotado"); break }
             val basic = facts.backend == Backend.CPU_BASIC
@@ -225,11 +294,12 @@ public class NeuralEngine(
             // Um motor travado não pode consumir o prazo inteiro enquanto houver outro para tentar.
             val limit = if (index < route.order.lastIndex) (leftMs / 2).coerceAtLeast(1) else leftMs
             var started = false
+            val seat = seats.current
             val error = try {
-                val made = scheduler.submit(request.priority, limit) { token -> started = true; infer(facts, model, inputs, budget.threads, token) }
+                val made = scheduler.submit(request.priority, limit) { token -> seat.work { started = true; infer(facts, model, request.inputs, converts, budget.threads, token) } }
                 registry.success(facts.engine, model.manifest, model.graph.operatorCodes, made.ns)
                 execution.attempts += Attempt(facts.backend, facts.engine, null)
-                return NeuralResult.Success(if (converts) made.outputs.map(::asFloats) else made.outputs, execution.report(made.placement, made.ns, made.reused))
+                return NeuralResult.Success(made.outputs, execution.report(made.placement, made.ns, made.reused))
             } catch (e: CancellationException) {
                 breaker.release()
                 throw e
@@ -251,35 +321,44 @@ public class NeuralEngine(
     }
 
     /** Roda em uma thread do agendador, com a sessão reservada para este pedido. */
-    private fun infer(facts: EngineFacts, model: LoadedModel, inputs: List<Tensor>, threads: Int, token: CancelToken): Produced {
+    private fun infer(facts: EngineFacts, model: LoadedModel, given: List<Tensor>, converts: Boolean, threads: Int, token: CancelToken): Produced {
         val lease = sessions.acquire(model, registry.backend(facts.engine), SessionOptions(threads), token)
         var healthy = false
+        // Emprestados só nesta thread: um trabalho preso nunca devolve à reserva um buffer que ainda usa.
+        val borrowed = mutableListOf<Tensor>()
+        fun borrow(spec: TensorSpec) = tensors.acquire(spec).also { borrowed += it }
         try {
-            token.onCancel { lease.session.cancel() }
+            token.onCancel(lease::cancel)
             if (facts.backend != Backend.CPU_BASIC && registry.calibration(facts.engine, model.manifest.sha256) == null) {
-                val precision = PrecisionValidator.evaluate(model, lease.session, config.firstUseCases)
+                val precision = PrecisionValidator.evaluate(model, lease.session, config.firstUseCases, token::throwIfCancelled)
                 registry.record(Calibration(facts.engine, model.manifest.id, model.manifest.sha256, environment, precision))
                 if (!precision.accepted) throw NeuralException(NeuralErrorCode.PRECISION_REJECTED, precision.reason)
             }
             token.throwIfCancelled()
-            val outputs = model.graph.outputSpecs.map(::directTensor)
+            val inputs = if (!converts) given else model.graph.inputSpecs.mapIndexed { i, spec ->
+                if (spec.type == ElementType.FLOAT32) given[i] else borrow(spec).apply { writeFloats(given[i].toFloats()) }
+            }
+            val outputs = model.graph.outputSpecs.map { if (converts && it.type != ElementType.FLOAT32) borrow(it) else directTensor(it) }
             val start = clock.monotonicNs()
             lease.session.run(inputs, outputs)
             val ns = clock.monotonicNs() - start
             token.throwIfCancelled()
+            val results = if (converts) outputs.map(::asFloats) else outputs
             healthy = true
-            return Produced(outputs, lease.session.placement, ns, lease.reused)
+            return Produced(results, lease.session.placement, ns, lease.reused)
         } finally {
+            borrowed.forEach(tensors::release)
             token.onCancel(null)
-            lease.release(healthy)
+            // Um cancelamento já pedido pode ainda chegar à sessão; ela não volta para outro pedido.
+            lease.release(healthy && !token.cancelled)
         }
     }
 
-    private suspend fun load(manifest: ModelManifest, priority: WorkPriority, deadline: Long): LoadedModel {
+    private suspend fun load(manifest: ModelManifest, priority: WorkPriority, deadline: Long, seat: Seat): LoadedModel {
         loader.cached(manifest)?.let { return it }
         val leftMs = (deadline - clock.monotonicNs()) / 1_000_000
         if (leftMs <= 0) throw NeuralException(NeuralErrorCode.TIMEOUT, "prazo do pedido esgotado")
-        return scheduler.submit(priority, leftMs) { loader.load(manifest) }
+        return scheduler.submit(priority, leftMs) { seat.work { loader.load(manifest) } }
     }
 
     private fun admit(manifest: ModelManifest, priority: WorkPriority, heavy: Boolean) =
@@ -291,44 +370,77 @@ public class NeuralEngine(
      */
     public suspend fun calibrate(modelId: String): List<Calibration> {
         if (state.value == NeuralState.CLOSED) return emptyList()
-        val manifest = loader.manifests().firstOrNull { it.id == modelId } ?: return emptyList()
+        val manifest = find(modelId) ?: return emptyList()
         val budget = budget()
         val done = mutableListOf<Calibration>()
-        val ticket = admit(manifest, WorkPriority.USER_VISIBLE, heavy = budget.backends.any { it.accelerator }) as? Admission.Granted ?: return emptyList()
+        val seats = Seats(manifest, WorkPriority.USER_VISIBLE, clock.monotonicNs() + budget.timeoutMs * 1_000_000)
         try {
+            if (seats.take(heavy = budget.backends.any { it.accelerator }) != null) return emptyList()
             val model = try {
-                load(manifest, WorkPriority.USER_VISIBLE, clock.monotonicNs() + budget.timeoutMs * 1_000_000)
+                load(manifest, WorkPriority.USER_VISIBLE, clock.monotonicNs() + budget.timeoutMs * 1_000_000, seats.current)
             } catch (e: NeuralException) {
                 return emptyList()
             }
             for (facts in registry.facts(manifest, model.graph)) {
                 if (facts.unavailable != null || facts.unsupported.isNotEmpty()) continue
                 if (facts.backend != Backend.CPU_BASIC && facts.backend !in budget.backends) continue
+                // Um motor que não parou no prazo mantém a vaga dele; o próximo precisa de outra.
+                if (seats.take(facts.backend.accelerator) != null) continue
+                val seat = seats.current
                 val calibration = try {
-                    scheduler.submit(WorkPriority.USER_VISIBLE, budget.timeoutMs) { token -> calibrate(facts, model, budget.threads, token) }
+                    scheduler.submit(WorkPriority.USER_VISIBLE, budget.timeoutMs) { token -> seat.work { calibrate(facts, model, budget.threads, token) } }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Throwable) {
                     val error = classify(e)
                     registry.failure(facts.engine, error, countsForBreaker = false)
-                    if (error.code in REQUEST_FAULTS) continue
-                    Calibration(facts.engine, manifest.id, manifest.sha256, environment, PrecisionValidator.failed("${error.code.code}: ${error.cause}"))
+                    // Prazo, fila, memória e encerramento não dizem nada sobre a precisão; a referência só é reprovada por medição.
+                    if (error.code !in ENGINE_DEFECTS || facts.backend == Backend.CPU_BASIC) continue
+                    val cause = error.withoutText().cause
+                    Calibration(facts.engine, manifest.id, manifest.sha256, environment, PrecisionValidator.failed("${error.code.code} $cause".trim()))
                 }
                 registry.record(calibration)
                 done += calibration
             }
         } finally {
-            ticket.close()
+            seats.leave()
         }
         return done
+    }
+
+    private suspend fun find(modelId: String) = withContext(Dispatchers.IO) { loader.manifests().firstOrNull { it.id == modelId } }
+
+    /**
+     * Mede um motor sob a admissão do POCO Engine e guarda o consumo, quando o aparelho o informa. Lança [NeuralException]
+     * se não puder medir. Como [calibrate], pode tocar em drivers.
+     */
+    public suspend fun measure(modelId: String, engine: String, benchmark: NeuralBenchmark): NeuralMeasurement {
+        if (state.value == NeuralState.CLOSED) throw NeuralException(NeuralErrorCode.ENGINE_CLOSED, "")
+        val manifest = find(modelId) ?: throw NeuralException(NeuralErrorCode.MODEL_NOT_FOUND, "")
+        val budget = budget()
+        val deadline = clock.monotonicNs() + benchmark.limitMs * 1_000_000
+        val seats = Seats(manifest, WorkPriority.USER_VISIBLE, deadline)
+        try {
+            val backend = registry.backend(engine)
+            seats.take(backend.backend.accelerator)?.let { throw NeuralException(NeuralErrorCode.ADMISSION_REFUSED, it) }
+            val seat = seats.current
+            val model = load(manifest, WorkPriority.USER_VISIBLE, deadline, seat)
+            val result = scheduler.submit(WorkPriority.USER_VISIBLE, benchmark.limitMs) { token ->
+                seat.work { benchmark.measure(model, backend, SessionOptions(budget.threads), token::throwIfCancelled) }
+            }
+            result.energyMwhPer1000?.let { registry.recordEnergy(engine, it) }
+            return result
+        } finally {
+            seats.leave()
+        }
     }
 
     private fun calibrate(facts: EngineFacts, model: LoadedModel, threads: Int, token: CancelToken): Calibration {
         val lease = sessions.acquire(model, registry.backend(facts.engine), SessionOptions(threads), token)
         var healthy = false
         try {
-            token.onCancel { lease.session.cancel() }
-            val precision = PrecisionValidator.evaluate(model, lease.session)
+            token.onCancel(lease::cancel)
+            val precision = PrecisionValidator.evaluate(model, lease.session, beforeCase = token::throwIfCancelled)
             var median: Long? = null
             if (precision.accepted) {
                 val inputs = model.graph.inputSpecs.mapIndexed { i, spec -> Tensor(spec, model.references.first().inputs[i]) }
@@ -340,17 +452,20 @@ public class NeuralEngine(
             return Calibration(facts.engine, model.manifest.id, model.manifest.sha256, environment, precision, median)
         } finally {
             token.onCancel(null)
-            lease.release(healthy)
+            lease.release(healthy && !token.cancelled)
         }
     }
 
     /** Descarrega o modelo; uma execução em curso termina normalmente. */
-    public fun unload(modelId: String): Unit = sessions.unload(modelId)
+    public fun unload(modelId: String) {
+        sessions.unload(modelId)
+        if (modelId !in sessions.modelIds) loader.forget(modelId)
+    }
 
-    /** Pressão de memória: devolve sessões ociosas e buffers reservados. */
-    public fun trim() { sessions.trim(); tensors.trim() }
+    /** Pressão de memória: devolve sessões ociosas, modelos sem sessão e buffers reservados. */
+    public fun trim() { sessions.trim(); loader.forgetIdle(sessions.modelIds, 0); tensors.trim() }
 
-    /** Avisa que a política do POCO Engine mudou; os limites novos valem para os próximos trabalhos. */
+    /** Avisa que a política do POCO Engine mudou: os limites novos valem para os próximos trabalhos e as sessões ociosas que não cabem mais são fechadas. */
     public fun refresh(): Unit = scheduler.refresh()
 
     public fun diagnostics(): NeuralDiagnosticReport = log.read { recent, counts, effective ->
@@ -358,7 +473,7 @@ public class NeuralEngine(
             engineVersion = NeuralInfo.VERSION, environment = environment, hardware = platform.hardware(), budget = budget(),
             backends = registry.status(), scheduler = scheduler.stats, sessions = sessions.stats,
             models = runCatching { loader.manifests().associate { it.id to it.version } }.getOrDefault(emptyMap()), loadedModels = loader.loadedIds,
-            executions = counts[0], failures = counts[1], recoveries = counts[2], effective = effective, unproven = counts[3],
+            executions = counts[0], failures = counts[1], recoveries = counts[2], effective = effective, unproven = counts[3], hybrid = counts[4],
             residentMemoryKb = memoryProbe.residentKb(), recent = recent,
         )
     }
@@ -370,22 +485,21 @@ public class NeuralEngine(
         _state.value = NeuralState.CLOSED
         scheduler.close()
         sessions.close()
+        loader.forgetIdle(emptySet(), 0)
         tensors.trim()
     }
 
     private companion object {
         val ENGINE_FAULTS = setOf(NeuralErrorCode.BACKEND_FAILED, NeuralErrorCode.TIMEOUT, NeuralErrorCode.MEMORY_EXHAUSTED, NeuralErrorCode.BACKEND_UNAVAILABLE)
         val REQUEST_FAULTS = setOf(NeuralErrorCode.QUEUE_FULL, NeuralErrorCode.ENGINE_CLOSED, NeuralErrorCode.MODEL_OVER_BUDGET, NeuralErrorCode.INPUT_INVALID)
+        val ENGINE_DEFECTS = setOf(NeuralErrorCode.BACKEND_FAILED, NeuralErrorCode.BACKEND_UNAVAILABLE, NeuralErrorCode.OPERATOR_UNSUPPORTED)
+        const val STOP_POLL_MS = 5L
         val CALIBRATION = MeasurementContext(MeasurementEnvironment.UNKNOWN, "", "", NeuralInfo.VERSION)
 
-        fun fromFloats(specs: List<TensorSpec>, given: List<Tensor>): List<Tensor> {
-            // Contagem e dimensões são conferidas antes de converter; o tipo é justamente o que muda.
-            checkTensors(specs.map { it.copy(type = ElementType.FLOAT32, quantization = null) }, given)
-            return specs.mapIndexed { i, spec -> if (spec.type == ElementType.FLOAT32) given[i] else directTensor(spec).apply { writeFloats(given[i].toFloats()) } }
-        }
+        fun floatSpec(spec: TensorSpec) = spec.copy(type = ElementType.FLOAT32, quantization = null)
 
         fun asFloats(tensor: Tensor): Tensor = if (tensor.spec.type == ElementType.FLOAT32) tensor
-        else directTensor(tensor.spec.copy(type = ElementType.FLOAT32, quantization = null)).apply { writeFloats(tensor.toFloats()) }
+        else directTensor(floatSpec(tensor.spec)).apply { writeFloats(tensor.toFloats()) }
 
         fun classify(e: Throwable): NeuralError = when (e) {
             is NeuralException -> e.error

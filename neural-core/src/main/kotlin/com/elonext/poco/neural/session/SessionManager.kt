@@ -23,6 +23,8 @@ public class SessionManager(
     private val memoryLimitMb: () -> Int,
     private val idleMs: Long = 30_000,
     private val clock: EngineClock = EngineClock.System,
+    /** Chamado, fora das travas, quando uma sessão nova abre: enquanto ela existir, o modelo está em memória. */
+    private val onOpened: (LoadedModel) -> Unit = {},
     /** Chamado, fora das travas, quando não resta sessão do modelo. */
     private val onUnused: (modelId: String) -> Unit = {},
 ) : AutoCloseable {
@@ -33,11 +35,20 @@ public class SessionManager(
         var busy = true
         var doomed = false
         var lastUsedNs = 0L
+        private val gate = Any()
+        private var ended = false
+
+        /** Um cancelamento que chega depois do fechamento não toca na sessão, que pode ser nativa. */
+        fun cancel() { synchronized(gate) { if (!ended) session?.cancel() } }
+        fun end() { synchronized(gate) { ended = true; session?.close() } }
     }
 
     /** Direito exclusivo de uso; devolver mais de uma vez é inofensivo. */
     public inner class Lease internal constructor(private val slot: Any, public val session: InferenceSession, public val reused: Boolean) {
         private var returned = false
+
+        /** Interrompe a execução em curso; pode vir de outra thread, mesmo atrasado. Quem cancela deve devolver com healthy=false. */
+        public fun cancel(): Unit = (slot as Slot).cancel()
 
         /** Use healthy=false depois de falha, tempo esgotado ou cancelamento: a sessão é descartada. */
         public fun release(healthy: Boolean) {
@@ -56,6 +67,9 @@ public class SessionManager(
 
     public val stats: SessionStats
         get() = lock.withLock { SessionStats(slots.size, slots.values.count { it.busy }, used(), opened, reused, closedCount) }
+
+    /** Modelos com sessão aberta ou abrindo. */
+    public val modelIds: Set<String> get() = lock.withLock { slots.keys.mapTo(mutableSetOf()) { it.modelId } }
 
     private fun used() = slots.values.sumOf { it.memoryMb }
 
@@ -96,6 +110,7 @@ public class SessionManager(
         try {
             val session = backend.open(model, options)
             lock.withLock { slot.session = session; opened++ }
+            onOpened(model)
             return Lease(slot, session, reused = false)
         } catch (e: Throwable) {
             lock.withLock { slots -= key; changed.signalAll() }
@@ -125,7 +140,7 @@ public class SessionManager(
 
     private fun dispose(slot: Slot) {
         try {
-            slot.session?.close()
+            slot.end()
         } catch (_: Exception) {
             // Fechar é a última operação da sessão; não há o que recuperar.
         }
@@ -142,8 +157,20 @@ public class SessionManager(
         free.forEach(::dispose)
     }
 
-    /** Fecha as ociosas há mais de [idleMs]. Devolve em quantos ms a próxima vence, ou null quando não há sessão ociosa. */
+    /** O orçamento encolheu: fecha as ociosas mais antigas até caber. */
+    private fun fit() {
+        val evicted = mutableListOf<Slot>()
+        lock.withLock {
+            val limit = memoryLimitMb()
+            val idle = slots.values.filter { !it.busy }.sortedBy { it.lastUsedNs }.iterator()
+            while (used() > limit && idle.hasNext()) idle.next().let { slots -= it.key; evicted += it }
+        }
+        evicted.forEach(::dispose)
+    }
+
+    /** Fecha as ociosas que não cabem mais no orçamento ou paradas há mais de [idleMs]. Devolve em quantos ms a próxima vence, ou null quando não há sessão ociosa. */
     public fun releaseIdle(): Long? {
+        fit()
         val now = clock.monotonicNs()
         closeWhere { !it.busy && now - it.lastUsedNs >= idleMs * 1_000_000 }
         return lock.withLock {

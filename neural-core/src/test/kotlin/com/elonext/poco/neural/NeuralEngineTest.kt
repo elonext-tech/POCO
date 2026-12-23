@@ -179,6 +179,44 @@ class NeuralEngineTest {
         assertEquals("cpu", ok(slow.run(request())).report.attempts.single().engine)
     }
 
+    @Test fun `medicao passa pela admissao, devolve a vaga e registra o consumo medido`() = runBlocking<Unit> {
+        val cpu = Shadow(Backend.CPU_OPTIMIZED, "cpu"); val e = engine(cpu); var mwh = 0.0
+        val context = com.elonext.poco.core.benchmark.MeasurementContext(com.elonext.poco.core.benchmark.MeasurementEnvironment.HOST_JVM, "teste", "", "1")
+        val bench = com.elonext.poco.neural.benchmark.NeuralBenchmark(context, energy = { mwh.also { mwh += 2.0 } }, warmup = 4, iterations = 5)
+        host.requests.clear()
+        val m = e.measure(id, "cpu", bench)
+        assertEquals("neural:$id", host.requests.single().id); assertTrue(m.energyMwhPer1000!! > 0)
+        assertEquals(m.energyMwhPer1000, e.registry.status().first { it.engine == "cpu" }.measuredEnergyMwhPer1000)
+        host.change(policy(concurrency = 1, heavy = 1)); val held = host.admit(com.elonext.poco.core.policy.WorkRequest("outro", WorkPriority.CRITICAL, 1)) as com.elonext.poco.core.policy.Admission.Granted
+        val before = cpu.opened
+        val refused = runCatching { e.measure(id, "cpu", bench) }.exceptionOrNull() as com.elonext.poco.neural.contracts.NeuralException
+        assertEquals(NeuralErrorCode.ADMISSION_REFUSED, refused.error.code); assertEquals(before, cpu.opened)
+        held.close(); e.measure(id, "cpu", bench)
+    }
+
+    @Test fun `buffers da conversao voltam para a reserva e a pressao de memoria os devolve`() = runBlocking<Unit> {
+        val only = object : com.elonext.poco.neural.store.ModelRepository by repository { override fun manifests() = listOf(model.manifest.copy(baseline = null)) }
+        val e = NeuralEngine(NeuralPlatform(host, { STRONG }), only, emptyList()).also { engines += it }; val spec = model.graph.inputSpecs[0]
+        assertEquals(ElementType.INT8, spec.type)
+        val real = Tensor(spec, model.references[0].inputs[0]).toFloats()
+        val given = com.elonext.poco.neural.tensor.TensorManager(0).acquire(spec.copy(type = ElementType.FLOAT32, quantization = null)).also { t -> real.forEachIndexed { i, v -> t.data.order(java.nio.ByteOrder.LITTLE_ENDIAN).putFloat(i * 4, v) } }
+        repeat(3) { ok(e.run(InferenceRequest(listOf(given), task = model.manifest.task))) }
+        assertEquals(0, e.tensors.inUseBytes)
+        assertEquals((spec.bytes + model.graph.outputSpecs[0].bytes).toLong(), e.tensors.pooledBytes)
+        e.trim(); assertEquals(0, e.tensors.pooledBytes)
+    }
+
+    @Test fun `execucao parcial aparece como hibrida e a volta para a CPU como recuperacao`() = runBlocking<Unit> {
+        val parts = com.elonext.poco.neural.contracts.Placement(Backend.GPU, emptySet(), com.elonext.poco.neural.contracts.PlacementEvidence.NONE, cpuShare = true)
+        assertTrue(parts.hybrid); assertFalse(parts.asRequested); assertFalse(parts.proven)
+        val e = engine(Shadow(Backend.CPU_OPTIMIZED, "cpu") { error("falha") })
+        assertTrue(ok(e.run(request())).report.recovered); assertEquals(1, e.diagnostics().recoveries); assertEquals(0, e.diagnostics().hybrid)
+        val log = com.elonext.poco.neural.diagnostics.ExecutionLog()
+        val report = e.diagnostics().recent.last().report!!
+        log.add(com.elonext.poco.neural.diagnostics.ExecutionRecord(0, report.copy(placement = parts), null))
+        log.read { _, counts, effective -> assertEquals(1, counts[4]); assertTrue(effective.isEmpty()) }
+    }
+
     @Test fun `calibracao reprova o que falha sem derrubar as demais`() = runBlocking<Unit> {
         val e = engine(Shadow(Backend.GPU, "gpu") { error("shader") }, Shadow(Backend.CPU_OPTIMIZED, "cpu"))
         val done = e.calibrate(id).associateBy { it.engine }

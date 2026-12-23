@@ -17,7 +17,7 @@ class SessionManagerTest {
     private val clock = FakeClock()
     private val unused = mutableListOf<String>()
     private var limit = 100
-    private val sessions = SessionManager({ limit }, idleMs = 1_000, clock = clock) { synchronized(unused) { unused += it } }
+    private val sessions = SessionManager({ limit }, idleMs = 1_000, clock = clock, onUnused = { synchronized(unused) { unused += it } })
     private val cpu = FakeBackend(Backend.CPU_OPTIMIZED, openDelayMs = 20)
     private fun acquire(id: String = "m", threads: Int = 1, memory: Int = 10, backend: FakeBackend = cpu) = sessions.acquire(identity(manifest(id, memoryMb = memory)), backend, SessionOptions(threads))
 

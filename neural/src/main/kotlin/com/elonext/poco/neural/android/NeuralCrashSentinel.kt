@@ -5,7 +5,6 @@ import android.os.Build
 import android.os.Process
 import com.elonext.poco.core.contracts.CrashSentinel
 import java.io.File
-import java.io.IOException
 
 /**
  * Marca em disco o acesso a um driver. Se o processo cair no meio, o marcador sobrevive e o acelerador fica
@@ -16,7 +15,8 @@ internal class NeuralCrashSentinel(private val directory: File, revision: String
     constructor(context: Context) : this(context.applicationContext.noBackupFilesDir, "${Build.VERSION.INCREMENTAL}/$LITERT_VERSION")
 
     private val suffix = revision.hashCode().toUInt().toString(16)
-    private val file: (String) -> File = { File(directory, "poco-neural-$it-$suffix") }
+
+    private fun file(key: String) = File(directory, "poco-neural-$key-$suffix")
 
     /** O marcador da operação em curso neste processo não é uma queda. */
     override fun crashedBefore(key: String): Boolean = file(key).let { it.path !in active && it.exists() }
@@ -33,7 +33,8 @@ internal class NeuralCrashSentinel(private val directory: File, revision: String
             }
             block()
         } finally {
-            if (marker.exists() && !marker.delete()) throw IOException("marcador ${marker.name} não removido")
+            // Se não puder ser apagado, vale como queda: o acelerador fica desativado e a CPU atende.
+            marker.delete()
             active -= marker.path
         }
     }

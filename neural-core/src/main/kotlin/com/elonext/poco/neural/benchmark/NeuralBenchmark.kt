@@ -63,7 +63,7 @@ public data class NeuralMeasurement(
     val context: MeasurementContext,
 )
 
-/** Mede um modelo em um backend. O ambiente acompanha cada resultado; medir em computador ou emulador não descreve um POCO. */
+/** Mede um modelo em um backend, sempre por NeuralEngine.measure, que passa pela admissão do POCO Engine. O ambiente acompanha cada resultado; medir em computador ou emulador não descreve um POCO. */
 public class NeuralBenchmark(
     private val context: MeasurementContext,
     private val memory: MemoryProbe = ProcMemoryProbe,
@@ -73,7 +73,10 @@ public class NeuralBenchmark(
     private val iterations: Int = 100,
     private val budgetMs: Long = 5_000,
 ) {
-    public fun measure(model: LoadedModel, backend: InferenceBackend, options: SessionOptions = SessionOptions()): NeuralMeasurement {
+    /** Aquecimento, medição, conferência e folga para abrir a sessão. */
+    internal val limitMs: Long get() = budgetMs * 2 + 10_000
+
+    internal fun measure(model: LoadedModel, backend: InferenceBackend, options: SessionOptions = SessionOptions(), beforeRun: () -> Unit = {}): NeuralMeasurement {
         val case = model.references.first()
         val inputs = model.graph.inputSpecs.mapIndexed { i, spec -> Tensor(spec, case.inputs[i]) }
         val outputs = model.graph.outputSpecs.map(::directTensor)
@@ -96,6 +99,7 @@ public class NeuralBenchmark(
             sample()
             energyBefore = energy.consumedMwh()
             timing = BoundedBenchmark(context, clock, warmup, iterations, budgetMs).measure("${backend.name}/${model.manifest.id}") {
+                beforeRun()
                 session.run(inputs, outputs)
                 runs++
             }

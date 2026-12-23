@@ -33,6 +33,8 @@ public data class NeuralDiagnosticReport(
     /** Execuções com hardware comprovado, por backend efetivo; híbridas contam em cada um. */
     val effective: Map<Backend, Long>,
     val unproven: Long,
+    /** Execuções em que o dispositivo pedido não fez o modelo inteiro. */
+    val hybrid: Long,
     val residentMemoryKb: Long?,
     val recent: List<ExecutionRecord>,
 ) {
@@ -50,6 +52,7 @@ public class ExecutionLog(private val capacity: Int = 50) {
     private var failures = 0L
     private var recoveries = 0L
     private var unproven = 0L
+    private var hybrid = 0L
     private val effective = sortedMapOf<Backend, Long>()
 
     @Synchronized
@@ -61,6 +64,7 @@ public class ExecutionLog(private val capacity: Int = 50) {
             if (report.recovered) recoveries++
             val where = report.placement?.effective.orEmpty()
             if (where.isEmpty()) unproven++
+            if (report.placement?.hybrid == true) hybrid++
             where.forEach { effective[it] = (effective[it] ?: 0) + 1 }
         }
         records += record
@@ -70,10 +74,10 @@ public class ExecutionLog(private val capacity: Int = 50) {
     @Synchronized
     public fun clear() {
         records.clear(); effective.clear()
-        executions = 0; failures = 0; recoveries = 0; unproven = 0
+        executions = 0; failures = 0; recoveries = 0; unproven = 0; hybrid = 0
     }
 
     @Synchronized
     internal fun <T> read(block: (List<ExecutionRecord>, LongArray, Map<Backend, Long>) -> T): T =
-        block(records.toList(), longArrayOf(executions, failures, recoveries, unproven), effective.toMap())
+        block(records.toList(), longArrayOf(executions, failures, recoveries, unproven, hybrid), effective.toMap())
 }

@@ -1,6 +1,7 @@
 package com.elonext.poco.neural.store
 
 import com.elonext.poco.neural.contracts.ModelManifest
+import com.elonext.poco.neural.contracts.NeuralError
 import com.elonext.poco.neural.contracts.NeuralErrorCode
 import com.elonext.poco.neural.contracts.NeuralException
 import kotlinx.serialization.SerializationException
@@ -47,12 +48,14 @@ public data class ModelCatalog(val schemaVersion: Int, val version: String, val 
             if (!VERSION.matches(catalog.version)) throw untrusted("versão do catálogo inválida")
             if (catalog.models.size > MAX_MODELS) throw untrusted("catálogo com mais de $MAX_MODELS modelos")
             if (catalog.models.map { it.id }.toSet().size != catalog.models.size) throw untrusted("ids repetidos no catálogo")
+            val names = catalog.models.flatMap { listOf(it.file, it.references) }
+            if (names.toSet().size != names.size) throw untrusted("arquivo compartilhado entre modelos")
             catalog.models.forEach { m ->
                 val problem = when {
                     !ID.matches(m.id) -> "id inválido"
                     !VERSION.matches(m.version) -> "versão inválida"
                     m.format != "tflite" || !m.file.endsWith(".tflite") -> "formato não permitido; somente TFLite, que não carrega código"
-                    !FILE.matches(m.file) || !FILE.matches(m.references) || ".." in m.file || ".." in m.references -> "nome de arquivo inválido"
+                    !FILE.matches(m.file) || !FILE.matches(m.references) || ".." in m.file || ".." in m.references || m.references.startsWith("catalog.") -> "nome de arquivo inválido"
                     !SHA.matches(m.sha256) || !SHA.matches(m.referencesSha256) -> "SHA-256 inválido"
                     m.sizeBytes !in 1..MAX_MODEL_BYTES -> "tamanho inválido"
                     m.memoryMb !in 1..4096 -> "memória inválida"
@@ -138,14 +141,32 @@ public class BundledModelRepository(private val open: (String) -> InputStream) :
     }
 }
 
-/** Junta repositórios. Para o mesmo id vale a versão mais nova; em empate, o primeiro da lista. */
+/**
+ * Junta repositórios. Para o mesmo id vale a versão mais nova; em empate, o primeiro da lista. Um repositório recusado
+ * (catálogo danificado ou de outra chave) não derruba os demais: ele não contribui com nenhum modelo e aparece em [problems].
+ */
 public class LayeredModelRepository(private val layers: List<ModelRepository>) : ModelRepository {
+    /** Repositórios recusados na última leitura. */
+    @Volatile public var problems: List<NeuralError> = emptyList()
+        private set
+
     private fun owners(): Map<String, Pair<ModelManifest, ModelRepository>> {
         val best = LinkedHashMap<String, Pair<ModelManifest, ModelRepository>>()
-        for (layer in layers) for (m in layer.manifests()) {
-            val known = best[m.id]
-            if (known == null || ModelCatalog.compareVersions(m.version, known.first.version) > 0) best[m.id] = m to layer
+        val failed = mutableListOf<NeuralException>()
+        for (layer in layers) {
+            val manifests = try {
+                layer.manifests()
+            } catch (e: NeuralException) {
+                failed += e
+                continue
+            }
+            for (m in manifests) {
+                val known = best[m.id]
+                if (known == null || ModelCatalog.compareVersions(m.version, known.first.version) > 0) best[m.id] = m to layer
+            }
         }
+        problems = failed.map { it.error }
+        if (best.isEmpty()) failed.firstOrNull()?.let { throw it }
         return best
     }
 

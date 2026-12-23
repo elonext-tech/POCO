@@ -81,6 +81,20 @@ class NeuralAndroidTest {
         assertEquals(backends.size - 1, backends.map { it.backend }.toSet().size)
     }
 
+    @Test fun hardwarePictureComesFromTheRealPocoEngineSnapshot() {
+        val engine = PocoEngineFactory.create(context)
+        val platform = com.elonext.poco.neural.NeuralPlatform.of(engine)
+        assertNull(platform.hardware().androidApi)
+        val snapshot = kotlinx.coroutines.runBlocking { engine.initialize() }
+        val hw = platform.hardware()
+        assertEquals(snapshot.hardware.cpu.arch, hw.arch); assertEquals(android.os.Build.VERSION.SDK_INT, hw.androidApi)
+        assertEquals(snapshot.hardware.cpu.coresOnline.value ?: snapshot.hardware.cpu.coresConfigured.value, hw.cores)
+        assertEquals(snapshot.hardware.memory.physicalBytes.value?.div(1L shl 20), hw.physicalMemoryMb)
+        assertEquals(snapshot.hardware.gpu.driver.value, hw.gpuDriver); assertEquals(snapshot.hardware.gpu.openGlEs.stage, hw.openGlEs); assertEquals(snapshot.hardware.gpu.vulkan.stage, hw.vulkan)
+        assertEquals(snapshot.hardware.soc.vendor.value, hw.socVendor); assertEquals(snapshot.hardware.neural.status, hw.neuralStatus)
+        assertEquals(snapshot.hardware.cpu.features.keys.filter(snapshot.hardware.cpu::has).toSet(), hw.cpuFeatures)
+    }
+
     @Test fun gpuNamesTheMissingModule() {
         assertTrue("litert-gpu" in gpuAvailability { if ("ClGl" in it) null else "/lib/$it" }.reason)
         assertTrue(gpuAvailability { "/lib/$it" }.available)

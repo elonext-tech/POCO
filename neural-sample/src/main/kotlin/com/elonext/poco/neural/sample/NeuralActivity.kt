@@ -23,6 +23,7 @@ import com.elonext.poco.neural.contracts.Tensor
 import com.elonext.poco.neural.store.ModelLoader
 import com.elonext.poco.neural.store.ModelRepository
 import com.elonext.poco.neural.tensor.toFloats
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -91,7 +92,7 @@ class NeuralActivity : Activity() {
                 for (m in engine.models()) engine.calibrate(m.id).forEach { c ->
                     lines += "CALIBRADO ${c.modelId} ${c.engine} aceito=${c.precision.accepted} mediana=${c.medianNs} ${c.precision.reason}"
                 }
-                val measured = measure(engine, repository, PocoEngineFactory.measurementContext(snapshot))
+                val measured = measure(engine, PocoEngineFactory.measurementContext(snapshot))
                 measured.forEach { lines += "MEDIDO ${it.modelId} ${it.engine} mediana=${it.medianNs} p95=${it.p95Ns} carga=${it.loadNs} efetivo=${it.placement.effective} ${it.context.environment}" }
                 getExternalFilesDir(null)?.let { dir ->
                     File(dir, "neural-diagnostics.json").writeText(engine.diagnostics().toJson())
@@ -122,13 +123,20 @@ class NeuralActivity : Activity() {
         return "OK $id ${model.references.size} casos $report"
     }
 
-    private fun measure(engine: NeuralEngine, repository: ModelRepository, context: MeasurementContext): List<NeuralMeasurement> {
-        val loader = ModelLoader(repository)
-        val accepted = engine.registry.status().associate { it.engine to it.rejectedModels }
-        val backends = engine.registry.status().filter { it.availability.available }.map { engine.registry.backend(it.engine) } + LiteRtCpuBackend(useXnnpack = false)
-        return loader.manifests().flatMap { m ->
-            backends.filter { m.id !in accepted[it.name].orEmpty() }.mapNotNull { b ->
-                try { NeuralBenchmark(context).measure(loader.load(m), b) } catch (e: Exception) { Log.w("PocoNeuralSample", "${b.name}/${m.id}: ${e.message}"); null }
+    /** Cada medição passa pela admissão do POCO Engine. A CPU sem XNNPACK entra só aqui, para a comparação. */
+    private suspend fun measure(engine: NeuralEngine, context: MeasurementContext): List<NeuralMeasurement> {
+        engine.registry.register(LiteRtCpuBackend(useXnnpack = false))
+        val status = engine.registry.status().filter { it.availability.available }
+        return engine.models().flatMap { m ->
+            status.filter { m.id !in it.rejectedModels }.mapNotNull { b ->
+                try {
+                    engine.measure(m.id, b.engine, NeuralBenchmark(context))
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w("PocoNeuralSample", "${b.engine}/${m.id}: ${e.message}")
+                    null
+                }
             }
         }
     }

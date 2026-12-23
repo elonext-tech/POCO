@@ -28,8 +28,8 @@ public object PrecisionValidator {
     public fun failed(reason: String): PrecisionReport =
         PrecisionReport(0, Float.MAX_VALUE, Float.MAX_VALUE, 0f, finite = false, accepted = false, reason)
 
-    /** Exceções da sessão são repassadas: falhar é diferente de errar. */
-    public fun evaluate(model: LoadedModel, session: InferenceSession, maxCases: Int = Int.MAX_VALUE): PrecisionReport {
+    /** Exceções da sessão são repassadas: falhar é diferente de errar. [beforeCase] pode lançar para interromper entre os casos. */
+    public fun evaluate(model: LoadedModel, session: InferenceSession, maxCases: Int = Int.MAX_VALUE, beforeCase: () -> Unit = {}): PrecisionReport {
         require(maxCases > 0) { "maxCases=$maxCases" }
         val cases = model.references.take(maxCases)
         if (cases.isEmpty()) return failed("Modelo sem casos de referência")
@@ -41,6 +41,7 @@ public object PrecisionValidator {
         var agreed = 0
         var finite = true
         for (case in cases) {
+            beforeCase()
             inputs.zip(case.inputs) { tensor, bytes -> tensor.view().put(bytes.duplicate()) }
             // Um backend que não escreve a saída não pode aproveitar o resultado do caso anterior.
             outputs.forEach { t -> for (i in 0 until t.spec.bytes) t.data.put(i, 0) }

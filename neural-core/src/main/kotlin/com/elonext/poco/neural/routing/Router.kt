@@ -80,13 +80,18 @@ public object Router {
         }
         val saving = state.powerSave == true || (state.charging != true && (state.batteryPercent ?: 100) <= 20)
         val energyKnown = saving && others.size > 1 && others.all { it.energyMwhPer1000 != null }
+        // A referência é a última alternativa, mas um acelerador comprovadamente mais lento que ela só passa à frente se
+        // houver CPU otimizada mais lenta que ele.
+        val basicNs = last.firstOrNull()?.medianNs
+        fun slower(f: EngineFacts) = (cpu.isEmpty() || f in behind) && f.medianNs != null && basicNs != null && f.medianNs >= basicNs
         val order = if (energyKnown) others.sortedBy { it.energyMwhPer1000 } + last
-        else ahead.sortedBy { it.medianNs } + byLatency(cpu) + byLatency(behind) + last
+        else ahead.filterNot(::slower).sortedBy { it.medianNs } + byLatency(cpu) + byLatency(behind.filterNot(::slower)) + last +
+            byLatency((ahead + behind).filter(::slower))
         val reason = when {
             order.isEmpty() -> "nenhum motor compatível"
             energyKnown -> "menor consumo medido, bateria em economia"
-            ahead.isNotEmpty() -> "acelerador mais rápido que a CPU em medição deste aparelho"
-            behind.isNotEmpty() -> "acelerador sem vantagem medida sobre a CPU"
+            ahead.any { !slower(it) } -> "acelerador mais rápido que a CPU em medição deste aparelho"
+            ahead.isNotEmpty() || behind.isNotEmpty() -> "acelerador sem vantagem medida sobre a CPU"
             cpu.isNotEmpty() -> "CPU otimizada"
             else -> "CPU de referência"
         }
@@ -100,8 +105,8 @@ public object Router {
         f.unavailable != null -> NeuralErrorCode.BACKEND_UNAVAILABLE to f.unavailable
         f.backend != Backend.CPU_BASIC && f.backend !in budget.backends -> NeuralErrorCode.BACKEND_UNAVAILABLE to "fora do orçamento atual (perfil ${budget.profile})"
         f.unsupported.isNotEmpty() -> NeuralErrorCode.OPERATOR_UNSUPPORTED to f.unsupported.sorted().joinToString()
-        f.backend == Backend.CPU_BASIC -> null
         f.accepted == false -> NeuralErrorCode.PRECISION_REJECTED to "recusado na validação deste aparelho"
+        f.backend == Backend.CPU_BASIC -> null
         f.backend.accelerator && f.accepted == null -> NeuralErrorCode.BACKEND_UNAVAILABLE to "acelerador ainda não validado para este modelo"
         f.suspended -> NeuralErrorCode.BACKEND_SUSPENDED to "falhas repetidas"
         else -> null

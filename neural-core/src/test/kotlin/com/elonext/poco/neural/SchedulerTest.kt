@@ -80,15 +80,16 @@ class SchedulerTest {
         }
     }
 
-    @Test fun `trabalho que ignora o cancelamento nao bloqueia os outros nem multiplica threads`() {
+    @Test fun `trabalho que ignora o cancelamento ocupa so a propria vaga ate parar`() {
         val release = CountDownLatch(1)
-        val s = InferenceScheduler(maxThreads = 1, graceMs = 20)
-        repeat(2) { assertEquals(NeuralErrorCode.TIMEOUT, code { s.submit(WorkPriority.CRITICAL, 30) { release.await() } }); await("substituída") { s.stats.unresponsive == it + 1 } }
+        val s = InferenceScheduler(maxThreads = 2, graceMs = 20)
+        fun stick(n: Int) { assertEquals(NeuralErrorCode.TIMEOUT, code { s.submit(WorkPriority.CRITICAL, 30) { release.await() } }); await("preso") { s.stats.unresponsive == n } }
+        stick(1)
         assertEquals(1, runBlocking { s.submit(WorkPriority.CRITICAL, 2_000) { 1 } })
-        // Terceiro travado: o teto de threads presas foi atingido e nenhuma nova é criada.
-        assertEquals(NeuralErrorCode.TIMEOUT, code { s.submit(WorkPriority.CRITICAL, 30) { release.await() } })
-        Thread.sleep(60)
-        assertEquals(2, s.stats.unresponsive); assertTrue(s.stats.threads <= 3)
+        stick(2)
+        // Todas as vagas presas: o limite vale mais que a disponibilidade.
+        assertEquals(NeuralErrorCode.TIMEOUT, code { s.submit(WorkPriority.CRITICAL, 60) { } })
+        assertEquals(2, s.stats.running); assertEquals(2, s.stats.threads)
         release.countDown()
         await("threads presas terminam") { s.stats.unresponsive == 0 && s.stats.running == 0 }
         assertEquals(2, runBlocking { s.submit(WorkPriority.CRITICAL, 2_000) { 2 } })
@@ -120,7 +121,7 @@ class SchedulerTest {
         val b = async { code { s.submit(WorkPriority.CRITICAL, 10_000) { } } }
         await("na fila") { s.stats.queued == 1 }
         s.close()
-        assertEquals(NeuralErrorCode.BACKEND_FAILED, a.await()); assertEquals(NeuralErrorCode.ENGINE_CLOSED, b.await())
+        assertEquals(NeuralErrorCode.ENGINE_CLOSED, a.await()); assertEquals(NeuralErrorCode.ENGINE_CLOSED, b.await())
         assertEquals(NeuralErrorCode.ENGINE_CLOSED, code { s.submit(WorkPriority.CRITICAL, 100) { } })
         assertEquals(0, s.stats.threads); assertFalse(s.stats.running > 0)
     }

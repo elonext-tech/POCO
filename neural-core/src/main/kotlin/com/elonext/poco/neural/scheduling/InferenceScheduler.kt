@@ -43,13 +43,14 @@ public class CancelToken {
 @Serializable
 public data class SchedulerStats(
     val running: Int, val queued: Int, val threads: Int,
-    /** Trabalhos que não obedeceram ao cancelamento e ainda ocupam uma thread própria. */
+    /** Parte de [running] que não obedeceu ao cancelamento. Continua contando no limite, porque continua usando o hardware. */
     val unresponsive: Int,
 )
 
 /**
  * Fila limitada com prioridade. Cada trabalho ocupa uma thread; o número de trabalhos simultâneos nunca passa de
- * [maxThreads] nem de [limit], que acompanha a política vigente. As threads terminam quando não há o que fazer.
+ * [maxThreads] nem de [limit], que acompanha a política vigente. Um trabalho que ignora o cancelamento ocupa a vaga até
+ * parar de fato: com todas as vagas presas, os pedidos seguintes terminam por prazo. As threads terminam quando não há o que fazer.
  */
 public class InferenceScheduler(
     private val maxThreads: Int = 3,
@@ -92,7 +93,9 @@ public class InferenceScheduler(
             if (queue.size >= queueCapacity) throw NeuralException(NeuralErrorCode.QUEUE_FULL, "$queueCapacity pedidos em espera")
             Job(priority, sequence++, work).also {
                 queue += it
-                if (waiting == 0) spawn() else changed.signalAll()
+                // Uma thread já avisada para outro pedido ainda conta em [waiting]; por isso a comparação com a fila.
+                if (queue.size > waiting) spawn()
+                changed.signalAll()
             }
         }
         val result = try {
@@ -108,7 +111,11 @@ public class InferenceScheduler(
         @Suppress("UNCHECKED_CAST")
         return result.getOrElse {
             // O chamador não cancelou: uma interrupção vinda do backend é falha dele.
-            throw if (it is CancellationException) NeuralException(NeuralErrorCode.BACKEND_FAILED, "interrompido pelo backend", it) else it
+            throw when {
+                it !is CancellationException -> it
+                lock.withLock { closed } -> NeuralException(NeuralErrorCode.ENGINE_CLOSED, "agendador encerrado", it)
+                else -> NeuralException(NeuralErrorCode.BACKEND_FAILED, "interrompido pelo backend", it)
+            }
         } as T
     }
 
@@ -123,13 +130,9 @@ public class InferenceScheduler(
         scope.launch {
             delay(graceMs)
             lock.withLock {
-                // No limite de threads presas nenhuma outra é criada: a capacidade cai em vez de as threads crescerem sem fim.
-                if (job.running && !job.unresponsive && unresponsive < MAX_UNRESPONSIVE) {
+                if (job.running && !job.unresponsive) {
                     job.unresponsive = true
                     unresponsive++
-                    running--
-                    if (queue.isNotEmpty()) spawn()
-                    changed.signalAll()
                 }
             }
         }
@@ -139,7 +142,7 @@ public class InferenceScheduler(
     public fun refresh(): Unit = lock.withLock { changed.signalAll() }
 
     private fun spawn() {
-        if (workers.size - unresponsive >= maxThreads) return
+        if (workers.size >= maxThreads) return
         val thread = Thread(::loop, "poco-neural-${sequence}")
         thread.isDaemon = true
         workers += thread
@@ -151,15 +154,14 @@ public class InferenceScheduler(
             while (true) {
                 val job = next() ?: return
                 val result = runCatching { job.token.throwIfCancelled(); job.work(job.token) }
-                val detached = lock.withLock {
+                lock.withLock {
                     job.running = false
                     current -= job
-                    if (job.unresponsive) unresponsive-- else running--
+                    running--
+                    if (job.unresponsive) unresponsive--
                     changed.signalAll()
-                    job.unresponsive
                 }
                 job.result.complete(result)
-                if (detached) return
             }
         } finally {
             lock.withLock {
@@ -210,7 +212,6 @@ public class InferenceScheduler(
     }
 
     private companion object {
-        const val MAX_UNRESPONSIVE = 2
         const val LIMITED_WAIT_MS = 50L
     }
 }

@@ -33,15 +33,18 @@ public data class Placement(
     /** null quando o runtime não detalha por operador; nunca é preenchido por suposição. */
     val operators: List<OperatorPlacement>? = null,
     val detail: String = "",
+    /** O runtime informou que parte ou todo o modelo ficou na CPU, sem dizer quais operadores. */
+    val cpuShare: Boolean = false,
 ) {
     init {
         require(evidence != PlacementEvidence.NONE || effective.isEmpty()) { "Hardware efetivo exige prova" }
         require(operators == null || operators.mapTo(mutableSetOf()) { it.backend } == effective) { "Operadores divergem do hardware efetivo" }
     }
 
-    val hybrid: Boolean get() = effective.size > 1
+    /** Execução dividida entre dispositivos, com prova de cada parte ou só com o aviso do runtime. */
+    val hybrid: Boolean get() = effective.size > 1 || cpuShare
     val proven: Boolean get() = effective.isNotEmpty()
-    val asRequested: Boolean get() = effective == setOf(requested)
+    val asRequested: Boolean get() = effective == setOf(requested) && !cpuShare
 }
 
 public data class SessionOptions(

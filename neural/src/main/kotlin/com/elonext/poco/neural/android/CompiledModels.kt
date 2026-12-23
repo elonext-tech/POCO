@@ -70,11 +70,13 @@ internal class CompiledBackend(
     private inner class CompiledSession(private val handle: CompiledHandle) : InferenceSession {
         override var placement: Placement = Placement(backend, emptySet(), PlacementEvidence.NONE, detail = "Ainda não executou")
             private set
+        private var executed = false
 
         override fun run(inputs: List<Tensor>, outputs: List<Tensor>) {
             val execute = { handle.run(inputs.single().data.view(), outputs.single().data.view()) }
-            if (placement.proven) return execute()
+            if (executed) return execute()
             guarded(execute)
+            executed = true
             placement = acceleratedPlacement(backend, handle.nonCpuFullyAccelerated)
         }
 
@@ -92,7 +94,10 @@ internal fun acceleratedPlacement(requested: Backend, nonCpuFullyAccelerated: Bo
     if (nonCpuFullyAccelerated) {
         Placement(requested, setOf(requested), PlacementEvidence.RUNTIME_REPORT, detail = "CompiledModel.isNonCpuFullyAccelerated=true")
     } else {
-        Placement(requested, emptySet(), PlacementEvidence.NONE, detail = "CompiledModel.isNonCpuFullyAccelerated=false: parte ou todo o modelo ficou na CPU")
+        Placement(
+            requested, emptySet(), PlacementEvidence.NONE,
+            detail = "CompiledModel.isNonCpuFullyAccelerated=false: parte ou todo o modelo ficou na CPU", cpuShare = true,
+        )
     }
 
 /** Implementação real. O ambiente pertence à sessão, para que fechar devolva toda a memória. */
