@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "18",
+ "slug": "18-self-recovery",
+ "title": "Self Recovery",
+ "spec": null,
+ "requirements": null,
+ "planning": null,
+ "agents": [],
+ "skills": [],
+ "tests": [],
+ "evidence": null,
+ "audit": null,
+ "dependencies": [
+  "17"
+ ],
+ "history": [],
+ "approval": null,
+ "status": "LOCKED"
+}

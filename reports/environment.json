@@ -1,0 +1,455 @@
+{
+ "schemaVersion": 1,
+ "generatedAt": "2026-12-23T00:54:41Z",
+ "tools": [
+  {
+   "name": "Claude Code",
+   "available": true,
+   "version": "2.1.356",
+   "path": "/opt/node22/bin/claude",
+   "note": null
+  },
+  {
+   "name": "gh",
+   "available": true,
+   "version": "2.89.0",
+   "path": "/usr/local/bin/gh",
+   "note": null
+  },
+  {
+   "name": "Python",
+   "available": true,
+   "version": "3.13.18",
+   "path": "/usr/local/bin/python3",
+   "note": null
+  },
+  {
+   "name": "Java",
+   "available": true,
+   "version": "21.0.13.1",
+   "path": "/usr/bin/java",
+   "note": null
+  },
+  {
+   "name": "Gradle",
+   "available": true,
+   "version": "8.14.3",
+   "path": "/opt/gradle/bin/gradle",
+   "note": "o projeto usa o wrapper 9.9.4"
+  },
+  {
+   "name": "Kotlin",
+   "available": true,
+   "version": "2.4.21",
+   "path": "gradle/libs.versions.toml",
+   "note": "plugin do Gradle; versão declarada, sem kotlinc instalado"
+  },
+  {
+   "name": "CMake do SDK",
+   "available": true,
+   "version": "3.31.6",
+   "path": "/opt/android-sdk/cmake/3.31.6/bin/cmake",
+   "note": null
+  },
+  {
+   "name": "CMake do sistema",
+   "available": true,
+   "version": "3.28.3",
+   "path": "/usr/bin/cmake",
+   "note": null
+  },
+  {
+   "name": "Android SDK",
+   "available": true,
+   "version": null,
+   "path": "/opt/android-sdk",
+   "note": "platforms: android-36, android-37.0; build-tools: 36.0.0, 36.1.0, 37.0.0"
+  },
+  {
+   "name": "Android NDK",
+   "available": true,
+   "version": "28.2.13676358",
+   "path": "/opt/android-sdk/ndk/28.2.13676358",
+   "note": null
+  },
+  {
+   "name": "adb",
+   "available": true,
+   "version": "1.0.41",
+   "path": "/opt/android-sdk/platform-tools/adb",
+   "note": null
+  },
+  {
+   "name": "trace_processor (Perfetto)",
+   "available": false,
+   "version": null,
+   "path": null,
+   "note": "sem ele não há análise local de traces"
+  },
+  {
+   "name": "qemu-aarch64-static",
+   "available": true,
+   "version": "8.2.2",
+   "path": "/usr/bin/qemu-aarch64-static",
+   "note": "executa binários arm64 no host; não mede desempenho de POCO"
+  },
+  {
+   "name": "Node.js",
+   "available": true,
+   "version": "22.24.0",
+   "path": "/opt/node22/bin/node",
+   "note": "usado para conferir o painel com Playwright"
+  }
+ ],
+ "devices": {
+  "kvm": false,
+  "adbEmulators": 1,
+  "adbPhysical": 0,
+  "emulatorPackage": true,
+  "note": "Licenças do SDK aceitas pelo sdkmanager na instalação desta sessão"
+ },
+ "mcpServers": {
+  "observedAt": "2026-12-23",
+  "servers": [
+   {
+    "name": "Serena",
+    "status": "conectado"
+   },
+   {
+    "name": "Context7",
+    "status": "conectado"
+   },
+   {
+    "name": "Playwright",
+    "status": "conectado"
+   },
+   {
+    "name": "claude-artifacts",
+    "status": "conectado"
+   },
+   {
+    "name": "plugin product-management (todos os servidores)",
+    "status": "falhou",
+    "detail": "o proxy da sessão recusou o host (403)"
+   }
+  ]
+ },
+ "plugins": [
+  {
+   "name": "entrega-rapida@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "design-bom-gosto@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "metodo-engenheiro@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "economia-tokens@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "analise-competitiva-ff@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "ux-fluxos@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "notificacoes-push@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "documentacao-changelog@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "orquestrador-skills@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "imagens-midia@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "git-fluxo@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "testes-unitarios@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "formularios-validacao@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "auth-usuarios@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "apk-android-build@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "tabelas-dados@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "graficos-dashboard@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "exportar-imagem-pdf@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "pwa-offline@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "animacoes-performaticas@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "responsivo-mobile@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "acessibilidade@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "seo-site@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "design-system-app@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "refatorar-seguro@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "firebase-pro@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "depurador-causa-raiz@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "deploy-seguro@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "zero-erro-qa@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "desempenho-turbo@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "site-3d-pro@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "seguranca-auditor@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "revisor-analista@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "site-builder-pro@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "modo-turbo@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "analista-pro-economico@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "pyright-lsp@synced",
+   "version": "1.0.0",
+   "enabled": true
+  },
+  {
+   "name": "jdtls-lsp@synced",
+   "version": "1.0.0",
+   "enabled": true
+  },
+  {
+   "name": "superpowers@synced",
+   "version": "7.1.0",
+   "enabled": true
+  },
+  {
+   "name": "meshy-3d-agent@synced",
+   "version": "0.6.0",
+   "enabled": true
+  },
+  {
+   "name": "product-management@synced",
+   "version": "1.2.0",
+   "enabled": true
+  },
+  {
+   "name": "serena@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "claude-md-management@synced",
+   "version": "1.0.0",
+   "enabled": true
+  },
+  {
+   "name": "claude-code-setup@synced",
+   "version": "1.0.1",
+   "enabled": true
+  },
+  {
+   "name": "claude-security@synced",
+   "version": "0.13.1",
+   "enabled": true
+  },
+  {
+   "name": "code-simplifier@synced",
+   "version": "1.0.0",
+   "enabled": true
+  },
+  {
+   "name": "feature-dev@synced",
+   "version": "1.0.1",
+   "enabled": true
+  },
+  {
+   "name": "frontend-design@synced",
+   "version": "1.1.1",
+   "enabled": true
+  },
+  {
+   "name": "pr-review-toolkit@synced",
+   "version": "1.0.1",
+   "enabled": true
+  },
+  {
+   "name": "playwright@synced",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "cc-plugin-agents-md@builtin",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "cc-plugin-flag-gate@builtin",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "cc-plugin-flag@builtin",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "cc-plugin-plugin-authoring@builtin",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "cc-plugin-privacy@builtin",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "cc-plugin-telemetry@builtin",
+   "version": null,
+   "enabled": true
+  },
+  {
+   "name": "cc-plugin-you-should-know@builtin",
+   "version": null,
+   "enabled": false
+  }
+ ],
+ "projectAgents": [
+  "ai-solution-architect",
+  "delivery-coordinator",
+  "mobile-architect",
+  "mobile-auditor",
+  "mobile-engineer",
+  "poco-master",
+  "progress-registrar",
+  "quality-auditor",
+  "resource-controller",
+  "software-engineer",
+  "udp-architecture",
+  "udp-performance",
+  "udp-release",
+  "udp-security",
+  "udp-testing"
+ ],
+ "projectSkills": [
+  "android-engineer",
+  "automated-testing",
+  "checkpoint-recovery",
+  "mobile-performance",
+  "mobile-privacy-permissions",
+  "mobile-testing",
+  "performance-engineering",
+  "regression-testing",
+  "security-audit",
+  "software-architecture",
+  "supply-chain-security",
+  "token-optimization"
+ ]
+}

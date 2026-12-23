@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "20",
+ "slug": "20-privacy-shield",
+ "title": "Privacy Shield",
+ "spec": null,
+ "requirements": null,
+ "planning": null,
+ "agents": [],
+ "skills": [],
+ "tests": [],
+ "evidence": null,
+ "audit": null,
+ "dependencies": [
+  "19"
+ ],
+ "history": [],
+ "approval": null,
+ "status": "LOCKED"
+}

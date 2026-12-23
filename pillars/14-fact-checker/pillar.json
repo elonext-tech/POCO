@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "14",
+ "slug": "14-fact-checker",
+ "title": "Fact Checker",
+ "spec": null,
+ "requirements": null,
+ "planning": null,
+ "agents": [],
+ "skills": [],
+ "tests": [],
+ "evidence": null,
+ "audit": null,
+ "dependencies": [
+  "13"
+ ],
+ "history": [],
+ "approval": null,
+ "status": "LOCKED"
+}

@@ -1,0 +1,15 @@
+.gradle/
+build/
+.cxx/
+.kotlin/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+*.hprof
+__pycache__/
+*.pyc
+.idea/
+.serena/
+.DS_Store

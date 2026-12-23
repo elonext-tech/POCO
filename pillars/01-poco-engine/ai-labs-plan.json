@@ -1,0 +1,77 @@
+{
+ "source": "elonext-tech/ai-labs@866538119cea0be01727da868c830388873dd54c",
+ "function": "orchestration.mcp_server.plan_task",
+ "query": "Implementar o POCO Engine em Android com Kotlin e C++ NDK: detectar aparelho, SoC, CPU, GPU, NPU, RAM e sistema, registrar capacidades, aplicar fallback seguro e medir desempenho com testes",
+ "output": {
+  "level": 2,
+  "departments": [
+   "mobile"
+  ],
+  "primary": "mobile",
+  "teams": {
+   "mobile": {
+    "agents": {
+     "planner": "mobile_architect",
+     "executor": "mobile_engineer",
+     "auditor": "mobile_auditor"
+    },
+    "profiles": []
+   }
+  },
+  "skills": {
+   "mobile": [
+    "mobile-performance",
+    "mobile-app-engineering",
+    "android-engineer"
+   ]
+  },
+  "steps": [
+   {
+    "id": "mobile.plan",
+    "owner": "mobile_architect",
+    "after": [],
+    "kind": "plan"
+   },
+   {
+    "id": "mobile.execute",
+    "owner": "mobile_engineer",
+    "after": [
+     "mobile.plan"
+    ],
+    "kind": "execute"
+   },
+   {
+    "id": "mobile.test",
+    "owner": "mobile_engineer",
+    "after": [
+     "mobile.execute"
+    ],
+    "kind": "test"
+   },
+   {
+    "id": "mobile.audit",
+    "owner": "mobile_auditor",
+    "after": [
+     "mobile.test"
+    ],
+    "kind": "audit"
+   }
+  ],
+  "human_review": [],
+  "team_size": 3,
+  "signals": {
+   "question": false,
+   "review": false,
+   "research": false,
+   "testing": false,
+   "sensitive": false,
+   "broad": false,
+   "joined": true
+  },
+  "limits": {
+   "attempts_executor": 3,
+   "rounds_auditor": 2,
+   "plan_revisions": 2
+  }
+ }
+}

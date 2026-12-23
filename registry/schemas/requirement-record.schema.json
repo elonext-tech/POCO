@@ -1,0 +1,109 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "requirement-record",
+ "type": "object",
+ "required": [
+  "id",
+  "component",
+  "pillar",
+  "state",
+  "implementation",
+  "tests",
+  "result",
+  "commit",
+  "evidence",
+  "limitations",
+  "implementedBy",
+  "verifiedBy",
+  "seq",
+  "updatedAt"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,4}-[0-9]{3}(\\.[0-9]+)?$"
+  },
+  "component": {
+   "type": "string",
+   "minLength": 1
+  },
+  "pillar": {
+   "type": "string",
+   "pattern": "^(0[1-9]|1[0-9]|20)$"
+  },
+  "state": {
+   "type": "string",
+   "enum": [
+    "NOT_STARTED",
+    "IN_PROGRESS",
+    "IMPLEMENTED",
+    "TESTED",
+    "VERIFIED",
+    "BLOCKED",
+    "FAILED"
+   ]
+  },
+  "implementation": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "result": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "commit": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "$ref": "evidence.schema.json"
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "implementedBy": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9-]{1,63}$"
+   }
+  },
+  "verifiedBy": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[a-z][a-z0-9-]{1,63}$"
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "updatedAt": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  }
+ },
+ "additionalProperties": false
+}

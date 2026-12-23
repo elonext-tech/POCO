@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "event",
+ "type": "object",
+ "required": [
+  "seq",
+  "at",
+  "actor",
+  "type",
+  "data",
+  "prev",
+  "hash"
+ ],
+ "properties": {
+  "seq": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "at": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "actor": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9-]{1,63}$"
+  },
+  "type": {
+   "type": "string",
+   "enum": [
+    "registry.init",
+    "criteria.locked",
+    "task.saved",
+    "requirement.set",
+    "test.recorded",
+    "issue.saved",
+    "audit.recorded",
+    "docs.declared",
+    "owner.approved",
+    "pillar.unlocked",
+    "note.set",
+    "files.changed",
+    "state.restored"
+   ]
+  },
+  "data": {
+   "type": "object"
+  },
+  "prev": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ },
+ "additionalProperties": false
+}

@@ -1,0 +1,93 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "criterion",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "mandatory",
+  "state",
+  "implementation",
+  "tests",
+  "result",
+  "commit",
+  "evidence",
+  "limitations",
+  "needsPhysicalDevice"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,4}-[0-9]{3}(\\.[0-9]+)?$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "mandatory": {
+   "type": "boolean"
+  },
+  "state": {
+   "type": "string",
+   "enum": [
+    "NOT_STARTED",
+    "IN_PROGRESS",
+    "IMPLEMENTED",
+    "TESTED",
+    "VERIFIED",
+    "BLOCKED",
+    "FAILED"
+   ]
+  },
+  "implementation": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "result": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "commit": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "$ref": "evidence.schema.json"
+   }
+  },
+  "limitations": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "needsPhysicalDevice": {
+   "type": "boolean"
+  },
+  "derivedFrom": {
+   "type": "string",
+   "enum": [
+    "documents",
+    "audit"
+   ]
+  }
+ },
+ "additionalProperties": false
+}

@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "03",
+ "slug": "03-instant-response",
+ "title": "Instant Response",
+ "spec": null,
+ "requirements": null,
+ "planning": null,
+ "agents": [],
+ "skills": [],
+ "tests": [],
+ "evidence": null,
+ "audit": null,
+ "dependencies": [
+  "02"
+ ],
+ "history": [],
+ "approval": null,
+ "status": "LOCKED"
+}

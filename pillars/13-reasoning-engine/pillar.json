@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "13",
+ "slug": "13-reasoning-engine",
+ "title": "Reasoning Engine",
+ "spec": null,
+ "requirements": null,
+ "planning": null,
+ "agents": [],
+ "skills": [],
+ "tests": [],
+ "evidence": null,
+ "audit": null,
+ "dependencies": [
+  "12"
+ ],
+ "history": [],
+ "approval": null,
+ "status": "LOCKED"
+}

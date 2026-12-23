@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "17",
+ "slug": "17-agent-orchestrator",
+ "title": "Agent Orchestrator",
+ "spec": null,
+ "requirements": null,
+ "planning": null,
+ "agents": [],
+ "skills": [],
+ "tests": [],
+ "evidence": null,
+ "audit": null,
+ "dependencies": [
+  "16"
+ ],
+ "history": [],
+ "approval": null,
+ "status": "LOCKED"
+}

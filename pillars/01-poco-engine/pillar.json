@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "01",
+ "slug": "01-poco-engine",
+ "title": "POCO Engine",
+ "spec": "pillars/01-poco-engine/README.md",
+ "requirements": "pillars/01-poco-engine/requirements.json",
+ "planning": "pillars/01-poco-engine/ai-labs-plan.json",
+ "agents": [
+  "poco-master",
+  "progress-registrar",
+  "resource-controller",
+  "udp-architecture",
+  "ai-solution-architect",
+  "mobile-architect",
+  "mobile-engineer",
+  "software-engineer",
+  "udp-performance",
+  "udp-testing",
+  "mobile-auditor",
+  "quality-auditor",
+  "udp-security",
+  "delivery-coordinator",
+  "udp-release"
+ ],
+ "skills": [
+  "android-engineer",
+  "mobile-performance",
+  "mobile-testing",
+  "mobile-privacy-permissions",
+  "performance-engineering",
+  "automated-testing",
+  "regression-testing",
+  "security-audit",
+  "supply-chain-security",
+  "software-architecture",
+  "checkpoint-recovery",
+  "token-optimization"
+ ],
+ "tests": [
+  "core/src/test",
+  "engine/src/test",
+  "tests/orchestration"
+ ],
+ "evidence": "registry/state.json",
+ "audit": "registry/state.json",
+ "dependencies": [],
+ "history": [
+  {
+   "seq": 2,
+   "at": "2026-12-23T00:48:21Z",
+   "type": "criteria.locked",
+   "actor": "cli"
+  }
+ ],
+ "approval": null,
+ "status": "IN_PROGRESS"
+}

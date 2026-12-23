@@ -1,0 +1,252 @@
+{
+ "schemaVersion": 1,
+ "source": "elonext-tech/ai-labs",
+ "commit": "866538119cea0be01727da868c830388873dd54c",
+ "license": "MIT",
+ "agents": [
+  {
+   "name": "udp-architecture",
+   "original": "udp_architecture",
+   "path": ".claude/agents/udp-architecture.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/udp_architecture.toml",
+   "sourceSha256": "6cb181ee38b321617c3074950198cb3216a8efd2851bcc8b034560e9194385a6",
+   "sha256": "dcfdcb9775f48d353613abdcf2c00bb0f8bf4e73a25d0dfa9fe4a657d46df3f2"
+  },
+  {
+   "name": "ai-solution-architect",
+   "original": "ai_solution_architect",
+   "path": ".claude/agents/ai-solution-architect.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/ai_solution_architect.toml",
+   "sourceSha256": "a1fb06993cb6c6d2eb02f1fa3e2c29e9ecb2be26c725fa1fcb328d02b64fa8e7",
+   "sha256": "411ca2fd80fe19ca1a3a38f3358f1806f7aceec1b10faacc30446f12d8c9cf4a"
+  },
+  {
+   "name": "mobile-architect",
+   "original": "mobile_architect",
+   "path": ".claude/agents/mobile-architect.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/mobile_architect.toml",
+   "sourceSha256": "24866ef13cbff63927c4b881b274f50d1ecb0c6275a6aaeaad43b8248a9cd9f4",
+   "sha256": "dc963b400e1e4df96c1a0dc3491df514c6ef7d3e41a11d0f30be1b276ad80457"
+  },
+  {
+   "name": "mobile-engineer",
+   "original": "mobile_engineer",
+   "path": ".claude/agents/mobile-engineer.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/mobile_engineer.toml",
+   "sourceSha256": "878bb437a791a313fcc74573f3c8c947354066de69ea186277005cb763584f11",
+   "sha256": "72fee557b644861de81d28e5d18378f5e9ee9cd2a3617ba9e1b50b1f0a537d75"
+  },
+  {
+   "name": "software-engineer",
+   "original": "software_engineer",
+   "path": ".claude/agents/software-engineer.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/software_engineer.toml",
+   "sourceSha256": "a3774fbe5a7152bd75384d51e77bccd826b8df4d14b6531f30c5bbcb57ef46ff",
+   "sha256": "66462d299a6021a9db2955866e9c84484e7e4be5648079033abab35954b273f5"
+  },
+  {
+   "name": "udp-performance",
+   "original": "udp_performance",
+   "path": ".claude/agents/udp-performance.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/udp_performance.toml",
+   "sourceSha256": "459e222136694a9e930b82afd9ac529bd3526e030320c681b4e06000b18d4516",
+   "sha256": "28f663eae7db9dea11d2b9b1d7c1fc37060ff09178ed37b72b7fd9efdf39ba6b"
+  },
+  {
+   "name": "udp-testing",
+   "original": "udp_testing",
+   "path": ".claude/agents/udp-testing.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/udp_testing.toml",
+   "sourceSha256": "420b772447d7cd686aa166b367874669616ec0f95c779b0b8ee305d48b9cdaa8",
+   "sha256": "5e8900082d9896e461c55f29ac1e038282f390e70d8cfae3b5f3f4c1377ed140"
+  },
+  {
+   "name": "mobile-auditor",
+   "original": "mobile_auditor",
+   "path": ".claude/agents/mobile-auditor.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/mobile_auditor.toml",
+   "sourceSha256": "d54110d5b75766d3b561436dbfff14490a13411603e0ac603f2c779448dd477f",
+   "sha256": "4e4bbfea2f40f4042b3683ac11aa5dd01941bfcaa130c3a06be84ab0bcb57fdf"
+  },
+  {
+   "name": "quality-auditor",
+   "original": "quality_auditor",
+   "path": ".claude/agents/quality-auditor.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/quality_auditor.toml",
+   "sourceSha256": "50a1779f7953d32a2179ad99a8077aee2ecc53890fe59634d82688745ee1770c",
+   "sha256": "c3d85e512db9550b410a638a6dc5d0ca3fd7707fb102248ea10b0f672e4dab07"
+  },
+  {
+   "name": "udp-security",
+   "original": "udp_security",
+   "path": ".claude/agents/udp-security.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/udp_security.toml",
+   "sourceSha256": "17dad2861e6d342e56c4448197ce5d2d18ea69dc1f3f15b7b6f95aa41e557def",
+   "sha256": "d02c1d6301fa6b044b81c27cac29c919ba06333e72f587ef751665bd0dcaee48"
+  },
+  {
+   "name": "delivery-coordinator",
+   "original": "delivery_coordinator",
+   "path": ".claude/agents/delivery-coordinator.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/delivery_coordinator.toml",
+   "sourceSha256": "68ed9806f84edc01ccb2f8bc3577a66bb9563256dfd8c19b2c61bc456ef98f71",
+   "sha256": "761dc33cd2154d69c347b7b6c49c755dd545f9dd3a80d7e8a9281a7b050d5212"
+  },
+  {
+   "name": "udp-release",
+   "original": "udp_release",
+   "path": ".claude/agents/udp-release.md",
+   "version": null,
+   "license": "MIT",
+   "sourcePath": "agents/udp_release.toml",
+   "sourceSha256": "7d38c9854c542ad00ca0710234e0e17b4eb2df932f6b8b2e8f5f0eed0cf83a28",
+   "sha256": "fdecb4c0a22250f8970f66f7faa8180a3f4fab154c7082973d54ad2cfb353a4b"
+  }
+ ],
+ "skills": [
+  {
+   "name": "android-engineer",
+   "path": ".claude/skills/android-engineer/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/android-engineer/SKILL.md",
+   "sourceSha256": "6802e4dc066b3562f78b9b7c70456526d8fb00fc9bd2fbfca84924cfe9b66cce",
+   "sha256": "6802e4dc066b3562f78b9b7c70456526d8fb00fc9bd2fbfca84924cfe9b66cce"
+  },
+  {
+   "name": "mobile-performance",
+   "path": ".claude/skills/mobile-performance/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/mobile-performance/SKILL.md",
+   "sourceSha256": "83fe5cae45db73958121b0180c54062daba8eda91ca93af75e4e0e681197db86",
+   "sha256": "83fe5cae45db73958121b0180c54062daba8eda91ca93af75e4e0e681197db86"
+  },
+  {
+   "name": "mobile-testing",
+   "path": ".claude/skills/mobile-testing/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/mobile-testing/SKILL.md",
+   "sourceSha256": "f7196dbe113c13c3d8926dcb1805b5a07b58d6b6f16857e9f05f2aad2d34a2ec",
+   "sha256": "f7196dbe113c13c3d8926dcb1805b5a07b58d6b6f16857e9f05f2aad2d34a2ec"
+  },
+  {
+   "name": "mobile-privacy-permissions",
+   "path": ".claude/skills/mobile-privacy-permissions/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/mobile-privacy-permissions/SKILL.md",
+   "sourceSha256": "ab205b777d973f810e497831f497b1d88dd2b972ce4b822790bb24d137a802fd",
+   "sha256": "ab205b777d973f810e497831f497b1d88dd2b972ce4b822790bb24d137a802fd"
+  },
+  {
+   "name": "performance-engineering",
+   "path": ".claude/skills/performance-engineering/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/performance-engineering/SKILL.md",
+   "sourceSha256": "37948924841ec6def065d66b77ea7beb425aeba5026422d6e249eeada08d77cc",
+   "sha256": "37948924841ec6def065d66b77ea7beb425aeba5026422d6e249eeada08d77cc"
+  },
+  {
+   "name": "automated-testing",
+   "path": ".claude/skills/automated-testing/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/automated-testing/SKILL.md",
+   "sourceSha256": "96d23c5c1ad2141cce9ad5637b822c28885e1d90959a564ac5d406194ef5a025",
+   "sha256": "96d23c5c1ad2141cce9ad5637b822c28885e1d90959a564ac5d406194ef5a025"
+  },
+  {
+   "name": "regression-testing",
+   "path": ".claude/skills/regression-testing/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/regression-testing/SKILL.md",
+   "sourceSha256": "6649b3317fad711a779b7cb18d0c82c6a63f5c5ef8db2bd7484b796496e3448e",
+   "sha256": "6649b3317fad711a779b7cb18d0c82c6a63f5c5ef8db2bd7484b796496e3448e"
+  },
+  {
+   "name": "security-audit",
+   "path": ".claude/skills/security-audit/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/security-audit/SKILL.md",
+   "sourceSha256": "62a59207f7fc4a55c347c336e5a486b95719c9bf3f07cfa11b9b1fddd110cbb0",
+   "sha256": "62a59207f7fc4a55c347c336e5a486b95719c9bf3f07cfa11b9b1fddd110cbb0"
+  },
+  {
+   "name": "supply-chain-security",
+   "path": ".claude/skills/supply-chain-security/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/supply-chain-security/SKILL.md",
+   "sourceSha256": "df709edd824b8c90173ae33d40746c9061cde37d677e5a0ce7f43c49d694af9e",
+   "sha256": "df709edd824b8c90173ae33d40746c9061cde37d677e5a0ce7f43c49d694af9e"
+  },
+  {
+   "name": "software-architecture",
+   "path": ".claude/skills/software-architecture/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/software-architecture/SKILL.md",
+   "sourceSha256": "f4d167ce4925a8c0d8692a283533f819174b408cbf5417c9eb665dd3add4b58a",
+   "sha256": "f4d167ce4925a8c0d8692a283533f819174b408cbf5417c9eb665dd3add4b58a"
+  },
+  {
+   "name": "checkpoint-recovery",
+   "path": ".claude/skills/checkpoint-recovery/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/checkpoint-recovery/SKILL.md",
+   "sourceSha256": "da43d05fda924664ee5e1bfef07da4d8978695f1ce5fd4e3c3373e2ebb3987d4",
+   "sha256": "da43d05fda924664ee5e1bfef07da4d8978695f1ce5fd4e3c3373e2ebb3987d4"
+  },
+  {
+   "name": "token-optimization",
+   "path": ".claude/skills/token-optimization/SKILL.md",
+   "version": "7.0.0",
+   "license": "MIT",
+   "sourcePath": "skills/token-optimization/SKILL.md",
+   "sourceSha256": "33d912e0be32f1c8cce599b841a8a1b9d77157cc533c9ff8a03c216b5d7609aa",
+   "sha256": "33d912e0be32f1c8cce599b841a8a1b9d77157cc533c9ff8a03c216b5d7609aa"
+  }
+ ],
+ "verification": {
+  "date": "2026-12-23",
+  "client": "Claude Code 2.1.356",
+  "verified": [
+   "claude plugin validate .claude: aprovado, código de saída 0",
+   "claude plugin validate em cópia temporária como plugin: 12 skills e 15 agentes reconhecidos, aprovado com aviso de autor ausente",
+   "As 12 skills apareceram na lista de skills disponíveis de uma sessão real do Claude Code",
+   "Hash de cada cópia conferido por python3 -m orchestration validate"
+  ],
+  "notVerified": [
+   "Execução de cada agente em uma sessão (exige chamada de modelo)",
+   "Eficácia das skills e dos agentes nas tarefas do pilar 01"
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+package com.elonext.poco.core.capabilities
+
+import com.elonext.poco.core.contracts.AndroidProfile
+import com.elonext.poco.core.contracts.Confidence
+import com.elonext.poco.core.contracts.CpuFeature
+import com.elonext.poco.core.contracts.DeviceProfile
+import com.elonext.poco.core.contracts.Fact
+import com.elonext.poco.core.contracts.FactState
+import com.elonext.poco.core.contracts.GraphicsApi
+import com.elonext.poco.core.contracts.GraphicsStage
+import com.elonext.poco.core.contracts.HardwareProfile
+import com.elonext.poco.core.contracts.OemProfile
+import com.elonext.poco.core.system.EnginePermission
+import com.elonext.poco.core.system.PermissionMatrix
+import com.elonext.poco.core.system.PermissionStatus
+
+/** Traduz os perfis em capacidades. É o único lugar que alimenta o registro a partir da detecção. */
+public object CapabilityMapper {
+    public fun map(
+        device: DeviceProfile,
+        hw: HardwareProfile,
+        android: AndroidProfile,
+        oem: OemProfile,
+        permissions: PermissionMatrix,
+        nowMs: Long,
+    ): List<Capability> = buildList {
+        add(fact("device.identity", "Identidade do aparelho", CapabilityCategory.DEVICE, device.commercialName, "perfil genérico"))
+        add(fact("soc.identity", "SoC", CapabilityCategory.DEVICE, hw.soc.name, "perfil conservador"))
+        for ((feature, state) in hw.cpu.features) add(cpu(feature, state))
+        add(graphics("gpu.opengl-es", "OpenGL ES", hw.gpu.openGlEs))
+        add(graphics("gpu.vulkan", "Vulkan", hw.gpu.vulkan))
+        add(fact("npu.announced", "NPU anunciada", CapabilityCategory.NEURAL, hw.neural.announced, "CPU"))
+        for (b in hw.neural.backends) {
+            add(Capability(
+                id = "npu.backend." + slug(b.id), name = b.id, category = CapabilityCategory.NEURAL, state = b.access,
+                source = "descoberta de backends", confidence = if (b.access.carriesValue) Confidence.HIGH else Confidence.NONE,
+                evidence = b.verifiedOperations.joinToString(prefix = "", postfix = "").ifEmpty { b.detail },
+                restrictions = listOfNotNull(b.failure), fallback = "runtime.cpu-basic",
+            ))
+        }
+        add(fact("memory.physical", "Memória física", CapabilityCategory.MEMORY, hw.memory.physicalBytes, "política conservadora"))
+        add(fact("memory.virtual-extension", "Expansão virtual de RAM", CapabilityCategory.MEMORY, hw.memory.virtualExtension, null))
+        add(fact("storage.private", "Armazenamento privado", CapabilityCategory.STORAGE, hw.storage.usableBytes, "somente memória"))
+        add(fact("abi.selected", "ABI em uso", CapabilityCategory.SYSTEM, hw.abi.selected, "rotinas Kotlin"))
+        add(fact("oem.version", "Interface ${oem.kind}", CapabilityCategory.SYSTEM, oem.version, "adaptador genérico"))
+        for ((feature, present) in android.features) {
+            add(Capability(
+                "android." + slug(feature.name), feature.name, CapabilityCategory.SYSTEM,
+                if (present) FactState.DETECTED else FactState.UNAVAILABLE, "Build.VERSION.SDK_INT",
+                if (present) Confidence.HIGH else Confidence.NONE, version = "API ${feature.minApi}+",
+                fallback = feature.alternative,
+            ))
+        }
+        for ((permission, status) in permissions.entries) add(permission(permission, status))
+        addAll(hw.peripherals)
+    }.map { it.copy(lastCheckedMs = nowMs) }
+
+    private fun fact(id: String, name: String, category: CapabilityCategory, fact: Fact<*>, fallback: String?) = Capability(
+        id, name, category, fact.state, fact.source, fact.confidence,
+        evidence = fact.value?.toString().orEmpty(), restrictions = listOf(fact.note).filter { it.isNotEmpty() }, fallback = fallback,
+    )
+
+    private fun cpu(feature: CpuFeature, state: FactState) = Capability(
+        id = "cpu." + slug(feature.name), name = feature.name, category = CapabilityCategory.CPU, state = state,
+        source = "HWCAP e cpu_features", confidence = if (state.carriesValue) Confidence.HIGH else Confidence.NONE,
+        evidence = if (state == FactState.VERIFIED) "rotina executada com resultado igual ao da básica" else "",
+        version = feature.minArch, fallback = "rotina básica",
+    )
+
+    private fun graphics(id: String, name: String, api: GraphicsApi): Capability {
+        val state = when (api.stage) {
+            GraphicsStage.UNKNOWN -> FactState.UNKNOWN
+            GraphicsStage.UNAVAILABLE -> FactState.UNAVAILABLE
+            GraphicsStage.ANNOUNCED -> FactState.REPORTED
+            GraphicsStage.AVAILABLE, GraphicsStage.INITIALIZED -> FactState.DETECTED
+            GraphicsStage.OPERATION_VERIFIED -> FactState.VERIFIED
+            GraphicsStage.DRIVER_FAILURE -> FactState.ERROR
+        }
+        return Capability(
+            id, name, CapabilityCategory.GPU, state, "etapa ${api.stage}",
+            if (state.carriesValue) Confidence.HIGH else Confidence.NONE,
+            evidence = api.detail.ifBlank { if (state == FactState.VERIFIED) "operação de teste concluída" else "" },
+            version = api.version, fallback = "CPU",
+        )
+    }
+
+    private fun permission(p: EnginePermission, status: PermissionStatus): Capability {
+        val state = when (status) {
+            PermissionStatus.GRANTED -> FactState.DETECTED
+            PermissionStatus.DENIED -> FactState.BLOCKED
+            PermissionStatus.NOT_DECLARED, PermissionStatus.NOT_APPLICABLE -> FactState.UNAVAILABLE
+            PermissionStatus.UNKNOWN -> FactState.UNKNOWN
+        }
+        return Capability(
+            "permission." + slug(p.name), p.capability, CapabilityCategory.PERMISSION, state, p.manifestName,
+            if (state.carriesValue) Confidence.HIGH else Confidence.NONE, restrictions = listOf(p.kind.name),
+            fallback = "recurso desligado",
+        )
+    }
+
+    public fun slug(text: String): String =
+        text.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-').ifEmpty { "sem-nome" }
+}

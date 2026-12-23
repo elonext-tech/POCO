@@ -1,0 +1,40 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "evidence",
+ "type": "object",
+ "required": [
+  "path",
+  "kind",
+  "sha256",
+  "device"
+ ],
+ "properties": {
+  "path": {
+   "type": "string",
+   "minLength": 1
+  },
+  "kind": {
+   "type": "string",
+   "enum": [
+    "physical",
+    "unit",
+    "instrumented",
+    "emulator",
+    "static",
+    "document",
+    "audit"
+   ]
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "device": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "additionalProperties": false
+}

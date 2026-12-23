@@ -1,0 +1,20 @@
+{
+ "schemaVersion": 1,
+ "id": "08",
+ "slug": "08-always-listening",
+ "title": "Always Listening",
+ "spec": null,
+ "requirements": null,
+ "planning": null,
+ "agents": [],
+ "skills": [],
+ "tests": [],
+ "evidence": null,
+ "audit": null,
+ "dependencies": [
+  "07"
+ ],
+ "history": [],
+ "approval": null,
+ "status": "LOCKED"
+}

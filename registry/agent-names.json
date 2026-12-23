@@ -1,0 +1,17 @@
+{
+ "poco_master": "poco-master",
+ "progress_registrar": "progress-registrar",
+ "resource_controller": "resource-controller",
+ "udp_architecture": "udp-architecture",
+ "ai_solution_architect": "ai-solution-architect",
+ "mobile_architect": "mobile-architect",
+ "mobile_engineer": "mobile-engineer",
+ "software_engineer": "software-engineer",
+ "udp_performance": "udp-performance",
+ "udp_testing": "udp-testing",
+ "mobile_auditor": "mobile-auditor",
+ "quality_auditor": "quality-auditor",
+ "udp_security": "udp-security",
+ "delivery_coordinator": "delivery-coordinator",
+ "udp_release": "udp-release"
+}

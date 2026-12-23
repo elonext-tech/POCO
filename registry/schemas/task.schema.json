@@ -1,0 +1,232 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "task",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "pillar",
+  "component",
+  "requirement",
+  "agent",
+  "role",
+  "skills",
+  "priority",
+  "dependsOn",
+  "state",
+  "createdAt",
+  "startedAt",
+  "finishedAt",
+  "durationSeconds",
+  "files",
+  "tests",
+  "bugs",
+  "blockers",
+  "evidence",
+  "commit",
+  "approval",
+  "result",
+  "metrics"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^T-[0-9]{4,}$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 1
+  },
+  "pillar": {
+   "type": "string",
+   "pattern": "^(0[1-9]|1[0-9]|20)$"
+  },
+  "component": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "requirement": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "agent": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9-]{1,63}$"
+  },
+  "role": {
+   "type": "string",
+   "enum": [
+    "executor",
+    "auditor",
+    "coordinator"
+   ]
+  },
+  "skills": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "priority": {
+   "type": "string",
+   "enum": [
+    "P0",
+    "P1",
+    "P2",
+    "P3"
+   ]
+  },
+  "dependsOn": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "state": {
+   "type": "string",
+   "enum": [
+    "WAITING",
+    "IN_PROGRESS",
+    "DONE",
+    "FAILED",
+    "CANCELLED"
+   ]
+  },
+  "createdAt": {
+   "type": "string",
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "startedAt": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "finishedAt": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "durationSeconds": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0
+  },
+  "files": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "tests": {
+   "type": "object",
+   "required": [
+    "run",
+    "passed",
+    "failed",
+    "skipped"
+   ],
+   "properties": {
+    "run": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "passed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "failed": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "skipped": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "additionalProperties": false
+  },
+  "bugs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "blockers": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "$ref": "evidence.schema.json"
+   }
+  },
+  "commit": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "approval": {
+   "type": "string",
+   "enum": [
+    "PENDING",
+    "APPROVED",
+    "REJECTED"
+   ]
+  },
+  "result": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "metrics": {
+   "type": "object",
+   "required": [
+    "tokensIn",
+    "tokensOut",
+    "actionsMinutes"
+   ],
+   "properties": {
+    "tokensIn": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "tokensOut": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    },
+    "actionsMinutes": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "minimum": 0
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "additionalProperties": false
+}

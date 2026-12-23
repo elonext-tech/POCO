@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">POCO Diagnóstico</string>
+    <string name="loading">Detectando…</string>
+    <string name="diagnose">Diagnóstico completo</string>
+    <string name="consent_title">Executar diagnóstico completo?</string>
+    <string name="consent_text">Serão executados testes curtos de CPU, GPU e NPU. Câmera e microfone não são usados e nada é enviado pela internet.</string>
+    <string name="run">Executar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="share">Compartilhar JSON</string>
+</resources>

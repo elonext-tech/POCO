@@ -1,0 +1,189 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "state",
+ "type": "object",
+ "required": [
+  "schemaVersion",
+  "seq",
+  "eventHash",
+  "updatedAt",
+  "currentPillar",
+  "pillars",
+  "requirements",
+  "tasks",
+  "suites",
+  "runs",
+  "issues",
+  "audits",
+  "note"
+ ],
+ "properties": {
+  "schemaVersion": {
+   "const": 1
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "eventHash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "updatedAt": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+  },
+  "currentPillar": {
+   "type": "string",
+   "pattern": "^(0[1-9]|1[0-9]|20)$"
+  },
+  "pillars": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "status",
+     "approval",
+     "criteriaSha256",
+     "requiredDocs",
+     "history"
+    ],
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "LOCKED",
+       "IN_PROGRESS",
+       "APPROVED"
+      ]
+     },
+     "approval": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "required": [
+       "by",
+       "quote",
+       "source",
+       "at",
+       "seq"
+      ],
+      "properties": {
+       "by": {
+        "const": "owner"
+       },
+       "quote": {
+        "type": "string",
+        "minLength": 1
+       },
+       "source": {
+        "type": "string",
+        "minLength": 1
+       },
+       "at": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+       },
+       "seq": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "additionalProperties": false
+     },
+     "criteriaSha256": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "requiredDocs": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "history": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "seq",
+        "at",
+        "type",
+        "actor"
+       ],
+       "properties": {
+        "seq": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "at": {
+         "type": "string",
+         "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "type": {
+         "type": "string"
+        },
+        "actor": {
+         "type": "string"
+        }
+       },
+       "additionalProperties": false
+      }
+     }
+    },
+    "additionalProperties": false
+   }
+  },
+  "requirements": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "requirement-record.schema.json"
+   }
+  },
+  "tasks": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "task.schema.json"
+   }
+  },
+  "suites": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "testrun.schema.json"
+   }
+  },
+  "runs": {
+   "type": "array",
+   "items": {
+    "$ref": "testrun.schema.json"
+   }
+  },
+  "issues": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "issue.schema.json"
+   }
+  },
+  "audits": {
+   "type": "array",
+   "items": {
+    "$ref": "audit.schema.json"
+   }
+  },
+  "note": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ },
+ "additionalProperties": false
+}

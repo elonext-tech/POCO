@@ -1,0 +1,1395 @@
+{
+ "schemaVersion": 1,
+ "pillar": "01",
+ "requiredDocsCount": 15,
+ "components": [
+  {
+   "id": "PE-001",
+   "title": "Device Detector",
+   "ownerCriteria": "Identificação correta dos modelos cadastrados. Nenhuma identificação inventada. Modelos desconhecidos tratados sem travamento. Funcionamento integral offline.",
+   "criteria": [
+    {
+     "id": "PE-001.1",
+     "title": "Todos os modelos do catálogo são identificados corretamente pelos campos do Build",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-001.2",
+     "title": "Nenhuma identificação é inventada: sem prova suficiente o resultado é desconhecido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-001.3",
+     "title": "Modelo não cadastrado é tratado sem travamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-001.4",
+     "title": "Funciona integralmente offline",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-001.5",
+     "title": "Nomes comerciais parecidos, variantes regionais e aparelhos rebatizados são distinguidos; ROM modificada é sinalizada sem presumir autenticidade",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-001.6",
+     "title": "IMEI, número de série, MAC e identificadores pessoais nunca são coletados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-002",
+   "title": "Hardware Profiler",
+   "ownerCriteria": "Gerar um HardwareProfile versionado e consistente, sem valores falsos quando uma informação não puder ser consultada.",
+   "criteria": [
+    {
+     "id": "PE-002.1",
+     "title": "HardwareProfile versionado e consistente entre consultas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-002.2",
+     "title": "Informação que não pode ser consultada aparece como desconhecida, nunca com valor falso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-002.3",
+     "title": "Cada recurso distingue informado pelo fabricante, detectado, testado, indisponível e desconhecido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-002.4",
+     "title": "Câmera e microfone nunca são abertos na identificação básica",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-003",
+   "title": "SoC Detector",
+   "ownerCriteria": "Reconhecer os SoCs cadastrados; SoC desconhecido recebe perfil conservador; nenhuma capacidade é deduzida apenas da marca.",
+   "criteria": [
+    {
+     "id": "PE-003.1",
+     "title": "Os SoCs cadastrados são reconhecidos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-003.2",
+     "title": "SoC desconhecido recebe perfil conservador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-003.3",
+     "title": "Nenhuma capacidade é declarada apenas pela marca do SoC",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-004",
+   "title": "CPU Profiler",
+   "ownerCriteria": "Zero falhas por instrução inválida; fallback funcional; detecção consistente com o sistema; testes em arquiteturas ARM.",
+   "criteria": [
+    {
+     "id": "PE-004.1",
+     "title": "Zero falhas por instrução inválida nos caminhos otimizados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-004.2",
+     "title": "Fallback genérico funciona quando a instrução não existe",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-004.3",
+     "title": "Recursos detectados são consistentes com o que o sistema informa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-004.4",
+     "title": "Testes executados em arquitetura ARM, com o ambiente usado declarado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-005",
+   "title": "GPU Detector",
+   "ownerCriteria": "Detectar a GPU sem travar aparelhos incompatíveis; liberar todos os recursos; distinguir anunciado, disponível, inicializado, testado e falha de driver.",
+   "criteria": [
+    {
+     "id": "PE-005.1",
+     "title": "GPU detectada sem travar aparelhos incompatíveis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-005.2",
+     "title": "Todos os recursos gráficos são liberados, inclusive nos caminhos de erro",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-005.3",
+     "title": "Anunciado, disponível, inicialização OK, teste OK e falha de driver são estados distintos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-006",
+   "title": "NPU Detector",
+   "ownerCriteria": "Classificar em disponível, indisponível, desconhecido e verificado, sem falsos positivos; manter separados os três fatos.",
+   "criteria": [
+    {
+     "id": "PE-006.1",
+     "title": "Classificação em disponível, indisponível, desconhecido e verificado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-006.2",
+     "title": "Nenhum falso positivo: sem prova de execução não há estado verificado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-006.3",
+     "title": "Hardware presente, interface acessível e execução comprovada são três fatos separados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-007",
+   "title": "RAM Profiler",
+   "ownerCriteria": "Perfis corretos para aparelhos de entrada, intermediários e avançados, inclusive com pouca memória; RAM virtual não é confundida com RAM física.",
+   "criteria": [
+    {
+     "id": "PE-007.1",
+     "title": "Perfis corretos para aparelhos de entrada, intermediários e avançados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-007.2",
+     "title": "Situação de pouca memória é detectada e muda o perfil",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-007.3",
+     "title": "RAM virtual não é contada como RAM física",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-008",
+   "title": "Storage Profiler",
+   "ownerCriteria": "Detectar espaço insuficiente, evitar falhas de escrita e não pedir permissões desnecessárias.",
+   "criteria": [
+    {
+     "id": "PE-008.1",
+     "title": "Espaço insuficiente é detectado antes da escrita",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-008.2",
+     "title": "Falhas de escrita são evitadas ou tratadas sem deixar arquivo parcial",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-008.3",
+     "title": "Nenhuma permissão de armazenamento desnecessária é declarada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-009",
+   "title": "Android Detector",
+   "ownerCriteria": "Nenhum acesso a API incompatível em versões antigas e atuais; minSdk definido por levantamento real.",
+   "criteria": [
+    {
+     "id": "PE-009.1",
+     "title": "Nenhum acesso a API incompatível na versão mínima suportada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-009.2",
+     "title": "Nenhum acesso a API incompatível ou removida nas versões atuais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-009.3",
+     "title": "minSdk definido por levantamento real dos aparelhos POCO, com a fonte registrada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-010",
+   "title": "HyperOS Adapter",
+   "ownerCriteria": "Compatibilidade comprovada nos aparelhos HyperOS disponíveis, com limitações documentadas; UNKNOWN quando não detectável.",
+   "criteria": [
+    {
+     "id": "PE-010.1",
+     "title": "Compatibilidade comprovada em aparelho HyperOS físico disponível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    },
+    {
+     "id": "PE-010.2",
+     "title": "Limitações do HyperOS documentadas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-010.3",
+     "title": "Resultado UNKNOWN quando a versão não pode ser detectada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-011",
+   "title": "MIUI Adapter",
+   "ownerCriteria": "O adaptador funciona e é seguro quando a versão da MIUI não é identificável; interface comum OemAdapter.",
+   "criteria": [
+    {
+     "id": "PE-011.1",
+     "title": "Versões conhecidas da MIUI são identificadas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-011.2",
+     "title": "Comportamento seguro quando a versão da MIUI não é identificável",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-011.3",
+     "title": "MIUI e HyperOS implementam a interface comum OemAdapter",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-012",
+   "title": "ABI Manager",
+   "ownerCriteria": "Nenhuma biblioteca nativa incompatível com as ABIs declaradas; páginas de 4 KB e 16 KB; impacto de tamanho por ABI.",
+   "criteria": [
+    {
+     "id": "PE-012.1",
+     "title": "Nenhuma biblioteca nativa incompatível com as ABIs declaradas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-012.2",
+     "title": "Bibliotecas compatíveis com páginas de memória de 4 KB e 16 KB",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-012.3",
+     "title": "Impacto de tamanho medido para cada ABI",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-013",
+   "title": "Capability Registry",
+   "ownerCriteria": "Todos os componentes consultam o registro, sem detecção duplicada; atualização atômica; snapshots imutáveis; esquema versionado.",
+   "criteria": [
+    {
+     "id": "PE-013.1",
+     "title": "Todos os componentes consultam o registro, sem detecção duplicada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-013.2",
+     "title": "Atualização atômica sob concorrência",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-013.3",
+     "title": "Snapshots entregues aos consumidores são imutáveis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-013.4",
+     "title": "Esquema do registro é versionado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-014",
+   "title": "Compatibility Database",
+   "ownerCriteria": "Cobertura integral dos modelos POCO encontrados nas fontes adotadas, com divergências registradas; nenhum modelo fictício; atualização independente.",
+   "criteria": [
+    {
+     "id": "PE-014.1",
+     "title": "Cobertura integral dos modelos POCO encontrados nas fontes adotadas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-014.2",
+     "title": "Divergências entre fontes registradas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-014.3",
+     "title": "Nenhum modelo fictício: toda entrada tem fonte rastreável",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-014.4",
+     "title": "A base pode ser atualizada de forma independente do código",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-015",
+   "title": "Performance Profiler",
+   "ownerCriteria": "Resultados reproduzíveis e medições reais; testes em desktop nunca apresentados como desempenho em POCO.",
+   "criteria": [
+    {
+     "id": "PE-015.1",
+     "title": "Resultados reproduzíveis, com variação registrada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-015.2",
+     "title": "Medições reais obtidas em aparelho POCO físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    },
+    {
+     "id": "PE-015.3",
+     "title": "Medição em desktop ou emulador é rotulada e nunca apresentada como desempenho em POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-016",
+   "title": "Adaptive Configuration",
+   "ownerCriteria": "Configuração consistente em todos os cenários, inclusive aparelhos desconhecidos e de entrada; histerese; decisões explicáveis.",
+   "criteria": [
+    {
+     "id": "PE-016.1",
+     "title": "Configuração consistente em todos os cenários testados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-016.2",
+     "title": "Aparelhos desconhecidos e de entrada recebem configuração segura",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-016.3",
+     "title": "Histerese impede oscilação entre configurações",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-016.4",
+     "title": "Cada decisão informa o motivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-017",
+   "title": "Resource Policy Engine",
+   "ownerCriteria": "Nenhuma política permite execução ilimitada ou incompatível.",
+   "criteria": [
+    {
+     "id": "PE-017.1",
+     "title": "Nenhuma política permite execução ilimitada de threads, memória ou tempo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-017.2",
+     "title": "Nenhuma política permite execução incompatível com as capacidades do aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-017.3",
+     "title": "Combinações extremas de entrada continuam dentro dos limites",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-018",
+   "title": "Runtime Selector",
+   "ownerCriteria": "Escolha determinística do backend compatível e fallback correto em caso de falha.",
+   "criteria": [
+    {
+     "id": "PE-018.1",
+     "title": "Mesma entrada produz sempre a mesma escolha",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-018.2",
+     "title": "Somente backend compatível é escolhido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-018.3",
+     "title": "Falha do backend leva ao fallback correto",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-019",
+   "title": "Safe Fallback",
+   "ownerCriteria": "Testes de injeção de falhas passam sem travamento nem estado inconsistente.",
+   "criteria": [
+    {
+     "id": "PE-019.1",
+     "title": "Testes de injeção de falhas passam sem travamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-019.2",
+     "title": "Nenhum estado inconsistente permanece depois da falha",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-019.3",
+     "title": "A cadeia de fallback sempre termina em uma opção segura",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-020",
+   "title": "System Monitor",
+   "ownerCriteria": "Sobrecarga mínima e nenhum monitoramento contínuo em repouso.",
+   "criteria": [
+    {
+     "id": "PE-020.1",
+     "title": "Nenhum monitoramento contínuo em repouso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-020.2",
+     "title": "Sobrecarga mínima de CPU e bateria medida em aparelho físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    },
+    {
+     "id": "PE-020.3",
+     "title": "Todos os observadores são encerrados quando não há consumidor",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-021",
+   "title": "Permission Detector",
+   "ownerCriteria": "Inicialização sem permissões sensíveis; comportamento seguro quando o usuário nega.",
+   "criteria": [
+    {
+     "id": "PE-021.1",
+     "title": "Inicialização completa sem permissões sensíveis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-021.2",
+     "title": "Comportamento seguro quando o usuário nega uma permissão",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-021.3",
+     "title": "Estado das permissões informado sem abrir solicitação ao usuário",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-022",
+   "title": "Hardware Abstraction",
+   "ownerCriteria": "Cada provedor é substituível, testável e integrável de forma independente.",
+   "criteria": [
+    {
+     "id": "PE-022.1",
+     "title": "Cada provedor pode ser substituído sem mudar os consumidores",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-022.2",
+     "title": "Cada provedor é testável de forma isolada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-022.3",
+     "title": "Cada provedor pode ser integrado de forma independente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-023",
+   "title": "Diagnostic Engine",
+   "ownerCriteria": "Toda falha prevista tem diagnóstico identificável e acionável.",
+   "criteria": [
+    {
+     "id": "PE-023.1",
+     "title": "Toda falha prevista tem código de diagnóstico identificável",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-023.2",
+     "title": "Cada diagnóstico indica uma ação",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-023.3",
+     "title": "O diagnóstico não expõe dados pessoais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-024",
+   "title": "Future Device Support",
+   "ownerCriteria": "Modelos não cadastrados seguem fluxo seguro e nunca são marcados como homologados; contrato de atualização assinada do catálogo, sem execução de código.",
+   "criteria": [
+    {
+     "id": "PE-024.1",
+     "title": "Modelo não cadastrado segue fluxo seguro",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-024.2",
+     "title": "Modelo não cadastrado nunca é marcado como homologado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-024.3",
+     "title": "Atualização do catálogo só é aceita com assinatura válida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-024.4",
+     "title": "Atualização do catálogo não executa código",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "PE-025",
+   "title": "Validation Engine",
+   "ownerCriteria": "Todos os requisitos obrigatórios têm evidência rastreável; verificações de consistência.",
+   "criteria": [
+    {
+     "id": "PE-025.1",
+     "title": "Todos os requisitos obrigatórios têm evidência rastreável",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-025.2",
+     "title": "Inconsistências entre componentes são detectadas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "PE-025.3",
+     "title": "A validação falha quando falta evidência",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "PG-001",
+   "title": "Perfil básico concluído em até 1 s em aparelho POCO físico",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "PG-002",
+   "title": "Consulta em cache com P95 de até 50 ms em aparelho POCO físico",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "PG-003",
+   "title": "SBOM gerado e conferido",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "PG-004",
+   "title": "Licenças das dependências conferidas",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "PG-005",
+   "title": "Verificação de vulnerabilidades das dependências executada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "PG-006",
+   "title": "Build reproduzível: duas compilações limpas geram o mesmo artefato",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "PG-007",
+   "title": "Revisão independente do pilar aprovada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "audit"
+  },
+  {
+   "id": "PG-008",
+   "title": "Os 15 documentos obrigatórios estão completos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "documents"
+  },
+  {
+   "id": "PG-009",
+   "title": "Homologação física no POCO X8 Pro",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  }
+ ]
+}
