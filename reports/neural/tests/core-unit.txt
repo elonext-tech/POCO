@@ -1,0 +1,138 @@
+commit b0384d6 aprovados 137 falhas 0 pulados 0 executado 2026-12-23T10:32:32.084Z
+PASS AuditConcurrencyTest :: acelerador mais lento que a CPU de referencia nao passa a frente dela
+PASS AuditConcurrencyTest :: acelerador usado como alternativa tambem precisa de vaga custosa
+PASS AuditConcurrencyTest :: cancelamento atrasado nao interrompe o pedido de outro chamador
+PASS AuditConcurrencyTest :: consulta de operadores com defeito nao impede a CPU de referencia
+PASS AuditConcurrencyTest :: diagnostico nao guarda texto livre recebido do chamador ou do motor
+PASS AuditConcurrencyTest :: erro de ligacao na consulta de operadores nao escapa de run
+PASS AuditConcurrencyTest :: estresse de envio, prazo, cancelamento e fechamento nao perde pedido nem thread
+PASS AuditConcurrencyTest :: estresse do engine com cancelamento, descarga e pressao de memoria
+PASS AuditConcurrencyTest :: fechar durante a calibracao nao grava reprovacao permanente
+PASS AuditConcurrencyTest :: modelo carregado sem sessao e solto por descarga e por pressao de memoria
+PASS AuditConcurrencyTest :: modelo nao e lido duas vezes enquanto a sessao dele esta aberta
+PASS AuditConcurrencyTest :: pedidos em rajada usam a concorrencia permitida mesmo com uma thread ociosa
+PASS AuditConcurrencyTest :: prazo esgotado na calibracao nao vira reprovacao de precisao
+PASS AuditConcurrencyTest :: reducao do orcamento de memoria alcanca as sessoes ociosas
+PASS AuditConcurrencyTest :: saidas e resultados nao dependem de buffers de outro pedido
+PASS AuditConcurrencyTest :: trabalho que nao parou continua contando no limite da politica
+PASS AuditEngineRound2Test :: calibracao nova substitui as latencias antigas
+PASS AuditEngineRound2Test :: calibrar sem vaga custosa ainda valida a CPU
+PASS AuditEngineRound2Test :: com duas vagas o motor preso nao impede a CPU de referencia
+PASS AuditEngineRound2Test :: consumo medido em um modelo nao decide a rota de outro
+PASS AuditEngineRound2Test :: estresse com trabalho preso nunca passa do limite nem perde vaga
+PASS AuditEngineRound2Test :: measure so lanca erro tipado
+PASS AuditEngineRound2Test :: nome recebido do chamador nao passa por tipo de falha
+PASS AuditEngineRound2Test :: ordem dos motores respeita as regras em qualquer combinacao
+PASS AuditEngineRound2Test :: vaga presa volta quando o trabalho para e o engine se recupera
+PASS AuditFuzzTest :: bytes aleatorios com assinatura valida nunca escapam
+PASS AuditFuzzTest :: catalogo mutado so passa com nomes simples e campos validos
+PASS AuditFuzzTest :: grafo mutado aceito nao le fora dos limites na CPU de referencia
+PASS AuditFuzzTest :: parser recusa mutacoes sempre com erro tipado
+PASS AuditFuzzTest :: referencias mutadas sao recusadas com erro tipado
+PASS AuditNumericTest :: os seis modelos reproduzem o gabarito oficial dentro da tolerancia
+PASS AuditStoreRound2Test :: catalogo danificado pode ser reposto pela mesma versao
+PASS AuditStoreRound2Test :: dois catalogos seguidos sem os arquivos mantem todos os modelos que funcionavam
+PASS AuditStoreRound2Test :: estresse de instalacao e leitura nunca anuncia modelo que nao abre
+PASS AuditStoreRound2Test :: instalacao interrompida do catalogo pode ser repetida
+PASS AuditStoreRound2Test :: remover um modelo nao apaga o conteudo que outro ainda usa
+PASS AuditStoreRound2Test :: reparo so aceita o mesmo catalogo
+PASS AuditStoreRound2Test :: varios catalogos pendentes atendem ate cada arquivo chegar
+PASS AuditStoreTest :: catalogo instalado danificado nao derruba os modelos embutidos
+PASS AuditStoreTest :: catalogo novo sem o arquivo novo nao anuncia um modelo que nao abre
+PASS AuditStoreTest :: custo de autenticar o catalogo fica registrado
+PASS AuditStoreTest :: instalacao lenta nao bloqueia a inferencia
+PASS AuditStoreTest :: mesma versao com outro conteudo e recusada
+PASS AuditStoreTest :: nome reservado do catalogo e arquivos compartilhados sao recusados
+PASS AuditStoreTest :: run nao le o catalogo na thread de quem chama
+PASS AuditStoreTest :: troca da chave confiavel permite instalar um catalogo novo
+PASS AuditStoreTest :: versao anterior e recusada mesmo depois de o modelo sair do catalogo
+PASS BudgetTest :: contratos de temperatura e bateria so conseguem restringir
+PASS BudgetTest :: memoria do perfil limita mesmo com politica folgada
+PASS BudgetTest :: orcamento nunca passa da politica em nenhuma combinacao
+PASS BudgetTest :: perfil vem das capacidades e informacao ausente e conservadora
+PASS BudgetTest :: retrato de hardware nao carrega nome, modelo nem codename
+PASS HostReport :: variantes reais aprovadas, medidas e comparadas com a origem
+PASS ModelFilesTest :: arquivos adulterados so produzem erro tipado
+PASS ModelFilesTest :: catalogo confere com os arquivos
+PASS ModelFilesTest :: conteudos sem relacao com o formato sao recusados
+PASS ModelFilesTest :: grafo lido tem tipos, formas e opcoes do arquivo
+PASS ModelFilesTest :: leitor e tensores nao usam metodos de buffer ausentes no Android 8_1
+PASS ModelFilesTest :: manifesto divergente do arquivo e recusado
+PASS ModelFilesTest :: referencias truncadas, de outro modelo ou adulteradas sao recusadas
+PASS ModelFilesTest :: variantes sao comparadas por medicao e perda desconhecida nao e aceita
+PASS NeuralBenchmarkTest :: mede tudo e identifica o ambiente
+PASS NeuralBenchmarkTest :: memoria do processo e lida do sistema
+PASS NeuralBenchmarkTest :: o que nao da para medir fica ausente
+PASS NeuralBenchmarkTest :: saida que varia e apontada e a sessao fecha mesmo com falha
+PASS NeuralEngineTest :: acelerador so entra depois da calibracao e so quando e mais rapido
+PASS NeuralEngineTest :: admissao e sempre devolvida
+PASS NeuralEngineTest :: aparelho desconhecido usa so a CPU de referencia ou otimizada
+PASS NeuralEngineTest :: buffers da conversao voltam para a reserva e a pressao de memoria os devolve
+PASS NeuralEngineTest :: calibracao reprova o que falha sem derrubar as demais
+PASS NeuralEngineTest :: descarregar libera o modelo e o uso seguinte recarrega
+PASS NeuralEngineTest :: diagnostico nao contem entradas nem saidas, tem teto e pode ser apagado
+PASS NeuralEngineTest :: erros previstos voltam tipados
+PASS NeuralEngineTest :: execucao parcial aparece como hibrida e a volta para a CPU como recuperacao
+PASS NeuralEngineTest :: falha volta para o proximo motor, uma tentativa por pedido, e o repetido e suspenso
+PASS NeuralEngineTest :: medicao passa pela admissao, devolve a vaga e registra o consumo medido
+PASS NeuralEngineTest :: modelo real do arquivo ao resultado, so com CPU de referencia
+PASS NeuralEngineTest :: motor travado nao consome o prazo inteiro e o proximo responde
+PASS NeuralEngineTest :: pedido por tarefa em ponto flutuante serve qualquer variante e volta em ponto flutuante
+PASS NeuralEngineTest :: pedidos simultaneos nao misturam resultados e carregam uma vez
+PASS NeuralEngineTest :: prazo curto do chamador nao suspende um motor saudavel
+PASS NeuralEngineTest :: referencia reprovada na validacao continua atendendo e avisa
+PASS NeuralEngineTest :: resultado fora da tolerancia recusa o motor para o modelo e registra
+PASS NeuralEngineTest :: tempo esgotado e cancelamento recuperam a sessao
+PASS NeuralEngineTest :: toda variante real executa pela tarefa e o roteador usa a menor suficiente
+PASS ReferenceCpuBackendTest :: NaN na entrada aparece na saida e nunca vira um resultado normal
+PASS ReferenceCpuBackendTest :: a posicao dos buffers do chamador nao muda
+PASS ReferenceCpuBackendTest :: a prova de execucao lista cada operador e a rotina usada
+PASS ReferenceCpuBackendTest :: a rotina de produto escalar recebida e usada nos modelos inteiros e hibridos
+PASS ReferenceCpuBackendTest :: cada operador reproduz o interpretador oficial
+PASS ReferenceCpuBackendTest :: cancelar interrompe no meio e a sessao continua utilizavel
+PASS ReferenceCpuBackendTest :: duas sessoes do mesmo modelo nao compartilham estado
+PASS ReferenceCpuBackendTest :: entradas invalidas e sessao encerrada sao recusadas com erro tipado
+PASS ReferenceCpuBackendTest :: multiplicador de ponto fixo fica a no maximo uma unidade do valor real
+PASS ReferenceCpuBackendTest :: operador fora da lista e dimensoes incoerentes sao recusados na abertura
+PASS ReferenceCpuBackendTest :: todos os modelos do catalogo ficam dentro da tolerancia do runtime oficial
+PASS RouterTest :: CPU de referencia e sempre a ultima e nunca some
+PASS RouterTest :: acelerador so passa a frente com medicao melhor que a da CPU
+PASS RouterTest :: calor severo deixa so a CPU
+PASS RouterTest :: consumo medido decide so em economia e so com todos medidos
+PASS RouterTest :: escolhe a menor variante suficiente
+PASS RouterTest :: motivos de recusa sao especificos
+PASS RouterTest :: nenhum campo do retrato de hardware traz nome comercial ou codename
+PASS RouterTest :: orcamento nunca passa da politica e aceita so restricao dos outros pilares
+PASS RouterTest :: perfil vem das capacidades e o desconhecido e o mais conservador
+PASS SchedulerTest :: cancelamento do chamador interrompe em execucao e remove da fila
+PASS SchedulerTest :: concorrencia nunca passa do limite nem quando ele diminui
+PASS SchedulerTest :: encerrar cancela limpa a fila e recusa novos pedidos
+PASS SchedulerTest :: falha do trabalho chega inteira e interrupcao do backend nao parece cancelamento do chamador
+PASS SchedulerTest :: fila cheia recusa com erro tipado e volta a aceitar
+PASS SchedulerTest :: prioridade maior sai antes e na mesma prioridade vale a ordem de chegada
+PASS SchedulerTest :: tempo esgotado interrompe o trabalho e o seguinte funciona
+PASS SchedulerTest :: threads terminam sozinhas quando nao ha trabalho e voltam depois
+PASS SchedulerTest :: trabalho que ignora o cancelamento ocupa so a propria vaga ate parar
+PASS SecureModelStoreTest :: catalogo exige assinatura da chave confiavel, tambem depois de gravado
+PASS SecureModelStoreTest :: codigo executavel, caminhos e campos obrigatorios ausentes sao recusados
+PASS SecureModelStoreTest :: conteudo recusado nao deixa resto nem substitui o anterior
+PASS SecureModelStoreTest :: entre repositorios vale a versao mais nova
+PASS SecureModelStoreTest :: instala, le de fora do APK e confere a cada leitura
+PASS SecureModelStoreTest :: link simbolico para fora do diretorio e recusado
+PASS SecureModelStoreTest :: versao anterior ou repetida e recusada e a nova remove o que saiu do catalogo
+PASS SessionManagerTest :: descarregar durante o uso espera a devolucao
+PASS SessionManagerTest :: falta de memoria fecha a ociosa mais antiga e nunca a que esta em uso
+PASS SessionManagerTest :: orcamento de threads menor reabre a sessao e o mesmo orcamento reutiliza
+PASS SessionManagerTest :: pedidos simultaneos abrem uma unica sessao e nunca a usam ao mesmo tempo
+PASS SessionManagerTest :: sessao com defeito e descartada e abertura com falha nao deixa reserva
+PASS SessionManagerTest :: sessao ociosa vence e o modelo e esquecido
+PASS TensorSpecTest :: o tamanho em bytes nunca estoura
+PASS TensorTest :: NaN e tamanhos errados sao recusados sem escrever nada
+PASS TensorTest :: buffers sao reaproveitados zerados e devolucao dupla e recusada
+PASS TensorTest :: cada canal usa a propria escala
+PASS TensorTest :: conversao de meia precisao coincide com a do JDK em todos os valores
+PASS TensorTest :: falta de memoria devolve as reservas, tenta de novo e so entao falha
+PASS TensorTest :: quantidade, tipo, forma e quantizacao sao conferidos
+PASS TensorTest :: quantizacao erra no maximo meio passo e satura nas pontas
+PASS TensorTest :: quatro bits ocupam meio byte com o primeiro valor na parte baixa
+PASS TensorTest :: validacao recusa saida errada, vazia ou nao finita

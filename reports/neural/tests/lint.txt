@@ -1,0 +1,5 @@
+commit d87df31 erros 0 chamadas de API acima da mínima (NewApi, InlinedApi) 6
+minSdk 27; ./gradlew :neural:lintRelease, com as dependências do módulo
+warning ChromeOsAbiSupport 2
+warning InlinedApi 6
+warning UseRequiresApi 4

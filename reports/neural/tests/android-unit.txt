@@ -1,0 +1,22 @@
+commit d87df31 aprovados 21 falhas 0 pulados 0 executado 2026-12-23T10:33:01.181Z
+PASS AuditCompiledBackendTest :: manifestDeclaresNoPermissionNorComponent
+PASS AuditCompiledBackendTest :: partialAccelerationDoesNotWriteTheMarkerOnEveryInference
+PASS FileCalibrationStoreTest :: arquivo ausente, corrompido ou enorme vale como sem medicao
+PASS FileCalibrationStoreTest :: diretorio sem escrita nao derruba o engine
+PASS FileCalibrationStoreTest :: grava, substitui e le de volta
+PASS NeuralAndroidTest :: acceleratorIsClaimedOnlyWhenTheRuntimeConfirmsIt
+PASS NeuralAndroidTest :: callerBufferPositionIsPreserved
+PASS NeuralAndroidTest :: crashDisablesOnlyThatBackendUntilTheSystemChanges
+PASS NeuralAndroidTest :: delegationIsReadOnlyFromOwnProcessThreadAndInterval
+PASS NeuralAndroidTest :: detectionFailureBecomesUnavailable
+PASS NeuralAndroidTest :: failedRunProvesNothing
+PASS NeuralAndroidTest :: gpuNamesTheMissingModule
+PASS NeuralAndroidTest :: hardwarePictureComesFromTheRealPocoEngineSnapshot
+PASS NeuralAndroidTest :: linkageErrorIsTypedAndMultipleInputsAreRefused
+PASS NeuralAndroidTest :: markerExistsDuringAccessAndIsRemovedAfterwards
+PASS NeuralAndroidTest :: nativeKernelRequiresVerifiedCapability
+PASS NeuralAndroidTest :: npuSeparatesHardwareFromRuntime
+PASS NeuralAndroidTest :: ordinaryFailureIsNotACrashAndUnwritableMarkerBlocksTheDriver
+PASS NeuralAndroidTest :: statusFieldsAreParsedOrAbsent
+PASS NeuralAndroidTest :: withoutLibrariesEveryBackendIsUnavailableWithReasonAndNeverThrows
+PASS NeuralAndroidTest :: xnnpackWithoutRuntimeReportIsNotClaimed
