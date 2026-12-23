@@ -16,4 +16,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "elonext-poco-core"
-include(":core", ":engine", ":neural-core", ":sample", ":benchmark", ":macrobenchmark")
+include(":core", ":engine", ":neural-core", ":neural", ":sample", ":benchmark", ":macrobenchmark")
