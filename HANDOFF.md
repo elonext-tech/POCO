@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 170, 2026-12-23T17:33:11Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 174, 2026-12-23T17:58:29Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-03-instant-response` |
-| Commit na geração | `f344142 Pilar 03: registro, auditoria final, painel e continuidade` |
-| Última atividade | 2026-12-23T17:33:11Z |
+| Commit na geração | `cc634dc Coleta da prova do XNNPACK sob carga e frases novas do conjunto 8` |
+| Última atividade | 2026-12-23T17:58:29Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Pilar 02: rodar 3 rodadas frias na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh) para encerrar o BUG-0001. Pilar 03: ampliar a linguagem pelos erros dos conjuntos 5 a 7 e medir uma vez em conjunto inédito (IR-002.4); medir o despacho de telas em aparelho (IR-024.3). Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. O proprietário decide sobre a licença do runtime QNN e os riscos residuais de docs/instant/SECURITY.md.
+O código mudou depois das evidências Android (38c3d81): repetir instrumentados nas APIs 27, 30 e 36. BUG-0002: conferir a prova do XNNPACK sob carga. Pilar 02: rodar 3 rodadas frias na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh) para encerrar o BUG-0001. Pilar 03: ampliar a linguagem pelos erros dos conjunto 8 (88,95%) e medir uma vez em conjunto inédito (IR-002.4); medir o despacho de telas em aparelho (IR-024.3). Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. O proprietário decide sobre a licença do runtime QNN e os riscos residuais de docs/instant/SECURITY.md.
 
 ## Em andamento
 
@@ -192,7 +192,7 @@ Pendências por componente:
 - sample-api37: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api36-atd: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - neural-core-unit: 155 ok, 0 falhas, 0 pulados (2026-12-23T15:41:59Z)
-- neural-android-unit: 26 ok, 0 falhas, 0 pulados (2026-12-23T15:42:00Z)
+- neural-android-unit: 30 ok, 0 falhas, 0 pulados (2026-12-23T17:58:17Z)
 - neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T15:42:01Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:57Z)
@@ -203,7 +203,7 @@ Pendências por componente:
 - neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T17:30:22Z)
 - neural-homologation-tools: 27 ok, 0 falhas, 0 pulados (2026-12-23T12:38:41Z)
 - neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:38:42Z)
-- instant-core-unit: 146 ok, 0 falhas, 0 pulados (2026-12-23T15:41:48Z)
+- instant-core-unit: 147 ok, 0 falhas, 0 pulados (2026-12-23T17:58:16Z)
 - instant-android-unit: 24 ok, 0 falhas, 0 pulados (2026-12-23T15:41:50Z)
 - instant-dataset: 60 ok, 0 falhas, 0 pulados (2026-12-23T15:41:51Z)
 - instant-policy: 8 ok, 0 falhas, 0 pulados (2026-12-23T15:41:52Z)
@@ -253,7 +253,7 @@ Pendências por componente:
 - `reports/instant/instrumented/a36d-38c3d81/instrumentation.txt` (testes instant-instrumented-api36)
 - `reports/instant/tests/android-unit.txt` (testes instant-android-unit)
 - `reports/instant/tests/core-regression.txt` (testes instant-regression-core)
-- `reports/instant/tests/core-unit.txt` (testes instant-core-unit)
+- `reports/instant/tests/core-unit-2.txt` (testes instant-core-unit)
 - `reports/instant/tests/dataset.txt` (testes instant-dataset)
 - `reports/instant/tests/engine-regression.txt` (testes instant-regression-engine)
 - `reports/instant/tests/homologation.txt` (testes instant-homologation-tools)
@@ -270,7 +270,7 @@ Pendências por componente:
 - `reports/neural/instrumented/a36d-38c3d81/instrumentation.txt` (testes neural-instrumented-api36)
 - `reports/neural/native-arm.json` (testes neural-native-arm)
 - `reports/neural/rehearsal/api30.json` (testes neural-rehearsal-api30)
-- `reports/neural/tests/android-unit-3.txt` (testes neural-android-unit)
+- `reports/neural/tests/android-unit-4.txt` (testes neural-android-unit)
 - `reports/neural/tests/core-unit-3.txt` (testes neural-core-unit)
 - `reports/neural/tests/homologation.txt` (testes neural-homologation-tools)
 - `reports/neural/tests/lint-3.txt` (testes neural-lint)

@@ -5,7 +5,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | Suíte | Ambiente | Aprovados | Falhas | Pulados | Commit | Evidência |
 |---|---|---|---|---|---|---|
 | instant-android-unit | computador | 24 | 0 | 0 | `38c3d81` | `reports/instant/tests/android-unit.txt` |
-| instant-core-unit | computador | 146 | 0 | 0 | `38c3d81` | `reports/instant/tests/core-unit.txt` |
+| instant-core-unit | computador | 147 | 0 | 0 | `cc634dc` | `reports/instant/tests/core-unit-2.txt` |
 | instant-dataset | computador | 60 | 0 | 0 | `38c3d81` | `reports/instant/tests/dataset.txt` |
 | instant-docs | computador | 1 | 0 | 0 | `38c3d81` | `docs/instant/COMPATIBILITY.md` |
 | instant-homologation-tools | computador | 34 | 0 | 0 | `38c3d81` | `reports/instant/tests/homologation.txt` |
@@ -36,7 +36,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 |---|---|---|---|
 | AuditTest | 19 | 0 | 0 |
 | CriteriaTest | 12 | 0 | 0 |
-| EvaluationTest | 9 | 0 | 0 |
+| EvaluationTest | 10 | 0 | 0 |
 | InstantEngineTest | 18 | 0 | 0 |
 | AppResolverTest | 11 | 0 | 0 |
 | DecisionTest | 5 | 0 | 0 |

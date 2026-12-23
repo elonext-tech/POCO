@@ -4,7 +4,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 
 | Suíte | Ambiente | Aprovados | Falhas | Pulados | Commit | Evidência |
 |---|---|---|---|---|---|---|
-| neural-android-unit | computador | 26 | 0 | 0 | `38c3d81` | `reports/neural/tests/android-unit-3.txt` |
+| neural-android-unit | computador | 30 | 0 | 0 | `cc634dc` | `reports/neural/tests/android-unit-4.txt` |
 | neural-cold-cache-r8 | emulador Android | 7 | 0 | 0 | `38c3d81` | `reports/neural/instrumented/a36d-38c3d81/LEIA.md` |
 | neural-core-unit | computador | 155 | 0 | 0 | `38c3d81` | `reports/neural/tests/core-unit-3.txt` |
 | neural-docs | computador | 1 | 0 | 0 | `38c3d81` | `docs/neural/COMPATIBILITY.md` |
@@ -29,7 +29,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | AuditCompiledBackendTest | 4 | 0 | 0 |
 | BatteryEnergyTest | 3 | 0 | 0 |
 | FileCalibrationStoreTest | 3 | 0 | 0 |
-| NeuralAndroidTest | 16 | 0 | 0 |
+| NeuralAndroidTest | 20 | 0 | 0 |
 
 ### neural-core-unit
 

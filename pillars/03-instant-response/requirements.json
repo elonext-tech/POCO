@@ -302,8 +302,8 @@
       "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ConceptReader.kt"
      ],
      "tests": [],
-     "result": "Medido uma vez em cada conjunto inédito, com a linguagem congelada: 93,29% (conjunto 5), 92,02% (6) e 95,13% (7), abaixo de 98%",
-     "commit": "2d76563",
+     "result": "Conjunto 8, inédito, medido uma vez com a linguagem congelada em b834eac: 88,95% (90,70% aceitando unidades abreviadas), abaixo de 98%. Anteriores: 93,29%, 92,02% e 95,13%",
+     "commit": "cc634dc",
      "evidence": [
       {
        "path": "reports/instant/evaluation/conjunto-5-primeira-medicao.txt",
@@ -321,6 +321,12 @@
        "path": "reports/instant/evaluation/conjunto-7-primeira-medicao.txt",
        "kind": "unit",
        "sha256": "729fb5aa9a0ae27de7726c616fbde2bdd0609f921abaf0837104e1b8e381f368",
+       "device": null
+      },
+      {
+       "path": "reports/instant/evaluation/conjunto-8-primeira-medicao.txt",
+       "kind": "unit",
+       "sha256": "8b953bf7c6ce1ab32cd15b71338910ee1b26eff1585d51ec991166b497cfa140",
        "device": null
       }
      ],

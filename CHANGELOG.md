@@ -10,7 +10,7 @@
 - Correção: sete achados médios da auditoria de segurança, cada um com teste (`reports/instant/audit/seguranca.md`).
 - Correção: cada comando tem a própria pergunta de confirmação; antes a dúvida mostrava um valor interno ("on").
 - Correção: negação, desistência, adiamento e troca de alvo no meio da frase não executam mais o comando citado.
-- Não atendidos: IR-002.4 (93,29%, 92,02% e 95,13% em três conjuntos inéditos, para 98%) e IR-024.3 (despacho P95 acima de 300 ms no Android 11 emulado e ao abrir telas).
+- Não atendidos: IR-002.4 (93,29%, 92,02%, 95,13% e 88,95% em quatro conjuntos inéditos, para 98%) e IR-024.3 (despacho P95 acima de 300 ms no Android 11 emulado e ao abrir telas).
 - Roteiro de homologação física em um comando: `tools/homologation/instant_physical.py`.
 - `anticipate` aceita o pilar seguinte ao último antecipado, com a autorização literal do proprietário.
 
@@ -21,6 +21,7 @@
 - CPU de referência em Kotlin e leitor TFLite próprios, sem biblioteca nativa.
 - `neural`: LiteRT 2.5.0 com XNNPACK na CPU; GPU, Qualcomm e MediaTek por módulos oficiais opcionais.
 - Correção (BUG-0001): a vaga de processamento é emprestada enquanto a biblioteca do LiteRT carrega e só volta quando o trabalho termina; o prazo conta desde a fila e a CPU de referência continua disponível.
+- BUG-0002, em correção: a coleta da prova do XNNPACK aproveita o que já leu, lê só o log desde a abertura e volta a procurar em execuções seguintes. Testada só no computador; falta medir sob carga no Android.
 - Seis modelos reais de dígitos em FP32, FP16, INT8 e INT4, com gabarito do interpretador oficial.
 - `neural-sample`: pacote minificado que prova a execução e servirá à homologação física.
 - Guava do LiteRT forçado para 33.8.0 por causa do aviso GHSA-xxph-c9ww-hj94.

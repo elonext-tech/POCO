@@ -1,0 +1,31 @@
+commit cc634dc aprovados 30 falhas 0 pulados 0 executado 2026-12-23T17:55:03.208Z
+PASS AuditCompiledBackendTest :: concurrentSilentOpeningsNeverSearchWithoutLimit
+PASS AuditCompiledBackendTest :: manifestDeclaresNoPermissionNorComponent
+PASS AuditCompiledBackendTest :: partialAccelerationDoesNotWriteTheMarkerOnEveryInference
+PASS AuditCompiledBackendTest :: silentLogIsAbandonedOnlyAfterEightOpeningsInARow
+PASS BatteryEnergyTest :: contador de energia tem prioridade
+PASS BatteryEnergyTest :: leitura ausente devolve null e nao soma o trecho perdido
+PASS BatteryEnergyTest :: queda de tensao sem queda de carga nao conta como consumo
+PASS FileCalibrationStoreTest :: arquivo ausente, corrompido ou enorme vale como sem medicao
+PASS FileCalibrationStoreTest :: diretorio sem escrita nao derruba o engine
+PASS FileCalibrationStoreTest :: grava, substitui e le de volta
+PASS NeuralAndroidTest :: acceleratorIsClaimedOnlyWhenTheRuntimeConfirmsIt
+PASS NeuralAndroidTest :: callerBufferPositionIsPreserved
+PASS NeuralAndroidTest :: crashDisablesOnlyThatBackendUntilTheSystemChanges
+PASS NeuralAndroidTest :: delegationIsReadOnlyFromOwnProcessThreadAndInterval
+PASS NeuralAndroidTest :: detectionFailureBecomesUnavailable
+PASS NeuralAndroidTest :: failedRunProvesNothing
+PASS NeuralAndroidTest :: gpuNamesTheMissingModule
+PASS NeuralAndroidTest :: hardwarePictureComesFromTheRealPocoEngineSnapshot
+PASS NeuralAndroidTest :: interruptedLogReadKeepsWhatWasAlreadyWritten
+PASS NeuralAndroidTest :: lateProofReenablesTheSearchOnOpening
+PASS NeuralAndroidTest :: linkageErrorIsTypedAndMultipleInputsAreRefused
+PASS NeuralAndroidTest :: logReadStartsAtTheOpening
+PASS NeuralAndroidTest :: markerExistsDuringAccessAndIsRemovedAfterwards
+PASS NeuralAndroidTest :: nativeKernelRequiresVerifiedCapability
+PASS NeuralAndroidTest :: npuSeparatesHardwareFromRuntime
+PASS NeuralAndroidTest :: ordinaryFailureIsNotACrashAndUnwritableMarkerBlocksTheDriver
+PASS NeuralAndroidTest :: proofSearchResumesAfterLoadAndIsBounded
+PASS NeuralAndroidTest :: statusFieldsAreParsedOrAbsent
+PASS NeuralAndroidTest :: withoutLibrariesEveryBackendIsUnavailableWithReasonAndNeverThrows
+PASS NeuralAndroidTest :: xnnpackWithoutRuntimeReportIsNotClaimed
