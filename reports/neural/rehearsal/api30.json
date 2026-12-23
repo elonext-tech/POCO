@@ -1,0 +1,88 @@
+{
+ "context": {
+  "environment": "EMULATOR",
+  "deviceModel": "Android ATD built for x86_64",
+  "systemBuild": "10147527",
+  "engineVersion": "0.1.0",
+  "isPoco": false
+ },
+ "rehearsal": true,
+ "device": null,
+ "commit": "0947e0a427a2373316c6f2079b44162fdeaf27b8",
+ "failures": [],
+ "armGain": {},
+ "xnnpackGain": {
+  "digits-cnn-fp16": {
+   "runs": [
+    1.135
+   ],
+   "median": 1.135,
+   "complete": true
+  },
+  "digits-cnn-fp32": {
+   "runs": [
+    0.333
+   ],
+   "median": 0.333,
+   "complete": true
+  },
+  "digits-cnn-int4": {
+   "runs": [
+    0.443
+   ],
+   "median": 0.443,
+   "complete": true
+  },
+  "digits-cnn-int8": {
+   "runs": [
+    4.92
+   ],
+   "median": 4.92,
+   "complete": true
+  },
+  "digits-mlp-fp32": {
+   "runs": [
+    0.837
+   ],
+   "median": 0.837,
+   "complete": true
+  },
+  "digits-mlp-int8": {
+   "runs": [
+    1.186
+   ],
+   "median": 1.186,
+   "complete": true
+  }
+ },
+ "accelerated": {
+  "NE-006.4": [],
+  "NE-007.4": [],
+  "NE-008.3": []
+ },
+ "energy": [],
+ "energyComplete": false,
+ "peakBatteryCelsius": 25.0,
+ "runs": [
+  {
+   "variant": "cpu",
+   "round": 0,
+   "apkSha256": "7773007a97328f67f1d638ebdcf5f11ae87779e73b8fbd0b9b2708cb0be04acc"
+  },
+  {
+   "variant": "cpu",
+   "round": 0,
+   "apkSha256": "955a33984f7fc2af4df72be865c8fc6dfd5b6f0c7a07bc1c59f2ea342c4201d0"
+  }
+ ],
+ "criteria": {
+  "NE-004.3": "NOT_PHYSICAL",
+  "NE-005.5": "NOT_PHYSICAL",
+  "NE-006.4": "NOT_PHYSICAL",
+  "NE-007.4": "NOT_PHYSICAL",
+  "NE-008.3": "NOT_PHYSICAL",
+  "NE-016.4": "NOT_PHYSICAL",
+  "NE-009.4": "NOT_PHYSICAL",
+  "NE-022.4": "NOT_PHYSICAL"
+ }
+}

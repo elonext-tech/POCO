@@ -125,4 +125,17 @@ class SchedulerTest {
         assertEquals(NeuralErrorCode.ENGINE_CLOSED, code { s.submit(WorkPriority.CRITICAL, 100) { } })
         assertEquals(0, s.stats.threads); assertFalse(s.stats.running > 0)
     }
+
+    /** O aviso chega depois que a manutenção já olhou o orçamento e antes de a thread dormir. */
+    @Test(timeout = 10_000) fun `aviso durante a manutencao nao se perde`() = runBlocking<Unit> {
+        val calls = java.util.concurrent.atomic.AtomicInteger()
+        lateinit var scheduler: InferenceScheduler
+        scheduler = InferenceScheduler(1, 4, { 1 }, idle = { if (calls.incrementAndGet() == 1) scheduler.refresh(); 60_000L })
+        scheduler.use {
+            it.submit(WorkPriority.USER_VISIBLE, 1_000) { }
+            val end = System.nanoTime() + 3_000_000_000
+            while (calls.get() < 2 && System.nanoTime() < end) Thread.sleep(5)
+            assertTrue("manutencao repetida: ${calls.get()}", calls.get() >= 2)
+        }
+    }
 }

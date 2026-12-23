@@ -15,6 +15,7 @@
 - Homologação física do pilar 02 em um comando (`tools/homologation/neural_physical.py`): reconhece o aparelho, mede em rodadas alternadas, conclui por critério e consolida NG-009.
 - Consumo pelo medidor da bateria, temperatura e queda de velocidade por calor em carga prolongada, com parada a 45 °C. Sem medidor, na tomada ou sem resolução, o consumo fica ausente.
 - Variantes `qualcomm` e `mediatek` do `neural-sample`, com os runtimes oficiais. O QNN, de licença proprietária, só entra se o proprietário informar `-Ppoco.qnn=<versão>`.
+- Correção: o aviso de mudança de orçamento podia se perder enquanto o agendador fazia a manutenção, e as sessões ociosas continuavam na memória. Reproduzido em teste.
 - Comparação da rotina ARM com a básica e pacote compilado antes de medir.
 - Painel: responsável, dependências, tempo, compatibilidade e os seis estados pedidos pelo proprietário.
 

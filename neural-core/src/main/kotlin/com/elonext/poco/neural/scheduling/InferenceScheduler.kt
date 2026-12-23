@@ -83,6 +83,9 @@ public class InferenceScheduler(
     private var unresponsive = 0
     private var closed = false
 
+    /** Conta os avisos de [refresh]: um que chegue durante a manutenção não pode se perder. */
+    private var refreshes = 0L
+
     public val stats: SchedulerStats get() = lock.withLock { SchedulerStats(running, queue.size, workers.size, unresponsive) }
 
     /** Lança [NeuralException] com QUEUE_FULL, TIMEOUT ou ENGINE_CLOSED; falhas de [work] chegam como foram lançadas. */
@@ -139,7 +142,7 @@ public class InferenceScheduler(
     }
 
     /** Avisa que [limit] pode ter mudado. */
-    public fun refresh(): Unit = lock.withLock { changed.signalAll() }
+    public fun refresh(): Unit = lock.withLock { refreshes++; changed.signalAll() }
 
     private fun spawn() {
         if (workers.size >= maxThreads) return
@@ -177,13 +180,16 @@ public class InferenceScheduler(
         var deadline = System.nanoTime() + keepAliveMs * 1_000_000
         while (true) {
             // Fora do lock: a manutenção usa as travas das sessões.
-            val again = if (lock.withLock { closed || queue.isNotEmpty() }) null else runCatching(idle).getOrNull()
+            val (busy, seen) = lock.withLock { (closed || queue.isNotEmpty()) to refreshes }
+            val again = if (busy) null else runCatching(idle).getOrNull()
             lock.withLock {
                 if (closed) return null
                 if (queue.isNotEmpty() && running < limit().coerceIn(1, maxThreads)) {
                     running++
                     return queue.poll()!!.also { it.running = true; current += it }
                 }
+                // A manutenção olhou os limites antigos: repete em vez de dormir.
+                if (!busy && refreshes != seen) continue
                 if (again != null) deadline = System.nanoTime() + keepAliveMs * 1_000_000
                 val left = deadline - System.nanoTime()
                 if (queue.isEmpty() && again == null && left <= 0) return null
