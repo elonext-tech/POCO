@@ -10,7 +10,8 @@
 - Correção: sete achados médios da auditoria de segurança, cada um com teste (`reports/instant/audit/seguranca.md`).
 - Correção: cada comando tem a própria pergunta de confirmação; antes a dúvida mostrava um valor interno ("on").
 - Correção: negação, desistência, adiamento e troca de alvo no meio da frase não executam mais o comando citado.
-- Não atendidos: IR-002.4 (93,29%, 92,02%, 95,13% e 88,95% em quatro conjuntos inéditos, para 98%) e IR-024.3 (despacho P95 acima de 300 ms no Android 11 emulado e ao abrir telas).
+- Leitura por estrutura do pedido (ação, objeto e valor em qualquer ordem) quando nenhuma frase do catálogo serve, e correção falada que usa o pedido final.
+- Não atendidos: IR-002.4 (93,29%, 92,02%, 95,13%, 88,95% e 94,55% em cinco conjuntos novos, para 98%) e IR-024.3 (despacho P95 acima de 300 ms no Android 11 emulado e ao abrir telas).
 - Roteiro de homologação física em um comando: `tools/homologation/instant_physical.py`.
 - `anticipate` aceita o pilar seguinte ao último antecipado, com a autorização literal do proprietário.
 
@@ -21,7 +22,8 @@
 - CPU de referência em Kotlin e leitor TFLite próprios, sem biblioteca nativa.
 - `neural`: LiteRT 2.5.0 com XNNPACK na CPU; GPU, Qualcomm e MediaTek por módulos oficiais opcionais.
 - Correção (BUG-0001): a vaga de processamento é emprestada enquanto a biblioteca do LiteRT carrega e só volta quando o trabalho termina; o prazo conta desde a fila e a CPU de referência continua disponível.
-- BUG-0002, em correção: a coleta da prova do XNNPACK aproveita o que já leu, lê só o log desde a abertura e volta a procurar em execuções seguintes. Testada só no computador; falta medir sob carga no Android.
+- BUG-0002, em correção: a prova do XNNPACK vem do plano de execução do próprio LiteRT, que não se perde sob carga; o log virou segunda fonte. Sem prova, o estado é desconhecido.
+- BUG-0001: sem memória para a thread de carga, o pedido segue pela CPU e nada fica na fila; falta de memória na carga solta as sessões ociosas.
 - Seis modelos reais de dígitos em FP32, FP16, INT8 e INT4, com gabarito do interpretador oficial.
 - `neural-sample`: pacote minificado que prova a execução e servirá à homologação física.
 - Guava do LiteRT forçado para 33.8.0 por causa do aviso GHSA-xxph-c9ww-hj94.

@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 174, 2026-12-23T17:58:29Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 185, 2026-12-23T18:26:12Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-03-instant-response` |
-| Commit na geração | `cc634dc Coleta da prova do XNNPACK sob carga e frases novas do conjunto 8` |
-| Última atividade | 2026-12-23T17:58:29Z |
+| Commit na geração | `5585f83 Neural: teste no aparelho usa o grafo real do modelo` |
+| Última atividade | 2026-12-23T18:26:12Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-O código mudou depois das evidências Android (38c3d81): repetir instrumentados nas APIs 27, 30 e 36. BUG-0002: conferir a prova do XNNPACK sob carga. Pilar 02: rodar 3 rodadas frias na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh) para encerrar o BUG-0001. Pilar 03: ampliar a linguagem pelos erros dos conjunto 8 (88,95%) e medir uma vez em conjunto inédito (IR-002.4); medir o despacho de telas em aparelho (IR-024.3). Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. O proprietário decide sobre a licença do runtime QNN e os riscos residuais de docs/instant/SECURITY.md.
+Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
 
 ## Em andamento
 
@@ -191,19 +191,19 @@ Pendências por componente:
 - sample-api36: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api37: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api36-atd: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
-- neural-core-unit: 155 ok, 0 falhas, 0 pulados (2026-12-23T15:41:59Z)
-- neural-android-unit: 30 ok, 0 falhas, 0 pulados (2026-12-23T17:58:17Z)
+- neural-core-unit: 158 ok, 0 falhas, 0 pulados (2026-12-23T18:14:42Z)
+- neural-android-unit: 32 ok, 0 falhas, 0 pulados (2026-12-23T18:14:44Z)
 - neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T15:42:01Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:57Z)
 - neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T17:21:12Z)
 - neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T17:21:15Z)
-- neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T17:28:58Z)
+- neural-instrumented-api36: 11 ok, 0 falhas, 0 pulados (2026-12-23T18:26:09Z)
 - neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T17:21:18Z)
 - neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T17:30:22Z)
 - neural-homologation-tools: 27 ok, 0 falhas, 0 pulados (2026-12-23T12:38:41Z)
 - neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:38:42Z)
-- instant-core-unit: 147 ok, 0 falhas, 0 pulados (2026-12-23T17:58:16Z)
+- instant-core-unit: 153 ok, 0 falhas, 0 pulados (2026-12-23T18:17:30Z)
 - instant-android-unit: 24 ok, 0 falhas, 0 pulados (2026-12-23T15:41:50Z)
 - instant-dataset: 60 ok, 0 falhas, 0 pulados (2026-12-23T15:41:51Z)
 - instant-policy: 8 ok, 0 falhas, 0 pulados (2026-12-23T15:41:52Z)
@@ -253,7 +253,7 @@ Pendências por componente:
 - `reports/instant/instrumented/a36d-38c3d81/instrumentation.txt` (testes instant-instrumented-api36)
 - `reports/instant/tests/android-unit.txt` (testes instant-android-unit)
 - `reports/instant/tests/core-regression.txt` (testes instant-regression-core)
-- `reports/instant/tests/core-unit-2.txt` (testes instant-core-unit)
+- `reports/instant/tests/core-unit-3.txt` (testes instant-core-unit)
 - `reports/instant/tests/dataset.txt` (testes instant-dataset)
 - `reports/instant/tests/engine-regression.txt` (testes instant-regression-engine)
 - `reports/instant/tests/homologation.txt` (testes instant-homologation-tools)
@@ -267,11 +267,11 @@ Pendências por componente:
 - `reports/neural/instrumented/a30-38c3d81/instrumentation.txt` (testes neural-instrumented-api30)
 - `reports/neural/instrumented/a36d-38c3d81/LEIA.md` (testes neural-cold-cache-r8)
 - `reports/neural/instrumented/a36d-38c3d81/frio-1/rodada-1/logcat-homologation.txt` (testes neural-sample-r8)
-- `reports/neural/instrumented/a36d-38c3d81/instrumentation.txt` (testes neural-instrumented-api36)
+- `reports/neural/instrumented/a36d-5585f83/instrumentation.txt` (testes neural-instrumented-api36)
 - `reports/neural/native-arm.json` (testes neural-native-arm)
 - `reports/neural/rehearsal/api30.json` (testes neural-rehearsal-api30)
-- `reports/neural/tests/android-unit-4.txt` (testes neural-android-unit)
-- `reports/neural/tests/core-unit-3.txt` (testes neural-core-unit)
+- `reports/neural/tests/android-unit-5.txt` (testes neural-android-unit)
+- `reports/neural/tests/core-unit-4.txt` (testes neural-core-unit)
 - `reports/neural/tests/homologation.txt` (testes neural-homologation-tools)
 - `reports/neural/tests/lint-3.txt` (testes neural-lint)
 - `reports/neural/vulnerabilities.json` (testes neural-supply-chain)

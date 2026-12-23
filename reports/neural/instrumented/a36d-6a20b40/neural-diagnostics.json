@@ -1,0 +1,4736 @@
+{
+ "engineVersion": "0.1.0",
+ "environment": "36/13847098/2.5.0/0.1.0",
+ "hardware": {
+  "arch": "X86_64",
+  "cores": 3,
+  "cpuFeatures": [],
+  "gpuFamily": "SOFTWARE",
+  "gpuDriver": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+  "openGlEs": "OPERATION_VERIFIED",
+  "vulkan": "OPERATION_VERIFIED",
+  "socVendor": "OTHER",
+  "neuralStatus": "UNAVAILABLE",
+  "physicalMemoryMb": null,
+  "androidApi": 36,
+  "pageSize": 4096,
+  "verifiedOperations": [
+   "runtime.cpu-basic.dot-i8",
+   "runtime.cpu-optimized.dot-i8"
+  ]
+ },
+ "budget": {
+  "profile": "C",
+  "memoryMb": 32,
+  "concurrency": 1,
+  "threads": 1,
+  "timeoutMs": 2000,
+  "backends": [
+   "CPU_BASIC"
+  ],
+  "restrictions": [
+   "Política conservadora: informações insuficientes",
+   "Perfil C: somente CPU"
+  ]
+ },
+ "backends": [
+  {
+   "engine": "litert-xnnpack",
+   "backend": "CPU_OPTIMIZED",
+   "availability": {
+    "available": true,
+    "reason": "Runtime LiteRT presente no pacote",
+    "version": "2.5.0"
+   },
+   "state": "CLOSED",
+   "priority": 0,
+   "provenOperators": [],
+   "compatibleModels": [
+    "digits-cnn-fp16",
+    "digits-cnn-fp32",
+    "digits-cnn-int4",
+    "digits-cnn-int8",
+    "digits-mlp-fp32",
+    "digits-mlp-int8"
+   ],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-gpu",
+   "backend": "GPU",
+   "availability": {
+    "available": false,
+    "reason": "Módulo opcional litert-gpu ausente do pacote",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 1,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-npu-qualcomm",
+   "backend": "NPU_QUALCOMM",
+   "availability": {
+    "available": false,
+    "reason": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 2,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-npu-mediatek",
+   "backend": "NPU_MEDIATEK",
+   "availability": {
+    "available": false,
+    "reason": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 3,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "referencia-kotlin",
+   "backend": "CPU_BASIC",
+   "availability": {
+    "available": true,
+    "reason": "Kotlin puro, sem dependência do aparelho",
+    "version": "1.0.0"
+   },
+   "state": "CLOSED",
+   "priority": 4,
+   "provenOperators": [
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "DEQUANTIZE",
+    "FULLY_CONNECTED",
+    "MAX_POOL_2D",
+    "RESHAPE",
+    "SOFTMAX"
+   ],
+   "compatibleModels": [
+    "digits-cnn-int4",
+    "digits-cnn-int8",
+    "digits-mlp-fp32",
+    "digits-mlp-int8"
+   ],
+   "rejectedModels": [],
+   "successes": 144,
+   "failures": 2,
+   "recentFailures": [
+    {
+     "code": "TIMEOUT",
+     "cause": "",
+     "type": ""
+    },
+    {
+     "code": "TIMEOUT",
+     "cause": "",
+     "type": ""
+    }
+   ],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-builtin",
+   "backend": "CPU_OPTIMIZED",
+   "availability": {
+    "available": true,
+    "reason": "Runtime LiteRT presente no pacote",
+    "version": "2.5.0"
+   },
+   "state": "CLOSED",
+   "priority": 5,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "referencia-basica",
+   "backend": "CPU_BASIC",
+   "availability": {
+    "available": true,
+    "reason": "Kotlin puro, sem dependência do aparelho",
+    "version": "1.0.0"
+   },
+   "state": "CLOSED",
+   "priority": 6,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  }
+ ],
+ "scheduler": {
+  "running": 0,
+  "queued": 0,
+  "threads": 3,
+  "unresponsive": 0
+ },
+ "sessions": {
+  "open": 0,
+  "busy": 0,
+  "memoryMb": 0,
+  "opened": 6,
+  "reused": 144,
+  "closed": 6
+ },
+ "models": {
+  "digits-cnn-fp32": "1.0.0",
+  "digits-cnn-fp16": "1.0.0",
+  "digits-cnn-int8": "1.0.0",
+  "digits-cnn-int4": "1.0.0",
+  "digits-mlp-fp32": "1.0.0",
+  "digits-mlp-int8": "1.0.0"
+ },
+ "loadedModels": [
+  "digits-cnn-int8",
+  "digits-cnn-fp32",
+  "digits-cnn-fp16",
+  "digits-cnn-int4",
+  "digits-mlp-fp32",
+  "digits-mlp-int8"
+ ],
+ "executions": 144,
+ "failures": 0,
+ "recoveries": 0,
+ "effective": {
+  "CPU_BASIC": 144
+ },
+ "unproven": 0,
+ "hybrid": 0,
+ "residentMemoryKb": 165820,
+ "recent": [
+  {
+   "atMs": 1798049755526,
+   "report": {
+    "modelId": "digits-cnn-int4",
+    "modelVersion": "1.0.0",
+    "precision": "INT4",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "DEPTHWISE_CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "MAX_POOL_2D",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 32285047,
+    "totalNs": 103694674,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049755690,
+   "report": {
+    "modelId": "digits-cnn-int4",
+    "modelVersion": "1.0.0",
+    "precision": "INT4",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "DEPTHWISE_CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "MAX_POOL_2D",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "CONV_2D",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 35955986,
+    "totalNs": 160096300,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049755800,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 470309,
+    "totalNs": 72363702,
+    "sessionReused": false
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049755860,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 728773,
+    "totalNs": 57366886,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049755927,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 1548797,
+    "totalNs": 63576026,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049755978,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 525791,
+    "totalNs": 50368350,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756033,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 581585,
+    "totalNs": 53522247,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756087,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 485100,
+    "totalNs": 51825153,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756173,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 1728078,
+    "totalNs": 84375737,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756306,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 3662183,
+    "totalNs": 130535454,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756404,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 531915,
+    "totalNs": 95986878,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756458,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 486920,
+    "totalNs": 52555702,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756521,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 483965,
+    "totalNs": 60177455,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756640,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 14966102,
+    "totalNs": 117157712,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756834,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 462215,
+    "totalNs": 177374564,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756908,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 1567703,
+    "totalNs": 72773407,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049756959,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 587901,
+    "totalNs": 47107865,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757027,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 520518,
+    "totalNs": 64828040,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757106,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 679740,
+    "totalNs": 77373378,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757245,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 756243,
+    "totalNs": 137291442,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757336,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 666979,
+    "totalNs": 72144619,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757404,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 480066,
+    "totalNs": 65274925,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757470,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 540891,
+    "totalNs": 63783779,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757558,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 481013,
+    "totalNs": 87326946,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757673,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 2180510,
+    "totalNs": 110422995,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757739,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 1317842,
+    "totalNs": 57161750,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757854,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 269841,
+    "totalNs": 98249713,
+    "sessionReused": false
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757906,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 299008,
+    "totalNs": 50238679,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049757970,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 285013,
+    "totalNs": 63069738,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758027,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 228333,
+    "totalNs": 55954692,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758083,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 217213,
+    "totalNs": 55471073,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758134,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 509677,
+    "totalNs": 49358651,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758204,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 254385,
+    "totalNs": 65947641,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758290,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 257280,
+    "totalNs": 85364064,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758357,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 248669,
+    "totalNs": 64940308,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758533,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 244786,
+    "totalNs": 170012300,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758688,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 290596,
+    "totalNs": 133947050,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758750,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 347813,
+    "totalNs": 60847456,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758815,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 239521,
+    "totalNs": 64929351,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758873,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 241464,
+    "totalNs": 56757496,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758934,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 284189,
+    "totalNs": 58299815,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049758997,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 237270,
+    "totalNs": 62588298,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759052,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 248740,
+    "totalNs": 53962735,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759108,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 325666,
+    "totalNs": 52168489,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759166,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 250352,
+    "totalNs": 55919447,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759228,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 240447,
+    "totalNs": 60906142,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759288,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 365783,
+    "totalNs": 59136476,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759350,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 236058,
+    "totalNs": 60119523,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759404,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 263520,
+    "totalNs": 52740537,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798049759466,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_BASIC",
+      "engine": "referencia-kotlin",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "fora do orçamento atual (perfil C)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_BASIC",
+     "effective": [
+      "CPU_BASIC"
+     ],
+     "evidence": "ENGINE_TRACE",
+     "operators": [
+      {
+       "operator": "RESHAPE",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "FULLY_CONNECTED",
+       "backend": "CPU_BASIC",
+       "kernel": "basic"
+      },
+      {
+       "operator": "SOFTMAX",
+       "backend": "CPU_BASIC",
+       "kernel": ""
+      }
+     ],
+     "detail": "Uma thread, Kotlin puro",
+     "cpuShare": false
+    },
+    "inferenceNs": 311999,
+    "totalNs": 61325629,
+    "sessionReused": true
+   },
+   "error": null
+  }
+ ]
+}

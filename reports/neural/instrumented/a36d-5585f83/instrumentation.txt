@@ -1,0 +1,240 @@
+avd=a36d api=36 pagina=4096 data=2026-12-23T18:23:10Z commit=5585f83 ambiente=EMULADOR_TCG apk_sha256=495874aa661856fd1babe2c51a566e9ec4ccf156b9a08d3ae8c1aa7c3d08ce08
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.elonext.poco.neural.android.NeuralDeviceTest:
+INSTRUMENTATION_STATUS: test=kernelChoiceFollowsTheDiagnosis
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=rotina basic: O processador não oferece rotina ARM comprovada; a básica dispensa o JNI
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=kernelChoiceFollowsTheDiagnosis
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=reopeningNeverClaimsWithoutProofAndRateIsReported
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=prova obtida em 10 de 10 aberturas: [XNNPACK assumiu nós do modelo: plano de execução de 1 nós para 9 operadores]
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=reopeningNeverClaimsWithoutProofAndRateIsReported
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=packageHasOneRuntimeAndNoDuplicateLibraries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=bibliotecas x86_64: [libLiteRt.so, libLiteRtClGlAccelerator.so, liblitert_jni.so, libpoco_engine.so]
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=packageHasOneRuntimeAndNoDuplicateLibraries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=executionPlanShrinksOnlyWithXnnpack
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp32: 9 operadores; plano sem XNNPACK 9, com XNNPACK 1
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp16: 21 operadores; plano sem XNNPACK 21, com XNNPACK 1
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int8: 9 operadores; plano sem XNNPACK 9, com XNNPACK 2
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int4: 9 operadores; plano sem XNNPACK 9, com XNNPACK 6
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-fp32: 4 operadores; plano sem XNNPACK 4, com XNNPACK 1
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-int8: 4 operadores; plano sem XNNPACK 4, com XNNPACK 2
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=executionPlanShrinksOnlyWithXnnpack
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=builtinKernelsRunEveryRealModelWithoutDelegate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp32 litert-builtin abertura 1: erro máx 1.91e-06, médio 5.59e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; Interpreter sem delegado: rotinas próprias do LiteRT na CPU
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp16 litert-builtin abertura 1: erro máx 2.32e-06, médio 5.07e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; Interpreter sem delegado: rotinas próprias do LiteRT na CPU
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int8 litert-builtin abertura 1: erro máx 0.0117, médio 9.77e-05, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; Interpreter sem delegado: rotinas próprias do LiteRT na CPU
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int4 litert-builtin abertura 1: erro máx 0.0234, médio 0.000885, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; Interpreter sem delegado: rotinas próprias do LiteRT na CPU
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-fp32 litert-builtin abertura 1: erro máx 2.38e-07, médio 1.64e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; Interpreter sem delegado: rotinas próprias do LiteRT na CPU
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-int8 litert-builtin abertura 1: erro máx 0.00391, médio 3.26e-05, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; Interpreter sem delegado: rotinas próprias do LiteRT na CPU
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=sem XNNPACK: null; controle com XNNPACK: XnnpackDelegation(delegated=9, total=9)
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=builtinKernelsRunEveryRealModelWithoutDelegate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=gpuIsProvenOrNotClaimedAndCpuStillWorks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp32 GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp16 GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int8 GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int4 GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-fp32 GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-int8 GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp32 litert-xnnpack abertura 1: erro máx 1.79e-06, médio 3.85e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 1 nós para 9 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp16 litert-xnnpack abertura 1: erro máx 1.85e-06, médio 3.75e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 1 nós para 21 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int8 litert-xnnpack abertura 1: erro máx 0.00, médio 0.00, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 2 nós para 9 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int4 litert-xnnpack abertura 1: erro máx 2.38e-07, médio 7.62e-09, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 6 nós para 9 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-fp32 litert-xnnpack abertura 1: erro máx 3.28e-07, médio 1.37e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 1 nós para 4 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-int8 litert-xnnpack abertura 1: erro máx 0.00, médio 0.00, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 2 nós para 4 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=gpuIsProvenOrNotClaimedAndCpuStillWorks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=npuIsUnavailableHereWithSeparateReasons
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=litert-npu-qualcomm: Availability(available=false, reason=Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm), version=null)
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=litert-npu-mediatek: Availability(available=false, reason=Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek), version=null)
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=npuIsUnavailableHereWithSeparateReasons
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=environmentIsIdentified
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=API 36, página 4096, ABI x86_64, Android/sdk_slim_x86_64/emu64x:16/BE2A.250530.027/13847098:userdebug/test-keys
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=environmentIsIdentified
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=cancelledRunThrowsCancellationAndSessionStaysUsable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=cancelledRunThrowsCancellationAndSessionStaysUsable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=xnnpackRunsEveryRealModelWithProofOfDelegation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp32 litert-xnnpack abertura 1: erro máx 1.79e-06, médio 3.85e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 1 nós para 9 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-fp16 litert-xnnpack abertura 1: erro máx 1.85e-06, médio 3.75e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 1 nós para 21 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int8 litert-xnnpack abertura 1: erro máx 0.00, médio 0.00, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 2 nós para 9 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-cnn-int4 litert-xnnpack abertura 1: erro máx 2.38e-07, médio 7.62e-09, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 6 nós para 9 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-fp32 litert-xnnpack abertura 1: erro máx 3.28e-07, médio 1.37e-08, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 1 nós para 4 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: neural=digits-mlp-int8 litert-xnnpack abertura 1: erro máx 0.00, médio 0.00, concordância 1.000; RUNTIME_REPORT [CPU_OPTIMIZED]; XNNPACK assumiu nós do modelo: plano de execução de 2 nós para 4 operadores
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=xnnpackRunsEveryRealModelWithProofOfDelegation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=probesMeasureMemoryAndRefuseBatteryOnEmulator
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: neural=RSS 180824 KB, pico 185152 KB, PSS 64251 KB, energia null, ambiente EMULATOR
+INSTRUMENTATION_STATUS_CODE: 2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.neural.android.NeuralDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=probesMeasureMemoryAndRefuseBatteryOnEmulator
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 80.948
+
+OK (11 tests)
+
+
+INSTRUMENTATION_CODE: -1

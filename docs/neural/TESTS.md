@@ -4,14 +4,14 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 
 | Suíte | Ambiente | Aprovados | Falhas | Pulados | Commit | Evidência |
 |---|---|---|---|---|---|---|
-| neural-android-unit | computador | 30 | 0 | 0 | `cc634dc` | `reports/neural/tests/android-unit-4.txt` |
+| neural-android-unit | computador | 32 | 0 | 0 | `9d99346` | `reports/neural/tests/android-unit-5.txt` |
 | neural-cold-cache-r8 | emulador Android | 7 | 0 | 0 | `38c3d81` | `reports/neural/instrumented/a36d-38c3d81/LEIA.md` |
-| neural-core-unit | computador | 155 | 0 | 0 | `38c3d81` | `reports/neural/tests/core-unit-3.txt` |
+| neural-core-unit | computador | 158 | 0 | 0 | `9d99346` | `reports/neural/tests/core-unit-4.txt` |
 | neural-docs | computador | 1 | 0 | 0 | `38c3d81` | `docs/neural/COMPATIBILITY.md` |
 | neural-homologation-tools | computador | 27 | 0 | 0 | `8637655` | `reports/neural/tests/homologation.txt` |
 | neural-instrumented-api27 | emulador Android | 10 | 0 | 0 | `38c3d81` | `reports/neural/instrumented/a27-38c3d81/instrumentation.txt` |
 | neural-instrumented-api30 | emulador Android | 10 | 0 | 0 | `38c3d81` | `reports/neural/instrumented/a30-38c3d81/instrumentation.txt` |
-| neural-instrumented-api36 | emulador Android | 10 | 0 | 0 | `38c3d81` | `reports/neural/instrumented/a36d-38c3d81/instrumentation.txt` |
+| neural-instrumented-api36 | emulador Android | 11 | 0 | 0 | `5585f83` | `reports/neural/instrumented/a36d-5585f83/instrumentation.txt` |
 | neural-lint | computador | 1 | 0 | 0 | `38c3d81` | `reports/neural/tests/lint-3.txt` |
 | neural-native-arm | ARM emulado (QEMU) | 19 | 0 | 0 | `a66079d` | `reports/neural/native-arm.json` |
 | neural-rehearsal-api30 | emulador Android | 2 | 0 | 0 | `8637655` | `reports/neural/rehearsal/api30.json` |
@@ -29,7 +29,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | AuditCompiledBackendTest | 4 | 0 | 0 |
 | BatteryEnergyTest | 3 | 0 | 0 |
 | FileCalibrationStoreTest | 3 | 0 | 0 |
-| NeuralAndroidTest | 20 | 0 | 0 |
+| NeuralAndroidTest | 22 | 0 | 0 |
 
 ### neural-core-unit
 
@@ -42,7 +42,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | NeuralEngineTest | 20 | 0 | 0 |
 | ReferenceCpuBackendTest | 11 | 0 | 0 |
 | RouterTest | 9 | 0 | 0 |
-| RuntimePreparationTest | 13 | 0 | 0 |
+| RuntimePreparationTest | 16 | 0 | 0 |
 | SchedulerTest | 10 | 0 | 0 |
 | SecureModelStoreTest | 7 | 0 | 0 |
 | SessionManagerTest | 6 | 0 | 0 |

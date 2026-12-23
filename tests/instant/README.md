@@ -165,3 +165,5 @@ Contestações: nenhuma.
 `python3 -m unittest discover -s tests/instant` confere a integridade dos sete conjuntos, não a precisão do interpretador.
 
 `evaluation-8.json` foi escrito em 23/12/2026 por outro agente, que viu só os identificadores dos comandos e o começo do conjunto 7, para o formato. Medido uma vez com a linguagem congelada em `b834eac`: 88,95% (90,70% aceitando unidades abreviadas). Quem desenvolve leu sete frases dele no relato do autor antes de congelar e não corrigiu nenhuma delas antes da medição. Depois virou desenvolvimento.
+
+`evaluation-9.json` é o conjunto final reservado, escrito em 23/12/2026 por outro agente, que viu só identificadores e parâmetros. O arquivo não foi aberto antes da medição. Medido uma vez com a linguagem congelada em `6a20b40`: **94,55%** (208 de 220), abaixo de 98%. Por acaso, 78 dessas 220 frases já existiam em conjuntos anteriores; nas 142 inéditas o acerto foi de 91,55%. Depois virou desenvolvimento. Causas dos erros: `reports/instant/evaluation/causa-raiz.md`.

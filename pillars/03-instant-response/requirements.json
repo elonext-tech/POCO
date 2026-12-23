@@ -297,13 +297,14 @@
      "state": "FAILED",
      "implementation": [
       "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/FastIntentEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/FrameReader.kt",
       "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseGraph.kt",
       "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseMatcher.kt",
       "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ConceptReader.kt"
      ],
      "tests": [],
-     "result": "Conjunto 8, inédito, medido uma vez com a linguagem congelada em b834eac: 88,95% (90,70% aceitando unidades abreviadas), abaixo de 98%. Anteriores: 93,29%, 92,02% e 95,13%",
-     "commit": "cc634dc",
+     "result": "Conjunto 9, reservado, medido uma vez com a linguagem congelada em 6a20b40: 94,55% (208 de 220), abaixo de 98%; nas 142 frases que não existiam em conjuntos anteriores, 91,55%. Anteriores: 93,29%, 92,02%, 95,13% e 88,95%",
+     "commit": "6a20b40",
      "evidence": [
       {
        "path": "reports/instant/evaluation/conjunto-5-primeira-medicao.txt",
@@ -327,6 +328,12 @@
        "path": "reports/instant/evaluation/conjunto-8-primeira-medicao.txt",
        "kind": "unit",
        "sha256": "8b953bf7c6ce1ab32cd15b71338910ee1b26eff1585d51ec991166b497cfa140",
+       "device": null
+      },
+      {
+       "path": "reports/instant/evaluation/conjunto-9-primeira-medicao.txt",
+       "kind": "unit",
+       "sha256": "b33f81739527294058d960f3861285ed4be6fa826012f833cbdb41c66c241d3a",
        "device": null
       }
      ],

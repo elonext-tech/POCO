@@ -1,0 +1,154 @@
+commit fce5a83 aprovados 153 falhas 0 pulados 0 executado 2026-12-23T18:17:07.828Z
+PASS AppResolverTest :: apelido abre o primeiro pacote instalado
+PASS AppResolverTest :: aviso durante a leitura nao se perde
+PASS AppResolverTest :: conhecido ausente nunca vira outro parecido
+PASS AppResolverTest :: desativado e informado e nao atrapalha a alternativa
+PASS AppResolverTest :: desconhecido e vazio
+PASS AppResolverTest :: dois verbetes instalados pedem escolha e um so abre
+PASS AppResolverTest :: lista fica em memoria ate o aviso
+PASS AppResolverTest :: outra variante
+PASS AppResolverTest :: rotulo igual ignora acento e caixa
+PASS AppResolverTest :: rotulo parecido e marcado como aproximado
+PASS AppResolverTest :: variante escrita vence a ordem do dicionario
+PASS AuditTest :: B5 texto do usuario nao aparece em toString
+PASS AuditTest :: B6 pedido ultrapassado nao deixa pergunta pendente e esquecer vale para quem ainda roda
+PASS AuditTest :: B8 falha do sistema vira estado e nao excecao
+PASS AuditTest :: M1 negacao em qualquer hipotese impede mesmo quando a primeira falha
+PASS AuditTest :: M2 sim ouvido mal ou contrariado nao confirma e a pergunta continua valendo
+PASS AuditTest :: M3 pacote externo nao abre mensagem nem pula a confirmacao
+PASS AuditTest :: M4 conta com numero minusculo e recusada sem travar
+PASS AuditTest :: M5 enviado ao relogio nao vira alarme criado
+PASS AuditTest :: M6 mensagem so vai ao destino pedido e a pergunta mostra destino e texto
+PASS AuditTest :: M7 e B1 negacao informal no meio ou no fim tambem impede
+PASS AuditTest :: N1 zero com muitas casas nao prende o processador
+PASS AuditTest :: N2 negacao com pontuacao ou no meio tambem barra o sim
+PASS AuditTest :: N3 negacao nas hipoteses barra a escolha entre aplicativos
+PASS AuditTest :: N6 confirmar por codigo completa a mensagem entendida com duvida
+PASS AuditTest :: N7 falha da voz nao esconde a acao feita
+PASS AuditTest :: N8 hipoteses demais nao executam
+PASS AuditTest :: P2 a P4 pedido corrigido citado ou recusado nao age sozinho
+PASS AuditTest :: P5 nome instalado nao apaga outra duvida
+PASS AuditTest :: S1 raiz funciona sem a api nova do java
+PASS CommandRegistryTest :: link de mensagem nunca é simples
+PASS CommandRegistryTest :: pacote externo acrescenta comando
+PASS CommandRegistryTest :: pacote inválido é recusado com motivo
+PASS CommandRegistryTest :: pacote simples não captura frase nem palavra protegida
+PASS CommandRegistryTest :: resposta de pedido entregue não afirma efeito
+PASS CommandRegistryTest :: risco e permissões seguem o contrato
+PASS CommandRegistryTest :: todos os identificadores do contrato existem
+PASS CriteriaTest :: IR-002_2 o mesmo texto da sempre o mesmo resultado
+PASS CriteriaTest :: IR-004_1 siglas e apelidos obrigatorios
+PASS CriteriaTest :: IR-006_1 todo comando registra os campos e a pergunta de duvida
+PASS CriteriaTest :: IR-008_1 desativado e ausente tem respostas proprias
+PASS CriteriaTest :: IR-009_2 ligar wifi e bluetooth informa que falta a pessoa
+PASS CriteriaTest :: IR-009_3 versao antiga do android e informada
+PASS CriteriaTest :: IR-019_2 apelido novo e catalogo novo valem com o cache cheio
+PASS CriteriaTest :: IR-020_1 e IR-018_3 criar o motor nao le nada e em repouso nao ha thread propria
+PASS CriteriaTest :: IR-022_2 aberto so depois da prova
+PASS CriteriaTest :: IR-022_3 todo comando implementado responde com frase propria
+PASS CriteriaTest :: IR-024 etapas separadas e lista de ausentes medida
+PASS CriteriaTest :: IR-025_1 diagnostico traz erros recusas e compatibilidade
+PASS DecisionTest :: confirmacao vale uma vez so para o ultimo pedido e por prazo curto
+PASS DecisionTest :: limites seguem a politica e nunca passam dela
+PASS DecisionTest :: texto parecido nunca basta para o que e sensivel
+PASS DecisionTest :: todo comando do catalogo recebe a autorizacao da sua categoria
+PASS DecisionTest :: tres faixas de certeza
+PASS DeepLinksTest :: cada destino aponta para o aplicativo certo
+PASS DeepLinksTest :: destino desconhecido vazio ou longo e recusado
+PASS DeepLinksTest :: links externos conhecidos
+PASS DeepLinksTest :: links perigosos ou desconhecidos
+PASS DeepLinksTest :: parametros sao sempre codificados
+PASS EvaluationTest :: aproximacao nunca chega a comando sensivel
+PASS EvaluationTest :: negativos e sensiveis nao executam nada no motor
+PASS EvaluationTest :: nono conjunto nao piora
+PASS EvaluationTest :: oitavo conjunto nao piora
+PASS EvaluationTest :: primeiro conjunto
+PASS EvaluationTest :: quarto conjunto
+PASS EvaluationTest :: quinto conjunto
+PASS EvaluationTest :: segundo conjunto
+PASS EvaluationTest :: setimo conjunto nao piora
+PASS EvaluationTest :: sexto conjunto
+PASS EvaluationTest :: terceiro conjunto
+PASS FastIntentEngineTest :: adiamento ou outro pedido depois da vírgula não executa
+PASS FastIntentEngineTest :: alto e baixo só falam do som quando não há outro assunto
+PASS FastIntentEngineTest :: aplicativo desconhecido nunca tem certeza alta demais
+PASS FastIntentEngineTest :: aplicativos e telas na fala informal
+PASS FastIntentEngineTest :: busca contas conversões e datas
+PASS FastIntentEngineTest :: condição com se nunca vira reflexivo
+PASS FastIntentEngineTest :: condição ou relato pergunta antes
+PASS FastIntentEngineTest :: confiança e tipo de casamento
+PASS FastIntentEngineTest :: contas datas e telas ditas de outro jeito
+PASS FastIntentEngineTest :: conversa em volta não esconde pedido protegido
+PASS FastIntentEngineTest :: correção falada não executa
+PASS FastIntentEngineTest :: correção falada pergunta pelo pedido final e nunca age pelo retirado
+PASS FastIntentEngineTest :: cortesia cortada telefone ditado e estado desejado
+PASS FastIntentEngineTest :: dois pedidos na mesma frase pedem esclarecimento
+PASS FastIntentEngineTest :: entrada hostil não trava nem executa
+PASS FastIntentEngineTest :: erro de escrita corrige comando simples e nunca cria nem disfarça um protegido
+PASS FastIntentEngineTest :: estilos de fala diferentes levam ao mesmo comando
+PASS FastIntentEngineTest :: estrutura do pedido vale sem a frase estar no catálogo
+PASS FastIntentEngineTest :: finalidade e conversa em volta não mudam o pedido
+PASS FastIntentEngineTest :: gírias e tropeços de transcrição
+PASS FastIntentEngineTest :: lanterna volume e mídia
+PASS FastIntentEngineTest :: leitura por estrutura nunca chega a comando protegido
+PASS FastIntentEngineTest :: necessidade pronome motivo e canal
+PASS FastIntentEngineTest :: negação logo depois do verbo impede qualquer comando
+PASS FastIntentEngineTest :: negação nunca executa
+PASS FastIntentEngineTest :: não antes da pausa nega a busca na loja
+PASS FastIntentEngineTest :: oração que explica não muda o pedido
+PASS FastIntentEngineTest :: orações repetidas têm custo limitado
+PASS FastIntentEngineTest :: os comandos obrigatórios
+PASS FastIntentEngineTest :: pacote externo não passa na frente de comando protegido
+PASS FastIntentEngineTest :: pacote externo passa a ser entendido
+PASS FastIntentEngineTest :: palavra conhecida em outro contexto não vira comando
+PASS FastIntentEngineTest :: palavras trocadas por outras de mesmo som
+PASS FastIntentEngineTest :: parar de fazer é negação
+PASS FastIntentEngineTest :: partes do comando em qualquer ordem com conversa em volta
+PASS FastIntentEngineTest :: pedido comum fica abaixo de um milissegundo depois de aquecer
+PASS FastIntentEngineTest :: pergunta relato e assunto alheio não viram ação
+PASS FastIntentEngineTest :: relato no passado não executa
+PASS FastIntentEngineTest :: repetição e som final trocado pela voz
+PASS FastIntentEngineTest :: sensível e proibido são reconhecidos para poder recusar
+PASS FastIntentEngineTest :: tempo alarme e telefone
+PASS FastIntentEngineTest :: trocas do quinto conjunto
+PASS FastIntentEngineTest :: valor faltando ou fora da faixa nunca é corrigido em silêncio
+PASS InstantEngineTest :: a resposta acompanha o resultado e nunca antecipa o sucesso
+PASS InstantEngineTest :: cache some quando o aplicativo muda e nao guarda texto livre nem sensivel
+PASS InstantEngineTest :: cancelamento de quem chama e repassado e libera a vaga
+PASS InstantEngineTest :: cancelar interrompe a acao em curso
+PASS InstantEngineTest :: comando e apelido novos entram sem reconstruir o nucleo
+PASS InstantEngineTest :: contexto resolve o outro o mais e o repete e nunca repete o sensivel
+PASS InstantEngineTest :: criar o motor nao le nem registra nada e encerrar libera tudo
+PASS InstantEngineTest :: diagnostico nao contem o que o usuario disse e pode ser apagado
+PASS InstantEngineTest :: entrada hostil nao executa nada
+PASS InstantEngineTest :: executor travado termina por prazo
+PASS InstantEngineTest :: hipoteses da voz ajudam mas uma negacao entre elas impede
+PASS InstantEngineTest :: o mesmo pedido executa uma vez e a repeticao intencional executa de novo
+PASS InstantEngineTest :: os comandos obrigatorios chegam a acao certa
+PASS InstantEngineTest :: respeita a admissao do poco engine
+PASS InstantEngineTest :: resultado traz tempo por etapa
+PASS InstantEngineTest :: sensivel espera confirmacao unica com prazo e proibido nunca passa
+PASS InstantEngineTest :: so o pedido complexo chega ao especialista
+PASS InstantEngineTest :: varias opcoes sao perguntadas e a escolha abre a certa
+PASS LanguageNormalizerTest :: abreviações
+PASS LanguageNormalizerTest :: acentos maiúsculas pontuação e letras repetidas
+PASS LanguageNormalizerTest :: cortesia some mas nome negação e valor ficam
+PASS LanguageNormalizerTest :: entrada enorme ou estranha não trava
+PASS LanguageNormalizerTest :: números falados
+PASS LanguageNormalizerTest :: o trecho original é recuperável
+PASS LanguageNormalizerTest :: um só é número quando conta alguma coisa
+PASS MemoryTest :: cache descarta o menos usado e acompanha o limite
+PASS MemoryTest :: contexto vence some ao ser limpo e a escolha feita encerra as opcoes
+PASS MemoryTest :: resultado calculado antes de uma mudanca nao entra
+PASS NamesTest :: apelido do usuário vence e exige aplicativo conhecido
+PASS NamesTest :: apelidos levam ao aplicativo certo
+PASS NamesTest :: ids e pacotes não se repetem
+PASS NamesTest :: semelhança é limitada e fonética
+PASS PrioritySchedulerTest :: cancelar atinge quem roda e quem espera
+PASS PrioritySchedulerTest :: cancelar quem espera nao prende a fila
+PASS PrioritySchedulerTest :: nunca passa do limite sob concorrencia real
+PASS PrioritySchedulerTest :: prioridade maior passa a frente e a fila tem fim
+PASS QuickUtilitiesTest :: conta impossivel ou codigo vira recusa
+PASS QuickUtilitiesTest :: contas exatas
+PASS QuickUtilitiesTest :: conversoes
+PASS QuickUtilitiesTest :: datas e horas
