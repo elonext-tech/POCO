@@ -1,6 +1,7 @@
 package com.elonext.poco.neural.android
 
 import android.os.Process
+import android.util.Log
 import java.io.IOException
 import java.math.BigDecimal
 
@@ -15,13 +16,19 @@ internal fun interface DelegateObserver {
 }
 
 internal object DelegateLog : DelegateObserver {
+    private const val TAG = "PocoNeural"
     private const val ATTEMPTS = 3
 
     override fun observe(block: () -> Unit): XnnpackDelegation? {
+        // Até o Android 11 o logd junta linhas idênticas e seguidas da mesma thread: reabrir um modelo apagaria a prova.
+        // Uma linha sempre diferente antes e depois impede isso. Ela não é a prova, e sua perda não muda o resultado.
+        val id = System.nanoTime()
+        Log.i(TAG, "open $id")
         val start = System.currentTimeMillis()
         block()
         val end = System.currentTimeMillis()
-        // A escrita é assíncrona e o Android descarta linhas sob carga; por isso não se depende de marcadores.
+        Log.i(TAG, "opened $id")
+        // A escrita é assíncrona e o Android ainda pode descartar linhas sob carga; nesse caso não há prova.
         repeat(ATTEMPTS) { attempt ->
             if (attempt > 0) Thread.sleep(50)
             XnnpackDelegation.parse(messages(read(), Process.myPid(), Process.myTid(), start..end))?.let { return it }
