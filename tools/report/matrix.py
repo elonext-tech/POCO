@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera a matriz de componentes do pilar 02 a partir do registro: python3 tools/report/matrix.py [--check]"""
+"""Gera a matriz de componentes dos pilares 02 e 03 a partir do registro: python3 tools/report/matrix.py [--check]"""
 import json
 import sys
 from pathlib import Path
@@ -14,9 +14,17 @@ STATES = {"NOT_STARTED": "Não iniciado", "IN_PROGRESS": "Em implementação", "
           "VERIFIED": "Validado", "BLOCKED": "Bloqueado", "FAILED": "Bloqueado"}
 
 
+OUTPUT = {"02": "docs/neural/MATRIX.md", "03": "docs/instant/MATRIX.md"}
+
+
 def main() -> int:
     paths = Paths(ROOT)
-    pillar = next(p for p in collect(paths, Store(paths).load())["pillars"] if p["id"] == "02")
+    pillars = {p["id"]: p for p in collect(paths, Store(paths).load())["pillars"]}
+    # Lista, e não gerador: todos os arquivos são escritos mesmo que um difira.
+    return max([write(pillars[number], ROOT / output) for number, output in OUTPUT.items()])
+
+
+def write(pillar: dict, path: Path) -> int:
     lines = ["# Matriz dos componentes", "", "Gerada por `python3 tools/report/matrix.py` a partir do registro. Não edite à mão.", "",
              "Implementação e homologação são contagens separadas. Um critério que exige aparelho físico só conta com evidência do aparelho.", "",
              "| Componente | Responsável | Depende de | Implementação | Homologação | Estado |", "|---|---|---|---|---|---|"]
@@ -31,7 +39,6 @@ def main() -> int:
             state = "Bloqueado: exige aparelho físico" if r["state"] == "BLOCKED" and r.get("needsPhysicalDevice") else STATES[r["state"]]
             details.append(f"| {r['id']} {r['title']} | {state} | {cell(r['implementation'])} | {cell(r['tests'])} | {cell(e['path'] for e in r['evidence'])} |")
     text = "\n".join(lines + details) + "\n"
-    path = ROOT / "docs/neural/MATRIX.md"
     if "--check" in sys.argv[1:]:
         return 0 if path.exists() and path.read_text("utf-8") == text else 1
     path.write_text(text, "utf-8")

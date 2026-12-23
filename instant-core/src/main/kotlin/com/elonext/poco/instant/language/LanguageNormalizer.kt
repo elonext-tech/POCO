@@ -1,0 +1,229 @@
+package com.elonext.poco.instant.language
+
+import java.text.Normalizer
+
+/** Português falado e digitado para uma forma única: sem acento, abreviação, cortesia nem número por extenso. */
+public object LanguageNormalizer {
+    public const val MAX_LENGTH: Int = 256
+    private const val MAX_SCANNED = 4 * MAX_LENGTH
+
+    private val WORDS = mapOf(
+        "vc" to "voce", "vcs" to "voce", "ce" to "voce", "oce" to "voce", "tu" to "voce", "pra" to "para", "pro" to "para", "pras" to "para", "pros" to "para", "p" to "para",
+        "prum" to "para", "pruma" to "para", "q" to "que", "oq" to "que", "tb" to "tambem", "tbm" to "tambem", "hj" to "hoje", "qto" to "quanto", "qnt" to "quanto", "qnto" to "quanto",
+        "qts" to "quantos", "qtos" to "quantos", "msg" to "mensagem", "msgs" to "mensagens", "mensage" to "mensagem", "config" to "configuracoes", "configs" to "configuracoes",
+        "cfg" to "configuracoes", "conf" to "configuracoes", "vol" to "volume", "naum" to "nao", "n" to "nao", "nn" to "nao", "hrs" to "horas", "hr" to "horas", "bt" to "bluetooth",
+        "blutufe" to "bluetooth", "blutuf" to "bluetooth", "blututi" to "bluetooth", "bluetuf" to "bluetooth", "uaifai" to "wifi", "waifai" to "wifi", "uifi" to "wifi", "ta" to "esta", "tah" to "esta",
+        "amanhan" to "amanha", "num" to "em", "numa" to "em", "pq" to "porque", "dps" to "depois", "agr" to "agora", "cam" to "camera", "tel" to "telefone",
+        "foninho" to "telefone", "cel" to "celular", "celu" to "celular", "pfv" to "favor", "pfvr" to "favor", "pf" to "favor", "tampo" to "tempo", "maximu" to "maximo", "d" to "de",
+        "simbora" to "bora", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
+    )
+
+    /** Só depois de número: "5 min", "30s", "7h". */
+    private val UNITS = mapOf(
+        "h" to "horas", "hs" to "horas", "hr" to "horas", "hrs" to "horas", "min" to "minutos", "mins" to "minutos", "minuto" to "minuto", "seg" to "segundos", "segs" to "segundos", "s" to "segundos",
+        "m" to "m", "km" to "km", "cm" to "cm", "mm" to "mm", "kg" to "kg", "g" to "g", "mg" to "mg", "l" to "l", "ml" to "ml", "gb" to "gb", "mb" to "mb", "kb" to "kb", "tb" to "tb", "x" to "x", "c" to "c", "f" to "f",
+    )
+
+    private fun sequences(vararg phrases: String) = phrases.map { it.split(' ') }.sortedByDescending { it.size }
+
+    private val LEADING = sequences(
+        "por favor", "por gentileza", "favor", "oi", "ola", "opa", "ei", "hey", "ae", "eai", "e ai", "e", "o elonext", "elonext", "mano", "cara", "velho", "veio", "meu", "parca", "parceiro", "amigo", "amiga",
+        "irmao", "bicho", "galera", "bom dia", "boa tarde", "boa noite", "voce pode", "voce consegue", "voce poderia", "pode", "poderia", "podia", "consegue", "voce", "da para voce", "da para", "daria para", "tem como voce",
+        "tem como", "teria como", "eu quero que voce", "quero que voce", "eu queria que voce", "queria que voce", "eu quero que", "quero que", "eu gostaria de", "gostaria de", "gostaria que voce", "eu quero", "quero",
+        "eu queria", "queria", "eu preciso que voce", "preciso que voce", "preciso que", "faz favor de", "faz favor", "faz o favor de", "sera que voce", "sera que", "sera que da para", "entao", "tipo", "olha", "bom", "beleza", "ok", "sim", "agora", "ja",
+        "me ajuda a", "me faz um favor", "me faz o favor de", "me faz favor", "rapidinho", "ah", "eh", "hum", "hmm", "ne", "aqui", "please", "vai la e", "vai la", "tambem",
+    )
+    private val TRAILING = sequences(
+        "por favor", "por gentileza", "favor", "mano", "cara", "velho", "veio", "parca", "parceiro", "amigo", "amiga", "irmao", "bicho", "elonext", "o elonext", "para mim", "para eu", "agora", "ja", "aqui", "la", "rapidinho",
+        "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so",
+    )
+    private val ANYWHERE = sequences("ai", "ae", "por favor", "por gentileza", "para mim", "por obsequio")
+
+    /** Depois destas palavras, o que vem é nome ou complemento, não cortesia: "o jogo do cara", "abre o já". */
+    private val LINKS = setOf("o", "a", "os", "as", "de", "do", "da", "dos", "das", "um", "uma", "em", "no", "na", "para", "com", "que", "e", "meu", "minha")
+
+    public fun normalize(text: String): NormalizedText {
+        val lexed = ArrayList<Token>()
+        if (!lex(text, lexed)) return NormalizedText(text, emptyList(), overlong = true)
+        var tokens = expand(lexed)
+        tokens = trim(tokens)
+        return NormalizedText(text, trim(SpokenNumbers.rewrite(tokens)))
+    }
+
+    /** Só letras e algarismos, minúsculos e sem acento; é a chave dos nomes de aplicativo. */
+    internal fun fold(text: String): String {
+        val out = StringBuilder(text.length)
+        for (c in text) { val letter = letter(c); if (letter != NONE && letter != IGNORED) out.append(letter) else if (c == '+') out.append(c) }
+        return out.toString()
+    }
+
+    private const val NONE = '\u0000'
+    private const val IGNORED = '\u0001'
+
+    /** Letra ou algarismo simples; [IGNORED] para marcas invisíveis dentro da palavra; [NONE] para o resto. */
+    private fun letter(c: Char): Char = when (c) {
+        in 'a'..'z', in '0'..'9' -> c
+        in 'A'..'Z' -> c + 32
+        in '\u0000'..'\u007f' -> NONE
+        'ª', 'º', '\u200b', '\u200c', '\u200d', '\u2060', '\ufeff', '\u00ad' -> IGNORED
+        'á', 'à', 'â', 'ã', 'ä', 'Á', 'À', 'Â', 'Ã', 'Ä' -> 'a'
+        'é', 'è', 'ê', 'ë', 'É', 'È', 'Ê', 'Ë' -> 'e'
+        'í', 'ì', 'î', 'ï', 'Í', 'Ì', 'Î', 'Ï' -> 'i'
+        'ó', 'ò', 'ô', 'õ', 'ö', 'Ó', 'Ò', 'Ô', 'Õ', 'Ö' -> 'o'
+        'ú', 'ù', 'û', 'ü', 'Ú', 'Ù', 'Û', 'Ü' -> 'u'
+        'ç', 'Ç' -> 'c'
+        'ñ', 'Ñ' -> 'n'
+        else -> when {
+            Character.getType(c) == Character.NON_SPACING_MARK.toInt() -> IGNORED
+            // Largura cheia e afins; o que não vira letra latina fica como está.
+            c.isLetterOrDigit() -> Normalizer.normalize(c.toString(), Normalizer.Form.NFKD)[0].lowercaseChar()
+            else -> NONE
+        }
+    }
+
+    /** false quando a entrada passa do limite; nunca lê mais que [MAX_SCANNED] caracteres. */
+    private fun lex(text: String, out: MutableList<Token>): Boolean {
+        val word = StringBuilder()
+        var start = 0
+        var useful = 0
+        var broken = false
+        var i = 0
+        fun flush(end: Int) {
+            if (word.isEmpty()) return
+            emit(word.toString(), start, end, broken, out)
+            word.setLength(0)
+            broken = false
+        }
+        while (i < text.length) {
+            if (i >= MAX_SCANNED) return text.substring(i, minOf(text.length, i + MAX_SCANNED)).isBlank() && text.length < 2 * MAX_SCANNED
+            val c = text[i]
+            val letter = letter(c)
+            when {
+                letter == IGNORED -> Unit
+                letter != NONE -> {
+                    if (++useful > MAX_LENGTH) return false
+                    if (word.isEmpty()) start = i
+                    word.append(letter)
+                }
+                // "7:30", "1.500", "2,5": o sinal faz parte do número.
+                (c == ':' || c == '.' || c == ',') && word.isNotEmpty() && word.all { it in "0123456789:.," } && text.getOrNull(i + 1) in '0'..'9' -> word.append(c)
+                else -> {
+                    flush(i)
+                    val symbol = when (c) { '%' -> "%"; '×' -> "x"; '÷' -> "/"; '+', '-', '*', '/', '^', '(', ')' -> c.toString(); '−', '–' -> "-"; else -> null }
+                    when {
+                        symbol != null && (symbol == "%" || numeric(text, i)) -> { out += Token(symbol, i, i + 1, broken); broken = false }
+                        c == ',' || c == ';' || c == '.' || c == '!' || c == '?' || c == '\n' || c == '…' -> broken = out.isNotEmpty()
+                    }
+                }
+            }
+            i++
+        }
+        flush(text.length)
+        return true
+    }
+
+    private operator fun ClosedRange<Char>.contains(c: Char?): Boolean = c != null && c >= start && c <= endInclusive
+
+    /** Sinal de conta só vale perto de número: o "-" de "wi-fi" e o "/" de um caminho não contam. */
+    private fun numeric(text: String, at: Int): Boolean {
+        var before = at - 1
+        while (before >= 0 && text[before] == ' ') before--
+        var after = at + 1
+        while (after < text.length && text[after] == ' ') after++
+        return (before >= 0 && (text[before] in "0123456789%)²")) || (after < text.length && text[after] in "0123456789(")
+    }
+
+    private fun emit(word: String, start: Int, end: Int, broken: Boolean, out: MutableList<Token>) {
+        val digits = word.indexOfFirst { it !in "0123456789:.," }
+        if (digits < 0 || word.length == 1) { out += Token(word, start, end, broken); return }
+        if (digits == 0) { out += Token(squeeze(word), start, end, broken); return }
+        // "19h30", "5min", "25x12", "3km"
+        var suffix = digits
+        while (suffix < word.length && word[suffix] in 'a'..'z') suffix++
+        val unit = UNITS[word.substring(digits, suffix)]
+        val rest = word.substring(suffix)
+        if (unit == null || !(rest.isEmpty() || rest[0] in '0'..'9')) { out += Token(word, start, end, broken); return }
+        val middle = minOf(start + digits, end - 1)
+        out += Token(word.substring(0, digits), start, middle, broken)
+        out += Token(unit, middle, maxOf(middle + 1, end - rest.length))
+        if (rest.isNotEmpty()) emit(rest, end - rest.length, end, false, out)
+    }
+
+    /** "abreee" -> "abre"; duas letras iguais podem ser grafia correta e ficam. */
+    private fun squeeze(word: String): String {
+        var run = 1
+        if ((1 until word.length).none { i -> run = if (word[i] == word[i - 1]) run + 1 else 1; run >= 3 }) return word
+        val out = StringBuilder(word.length)
+        var i = 0
+        while (i < word.length) {
+            var j = i
+            while (j < word.length && word[j] == word[i]) j++
+            out.append(word[i])
+            if (j - i == 2 || word[i] in '0'..'9') repeat(j - i - 1) { out.append(word[i]) }
+            i = j
+        }
+        return out.toString()
+    }
+
+    private fun expand(tokens: List<Token>): List<Token> {
+        val out = ArrayList<Token>(tokens.size)
+        var i = 0
+        while (i < tokens.size) {
+            val token = tokens[i]
+            val next = tokens.getOrNull(i + 1)
+            if (next != null && ((token.text == "wi" || token.text == "uai") && (next.text == "fi" || next.text == "fai") || token.text == "blue" && next.text == "tooth")) {
+                out += Token(if (token.text == "blue") "bluetooth" else "wifi", token.start, next.end, token.breakBefore)
+                i += 2
+                continue
+            }
+            val afterNumber = out.lastOrNull()?.text?.let { SpokenNumbers.isNumber(it) || it in SPOKEN } == true
+            val text = (if (afterNumber) UNITS[token.text] else null)
+                // "num abre": não, dito depressa; "num minuto" continua sendo "em um".
+                ?: (if (token.text == "num" && out.isEmpty()) "nao" else WORDS[token.text])
+            out += if (text == null || text == token.text) token else Token(text, token.start, token.end, token.breakBefore)
+            i++
+        }
+        return out
+    }
+
+    private val SPOKEN = setOf("dois", "duas", "tres", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "quinze", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "noventa", "cem")
+
+    private fun trim(tokens: List<Token>): List<Token> {
+        var from = 0
+        var to = tokens.size
+        while (true) {
+            val used = LEADING.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size }?.size ?: break
+            from += used
+        }
+        while (true) {
+            val used = TRAILING.firstOrNull { words ->
+                val at = to - words.size
+                at > from && startsAt(tokens, at, to, words) && (tokens[at].breakBefore || tokens[at - 1].text !in LINKS)
+            }?.size ?: break
+            to -= used
+        }
+        val out = ArrayList<Token>(to - from)
+        var pending = false
+        var i = from
+        while (i < to) {
+            val used = if (i > from || to - from > 1) ANYWHERE.firstOrNull { startsAt(tokens, i, to, it) && to - from > it.size && (i == 0 || tokens[i - 1].text !in ARTICLES) }?.size ?: 0 else 0
+            if (used == 0) {
+                val token = tokens[i++]
+                out += if (pending && !token.breakBefore && out.isNotEmpty()) Token(token.text, token.start, token.end, true) else token
+                pending = false
+            } else {
+                for (j in i until i + used) pending = pending || tokens[j].breakBefore
+                i += used
+            }
+        }
+        return out
+    }
+
+    private val ARTICLES = setOf("o", "a", "do", "da", "um", "uma")
+
+    private fun startsAt(tokens: List<Token>, at: Int, end: Int, words: List<String>): Boolean {
+        if (at + words.size > end) return false
+        for (k in words.indices) if (tokens[at + k].text != words[k]) return false
+        return true
+    }
+}

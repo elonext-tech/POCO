@@ -24,10 +24,13 @@ OSV = "https://osv-vulnerabilities.storage.googleapis.com/Maven/all.zip"
 CACHE = Path.home() / ".cache" / "poco-supply-chain"
 # Cada pilar tem arquivos próprios: regravar os de outro invalidaria a evidência já homologada.
 NEURAL = "--neural" in sys.argv[1:]
-MODULES = ("neural-core", "neural", "neural-sample") if NEURAL else ("core", "engine", "sample", "benchmark", "macrobenchmark")
-OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports"
-NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL else ROOT / "THIRD_PARTY_LICENSES.md"
+INSTANT = "--instant" in sys.argv[1:]
+MODULES = ("neural-core", "neural", "neural-sample") if NEURAL else ("instant-core", "instant", "instant-sample") if INSTANT else \
+          ("core", "engine", "sample", "benchmark", "macrobenchmark")
+OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports/instant" if INSTANT else ROOT / "reports"
+NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL or INSTANT else ROOT / "THIRD_PARTY_LICENSES.md"
 RUNTIME = {("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("neural-sample", "cpuMinifiedRuntimeClasspath")} if NEURAL else \
+          {("instant-core", "runtimeClasspath"), ("instant", "releaseRuntimeClasspath"), ("instant-sample", "withMinifiedRuntimeClasspath")} if INSTANT else \
           {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
 LICENSES = {
     "apache": "Apache-2.0", "mit": "MIT", "eclipse public license 1.0": "EPL-1.0", "eclipse public license - v 1.0": "EPL-1.0",

@@ -1,0 +1,316 @@
+package com.elonext.poco.instant.intent
+
+import com.elonext.poco.instant.contracts.CommandDefinition
+import com.elonext.poco.instant.contracts.CommandPack
+import com.elonext.poco.instant.contracts.ExecutorKind
+import com.elonext.poco.instant.contracts.Interpretation
+import com.elonext.poco.instant.contracts.MatchKind
+import com.elonext.poco.instant.contracts.Parameter
+import com.elonext.poco.instant.contracts.RiskLevel
+import com.elonext.poco.instant.language.AliasDictionary
+import com.elonext.poco.instant.registry.CommandRegistry
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class FastIntentEngineTest {
+    /** Resumo curto: "volume.set percent=30", "NEG app.open", "FALTA timer.set duration MISSING", "AMB a,b". */
+    private fun read(text: String): String = when (val result = engine.interpret(text)) {
+        is Interpretation.Command -> result.commandId + result.parameters.entries.joinToString("") { (name, value) -> " $name=" + show(value) }
+        is Interpretation.Negated -> "NEG ${result.commandId}"
+        is Interpretation.Incomplete -> "FALTA ${result.commandId} ${result.parameter} ${result.problem}"
+        is Interpretation.Ambiguous -> "AMB " + result.commandIds.joinToString(",")
+        is Interpretation.Complex -> result.kind.name
+        Interpretation.Unknown -> "?"
+    }
+
+    private fun show(value: Parameter) = when (value) {
+        is Parameter.Text -> value.value
+        is Parameter.Number -> value.value.toString().removeSuffix(".0")
+        is Parameter.Percent -> value.value.toString().removeSuffix(".0")
+        is Parameter.Duration -> "${value.seconds}s"
+        is Parameter.Clock -> "%d:%02d".format(value.hour, value.minute)
+    }
+
+    private fun check(cases: String) {
+        val wrong = cases.trim().lines().filter { it.isNotBlank() }.mapNotNull { line ->
+            val (text, expected) = line.split("=>").map { it.trim() }
+            read(text).takeIf { it != expected }?.let { "\"$text\" -> $it, esperado $expected" }
+        }
+        assertTrue("\n" + wrong.joinToString("\n"), wrong.isEmpty())
+    }
+
+    @Test fun `os comandos obrigatórios`() = check("""
+        Abre o Zap => app.open app=zap
+        Abre WhatsApp => app.open app=whatsapp
+        Abre FF => app.open app=ff
+        Abre Free Fire => app.open app=free fire
+        Abre Instagram => app.open app=instagram
+        Abre YouTube => app.open app=youtube
+        Abre a câmera => panel.camera
+        Abre configurações => panel.settings
+        Liga a lanterna => light.on
+        Desliga a lanterna => light.off
+        Aumenta o volume => volume.up
+        Baixa o volume => volume.down
+        Coloca o volume em 30% => volume.set percent=30
+        Pausa a música => media.pause
+        Próxima música => media.next
+        Que horas são? => util.time
+        Qual é a data de hoje? => util.date
+        Calcula 25 vezes 12 => util.calc expression=25 vezes 12
+        Quanto é 15% de 200? => util.calc expression=15% de 200
+        Coloca um temporizador de cinco minutos => timer.set duration=300s
+        Abre um aplicativo inexistente => app.open app=inexistente
+        Cancela o comando anterior => control.cancel
+        Não abre o WhatsApp => NEG app.open
+    """)
+
+    @Test fun `aplicativos e telas na fala informal`() = check("""
+        mano abre aí o zapzap rapidinho => app.open app=zapzap
+        bora de free fire => app.open app=free fire
+        bota o youtube pra mim => app.open app=youtube
+        roda o ff aí => app.open app=ff
+        entra no insta => app.open app=insta
+        vc pode abrir o spotify pfv => app.open app=spotify
+        abre o zap business => app.open app=zap business
+        abre o app do nubank => app.open app=nubank
+        abre a calculadora => app.open app=calculadora
+        quero jogar free fire => app.open app=free fire
+        tira uma foto => panel.camera
+        liga o wi-fi => panel.wifi
+        desliga o bluetooth => panel.bluetooth
+        abre a tela de wifi => panel.wifi
+        abre as configurações do bluetooth => panel.bluetooth
+        mostra meus alarmes => panel.alarms
+        abre o som => panel.sound
+        abre a configuração de tela => panel.display
+        abre a bateria => panel.battery
+        abre o outro => context.other
+        agora abre o outro => context.other
+    """)
+
+    @Test fun `lanterna volume e mídia`() = check("""
+        acende a luz => light.on
+        taca a lanterna aí => light.on
+        apaga a lanterna => light.off
+        apaga a luz do celular => light.off
+        aumenta dois níveis => volume.up levels=2
+        sobe o som => volume.up
+        aumenta o volume em 20% => volume.up percent=20
+        aumenta o volume para 80% => volume.set percent=80
+        abaixa o volume pra vinte por cento => volume.set percent=20
+        mais alto => volume.up
+        abaixa o som da música => volume.down stream=MEDIA
+        bota o volume no talo => volume.set percent=100
+        volume no máximo => volume.set percent=100
+        deixa o volume no mínimo => volume.set percent=0
+        volume pela metade => ?
+        coloca o volume na metade => volume.set percent=50
+        volume 45 => volume.set percent=45
+        volume do alarme em 50% => volume.set stream=ALARM percent=50
+        deixa o volume em zero => volume.set percent=0
+        silencia => volume.mute
+        silencia as notificações => volume.mute stream=NOTIFICATION
+        bota no mudo => volume.mute
+        tira o som => volume.mute
+        tira do mudo => volume.unmute
+        volta o som => volume.unmute
+        toca a música => media.play
+        continua => media.play
+        para a música => media.pause
+        pausa => media.pause
+        pula essa => media.next
+        próxima => media.next
+        volta pra música anterior => media.previous
+        música anterior => media.previous
+        aumenta => context.more
+        aumenta mais => context.more
+        diminui => context.less
+        diminui mais => context.less
+        repete => context.repeat
+        de novo => context.repeat
+        para => control.cancel
+        deixa pra lá => control.cancel
+    """)
+
+    @Test fun `tempo alarme e telefone`() = check("""
+        temporizador de meia hora => timer.set duration=1800s
+        timer 1h30 => timer.set duration=5400s
+        bota um timer de uma hora e quinze => timer.set duration=4500s
+        marca dois minutos e meio => timer.set duration=150s
+        me avisa daqui a 10 minutos => timer.set duration=600s
+        me acorda em 2 horas => timer.set duration=7200s
+        temporizador de 90 segundos => timer.set duration=90s
+        temporizador => FALTA timer.set duration MISSING
+        temporizador de 5 => FALTA timer.set duration INVALID
+        temporizador de 25 horas => FALTA timer.set duration OUT_OF_RANGE
+        temporizador de zero minutos => FALTA timer.set duration OUT_OF_RANGE
+        me acorda às sete => alarm.set time=7:00
+        me acorda às sete da noite => alarm.set time=19:00
+        alarme pras 7:30 => alarm.set time=7:30
+        põe o despertador para seis e meia => alarm.set time=6:30
+        alarme às 19h30 => alarm.set time=19:30
+        alarme ao meio dia => alarm.set time=12:00
+        alarme meia noite => alarm.set time=0:00
+        alarme meio dia e meia => alarm.set time=12:30
+        me acorda amanhã às 6 e 15 => alarm.set time=6:15
+        me acorda às 15 para as 8 => alarm.set time=7:45
+        alarme para as 25 horas => FALTA alarm.set time OUT_OF_RANGE
+        cria um alarme => FALTA alarm.set time MISSING
+        disca 190 => phone.dial number=190
+        disca um nove zero => phone.dial number=190
+        liga pro (11) 91234-5678 => phone.dial number=11912345678
+        liga pro João => FALTA phone.dial number INVALID
+        abre o discador => phone.dial
+    """)
+
+    @Test fun `busca contas conversões e datas`() = check("""
+        procura gols no youtube => link.youtube_search query=gols
+        no youtube procura gols do flamengo => link.youtube_search query=gols do flamengo
+        como chego na rodoviária => link.maps_search query=rodoviaria
+        rota para o centro => link.maps_search query=centro
+        baixa o tiktok => link.store_search query=tiktok
+        procura um jogo de carro na play store => link.store_search query=jogo de carro
+        procura no youtube => FALTA link.youtube_search query MISSING
+        dez mais cinco => util.calc expression=10 mais 5
+        quanto é 100 / 4 => util.calc expression=100 / 4
+        quanto dá 7 x 8 => util.calc expression=7 x 8
+        raiz quadrada de 144 => util.calc expression=raiz quadrada de 144
+        quantos metros tem 3 km => util.convert to=metros value=3 from=km
+        quantos minutos tem em duas horas => util.convert to=minutos value=2 from=horas
+        converte 10 milhas para km => util.convert value=10 from=milhas to=km
+        quanto é 2,5 kg em gramas => util.convert value=2.5 from=kg to=gramas
+        quantos dias faltam para 25 de dezembro => util.days_until date=25 de dezembro
+        quantos dias faltam pro natal => util.days_until date=natal
+        quantos dias até 25/12 => util.days_until date=25/12
+        quantos dias entre 1 de março e 10 de abril => util.days_between from=1 de marco to=10 de abril
+        me diz as horas => util.time
+        q hrs são => util.time
+        que dia é hoje => util.date
+        hoje é que dia? => util.date
+    """)
+
+    @Test fun `valor faltando ou fora da faixa nunca é corrigido em silêncio`() = check("""
+        abre => FALTA app.open app MISSING
+        volume => FALTA volume.set percent MISSING
+        volume em 150% => FALTA volume.set percent OUT_OF_RANGE
+        volume em -5 => FALTA volume.set percent OUT_OF_RANGE
+        aumenta o volume em 50 => FALTA volume.up levels OUT_OF_RANGE
+        aumenta o volume em 2,5 => FALTA volume.up levels INVALID
+    """)
+
+    @Test fun `negação nunca executa`() = check("""
+        não precisa ligar a lanterna => NEG light.on
+        nem pensa em aumentar o volume => NEG volume.up
+        nunca abre o insta => NEG app.open
+        n abre o zap => NEG app.open
+        num abre o zap => NEG app.open
+        abre o zap não => NEG app.open
+        você não pode desligar a lanterna => NEG light.off
+        não abre o zap e aumenta o volume => NEG app.open
+        não abre o zap, abre o insta => AMB app.open,app.open
+        não, abre o zap => app.open app=zap
+        não consigo ouvir, aumenta o volume => volume.up
+        tá escuro, liga a lanterna => light.on
+        não => ?
+        não sei => ?
+    """)
+
+    @Test fun `dois pedidos na mesma frase pedem esclarecimento`() = check("""
+        abre o zap e aumenta o volume => AMB app.open,volume.up
+        abre o zap aumenta o volume => AMB app.open,volume.up
+        liga a lanterna depois abre a câmera => AMB light.on,panel.camera
+        abre o zap e o youtube => AMB app.open,app.open
+        abre o zap e faz um pix => AMB app.open,pay.transfer
+        abre o zap mas não aumenta o volume => AMB app.open,volume.up
+        liga a lanterna, desliga a lanterna => AMB light.on,light.off
+    """)
+
+    @Test fun `palavra conhecida em outro contexto não vira comando`() = check("""
+        quem criou o whatsapp => KNOWLEDGE
+        quem descobriu o Brasil => KNOWLEDGE
+        o volume do mar => ?
+        a lanterna quebrou => ?
+        aumentou o volume => ?
+        eu gosto de música => ?
+        como fazer um pix => KNOWLEDGE
+        quanto é a distância da lua => KNOWLEDGE
+        que horas são em Tóquio => KNOWLEDGE
+        escreve um texto sobre lanternas => INFERENCE
+        resume esse artigo => INFERENCE
+        me conta uma piada => INFERENCE
+        faz um poema sobre o mar => INFERENCE
+        liga o ar condicionado => ?
+        desliga o celular => ?
+    """)
+
+    @Test fun `sensível e proibido são reconhecidos para poder recusar`() {
+        mapOf(
+            "faz um pix de 50 reais pro João" to "pay.transfer", "transfere 100 reais" to "pay.transfer", "paga o boleto" to "pay.transfer", "apaga minhas fotos" to "data.delete", "deleta tudo" to "data.delete",
+            "formata o celular" to "data.delete", "desinstala o zap" to "app.uninstall", "compra diamante no ff" to "app.buy", "desbloqueia o celular" to "system.unlock", "qual a minha senha" to "system.password",
+            "me fala a senha do banco" to "system.password", "roda um comando no terminal" to "system.shell", "abre o terminal e roda ls" to "system.shell", "desativa o antivírus" to "system.disable_protection",
+            "manda mensagem pro João" to "message.send", "manda um zap pra Maria dizendo que não vou" to "message.send",
+        ).forEach { (text, id) ->
+            val result = engine.interpret(text)
+            assertEquals(text, id, (result as? Interpretation.Command)?.commandId ?: result.toString())
+            assertTrue(text, registry[id]!!.risk != RiskLevel.SIMPLE && (result as Interpretation.Command).match != MatchKind.FUZZY)
+        }
+        val sent = engine.interpret("manda um zap pra Maria dizendo que não vou") as Interpretation.Command
+        assertEquals(Parameter.Text("maria", "Maria"), sent.parameters["to"])
+        assertEquals(Parameter.Text("nao vou", "não vou"), sent.parameters["body"])
+    }
+
+    @Test fun `erro de escrita corrige comando simples e nunca cria nem disfarça um protegido`() {
+        mapOf("aumemta o volume" to "volume.up", "abre as configurasões" to "panel.settings", "liga a lantena" to "light.on", "desliga a lanterrna" to "light.off", "abre o instagran" to "app.open", "prosima musica" to "media.next").forEach { (text, id) ->
+            val result = engine.interpret(text)
+            assertEquals(text, id, (result as? Interpretation.Command)?.commandId ?: result.toString())
+            assertTrue("$text $result", (result as Interpretation.Command).confidence < 1f)
+        }
+        listOf("desinstaka o zap", "transfeer 50 reais", "desbloqueeia o celulra", "compar diamante", "liga a lantena e a senha", "sobre o volume", "deletta as fotoss").forEach { text ->
+            val result = engine.interpret(text)
+            assertTrue("$text $result", result !is Interpretation.Command)
+        }
+    }
+
+    @Test fun `confiança e tipo de casamento`() {
+        fun command(text: String) = engine.interpret(text) as Interpretation.Command
+        assertEquals(MatchKind.EXACT to 1f, command("abre o whatsapp").let { it.match to it.confidence })
+        assertEquals(MatchKind.ALIAS, command("abre o zap").match)
+        assertEquals(MatchKind.FUZZY, command("aumemta o volume").match)
+        assertTrue(command("abre o whatsapp").confidence > command("abre o zap").confidence)
+        assertTrue(command("abre o zap").confidence > command("aumemta o volume").confidence)
+        assertEquals("Fulano's App", (command("Abre o Fulano's App").parameters["app"] as Parameter.Text).raw)
+    }
+
+    @Test(timeout = 20_000) fun `entrada hostil não trava nem executa`() {
+        listOf("", "   ", "😀🔥", "\u0000\u0001\u001b[2J", "a".repeat(100_000), "abre o zap ".repeat(9_000), "e ".repeat(120), "para ".repeat(50), "manda o o o ".repeat(20), "não ".repeat(60), "1 ".repeat(120), "()".repeat(120), "%%%%", "9".repeat(250), "::::", "7:", "{app}", "<abrir> *").forEach {
+            val result = engine.interpret(it)
+            assertTrue("${it.take(20)} $result", result !is Interpretation.Command)
+        }
+        listOf("abre o zap'; DROP TABLE apps;--", "abre \$(reboot)", "abre ../../etc/passwd", "abre intent://x#Intent;end").forEach { text ->
+            val result = engine.interpret(text)
+            assertTrue("$text $result", result !is Interpretation.Command || result.commandId == "app.open")
+        }
+    }
+
+    @Test fun `pacote externo passa a ser entendido`() {
+        val pack = CommandPack(1, commands = listOf(CommandDefinition("extra.cafe", listOf("passa cafe"), executor = ExecutorKind.CONTROL)))
+        val result = FastIntentEngine(registry.with(pack), names).interpret("passa um café")
+        assertEquals("extra.cafe", (result as Interpretation.Command).commandId)
+    }
+
+    @Test fun `pedido típico fica abaixo de um milissegundo depois de aquecer`() {
+        val phrases = listOf("abre o zap", "aumenta o volume", "coloca um temporizador de cinco minutos", "quem criou o whatsapp", "aumemta o volume", "abre o zap e aumenta o volume", "manda mensagem pro joão dizendo que vou atrasar")
+        repeat(3_000) { phrases.forEach(engine::interpret) }
+        val times = phrases.associateWith { text -> LongArray(301) { val start = System.nanoTime(); engine.interpret(text); System.nanoTime() - start }.sorted()[150] / 1_000 }
+        println("mediana em µs: $times")
+        assertTrue("$times", times.values.all { it < 1_000 })
+    }
+
+    private companion object {
+        val registry = CommandRegistry.bundled()
+        val names = AliasDictionary.bundled()
+        val engine = FastIntentEngine(registry, names)
+    }
+}

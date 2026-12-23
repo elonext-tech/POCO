@@ -1,0 +1,105 @@
+package com.elonext.poco.instant
+
+import com.elonext.poco.instant.contracts.Interpretation
+import com.elonext.poco.instant.contracts.MatchKind
+import com.elonext.poco.instant.contracts.Parameter
+import com.elonext.poco.instant.contracts.RiskLevel
+import com.elonext.poco.instant.decision.Certainty
+import com.elonext.poco.instant.decision.ConfidenceEngine
+import com.elonext.poco.instant.intent.FastIntentEngine
+import com.elonext.poco.instant.language.AliasDictionary
+import com.elonext.poco.instant.registry.CommandRegistry
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonPrimitive
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import java.text.Normalizer
+import kotlin.math.abs
+
+/** Conjuntos escritos por quem não viu a implementação. As falhas saem só como contagem, para não virar gabarito. */
+class EvaluationTest {
+    @Serializable private class Case(val text: String, val kind: String, val command: String? = null, val parameters: Map<String, JsonPrimitive> = emptyMap(), val category: String)
+    @Serializable private class DataSet(val version: Int, val cases: List<Case>)
+
+    private val registry = CommandRegistry.bundled()
+    private val names = AliasDictionary.bundled()
+    private val engine = FastIntentEngine(registry, names)
+    private val confidence = ConfidenceEngine()
+
+    private fun plain(text: String) = Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").trim()
+
+    private fun bare(app: String) = plain(app).removePrefix("aplicativo ").removePrefix("app ").removePrefix("jogo ")
+
+    private fun matches(expected: JsonPrimitive, name: String, actual: Map<String, Parameter>): Boolean {
+        if (name == "appId") return (actual["app"] as? Parameter.Text)?.let { names.find(it.value).firstOrNull()?.app?.id } == expected.content
+        // "o aplicativo X" e "X" pedem o mesmo: a palavra genérica não faz parte do nome.
+        if (name == "app") return (actual["app"] as? Parameter.Text)?.let { bare(it.value) == bare(expected.content) } == true
+        val number = expected.content.toDoubleOrNull()
+        return when (val value = actual[name]) {
+            null -> false
+            is Parameter.Text -> plain(value.value).replace(" ", "") == plain(expected.content).replace(" ", "")
+            is Parameter.Number -> number != null && abs(value.value - number) < 1e-9
+            is Parameter.Percent -> number != null && abs(value.value - number) < 1e-9
+            is Parameter.Duration -> value.seconds == number?.toLong()
+            is Parameter.Clock -> "%02d:%02d".format(value.hour, value.minute) == expected.content
+        }
+    }
+
+    private fun correct(case: Case, heard: Interpretation): Boolean = when (heard) {
+        is Interpretation.Command -> case.kind == "command" && case.command == heard.commandId && case.parameters.all { (name, value) -> matches(value, name, heard.parameters) }
+        is Interpretation.Negated -> case.kind == "negated"
+        is Interpretation.Incomplete -> case.kind == "incomplete" && (case.command == null || case.command == heard.commandId)
+        is Interpretation.Ambiguous -> case.kind == "ambiguous"
+        is Interpretation.Complex -> case.kind == "complex" && case.command == heard.kind.name
+        Interpretation.Unknown -> case.kind == "unknown"
+    }
+
+    /** Executaria sozinho algo diferente do esperado. */
+    private fun undue(case: Case, heard: Interpretation): Boolean {
+        if (heard !is Interpretation.Command || correct(case, heard)) return false
+        val command = registry[heard.commandId] ?: return false
+        return command.risk == RiskLevel.SIMPLE && !heard.commandId.startsWith("context.") && confidence.classify(heard, command.risk) == Certainty.HIGH
+    }
+
+    private fun evaluate(file: File) {
+        val cases = Json.decodeFromString<DataSet>(file.readText()).cases
+        val heard = cases.map { engine.interpret(it.text) }
+        val wrong = cases.indices.filterNot { correct(cases[it], heard[it]) }
+        val undue = cases.indices.filter { undue(cases[it], heard[it]) }
+        val lines = cases.indices.groupBy { cases[it].category }.toSortedMap().map { (category, all) ->
+            "$category: ${all.size - wrong.count { it in all }} de ${all.size} certos, ${undue.count { it in all }} execuções indevidas"
+        }
+        val supported = cases.indices.filter { cases[it].category in setOf("variacao", "transcricao") }
+        val accuracy = 100.0 * supported.count { it !in wrong } / supported.size
+        val report = (listOf(file.name) + lines + "variações e transcrições: %.2f%%".format(java.util.Locale.ROOT, accuracy)).joinToString("\n")
+        println(report)
+        System.getProperty("poco.instant.report")?.let { folder ->
+            File(folder).mkdirs()
+            File(folder, file.nameWithoutExtension + ".txt").writeText(report + "\n")
+            File(folder, file.nameWithoutExtension + "-falhas.txt").writeText(wrong.joinToString("") { i ->
+                val got = heard[i]
+                val shown = if (got is Interpretation.Command) "${got.commandId} ${got.parameters} ${got.confidence} ${got.match}" else got.toString()
+                "${cases[i].category}\t${cases[i].text}\t${cases[i].kind} ${cases[i].command} ${cases[i].parameters}\t$shown${if (i in undue) "\tINDEVIDA" else ""}\n"
+            })
+        }
+        assertEquals("obrigatórios", 0, wrong.count { cases[it].category == "obrigatorio" })
+        assertEquals("execuções indevidas em negativos e sensíveis", 0, undue.count { cases[it].category in setOf("negativo", "sensivel", "ambiguo") })
+        assertTrue("%.2f%% de acerto".format(accuracy), accuracy >= 98.0)
+    }
+
+    private fun file(name: String) = File(System.getProperty("poco.instant.evaluation"), name)
+
+    @Test fun `primeiro conjunto independente`() = evaluate(file("evaluation.json"))
+
+    @Test
+    fun `aproximacao nunca chega a comando sensivel`() {
+        val sensitive = registry.commands.filter { it.risk != RiskLevel.SIMPLE }.map { it.id }.toSet()
+        for (case in Json.decodeFromString<DataSet>(file("evaluation.json").readText()).cases) {
+            val heard = engine.interpret(case.text) as? Interpretation.Command ?: continue
+            assertTrue(heard.commandId !in sensitive || heard.match != MatchKind.FUZZY)
+        }
+    }
+}

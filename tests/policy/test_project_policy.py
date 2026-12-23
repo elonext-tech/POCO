@@ -29,6 +29,29 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual([], list(root.iter("uses-permission")))
 
 
+class InstantManifestTest(unittest.TestCase):
+    """O pilar 03 não ganha permissão, componente nem visibilidade além do que a documentação declara."""
+
+    def test_library_has_one_normal_permission_and_no_component(self):
+        root = manifest("instant")
+        self.assertEqual(["com.android.alarm.permission.SET_ALARM"], [p.get(ANDROID + "name") for p in root.iter("uses-permission")])
+        for tag in ("activity", "activity-alias", "service", "receiver", "provider"):
+            self.assertEqual([], list(root.iter(tag)), tag)
+
+    def test_sample_receives_commands_only_from_the_shell(self):
+        root = ET.parse(ROOT / "instant-sample/src/with/AndroidManifest.xml").getroot()
+        exported = {n.get(ANDROID + "name"): n.get(ANDROID + "permission") for t in ("activity", "activity-alias", "service", "receiver", "provider")
+                    for n in root.iter(t) if n.get(ANDROID + "exported") == "true"}
+        self.assertEqual("android.permission.DUMP", exported.pop(".Homologation"))
+        self.assertEqual({}, exported)
+        self.assertEqual([], list(root.iter("uses-permission")))
+
+    def test_code_never_reaches_shell_reflection_or_network(self):
+        forbidden = re.compile(r"Runtime\.getRuntime\(\)\.exec|ProcessBuilder|Class\.forName|ScriptEngine|DexClassLoader|HttpURLConnection|java\.net\.(Socket|URL)\b|QUERY_ALL_PACKAGES")
+        found = [str(f.relative_to(ROOT)) for m in ("instant-core", "instant") for f in (ROOT / m / "src/main").rglob("*") if f.is_file() and forbidden.search(re.sub(r"//.*|/\*.*?\*/", "", f.read_text("utf-8"), flags=re.S if f.suffix == ".xml" else 0))]
+        self.assertEqual([], found)
+
+
 class SupplyChainTest(unittest.TestCase):
     def test_advisories_are_downloaded_on_every_run(self):
         spec = importlib.util.spec_from_file_location("supply_chain", ROOT / "tools/security/supply_chain.py")

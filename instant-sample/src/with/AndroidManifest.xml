@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application android:name=".SampleApplication" tools:ignore="MissingApplicationIcon">
+        <!-- Atalho da homologação por ADB: exige a permissão DUMP, que só o shell tem. Só ele aceita comando vindo de fora. -->
+        <activity-alias
+            android:name=".Homologation"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:targetActivity=".InstantActivity" />
+    </application>
+</manifest>

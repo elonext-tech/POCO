@@ -14,22 +14,27 @@ step() { # nome, comando...
 step orquestracao python3 -m unittest discover -s tests/orchestration
 step politica python3 -m unittest discover -s tests/policy
 step homologacao python3 -m unittest discover -s tests/homologation
+step instant-avaliacao python3 -m unittest discover -s tests/instant
 step catalogo python3 -m unittest discover -s tests/catalog
 step catalogo-reproduzivel python3 tools/catalog/build_catalog.py --check
 step nucleo ./gradlew :core:test
 step neural-nucleo ./gradlew :neural-core:test
+step instant-nucleo ./gradlew :instant-core:test -Ppoco.instant.report=build/instant
 step android ./gradlew :engine:testDebugUnitTest
 step neural-android ./gradlew :neural:testDebugUnitTest
-step lint ./gradlew :engine:lintRelease :neural:lintRelease :sample:lintRelease
-step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :sample:assembleMinified
+step instant-android ./gradlew :instant:testDebugUnitTest
+step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :sample:lintRelease
+step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :sample:assembleMinified
 step elf-aar python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar
 step elf-apk python3 tools/native/check_elf.py sample/build/outputs/apk/minified/sample-minified.apk
 step nativo-arm bash tools/native/run_native_tests.sh "$OUT/native.json"
 step cadeia-suprimentos python3 tools/security/supply_chain.py
 step neural-cadeia-suprimentos python3 tools/security/supply_chain.py --neural
+step instant-cadeia-suprimentos python3 tools/security/supply_chain.py --instant
 step neural-benchmark python3 tools/report/neural_benchmark.py --check
-step neural-testes python3 tools/report/neural_tests.py --check
-step neural-matriz python3 tools/report/matrix.py --check
+step testes python3 tools/report/neural_tests.py --check
+step matriz python3 tools/report/matrix.py --check
+step instant-compatibilidade python3 tools/report/instant_compat.py --check
 if [[ "${1:-}" == "--device" ]]; then
   serial=$("$ANDROID_HOME/platform-tools/adb" devices | awk '$2 == "device" {print $1; exit}')
   step apk-instrumentado ./gradlew -Ppoco.emulator=true :engine:assembleDebugAndroidTest
