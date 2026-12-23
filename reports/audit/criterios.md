@@ -1,8 +1,8 @@
 # Auditoria de critérios do pilar 01 (POCO Engine)
 
-Data: 2026-12-23. Código auditado na rodada 5: commit 299f3b6. Auditor independente, que não escreveu este código.
+Data: 2026-12-23. Código auditado na rodada 6: HEAD 7f6d9d0, com fonte de produção igual à de 056d2c9. Auditor independente, que não escreveu este código.
 
-**Resultado atual: 85 critérios avaliados, 82 VERIFIED e 3 NOT_VERIFIED** (PE-009.2, PE-025.1 e PG-006). Rodada 1 (ee280bc): 74 e 11. Rodada 2 (7e5c9c3): 79 e 6. Rodada 3 (3ea4651): 81 e 4. Rodada 4 (e0d23dd): 83 e 2. Fora do escopo: os físicos bloqueados (PE-010.1, PE-015.2, PE-020.2, PG-001, PG-002, PG-009) e PG-007 e PG-008.
+**Resultado atual: 85 critérios avaliados, 83 VERIFIED e 2 NOT_VERIFIED** (PE-009.2 e PE-025.1). Rodada 1 (ee280bc): 74 e 11. Rodada 2 (7e5c9c3): 79 e 6. Rodada 3 (3ea4651): 81 e 4. Rodada 4 (e0d23dd): 83 e 2. Rodada 5 (299f3b6): 82 e 3. Fora do escopo: os físicos bloqueados (PE-010.1, PE-015.2, PE-020.2, PG-001, PG-002, PG-009) e PG-007 e PG-008.
 
 A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são o registro da rodada 1; as linhas de código citadas ali são de ee280bc.
 
@@ -24,7 +24,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-001.4 | VERIFIED | Manifesto do AAR sem INTERNET, nenhuma API de rede no código, PocoEngineTest | |
 | PE-001.5 | VERIFIED | DeviceDetectorTest, RealCatalogTest | |
 | PE-001.6 | VERIFIED | `buildFieldsAreReadWithoutPersonalIdentifiers`, ProviderContractTest, busca no código | |
-| PE-002.1 | VERIFIED | SnapshotCodecTest, PocoEngineTest (cache), `secondStartUsesCacheAndSnapshotRoundTrips` | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
+| PE-002.1 | VERIFIED | SnapshotCodecTest, PocoEngineTest (cache), `secondStartUsesCacheAndSnapshotRoundTrips` | 10/10 nas APIs 27, 30 e 37 em 056d2c9. Falhou nos dois ensaios lentos, sem causa registrada (R6-6) |
 | PE-002.2 | VERIFIED | `leitura que falha fica desconhecida...`, `sem leitura do Build a versao fica desconhecida...`, `BuildInfo vazio fica totalmente desconhecido`; perfil inteiro comparado com 11 leituras falhando |  |
 | PE-002.3 | VERIFIED | FactTest, CapabilityRegistryTest, GpuAnalyzerTest | |
 | PE-002.4 | VERIFIED | Busca no código, `inicializacao nunca aciona drivers`, `peripheralsNeverOpen...` | O teste instrumentado só confere estados |
@@ -35,8 +35,8 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-004.2 | VERIFIED | test_main.cpp, RuntimeExecutorTest | |
 | PE-004.3 | VERIFIED | test_main.cpp (biblioteca igual ao HWCAP), CpuAnalyzerTest | |
 | PE-004.4 | VERIFIED | `reports/native.json`: ABI e modelo de CPU declarados | |
-| PE-005.1 | VERIFIED | PocoEngineTest, EngineDeviceTest | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
-| PE-005.2 | VERIFIED | `vulkan-mock`: 26 casos com falha por etapa e contagem de vivos; `gpuDiagnosisReleasesResources` | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1). Após travamento, 6 objetos ficam com o driver uma única vez por processo. Erros do EGL conferidos só por leitura |
+| PE-005.1 | VERIFIED | PocoEngineTest, EngineDeviceTest, `vulkan-mock` com endereço não mapeado | 10/10 nas APIs 27, 30 e 37 em 056d2c9. Endereço mapeado sem permissão de escrita ainda derrubaria o processo. Vulkan com sucesso neste código só no host (R6-5) |
+| PE-005.2 | VERIFIED | `vulkan-mock`: 28 casos, falha por etapa e contagem de vivos; `gpuDiagnosisReleasesResources` | 10/10 nas APIs 27, 30 e 37 em 056d2c9, FD zero. Após travamento, 6 objetos ficam com o driver uma única vez por processo. Erros do EGL conferidos só por leitura |
 | PE-005.3 | VERIFIED | GpuAnalyzerTest, `unwritableMarkerIsNotADriverFailure` | AVAILABLE e INITIALIZED existem no enum, sem asserção própria; ambos viram DETECTED |
 | PE-006.1 | VERIFIED | NeuralProfileTest | |
 | PE-006.2 | VERIFIED | NeuralProfileTest, `onlyRealAcceleratorsCountAsNpu` | |
@@ -48,7 +48,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-008.2 | VERIFIED | `interruptedWriteKeepsThePreviousProfile`, `failedWriteKeepsThePreviousProfile...`, `markerThatCannotBeWrittenIsNotLeftBehind` | O caso de falha só do `sync` foi conferido por leitura |
 | PE-008.3 | VERIFIED | Manifesto do AAR: só ACCESS_NETWORK_STATE | |
 | PE-009.1 | VERIFIED | Robolectric 27; `reports/emulator/instrumented-api27.txt`: 10/10 em 299f3b6 |  |
-| PE-009.2 | **NOT_VERIFIED** | Robolectric até 36; aplicativo de diagnóstico na API 36 em 299f3b6 sem falhas | `instrumented-api36.txt` deste commit só tem o cabeçalho: nenhum teste registrado (R5-1). API 37 só compilada |
+| PE-009.2 | **NOT_VERIFIED** | Robolectric até 36; instrumentados 10/10 nas APIs 27, 30 e 37 | Na API 36 com este código só há o ensaio lento, com 3 falhas em 10. Condição na rodada 6 |
 | PE-009.3 | VERIFIED | `docs/DEVICE_COMPATIBILITY.md:112` (POCO F1, API 27) e catálogo | API inicial do C31 desconhecida |
 | PE-010.2 | VERIFIED | `docs/OEM_LIMITATIONS.md`, HyperOsAdapterTest | |
 | PE-010.3 | VERIFIED | HyperOsAdapterTest | |
@@ -56,7 +56,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-011.2 | VERIFIED | MiuiAdapterTest, GenericFallbackTest | |
 | PE-011.3 | VERIFIED | MiuiAdapterTest, HyperOsAdapterTest, GenericFallbackTest | |
 | PE-012.1 | VERIFIED | `check_elf.py` no AAR, AbiAnalyzerTest | |
-| PE-012.2 | VERIFIED | `check_elf.py`: arm64 alinhado a 16384, arm32 a 4096 | Só alinhamento; não foi carregada em sistema de 16 KB |
+| PE-012.2 | VERIFIED | `elf.txt` e compilação própria: arm64 alinhado a 16384, arm32 a 4096; x86_64 carregou e calculou em sistema de 16384 B | O ensaio de 16 KB terminou com 3 falhas em outros testes. A arm64 não foi carregada em sistema de 16 KB |
 | PE-012.3 | VERIFIED | `reports/elf.txt`: arm64 43208 B, arm32 27724 B; conferido de novo no AAR |  |
 | PE-013.1 | VERIFIED | `politica e configuracao so conhecem o registro`, `diagnostico relata o que esta no registro`, `cada deteccao ocorre uma vez...` | NPU, memória e espaço livre no diagnóstico ainda vêm do perfil, que é a origem do registro |
 | PE-013.2 | VERIFIED | `publicacao e atomica...`, PocoEngineTest | |
@@ -66,7 +66,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-014.2 | VERIFIED | test_catalog.py: 59 divergências registradas | |
 | PE-014.3 | VERIFIED | test_catalog.py, RealCatalogTest | |
 | PE-014.4 | VERIFIED | SignedCatalogUpdateTest, `catalogo assinado sobrevive...` | Ver achado 11 |
-| PE-015.1 | VERIFIED | `sample-api30.json` e `sample-api36.json`: 3 execuções distintas em 299f3b6, com mediana, P95 e dispersão, rótulo EMULATOR | Variação registrada, mas muito alta: mediana da CPU_BASIC varia 98,8% na API 30 e 691,5% na 36. O arquivo da API 27 não vale (R5-2) |
+| PE-015.1 | VERIFIED | `sample-api27/30/37.json` em 056d2c9: 3 execuções distintas cada, com mediana, P95 e dispersão, rótulo EMULATOR | Variação registrada, mas muito alta: a mediana da CPU_BASIC varia 1961% na API 37. `sample-api36.json` ainda é de 299f3b6 |
 | PE-015.3 | VERIFIED | `measurementIsLabelledByWhatTheDeviceReallyIs` e regra do core |  |
 | PE-016.1 | VERIFIED | AdaptiveConfigurationTest | |
 | PE-016.2 | VERIFIED | AdaptiveConfigurationTest, FutureDeviceTest | |
@@ -81,9 +81,9 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-019.1 | VERIFIED | PocoEngineTest (matriz de falhas), SafeFallbackTest | |
 | PE-019.2 | VERIFIED | `falha passageira...`, `backend desativado em uso...`, `rotina basica com falhas em uso...`, `cancelar durante a gravacao nao separa registro e snapshot` |  |
 | PE-019.3 | VERIFIED | `rotina basica nunca sai da cadeia mesmo depois de estourar o tempo` |  |
-| PE-020.1 | VERIFIED | Dois testes `monitor...` no AndroidProvidersTest; nenhum polling no código | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
-| PE-020.3 | VERIFIED | Testes `monitor...`: receptor, rede, térmico, configuração e activity | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
-| PE-021.1 | VERIFIED | Manifesto, `basicInitializationIsConsistentAndAsksNothing` | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
+| PE-020.1 | VERIFIED | Dois testes `monitor...` no AndroidProvidersTest; nenhum polling no código | 10/10 nas APIs 27, 30 e 37 em 056d2c9 |
+| PE-020.3 | VERIFIED | Testes `monitor...`: receptor, rede, térmico, configuração e activity | 10/10 nas APIs 27, 30 e 37 em 056d2c9 |
+| PE-021.1 | VERIFIED | Manifesto, `basicInitializationIsConsistentAndAsksNothing` | 10/10 nas APIs 27, 30 e 37 em 056d2c9 |
 | PE-021.2 | VERIFIED | `revokedNetworkPermissionDoesNotBreakTheEngine`, PermissionTest | |
 | PE-021.3 | VERIFIED | `permissionsAreOnlyInspected`, busca no código | |
 | PE-022.1 | VERIFIED | ProviderContractTest, matriz por provedor no PocoEngineTest | ProviderContractTest sozinho só troca o de memória |
@@ -102,7 +102,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PG-003 | VERIFIED | SBOM comparado com os lockfiles: 203 componentes, mais cpu_features | |
 | PG-004 | VERIFIED | 12 componentes de execução, todos Apache-2.0; nenhuma licença desconhecida | |
 | PG-005 | VERIFIED | Consulta de 2026-12-23: 0 em execução, 8 em ferramentas de desenvolvimento | cpu_features é distribuída e fica fora da base Maven consultada |
-| PG-006 | **NOT_VERIFIED** | `reports/reproducible.txt` é do commit ee280bc | Pendente: repetir no commit final |
+| PG-006 | VERIFIED | `reports/reproducible.txt` em 056d2c9: AAR e jar IGUAL; fonte de HEAD idêntica | Lido, não reexecutado. As bibliotecas compiladas por mim têm o tamanho de `elf.txt` |
 
 ## Achados da rodada 1
 
@@ -286,3 +286,45 @@ O hash do APK registrado confere com os arquivos em disco, e todos os resultados
 - **PG-006.** A verificação de build reproduzível estava em execução; `reproducible.txt` ainda citava ee280bc.
 - **API 36.** PE-009.2 depende dela. PE-002.1, PE-005.1, PE-005.2, PE-020.1, PE-020.3 e PE-021.1 já passaram nas APIs 27 e 30 e só mudam se a nova execução mostrar falha.
 - **PE-025.1.** Depende dos critérios físicos bloqueados.
+
+## Rodada 6 (HEAD 7f6d9d0, código de 056d2c9)
+
+**Resultado: 83 VERIFIED e 2 NOT_VERIFIED (PE-009.2 e PE-025.1).** PG-006 passou a VERIFIED. `git diff 056d2c9 HEAD` é vazio em `core`, `engine`, `sample`, `catalog`, `gradle` e nos arquivos de build da raiz. Entre 299f3b6 e 056d2c9, o único arquivo de produção alterado é `vulkan_probe.cpp`.
+
+### Como foi conferido
+
+- **Executado:** sonda Vulkan com driver simulado, ASan e UBSan (original e dois mutantes); compilação da biblioteca por CMake, sem Gradle; `tests/catalog` (25 OK), `tests/policy` (4), `tests/orchestration` (42), `tests/homologation` (8); `build_catalog.py --check`; chamadas diretas a `conclusions`, `rules.evidence` e `results.tests`.
+- **Só lido:** `reports/tests/*.txt` (321 do core e 231 do Android, 0 falhas, 0 pulados), `native.json` (23 PASS), execuções em emulador, `reproducible.txt` e os scripts que usam adb. Os APKs dessas execuções não estão nesta máquina, então o hash deles não foi comparado.
+
+### `isMapped`
+
+Correto. Os 28 casos passam; sem a checagem há SIGSEGV; conferindo só a primeira página também. O tamanho de página vem do sistema. Limite: endereço mapeado sem permissão de escrita ainda derruba o processo.
+
+### Achados
+
+| Nº | Onde | Cenário | Efeito |
+|---|---|---|---|
+| R6-1 | `tools/homologation/physical.py:240`, `:258` e `:259` | São 5 diagnósticos, mas validação e GPU vêm só do último. `repeat_sample.sh` termina com sucesso mesmo com FAIL na validação | **Aprovação falsa** de PE-010.1 e PG-009 se as execuções 1 a 4 falharem e a 5 passar. Por leitura |
+| R6-2 | `orchestration/rules.py:283` | JSON com `environment=PHYSICAL_DEVICE`, `isPoco=false` e `criteria.PG-001=FAIL` foi aceito como evidência física | **Reproduzido.** O registro não confere o resultado nem se o aparelho é POCO; resta só o verificador |
+| R6-3 | `tools/report/results.py:21` | O filtro `instrumented-api*.txt` inclui os `-lento.txt` e olha só o cabeçalho | **Reproduzido.** O próximo `TEST_REPORT.md` dirá que a biblioteca "carregou e passou" em 16 KB, citando um ensaio com 3 falhas |
+| R6-4 | `tools/homologation/physical.py:74` | ROM com TEST_KEYS que se declara HyperOS | **Reproduzido.** PE-010.1 sai PASS; PG-009 sai FAIL. Exigir `romSignals` vazio também em PE-010.1 |
+| R6-5 | `reports/emulator` | Em 056d2c9 o Vulkan ficou UNAVAILABLE (27 e 37) ou DRIVER_FAILURE (30) | O caminho de sucesso com `isMapped` só foi provado no host (llvmpipe). A nova `sample-api36.json` deve mostrar OPERATION_VERIFIED |
+| R6-6 | `*-lento.txt` | A lentidão é declarada, não medida | Falhas compatíveis com tempo esgotado (catálogo `none`, FRESH em vez de CACHE), mas a causa não está no arquivo |
+| R6-7 | `scripts/repeat_sample.sh` | A versão adotada perdeu `notEvaluated` e `degradations`, que f16a8a9 gravava | Não se sabe por que a API 37 teve 3 componentes não avaliados em duas execuções e 2 em outra |
+| R6-8 | `scripts/instrument.sh` e `repeat_sample.sh` | O commit gravado vem do Git, não do APK. Uso avulso com APK antigo recebe o commit atual. A saída não reconhecida continua descartada | `physical.py` evita o primeiro caso, porque recompila |
+| R6-9 | `tools/homologation/physical.py:196` | Os registros `*.log` ficam na pasta que o guia manda enviar, e o adb costuma citar o número de série em mensagens de erro | Possível vazamento, contra a regra do projeto e o guia. Não executado; retirar o serial dos registros |
+
+Outras aprovações falsas procuradas em `physical.py` e não encontradas: emulador, ensaio, outra marca, limite estourado, monitor curto ou inválido, resultado repetido e origem errada. Dois limites para quem verificar: o tempo de PG-001 começa dentro do aplicativo, sem a criação do processo; e PE-020.2 aceita 0 mAh como medida e não confirma que o monitor emitiu estados.
+
+### `revisao-2.md`
+
+- **Confirmados por teste ou pelos arquivos:** a correção do Vulkan, C1, C2, C4, C5, C7, C9, D1 e D6 (commit no `native.json`). **Só por leitura:** C3, C6, C10, C11, C12, C13, D4 e D5.
+- **Parcial, C8:** vale para `physical.py`, não para os dois scripts usados sozinhos (R6-8).
+- **Não confirmado:** a conferência de vínculo nos 84 critérios, que é relato sem registro do que foi visto.
+
+### O que falta
+
+- **PE-009.2:** um `instrumented-api36*.txt` com `api 36`, commit 056d2c9 sem `-dirty`, dez PASS, `OK (10 tests)` e linha FD com o engine até 5 acima do controle. Pode ser a imagem comum ou a de 16 KB, desde que seja API 36. A execução no Android 15 não serve para este critério. A API 37 não substitui a 36, que é uma das versões atuais e teve falhas sem causa registrada.
+- **PE-012.2:** não está condicionado. O arquivo de 16 KB já mostra a página de 16384 e os testes da biblioteca em PASS. Uma execução 10/10 com `pagina 16384` retira a ressalva do ensaio com falhas. Se a biblioteca falhar ao carregar, o critério volta a NOT_VERIFIED.
+- **PE-025.1:** depende dos 6 critérios físicos bloqueados.
+- Falha na nova execução da API 36 reabre o critério do teste que falhar.

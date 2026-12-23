@@ -233,7 +233,7 @@ def apply_requirement(paths: Paths, state: dict, criterion: dict, change: dict, 
             values = [paths.relative(v) for v in change[key]] if key == "implementation" else change[key]
             record[key] = list(dict.fromkeys(values if change.get("replace") else [*record[key], *values]))
     if "evidence" in change:
-        fresh = [evidence(paths, e) for e in change["evidence"]]
+        fresh = [evidence(paths, e, rid) for e in change["evidence"]]
         old = [] if change.get("replace") else [e for e in record["evidence"] if e["path"] not in {f["path"] for f in fresh}]
         record["evidence"] = old + fresh
     for key in ("result", "commit"):
@@ -261,6 +261,15 @@ def apply_requirement(paths: Paths, state: dict, criterion: dict, change: dict, 
     return record
 
 
+def declared(data, key: str) -> list:
+    """Every value of `key` anywhere in an evidence file."""
+    if isinstance(data, list):
+        return [v for item in data for v in declared(item, key)]
+    if not isinstance(data, dict):
+        return []
+    return [v for k, v in data.items() if k == key] + [v for item in data.values() for v in declared(item, key)]
+
+
 def environments(data) -> set[str]:
     """Every measurement environment declared anywhere in an evidence file."""
     if isinstance(data, list):
@@ -273,7 +282,7 @@ def environments(data) -> set[str]:
     return own.union(*map(environments, data.values()))
 
 
-def evidence(paths: Paths, item: dict) -> dict:
+def evidence(paths: Paths, item: dict, criterion: str | None = None) -> dict:
     kind, relative = item["kind"], paths.relative(item["path"])
     if kind not in KINDS:
         raise RegistryError(f"Tipo de evidência inválido: {kind} (use {', '.join(KINDS)})")
@@ -293,6 +302,13 @@ def evidence(paths: Paths, item: dict) -> dict:
                 raise RegistryError(f"{relative} foi gerado em emulador ou host e não é evidência physical")
             if not found:
                 raise RegistryError(f"{relative} não declara environment=PHYSICAL_DEVICE")
+            poco = declared(data, "isPoco")
+            if not poco or not all(v is True for v in poco):
+                raise RegistryError(f"{relative} {'não é um POCO' if poco else 'não declara isPoco'}")
+            results = data.get("criteria") if isinstance(data, dict) else None
+            # MEASURED: o critério não fixa um número e quem verifica decide.
+            if criterion and isinstance(results, dict) and results.get(criterion) not in ("PASS", "MEASURED"):
+                raise RegistryError(f"{relative} traz {criterion} como {results.get(criterion, 'ausente')}")
         else:
             raise RegistryError("Evidência physical deve ser o JSON gerado pelo aplicativo de diagnóstico")
     return {"path": relative, "kind": kind, "sha256": file_sha(paths.inside(relative)), "device": device}

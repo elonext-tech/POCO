@@ -1,5 +1,6 @@
 """Regras do resumo físico: emulador, aparelho errado ou limite estourado nunca viram PASS."""
 import importlib.util
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,7 @@ physical = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(physical)
 
 
+POCO_GPU = {"openGlEs": "OPERATION_VERIFIED", "vulkan": "OPERATION_VERIFIED"}
 MONITOR = {"valid": True, "seconds": 600, "estimatedMah": 0.4}
 DEVICE = {"catalogId": "klee", "match": "EXACT", "romSignals": [], "codename": "klee"}
 POCO = {"environment": "PHYSICAL_DEVICE", "isPoco": True}
@@ -49,6 +51,22 @@ class ConclusionsTest(unittest.TestCase):
     def test_uncertain_identity_is_not_homologated(self):
         for change in ({"match": "CODENAME_ONLY"}, {"romSignals": ["TEST_KEYS"]}, {"codename": "dash"}):
             self.assertEqual("FAIL", run(device={**DEVICE, **change})["PG-009"], change)
+
+    def test_modified_rom_does_not_prove_hyperos(self):
+        self.assertEqual("FAIL", run(device={**DEVICE, "romSignals": ["TEST_KEYS"]})["PE-010.1"])
+
+    def test_one_failed_diagnosis_among_five_counts(self):
+        good = {"PASS": 25, "NOT_EVALUATED": 0, "FAIL": 0}
+        series = physical.across({"validation": [{**good, "FAIL": 1}, good, good, good, good], "gpu": POCO_GPU})
+        self.assertEqual(1, series["validationFailures"]); self.assertEqual("FAIL", run(**series)["PE-010.1"])
+        mixed = physical.across({"validation": [good], "gpu": {**POCO_GPU, "vulkan": "DRIVER_FAILURE / OPERATION_VERIFIED"}})
+        self.assertEqual("FAIL", run(**mixed)["PG-009"])
+
+    def test_logs_do_not_keep_the_serial_number(self):
+        with tempfile.TemporaryDirectory() as folder:
+            log = Path(folder) / "x.log"
+            physical.step("eco", ["echo", "device 'ABC123' not found"], log, "ABC123")
+            self.assertEqual("device '<aparelho>' not found\n", log.read_text("utf-8"))
 
     def test_other_poco_or_other_system_does_not_count_for_the_target(self):
         self.assertEqual("NOT_APPLICABLE", run(device={**DEVICE, "catalogId": "dash", "codename": "dash"})["PG-009"])

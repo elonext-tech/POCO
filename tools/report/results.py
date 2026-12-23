@@ -18,7 +18,9 @@ def tests() -> str:
     rows = [f"| {n} | {PLACE[r['environment']]} | {r['passed']} | {r['failed']} | {r['skipped']} | `{r['command']}` |" for n, r in sorted(suites.items())]
     total = {k: sum(r[k] for r in suites.values()) for k in ("passed", "failed", "skipped")}
     physical = sum(r["environment"] == "physical" for r in suites.values())
-    headers = [f.read_text("utf-8").splitlines()[0] for f in sorted((ROOT / "reports/emulator").glob("instrumented-api*.txt"))]
+    runs = [f.read_text("utf-8").splitlines() for f in sorted((ROOT / "reports/emulator").glob("instrumented-api*.txt"))]
+    # Só conta execução completa e sem falha; os ensaios `-lento` ficam como registro.
+    headers = [r[0] for r in runs if any(line.startswith("OK (") for line in r) and not any(line.startswith(("FAIL", "SKIP")) for line in r)]
     large = [h.split()[1] for h in headers if " pagina 16384 " in h]
     api37 = any(h.startswith("api 37 ") for h in headers)
     return "\n".join([

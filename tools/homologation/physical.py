@@ -58,6 +58,11 @@ def power_mah(stats, uid):
     return float(found.group(1)) if found else None
 
 
+def across(diagnosis):
+    """Validação e GPU de todas as execuções: uma única falha entre elas conta."""
+    return {"validationFailures": sum(v["FAIL"] for v in diagnosis["validation"]), "gpu": diagnosis["gpu"]}
+
+
 def conclusions(run):
     """Situação de cada critério físico. PASS só com aparelho físico, POCO identificado com certeza e limite cumprido."""
     context, device = run["context"], run["device"]
@@ -71,7 +76,7 @@ def conclusions(run):
     def verdict(ok, applicable=True):
         return "NOT_PHYSICAL" if not physical else "NOT_APPLICABLE" if not applicable else "PASS" if ok else "FAIL"
     out = {
-        "PE-010.1": verdict(healthy and gpu, run["oem"]["kind"] == "HYPEROS"),
+        "PE-010.1": verdict(healthy and gpu and not device["romSignals"], run["oem"]["kind"] == "HYPEROS"),
         "PE-015.2": verdict(run["diagnosis"]),
         "PG-001": verdict(not run["degraded"] and run["basicMs"]["max"] <= BASIC_LIMIT_MS),
         "PG-002": verdict(not run["degraded"] and run["cacheMs"]["p95"] <= CACHE_LIMIT_MS),
@@ -193,10 +198,12 @@ def digest(path):
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
 
 
-def step(name, command, log):
+def step(name, command, log, secret=None):
     print(f"-> {name}", flush=True)
     with open(log, "w", encoding="utf-8") as f:
         code = subprocess.run(command, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT).returncode
+    if secret:  # o adb cita o número de série nas mensagens de erro
+        log.write_text(log.read_text("utf-8", "replace").replace(secret, "<aparelho>"), "utf-8")
     print(f"   {'ok' if code == 0 else 'FALHOU, ver ' + str(log)}", flush=True)
     return code == 0
 
@@ -233,8 +240,8 @@ def main():
         flag = ["-Ppoco.emulator=true"] if emulator else []
         if not step("compilar os APKs de teste", ["./gradlew", *flag, ":engine:assembleDebugAndroidTest", ":sample:assembleMinified", "--console=plain"], out / "build.log"):
             raise SystemExit(1)
-    instrumented = step("testes instrumentados", ["bash", "scripts/instrument.sh", serial, str(out / "instrumented.txt")], out / "instrument.log")
-    diagnosis = step("diagnóstico completo, 5 processos", ["bash", "scripts/repeat_sample.sh", serial, APK, str(out / "diagnosis.json"), "5"], out / "diagnosis.log")
+    instrumented = step("testes instrumentados", ["bash", "scripts/instrument.sh", serial, str(out / "instrumented.txt")], out / "instrument.log", serial)
+    diagnosis = step("diagnóstico completo, 5 processos", ["bash", "scripts/repeat_sample.sh", serial, APK, str(out / "diagnosis.json"), "5"], out / "diagnosis.log", serial)
     if not diagnosis:
         raise SystemExit("Sem o diagnóstico completo não há o que resumir. No HyperOS, ligue também \"Instalar via USB\".")
     full = json.loads(device.shell(f"cat {EVIDENCE}"))
@@ -255,8 +262,7 @@ def main():
         "abis": device.prop("ro.product.cpu.abilist"), "pageSize": int(device.shell("getconf PAGE_SIZE", check=False) or 0) or None,
         "commit": git("rev-parse", "HEAD"), "apkSha256": {"engineTest": digest(TEST_APK), "sample": digest(APK)},
         "degraded": sorted({*bad, *worse}), "instrumented": instrumented, "diagnosis": diagnosis,
-        "validationFailures": sum(c["result"] == "FAIL" for c in full["validation"]["components"]),
-        "gpu": {k: snapshot["hardware"]["gpu"][k]["stage"] for k in ("openGlEs", "vulkan")},
+        **across(json.loads((out / "diagnosis.json").read_text("utf-8"))),
         "neural": snapshot["hardware"]["neural"], "basicMs": series(fresh), "cacheMs": series(cached), "monitor": watched,
     }
     run["criteria"] = conclusions(run)

@@ -86,6 +86,15 @@ class Requirements(RegistryCase):
         self.refused(*verify, "physical:reports/device.json", says="exige o aparelho")
         self.refused(*verify, "physical:reports/emulator.json", "--device", "x", says="emulador")
         self.refused(*verify, "physical:reports/unit.txt", "--device", "x", says="JSON gerado")
+        declared = {
+            "não é um POCO": {"context": {"environment": "PHYSICAL_DEVICE", "isPoco": False}},
+            "não declara isPoco": {"context": {"environment": "PHYSICAL_DEVICE"}},
+            "PE-010.1 como FAIL": {"context": {"environment": "PHYSICAL_DEVICE", "isPoco": True}, "criteria": {"PE-010.1": "FAIL", "PG-001": "PASS"}},
+            "PE-010.1 como ausente": {"context": {"environment": "PHYSICAL_DEVICE", "isPoco": True}, "criteria": {"PG-001": "PASS"}},
+        }
+        for says, data in declared.items():
+            (self.root / "reports/bad.json").write_text(json.dumps(data), "utf-8")
+            self.refused(*verify, "physical:reports/bad.json", "--device", "x", says=says)
         self.ok(*verify, "physical:reports/device.json", "--device", "aparelho de teste")
 
     def test_altered_evidence_stops_counting(self):

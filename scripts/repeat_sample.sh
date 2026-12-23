@@ -48,8 +48,11 @@ result = {
     "deviceModel": context["deviceModel"], "systemBuild": context["systemBuild"], "apiLevel": runs[0]["snapshot"]["android"]["apiLevel"],
     "repetitions": len(runs), "diagnosisMs": spread([round(r["elapsedMs"], 1) for r in runs]),
     "measurements": {n: {"medianNs": series(n, "medianNs"), "p95Ns": series(n, "p95Ns")} for n in names},
-    "gpu": {k: runs[0]["snapshot"]["hardware"]["gpu"][k]["stage"] for k in ("openGlEs", "vulkan")},
+    # Execuções que discordam aparecem todas: um sucesso isolado não representa a série.
+    "gpu": {k: " / ".join(dict.fromkeys(r["snapshot"]["hardware"]["gpu"][k]["stage"] for r in runs)) for k in ("openGlEs", "vulkan")},
     "validation": [{r2: sum(c["result"] == r2 for c in r["validation"]["components"]) for r2 in ("PASS", "NOT_EVALUATED", "FAIL")} for r in runs],
+    "notEvaluated": sorted({c["component"] for r in runs for c in r["validation"]["components"] if c["result"] == "NOT_EVALUATED"}),
+    "degradations": sorted({f'{d["component"]}: {d["error"]["code"]}' for r in runs for d in r["snapshot"]["degradations"]}),
 }
 json.dump(result, open(out, "w"), ensure_ascii=False, indent=1)
 print(out, result["environment"], "diagnóstico", result["diagnosisMs"]["runs"], "ms")
