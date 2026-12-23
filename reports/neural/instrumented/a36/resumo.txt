@@ -1,0 +1,23 @@
+Ambiente: EMULADOR (TCG, sem KVM), não é aparelho POCO. avd=a36 api=36 pagina=16384 abi=x86_64 build=google/sdk_gphone16k_x86_64/emu64xa16k:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys data=2026-12-23T11:04:01Z commit=face1e5 ambiente=EMULADOR_TCG apk_sha256=876cba730b62709e25ce7b9d1b986fe68ec1e3a98362e5b8235f6b8c7418e9d9
+Amostra: commit=16a2227 apk_sha256=90e8c85c3ca6386cf50f477c38268bc7df0d52a6a66de213a1ad9afff11488eb
+
+NeuralDeviceTest: OK (10 tests); pulados: 0
+
+XNNPACK por modelo (abertura em que a prova apareceu, nós delegados, erro):
+  digits-cnn-fp32: abertura 1, RUNTIME_REPORT, XNNPACK recebeu 9 de 9 nós; erro máx 1.79e-06, médio 3.85e-08, concordância 1.000
+  digits-cnn-fp16: abertura 1, RUNTIME_REPORT, XNNPACK recebeu 21 de 21 nós; erro máx 1.85e-06, médio 3.75e-08, concordância 1.000
+  digits-cnn-int8: abertura 1, RUNTIME_REPORT, XNNPACK recebeu 8 de 9 nós; os demais usam rotinas do LiteRT na CPU; erro máx 0.00, médio 0.00, concordância 1.000
+  digits-cnn-int4: abertura 1, RUNTIME_REPORT, XNNPACK recebeu 6 de 9 nós; os demais usam rotinas do LiteRT na CPU; erro máx 2.38e-07, médio 7.62e-09, concordância 1.000
+  digits-mlp-fp32: abertura 1, RUNTIME_REPORT, XNNPACK recebeu 4 de 4 nós; erro máx 3.28e-07, médio 1.37e-08, concordância 1.000
+  digits-mlp-int8: abertura 1, RUNTIME_REPORT, XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU; erro máx 0.00, médio 0.00, concordância 1.000
+
+  rotina basic: O processador não oferece rotina ARM comprovada; a básica dispensa o JNI
+  prova obtida em 10 de 10 aberturas: [XNNPACK recebeu 9 de 9 nós]
+  bibliotecas x86_64: [libLiteRt.so, libLiteRtClGlAccelerator.so, liblitert_jni.so, libpoco_engine.so]
+  sem XNNPACK: null; controle com XNNPACK: XnnpackDelegation(delegated=9, total=9)
+  API 36, página 16384, ABI x86_64, arm64-v8a, google/sdk_gphone16k_x86_64/emu64xa16k:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
+  GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
+
+neural-sample cpuMinified (R8): APROVADO 6 modelos
+neural-diagnostics.json: copiado, JSON válido
+neural-benchmark.json: copiado, JSON válido
