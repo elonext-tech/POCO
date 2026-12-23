@@ -26,6 +26,7 @@ step elf-aar python3 tools/native/check_elf.py engine/build/outputs/aar/engine-r
 step elf-apk python3 tools/native/check_elf.py sample/build/outputs/apk/minified/sample-minified.apk
 step nativo-arm bash tools/native/run_native_tests.sh "$OUT/native.json"
 step cadeia-suprimentos python3 tools/security/supply_chain.py
+step neural-cadeia-suprimentos python3 tools/security/supply_chain.py --neural
 if [[ "${1:-}" == "--device" ]]; then
   serial=$("$ANDROID_HOME/platform-tools/adb" devices | awk '$2 == "device" {print $1; exit}')
   step apk-instrumentado ./gradlew -Ppoco.emulator=true :engine:assembleDebugAndroidTest

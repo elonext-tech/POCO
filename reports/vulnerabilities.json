@@ -3,16 +3,11 @@
  "sourceSha256": "47d23b46595c6de03f239bebd1f4b0a89be18525db0f2e72185c039fb80e36af",
  "checkedAt": "2026-12-23",
  "advisoriesRead": 7391,
- "componentsChecked": 223,
+ "componentsChecked": 203,
  "runtime": [],
  "developmentOnly": [
   {
    "component": "com.google.guava:guava:33.4.0-jre",
-   "id": "GHSA-xxph-c9ww-hj94",
-   "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation"
-  },
-  {
-   "component": "com.google.guava:guava:33.5.0-android",
    "id": "GHSA-xxph-c9ww-hj94",
    "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation"
   },

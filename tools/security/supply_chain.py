@@ -22,8 +22,13 @@ ROOT = Path(__file__).resolve().parents[2]
 REPOS = ("https://maven-central.storage-download.googleapis.com/maven2/", "https://dl.google.com/dl/android/maven2/")
 OSV = "https://osv-vulnerabilities.storage.googleapis.com/Maven/all.zip"
 CACHE = Path.home() / ".cache" / "poco-supply-chain"
-MODULES = ("core", "engine", "neural-core", "neural", "neural-sample", "sample", "benchmark", "macrobenchmark")
-RUNTIME = {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("neural-sample", "cpuMinifiedRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
+# Cada pilar tem arquivos próprios: regravar os de outro invalidaria a evidência já homologada.
+NEURAL = "--neural" in sys.argv[1:]
+MODULES = ("neural-core", "neural", "neural-sample") if NEURAL else ("core", "engine", "sample", "benchmark", "macrobenchmark")
+OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports"
+NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL else ROOT / "THIRD_PARTY_LICENSES.md"
+RUNTIME = {("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("neural-sample", "cpuMinifiedRuntimeClasspath")} if NEURAL else \
+          {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
 LICENSES = {
     "apache": "Apache-2.0", "mit": "MIT", "eclipse public license 1.0": "EPL-1.0", "eclipse public license - v 1.0": "EPL-1.0",
     "eclipse public license v2": "EPL-2.0", "eclipse public license, version 2": "EPL-2.0", "eclipse public license - v 2.0": "EPL-2.0",
@@ -171,10 +176,10 @@ def main() -> int:
             for c in components
         ],
     }
-    (ROOT / "reports").mkdir(exist_ok=True)
-    (ROOT / "reports/sbom.cdx.json").write_text(json.dumps(bom, indent=1, ensure_ascii=False) + "\n")
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "sbom.cdx.json").write_text(json.dumps(bom, indent=1, ensure_ascii=False) + "\n")
     severe = [h for h in hits if "runtime" in items[h[0]]["scopes"]]
-    (ROOT / "reports/vulnerabilities.json").write_text(json.dumps({
+    (OUT / "vulnerabilities.json").write_text(json.dumps({
         "source": OSV, "sourceSha256": digest, "checkedAt": datetime.date.today().isoformat(), "advisoriesRead": total, "componentsChecked": len(items),
         "runtime": [{"component": ":".join(k), "id": i, "summary": s} for k, i, s in severe],
         "developmentOnly": [{"component": ":".join(k), "id": i, "summary": s} for k, i, s in hits if (k, i, s) not in severe],
@@ -186,11 +191,12 @@ def main() -> int:
     lines += ["", "O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.", "", "## Somente desenvolvimento e testes", "", "| Componente | Versão | Licença |", "|---|---|---|"]
     lines += [f"| {c['group']}:{c['name']} | {c['version']} | {c['license']} |" for c in components if "runtime" not in c["scopes"]]
     lines += ["", "## Conteúdo do AI-LABS", "", "As skills e os agentes copiados para `.claude/` têm origem, versão, hash e licença em `registry/ai-labs.lock.json`.", ""]
-    models = json.loads((ROOT / "models/catalog.json").read_text("utf-8"))["models"]
-    lines += ["## Modelos de exemplo", "",
-              "Dados: *Optical Recognition of Handwritten Digits*, E. Alpaydin e C. Kaynak, UCI Machine Learning Repository, CC BY 4.0. Só acompanham os testes e o app de prova.", "",
-              "| Modelo | Versão | Licença |", "|---|---|---|", *(f"| {m['id']} | {m['version']} | {m['license']} |" for m in models), ""]
-    (ROOT / "THIRD_PARTY_LICENSES.md").write_text("\n".join(lines))
+    if NEURAL:
+        models = json.loads((ROOT / "models/catalog.json").read_text("utf-8"))["models"]
+        lines += ["## Modelos de exemplo", "",
+                  "Dados: *Optical Recognition of Handwritten Digits*, E. Alpaydin e C. Kaynak, UCI Machine Learning Repository, CC BY 4.0. Só acompanham os testes e o app de prova.", "",
+                  "| Modelo | Versão | Licença |", "|---|---|---|", *(f"| {m['id']} | {m['version']} | {m['license']} |" for m in models), ""]
+    NOTICES.write_text("\n".join(lines))
     unknown = [c["purl"] for c in runtime if "DESCONHECIDA" in c["license"] or "NÃO MAPEADA" in c["license"]]
     dev_unknown = [c["purl"] + " " + c["license"] for c in components if c not in runtime and ("DESCONHECIDA" in c["license"] or "NÃO MAPEADA" in c["license"])]
     print(f"componentes={len(components)} runtime={len(runtime)} avisos_lidos={total} vuln_runtime={len(severe)} vuln_dev={len(hits) - len(severe)}")
