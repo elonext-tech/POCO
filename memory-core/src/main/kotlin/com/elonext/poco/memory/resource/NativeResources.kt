@@ -163,8 +163,9 @@ public class NativeHandle<R> internal constructor(
 }
 
 /**
- * Lugar para um único recurso, por exemplo o modelo ativo em um backend. A troca fecha o anterior antes de reservar o novo,
- * para que os dois não ocupem memória juntos; se o novo falhar, o lugar fica vazio.
+ * Lugar para um único recurso, por exemplo o modelo ativo em um backend. A troca fecha o anterior antes de reservar o novo.
+ * Se o anterior ainda estiver em uso, os dois existem até esse uso terminar, e as duas reservas contam no orçamento. Se o novo
+ * falhar, o lugar fica vazio.
  */
 public class NativeSlot<R>(private val resources: NativeResources) : AutoCloseable {
     private val replacing = Mutex()

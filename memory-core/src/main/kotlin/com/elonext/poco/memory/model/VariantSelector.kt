@@ -59,10 +59,17 @@ public object VariantSelector {
         return if (drop > maxDrop) "perda de qualidade de $drop, limite de $maxDrop" else null
     }
 
-    /** null sem duas medições finitas com a mesma métrica, o mesmo conjunto e o mesmo número de amostras. */
+    /** O modelo de origem no fim da cadeia; null se ela estiver incompleta ou em círculo. */
+    private fun root(e: ModelEntry, byId: Map<String, ModelEntry>): ModelEntry? {
+        var at = byId[e.baseline ?: return null] ?: return null
+        repeat(byId.size) { at = byId[at.baseline ?: return at] ?: return null }
+        return null
+    }
+
+    /** Perda contra o original, e não contra a variante anterior: perdas pequenas em sequência somam. Maior é melhor na métrica. null sem duas medições finitas com a mesma métrica, o mesmo conjunto e o mesmo número de amostras. */
     private fun drop(e: ModelEntry, byId: Map<String, ModelEntry>): Float? {
         val ours = e.quality ?: return null
-        val theirs = byId[e.baseline ?: return null]?.quality ?: return null
+        val theirs = root(e, byId)?.quality ?: return null
         if (ours.metric != theirs.metric || ours.dataset != theirs.dataset || ours.samples != theirs.samples || ours.samples <= 0) return null
         return (theirs.value - ours.value).takeIf { it.isFinite() }
     }

@@ -8,6 +8,8 @@ import com.elonext.poco.memory.tensor.TensorPool
 import com.elonext.poco.memory.tensor.TensorResult
 import com.elonext.poco.neural.contracts.ElementType
 import com.elonext.poco.neural.contracts.ModelManifest
+import com.elonext.poco.neural.contracts.Precision
+import com.elonext.poco.neural.contracts.Tolerance
 import com.elonext.poco.neural.store.ModelRepository
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -58,3 +60,7 @@ class NeuralMemoryDeviceTest {
         }
     }
 }
+
+private fun manifest(size: Long, sha256: String) = ModelManifest(
+    "m", "1", "t", Precision.FLOAT32, "tflite", "m.tflite", size, sha256, "m.ref", "0".repeat(64), "MIT", "teste", memoryMb = 1, tolerance = Tolerance(0f, 0f, 1f),
+)

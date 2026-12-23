@@ -99,7 +99,11 @@ public class KvCacheManager(
 
         fun append(more: IntArray) {
             require(more.size <= capacity - count) { "${count + more.size} posições, capacidade de $capacity" }
-            if (tokens.size < count + more.size) tokens = tokens.copyOf(minOf(capacity, maxOf(count + more.size, tokens.size * 2)))
+            if (tokens.size < count + more.size) {
+                val old = tokens
+                tokens = old.copyOf(minOf(capacity, maxOf(count + more.size, old.size * 2)))
+                old.fill(0)
+            }
             more.copyInto(tokens, count)
             count += more.size
         }

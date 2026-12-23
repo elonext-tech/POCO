@@ -48,7 +48,7 @@ public class TensorPool(
     private val allocate: (Int) -> ByteBuffer = { ByteBuffer.allocateDirect(it) },
 ) : MemoryConsumer, AutoCloseable {
     private data class Key(val bytes: Int, val type: ElementType, val alignment: Int)
-    private class Block(val key: Key, val buffer: ByteBuffer, val grant: MemoryGrant.Lease, val reserved: Long)
+    private class Block(val key: Key, val buffer: ByteBuffer, val grant: MemoryGrant.Lease, val reserved: Long, val keep: Boolean)
 
     private val lock = Any()
 
@@ -72,6 +72,7 @@ public class TensorPool(
         require(bytes > 0) { "bytes=$bytes" }
         require(alignment in 1..MAX_ALIGNMENT && alignment.countOneBits() == 1) { "alignment=$alignment" }
         val key = Key(bytes, type, alignment)
+        if (synchronized(lock) { idle.any { it.key == key } }) suspended(task)?.let { return TensorResult.Refused(it) }
         val reused = synchronized(lock) {
             if (closed) return TensorResult.Refused(MemoryGrant.Refused(RefusalReason.CLOSED, "Reserva de buffers encerrada"))
             val at = idle.indexOfLast { it.key == key }
@@ -90,13 +91,19 @@ public class TensorPool(
         }
     }
 
+    /** Reaproveitar não gasta memória, mas a tarefa continua sujeita ao nível: uma reserva vazia responde por ela. */
+    private fun suspended(task: TaskClass): MemoryGrant.Refused? = when (val probe = broker.tryReserve(MemoryRequest("tensor", 0, task, MemoryKind.TENSOR))) {
+        is MemoryGrant.Lease -> { probe.close(); null }
+        is MemoryGrant.Refused -> probe.takeIf { it.reason == RefusalReason.TASK_SUSPENDED || it.reason == RefusalReason.CLOSED }
+    }
+
     private fun create(key: Key, reserved: Long, grant: MemoryGrant.Lease): TensorResult {
         var kept = false
         try {
             val buffer = align(allocate(reserved.toInt()), key)
             grant.commit()
             kept = true
-            return ready(Block(key, buffer, grant, reserved))
+            return ready(Block(key, buffer, grant, reserved, keep = grant.request.task != TaskClass.LOCAL_COMMAND))
         } catch (_: OutOfMemoryError) {
             return TensorResult.Refused(MemoryGrant.Refused(RefusalReason.NO_FREE_MEMORY, "${key.bytes} bytes: alocação recusada pelo sistema"))
         } finally {
@@ -119,12 +126,14 @@ public class TensorPool(
 
     private fun giveBack(block: Block) {
         block.buffer.wipe()
+        // A reserva de comando local pode estar fora do orçamento: guardá-la ocuparia a vaga dos próximos comandos.
         val kept = synchronized(lock) {
-            if (!closed) {
-                idle.addLast(block)
-                idleBytes += block.reserved
+            (!closed && block.keep).also {
+                if (it) {
+                    idle.addLast(block)
+                    idleBytes += block.reserved
+                }
             }
-            !closed
         }
         if (kept) fit() else block.grant.close()
     }

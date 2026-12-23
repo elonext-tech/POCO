@@ -40,6 +40,9 @@ public class AllocationCoordinator internal constructor(
     /** Memória que o Neural Engine guarda por conta própria, entre um pedido e outro. */
     private var hostedBytes = 0L
     private var bridged = false
+    /** Quanto as sessões cresceram desde [grownAtNs]: a leitura anterior a isso ainda mostra essa memória como livre. */
+    private var grown = 0L
+    private var grownAtNs = Long.MIN_VALUE
     @Volatile private var total = 0L
 
     init { require(maxQueue in 1..1_024) { "maxQueue=$maxQueue" } }
@@ -62,20 +65,31 @@ public class AllocationCoordinator internal constructor(
 
     /** Quanto o Neural Engine informa ter em sessões; null quando ele deixa de ser acompanhado. */
     internal fun hostedHeld(bytes: Long?) {
-        synchronized(lock) { bridged = bytes != null; hostedBytes = bytes?.coerceAtLeast(0) ?: 0; recount() }
+        synchronized(lock) {
+            bridged = bytes != null
+            val now = bytes?.coerceAtLeast(0) ?: 0
+            if (grownAtNs <= sampledAtNs()) grown = 0
+            grown = (grown + now - hostedBytes).coerceAtLeast(0)
+            if (now > hostedBytes) grownAtNs = clock.monotonicNs()
+            hostedBytes = now
+            recount()
+        }
         pump()
     }
 
     override suspend fun reserve(request: MemoryRequest, timeoutMs: Long): MemoryGrant {
         require(timeoutMs >= 0) { "timeoutMs=$timeoutMs" }
         val waiter = Waiter(request)
+        var evicted: Waiter? = null
         val first: MemoryGrant = synchronized(lock) {
             val now = grant(request, false, waiting)
             when {
                 now is MemoryGrant.Lease -> { passed(request); return now }
                 timeoutMs == 0L || (now as MemoryGrant.Refused).reason == RefusalReason.CLOSED -> return now
-                waiting.size >= maxQueue -> return MemoryGrant.Refused(RefusalReason.QUEUE_FULL, "Fila de $maxQueue pedidos cheia")
+                waiting.size >= maxQueue && waiting.last().request.task <= request.task -> return full()
                 else -> {
+                    // Fila cheia não barra quem é mais urgente: sai o último da classe menos importante.
+                    if (waiting.size >= maxQueue) evicted = waiting.removeAt(waiting.lastIndex)
                     waiter.sequence = sequence++
                     waiting += waiter
                     waiting.sortWith(ORDER)
@@ -85,6 +99,7 @@ public class AllocationCoordinator internal constructor(
         }
         var delivered = false
         try {
+            evicted?.ready?.complete(full())
             val end = withTimeoutOrNull(timeoutMs) { waiter.ready.await() }
             // A concessão pode ter chegado junto com o fim do prazo: nesse caso ela vale.
             val lease = synchronized(lock) { waiter.lease.also { if (it == null) waiting -= waiter } }
@@ -95,6 +110,11 @@ public class AllocationCoordinator internal constructor(
             if (!delivered) abandon(waiter)
         }
     }
+
+    private fun full() = MemoryGrant.Refused(RefusalReason.QUEUE_FULL, "Fila de $maxQueue pedidos cheia")
+
+    /** Memória da IA que já saiu do disponível, para separar as quedas causadas por ela das do aparelho. */
+    internal fun committedBytes(): Long = synchronized(lock) { hostedBytes + held.sumOf { if (it.hosted || it.committedNs == null) 0L else it.bytes } }
 
     /** Chamar quando os limites mudarem: a fila não consulta nada sozinha. */
     public fun limitsChanged(): Unit = pump()
@@ -113,8 +133,7 @@ public class AllocationCoordinator internal constructor(
     }
 
     /** Um punhado de comandos leves ao mesmo tempo; além disso, valem as regras comuns. */
-    private fun local(request: MemoryRequest) =
-        request.task == TaskClass.LOCAL_COMMAND && request.bytes <= LOCAL_COMMAND_MAX_BYTES && held.count { it.free } < MAX_LOCAL
+    private fun local(request: MemoryRequest) = quick(request) && held.count { it.free } < MAX_LOCAL
 
     private fun refusal(request: MemoryRequest, hosted: Boolean, limits: MemoryLimits, ahead: List<Waiter>): MemoryGrant.Refused? {
         fun no(reason: RefusalReason, detail: String) = MemoryGrant.Refused(reason, detail)
@@ -125,13 +144,18 @@ public class AllocationCoordinator internal constructor(
         if (adds > limits.budgetBytes - total) return no(RefusalReason.OVER_BUDGET, "$adds bytes pedidos, ${(limits.budgetBytes - total).coerceAtLeast(0)} livres no orçamento")
         limits.freeBytes?.let { free ->
             val sampled = sampledAtNs()
-            val unseen = held.sumOf { lease -> if (lease.free || lease.committedNs?.let { it <= sampled } == true) 0L else lease.bytes }
+            fun unseen(ofHost: Boolean) = held.sumOf { if (it.hosted != ofHost || it.free || it.committedNs?.let { at -> at <= sampled } == true) 0L else it.bytes }
+            // A sessão aberta e a admissão que a pediu são a mesma memória.
+            val unseen = unseen(false) + maxOf(unseen(true), if (grownAtNs > sampled) grown else 0)
             if (adds > free - unseen) return no(RefusalReason.NO_FREE_MEMORY, "$adds bytes pedidos, ${(free - unseen).coerceAtLeast(0)} livres no aparelho")
         }
         if (request.kind == MemoryKind.JAVA_HEAP) javaFreeBytes()?.let { free ->
             if (request.bytes > free) return no(RefusalReason.NO_FREE_MEMORY, "${request.bytes} bytes pedidos, $free livres no heap Java")
         }
-        return no(RefusalReason.LEVEL, "Há pedido na frente").takeIf { ahead.any { it.passes >= MAX_PASSES && it.request.task <= request.task && it.request.task in limits.tasks } }
+        return no(RefusalReason.LEVEL, AHEAD).takeIf {
+            // Quem nem no orçamento vazio caberia espera sem segurar a fila.
+            ahead.any { it.passes >= MAX_PASSES && it.request.task <= request.task && it.request.task in limits.tasks && it.request.bytes <= limits.budgetBytes }
+        }
     }
 
     private fun passed(request: MemoryRequest) { waiting.forEach { if (it.request.task <= request.task) it.passes++ } }
@@ -212,10 +236,15 @@ public class AllocationCoordinator internal constructor(
     /** Voz essencial não conta como pesada: continua possível em nível elevado. */
     private val MemoryRequest.heavy: Boolean get() = kind == MemoryKind.MODEL && task > TaskClass.VOICE
 
-    private companion object {
+    internal companion object {
+        /** Modelo e cache ficam guardados depois do comando: nunca são gratuitos. */
+        private val LASTING = setOf(MemoryKind.MODEL, MemoryKind.KV_CACHE, MemoryKind.CACHE)
+        fun quick(request: MemoryRequest) = request.task == TaskClass.LOCAL_COMMAND && request.bytes <= LOCAL_COMMAND_MAX_BYTES && request.kind !in LASTING
+
         const val MAX_LOCAL = 8
         const val MAX_PASSES = 8
         const val CLOSED = "Smart RAM encerrado"
-        val ORDER = compareBy<Waiter>({ it.request.task }, { it.sequence })
+        private val ORDER = compareBy<Waiter>({ it.request.task }, { it.sequence })
+        const val AHEAD = "Há pedido na frente"
     }
 }

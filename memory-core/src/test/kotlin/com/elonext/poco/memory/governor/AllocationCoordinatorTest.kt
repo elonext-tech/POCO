@@ -107,7 +107,7 @@ class AllocationCoordinatorTest {
             async { (c.reserve(ask(60, task, owner = name), 10_000) as MemoryGrant.Lease).also { order += name } }.also { runCurrent() }
         }
         assertEquals(3, c.queued)
-        assertEquals(RefusalReason.QUEUE_FULL, reason(c.reserve(ask(60), 10_000)))
+        assertEquals(RefusalReason.QUEUE_FULL, reason(c.reserve(ask(60, TaskClass.BACKGROUND), 10_000)))
         all.close(); jobs[1].await().close(); jobs[2].await().close(); jobs[0].await().close()
         assertEquals(listOf("conversa1", "conversa2", "fundo"), order)
 
@@ -116,6 +116,22 @@ class AllocationCoordinatorTest {
         assertEquals(0, c.queued)
         again.close()
         assertEquals(0L, c.heldBytes)
+    }
+
+    @Test
+    fun `fila cheia de tarefas de fundo nao barra a voz`() = runTest {
+        val c = coordinator(maxQueue = 3)
+        val all = c.tryReserve(ask(100)) as MemoryGrant.Lease
+        val background = List(3) { async { c.reserve(ask(60, TaskClass.BACKGROUND), 10_000) }.also { runCurrent() } }
+        val voice = async { c.reserve(ask(60, TaskClass.VOICE), 10_000) }
+        runCurrent()
+        assertEquals("sai só o último a chegar", RefusalReason.QUEUE_FULL, reason(background[2].await()))
+        assertEquals(3, c.queued)
+        all.close()
+        (voice.await() as MemoryGrant.Lease).close()
+        background.take(2).forEach { (it.await() as MemoryGrant.Lease).close() }
+        assertEquals(0L, c.heldBytes)
+        assertEquals(0, c.queued)
     }
 
     @Test

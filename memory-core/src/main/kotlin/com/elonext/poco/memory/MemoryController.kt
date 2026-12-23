@@ -30,7 +30,6 @@ import com.elonext.poco.memory.contracts.TaskClass
 import com.elonext.poco.memory.contracts.TrimKind
 import com.elonext.poco.memory.governor.AllocationCoordinator
 import com.elonext.poco.memory.governor.ForegroundMode
-import com.elonext.poco.memory.governor.LOCAL_COMMAND_MAX_BYTES
 import com.elonext.poco.memory.governor.MemoryBudget
 import com.elonext.poco.memory.governor.SystemReserve
 import com.elonext.poco.memory.profile.RamProfiles
@@ -55,6 +54,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.coroutines.CoroutineContext
 
 public class MemoryConfig(
@@ -115,11 +116,28 @@ public class MemoryController(
 
     private class RunningTask(val job: Job, val task: TaskClass) { var started = false; @Volatile var interrupted: MemoryLevel? = null }
 
-    private class Registered(val consumer: MemoryConsumer)
+    /** Entrega limites um de cada vez e sempre termina no mais novo, sem trava durante a chamada. */
+    private class Registered(val consumer: MemoryConsumer) {
+        private var next: MemorySnapshot? = null
+        private var last = -1L
+        private var busy = false
+
+        fun deliver(state: MemorySnapshot, call: (MemoryLimits) -> Unit) {
+            synchronized(this) {
+                if (state.sequence <= maxOf(last, next?.sequence ?: -1)) return
+                next = state
+                if (busy) return
+                busy = true
+            }
+            while (true) {
+                val now = synchronized(this) { next?.also { next = null; last = it.sequence } ?: run { busy = false; return } }
+                call(now.limits)
+            }
+        }
+    }
 
     private val lock = Any()
     private val scope = CoroutineScope(context + SupervisorJob(context[Job]))
-    private val fixedProfile = profile
     private val gate = SampleGate(clock)
     private val machine = PressureStateMachine(clock)
     private var reserve = SystemReserve(profile ?: RamProfiles.CONSERVATIVE)
@@ -140,12 +158,19 @@ public class MemoryController(
     private val hosts = ArrayList<MemoryHost>()
     private val process = ProcessSampler(platform, clock, config.processSampleGapMs)
     private val saving = Any()
-    private var saveTurn = 0L
+    private val saveTurn = AtomicLong()
     @Volatile private var facts = Facts(MemoryLevel.UNKNOWN, null, 0, ForegroundMode.NORMAL, STAGES.last(), profile ?: RamProfiles.CONSERVATIVE)
     @Volatile private var ceilings: List<NeuralEngineHost> = emptyList()
     @Volatile private var temperature: () -> Int = { 100 }
+    /** Lido fora das travas, porque [temperature] é código de quem integra. */
+    @Volatile private var percentNow = 100
+    private val pendingWaits = AtomicInteger()
+    /** Conferências que ainda faltam depois de uma admissão do Neural Engine: a sessão abre depois dela, sem aviso. */
+    private var hostedChecks = 0
+    private var profiled = profile != null
+    private var suggested = emptyList<String>()
 
-    public val allocations: AllocationCoordinator = AllocationCoordinator(::limits, clock, config.maxQueue, { facts.sample?.atNs ?: Long.MIN_VALUE }, ::javaFree)
+    public val allocations: AllocationCoordinator = AllocationCoordinator({ facts.let { limits(it, it.level, percentNow) } }, clock, config.maxQueue, { facts.sample?.atNs ?: Long.MIN_VALUE }, ::javaFree)
     private val recovery = store?.let { ProcessRecovery(it, clock) }
     public val diagnostics: MemoryDiagnostics = MemoryDiagnostics(config.historySize, clock) { _state.value to allocations.held() }
 
@@ -160,7 +185,14 @@ public class MemoryController(
         override suspend fun reserve(request: MemoryRequest, timeoutMs: Long): MemoryGrant {
             val now = admit(request, hosted = false)
             if (now is MemoryGrant.Lease || timeoutMs == 0L) return now
-            return allocations.reserve(request, timeoutMs)
+            pendingWaits.incrementAndGet()
+            try {
+                wake()
+                return allocations.reserve(request, timeoutMs)
+            } finally {
+                pendingWaits.decrementAndGet()
+                wake()
+            }
         }
     }
 
@@ -188,7 +220,7 @@ public class MemoryController(
     }
 
     /** Limites vigentes. Não lê o Android: usa a última leitura e o teto atual dos outros pilares. */
-    public fun limits(): MemoryLimits = facts.let { limits(it, it.level, percent()) }
+    public fun limits(): MemoryLimits { percent(); return facts.let { limits(it, it.level, percentNow) } }
 
     /** Pilar 04: percentual de memória que a temperatura permite, por exemplo `{ thermal.limits().memoryPercent }`. */
     public fun followTemperature(memoryPercent: () -> Int) {
@@ -202,10 +234,10 @@ public class MemoryController(
         allocations.limitsChanged()
     }
 
-    private fun percent() = try { temperature().coerceIn(1, 100) } catch (_: RuntimeException) { 1 }
+    private fun percent() { percentNow = try { temperature().coerceIn(1, 100) } catch (_: RuntimeException) { 1 } }
 
     private fun limits(f: Facts, level: MemoryLevel, percent: Int): MemoryLimits = MemoryBudget.limits(
-        f.profile, level, f.sample, f.reserve, allocations.heldBytes, ceilings.minOfOrNull { it.policy.value.memoryBudgetMb * MB }, f.mode,
+        f.profile, level, f.sample, f.reserve, allocations.heldBytes, ceilings.minOfOrNull { it.policy.value.memoryBudgetMb * MB }?.let { it * percent / 100 }, f.mode,
         (f.recovery * percent / 100).coerceAtLeast(1),
     )
 
@@ -223,8 +255,11 @@ public class MemoryController(
         val keep = synchronized(lock) { (running && turn == generation).also { if (it) listener = handle } }
         if (!keep) { release(handle); return null }
         val restored = recovery?.restore(safely("encerramentos", emptyList()) { platform.exits() })
+        restored?.let { synchronized(lock) { suggested = it.suggestedModels } }
         read()
         evaluate()
+        // Daqui em diante, um fim sem stop() não pode parecer parada limpa.
+        persist(clean = false, now = true)
         return restored
     }
 
@@ -249,7 +284,7 @@ public class MemoryController(
         stop()
         val pending = synchronized(lock) { generation++; timer?.cancel(); timer = null; hosts.clear(); tasks.toList() }
         ceilings = emptyList()
-        pending.forEach { it.job.cancel() }
+        pending.forEach { task -> if (task.interrupted == null) task.interrupted = facts.level; task.job.cancel() }
         allocations.close()
         scope.cancel()
         safely("plataforma", Unit) { platform.close() }
@@ -268,6 +303,7 @@ public class MemoryController(
         val entered = synchronized(lock) { (facts.mode != mode).also { if (it) facts = facts.let { f -> Facts(f.level, f.sample, reserve.bytes(f.sample, mode), mode, f.recovery, f.profile) } } }
         if (!entered) return
         evaluate()
+        if (mode == ForegroundMode.GAME) cancel(_state.value.level) { it !in limits().tasks }
         if (mode == ForegroundMode.GAME) release(ReleaseStage.entries, Long.MAX_VALUE, _state.value.level)
     }
 
@@ -279,7 +315,7 @@ public class MemoryController(
             check(consumers.size < MAX_CONSUMERS) { "Mais de $MAX_CONSUMERS consumidores" }
             consumers += entry
         }
-        safely("consumidor", Unit) { consumer.limits(limits()) }
+        deliver(entry, synchronized(lock) { latest })
         if (consumer is NeuralMemory) hosted()
         return AutoCloseable { synchronized(lock) { consumers -= entry }; if (consumer is NeuralMemory) hosted() }
     }
@@ -307,7 +343,7 @@ public class MemoryController(
         try {
             return coroutineScope {
                 val task = RunningTask(coroutineContext.job, request.task)
-                val accepted = synchronized(lock) { (!closed && tasks.size < MAX_TASKS).also { if (it) tasks += task } }
+                val accepted = synchronized(lock) { (!closed && (tasks.size < MAX_TASKS || AllocationCoordinator.quick(request))).also { if (it) tasks += task } }
                 if (!accepted) return@coroutineScope TaskOutcome.Refused(MemoryGrant.Refused(RefusalReason.QUEUE_FULL, "Tarefas demais em andamento"))
                 entry = task
                 when (val grant = broker.reserve(request, timeoutMs)) {
@@ -328,14 +364,23 @@ public class MemoryController(
 
     internal fun admit(request: MemoryRequest, hosted: Boolean): MemoryGrant {
         // Comando local não consulta o Android nem espera limpeza.
-        val local = request.task == TaskClass.LOCAL_COMMAND && request.bytes <= LOCAL_COMMAND_MAX_BYTES
-        if (!local) { freshen(); hosted() }
+        val local = AllocationCoordinator.quick(request)
+        // As sessões entram na conta antes da leitura, que assim já as enxerga.
+        if (!local) { hosted(); percent(); freshen() }
         val first = allocations.reserveNow(request, hosted)
+        if (!local && first is MemoryGrant.Lease) { if (hosted) expectSession(); wake() }
         if (local || first !is MemoryGrant.Refused || first.reason !in RECLAIMABLE) return first
+        // Limpar só vale a pena quando o pedido pode caber depois.
+        if (first.detail == AllocationCoordinator.AHEAD || request.bytes > limits().budgetBytes) return first
         if (release(ReleaseStage.entries, request.bytes, _state.value.level) == 0L) return first
         if (synchronized(lock) { running }) { read(); evaluate() }
-        return allocations.reserveNow(request, hosted)
+        return allocations.reserveNow(request, hosted).also { if (hosted && it is MemoryGrant.Lease) expectSession(); wake() }
     }
+
+    private fun expectSession() = synchronized(lock) { if (consumers.any { it.consumer is NeuralMemory }) hostedChecks = SESSION_CHECKS }
+
+    /** Em repouso nada fica agendado; com memória reservada, a ociosidade dela precisa ser conferida. */
+    private fun wake() = synchronized(lock) { if (timer == null) schedule() }
 
     private fun freshen() {
         val age = facts.sample?.let { clock.monotonicNs() - it.atNs }
@@ -346,7 +391,11 @@ public class MemoryController(
         val released = when (signal) {
             is MemorySignal.Foreground -> { synchronized(lock) { foreground = signal.visible }; emptyList() }
             is MemorySignal.Trim -> {
-                synchronized(lock) { trim = signal.kind to clock.monotonicNs() }
+                synchronized(lock) {
+                    // Sair da tela não encerra um aviso de falta de memória que ainda vale; evaluate() descarta os vencidos.
+                    val live = trim?.let { !hidden(it.first) && clock.monotonicNs() - it.second < config.signalLifeMs * 1_000_000 } == true
+                    if (!hidden(signal.kind) || !live) trim = signal.kind to clock.monotonicNs()
+                }
                 when (signal.kind) {
                     // Fora da tela, o descartável não faz falta e reduz a chance de o processo ser escolhido.
                     TrimKind.UI_HIDDEN -> listOf(ReleaseStage.CACHE, ReleaseStage.POOL)
@@ -367,12 +416,13 @@ public class MemoryController(
         synchronized(lock) {
             found?.let { capabilities = it }
             if (!running || sample == null || !gate.accept(sample)) return
-            if (fixedProfile == null && facts.sample == null) {
+            if (!profiled) {
+                profiled = true
                 val profile = RamProfiles.of(sample, memoryClass(sample))
                 reserve = SystemReserve(profile)
                 facts = facts.let { Facts(it.level, sample, it.reserve, it.mode, it.recovery, profile) }
             }
-            reserve.observe(sample)
+            reserve.observe(sample, allocations.committedBytes())
         }
     }
 
@@ -386,6 +436,7 @@ public class MemoryController(
         val limitsMoved: Boolean
         val watching: List<MemoryHost>
         val entries: List<Registered>
+        percent()
         synchronized(lock) {
             val now = clock.monotonicNs()
             trim = trim?.takeIf { now - it.second in 0 until config.signalLifeMs * 1_000_000 }
@@ -409,7 +460,7 @@ public class MemoryController(
         if (after.level == MemoryLevel.CRITICAL && before != MemoryLevel.CRITICAL) emergency(after.level)
         publish(after)
         if (limitsMoved) {
-            entries.forEach { safely("consumidor", Unit) { it.consumer.limits(after.limits) } }
+            entries.forEach { deliver(it, after) }
             if (after.level == MemoryLevel.ELEVATED && before.severity < MemoryLevel.ELEVATED.severity) release(listOf(ReleaseStage.CACHE, ReleaseStage.POOL), Long.MAX_VALUE, after.level)
             hosted()
             allocations.limitsChanged()
@@ -428,14 +479,19 @@ public class MemoryController(
     /** Os limites novos já estão valendo quando isto roda, então nada pesado entra no meio. Cada passo fica registrado. */
     private fun emergency(level: MemoryLevel) {
         diagnostics.step(EmergencyStep.BLOCK, 0)
-        val victims = synchronized(lock) { tasks.filter { it.task > TaskClass.VOICE && it.interrupted == null }.onEach { it.interrupted = level } }
-        victims.forEach { it.job.cancel() }
-        diagnostics.step(EmergencyStep.CANCEL, victims.size.toLong())
+        diagnostics.step(EmergencyStep.CANCEL, cancel(level) { it > TaskClass.VOICE }.toLong())
         diagnostics.step(EmergencyStep.CACHE, release(listOf(ReleaseStage.CACHE), Long.MAX_VALUE, level))
         diagnostics.step(EmergencyStep.POOL, release(listOf(ReleaseStage.POOL), Long.MAX_VALUE, level))
         diagnostics.step(EmergencyStep.IDLE_MODEL, release(listOf(ReleaseStage.IDLE_MODEL), Long.MAX_VALUE, level))
         diagnostics.step(EmergencyStep.REDUCE, limits().budgetBytes)
         persist(clean = false)
+    }
+
+    /** Cada tarefa é cancelada uma vez só; a reserva volta quando ela de fato parar. */
+    private fun cancel(level: MemoryLevel, which: (TaskClass) -> Boolean): Int {
+        val victims = synchronized(lock) { tasks.filter { it.interrupted == null && which(it.task) }.onEach { it.interrupted = level } }
+        victims.forEach { it.job.cancel() }
+        return victims.size
     }
 
     private fun release(stages: List<ReleaseStage>, bytes: Long, level: MemoryLevel): Long {
@@ -468,22 +524,47 @@ public class MemoryController(
     private fun schedule() {
         timer?.cancel(); timer = null
         if (closed || !running) return
-        val now = clock.monotonicNs()
-        val recovering = if (stage < STAGES.lastIndex && facts.level.severity < MemoryLevel.ELEVATED.severity) config.recoveryStageMs - (now - stageSinceNs) / 1_000_000 else null
-        val signal = trim?.takeIf { it.first != TrimKind.UI_HIDDEN && it.first != TrimKind.BACKGROUND }?.let { config.signalLifeMs - (now - it.second) / 1_000_000 }
-        val wait = listOfNotNull(SamplingPlanner.nextMs(facts.level, allocations.held().size, machine.holdRemainingMs()), recovering, signal).minOrNull() ?: return
+        val wait = nextWaitMs() ?: return
         val turn = generation
-        timer = scope.launch { delay(wait.coerceAtLeast(MIN_WAIT_MS)); if (current(turn)) { read(); evaluate() } }
+        timer = scope.launch { delay(wait.coerceAtLeast(MIN_WAIT_MS)); if (current(turn)) wakeUp() }
     }
 
-    private fun persist(clean: Boolean) {
+    private fun nextWaitMs(): Long? {
+        val now = clock.monotonicNs()
+        val recovering = if (stage < STAGES.lastIndex && facts.level.severity < MemoryLevel.ELEVATED.severity) config.recoveryStageMs - (now - stageSinceNs) / 1_000_000 else null
+        val signal = trim?.takeIf { !hidden(it.first) }?.let { config.signalLifeMs - (now - it.second) / 1_000_000 }
+        return listOfNotNull(SamplingPlanner.nextMs(facts.level, if (allocations.heldBytes > 0 || pendingWaits.get() > 0 || hostedChecks > 0) 1 else 0, machine.holdRemainingMs()), recovering, signal).minOrNull()
+    }
+
+    private fun deliver(entry: Registered, state: MemorySnapshot) = entry.deliver(state) { limits -> safely("consumidor", Unit) { entry.consumer.limits(limits) } }
+
+    private fun expire() {
+        synchronized(lock) { consumers.toList() }.forEach { safely("consumidor", Unit) { it.consumer.expire() } }
+        hosted()
+    }
+
+    private fun hidden(kind: TrimKind) = kind == TrimKind.UI_HIDDEN || kind == TrimKind.BACKGROUND
+
+    private fun wakeUp() {
+        synchronized(lock) { if (hostedChecks > 0) hostedChecks-- }
+        expire()
+        // A reserva que motivou a espera já foi devolvida: volta ao repouso sem ler nada.
+        val quiet = synchronized(lock) { (nextWaitMs() == null).also { if (it) timer = null } }
+        if (quiet) return
+        read()
+        evaluate()
+        if (pendingWaits.get() > 0) allocations.limitsChanged()
+    }
+
+    private fun persist(clean: Boolean, now: Boolean = clean) {
         val keeper = recovery ?: return
         val models = synchronized(lock) { consumers.map { it.consumer } }.filterIsInstance<NamedModels>().flatMap { source -> safely("consumidor", emptyList()) { source.recentModelIds() } }
-        val turn = synchronized(saving) { ++saveTurn }
+            .ifEmpty { synchronized(lock) { suggested } }
+        val turn = saveTurn.incrementAndGet()
         val level = facts.level
         // Aviso do Android chega na thread principal: o disco fica para depois, e só o pedido mais novo grava.
-        val write = { synchronized(saving) { if (turn == saveTurn) safely("estado salvo", Unit) { check(keeper.save(level, models.distinct().take(MAX_SAVED_MODELS), clean)) } } }
-        if (clean) write() else scope.launch { write() }
+        val write = { synchronized(saving) { if (turn == saveTurn.get()) safely("estado salvo", Unit) { check(keeper.save(level, models.distinct().take(MAX_SAVED_MODELS), clean)) } } }
+        if (now) write() else scope.launch { write() }
     }
 
     private fun javaFree(): Long? = facts.sample?.let { s -> s.javaMaxBytes?.let { max -> s.javaUsedBytes?.let { used -> (max / 100 * JAVA_LIMIT_PERCENT - used).coerceAtLeast(0) } } }
@@ -502,7 +583,7 @@ public class MemoryController(
 
     private fun snapshot(sequence: Long): MemorySnapshot = facts.let { f ->
         val caps = if (failures.isEmpty()) capabilities else capabilities.copy(limitations = capabilities.limitations + failures.map { "Falha em: $it" })
-        MemorySnapshot(f.level, reasons, f.sample, f.reserve, limits(f, f.level, percent()), f.mode, f.recovery, running, foreground, caps, sequence)
+        MemorySnapshot(f.level, reasons, f.sample, f.reserve, limits(f, f.level, percentNow), f.mode, f.recovery, running, foreground, caps, sequence)
     }
 
     internal companion object {
@@ -513,6 +594,7 @@ public class MemoryController(
         val RECLAIMABLE = setOf(RefusalReason.OVER_BUDGET, RefusalReason.NO_FREE_MEMORY, RefusalReason.LEVEL)
         const val MAX_CONSUMERS = 64
         const val MAX_TASKS = 64
+        const val SESSION_CHECKS = 4
         const val MAX_SAVED_MODELS = 8
         const val JAVA_LIMIT_PERCENT = 90
         /** Impede que um resto de poucos milissegundos vire uma sequência de despertares. */

@@ -66,10 +66,11 @@ public class CostAwareCache<K : Any, V : Any>(
         val declared = maxBytes()
         val gone = ArrayList<Entry<K, V>>()
         val room = synchronized(lock) { !closed && clear(key, gone) && makeRoom(bytes, declared, gone) }
-        drop(gone)
-        if (!room) return false
+        val renewed = gone.any { it.value === value }
+        drop(gone, value)
+        if (!room) return false.also { if (renewed) onDropped(value) }
         val grant = when (val g = broker?.tryReserve(MemoryRequest("cache:$name", bytes, priority, MemoryKind.CACHE))) {
-            is MemoryGrant.Refused -> return false
+            is MemoryGrant.Refused -> return false.also { if (renewed) onDropped(value) }
             is MemoryGrant.Lease -> g
             null -> null
         }
@@ -84,7 +85,8 @@ public class CostAwareCache<K : Any, V : Any>(
             fits
         }
         if (stored) grant?.commit() else grant?.close()
-        drop(gone)
+        drop(gone, value.takeIf { stored })
+        if (!stored && renewed) onDropped(value)
         return stored
     }
 
@@ -127,11 +129,12 @@ public class CostAwareCache<K : Any, V : Any>(
         return weight * (1.0 + e.cost) / (1.0 + e.bytes / 1024.0) / (1.0 + idleSeconds)
     }
 
-    private fun drop(gone: List<Entry<K, V>>) {
+    /** [keeping] acabou de ser guardado de novo: a reserva antiga volta, mas o valor não é descartado. */
+    private fun drop(gone: List<Entry<K, V>>, keeping: V? = null) {
         var failure: Throwable? = null
         gone.forEach {
             try {
-                onDropped(it.value)
+                if (it.value !== keeping) onDropped(it.value)
             } catch (e: Throwable) {
                 failure = failure ?: e
             }

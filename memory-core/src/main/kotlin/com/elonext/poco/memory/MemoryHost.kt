@@ -1,6 +1,7 @@
 package com.elonext.poco.memory
 
 import com.elonext.poco.core.capabilities.CapabilitySnapshot
+import com.elonext.poco.core.contracts.EngineClock
 import com.elonext.poco.core.policy.Admission
 import com.elonext.poco.core.policy.AgentOrchestratorHost
 import com.elonext.poco.core.policy.NeuralEngineHost
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
  * O hospedeiro do pilar 01 visto com os limites de memória. A contagem de vagas continua única, no POCO Engine. Deve ficar
@@ -34,6 +36,9 @@ public class MemoryHost internal constructor(
     scope: CoroutineScope,
 ) : NeuralEngineHost, AgentOrchestratorHost {
     private val lock = Any()
+    /** Vagas ocupadas por um instante por [fits]. */
+    private val probes = ConcurrentLinkedQueue<Admission.Granted>()
+    @Volatile private var probing = false
     private val _policy = MutableStateFlow(adjusted())
     override val policy: StateFlow<ResourcePolicy> = _policy.asStateFlow()
     override val capabilities: StateFlow<CapabilitySnapshot> get() = host.capabilities
@@ -54,7 +59,7 @@ public class MemoryHost internal constructor(
 
     override fun admit(request: WorkRequest): Admission {
         val critical = request.priority == WorkPriority.CRITICAL && !request.heavy
-        if (critical && request.memoryMb <= FAST_MB) return host.admit(request)
+        if (critical && request.memoryMb <= FAST_MB) return quick(request)
         val bytes = request.memoryMb * MemoryController.MB
         val task = if (critical) TaskClass.VOICE else request.priority.task(request.heavy)
         // Conferência no coordenador; a sessão que o Neural Engine abrir passa a contar por NeuralMemory.
@@ -77,18 +82,27 @@ public class MemoryHost internal constructor(
         return admission
     }
 
+    /** Comando rápido não espera a conferência dos outros: se ela estiver ocupando a vaga, a vaga é dele. */
+    private fun quick(request: WorkRequest): Admission {
+        var answer = host.admit(request)
+        while (answer is Admission.Refused) { (probes.poll() ?: break).close(); answer = host.admit(request) }
+        if (answer is Admission.Refused && probing) answer = synchronized(lock) { host.admit(request) }
+        return answer
+    }
+
     /** O que a falta de memória retirou precisa continuar livre no POCO Engine depois desta admissão. Sonda e devolve na hora. */
     private fun fits(request: WorkRequest, base: ResourcePolicy, limited: ResourcePolicy, spareSlot: Boolean): Boolean {
         val withheld = base.memoryBudgetMb - limited.memoryBudgetMb
         val heavy = if (request.heavy) base.maxHeavyOperations - limited.maxHeavyOperations else 0
-        val probes = List(maxOf(1, heavy, if (spareSlot) 2 else 1)) {
+        val wanted = List(maxOf(1, heavy, if (spareSlot) 2 else 1)) {
             WorkRequest("memory-probe", WorkPriority.CRITICAL, if (it == 0) request.memoryMb + withheld else 0, heavy = it < heavy)
         }
-        val taken = ArrayList<Admission.Granted>(probes.size)
+        probing = true
         try {
-            return probes.all { probe -> (host.admit(probe) as? Admission.Granted)?.let(taken::add) == true }
+            return wanted.all { probe -> (host.admit(probe) as? Admission.Granted)?.let(probes::add) == true }
         } finally {
-            taken.forEach { it.close() }
+            while (true) (probes.poll() ?: break).close()
+            probing = false
         }
     }
 
@@ -107,7 +121,12 @@ public class MemoryHost internal constructor(
  * Liga um Neural Engine já criado ao Smart RAM: as sessões que ele mantém entram na conta e são soltas sob pressão. Registre
  * com [MemoryController.register]. Uma sessão em uso nunca é fechada; ela termina e só então é devolvida.
  */
-public class NeuralMemory(private val engine: NeuralEngine) : MemoryConsumer, NamedModels {
+public class NeuralMemory(private val engine: NeuralEngine, private val clock: EngineClock = EngineClock.System) : MemoryConsumer, NamedModels {
+    private val lock = Any()
+    private var idleMs = Long.MAX_VALUE
+    private var executions = -1L
+    private var sinceNs = 0L
+
     override val name: String get() = "neural-engine"
     override val stage: ReleaseStage get() = ReleaseStage.IDLE_MODEL
     override fun heldBytes(): Long = engine.diagnostics().sessions.memoryMb * MemoryController.MB
@@ -119,7 +138,21 @@ public class NeuralMemory(private val engine: NeuralEngine) : MemoryConsumer, Na
     }
 
     /** O orçamento encolheu: as sessões ociosas que não cabem mais são fechadas. */
-    override fun limits(limits: MemoryLimits): Unit = engine.refresh()
+    override fun limits(limits: MemoryLimits) {
+        synchronized(lock) { idleMs = limits.idleModelMs }
+        engine.refresh()
+    }
+
+    /** Sem nenhuma execução durante o prazo do perfil, as sessões ociosas são devolvidas. */
+    override fun expire() {
+        val total = engine.diagnostics().executions
+        val now = clock.monotonicNs()
+        val due = synchronized(lock) {
+            if (total != executions) { executions = total; sinceNs = now }
+            (now - sinceNs) / 1_000_000 >= idleMs
+        }
+        if (due) engine.trim()
+    }
 
     override fun recentModelIds(): List<String> = engine.diagnostics().loadedModels.toList()
 }

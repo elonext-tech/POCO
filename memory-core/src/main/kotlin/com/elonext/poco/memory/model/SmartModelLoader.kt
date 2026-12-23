@@ -377,6 +377,8 @@ public class SmartModelLoader<T : AutoCloseable>(
         releaseIdle()
     }
 
+    override fun expire() { releaseIdle() }
+
     /** Descarrega os vencidos. Devolve em quantos ms o próximo vence, ou null quando não há modelo ocioso. */
     public fun releaseIdle(): Long? {
         val level = limits?.level ?: MemoryLevel.UNKNOWN

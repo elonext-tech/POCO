@@ -81,4 +81,7 @@ public interface MemoryConsumer {
 
     /** O teto mudou; consumidores com limite próprio se ajustam. */
     public fun limits(limits: MemoryLimits) {}
+
+    /** Chamado de tempos em tempos enquanto houver memória reservada: solte o que passou do prazo de ociosidade. */
+    public fun expire() {}
 }

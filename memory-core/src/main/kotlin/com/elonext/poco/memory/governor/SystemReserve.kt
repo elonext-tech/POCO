@@ -15,8 +15,9 @@ public class SystemReserve(private val profile: RamProfile, private val windowMs
 
     init { require(windowMs > 0) { "Janela inválida" } }
 
-    public fun observe(sample: MemorySample): Unit = synchronized(lock) {
-        val available = sample.availableBytes ?: return
+    /** [ownBytes] é o que a própria IA ocupa: carregar um modelo não é queda causada pelo aparelho. */
+    public fun observe(sample: MemorySample, ownBytes: Long = 0): Unit = synchronized(lock) {
+        val available = (sample.availableBytes ?: return) + ownBytes
         if (points.isNotEmpty() && sample.atNs <= points.last().atNs) return
         points += Point(sample.atNs, available)
         while (points.size > MAX_POINTS || sample.atNs - points.first().atNs > windowMs * 1_000_000) points.removeFirst()
@@ -32,7 +33,8 @@ public class SystemReserve(private val profile: RamProfile, private val windowMs
 
     public fun bytes(sample: MemorySample?, mode: ForegroundMode = ForegroundMode.NORMAL): Long {
         val threshold = sample?.thresholdBytes ?: 0
-        val physical = sample?.physicalBytes ?: return threshold
+        // Sem a RAM física, o próprio limite do Android serve de escala.
+        val physical = sample?.physicalBytes ?: return threshold + minOf(largestDrop(), threshold) + threshold / 100 * extra(mode)
         val share = maxOf(threshold, physical / 100 * profile.reservePercent)
         return share + minOf(largestDrop(), physical / 100 * MAX_DROP_PERCENT) + physical / 100 * extra(mode)
     }
@@ -45,7 +47,7 @@ public class SystemReserve(private val profile: RamProfile, private val windowMs
     }
 
     internal companion object {
-        const val MAX_POINTS = 64
+        const val MAX_POINTS = 600
         const val MAX_DROP_PERCENT = 10
     }
 }

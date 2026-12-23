@@ -9,6 +9,7 @@ import java.io.FileInputStream
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
 import java.security.MessageDigest
 
@@ -80,8 +81,8 @@ public class MappedModelRepository(
         } catch (e: OutOfMemoryError) {
             return note(manifest, "sem espaço de endereços para o mapa")
         } ?: return note(manifest, "origem não mapeia este arquivo")
-        // Buffer no heap significa que alguém copiou o arquivo; o carregamento do pilar 02 é melhor do que isso.
-        return if (mapped.isDirect) mapped else note(manifest, "origem devolveu uma cópia no heap")
+        // Qualquer outro buffer é cópia do arquivo; o carregamento do pilar 02 é melhor do que isso.
+        return if (mapped is MappedByteBuffer && mapped.isDirect) mapped else note(manifest, "origem devolveu uma cópia, não um mapa")
     }
 
     private fun verify(manifest: ModelManifest, mapped: ByteBuffer): ByteBuffer {

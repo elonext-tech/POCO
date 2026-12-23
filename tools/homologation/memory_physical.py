@@ -22,8 +22,8 @@ from physical import ROOT, VIRTUAL, Device, choose, digest, git, step  # noqa: E
 REPORTS = ROOT / "reports/memory/physical"
 PACKAGE = "com.elonext.poco.memory.android.test"
 RUNNER = f"{PACKAGE}/androidx.test.runner.AndroidJUnitRunner"
-TESTS = ",".join(f"com.elonext.poco.memory.android.{t}" for t in ("MemoryDeviceTest", "MemoryHomologationTest"))
-COUNT = 8
+TESTS = ",".join(f"com.elonext.poco.memory.android.{t}" for t in ("MemoryDeviceTest", "NeuralMemoryDeviceTest", "MemoryHomologationTest"))
+COUNT = 10
 APK = "memory/build/outputs/apk/androidTest/debug/memory-debug-androidTest.apk"
 SOURCES = ("tools/homologation", "core", "engine", "neural-core", "memory-core", "memory", "catalog", "gradle", "build.gradle.kts", "settings.gradle.kts", "gradle.properties")
 CRITERIA = ("SR-02.4", "SR-03.4", "SR-05.4", "SR-07.4", "SR-11.4", "SR-21.4", "SR-23.4", "SR-24.4")

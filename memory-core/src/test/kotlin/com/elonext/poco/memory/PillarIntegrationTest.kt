@@ -107,6 +107,27 @@ class PillarIntegrationTest {
     }
 
     @Test
+    fun `modelo ocioso e descarregado sozinho e depois nada fica agendado`() = runTest {
+        val lab = Lab(this)
+        lab.ram.start()
+        engine(lab, lab.ram.guard(GovernedHost())).use { neural ->
+            lab.ram.register(NeuralMemory(neural, lab.clock))
+            // Bloqueia de propósito: suspenso, o relógio virtual correria durante a inferência, que usa tempo real.
+            assertTrue(runBlocking { neural.real("digits-cnn-int8") } is NeuralResult.Success)
+            testScheduler.advanceTimeBy(60_000)
+            assertEquals("dentro do prazo continua pronto", setOf("digits-cnn-int8"), neural.diagnostics().loadedModels)
+            testScheduler.advanceTimeBy(PROFILE.of(MemoryLevel.NORMAL).idleModelMs + 60_000)
+            assertEquals(emptySet<String>(), neural.diagnostics().loadedModels)
+            assertEquals(0L, lab.ram.allocations.heldBytes)
+            testScheduler.advanceTimeBy(60_000)
+            val reads = lab.phone.samples
+            testScheduler.advanceTimeBy(3_600_000)
+            assertEquals(reads, lab.phone.samples)
+        }
+        lab.ram.close()
+    }
+
+    @Test
     fun `orcamento final respeita memoria e temperatura juntas`() = runTest {
         val lab = Lab(this)
         val heat = Heat()
