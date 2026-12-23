@@ -131,6 +131,8 @@ class EvaluationTest {
      */
     @Test fun `setimo conjunto nao piora`() = evaluate(file("evaluation-7.json"), required = 95.1)
 
+    @Test fun `oitavo conjunto`() = evaluate(file("evaluation-8.json"))
+
     @Test
     fun `aproximacao nunca chega a comando sensivel`() {
         val sensitive = registry.commands.filter { it.risk != RiskLevel.SIMPLE }.map { it.id }.toSet()

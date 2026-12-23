@@ -381,7 +381,7 @@
     "ver uso bateria",
     "<abrir> uso bateria",
     "economia bateria",
-    "economia energia",
+    "modo economia energia", "modo economia bateria", "quanto tem bateria", "ver quanto tem bateria", "quanto falta bateria", "quanto tenho bateria", "quanta bateria tem", "quanta bateria tenho", "economia energia",
     "modo economia",
     "<ligar> modo economia",
     "<ligar> modo economia energia",
