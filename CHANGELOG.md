@@ -17,6 +17,7 @@
 - Variantes `qualcomm` e `mediatek` do `neural-sample`, com os runtimes oficiais. O QNN, de licença proprietária, só entra se o proprietário informar `-Ppoco.qnn=<versão>`.
 - Correção: o aviso de mudança de orçamento podia se perder enquanto o agendador fazia a manutenção, e as sessões ociosas continuavam na memória. Reproduzido em teste.
 - Comparação da rotina ARM com a básica e pacote compilado antes de medir.
+- Suítes das APIs 27 e 36 e o pacote minificado repetidos no código final `807f116`.
 - Painel: responsável, dependências, tempo, compatibilidade e os seis estados pedidos pelo proprietário.
 
 ## 0.1.0 (em desenvolvimento)

@@ -8,13 +8,13 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | neural-core-unit | computador | 142 | 0 | 0 | `807f116` | `reports/neural/tests/core-unit-2.txt` |
 | neural-docs | computador | 1 | 0 | 0 | `878556d` | `docs/neural/COMPATIBILITY.md` |
 | neural-homologation-tools | computador | 27 | 0 | 0 | `8637655` | `reports/neural/tests/homologation.txt` |
-| neural-instrumented-api27 | emulador Android | 10 | 0 | 0 | `face1e5` | `reports/neural/instrumented/a27/instrumentation.txt` |
+| neural-instrumented-api27 | emulador Android | 10 | 0 | 0 | `807f116` | `reports/neural/instrumented/a27-807f116/instrumentation.txt` |
 | neural-instrumented-api30 | emulador Android | 10 | 0 | 0 | `8637655` | `reports/neural/instrumented/a30-8637655/instrumentation.txt` |
-| neural-instrumented-api36 | emulador Android | 10 | 0 | 0 | `face1e5` | `reports/neural/instrumented/a36/instrumentation.txt` |
+| neural-instrumented-api36 | emulador Android | 10 | 0 | 0 | `807f116` | `reports/neural/instrumented/a36-807f116/instrumentation.txt` |
 | neural-lint | computador | 1 | 0 | 0 | `807f116` | `reports/neural/tests/lint-2.txt` |
 | neural-native-arm | ARM emulado (QEMU) | 19 | 0 | 0 | `a66079d` | `reports/neural/native-arm.json` |
 | neural-rehearsal-api30 | emulador Android | 2 | 0 | 0 | `8637655` | `reports/neural/rehearsal/api30.json` |
-| neural-sample-r8 | emulador Android | 6 | 0 | 0 | `16a2227` | `reports/neural/instrumented/a36/homologation.txt` |
+| neural-sample-r8 | emulador Android | 6 | 0 | 0 | `807f116` | `reports/neural/instrumented/a36-807f116/logcat-homologation.txt` |
 | neural-supply-chain | computador | 1 | 0 | 0 | `807f116` | `reports/neural/vulnerabilities.json` |
 
 `neural-native-arm` conta só as 19 verificações em ARM; o arquivo traz mais 4, feitas no próprio computador (x86_64).

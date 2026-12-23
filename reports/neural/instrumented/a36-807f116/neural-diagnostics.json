@@ -1,0 +1,3194 @@
+{
+ "engineVersion": "0.1.0",
+ "environment": "36/13847098/2.5.0/0.1.0",
+ "hardware": {
+  "arch": "X86_64",
+  "cores": 2,
+  "cpuFeatures": [],
+  "gpuFamily": "SOFTWARE",
+  "gpuDriver": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+  "openGlEs": "OPERATION_VERIFIED",
+  "vulkan": "OPERATION_VERIFIED",
+  "socVendor": "OTHER",
+  "neuralStatus": "UNAVAILABLE",
+  "physicalMemoryMb": 2472,
+  "androidApi": 36,
+  "pageSize": 4096,
+  "verifiedOperations": [
+   "runtime.cpu-basic.dot-i8",
+   "runtime.cpu-optimized.dot-i8"
+  ]
+ },
+ "budget": {
+  "profile": "C",
+  "memoryMb": 64,
+  "concurrency": 1,
+  "threads": 1,
+  "timeoutMs": 2000,
+  "backends": [
+   "CPU_OPTIMIZED",
+   "CPU_BASIC"
+  ],
+  "restrictions": [
+   "Perfil C: somente CPU"
+  ]
+ },
+ "backends": [
+  {
+   "engine": "litert-xnnpack",
+   "backend": "CPU_OPTIMIZED",
+   "availability": {
+    "available": true,
+    "reason": "Runtime LiteRT presente no pacote",
+    "version": "2.5.0"
+   },
+   "state": "CLOSED",
+   "priority": 0,
+   "provenOperators": [
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "DEQUANTIZE",
+    "FULLY_CONNECTED",
+    "MAX_POOL_2D",
+    "RESHAPE",
+    "SOFTMAX"
+   ],
+   "compatibleModels": [
+    "digits-cnn-fp16",
+    "digits-cnn-fp32",
+    "digits-cnn-int4",
+    "digits-cnn-int8",
+    "digits-mlp-fp32",
+    "digits-mlp-int8"
+   ],
+   "rejectedModels": [],
+   "successes": 143,
+   "failures": 1,
+   "recentFailures": [
+    {
+     "code": "TIMEOUT",
+     "cause": "",
+     "type": ""
+    }
+   ],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-gpu",
+   "backend": "GPU",
+   "availability": {
+    "available": false,
+    "reason": "Módulo opcional litert-gpu ausente do pacote",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 1,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-npu-qualcomm",
+   "backend": "NPU_QUALCOMM",
+   "availability": {
+    "available": false,
+    "reason": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 2,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-npu-mediatek",
+   "backend": "NPU_MEDIATEK",
+   "availability": {
+    "available": false,
+    "reason": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 3,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "referencia-kotlin",
+   "backend": "CPU_BASIC",
+   "availability": {
+    "available": true,
+    "reason": "Kotlin puro, sem dependência do aparelho",
+    "version": "1.0.0"
+   },
+   "state": "CLOSED",
+   "priority": 4,
+   "provenOperators": [
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "FULLY_CONNECTED",
+    "MAX_POOL_2D",
+    "RESHAPE",
+    "SOFTMAX"
+   ],
+   "compatibleModels": [
+    "digits-cnn-fp16",
+    "digits-cnn-int4",
+    "digits-cnn-int8",
+    "digits-mlp-fp32",
+    "digits-mlp-int8"
+   ],
+   "rejectedModels": [],
+   "successes": 1,
+   "failures": 1,
+   "recentFailures": [
+    {
+     "code": "TIMEOUT",
+     "cause": "",
+     "type": ""
+    }
+   ],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-builtin",
+   "backend": "CPU_OPTIMIZED",
+   "availability": {
+    "available": true,
+    "reason": "Runtime LiteRT presente no pacote",
+    "version": "2.5.0"
+   },
+   "state": "CLOSED",
+   "priority": 5,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "referencia-basica",
+   "backend": "CPU_BASIC",
+   "availability": {
+    "available": true,
+    "reason": "Kotlin puro, sem dependência do aparelho",
+    "version": "1.0.0"
+   },
+   "state": "CLOSED",
+   "priority": 6,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  }
+ ],
+ "scheduler": {
+  "running": 0,
+  "queued": 0,
+  "threads": 3,
+  "unresponsive": 0
+ },
+ "sessions": {
+  "open": 0,
+  "busy": 0,
+  "memoryMb": 0,
+  "opened": 13,
+  "reused": 144,
+  "closed": 13
+ },
+ "models": {
+  "digits-cnn-fp32": "1.0.0",
+  "digits-cnn-fp16": "1.0.0",
+  "digits-cnn-int8": "1.0.0",
+  "digits-cnn-int4": "1.0.0",
+  "digits-mlp-fp32": "1.0.0",
+  "digits-mlp-int8": "1.0.0"
+ },
+ "loadedModels": [
+  "digits-cnn-int8",
+  "digits-cnn-int4",
+  "digits-mlp-fp32",
+  "digits-mlp-int8"
+ ],
+ "executions": 144,
+ "failures": 0,
+ "recoveries": 1,
+ "effective": {
+  "CPU_BASIC": 1,
+  "CPU_OPTIMIZED": 143
+ },
+ "unproven": 0,
+ "hybrid": 0,
+ "residentMemoryKb": 167448,
+ "recent": [
+  {
+   "atMs": 1798032760030,
+   "report": {
+    "modelId": "digits-cnn-int4",
+    "modelVersion": "1.0.0",
+    "precision": "INT4",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 6 de 9 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 7899544,
+    "totalNs": 85413091,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760146,
+   "report": {
+    "modelId": "digits-cnn-int4",
+    "modelVersion": "1.0.0",
+    "precision": "INT4",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 6 de 9 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 4929410,
+    "totalNs": 113196702,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760568,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 515928,
+    "totalNs": 409915716,
+    "sessionReused": false
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760619,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 722166,
+    "totalNs": 49007063,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760669,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 908815,
+    "totalNs": 48337406,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760715,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 662087,
+    "totalNs": 44488439,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760778,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 736558,
+    "totalNs": 59881536,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760828,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 1087864,
+    "totalNs": 48976030,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760928,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 7679554,
+    "totalNs": 98586143,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032760979,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 990905,
+    "totalNs": 49267759,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761024,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 603323,
+    "totalNs": 43968232,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761080,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 579150,
+    "totalNs": 54478728,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761132,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 1295983,
+    "totalNs": 50970246,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761182,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 549200,
+    "totalNs": 48058663,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761234,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 600896,
+    "totalNs": 51603885,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761299,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 660912,
+    "totalNs": 63498158,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761353,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 2419095,
+    "totalNs": 51886018,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761408,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 561553,
+    "totalNs": 53676049,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761470,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 799953,
+    "totalNs": 61288626,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761536,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 691954,
+    "totalNs": 62299849,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761602,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 602162,
+    "totalNs": 63210838,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761651,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 550853,
+    "totalNs": 48227676,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761751,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 591455,
+    "totalNs": 98474877,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761819,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 2182899,
+    "totalNs": 66393752,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761872,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 543374,
+    "totalNs": 51223217,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032761926,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 562711,
+    "totalNs": 50334915,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762541,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 210548,
+    "totalNs": 604432620,
+    "sessionReused": false
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762602,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 255123,
+    "totalNs": 52904802,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762652,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 351474,
+    "totalNs": 49548675,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762694,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 301891,
+    "totalNs": 39814372,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762744,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 242271,
+    "totalNs": 48024448,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762805,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 253305,
+    "totalNs": 58145324,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762856,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 1588522,
+    "totalNs": 49570049,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762897,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 274890,
+    "totalNs": 39939602,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762947,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 259164,
+    "totalNs": 49051928,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032762999,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 259403,
+    "totalNs": 50508042,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763048,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 282241,
+    "totalNs": 46895764,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763093,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 281234,
+    "totalNs": 44855908,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763162,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 255077,
+    "totalNs": 67520849,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763215,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 258576,
+    "totalNs": 49822632,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763275,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 1172468,
+    "totalNs": 58744064,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763382,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 435337,
+    "totalNs": 105394245,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763457,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 266652,
+    "totalNs": 74308805,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763507,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 283006,
+    "totalNs": 48853180,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763548,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 251997,
+    "totalNs": 39078204,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763595,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 906203,
+    "totalNs": 46199866,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763644,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 287382,
+    "totalNs": 48162308,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763693,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 385568,
+    "totalNs": 46957170,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763747,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 260841,
+    "totalNs": 52897083,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798032763797,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é Qualcomm. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: o processador não é MediaTek. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 274043,
+    "totalNs": 48613063,
+    "sessionReused": true
+   },
+   "error": null
+  }
+ ]
+}

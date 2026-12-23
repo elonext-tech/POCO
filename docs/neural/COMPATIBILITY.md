@@ -35,5 +35,9 @@ Só em emulador x86_64 sem aceleração de hardware, com os mesmos seis modelos 
 | Android 11 (API 30) | 4 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
 | Android 16 (API 36) | 16 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
 
+Com o código final do pilar (`807f116`), as APIs 27, 30 e 36 foram repetidas: 10 de 10 testes instrumentados em cada uma, e o pacote minificado executou os 6 modelos. A repetição da API 36 usou páginas de 4 KB; a de 16 KB é a da tabela. **Defeito aberto:** com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT pode passar do prazo do pedido e bloquear os outros motores até terminar. No emulador do Android 16 o pacote minificado foi reprovado três vezes por isso e só passou com a biblioteca já em cache (`reports/neural/instrumented/a36-807f116/LEIA.md`).
+
+**Qualcomm:** o runtime QNN não está no projeto, porque a licença é proprietária e só o proprietário pode aceitá-la. Sem ele, a NPU Qualcomm é informada como indisponível e a inferência segue na CPU.
+
 As rotinas ARM do POCO Engine passaram em ARM emulado por QEMU (`reports/neural/native-arm.json`). Execução em GPU ou NPU, ganho de desempenho, temperatura e consumo não foram comprovados em lugar nenhum.
 

@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 103, 2026-12-23T12:38:58Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 108, 2026-12-23T13:34:21Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `8637655 Registra as suítes e a auditoria das ferramentas físicas do pilar 02` |
-| Última atividade | 2026-12-23T12:38:58Z |
+| Commit na geração | `892e7ed Registra a auditoria e o ensaio das ferramentas físicas do pilar 02; 85 de 95 critérios` |
+| Última atividade | 2026-12-23T13:34:21Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. Antes do gate do 02, repetir as suítes das APIs 27 e 36
+Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. O pilar 03 segue na branch claude/pilar-03-instant-response
 
 ## Em andamento
 
@@ -134,9 +134,9 @@ Nenhuma.
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
 - Implementação: 89.5% (85/95 obrigatórios)
-- Homologação: 89.5% (85/95 obrigatórios)
+- Homologação: 88.4% (84/95 obrigatórios)
 - Tarefas em andamento: nenhuma
-- Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01
+- Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01; BUG-0001 Com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT pode vencer o prazo do pedido e segurar a única vaga
 
 Pendências por componente:
 
@@ -148,7 +148,7 @@ Pendências por componente:
 - NE-009: BLOCKED 4
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
-- PG: BLOCKED NG-009, NG-010
+- PG: INVALIDADO NG-005; BLOCKED NG-009, NG-010
 
 ## Testes (última execução registrada)
 
@@ -177,10 +177,10 @@ Pendências por componente:
 - neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:56Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:57Z)
-- neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:48Z)
+- neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T13:34:16Z)
 - neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T12:38:43Z)
-- neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:49Z)
-- neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
+- neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T13:34:17Z)
+- neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T13:34:18Z)
 - neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
 - neural-homologation-tools: 27 ok, 0 falhas, 0 pulados (2026-12-23T12:38:41Z)
 - neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:38:42Z)
@@ -211,10 +211,10 @@ Pendências por componente:
 - `reports/emulator/sample-api37.json` (testes sample-api37)
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
-- `reports/neural/instrumented/a27/instrumentation.txt` (testes neural-instrumented-api27)
+- `reports/neural/instrumented/a27-807f116/instrumentation.txt` (testes neural-instrumented-api27)
 - `reports/neural/instrumented/a30-8637655/instrumentation.txt` (testes neural-instrumented-api30)
-- `reports/neural/instrumented/a36/homologation.txt` (testes neural-sample-r8)
-- `reports/neural/instrumented/a36/instrumentation.txt` (testes neural-instrumented-api36)
+- `reports/neural/instrumented/a36-807f116/instrumentation.txt` (testes neural-instrumented-api36)
+- `reports/neural/instrumented/a36-807f116/logcat-homologation.txt` (testes neural-sample-r8)
 - `reports/neural/native-arm.json` (testes neural-native-arm)
 - `reports/neural/rehearsal/api30.json` (testes neural-rehearsal-api30)
 - `reports/neural/tests/android-unit-2.txt` (testes neural-android-unit)

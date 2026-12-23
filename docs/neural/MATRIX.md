@@ -31,7 +31,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | NE-023 Resource Budget | poco-master | 002 | 3/3 | 3/3 | Validado |
 | NE-024 Secure Model Manager | poco-master | nenhum | 4/4 | 4/4 | Validado |
 | NE-025 Neural Diagnostics | poco-master | 002, 010, 016 | 3/3 | 3/3 | Validado |
-| PG Portões do pilar |  | nenhum | 8/10 | 8/10 | Bloqueado |
+| PG Portões do pilar |  | nenhum | 8/10 | 7/10 | Bloqueado |
 
 ## NE-001 Neural Core
 

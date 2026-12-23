@@ -1,0 +1,122 @@
+[
+ {
+  "engine": "litert-xnnpack",
+  "modelId": "digits-cnn-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-kotlin",
+  "modelId": "digits-cnn-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-builtin",
+  "modelId": "digits-cnn-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-basica",
+  "modelId": "digits-cnn-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-xnnpack",
+  "modelId": "digits-cnn-fp16",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-kotlin",
+  "modelId": "digits-cnn-fp16",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-builtin",
+  "modelId": "digits-cnn-fp16",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-basica",
+  "modelId": "digits-cnn-fp16",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-xnnpack",
+  "modelId": "digits-cnn-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-kotlin",
+  "modelId": "digits-cnn-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-builtin",
+  "modelId": "digits-cnn-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-basica",
+  "modelId": "digits-cnn-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-xnnpack",
+  "modelId": "digits-cnn-int4",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-kotlin",
+  "modelId": "digits-cnn-int4",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-builtin",
+  "modelId": "digits-cnn-int4",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-basica",
+  "modelId": "digits-cnn-int4",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-xnnpack",
+  "modelId": "digits-mlp-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-kotlin",
+  "modelId": "digits-mlp-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-builtin",
+  "modelId": "digits-mlp-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-basica",
+  "modelId": "digits-mlp-fp32",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-xnnpack",
+  "modelId": "digits-mlp-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-kotlin",
+  "modelId": "digits-mlp-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "litert-builtin",
+  "modelId": "digits-mlp-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ },
+ {
+  "engine": "referencia-basica",
+  "modelId": "digits-mlp-int8",
+  "error": "NE-COR-002: Limite de 1 operações simultâneas"
+ }
+]

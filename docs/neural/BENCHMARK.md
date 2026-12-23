@@ -53,6 +53,50 @@ Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):
 
 Ficou mais lento com XNNPACK em 3 de 6 modelos: digits-cnn-fp32, digits-mlp-fp32, digits-mlp-int8. A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Cada ambiente tem uma só execução, em ordem fixa, e isso não prova ganho.
 
+## emulador sem aceleração de hardware: a27-807f116
+
+Ambiente `EMULATOR`, rodada=0. Fonte: `reports/neural/instrumented/a27-807f116/neural-benchmark.json`.
+
+| Modelo | Motor | Hardware efetivo | Carga (ms) | 1ª (ms) | P50 (ms) | P95 (ms) | Inferências/s | Pico de RAM (MB) | P95/P50 | Mesma saída sempre | Liberação (ms) | Consumo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| digits-cnn-fp16 | litert-builtin | CPU_OPTIMIZED | 6,907 | 19,045 | 15,838 | 20,162 | 63 | 106 | 1,27 | sim | 0,355 | indisponível |
+| digits-cnn-fp16 | litert-xnnpack | CPU_OPTIMIZED | 118,598 | 16,640 | 15,695 | 20,109 | 64 | 106 | 1,28 | sim | 0,711 | indisponível |
+| digits-cnn-fp16 | referencia-basica | CPU_BASIC | 10,963 | 18,565 | 18,420 | 21,517 | 54 | 107 | 1,17 | sim | 0,006 | indisponível |
+| digits-cnn-fp16 | referencia-kotlin | CPU_BASIC | 7,578 | 22,907 | 20,392 | 49,423 | 49 | 106 | 2,42 | sim | 0,006 | indisponível |
+| digits-cnn-fp32 | litert-builtin | CPU_OPTIMIZED | 7,236 | 32,000 | 16,632 | 22,197 | 60 | 107 | 1,33 | sim | 0,487 | indisponível |
+| digits-cnn-fp32 | litert-xnnpack | CPU_OPTIMIZED | 116,445 | 18,475 | 17,167 | 23,960 | 58 | 106 | 1,40 | sim | 5,081 | indisponível |
+| digits-cnn-fp32 | referencia-basica | CPU_BASIC | 7,367 | 26,248 | 23,302 | 47,565 | 43 | 107 | 2,04 | sim | 0,005 | indisponível |
+| digits-cnn-fp32 | referencia-kotlin | CPU_BASIC | 3,428 | 24,441 | 20,839 | 46,599 | 48 | 106 | 2,24 | sim | 0,034 | indisponível |
+| digits-cnn-int4 | litert-builtin | CPU_OPTIMIZED | 3,981 | 8,243 | 3,520 | 15,449 | 284 | 108 | 4,39 | sim | 0,563 | indisponível |
+| digits-cnn-int4 | litert-xnnpack | CPU_OPTIMIZED | 117,214 | 4,228 | 3,443 | 5,292 | 290 | 107 | 1,54 | sim | 0,499 | indisponível |
+| digits-cnn-int4 | referencia-basica | CPU_BASIC | 10,662 | 8,046 | 4,661 | 6,748 | 215 | 108 | 1,45 | sim | 0,005 | indisponível |
+| digits-cnn-int4 | referencia-kotlin | CPU_BASIC | 4,243 | 5,139 | 4,572 | 6,631 | 219 | 107 | 1,45 | sim | 0,004 | indisponível |
+| digits-cnn-int8 | litert-builtin | CPU_OPTIMIZED | 4,374 | 13,340 | 2,237 | 3,633 | 447 | 107 | 1,62 | sim | 0,825 | indisponível |
+| digits-cnn-int8 | litert-xnnpack | CPU_OPTIMIZED | 159,310 | 1,220 | 0,838 | 1,243 | 1193 | 107 | 1,48 | sim | 0,513 | indisponível |
+| digits-cnn-int8 | referencia-basica | CPU_BASIC | 3,054 | 2,999 | 2,526 | 3,850 | 396 | 107 | 1,52 | sim | 0,006 | indisponível |
+| digits-cnn-int8 | referencia-kotlin | CPU_BASIC | 2,106 | 6,422 | 2,426 | 15,871 | 412 | 107 | 6,54 | sim | 0,006 | indisponível |
+| digits-mlp-fp32 | litert-builtin | CPU_OPTIMIZED | 2,623 | 0,712 | 0,302 | 0,363 | 3314 | 106 | 1,20 | sim | 0,212 | indisponível |
+| digits-mlp-fp32 | litert-xnnpack | CPU_OPTIMIZED | 110,204 | 0,734 | 0,364 | 0,643 | 2749 | 106 | 1,77 | sim | 0,327 | indisponível |
+| digits-mlp-fp32 | referencia-basica | CPU_BASIC | 2,044 | 0,907 | 0,329 | 0,612 | 3042 | 106 | 1,86 | sim | 0,005 | indisponível |
+| digits-mlp-fp32 | referencia-kotlin | CPU_BASIC | 0,955 | 0,528 | 0,330 | 0,468 | 3035 | 106 | 1,42 | sim | 0,005 | indisponível |
+| digits-mlp-int8 | litert-builtin | CPU_OPTIMIZED | 5,641 | 0,552 | 0,071 | 0,100 | 14058 | 107 | 1,40 | sim | 0,260 | indisponível |
+| digits-mlp-int8 | litert-xnnpack | CPU_OPTIMIZED | 113,285 | 0,390 | 0,056 | 0,081 | 17872 | 106 | 1,45 | sim | 0,332 | indisponível |
+| digits-mlp-int8 | referencia-basica | CPU_BASIC | 0,678 | 0,273 | 0,093 | 0,139 | 10762 | 107 | 1,50 | sim | 0,005 | indisponível |
+| digits-mlp-int8 | referencia-kotlin | CPU_BASIC | 0,975 | 0,362 | 0,093 | 0,129 | 10771 | 107 | 1,39 | sim | 0,005 | indisponível |
+
+Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):
+
+| Modelo | Sem XNNPACK (ms) | Com XNNPACK (ms) | Razão |
+|---|---|---|---|
+| digits-cnn-fp16 | 15,838 | 15,695 | 1,01x |
+| digits-cnn-fp32 | 16,632 | 17,167 | 0,97x |
+| digits-cnn-int4 | 3,520 | 3,443 | 1,02x |
+| digits-cnn-int8 | 2,237 | 0,838 | 2,67x |
+| digits-mlp-fp32 | 0,302 | 0,364 | 0,83x |
+| digits-mlp-int8 | 0,071 | 0,056 | 1,27x |
+
+Ficou mais lento com XNNPACK em 2 de 6 modelos: digits-cnn-fp32, digits-mlp-fp32. A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Cada ambiente tem uma só execução, em ordem fixa, e isso não prova ganho.
+
 ## emulador sem aceleração de hardware: a30
 
 Ambiente `EMULATOR`, sem condições registradas. Fonte: `reports/neural/instrumented/a30/neural-benchmark.json`.
@@ -128,6 +172,50 @@ Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):
 | digits-mlp-int8 | 0,058 | 0,053 | 1,10x |
 
 Ficou mais lento com XNNPACK em 2 de 6 modelos: digits-cnn-fp16, digits-mlp-fp32. A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Cada ambiente tem uma só execução, em ordem fixa, e isso não prova ganho.
+
+## emulador sem aceleração de hardware: a36-807f116
+
+Ambiente `EMULATOR`, rodada=0. Fonte: `reports/neural/instrumented/a36-807f116/neural-benchmark.json`.
+
+| Modelo | Motor | Hardware efetivo | Carga (ms) | 1ª (ms) | P50 (ms) | P95 (ms) | Inferências/s | Pico de RAM (MB) | P95/P50 | Mesma saída sempre | Liberação (ms) | Consumo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| digits-cnn-fp16 | litert-builtin | CPU_OPTIMIZED | 5,569 | 27,822 | 19,064 | 28,865 | 52 | 166 | 1,51 | sim | 0,666 | indisponível |
+| digits-cnn-fp16 | litert-xnnpack | CPU_OPTIMIZED | 647,247 | 31,672 | 18,628 | 31,336 | 54 | 165 | 1,68 | sim | 0,662 | indisponível |
+| digits-cnn-fp16 | referencia-basica | CPU_BASIC | 9,873 | 31,622 | 23,505 | 31,147 | 43 | 166 | 1,33 | sim | 0,006 | indisponível |
+| digits-cnn-fp16 | referencia-kotlin | CPU_BASIC | 6,659 | 27,078 | 24,076 | 57,099 | 42 | 166 | 2,37 | sim | 0,005 | indisponível |
+| digits-cnn-fp32 | litert-builtin | CPU_OPTIMIZED | 5,452 | 36,806 | 22,609 | 54,496 | 44 | 165 | 2,41 | sim | 0,567 | indisponível |
+| digits-cnn-fp32 | litert-xnnpack | CPU_OPTIMIZED | 502,812 | 17,314 | 27,824 | 78,531 | 36 | 167 | 2,82 | sim | 1,141 | indisponível |
+| digits-cnn-fp32 | referencia-basica | CPU_BASIC | 5,295 | 25,864 | 23,281 | 28,947 | 43 | 165 | 1,24 | sim | 0,004 | indisponível |
+| digits-cnn-fp32 | referencia-kotlin | CPU_BASIC | 4,491 | 28,162 | 33,187 | 46,068 | 30 | 164 | 1,39 | sim | 0,004 | indisponível |
+| digits-cnn-int4 | litert-builtin | CPU_OPTIMIZED | 5,762 | 25,222 | 4,156 | 8,705 | 241 | 163 | 2,09 | sim | 1,037 | indisponível |
+| digits-cnn-int4 | litert-xnnpack | CPU_OPTIMIZED | 436,174 | 6,800 | 4,054 | 7,665 | 247 | 163 | 1,89 | sim | 0,952 | indisponível |
+| digits-cnn-int4 | referencia-basica | CPU_BASIC | 9,707 | 7,009 | 5,011 | 9,732 | 200 | 164 | 1,94 | sim | 0,004 | indisponível |
+| digits-cnn-int4 | referencia-kotlin | CPU_BASIC | 11,971 | 11,886 | 8,676 | 17,084 | 115 | 163 | 1,97 | sim | 0,004 | indisponível |
+| digits-cnn-int8 | litert-builtin | CPU_OPTIMIZED | 5,861 | 8,303 | 2,512 | 5,432 | 398 | 166 | 2,16 | sim | 0,370 | indisponível |
+| digits-cnn-int8 | litert-xnnpack | CPU_OPTIMIZED | 397,383 | 2,647 | 0,925 | 4,127 | 1081 | 166 | 4,46 | sim | 0,509 | indisponível |
+| digits-cnn-int8 | referencia-basica | CPU_BASIC | 7,212 | 2,617 | 2,793 | 7,168 | 358 | 166 | 2,57 | sim | 0,005 | indisponível |
+| digits-cnn-int8 | referencia-kotlin | CPU_BASIC | 4,848 | 4,035 | 2,618 | 5,434 | 382 | 166 | 2,08 | sim | 0,004 | indisponível |
+| digits-mlp-fp32 | litert-builtin | CPU_OPTIMIZED | 2,981 | 0,695 | 0,312 | 1,310 | 3204 | 164 | 4,20 | sim | 0,223 | indisponível |
+| digits-mlp-fp32 | litert-xnnpack | CPU_OPTIMIZED | 319,431 | 1,084 | 0,368 | 1,464 | 2719 | 164 | 3,98 | sim | 0,299 | indisponível |
+| digits-mlp-fp32 | referencia-basica | CPU_BASIC | 0,848 | 0,560 | 0,344 | 1,750 | 2910 | 164 | 5,09 | sim | 0,003 | indisponível |
+| digits-mlp-fp32 | referencia-kotlin | CPU_BASIC | 0,886 | 0,652 | 0,341 | 0,761 | 2934 | 164 | 2,23 | sim | 0,004 | indisponível |
+| digits-mlp-int8 | litert-builtin | CPU_OPTIMIZED | 3,856 | 0,367 | 0,063 | 0,209 | 15796 | 163 | 3,30 | sim | 0,231 | indisponível |
+| digits-mlp-int8 | litert-xnnpack | CPU_OPTIMIZED | 322,481 | 0,403 | 0,056 | 0,213 | 17933 | 163 | 3,82 | sim | 0,310 | indisponível |
+| digits-mlp-int8 | referencia-basica | CPU_BASIC | 0,780 | 0,246 | 0,094 | 0,233 | 10635 | 163 | 2,48 | sim | 0,004 | indisponível |
+| digits-mlp-int8 | referencia-kotlin | CPU_BASIC | 1,217 | 0,298 | 0,079 | 0,192 | 12704 | 163 | 2,44 | sim | 0,004 | indisponível |
+
+Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):
+
+| Modelo | Sem XNNPACK (ms) | Com XNNPACK (ms) | Razão |
+|---|---|---|---|
+| digits-cnn-fp16 | 19,064 | 18,628 | 1,02x |
+| digits-cnn-fp32 | 22,609 | 27,824 | 0,81x |
+| digits-cnn-int4 | 4,156 | 4,054 | 1,03x |
+| digits-cnn-int8 | 2,512 | 0,925 | 2,71x |
+| digits-mlp-fp32 | 0,312 | 0,368 | 0,85x |
+| digits-mlp-int8 | 0,063 | 0,056 | 1,14x |
+
+Ficou mais lento com XNNPACK em 2 de 6 modelos: digits-cnn-fp32, digits-mlp-fp32. A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Cada ambiente tem uma só execução, em ordem fixa, e isso não prova ganho.
 
 ## Quantização
 
