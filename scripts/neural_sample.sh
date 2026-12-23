@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Instala o neural-sample minificado, roda a prova completa e guarda as medições. Funciona sem root, inclusive no Android 11.
+# Uso: scripts/neural_sample.sh <serial> <neural-sample.apk> <pasta de saída> [espera máxima em segundos]
+set -euo pipefail
+adb=("${ANDROID_HOME:-/opt/android-sdk}/platform-tools/adb" -s "$1")
+package=com.elonext.poco.neural.diagnostic
+mkdir -p "$3"
+rm -f "$3"/neural-diagnostics.json "$3"/neural-benchmark.json
+"${adb[@]}" install -r "$2" > /dev/null
+"${adb[@]}" shell am force-stop "$package"
+"${adb[@]}" shell am start -W -n "$package/com.elonext.poco.neural.sample.Homologation" > /dev/null
+pid=$("${adb[@]}" shell pidof "$package" | tr -d '\r')
+end=$((SECONDS + ${4:-600})) result=
+while [[ -z $result ]]; do
+  ((SECONDS < end)) || { echo "sem resultado no prazo"; exit 1; }
+  [[ $("${adb[@]}" shell pidof "$package" | tr -d '\r') == "$pid" ]] || { echo "o aplicativo caiu"; exit 1; }
+  sleep 5
+  result=$("${adb[@]}" logcat -d --pid="$pid" -s PocoNeuralSample | tr -d '\r' | sed -nE 's/.*PocoNeuralSample: ((APROVADO|REPROVADO|FALHA).*)/\1/p' | tail -1)
+done
+"${adb[@]}" logcat -d -v threadtime --pid="$pid" -s PocoNeuralSample:* PocoNeural:* tflite:* litert:* | tr -d '\r' > "$3/logcat-homologation.txt"
+"${adb[@]}" shell dumpsys activity "$package/com.elonext.poco.neural.sample.NeuralActivity" --neural-evidence | tr -d '\r' | python3 -c '
+import json, re, sys
+from pathlib import Path
+found = dict(re.findall(r"^\s*POCO_EVIDENCE (\S+) (.+)$", sys.stdin.read(), re.M))
+missing = {"neural-diagnostics.json", "neural-benchmark.json"} - found.keys()
+if missing: sys.exit(f"o aplicativo não entregou: {sorted(missing)}")
+for name in ("neural-diagnostics.json", "neural-benchmark.json"):
+    Path(sys.argv[1], name).write_text(json.dumps(json.loads(found[name]), ensure_ascii=False, indent=1) + "\n", "utf-8")
+' "$3"
+echo "$result"
+[[ $result == APROVADO* ]]

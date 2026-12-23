@@ -32,12 +32,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
-import java.io.File
+import java.io.FileDescriptor
+import java.io.PrintWriter
 
 /** Prova de que o pacote minificado executa modelos reais, e ferramenta da homologação física. Não é a interface do ELONEXT. */
 class NeuralActivity : Activity() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private lateinit var output: TextView
+
+    /** Uma linha por documento, `nome json`; null até a medição completa terminar. */
+    @Volatile private var evidence: List<String>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +64,15 @@ class NeuralActivity : Activity() {
     override fun onDestroy() {
         scope.cancel()
         super.onDestroy()
+    }
+
+    /**
+     * Entrega as medições a `dumpsys activity`, que exige a permissão DUMP, só do shell. O Android 11 não deixa
+     * o adb ler a pasta do aplicativo, e um aparelho de usuário não tem `adb root`.
+     */
+    override fun dump(prefix: String, fd: FileDescriptor?, writer: PrintWriter, args: Array<out String>?) {
+        if (args?.contains("--neural-evidence") != true) return super.dump(prefix, fd, writer, args)
+        evidence?.forEach { writer.println("POCO_EVIDENCE $it") } ?: writer.println("POCO_EVIDENCE_PENDING")
     }
 
     private fun askConsent() {
@@ -94,10 +107,10 @@ class NeuralActivity : Activity() {
                 }
                 val measured = measure(engine, PocoEngineFactory.measurementContext(snapshot))
                 measured.forEach { lines += "MEDIDO ${it.modelId} ${it.engine} mediana=${it.medianNs} p95=${it.p95Ns} carga=${it.loadNs} efetivo=${it.placement.effective} ${it.context.environment}" }
-                getExternalFilesDir(null)?.let { dir ->
-                    File(dir, "neural-diagnostics.json").writeText(engine.diagnostics().toJson())
-                    File(dir, "neural-benchmark.json").writeText(Json.encodeToString(ListSerializer(NeuralMeasurement.serializer()), measured))
-                }
+                evidence = listOf(
+                    "neural-diagnostics.json " + Json.parseToJsonElement(engine.diagnostics().toJson()),
+                    "neural-benchmark.json " + Json.encodeToString(ListSerializer(NeuralMeasurement.serializer()), measured),
+                )
             }
         }
         val failed = lines.count { it.startsWith("ERRO") }
