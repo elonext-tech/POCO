@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 227, 2026-12-23T19:23:31Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 233, 2026-12-23T19:35:27Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-04-thermal-control` |
-| Commit na geração | `c5582d6 Pilar 04: auditoria final e de segurança, achados baixos em aberto documentados` |
-| Última atividade | 2026-12-23T19:23:31Z |
+| Commit na geração | `53f6b30 Pilar 04: execução no Android 11 emulado e conferência do TG-002` |
+| Última atividade | 2026-12-23T19:35:27Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -173,9 +173,9 @@ Pendências por componente:
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 88.2% (97/110 obrigatórios)
-- Homologação: 88.2% (97/110 obrigatórios)
-- Tarefas em andamento: T-0010 poco-master: Contratos, controlador e integração
+- Implementação: 89.1% (98/110 obrigatórios)
+- Homologação: 89.1% (98/110 obrigatórios)
+- Tarefas em andamento: nenhuma
 - Bloqueios abertos: BUG-0006 S1 a S3 e N1: achados baixos em aberto, descritos em docs/thermal/SECURITY.md e auditoria-2.md; B-0006 Homologação física do Thermal Control: 10 critérios dependem de aparelhos POCO das famílias C, M, X e F
 
 Pendências por componente:
@@ -190,7 +190,7 @@ Pendências por componente:
 - TC-20: BLOCKED 4
 - TC-22: BLOCKED 4
 - TC-24: BLOCKED 4
-- PG: NOT_STARTED TG-002; BLOCKED TG-009, TG-010
+- PG: BLOCKED TG-009, TG-010
 
 ## Testes (última execução registrada)
 
@@ -255,6 +255,7 @@ Pendências por componente:
 - thermal-homologation-tool: 39 ok, 0 falhas, 0 pulados (2026-12-23T19:18:33Z)
 - thermal-instrumented-api27: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:20:03Z)
 - thermal-instrumented-api36: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:20:05Z)
+- thermal-instrumented-api30: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:34:32Z)
 
 ## Evidências
 
@@ -325,6 +326,7 @@ Pendências por componente:
 - `reports/tests/policy.txt` (static)
 - `reports/tests/policy.txt` (testes policy)
 - `reports/thermal/instrumented/api27/instrumentacao.txt` (testes thermal-instrumented-api27)
+- `reports/thermal/instrumented/api30/instrumentacao.txt` (testes thermal-instrumented-api30)
 - `reports/thermal/instrumented/api36/instrumentacao.txt` (testes thermal-instrumented-api36)
 - `reports/thermal/tests/android-unit.txt` (testes thermal-android-unit)
 - `reports/thermal/tests/core-unit.txt` (testes thermal-core-unit)

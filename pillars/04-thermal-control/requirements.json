@@ -4020,13 +4020,46 @@
    "id": "TG-002",
    "title": "A execução instrumentada passa no Android 8.1, 11 e 16 emulados",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "thermal/build.gradle.kts"
+   ],
+   "tests": [
+    "thermal-instrumented-api27",
+    "thermal-instrumented-api30",
+    "thermal-instrumented-api36"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
-   "limitations": [],
+   "commit": "53f6b303688a2ecebf6ff7616c4bfafd9721a356",
+   "evidence": [
+    {
+     "path": "reports/thermal/instrumented/api27/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "7b1566c1ae1eebf3b67c206f6627961699e67d0e948f5975a4057b9a35b8c94c",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "ed61bf13e949d8477ea77e225c49bd49db7861294945b78b43c83da131f649c8",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/instrumented/api36/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "d1c7654d818c77bc363435b1de593132c04c752e956333bedc3f3bcfaab1d687",
+     "device": null
+    },
+    {
+     "path": "reports/thermal/audit/auditoria-4-emuladores.md",
+     "kind": "audit",
+     "sha256": "451ae35f2ffd2fc2e01b05d680da48f2c0588ab3b97f22221e182fe33682c83a",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "No Android 11, tentativas anteriores se perderam porque o sistema do emulador reiniciou; a válida veio com dados limpos e 2560 MB. Não comprova POCO, MIUI nem HyperOS."
+   ],
    "needsPhysicalDevice": false
   },
   {

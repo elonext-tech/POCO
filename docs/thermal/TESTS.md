@@ -8,6 +8,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | thermal-core-unit | computador | 192 | 0 | 0 | `c5582d6` | `reports/thermal/tests/core-unit.txt` |
 | thermal-homologation-tool | computador | 39 | 0 | 0 | `c5582d6` | `reports/thermal/tests/regressao.txt` |
 | thermal-instrumented-api27 | emulador Android | 4 | 0 | 0 | `c5582d6` | `reports/thermal/instrumented/api27/instrumentacao.txt` |
+| thermal-instrumented-api30 | emulador Android | 4 | 0 | 0 | `00bbc61` | `reports/thermal/instrumented/api30/instrumentacao.txt` |
 | thermal-instrumented-api36 | emulador Android | 4 | 0 | 0 | `c5582d6` | `reports/thermal/instrumented/api36/instrumentacao.txt` |
 | thermal-policy | computador | 10 | 0 | 0 | `c5582d6` | `reports/thermal/tests/regressao.txt` |
 | thermal-regression-core | computador | 321 | 0 | 0 | `c5582d6` | `reports/thermal/tests/regressao.txt` |

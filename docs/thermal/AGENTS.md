@@ -22,7 +22,7 @@ Tarefas e tempos: `python3 -m orchestration progress --pillar 04`.
 | Primeira auditoria: 3 achados graves, 8 médios, 12 baixos | até 18:57 |
 | Correções com teste | 18:57 a 19:04 |
 | Reconferência, regressão dos quatro pilares e auditoria de segurança | 19:04 a 19:14 |
-| Emuladores e registro | 19:14 a 19:34 |
+| Emuladores e registro | 19:14 a 19:37 |
 
 ## Skills e plugins
 

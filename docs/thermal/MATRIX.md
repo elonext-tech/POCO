@@ -31,7 +31,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | TC-23 Thermal Diagnostics | poco-master | 01 | 4/4 | 4/4 | Validado |
 | TC-24 Thermal Benchmark Suite | poco-master | 01 | 3/4 | 3/4 | Bloqueado |
 | TC-25 Independent Thermal Validation | udp-testing | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 | 4/4 | 4/4 | Validado |
-| PG Portões do pilar |  | nenhum | 7/10 | 7/10 | Bloqueado |
+| PG Portões do pilar |  | nenhum | 8/10 | 8/10 | Bloqueado |
 
 ## TC-01 Thermal Core
 
@@ -263,7 +263,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
 | TG-001 Todas as suítes do pilar passam sem falha nem teste pulado | Validado | `thermal-core/build.gradle.kts`<br>`thermal/build.gradle.kts` | `thermal-core-unit`<br>`thermal-android-unit` | `reports/thermal/tests/core-unit.txt`<br>`reports/thermal/tests/android-unit.txt`<br>`reports/thermal/audit/auditoria-3-final-e-seguranca.md` |
-| TG-002 A execução instrumentada passa no Android 8.1, 11 e 16 emulados | Não iniciado | nenhum | nenhum | nenhum |
+| TG-002 A execução instrumentada passa no Android 8.1, 11 e 16 emulados | Validado | `thermal/build.gradle.kts` | `thermal-instrumented-api27`<br>`thermal-instrumented-api30`<br>`thermal-instrumented-api36` | `reports/thermal/instrumented/api27/instrumentacao.txt`<br>`reports/thermal/instrumented/api30/instrumentacao.txt`<br>`reports/thermal/instrumented/api36/instrumentacao.txt`<br>`reports/thermal/audit/auditoria-4-emuladores.md` |
 | TG-003 Nenhuma permissão nova, dependência paga ou vulnerabilidade conhecida | Validado | `thermal/build.gradle.kts`<br>`reports/thermal/sbom.cdx.json` | `thermal-policy` | `reports/thermal/vulnerabilities.json`<br>`reports/thermal/audit/auditoria-3-final-e-seguranca.md` |
 | TG-004 O custo do monitor térmico está medido e documentado | Validado | `thermal-core/src/main/kotlin/com/elonext/poco/thermal/benchmark/ThermalBenchmark.kt`<br>`docs/thermal/BENCHMARK.md` | `thermal-core-unit::NeuralIntegrationTest` | `reports/thermal/benchmark/host.json`<br>`reports/thermal/audit/auditoria-3-final-e-seguranca.md` |
 | TG-005 Nenhum pilar anterior regrediu | Validado | `thermal-core/src/main/kotlin/com/elonext/poco/thermal/ThermalController.kt` | `thermal-regression-core`<br>`thermal-regression-engine`<br>`thermal-regression-neural-core`<br>`thermal-regression-neural`<br>`thermal-regression-instant-core`<br>`thermal-regression-instant` | `reports/thermal/tests/regressao.txt`<br>`reports/thermal/audit/auditoria-3-final-e-seguranca.md` |
