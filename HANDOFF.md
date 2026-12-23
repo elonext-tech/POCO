@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 266, 2026-12-23T21:02:16Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 295, 2026-12-23T21:20:54Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-05-smart-ram` |
-| Commit na geração | `0525b5b Pilar 05: medição, evidências e resumo da revisão` |
-| Última atividade | 2026-12-23T21:02:16Z |
+| Commit na geração | `9c2900f Pilar 05: registro dos componentes, defeitos e evidências` |
+| Última atividade | 2026-12-23T21:20:54Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Não iniciar o Pilar 05 sem pedido do proprietário. Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
+Pilar 05: repetir os 10 testes instrumentados no Android 11 emulado (SG-002, B-0008) com a máquina ociosa e rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
 
 ## Em andamento
 
@@ -196,10 +196,10 @@ Pendências por componente:
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 77.3% (85/110 obrigatórios)
-- Homologação: 77.3% (85/110 obrigatórios)
-- Tarefas em andamento: T-0014 poco-master: Núcleo Smart RAM: coordenador, orçamento, controlador, integração; T-0015 mobile-engineer: Android: leitura, avisos, encerramentos, memória nativa; T-0016 software-engineer: Memória neural: ciclo, pool, KV, contexto, caches; T-0017 udp-testing: Cenários, compatibilidade e homologação
-- Bloqueios abertos: B-0007 Homologação física do Smart RAM: 8 critérios e 2 gates aguardam POCO real (tools/homologation/memory_physical.py); BUG-0015 Achados baixos abertos da auditoria do Smart RAM, listados em docs/memory/SECURITY.md
+- Implementação: 90.0% (99/110 obrigatórios)
+- Homologação: 90.0% (99/110 obrigatórios)
+- Tarefas em andamento: nenhuma
+- Bloqueios abertos: B-0007 Homologação física do Smart RAM: 8 critérios e 2 gates aguardam POCO real (tools/homologation/memory_physical.py); BUG-0015 Achados baixos abertos da auditoria do Smart RAM, listados em docs/memory/SECURITY.md; B-0008 Android 11 emulado não terminou de iniciar; faltam os 10 testes instrumentados na API 30 com o código final
 
 Pendências por componente:
 
@@ -210,9 +210,8 @@ Pendências por componente:
 - SR-11: BLOCKED 4
 - SR-21: BLOCKED 4
 - SR-23: BLOCKED 4
-- SR-24: NOT_STARTED 1, 2, 3, 4
-- SR-25: NOT_STARTED 1, 2, 3, 4
-- PG: NOT_STARTED SG-001, SG-002, SG-003, SG-004, SG-005, SG-006, SG-007, SG-008, SG-009, SG-010
+- SR-24: BLOCKED 4
+- PG: BLOCKED SG-002, SG-009, SG-010
 
 ## Testes (última execução registrada)
 
@@ -282,6 +281,16 @@ Pendências por componente:
 - memory-android-unit: 100 ok, 0 falhas, 0 pulados (2026-12-23T21:00:29Z)
 - memory-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T21:00:33Z)
 - memory-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T21:00:36Z)
+- memory-policy: 12 ok, 0 falhas, 0 pulados (2026-12-23T21:12:24Z)
+- memory-homologation-script: 43 ok, 0 falhas, 0 pulados (2026-12-23T21:12:29Z)
+- memory-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-23T21:12:34Z)
+- memory-regression-engine: 231 ok, 0 falhas, 0 pulados (2026-12-23T21:12:39Z)
+- memory-regression-neural-core: 158 ok, 0 falhas, 0 pulados (2026-12-23T21:12:44Z)
+- memory-regression-neural: 32 ok, 0 falhas, 0 pulados (2026-12-23T21:12:50Z)
+- memory-regression-instant-core: 153 ok, 0 falhas, 0 pulados (2026-12-23T21:12:54Z)
+- memory-regression-instant: 24 ok, 0 falhas, 0 pulados (2026-12-23T21:12:59Z)
+- memory-regression-thermal-core: 192 ok, 0 falhas, 0 pulados (2026-12-23T21:13:03Z)
+- memory-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-23T21:13:07Z)
 
 ## Evidências
 
@@ -327,6 +336,16 @@ Pendências por componente:
 - `reports/memory/instrumented/api36/instrumentacao.txt` (testes memory-instrumented-api36)
 - `reports/memory/tests/android-unit.txt` (testes memory-android-unit)
 - `reports/memory/tests/core-unit.txt` (testes memory-core-unit)
+- `reports/memory/tests/python.txt` (testes memory-homologation-script)
+- `reports/memory/tests/python.txt` (testes memory-policy)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-core)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-engine)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-instant)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-instant-core)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-neural)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-neural-core)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-thermal)
+- `reports/memory/tests/regressao.txt` (testes memory-regression-thermal-core)
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
 - `reports/neural/instrumented/a27-38c3d81/instrumentation.txt` (testes neural-instrumented-api27)

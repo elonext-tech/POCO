@@ -60,7 +60,7 @@ O udp-testing escreveu os cenários 1 a 22 na pasta `scenario/`, a partir dos co
 | 20 | Aplicativo em segundo plano | `PressureScenariosTest` | 3 | udp-testing |
 | 21 | Comandos rápidos sob pressão | `PressureScenariosTest` | 1 | udp-testing |
 | 22 | Ciclos repetidos de carga e descarga | `ModelScenariosTest`, `ResourceScenariosTest` | 2 | udp-testing |
-| 23 | Compatibilidade Android | `reports/memory/instrumented/api{27,30,36}/` e `AndroidMemoryPlatformTest` | 10 por versão | poco-master e mobile-engineer; conferido pelo auditor |
+| 23 | Compatibilidade Android | `reports/memory/instrumented/api{27,36}/` (API 30 pendente) e `AndroidMemoryPlatformTest` | 10 por versão | poco-master e mobile-engineer; conferido pelo auditor |
 | 24 | Regressão dos pilares anteriores | `reports/memory/tests/regressao.txt` | suítes dos pilares 01 a 04 | testes já existentes, sem alteração |
 | 25 | Auditoria de segurança | `auditoria-1` a `auditoria-3-neural-e-seguranca.md` | três rodadas | quality-auditor |
 
