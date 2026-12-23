@@ -51,8 +51,8 @@ public data class BackendStatus(
     val successes: Long,
     val failures: Long,
     val recentFailures: List<NeuralError>,
-    /** Medido pelo benchmark, em mWh por mil inferências; null significa desconhecido. */
-    val measuredEnergyMwhPer1000: Double?,
+    /** Medido pelo benchmark, em mWh por mil inferências, por id de modelo; ausência significa desconhecido. */
+    val measuredEnergyMwhPer1000: Map<String, Double>,
 )
 
 /** Backends instalados e o que se sabe de cada um neste aparelho. Aceita novos sem mudança no engine. */
@@ -67,7 +67,8 @@ public class BackendRegistry(
         var failures = 0L
         val recent = ArrayDeque<NeuralError>()
         val operators = sortedSetOf<String>()
-        var energy: Double? = null
+        /** Por SHA-256 do modelo: o consumo de um não descreve o de outro. */
+        val energy = HashMap<String, Pair<String, Double>>()
         val latencies = HashMap<String, ArrayDeque<Long>>()
     }
 
@@ -86,6 +87,7 @@ public class BackendRegistry(
         entries[backend.name] = Entry(backend, CircuitBreaker(clock))
     }
 
+    internal fun find(engine: String): InferenceBackend? = synchronized(lock) { entries[engine]?.backend }
     public fun backend(engine: String): InferenceBackend = synchronized(lock) { entries.getValue(engine).backend }
     internal fun breaker(engine: String): CircuitBreaker = synchronized(lock) { entries.getValue(engine).breaker }
 
@@ -113,7 +115,7 @@ public class BackendRegistry(
                     suspended = e.breaker.state.let { it == CircuitBreaker.State.OPEN || it == CircuitBreaker.State.DISABLED },
                     accepted = calibration?.precision?.accepted,
                     medianNs = e.latencies[manifest.sha256]?.takeIf { it.size >= MIN_LATENCIES }?.sorted()?.let { it[it.size / 2] } ?: calibration?.medianNs,
-                    energyMwhPer1000 = e.energy,
+                    energyMwhPer1000 = e.energy[manifest.sha256]?.second,
                 )
             }
         }
@@ -134,6 +136,8 @@ public class BackendRegistry(
     public fun record(calibration: Calibration) {
         val all = synchronized(lock) {
             calibrations[calibration.engine to calibration.modelSha256] = calibration
+            // A medição nova vale mais que as latências de antes dela.
+            entries[calibration.engine]?.latencies?.remove(calibration.modelSha256)
             // Uma comprovação nova, pedida pelo usuário, encerra a suspensão por falhas antigas.
             if (calibration.precision.accepted) entries[calibration.engine]?.breaker?.reset()
             calibrations.values.toList()
@@ -161,9 +165,9 @@ public class BackendRegistry(
     }
 
     /** Só valores medidos, nunca estimados. */
-    public fun recordEnergy(engine: String, mwhPer1000: Double): Unit = synchronized(lock) {
+    public fun recordEnergy(engine: String, manifest: ModelManifest, mwhPer1000: Double): Unit = synchronized(lock) {
         require(mwhPer1000.isFinite() && mwhPer1000 >= 0) { "Consumo inválido" }
-        entries.getValue(engine).energy = mwhPer1000
+        entries.getValue(engine).energy[manifest.sha256] = manifest.id to mwhPer1000
     }
 
     public fun status(): List<BackendStatus> {
@@ -176,7 +180,7 @@ public class BackendRegistry(
                     e.backend.name, e.backend.backend, availability, e.breaker.state.name, index, e.operators.toSortedSet(),
                     own.filter { it.precision.accepted }.mapTo(sortedSetOf()) { it.modelId },
                     own.filter { !it.precision.accepted }.mapTo(sortedSetOf()) { it.modelId },
-                    e.successes, e.failures, e.recent.toList(), e.energy,
+                    e.successes, e.failures, e.recent.toList(), e.energy.values.toMap(),
                 )
             }
         }
@@ -189,9 +193,8 @@ public class BackendRegistry(
     }
 }
 
-internal fun neuralError(code: NeuralErrorCode, t: Throwable) = NeuralError(code, "${t.javaClass.simpleName}: ${t.message.orEmpty()}".take(200))
-
-private val FAILURE_CLASS = Regex("^[A-Za-z0-9_$]+(Exception|Error)(?=:|$)")
+internal fun neuralError(code: NeuralErrorCode, t: Throwable) =
+    NeuralError(code, "${t.javaClass.simpleName}: ${t.message.orEmpty()}".take(200), t.javaClass.simpleName)
 
 /** Para o que fica guardado: mensagens de exceção e nomes vindos do chamador podem conter dados dele. Resta o tipo da falha. */
-internal fun NeuralError.withoutText() = NeuralError(code, FAILURE_CLASS.find(cause)?.value.orEmpty())
+internal fun NeuralError.withoutText() = NeuralError(code, type, type)

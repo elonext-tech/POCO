@@ -148,7 +148,7 @@ class NeuralEngineTest {
         assertEquals(NeuralErrorCode.BACKEND_SUSPENDED, r.report.skipped.first { it.engine == "ruim" }.error!!.code)
         assertEquals(2, bad.opened)
         val s = e.registry.status().first { it.engine == "ruim" }
-        assertEquals(2, s.failures); assertEquals("OPEN", s.state); assertNull(s.measuredEnergyMwhPer1000)
+        assertEquals(2, s.failures); assertEquals("OPEN", s.state); assertTrue(s.measuredEnergyMwhPer1000.isEmpty())
     }
 
     @Test fun `resultado fora da tolerancia recusa o motor para o modelo e registra`() = runBlocking<Unit> {
@@ -186,7 +186,7 @@ class NeuralEngineTest {
         host.requests.clear()
         val m = e.measure(id, "cpu", bench)
         assertEquals("neural:$id", host.requests.single().id); assertTrue(m.energyMwhPer1000!! > 0)
-        assertEquals(m.energyMwhPer1000, e.registry.status().first { it.engine == "cpu" }.measuredEnergyMwhPer1000)
+        assertEquals(mapOf(id to m.energyMwhPer1000), e.registry.status().first { it.engine == "cpu" }.measuredEnergyMwhPer1000)
         host.change(policy(concurrency = 1, heavy = 1)); val held = host.admit(com.elonext.poco.core.policy.WorkRequest("outro", WorkPriority.CRITICAL, 1)) as com.elonext.poco.core.policy.Admission.Granted
         val before = cpu.opened
         val refused = runCatching { e.measure(id, "cpu", bench) }.exceptionOrNull() as com.elonext.poco.neural.contracts.NeuralException

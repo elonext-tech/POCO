@@ -79,12 +79,13 @@ public object Router {
             a.medianNs != null && cpuNs.all { it != null && a.medianNs < it }
         }
         val saving = state.powerSave == true || (state.charging != true && (state.batteryPercent ?: 100) <= 20)
+        // O consumo reordena só quem já podia estar à frente: um acelerador mais lento que a CPU continua atrás dela.
         val energyKnown = saving && others.size > 1 && others.all { it.energyMwhPer1000 != null }
         // A referência é sempre a última; um acelerador mais lento que ela, sem CPU otimizada que ele vença, não traz ganho e sai da rota.
         val basicNs = last.firstOrNull()?.medianNs
         val slower = (if (cpu.isEmpty()) ahead + behind else behind).filter { it.medianNs != null && basicNs != null && it.medianNs >= basicNs }
-        if (!energyKnown) slower.mapTo(rejected) { EngineRejection(it.engine, it.backend, NeuralErrorCode.BACKEND_UNAVAILABLE, "mais lento que a CPU de referência neste aparelho") }
-        val order = if (energyKnown) others.sortedBy { it.energyMwhPer1000 } + last
+        slower.mapTo(rejected) { EngineRejection(it.engine, it.backend, NeuralErrorCode.BACKEND_UNAVAILABLE, "mais lento que a CPU de referência neste aparelho") }
+        val order = if (energyKnown) (ahead - slower + cpu).sortedBy { it.energyMwhPer1000 } + byLatency(behind - slower) + last
         else (ahead - slower).sortedBy { it.medianNs } + byLatency(cpu) + byLatency(behind - slower) + last
         val reason = when {
             order.isEmpty() -> "nenhum motor compatível"

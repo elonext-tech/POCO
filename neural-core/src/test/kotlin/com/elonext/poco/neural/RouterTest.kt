@@ -56,6 +56,8 @@ class RouterTest {
         assertEquals(listOf("cpu", "gpu", "basic"), order(basic, gpu(5, energy = 9.0), cpu(10, energy = 2.0), state = saving))
         assertEquals(listOf("gpu", "cpu", "basic"), order(basic, gpu(5, energy = 9.0), cpu(10, energy = 2.0)))
         assertEquals(listOf("gpu", "cpu", "basic"), order(basic, gpu(5, energy = 9.0), cpu(10), state = saving))
+        // Economia não coloca à frente um acelerador mais lento que a CPU.
+        assertEquals(listOf("cpu", "gpu", "basic"), order(basic, gpu(50, energy = 1.0), cpu(10, energy = 2.0), state = saving))
     }
 
     @Test fun `escolhe a menor variante suficiente`() {

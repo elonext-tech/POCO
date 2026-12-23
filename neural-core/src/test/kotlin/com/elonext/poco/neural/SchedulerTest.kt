@@ -49,7 +49,7 @@ class SchedulerTest {
     @Test fun `fila cheia recusa com erro tipado e volta a aceitar`() = runBlocking(Dispatchers.Default) {
         InferenceScheduler(maxThreads = 1, queueCapacity = 2).use { s ->
             val gate = CountDownLatch(1)
-            val jobs = (1..3).map { i -> async { s.submit(WorkPriority.BACKGROUND, 10_000) { gate.await(); i } }.also { await("aceito") { s.stats.run { running + queued } == i } } }
+            val jobs = (1..3).map { i -> async { s.submit(WorkPriority.BACKGROUND, 10_000) { gate.await(); i } }.also { await("aceito") { s.stats.run { running == 1 && queued == i - 1 } } } }
             assertEquals(NeuralErrorCode.QUEUE_FULL, code { s.submit(WorkPriority.CRITICAL, 100) { } })
             gate.countDown()
             assertEquals(listOf(1, 2, 3), jobs.awaitAll())

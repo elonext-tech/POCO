@@ -378,7 +378,9 @@ public class NeuralEngine(
         val done = mutableListOf<Calibration>()
         val seats = Seats(manifest, WorkPriority.USER_VISIBLE, clock.monotonicNs() + budget.timeoutMs * 1_000_000)
         try {
-            if (seats.take(heavy = budget.backends.any { it.accelerator }) != null) return emptyList()
+            // Sem vaga custosa os aceleradores ficam para depois, mas a CPU ainda pode ser validada.
+            val heavy = budget.backends.any { it.accelerator }
+            if (seats.take(heavy) != null && (!heavy || seats.take(false) != null)) return emptyList()
             val model = try {
                 load(manifest, WorkPriority.USER_VISIBLE, clock.monotonicNs() + budget.timeoutMs * 1_000_000, seats.current)
             } catch (e: NeuralException) {
@@ -399,8 +401,7 @@ public class NeuralEngine(
                     registry.failure(facts.engine, error, countsForBreaker = false)
                     // Prazo, fila, memória e encerramento não dizem nada sobre a precisão; a referência só é reprovada por medição.
                     if (error.code !in ENGINE_DEFECTS || facts.backend == Backend.CPU_BASIC) continue
-                    val cause = error.withoutText().cause
-                    Calibration(facts.engine, manifest.id, manifest.sha256, environment, PrecisionValidator.failed("${error.code.code} $cause".trim()))
+                    Calibration(facts.engine, manifest.id, manifest.sha256, environment, PrecisionValidator.failed("${error.code.code} ${error.type}".trim()))
                 }
                 registry.record(calibration)
                 done += calibration
@@ -424,15 +425,21 @@ public class NeuralEngine(
         val deadline = clock.monotonicNs() + benchmark.limitMs * 1_000_000
         val seats = Seats(manifest, WorkPriority.USER_VISIBLE, deadline)
         try {
-            val backend = registry.backend(engine)
+            val backend = registry.find(engine) ?: throw NeuralException(NeuralErrorCode.BACKEND_UNAVAILABLE, "motor não registrado")
             seats.take(backend.backend.accelerator)?.let { throw NeuralException(NeuralErrorCode.ADMISSION_REFUSED, it) }
             val seat = seats.current
             val model = load(manifest, WorkPriority.USER_VISIBLE, deadline, seat)
             val result = scheduler.submit(WorkPriority.USER_VISIBLE, benchmark.limitMs) { token ->
                 seat.work { benchmark.measure(model, backend, SessionOptions(budget.threads), token::throwIfCancelled) }
             }
-            result.energyMwhPer1000?.let { registry.recordEnergy(engine, it) }
+            result.energyMwhPer1000?.let { registry.recordEnergy(engine, manifest, it) }
             return result
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: NeuralException) {
+            throw e
+        } catch (e: Throwable) {
+            throw NeuralException(classify(e), e)
         } finally {
             seats.leave()
         }

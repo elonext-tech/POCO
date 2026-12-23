@@ -31,7 +31,12 @@ public enum class NeuralErrorCode(
 }
 
 @Serializable
-public data class NeuralError(val code: NeuralErrorCode, val cause: String = "")
+public data class NeuralError(
+    val code: NeuralErrorCode,
+    val cause: String = "",
+    /** Classe da exceção que originou a falha, quando houve uma. */
+    val type: String = "",
+)
 
 /** Falha interna já classificada. Nunca chega ao chamador: vira [NeuralResult.Failure]. */
 public class NeuralException(public val error: NeuralError, cause: Throwable? = null) :

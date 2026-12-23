@@ -25,7 +25,7 @@ import java.util.UUID
 public class SecureModelStore(private val directory: File, private val trustedKey: PublicKey) : ModelRepository {
     /** Maior versão já aceita; sobrevive à saída do modelo do catálogo e à troca da chave, para impedir o retorno. */
     @Serializable
-    private data class Floor(val catalog: String, val models: Map<String, Accepted>)
+    private data class Floor(val catalog: String, val payloadSha256: String?, val models: Map<String, Accepted>)
 
     @Serializable
     private data class Accepted(val version: String, val sha256: String)
@@ -35,8 +35,6 @@ public class SecureModelStore(private val directory: File, private val trustedKe
     /** Protege os arquivos publicados. Nunca é mantida durante a leitura de um fluxo externo. */
     private val lock = Any()
     private val catalogFile = File(directory, "catalog.signed")
-    /** Catálogo anterior: atende os modelos cujo arquivo novo ainda não chegou. */
-    private val previousFile = File(directory, "catalog.previous")
     private val floorFile = File(directory, "catalog.floor")
     private val cache = HashMap<File, Authenticated>()
     private val receiving = HashSet<String>()
@@ -49,18 +47,23 @@ public class SecureModelStore(private val directory: File, private val trustedKe
         // Um catálogo instalado ilegível ou de uma chave anterior não pode impedir a entrada de um válido.
         val installed = readable(catalogFile)
         val floor = floor(installed)
-        if (floor != null && ModelCatalog.compareVersions(candidate.version, floor.catalog) <= 0) throw untrusted("versão do catálogo não é mais nova")
+        val digest = MessageDigest.getInstance("SHA-256").digest(payload).hex()
+        if (floor != null) {
+            val order = ModelCatalog.compareVersions(candidate.version, floor.catalog)
+            // O mesmo catálogo pode entrar de novo quando a instalação foi interrompida ou o arquivo se danificou.
+            val repair = order == 0 && digest == floor.payloadSha256 && installed?.version != candidate.version
+            if (order <= 0 && !repair) throw untrusted("versão do catálogo não é mais nova")
+        }
         for (m in candidate.models) {
             val known = floor?.models?.get(m.id) ?: continue
             val order = ModelCatalog.compareVersions(m.version, known.version)
             if (order < 0) throw untrusted("${m.id}: retorno a versão anterior")
             if (order == 0 && m.sha256 != known.sha256) throw untrusted("${m.id}: mesma versão com outro conteúdo")
         }
-        val next = Floor(candidate.version, floor?.models.orEmpty() + candidate.models.associate { it.id to Accepted(it.version, it.sha256) })
-        // O anterior só interessa enquanto tiver um modelo utilizável que o novo ainda não tem.
-        val kept = installed?.models.orEmpty().filter { old -> isInstalled(old) && candidate.models.any { it.id == old.id && !isInstalled(it) } }
+        val next = Floor(candidate.version, digest, floor?.models.orEmpty() + candidate.models.associate { it.id to Accepted(it.version, it.sha256) })
         write(floorFile) { it.write(JSON.encodeToString(Floor.serializer(), next).toByteArray()) }
-        if (kept.isNotEmpty()) write(previousFile) { it.write(catalogFile.readBytes()) }
+        // removeUnlisted apaga em seguida os anteriores que não servem mais a nenhum modelo.
+        if (installed != null) write(File(directory, PREVIOUS + installed.version)) { it.write(catalogFile.readBytes()) }
         write(catalogFile) { it.write(signature.size); it.write(signature); it.write(payload) }
         removeUnlisted()
         candidate
@@ -85,16 +88,29 @@ public class SecureModelStore(private val directory: File, private val trustedKe
         return manifest
     }
 
+    /** Libera o espaço do modelo. Um arquivo idêntico ao de outro modelo do catálogo permanece, e com ele o modelo continua disponível. */
     public fun remove(id: String): Unit = synchronized(lock) {
-        val gone = listOf(catalogFile, previousFile).mapNotNull(::readable).flatMap { it.models }.filter { it.id == id }
-        gone.flatMap { listOf(modelFile(it), referencesFile(it)) }.forEach { it.delete() }
+        val (gone, others) = (listOf(catalogFile) + previousFiles()).mapNotNull(::readable).flatMap { it.models }.partition { it.id == id }
+        fun files(all: List<ModelManifest>) = all.flatMapTo(mutableSetOf()) { listOf(modelFile(it), referencesFile(it)) }
+        (files(gone) - files(others)).forEach { it.delete() }
     }
 
     /** Só os modelos do catálogo que podem ser abertos; enquanto o arquivo novo não chega, vale a versão anterior. */
     override fun manifests(): List<ModelManifest> = synchronized(lock) {
         val current = catalog(catalogFile)?.models.orEmpty()
-        val previous = if (current.all(::isInstalled)) emptyList() else readable(previousFile)?.models.orEmpty()
-        current.mapNotNull { m -> m.takeIf(::isInstalled) ?: previous.firstOrNull { it.id == m.id && isInstalled(it) } }
+        val previous = previousFor(current).values.flatten().associateBy { it.id }
+        current.mapNotNull { m -> m.takeIf(::isInstalled) ?: previous[m.id] }
+    }
+
+    /** Catálogos anteriores, do mais novo para o mais antigo. */
+    private fun previousFiles() = directory.listFiles().orEmpty().filter { it.isFile && it.name.startsWith(PREVIOUS) }
+        .sortedWith { a, b -> ModelCatalog.compareVersions(b.name.removePrefix(PREVIOUS), a.name.removePrefix(PREVIOUS)) }
+
+    /** Para cada modelo de [current] cujo arquivo ainda não chegou, a versão anterior mais nova que abre, agrupada pelo catálogo que a autentica. */
+    private fun previousFor(current: List<ModelManifest>): Map<File, List<ModelManifest>> {
+        val missing = current.filterNot(::isInstalled).mapTo(mutableSetOf()) { it.id }
+        if (missing.isEmpty()) return emptyMap()
+        return previousFiles().associateWith { file -> readable(file)?.models.orEmpty().filter { it.id in missing && isInstalled(it) }.onEach { missing -= it.id } }.filterValues { it.isNotEmpty() }
     }
 
     private fun listed(id: String) = catalog(catalogFile)?.models?.firstOrNull { it.id == id }
@@ -138,7 +154,7 @@ public class SecureModelStore(private val directory: File, private val trustedKe
         } catch (_: IllegalArgumentException) {
             null
         }
-        return saved ?: installed?.let { c -> Floor(c.version, c.models.associate { it.id to Accepted(it.version, it.sha256) }) }
+        return saved ?: installed?.let { c -> Floor(c.version, null, c.models.associate { it.id to Accepted(it.version, it.sha256) }) }
     }
 
     private fun authenticate(payload: ByteArray, signature: ByteArray) {
@@ -212,11 +228,13 @@ public class SecureModelStore(private val directory: File, private val trustedKe
     /** Apaga o que nenhum catálogo vigente usa, inclusive restos de instalações interrompidas. */
     private fun removeUnlisted() {
         val current = readable(catalogFile)?.models.orEmpty()
-        val previous = readable(previousFile)?.models.orEmpty().filter { old -> current.any { it.id == old.id && !isInstalled(it) } }
-        if (previous.isEmpty()) previousFile.delete()
-        val keep = receiving + setOf(catalogFile.name, previousFile.name, floorFile.name) + (current + previous).flatMap { listOf(modelFile(it).name, referencesFile(it).name) }
+        val previous = previousFor(current)
+        val keep = receiving + setOf(catalogFile.name, floorFile.name) + previous.keys.map { it.name } + (current + previous.values.flatten()).flatMap { listOf(modelFile(it).name, referencesFile(it).name) }
         directory.listFiles().orEmpty().filter { it.isFile && it.name !in keep }.forEach { it.delete() }
     }
 
-    private companion object { val JSON = Json { ignoreUnknownKeys = false } }
+    private companion object {
+        const val PREVIOUS = "catalog.previous-"
+        val JSON = Json { ignoreUnknownKeys = false }
+    }
 }
