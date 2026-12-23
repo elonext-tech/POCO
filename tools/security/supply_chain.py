@@ -22,8 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 REPOS = ("https://maven-central.storage-download.googleapis.com/maven2/", "https://dl.google.com/dl/android/maven2/")
 OSV = "https://osv-vulnerabilities.storage.googleapis.com/Maven/all.zip"
 CACHE = Path.home() / ".cache" / "poco-supply-chain"
-MODULES = ("core", "engine", "sample", "benchmark", "macrobenchmark")
-RUNTIME = {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
+MODULES = ("core", "engine", "neural-core", "neural", "sample", "benchmark", "macrobenchmark")
+RUNTIME = {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
 LICENSES = {
     "apache": "Apache-2.0", "mit": "MIT", "eclipse public license 1.0": "EPL-1.0", "eclipse public license - v 1.0": "EPL-1.0",
     "eclipse public license v2": "EPL-2.0", "eclipse public license, version 2": "EPL-2.0", "eclipse public license - v 2.0": "EPL-2.0",

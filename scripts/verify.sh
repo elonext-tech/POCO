@@ -17,9 +17,11 @@ step homologacao python3 -m unittest discover -s tests/homologation
 step catalogo python3 -m unittest discover -s tests/catalog
 step catalogo-reproduzivel python3 tools/catalog/build_catalog.py --check
 step nucleo ./gradlew :core:test
+step neural-nucleo ./gradlew :neural-core:test
 step android ./gradlew :engine:testDebugUnitTest
-step lint ./gradlew :engine:lintRelease :sample:lintRelease
-step aar ./gradlew :engine:assembleRelease :sample:assembleMinified
+step neural-android ./gradlew :neural:testDebugUnitTest
+step lint ./gradlew :engine:lintRelease :neural:lintRelease :sample:lintRelease
+step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :sample:assembleMinified
 step elf-aar python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar
 step elf-apk python3 tools/native/check_elf.py sample/build/outputs/apk/minified/sample-minified.apk
 step nativo-arm bash tools/native/run_native_tests.sh "$OUT/native.json"
