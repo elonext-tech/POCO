@@ -168,27 +168,30 @@ class PillarIntegrationTest {
         val phone = Bench(EngineClock.System)
         MemoryController(phone, PROFILE, EngineClock.System, Dispatchers.Default).use { ram ->
             ram.start()
-            suspend fun median(host: com.elonext.poco.core.policy.AgentOrchestratorHost): Long {
-                val actions = Phone()
-                InstantEngine(InstantPlatform(host, actions, actions, 36)).use { instant ->
-                    suspend fun once() { assertEquals(InstantState.DISPATCHED, instant.handle(InstantRequest("Abre o WhatsApp.")).state) }
-                    repeat(1_000) { once() }
-                    val times = LongArray(COMMANDS) { val start = System.nanoTime(); once(); System.nanoTime() - start }.apply { sort() }
-                    assertEquals(COMMANDS + 1_000, actions.done)
-                    return times[times.size / 2]
-                }
+            // Os casos se alternam a cada comando: medidos em sequência, o primeiro pagaria o aquecimento da JVM.
+            suspend fun medians(vararg hosts: com.elonext.poco.core.policy.AgentOrchestratorHost): List<Long> {
+                val actions = hosts.map { Phone() }
+                val engines = hosts.mapIndexed { i, host -> InstantEngine(InstantPlatform(host, actions[i], actions[i], 36)) }
+                try {
+                    suspend fun once(i: Int) { assertEquals(InstantState.DISPATCHED, engines[i].handle(InstantRequest("Abre o WhatsApp.")).state) }
+                    repeat(WARMUP) { for (i in hosts.indices) once(i) }
+                    val times = hosts.map { LongArray(COMMANDS) }
+                    for (n in 0 until COMMANDS) for (i in hosts.indices) { val start = System.nanoTime(); once(i); times[i][n] = System.nanoTime() - start }
+                    for (phone in actions) assertEquals(COMMANDS + WARMUP, phone.done)
+                    return times.map { it.apply { sort() }[COMMANDS / 2] }
+                } finally { engines.forEach { it.close() } }
             }
             val base = GovernedHost()
-            val alone = median(object : com.elonext.poco.core.policy.AgentOrchestratorHost {
+            val plain = object : com.elonext.poco.core.policy.AgentOrchestratorHost {
                 override val policy = base.policy
                 override fun admit(request: com.elonext.poco.core.policy.WorkRequest) = base.admit(request)
-            })
+            }
             val host = ram.guard(base)
-            val guarded = median(host)
+            val (alone, guarded) = medians(plain, host)
             phone.availableMb = 300; ram.refresh()
             assertEquals(MemoryLevel.CRITICAL, ram.state.value.level)
             val reads = phone.samples
-            val critical = median(host)
+            val (critical) = medians(host)
             assertTrue("o comando não lê memória", phone.samples - reads <= 3)
             assertEquals(0L, ram.allocations.heldBytes)
             phone.availableMb = 5_000; ram.mode(ForegroundMode.NORMAL)
@@ -202,6 +205,7 @@ class PillarIntegrationTest {
 
     private companion object {
         const val COMMANDS = 2_000
+        const val WARMUP = 3_000
         val PRETTY = Json { prettyPrint = true }
     }
 }
