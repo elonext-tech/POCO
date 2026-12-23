@@ -1,0 +1,14 @@
+test_code_never_reaches_shell_reflection_or_network (test_project_policy.InstantManifestTest.test_code_never_reaches_shell_reflection_or_network) ... ok
+test_library_has_one_normal_permission_and_no_component (test_project_policy.InstantManifestTest.test_library_has_one_normal_permission_and_no_component) ... ok
+test_patterns_compile_on_android (test_project_policy.InstantManifestTest.test_patterns_compile_on_android)
+O Android recusa a chave de fechamento sem escape que o Java aceita: derrubaria o aplicativo só no aparelho. ... ok
+test_sample_receives_commands_only_from_the_shell (test_project_policy.InstantManifestTest.test_sample_receives_commands_only_from_the_shell) ... ok
+test_full_diagnosis_shortcut_is_only_for_the_shell (test_project_policy.ManifestTest.test_full_diagnosis_shortcut_is_only_for_the_shell) ... ok
+test_library_declares_one_normal_permission_and_no_component (test_project_policy.ManifestTest.test_library_declares_one_normal_permission_and_no_component) ... ok
+test_advisories_are_downloaded_on_every_run (test_project_policy.SupplyChainTest.test_advisories_are_downloaded_on_every_run) ... ok
+test_versions_are_pinned (test_project_policy.SupplyChainTest.test_versions_are_pinned) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.062s
+
+OK

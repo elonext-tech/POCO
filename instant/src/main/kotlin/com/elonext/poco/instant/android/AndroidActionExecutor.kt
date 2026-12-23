@@ -43,7 +43,7 @@ public class AndroidActionExecutor(context: Context, notificationListener: Compo
                 is Action.OpenApp -> apps.open(action.app)
                 is Action.OpenPanel -> device.open(action.panel)
                 is Action.Flashlight -> device.flashlight(action.on)
-                is Action.Volume -> audio.change(action.stream, action.change)
+                is Action.Volume -> AudioControl(application).change(action.stream, action.change)
                 is Action.Media -> media.send(action.command)
                 is Action.Timer -> device.timer(action.seconds)
                 is Action.Alarm -> device.alarm(action.hour, action.minute)

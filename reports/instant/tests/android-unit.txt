@@ -1,0 +1,25 @@
+commit b71a193 aprovados 24 falhas 0 pulados 0 executado 2026-12-23T13:50:18.057Z
+PASS AndroidActionExecutorTest :: antes do Android 10 o segundo plano ainda pode abrir
+PASS AndroidActionExecutorTest :: aplicativo aceito sem prova fica como enviado
+PASS AndroidActionExecutorTest :: aplicativo e confirmado quando a nossa tela sai da frente
+PASS AndroidActionExecutorTest :: ausente desativado e sem tela inicial
+PASS AndroidActionExecutorTest :: cada fluxo muda sozinho
+PASS AndroidActionExecutorTest :: em segundo plano nada e iniciado nem fingido
+PASS AndroidActionExecutorTest :: lanterna liga so a camera com flash
+PASS AndroidActionExecutorTest :: lanterna sem hardware
+PASS AndroidActionExecutorTest :: link vai ao aplicativo certo e o perigoso nem existe
+PASS AndroidActionExecutorTest :: manifesto so tem a permissao prevista
+PASS AndroidActionExecutorTest :: midia sem nada tocando
+PASS AndroidActionExecutorTest :: midia tocando recebe a tecla e so confirma o silencio real
+PASS AndroidActionExecutorTest :: nao perturbe protege as notificacoes
+PASS AndroidActionExecutorTest :: ninguem atende o pedido
+PASS AndroidActionExecutorTest :: pausa confirmada pelo silencio
+PASS AndroidActionExecutorTest :: pontos percentuais partem do volume atual
+PASS AndroidActionExecutorTest :: silenciar e reativar
+PASS AndroidActionExecutorTest :: telas relogio e discador usam os pedidos publicos
+PASS AndroidActionExecutorTest :: volume fixo
+PASS AndroidActionExecutorTest :: volume que nao mudou nao e confirmado
+PASS AndroidActionExecutorTest :: volume usa o intervalo real e devolve o valor lido
+PASS AndroidAppCatalogTest :: instalacao e remocao avisam ate o fechamento
+PASS AndroidAppCatalogTest :: instalacao e remocao avisam ate o fechamento[31]
+PASS AndroidAppCatalogTest :: lista so quem tem icone e informa o desativado

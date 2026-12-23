@@ -283,7 +283,7 @@
    ],
    "executor": "PANEL",
    "arguments": {"panel": "DISPLAY"},
-   "responses": {"dispatched": "Abrindo a tela.", "confirmed": "A tela na tela."}
+   "responses": {"dispatched": "Abrindo as configurações de tela.", "confirmed": "As configurações de tela abertas."}
   },
   {
    "id": "panel.battery",

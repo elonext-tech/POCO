@@ -502,6 +502,8 @@ public class InstantEngine(
                 command.executor == ExecutorKind.NONE -> null
                 command.minSdk > platform.sdk -> ActionReason.UNSUPPORTED_VERSION
                 else -> ActionPlanner.plan(command, emptyMap(), null)?.let { platform.executor.unavailable(it)?.reason }
+                    // Passa quando o assistente volta à tela: não é incompatibilidade.
+                    ?.takeIf { it != ActionReason.BACKGROUND_RESTRICTED }
             }
             reason?.let { command.id to it.name }
         }.toMap()

@@ -42,7 +42,7 @@ class CriteriaTest {
             for ((id, text) in sentences) {
                 val result = b.say(text)
                 assertEquals(text, id, result.commandId)
-                assertTrue("$text: ${result.response}", result.response.length > 1 && result.response != "Certo." && '{' !in result.response)
+                assertTrue("$text: ${result.response}", result.state in setOf(InstantState.DONE, InstantState.DISPATCHED, InstantState.CANCELLED, InstantState.IGNORED) && result.response.length > 1 && result.response !in setOf("Certo.", com.elonext.poco.instant.response.ResponseEngine.NOT_IMPLEMENTED) && '{' !in result.response)
             }
         }
     }
@@ -115,6 +115,24 @@ class CriteriaTest {
     }
 
     @Test
+    fun `IR-020_1 e IR-018_3 criar o motor nao le nada e em repouso nao ha thread propria`() = runBlocking {
+        var reads = 0
+        val content = object : AbstractList<CommandDefinition>() {
+            override val size: Int get() { reads++; return 0 }
+            override fun get(index: Int): CommandDefinition = error("vazio")
+        }
+        val packs = listOf(CommandPack(version = 1, commands = content))
+        reads = 0
+        fun threads() = Thread.getAllStackTraces().keys.map { it.name }.filterNot { it.startsWith("DefaultDispatcher") }.toSet()
+        val before = threads()
+        val b = Bench(packs = packs)
+        assertEquals("catálogo e aplicativos só no primeiro uso", 0 to 0, reads to b.apps.reads)
+        b.say("abre o zap")
+        assertTrue(reads > 0)
+        assertEquals(emptySet<String>(), threads() - before - "kotlinx.coroutines.DefaultExecutor")
+    }
+
+    @Test
     fun `IR-024 etapas separadas e lista de ausentes medida`() = runBlocking {
         val executor = FakeExecutor(answer = { ActionResult(ActionState.CONFIRMED, observed = 1).provenAfter(500) })
         val run = InstantBenchmark(MeasurementContext(MeasurementEnvironment.HOST_JVM, "teste", "teste", "0"), { Bench(executor = executor).engine }, FakeClock())
@@ -134,6 +152,11 @@ class CriteriaTest {
         b.say("abre o zap"); b.say("qual a minha senha"); b.say("xyz abc")
         val report = b.engine.exportDiagnostics()
         for (expected in listOf(InstantErrorCode.ACTION.name, "APP_NOT_INSTALLED", InstantErrorCode.FORBIDDEN.name, InstantErrorCode.NOT_UNDERSTOOD.name)) assertTrue("$expected em $report", expected in report)
-        assertFalse("senha" in report && "xyz" in report)
+        assertFalse("senha" in report || "xyz" in report)
+        assertTrue(report, "unsupported" in report && "\"handler\"" in report)
+        b.executor.blocked = ActionResult(ActionState.UNAVAILABLE, ActionReason.NO_HARDWARE)
+        assertEquals(ActionReason.NO_HARDWARE.name, b.engine.diagnostics().unsupported["light.on"])
+        b.executor.blocked = ActionResult(ActionState.UNAVAILABLE, ActionReason.BACKGROUND_RESTRICTED)
+        assertTrue(b.engine.diagnostics().unsupported.isEmpty())
     }
 }

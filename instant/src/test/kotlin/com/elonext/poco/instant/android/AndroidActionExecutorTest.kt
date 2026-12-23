@@ -157,7 +157,7 @@ class AndroidActionExecutorTest {
 
     @Test fun `volume usa o intervalo real e devolve o valor lido`() {
         val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
-        assertEquals(ActionResult(ActionState.CONFIRMED, observed = 100), media(VolumeChange.Percent(100)))
+        media(VolumeChange.Percent(100)).let { r -> assertEquals(ActionResult(ActionState.CONFIRMED, observed = 100), r); assertTrue("a espera do volume fica fora do despacho", r.confirmationNs > 0) }
         assertEquals(max, level())
         assertEquals(ActionResult(ActionState.UNAVAILABLE, ActionReason.AT_LIMIT, observed = 100), media(VolumeChange.Step(1)))
         assertEquals(ActionState.CONFIRMED, media(VolumeChange.Step(-2)).state)
@@ -254,9 +254,10 @@ class AndroidActionExecutorTest {
     @Test fun `midia tocando recebe a tecla e so confirma o silencio real`() {
         shadowOf(audio).setIsMusicActive(true)
         assertEquals(ActionState.DISPATCHED, run(Action.Media(MediaCommand.NEXT)).state)
+        assertEquals(ActionState.DISPATCHED, run(Action.Media(MediaCommand.PREVIOUS)).state)
         assertEquals("o som continuou", ActionState.DISPATCHED, run(Action.Media(MediaCommand.PAUSE)).state)
         val codes = shadowOf(audio).dispatchedMediaKeyEvents.map { it.keyCode }
-        assertEquals(listOf(KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_PAUSE, KeyEvent.KEYCODE_MEDIA_PAUSE), codes)
+        assertEquals(listOf(KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_MEDIA_PAUSE, KeyEvent.KEYCODE_MEDIA_PAUSE), codes)
     }
 
     @Test @Config(shadows = [PausingPlayer::class]) fun `pausa confirmada pelo silencio`() {

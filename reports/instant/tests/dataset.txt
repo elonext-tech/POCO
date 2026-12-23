@@ -1,0 +1,47 @@
+test_commands_exist_in_contract (test_dataset.DatasetTest.test_commands_exist_in_contract) ... ok
+test_every_command_is_covered (test_dataset.DatasetTest.test_every_command_is_covered) ... ok
+test_frozen (test_dataset.DatasetTest.test_frozen) ... ok
+test_mandatory_phrases (test_dataset.DatasetTest.test_mandatory_phrases) ... ok
+test_minimums (test_dataset.DatasetTest.test_minimums) ... ok
+test_no_duplicates (test_dataset.DatasetTest.test_no_duplicates) ... ok
+test_parameters (test_dataset.DatasetTest.test_parameters) ... ok
+test_schema (test_dataset.DatasetTest.test_schema) ... ok
+test_commands_exist_in_contract (test_dataset.FifthDatasetTest.test_commands_exist_in_contract) ... ok
+test_every_command_is_covered (test_dataset.FifthDatasetTest.test_every_command_is_covered) ... ok
+test_exact_counts (test_dataset.FifthDatasetTest.test_exact_counts) ... ok
+test_frozen (test_dataset.FifthDatasetTest.test_frozen) ... ok
+test_minimums (test_dataset.FifthDatasetTest.test_minimums) ... ok
+test_no_duplicates (test_dataset.FifthDatasetTest.test_no_duplicates) ... ok
+test_no_phrase_repeats_the_other_sets (test_dataset.FifthDatasetTest.test_no_phrase_repeats_the_other_sets) ... ok
+test_parameters (test_dataset.FifthDatasetTest.test_parameters) ... ok
+test_schema (test_dataset.FifthDatasetTest.test_schema) ... ok
+test_commands_exist_in_contract (test_dataset.FourthDatasetTest.test_commands_exist_in_contract) ... ok
+test_every_command_is_covered (test_dataset.FourthDatasetTest.test_every_command_is_covered) ... ok
+test_exact_counts (test_dataset.FourthDatasetTest.test_exact_counts) ... ok
+test_frozen (test_dataset.FourthDatasetTest.test_frozen) ... ok
+test_minimums (test_dataset.FourthDatasetTest.test_minimums) ... ok
+test_no_duplicates (test_dataset.FourthDatasetTest.test_no_duplicates) ... ok
+test_no_phrase_repeats_the_other_sets (test_dataset.FourthDatasetTest.test_no_phrase_repeats_the_other_sets) ... ok
+test_parameters (test_dataset.FourthDatasetTest.test_parameters) ... ok
+test_schema (test_dataset.FourthDatasetTest.test_schema) ... ok
+test_commands_exist_in_contract (test_dataset.SecondDatasetTest.test_commands_exist_in_contract) ... ok
+test_every_command_is_covered (test_dataset.SecondDatasetTest.test_every_command_is_covered) ... ok
+test_frozen (test_dataset.SecondDatasetTest.test_frozen) ... ok
+test_minimums (test_dataset.SecondDatasetTest.test_minimums) ... ok
+test_no_duplicates (test_dataset.SecondDatasetTest.test_no_duplicates) ... ok
+test_no_phrase_repeats_the_first_set (test_dataset.SecondDatasetTest.test_no_phrase_repeats_the_first_set) ... ok
+test_parameters (test_dataset.SecondDatasetTest.test_parameters) ... ok
+test_schema (test_dataset.SecondDatasetTest.test_schema) ... ok
+test_commands_exist_in_contract (test_dataset.ThirdDatasetTest.test_commands_exist_in_contract) ... ok
+test_every_command_is_covered (test_dataset.ThirdDatasetTest.test_every_command_is_covered) ... ok
+test_frozen (test_dataset.ThirdDatasetTest.test_frozen) ... ok
+test_minimums (test_dataset.ThirdDatasetTest.test_minimums) ... ok
+test_no_duplicates (test_dataset.ThirdDatasetTest.test_no_duplicates) ... ok
+test_no_phrase_repeats_the_other_sets (test_dataset.ThirdDatasetTest.test_no_phrase_repeats_the_other_sets) ... ok
+test_parameters (test_dataset.ThirdDatasetTest.test_parameters) ... ok
+test_schema (test_dataset.ThirdDatasetTest.test_schema) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.092s
+
+OK

@@ -608,11 +608,12 @@ class FastIntentEngineTest {
     @Test fun `correção falada não executa`() = neverExecutes(
         "me acorda às sete, aliás às oito", "me acorda às sete aliás às oito", "temporizador de 5 minutos, aliás 10 minutos", "me acorda às sete, nada disso", "abre o zap, nada disso", "abre o zap nada disso",
         "abre o zap, melhor não", "liga a lanterna, deixa quieto", "abre o zap, quer dizer, o insta", "instala o tiktok, nada disso", "liga para 190, melhor não", "abre o zap, às oito",
+        "me acorda às sete, não dá, às oito", "me acorda às sete, não dá", "temporizador de 5 minutos, não dá, 10 minutos", "liga para 190, não dá",
     )
 
     @Test fun `condição ou relato pergunta antes`() = neverExecutes(
         "no dia que chover, me acorda às sete", "o médico avisou: me acorda às sete", "no dia que eu passar mal, liga para 190", "a propaganda falava: instala o tiktok", "a receita manda, temporizador de 5 minutos",
-        "não consigo acordar, me acorda às sete", "faltam dez minutos, liga a lanterna", "o jogo é às oito, abre o youtube",
+        "não consigo acordar, me acorda às sete", "faltam dez minutos, liga a lanterna", "o jogo é às oito, abre o youtube", "me acorda às sete para correr se fizer sol",
     )
 
     @Test fun `não antes da pausa nega a busca na loja`() {

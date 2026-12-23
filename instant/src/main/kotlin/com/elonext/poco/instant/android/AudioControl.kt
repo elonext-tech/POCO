@@ -32,7 +32,7 @@ internal class AudioControl(context: Context) {
         val max = audio.getStreamMaxVolume(stream)
         if (max <= min) return refuse(ActionReason.VOLUME_FIXED)
         if (stream == AudioManager.STREAM_NOTIFICATION && protectedNow()) return protectedResult()
-        return try {
+        val result = try {
             when (change) {
                 VolumeChange.Mute -> mute(stream, min, max)
                 VolumeChange.Unmute -> unmute(stream, min, max)
@@ -44,6 +44,7 @@ internal class AudioControl(context: Context) {
             // O Android só recusa por exceção quando a mudança mexeria no Não perturbe.
             protectedResult()
         }
+        return result.provenAfter(waitedNs)
     }
 
     /** Um pedido pequeno num fluxo de poucos níveis ainda muda pelo menos um. */
@@ -108,7 +109,12 @@ internal class AudioControl(context: Context) {
 
     private fun percent(value: Int, min: Int, max: Int) = ((value - min) * 100f / (max - min)).roundToInt().coerceIn(0, 100)
 
-    private suspend fun settles(condition: () -> Boolean): Boolean = eventually(SETTLE_MS, condition)
+    private var waitedNs = 0L
+
+    private suspend fun settles(condition: () -> Boolean): Boolean {
+        val accepted = System.nanoTime()
+        return eventually(SETTLE_MS, condition).also { waitedNs += System.nanoTime() - accepted }
+    }
 
     private companion object { const val SETTLE_MS = 300L }
 }

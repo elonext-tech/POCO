@@ -219,7 +219,7 @@ public class FastIntentEngine(
             if (thing && matcher.match(at + 1, to).firstOrNull()?.let { it.problem != null || it.values.isEmpty() && to - at == 2 } == true) return null
             // "abre o outro, não esse", "aumenta aí, não tô ouvindo": o "não" explica o pedido.
             if (at > from && tokens[at].breakBefore && at + 1 < to && (tokens[at + 1].text in COMPLAINTS || (at + 1 until to).all { tokens[it].text in POINTING })) {
-                (outcome(matcher.match(from, at)) as? Interpretation.Command)?.let { return lower(it, 0.05f) }
+                (outcome(matcher.match(from, at)) as? Interpretation.Command)?.let { return explained(it, at + 1, to) }
             }
             suffix(at + 1, to)?.let { return Interpretation.Negated(it) }
             // "abre o zap não"
@@ -239,7 +239,7 @@ public class FastIntentEngine(
                 // "aumenta o volume para ..." pode ser um valor mal entendido; só vale com uma ação.
                 if (top.command.executor !in WITH_PURPOSE && !(action && top.command.executor == ExecutorKind.VOLUME)) continue
                 if (!action && top.command.executor == ExecutorKind.APP && matcher.find(text.value(cut + 1, to)).any { it.exact }) continue
-                val clean = (cut + 1 until to).none { tokens[it].text[0] in '0'..'9' || tokens[it].text in NEGATIONS || connects(it) }
+                val clean = (cut + 1 until to).none { tokens[it].text[0] in '0'..'9' || tokens[it].text in NEGATIONS || tokens[it].text in CONDITIONS || connects(it) }
                 val stop = (resolve(cut, to, depth + 1) as? Interpretation.Command)?.commandId
                 val other = listOfNotNull(stop, command(resolve(cut + 1, to, depth + 1))).any { it != top.command.id }
                 if (clean && !other) return explained(outcome(left), cut + 1, to, purpose = true)
