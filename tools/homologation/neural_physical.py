@@ -12,9 +12,11 @@ resumo e roda os comandos que ele imprime.
 import argparse
 import json
 import re
+import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -128,11 +130,26 @@ def powered(dump):
     return bool(re.search(r"^\s*\w+ powered: true", dump, re.M))
 
 
-def collect(serial, variant, folder, sustain, number):
+def freeze(variants, folder):
+    """Cópia dos APKs logo após a compilação: outra compilação durante a medição não pode trocar o que é instalado."""
+    kept = {}
+    for v in variants:
+        kept[v] = Path(folder) / f"{v}.apk"
+        shutil.copyfile(ROOT / f"neural-sample/build/outputs/apk/{v}/minified/neural-sample-{v}-minified.apk", kept[v])
+    return kept
+
+
+def moved(commit, rehearsal):
+    """Motivo pelo qual a medição não pode mais ser atribuída a `commit`, ou None."""
+    if git("rev-parse", "HEAD") != commit:
+        return "o commit mudou durante a medição"
+    return "o código mudou durante a medição" if not rehearsal and git("status", "--porcelain", "--", *SOURCES) else None
+
+
+def collect(serial, variant, apk, folder, sustain, number):
     """Uma execução em processo novo. Se o aplicativo cair, roda de novo: a proteção deve desativar o acelerador e a CPU atender."""
     package = PACKAGE + ("" if variant == "cpu" else f".{variant}")
-    apk = f"neural-sample/build/outputs/apk/{variant}/minified/neural-sample-{variant}-minified.apk"
-    command = ["env", f"PACKAGE={package}", f"SUSTAIN={sustain}", f"ROUND={number}", "bash", "scripts/neural_sample.sh", serial, apk, str(folder), str(900 + (sustain + 120) * 8 if sustain else 900)]
+    command = ["env", f"PACKAGE={package}", f"SUSTAIN={sustain}", f"ROUND={number}", "bash", "scripts/neural_sample.sh", serial, str(apk), str(folder), str(900 + (sustain + 120) * 8 if sustain else 900)]
     folder.mkdir(parents=True, exist_ok=True)
     label = f"{variant}, {'carga prolongada' if sustain else f'rodada {number + 1}'}"
     ok = step(label, command, folder / "run.log", serial)
@@ -230,6 +247,7 @@ def main():
     out = Path(a.out).resolve() if a.out else REPORTS / (f"ensaio-{codename}" if emulator else codename)
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").unlink(missing_ok=True)  # o resumo de outra medição não pode sobreviver a uma que falhe
+    commit = git("rev-parse", "HEAD")
     if not a.skip_build:
         flags = (["-Ppoco.emulator=true"] if emulator else []) + ([f"-Ppoco.qnn={a.qnn}"] if a.qnn else [])
         if not step("compilar os APKs de teste", ["./gradlew", *flags, *(f":neural-sample:assemble{v.capitalize()}Minified" for v in variants), "--console=plain"], out / "build.log"):
@@ -238,13 +256,17 @@ def main():
     adb.shell("dumpsys battery reset", check=False)  # um estado simulado de bateria falsearia o consumo
     plugged = powered(adb.shell("dumpsys battery", check=False))
     jobs = [(v, n, 0) for n in range(a.rounds) for v in variants] + [(v, 0, a.sustain_seconds) for v in variants if a.sustain_seconds]
-    for variant, number, sustain in jobs:
-        folder = out / variant / ("carga" if sustain else f"r{number + 1}")
-        data, failure = collect(serial, variant, folder, sustain, number)
-        runs += [data] if data else []
-        failures += missed(data, folder) if data else []
-        failures += [failure] if failure else []
-    run = summarize(runs, failures, device, bool(emulator), git("rev-parse", "HEAD"))
+    with tempfile.TemporaryDirectory() as kept:
+        apks = freeze(variants, kept)
+        for variant, number, sustain in jobs:
+            folder = out / variant / ("carga" if sustain else f"r{number + 1}")
+            data, failure = collect(serial, variant, apks[variant], folder, sustain, number)
+            runs += [data] if data else []
+            failures += missed(data, folder) if data else []
+            failures += [failure] if failure else []
+            if reason := moved(commit, emulator):
+                raise SystemExit(f"Medição descartada: {reason}")
+    run = summarize(runs, failures, device, bool(emulator), commit)
     (out / "summary.json").write_text(json.dumps(run, ensure_ascii=False, indent=1) + "\n", "utf-8")
     for v in variants:
         subprocess.run([*adb.base, "uninstall", PACKAGE + ("" if v == "cpu" else f".{v}")], capture_output=True)

@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 85,
- "eventHash": "322bc9b9229fd1c5d3d0e81508980266232c785172ea16da628e24f2b4381fd8",
- "updatedAt": "2026-12-23T11:29:08Z",
+ "seq": 97,
+ "eventHash": "abf9e73a4fe5f69363340db5faa6aa04755a1ca06ae74d2ae461b7659c0cafa1",
+ "updatedAt": "2026-12-23T12:26:11Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -6389,14 +6389,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige medição em POCO físico; nenhum está conectado. Procedimento pronto: tools/homologation/neural_physical.py.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 92,
+   "updatedAt": "2026-12-23T12:26:07Z"
   },
   "NE-005.5": {
    "id": "NE-005.5",
@@ -6405,14 +6405,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige medição em POCO físico; nenhum está conectado. Procedimento pronto: tools/homologation/neural_physical.py.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 92,
+   "updatedAt": "2026-12-23T12:26:07Z"
   },
   "NE-006.4": {
    "id": "NE-006.4",
@@ -6421,14 +6421,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige medição em POCO físico; nenhum está conectado. Procedimento pronto: tools/homologation/neural_physical.py.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 92,
+   "updatedAt": "2026-12-23T12:26:07Z"
   },
   "NE-007.4": {
    "id": "NE-007.4",
@@ -6437,14 +6437,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige POCO com Snapdragon e a decisão do proprietário sobre a licença do runtime QNN. Procedimento pronto: tools/homologation/neural_physical.py --qnn <versão>.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 93,
+   "updatedAt": "2026-12-23T12:26:08Z"
   },
   "NE-008.3": {
    "id": "NE-008.3",
@@ -6453,14 +6453,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige POCO físico com MediaTek. Procedimento pronto: tools/homologation/neural_physical.py.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 94,
+   "updatedAt": "2026-12-23T12:26:08Z"
   },
   "NE-009.4": {
    "id": "NE-009.4",
@@ -6469,14 +6469,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige POCO físico de geração antiga. Procedimento pronto: tools/homologation/neural_physical.py.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 95,
+   "updatedAt": "2026-12-23T12:26:09Z"
   },
   "NE-016.4": {
    "id": "NE-016.4",
@@ -6485,14 +6485,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige medição em POCO físico; nenhum está conectado. Procedimento pronto: tools/homologation/neural_physical.py.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 92,
+   "updatedAt": "2026-12-23T12:26:07Z"
   },
   "NE-022.4": {
    "id": "NE-022.4",
@@ -6501,14 +6501,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
-   "commit": "3cd743f",
+   "result": "Exige medição em POCO físico, com ADB por Wi-Fi e fora da tomada para o consumo. Procedimento pronto: tools/homologation/neural_physical.py.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 96,
+   "updatedAt": "2026-12-23T12:26:10Z"
   },
   "NG-009": {
    "id": "NG-009",
@@ -6517,14 +6517,14 @@
    "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": "Exige um aparelho físico de cada família C, M, X e F",
-   "commit": "3cd743f",
+   "result": "Exige um aparelho físico de cada família C, M, X e F. Consolidação pronta: tools/homologation/neural_physical.py --families.",
+   "commit": "807f116",
    "evidence": [],
    "limitations": [],
    "implementedBy": [],
    "verifiedBy": null,
-   "seq": 66,
-   "updatedAt": "2026-12-23T10:41:50Z"
+   "seq": 97,
+   "updatedAt": "2026-12-23T12:26:11Z"
   },
   "NG-010": {
    "id": "NG-010",
@@ -7751,7 +7751,7 @@
    "suite": "neural-core-unit",
    "command": "./gradlew :neural-core:test",
    "environment": "host",
-   "passed": 137,
+   "passed": 142,
    "failed": 0,
    "skipped": 0,
    "cases": {
@@ -7771,7 +7771,7 @@
      "skipped": 0
     },
     "com.elonext.poco.neural.NeuralBenchmarkTest": {
-     "passed": 4,
+     "passed": 8,
      "failed": 0,
      "skipped": 0
     },
@@ -7791,7 +7791,7 @@
      "skipped": 0
     },
     "com.elonext.poco.neural.SchedulerTest": {
-     "passed": 9,
+     "passed": 10,
      "failed": 0,
      "skipped": 0
     },
@@ -7847,21 +7847,26 @@
     }
    },
    "source": "junit",
-   "evidence": "reports/neural/tests/core-unit.txt",
-   "commit": "e9d9195",
+   "evidence": "reports/neural/tests/core-unit-2.txt",
+   "commit": "807f116",
    "durationSeconds": null,
-   "at": "2026-12-23T10:33:16Z"
+   "at": "2026-12-23T12:25:54Z"
   },
   "neural-android-unit": {
    "suite": "neural-android-unit",
    "command": "./gradlew :neural:testDebugUnitTest",
    "environment": "host",
-   "passed": 23,
+   "passed": 26,
    "failed": 0,
    "skipped": 0,
    "cases": {
     "com.elonext.poco.neural.android.AuditCompiledBackendTest": {
      "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.android.BatteryEnergyTest": {
+     "passed": 3,
      "failed": 0,
      "skipped": 0
     },
@@ -7877,10 +7882,10 @@
     }
    },
    "source": "junit",
-   "evidence": "reports/neural/tests/android-unit.txt",
-   "commit": "3cd743f",
+   "evidence": "reports/neural/tests/android-unit-2.txt",
+   "commit": "807f116",
    "durationSeconds": null,
-   "at": "2026-12-23T10:41:40Z"
+   "at": "2026-12-23T12:25:55Z"
   },
   "neural-lint": {
    "suite": "neural-lint",
@@ -7891,10 +7896,10 @@
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": "reports/neural/tests/lint.txt",
-   "commit": "3cd743f",
+   "evidence": "reports/neural/tests/lint-2.txt",
+   "commit": "807f116",
    "durationSeconds": null,
-   "at": "2026-12-23T10:41:40Z"
+   "at": "2026-12-23T12:25:56Z"
   },
   "neural-native-arm": {
    "suite": "neural-native-arm",
@@ -7920,9 +7925,9 @@
    "cases": {},
    "source": "manual",
    "evidence": "reports/neural/vulnerabilities.json",
-   "commit": "e9d9195",
+   "commit": "807f116",
    "durationSeconds": null,
-   "at": "2026-12-23T10:33:18Z"
+   "at": "2026-12-23T12:25:57Z"
   },
   "neural-instrumented-api27": {
    "suite": "neural-instrumented-api27",
@@ -7993,6 +7998,34 @@
    "commit": "878556d",
    "durationSeconds": null,
    "at": "2026-12-23T11:13:50Z"
+  },
+  "neural-homologation-tools": {
+   "suite": "neural-homologation-tools",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 25,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/neural/tests/homologation.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:58Z"
+  },
+  "neural-rehearsal-api30": {
+   "suite": "neural-rehearsal-api30",
+   "command": "python3 tools/homologation/neural_physical.py --rehearsal --skip-build --rounds 1 --sustain-seconds 5 --variants cpu",
+   "environment": "emulator",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/neural/rehearsal/api30.json",
+   "commit": "321bb4e",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:59Z"
   }
  },
  "runs": [
@@ -8645,6 +8678,84 @@
    "commit": "878556d",
    "durationSeconds": null,
    "at": "2026-12-23T11:13:50Z"
+  },
+  {
+   "suite": "neural-core-unit",
+   "command": "./gradlew :neural-core:test",
+   "environment": "host",
+   "passed": 142,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/neural/tests/core-unit-2.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:54Z"
+  },
+  {
+   "suite": "neural-android-unit",
+   "command": "./gradlew :neural:testDebugUnitTest",
+   "environment": "host",
+   "passed": 26,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/neural/tests/android-unit-2.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:55Z"
+  },
+  {
+   "suite": "neural-lint",
+   "command": "./gradlew :neural:lintRelease",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/tests/lint-2.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:56Z"
+  },
+  {
+   "suite": "neural-supply-chain",
+   "command": "python3 tools/security/supply_chain.py --neural",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/vulnerabilities.json",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:57Z"
+  },
+  {
+   "suite": "neural-homologation-tools",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 25,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/tests/homologation.txt",
+   "commit": "807f116",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:58Z"
+  },
+  {
+   "suite": "neural-rehearsal-api30",
+   "command": "python3 tools/homologation/neural_physical.py --rehearsal --skip-build --rounds 1 --sustain-seconds 5 --variants cpu",
+   "environment": "emulator",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/rehearsal/api30.json",
+   "commit": "321bb4e",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:25:59Z"
   }
  ],
  "issues": {
@@ -8710,5 +8821,5 @@
   }
  ],
  "note": "Homologação física do pilar 01 e, depois, do pilar 02 em POCO das famílias C, M, X e F. Antes de medir o 02, o neural-sample precisa de medição de consumo, temperatura e variante para NPU",
- "checksum": "326b272ecaa90f99f99d1e7c3d781da70d787fcfda15e361f6354889d19d310f"
+ "checksum": "6e5bf8c0cc155e8d4bbbf948f288393dad71097a9051cc76943dfb00fd187633"
 }

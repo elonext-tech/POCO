@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 85, 2026-12-23T11:29:08Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 97, 2026-12-23T12:26:11Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `2cee604 Integra as medições do neural-sample no Android 8.1 e 11, extraídas sem root` |
-| Última atividade | 2026-12-23T11:29:08Z |
+| Commit na geração | `807f116 Corrige aviso de orçamento perdido durante a manutenção do agendador neural` |
+| Última atividade | 2026-12-23T12:26:11Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -133,8 +133,8 @@ Nenhuma.
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 89.5% (85/95 obrigatórios)
-- Homologação: 89.5% (85/95 obrigatórios)
+- Implementação: 88.4% (84/95 obrigatórios)
+- Homologação: 87.4% (83/95 obrigatórios)
 - Tarefas em andamento: nenhuma
 - Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01
 
@@ -148,7 +148,7 @@ Pendências por componente:
 - NE-009: BLOCKED 4
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
-- PG: BLOCKED NG-009, NG-010
+- PG: INVALIDADO NG-002; NOT_STARTED NG-007; BLOCKED NG-009, NG-010
 
 ## Testes (última execução registrada)
 
@@ -172,16 +172,18 @@ Pendências por componente:
 - sample-api36: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api37: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api36-atd: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
-- neural-core-unit: 137 ok, 0 falhas, 0 pulados (2026-12-23T10:33:16Z)
-- neural-android-unit: 23 ok, 0 falhas, 0 pulados (2026-12-23T10:41:40Z)
-- neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:41:40Z)
+- neural-core-unit: 142 ok, 0 falhas, 0 pulados (2026-12-23T12:25:54Z)
+- neural-android-unit: 26 ok, 0 falhas, 0 pulados (2026-12-23T12:25:55Z)
+- neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:56Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
-- neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:33:18Z)
+- neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:57Z)
 - neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:48Z)
 - neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:48Z)
 - neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:49Z)
 - neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
 - neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
+- neural-homologation-tools: 25 ok, 0 falhas, 0 pulados (2026-12-23T12:25:58Z)
+- neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:25:59Z)
 
 ## Evidências
 
@@ -214,9 +216,11 @@ Pendências por componente:
 - `reports/neural/instrumented/a36/homologation.txt` (testes neural-sample-r8)
 - `reports/neural/instrumented/a36/instrumentation.txt` (testes neural-instrumented-api36)
 - `reports/neural/native-arm.json` (testes neural-native-arm)
-- `reports/neural/tests/android-unit.txt` (testes neural-android-unit)
-- `reports/neural/tests/core-unit.txt` (testes neural-core-unit)
-- `reports/neural/tests/lint.txt` (testes neural-lint)
+- `reports/neural/rehearsal/api30.json` (testes neural-rehearsal-api30)
+- `reports/neural/tests/android-unit-2.txt` (testes neural-android-unit)
+- `reports/neural/tests/core-unit-2.txt` (testes neural-core-unit)
+- `reports/neural/tests/homologation.txt` (testes neural-homologation-tools)
+- `reports/neural/tests/lint-2.txt` (testes neural-lint)
 - `reports/neural/vulnerabilities.json` (testes neural-supply-chain)
 - `reports/reproducible.txt` (static)
 - `reports/reproducible.txt` (testes reproducible-build)

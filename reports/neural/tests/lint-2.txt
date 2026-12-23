@@ -1,0 +1,5 @@
+commit 807f116 erros 0
+minSdk 27; ./gradlew :neural:lintRelease, com as dependências do módulo; neural-sample nas variantes cpu, qualcomm e mediatek sem erros
+warning ChromeOsAbiSupport 2
+warning InlinedApi 6
+warning UseRequiresApi 4

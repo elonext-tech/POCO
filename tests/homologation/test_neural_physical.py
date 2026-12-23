@@ -1,8 +1,10 @@
 import copy
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/homologation"))
@@ -132,6 +134,25 @@ class NeuralPhysicalTest(unittest.TestCase):
         self.assertEqual(["F"], neural.families(done[:3])["missing"])
         emulated = [*done[:3], ("F", result(device=OLD, rehearsal=True))]
         self.assertEqual("FAIL", neural.families(emulated)["criteria"]["NG-009"])
+
+    def test_measurement_is_discarded_when_the_code_moves(self):
+        def git(head, dirty):
+            return mock.patch.object(neural, "git", side_effect=lambda *a: head if a[0] == "rev-parse" else dirty)
+        with git("a", ""):
+            self.assertIsNone(neural.moved("a", False))
+            self.assertIn("commit", neural.moved("b", False))
+            self.assertIn("commit", neural.moved("b", True))
+        with git("a", " M neural/x.kt"):
+            self.assertIn("código", neural.moved("a", False))
+
+    def test_installed_package_survives_a_rebuild(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as kept, mock.patch.object(neural, "ROOT", Path(root)):
+            built = Path(root, "neural-sample/build/outputs/apk/cpu/minified/neural-sample-cpu-minified.apk")
+            built.parent.mkdir(parents=True)
+            built.write_text("medido")
+            apks = neural.freeze(["cpu"], kept)
+            built.write_text("recompilado")
+            self.assertEqual("medido", apks["cpu"].read_text())
 
     def test_power_source_is_read_from_the_system(self):
         self.assertTrue(neural.powered("Current Battery Service state:\n  AC powered: false\n  USB powered: true\n"))
