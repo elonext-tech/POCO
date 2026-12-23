@@ -8,6 +8,7 @@ import com.elonext.poco.instant.contracts.Parameter
 import com.elonext.poco.instant.contracts.ParameterProblem
 import com.elonext.poco.instant.contracts.ParameterType
 import com.elonext.poco.instant.contracts.RiskLevel
+import com.elonext.poco.instant.language.LanguageNormalizer
 import com.elonext.poco.instant.language.NormalizedText
 import com.elonext.poco.instant.registry.CommandRegistry
 import com.elonext.poco.instant.registry.Fillers
@@ -61,11 +62,14 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
         val exact = search(from, to, false)
         val top = exact.firstOrNull()
         if (top != null && !top.unknownApp && top.problem == null) return exact
-        if (exactOnly || to - from > MAX_FUZZY_WORDS || !fix() || (from until to).any { sensitive(tokens[it].text) || fixes[it]?.let { fix -> graph.isGuarded(fix.word) } == true }) return exact
+        if (exactOnly || interjection(from, to) || to - from > MAX_FUZZY_WORDS || !fix() || (from until to).any { sensitive(tokens[it].text) || fixes[it]?.let { fix -> graph.isGuarded(fix.word) } == true }) return exact
         val close = search(from, to, true)
         val near = close.firstOrNull() ?: return exact
         return if (top == null || near.literals > top.literals && near.problem == null) close else exact
     }
+
+    /** "esqueci, ...", "tá quase, ...": uma palavra solta ao lado de outra oração não é corrigida para virar comando. */
+    private fun interjection(from: Int, to: Int): Boolean = to - from < tokens.size && (from until to).count { tokens[it].text !in Fillers.ALL } <= 1
 
     /** Palavra de comando protegido; "zap" também é nome de aplicativo e não conta. */
     fun sensitive(word: String): Boolean = graph.isGuarded(word) && find(word).none { it.exact }
@@ -136,7 +140,7 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
             ParameterType.TEXT -> {
                 if (at > 0 && tokens[at].text in OPEN_ENDS && edge.command.executor == ExecutorKind.APP) return
                 // Nome conhecido custa menos que texto livre: em "manda sms", "sms" é o meio e não a mensagem.
-                val price = if (edge.command.executor != ExecutorKind.MESSAGE) 4 else if (edge.known) 1 else 2
+                val price = if (edge.known && edge.command.executor == ExecutorKind.APP) 3 else if (edge.command.executor != ExecutorKind.MESSAGE) 4 else if (edge.known) 1 else 2
                 for (stop in at + 1..minOf(end, at + if (edge.known) MAX_KNOWN_WORDS else if (edge.command.executor == ExecutorKind.APP) MAX_APP_WORDS else MAX_TEXT_WORDS)) {
                     val value = textValue(edge, at, stop) ?: continue
                     go(Read(stop, value.value, value.problem), cost + (stop - at) * price, closed = edge.command.executor != ExecutorKind.APP)
@@ -159,6 +163,9 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
         val from = if (edge.spec.name == "to" && edge.command.executor == ExecutorKind.MESSAGE && first + 1 < to && tokens[first].text in Fillers.ARTICLES) first + 1 else first
         val executor = edge.command.executor
         val value = text.value(from, to)
+        if (executor == ExecutorKind.APP && (from until to).all { tokens[it].text in Fillers.ARTICLES }) return null
+        // "abre o zap, sobe a foto": nome de aplicativo não atravessa uma pausa.
+        if (executor == ExecutorKind.APP && (from + 1 until to).any { tokens[it].breakBefore } && find(value).none { it.exact }) return null
         if (edge.known && executor != ExecutorKind.DIAL && !(executor == ExecutorKind.MESSAGE && value in CHANNELS) && find(value).none { it.exact }) return null
         val checked = when (executor) {
             ExecutorKind.DIAL -> TextRules.phone(value) ?: return if (edge.known) null else Read(to, null, ParameterProblem.INVALID)
@@ -168,6 +175,7 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
                 "days_until", "days_between" -> TextRules.date(value) ?: return Read(to, null, ParameterProblem.INVALID)
                 else -> value
             }
+            ExecutorKind.LINK -> LanguageNormalizer.asSaid(text.raw(from, to)).ifEmpty { value }
             else -> value
         }
         return Read(to, Parameter.Text(checked, text.raw(from, to)))
@@ -221,7 +229,7 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
         const val MAX_FUZZY_WORDS = 14
         /** Meios de mensagem que não são aplicativos do dicionário. */
         val CHANNELS = setOf("sms", "torpedo", "email")
-        val NARRATIVE = setOf("ontem", "anteontem", "que", "eu", "ele", "ela", "eles", "porque", "outro", "outra", "aquele", "aquela", "e", "ou", "mas", "depois", "entao", "nao", "amanha", "daqui", "quando", "se")
+        val NARRATIVE = setOf("ontem", "anteontem", "que", "eu", "ele", "ela", "eles", "porque", "outro", "outra", "aquele", "aquela", "e", "ou", "mas", "depois", "entao", "nao", "amanha", "daqui", "quando", "se", "pois", "senao", "dele", "dela", "deles", "delas")
         val OPEN_ENDS = setOf("para", "e", "mais")
         val PAST = listOf("ou", "iu", "ava", "avam", "aram", "iram", "eram", "ando", "endo", "indo")
 
@@ -231,7 +239,7 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
             "porta", "parte", "parque", "perto", "certo", "prato", "preto", "tempo", "templo", "campo", "corpo", "morte", "sorte", "forte", "fonte", "ponte", "conde", "onde", "quando", "tudo", "nada", "cada", "casa", "coisa", "causa",
             "pausado", "passado", "volante", "valente", "volumoso", "lenda", "linda", "lanche", "canela", "janela", "panela", "camisa", "cama", "gente", "mente", "sente", "tente", "dente", "vento", "santo", "tanto", "canto",
             "dessa", "desse", "nessa", "nesse", "disso", "mudou", "muito", "minha", "nunca", "jamais", "nenhum", "tarde", "noite", "manha", "ontem", "homem", "mulher", "menino", "pessoa", "mundo", "brasil", "barata", "batata", "bateu", "beber", "comer", "correr", "saber", "poder",
-            "poesia", "poema", "historia", "receita", "resumo", "resume", "traduz", "traduza", "explica", "explique", "significa", "criou", "inventou", "descobriu", "quem", "qual", "como", "quanto", "porque", "serve", "sirva", "segue",
+            "esqueci", "quase", "poesia", "poema", "historia", "receita", "resumo", "resume", "traduz", "traduza", "explica", "explique", "significa", "criou", "inventou", "descobriu", "quem", "qual", "como", "quanto", "porque", "serve", "sirva", "segue",
             "sangue", "sala", "mala", "bala", "vaca", "saca", "maca", "praia", "chuva", "clima", "carro", "barro", "bairro", "terra", "serra", "guerra", "perna", "caverna", "taverna", "luva", "lula", "lado", "dado", "gado",
         )
     }

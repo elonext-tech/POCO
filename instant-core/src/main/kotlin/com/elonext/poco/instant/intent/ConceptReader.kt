@@ -23,7 +23,7 @@ internal class ConceptReader(private val registry: CommandRegistry, private val 
     private val byCommand = HashMap<String, MutableSet<String>>()
 
     init {
-        registry.commands.filter { it.risk == RiskLevel.SIMPLE && !registry.isExternal(it.id) }.forEach { command ->
+        registry.commands.filter { command -> command.risk == RiskLevel.SIMPLE && !registry.isExternal(command.id) && command.parameters.none { it.required } }.forEach { command ->
             val own = byCommand.getOrPut(command.id) { HashSet() }
             command.phrases.map { Phrase.parse(command.id, it) }.forEach { phrase ->
                 val fixed = phrase.filter { it is Part.Words || it is Part.Literal }

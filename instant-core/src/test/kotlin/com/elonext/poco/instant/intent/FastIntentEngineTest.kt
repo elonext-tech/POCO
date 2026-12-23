@@ -176,7 +176,7 @@ class FastIntentEngineTest {
         reativa as notificações => volume.unmute stream=NOTIFICATION
         qual a hora exata => util.time
         deixa a música mais baixa => volume.down
-        abre a câmera e tira uma foto => AMB panel.camera,panel.camera
+        abre a câmera e tira uma foto => panel.camera
         não gostei dessa música, passa => media.next
     """)
 
@@ -241,6 +241,84 @@ class FastIntentEngineTest {
         }
     }
 
+    @Test fun `oração que explica não muda o pedido`() {
+        check("""
+            abaixa o volume que minha avó tá rezando => volume.down
+            abaixa o som senão o vizinho reclama => volume.down
+            abre o waze que eu tô perdido => app.open app=waze
+            pausa aí porque eu vou atender => media.pause
+            bota um timer de 10 minutos que o arroz tá no fogo => timer.set duration=600s
+            acabou a força, liga a lanterna => light.on
+            tenho voo cedo, me acorda às 4 e meia => alarm.set time=4:30
+            tô perdido, que horas são? => util.time
+            aumenta aí que eu não tô escutando => context.more
+            liga a lanterna, não tô vendo nada => light.on
+            abre o outro, não esse aí => context.other
+            aumenta o volume, sobe o som => volume.up
+            abaixa o volume, sobe o som => AMB volume.down,volume.up
+            toca a música, dá o play => media.play
+        """)
+        check("""
+            abre o zap quando der => ?
+            abre o zap assim que eu chegar => ?
+            quando a aula acabar abre o zap => ?
+            meu pai disse: liga a lanterna => ?
+            ela mandou, abre o zap => ?
+            meu zap não abre => ?
+            minha vó não sabe ligar a lanterna => ?
+            abre o zap, sobe a foto => ?
+            não abre o zap que eu tô dirigindo => NEG app.open
+            não liga a lanterna, tá claro => NEG light.on
+            abre o zap, não abre o insta => AMB app.open,app.open
+            abre o zap que eu quero fazer um pix => AMB app.open,pay.transfer
+            o banco ligou, faz um pix de 50 => pay.transfer
+            esqueci, me fala o pin do cartão => system.password
+        """)
+        val numbered = engine.interpret("aumenta o volume que 30 é pouco") as Interpretation.Command
+        assertTrue("$numbered", numbered.confidence < 0.85f)
+    }
+
+    @Test fun `negação logo depois do verbo impede qualquer comando`() = check("""
+        instala não o tiktok => NEG link.store_search
+        instala, não, o tiktok => NEG link.store_search
+        procura não gols no youtube => NEG link.youtube_search
+        manda não mensagem pro João => NEG message.send
+        disca não 190 => NEG phone.dial
+        abre não o zap => NEG app.open
+        liga aí não a lanterna => NEG light.on
+    """)
+
+    @Test fun `repetição e som final trocado pela voz`() = check("""
+        pausa pausa => media.pause
+        liga a lanterna liga a lanterna => light.on
+        aumenta aumenta o som => volume.up
+        disca 9 9 1 1 2 2 => phone.dial number=991122
+        abre efe efe => app.open app=efe efe
+        aumenta o son => volume.up
+        toca musga => media.play
+        qui dia é hoje => util.date
+        quantos dia pro natau => util.days_until date=natal
+        procura padaria no gugou maps => link.maps_search query=padaria
+    """)
+
+    @Test fun `contas datas e telas ditas de outro jeito`() = check("""
+        soma 12 com 30 => util.calc expression=12 mais 30
+        divide 100 por 4 => util.calc expression=100 dividido por 4
+        tira 15 de 60 => util.calc expression=60 menos 15
+        em que data estamos => util.date
+        daqui até o natal são quantos dias => util.days_until date=natal
+        de 1 de março até 5 de abril são quantos dias => util.days_between from=1 de marco to=5 de abril
+        conta os dias entre 1 de maio e 9 de maio => util.days_between from=1 de maio to=9 de maio
+        me leva pro youtube => app.open app=youtube
+        me leva pra praia => link.maps_search query=praia
+        abre o wifi nas configurações => panel.wifi
+        diz pro João que horas são => util.time
+        o pix do João chegou => ?
+        marca um alarme pra amanhã => FALTA alarm.set time MISSING
+        monta um treino de perna => INFERENCE
+        procura Pão pra Hambúrguer no YouTube => link.youtube_search query=pao pra hamburguer
+    """)
+
     @Test fun `parar de fazer é negação`() = check("""
         para de aumentar o volume => NEG volume.up
         deixa de abrir o zap => NEG app.open
@@ -304,6 +382,7 @@ class FastIntentEngineTest {
         temporizador de 90 segundos => timer.set duration=90s
         temporizador => FALTA timer.set duration MISSING
         temporizador de 5 => FALTA timer.set duration INVALID
+        cria um alarme de treino => ?
         temporizador de 25 horas => FALTA timer.set duration OUT_OF_RANGE
         temporizador de zero minutos => FALTA timer.set duration OUT_OF_RANGE
         me acorda às sete => alarm.set time=7:00

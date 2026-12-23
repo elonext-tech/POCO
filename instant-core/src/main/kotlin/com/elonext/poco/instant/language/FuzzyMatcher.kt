@@ -81,7 +81,11 @@ public object FuzzyMatcher : Similarity {
             if (out.isEmpty() || out.last() != sound || sound in '0'..'9') out.append(sound)
         }
         // "vulumi", "abri": a vogal final átona soa como i ou u.
-        if (out.length > 2) when (out.last()) {
+        // "celula", "natau", "son": o r, o l e o n do fim mudam ou somem na fala.
+        if (word.length > 4 && out.length > 3 && out.last() == 'r') out.setLength(out.length - 1)
+        else if (out.length > 2 && out.last() == 'l') out.setCharAt(out.length - 1, 'u')
+        else if (out.length > 2 && out.last() == 'n') out.setCharAt(out.length - 1, 'm')
+        if (out.length > 1) when (out.last()) {
             'e' -> out.setCharAt(out.length - 1, 'i')
             'o' -> out.setCharAt(out.length - 1, 'u')
             's' -> if (out.length > 3) when (out[out.length - 2]) {

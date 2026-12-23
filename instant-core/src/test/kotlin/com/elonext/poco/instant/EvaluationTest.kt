@@ -98,8 +98,11 @@ class EvaluationTest {
     /** Também virou desenvolvimento: a primeira medição deu 91,78% (reports/instant/evaluation). */
     @Test fun `segundo conjunto`() = evaluate(file("evaluation-2.json"))
 
-    /** Inédito: escrito e revisado por outros agentes e congelado antes da medição. */
-    @Test fun `terceiro conjunto independente`() = evaluate(file("evaluation-3.json"))
+    /** Também virou desenvolvimento: a primeira medição deu 82,30%. */
+    @Test fun `terceiro conjunto`() = evaluate(file("evaluation-3.json"))
+
+    /** Inédito: escrito e revisado por agentes diferentes e congelado antes da medição. */
+    @Test fun `quarto conjunto independente`() = evaluate(file("evaluation-4.json"))
 
     @Test
     fun `aproximacao nunca chega a comando sensivel`() {

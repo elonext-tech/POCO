@@ -15,7 +15,7 @@ public object LanguageNormalizer {
         "blutufe" to "bluetooth", "blutuf" to "bluetooth", "blututi" to "bluetooth", "bluetuf" to "bluetooth", "uaifai" to "wifi", "waifai" to "wifi", "uifi" to "wifi", "ta" to "esta", "tah" to "esta",
         "amanhan" to "amanha", "numa" to "em", "pq" to "porque", "dps" to "depois", "agr" to "agora", "cam" to "camera", "tel" to "telefone",
         "foninho" to "telefone", "cel" to "celular", "celu" to "celular", "pfv" to "favor", "pfvr" to "favor", "pf" to "favor", "tampo" to "tempo", "maximu" to "maximo", "d" to "de",
-        "deis" to "dez", "mi" to "me", "i" to "e", "blutufi" to "bluetooth", "blututh" to "bluetooth", "manhan" to "manha", "simbora" to "bora", "vamo" to "vamos", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
+        "deis" to "dez", "veis" to "vezes", "musga" to "musica", "musgas" to "musicas", "gugou" to "google", "gugol" to "google", "gugle" to "google", "tava" to "estava", "mi" to "me", "i" to "e", "blutufi" to "bluetooth", "blututh" to "bluetooth", "manhan" to "manha", "simbora" to "bora", "vamo" to "vamos", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
     )
 
     /** Só depois de número: "5 min", "30s", "7h". */
@@ -27,7 +27,7 @@ public object LanguageNormalizer {
     /** Números, unidades e perguntas de mesmo som: "sinco", "por sento", "qe oras", "quilometrus". */
     private val HEARD: Map<String, String> by lazy {
         val words = SpokenNumbers.spoken + setOf(
-            "que", "hoje", "amanha", "quanto", "quantos", "quantas", "qual", "quais", "quem", "celular", "camera", "bateria", "hora", "horas", "minuto", "minutos", "segundo", "segundos", "vezes", "dividido", "por", "metro", "metros",
+            "que", "de", "som", "natal", "hoje", "amanha", "quanto", "quantos", "quantas", "qual", "quais", "quem", "celular", "camera", "bateria", "hora", "horas", "minuto", "minutos", "segundo", "segundos", "vezes", "dividido", "por", "metro", "metros",
             "quilometro", "quilometros", "centimetro", "centimetros", "grama", "gramas", "quilo", "quilos", "litro", "litros", "mililitros", "milha", "milhas", "celsius", "fahrenheit", "dias", "semana", "semanas", "meses",
             "segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo", "marco", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "janeiro", "fevereiro",
         )
@@ -35,7 +35,7 @@ public object LanguageNormalizer {
     }
 
     /** Palavras corretas com o mesmo som de uma das anteriores. */
-    private val HOMOPHONES = setOf("sem", "ora", "cede", "sede", "sesta", "cesta", "marca", "quinto", "quarto", "cinto", "sinto", "conta", "ce", "ke")
+    private val HOMOPHONES = setOf("sem", "cede", "sede", "sesta", "cesta", "marca", "quinto", "quarto", "cinto", "sinto", "conta", "ce", "ke")
 
     private fun heard(word: String): String? =
         if (word.length < 2 || word[0] in '0'..'9' || word in HOMOPHONES || word in SpokenNumbers.spoken) null else HEARD[FuzzyMatcher.phonetic(word)]
@@ -71,7 +71,7 @@ public object LanguageNormalizer {
     public fun normalize(text: String): NormalizedText {
         val lexed = ArrayList<Token>()
         if (!lex(text, lexed)) return NormalizedText(text, emptyList(), overlong = true)
-        var tokens = expand(text, lexed)
+        var tokens = agree(unstutter(expand(text, lexed)))
         tokens = trim(tokens)
         return NormalizedText(text, trim(SpokenNumbers.rewrite(tokens)))
     }
@@ -138,7 +138,7 @@ public object LanguageNormalizer {
                     val symbol = when (c) { '%' -> "%"; '×' -> "x"; '÷' -> "/"; '+', '-', '*', '/', '^', '(', ')' -> c.toString(); '−', '–' -> "-"; else -> null }
                     when {
                         symbol != null && (symbol == "%" || numeric(text, i)) -> { out += Token(symbol, i, i + 1, broken); broken = false }
-                        c == ',' || c == ';' || c == '.' || c == '!' || c == '?' || c == '\n' || c == '…' -> broken = out.isNotEmpty()
+                        c == ',' || c == ':' && text.getOrNull(i + 1) == ' ' || c == ';' || c == '.' || c == '!' || c == '?' || c == '\n' || c == '…' -> broken = out.isNotEmpty()
                     }
                 }
             }
@@ -189,6 +189,35 @@ public object LanguageNormalizer {
             i = j
         }
         return out.toString()
+    }
+
+    /** "cancela cancela", "abre o zap abre o zap": a voz repetiu. Números repetidos são informação e ficam. */
+    private fun unstutter(tokens: List<Token>): List<Token> {
+        val half = tokens.size / 2
+        if (half > 1 && tokens.size % 2 == 0 && (0 until half).all { tokens[it].text == tokens[it + half].text && !counts(tokens[it].text) }) return tokens.subList(0, half)
+        if ((1 until tokens.size).none { tokens[it].text == tokens[it - 1].text }) return tokens
+        val out = ArrayList<Token>(tokens.size)
+        for (token in tokens) {
+            val last = out.lastOrNull()
+            if (last != null && last.text == token.text && token.text.length > 1 && token.text != "efe" && !counts(token.text)) out[out.size - 1] = Token(last.text, last.start, token.end, last.breakBefore)
+            else out += token
+        }
+        return out
+    }
+
+    private fun counts(word: String) = word[0] !in 'a'..'z' || word in SpokenNumbers.spoken
+
+    /** "quantos dia faltam": o plural que a fala engole. */
+    private fun agree(tokens: List<Token>): List<Token> = tokens.mapIndexed { i, token ->
+        val quantity = i > 0 && (tokens[i - 1].text == "quantos" || tokens[i - 1].text == "quantas")
+        if (quantity && (token.text == "dia" || HEARD[FuzzyMatcher.phonetic(token.text + "s")] == token.text + "s")) Token(token.text + "s", token.start, token.end, token.breakBefore) else token
+    }
+
+    /** O texto como foi dito, só sem acento, maiúscula e pontuação: é o que se procura em outro aplicativo. */
+    internal fun asSaid(text: String): String {
+        val out = StringBuilder(text.length)
+        for (c in text) { val letter = letter(c); if (letter != NONE) { if (letter != IGNORED) out.append(letter) } else if (out.isNotEmpty() && out.last() != ' ') out.append(' ') }
+        return out.toString().trim()
     }
 
     private fun expand(original: String, tokens: List<Token>): List<Token> {
@@ -259,7 +288,7 @@ public object LanguageNormalizer {
     private fun invitation(tokens: List<Token>, from: Int, to: Int): Int? {
         val next = tokens.getOrNull(from + 1)?.takeIf { from + 1 < to }?.text ?: return null
         if (tokens[from].text in INVITING && next.length > 3 && next.last() == 'r') return 1
-        return ASKING.firstOrNull { startsAt(tokens, from, to, it) && from + it.size < to && tokens[from + it.size].text in QUESTIONS }?.size
+        return ASKING.firstOrNull { startsAt(tokens, from, to, it) && from + it.size < to && (tokens[from + it.size].text in QUESTIONS || tokens[from + it.size].text == "em" && from + it.size + 1 < to && tokens[from + it.size + 1].text in QUESTIONS) }?.size
     }
 
     private val ARTICLES = setOf("o", "a", "do", "da", "um", "uma")
