@@ -15,7 +15,7 @@ import com.elonext.poco.neural.NeuralPlatform
 import com.elonext.poco.neural.budget.BudgetControls
 import com.elonext.poco.neural.budget.NeuralProfile
 import com.elonext.poco.neural.hardware.NeuralHardware
-import com.elonext.poco.neural.models.LayeredModelRepository
+import com.elonext.poco.neural.store.LayeredModelRepository
 import com.elonext.poco.thermal.benchmark.ThermalBenchmark
 import com.elonext.poco.thermal.benchmark.ThermalBenchmarkReport
 import com.elonext.poco.thermal.contracts.ThermalRisk
@@ -64,7 +64,7 @@ class NeuralIntegrationTest {
 
     /** Custo do monitor neste computador. O número só é publicado com -Ppoco.thermal.report, sempre rotulado como de computador. */
     @Test
-    fun `custo do monitor e medido com relogio real`() = runBlocking {
+    fun `custo do monitor e medido com relogio real`(): Unit = runBlocking {
         val profile = ThermalProfile.of(NeuralProfile.F)
         ThermalController(Bench(), profile, EngineClock.System, Dispatchers.Default).use { thermal ->
             thermal.start()
@@ -78,8 +78,10 @@ class NeuralIntegrationTest {
             assertTrue(report.sustained.maxSimultaneous <= profile.limits(ThermalRisk.NORMAL).maxHeavy)
             assertTrue("limits() em ${report.monitor.limits.p95Ns} ns", report.monitor.limits.p95Ns < 1_000_000)
             System.getProperty("poco.thermal.report")?.let {
-                File(it).apply { mkdirs() }.resolve("host.json").writeText(Json { prettyPrint = true }.encodeToString(ThermalBenchmarkReport.serializer(), report) + "\n")
+                File(it).apply { mkdirs() }.resolve("host.json").writeText(PRETTY.encodeToString(ThermalBenchmarkReport.serializer(), report) + "\n")
             }
         }
     }
+
+    private companion object { val PRETTY = Json { prettyPrint = true } }
 }

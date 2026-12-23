@@ -13,10 +13,13 @@ public class AcceleratorGovernor(private val clock: EngineClock) {
     private var gpuUntilNs: Long? = null
     private var npuUntilNs: Long? = null
 
+    /** O nível tirou os aceleradores e a recuperação ainda não terminou. */
+    @Volatile internal var held: Boolean = false
+
     /** A CPU de referência é o último recurso e está sempre no resultado. */
     public fun allowed(proven: List<Backend>, limits: ThermalLimits): List<Backend> {
-        val gpu = limits.gpuAllowed && gpuSuspendedMs() == 0L
-        val npu = limits.npuAllowed && npuSuspendedMs() == 0L
+        val gpu = limits.gpuAllowed && !held && gpuSuspendedMs() == 0L
+        val npu = limits.npuAllowed && !held && npuSuspendedMs() == 0L
         val kept = proven.filter {
             when (it) {
                 Backend.GPU -> gpu
@@ -28,8 +31,8 @@ public class AcceleratorGovernor(private val clock: EngineClock) {
     }
 
     /** Suspende por [ms], até o máximo de 24 horas. Um pedido menor não encurta a suspensão em curso. */
-    public fun suspendGpu(ms: Long): Unit = synchronized(lock) { gpuUntilNs = extend(gpuUntilNs, ms) }
-    public fun suspendNpu(ms: Long): Unit = synchronized(lock) { npuUntilNs = extend(npuUntilNs, ms) }
+    internal fun suspendGpu(ms: Long): Unit = synchronized(lock) { gpuUntilNs = extend(gpuUntilNs, ms) }
+    internal fun suspendNpu(ms: Long): Unit = synchronized(lock) { npuUntilNs = extend(npuUntilNs, ms) }
 
     /** Tempo restante; 0 = não suspensa. */
     public fun gpuSuspendedMs(): Long = synchronized(lock) { remaining(gpuUntilNs) }

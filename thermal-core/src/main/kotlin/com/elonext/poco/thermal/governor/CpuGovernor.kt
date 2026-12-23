@@ -23,18 +23,22 @@ public class CpuGovernor(private val limits: () -> ThermalLimits) {
     public fun hints(platform: ThermalPlatform, threadIds: IntArray, targetNs: Long): HintSession? {
         if (threadIds.isEmpty() || targetNs <= 0) return null
         val session = attempt { platform.hints(threadIds.copyOf(), targetNs) } ?: return null
-        val safe = SafeSession(session)
-        if (limits().risk.severity >= ThermalRisk.MODERATE.severity) safe.preferEfficiency(true)
-        return safe
+        return SafeSession(session) { limits().risk.severity >= ThermalRisk.MODERATE.severity }
     }
 
     /** Dica é opcional: falha dela não pode derrubar o trabalho. Depois de fechada, a sessão ignora chamadas. */
-    private class SafeSession(private val session: HintSession) : HintSession {
+    private class SafeSession(private val session: HintSession, private val hot: () -> Boolean) : HintSession {
         private var closed = false
+        private var efficient = false
+
+        init { follow() }
+
+        /** Acompanha a mudança de nível a cada ciclo de trabalho informado. */
+        private fun follow() { hot().let { if (it != efficient) { efficient = it; attempt { session.preferEfficiency(it) } } } }
 
         @Synchronized override fun target(ns: Long) { if (!closed && ns > 0) attempt { session.target(ns) } }
-        @Synchronized override fun report(actualNs: Long) { if (!closed && actualNs > 0) attempt { session.report(actualNs) } }
-        @Synchronized override fun preferEfficiency(enabled: Boolean) { if (!closed) attempt { session.preferEfficiency(enabled) } }
+        @Synchronized override fun report(actualNs: Long) { if (!closed && actualNs > 0) { follow(); attempt { session.report(actualNs) } } }
+        @Synchronized override fun preferEfficiency(enabled: Boolean) { if (!closed) { efficient = enabled; attempt { session.preferEfficiency(enabled) } } }
         @Synchronized override fun close() {
             if (closed) return
             closed = true

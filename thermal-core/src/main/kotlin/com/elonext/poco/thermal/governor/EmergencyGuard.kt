@@ -26,9 +26,12 @@ public class EmergencyGuard(private val limits: () -> ThermalLimits) {
         return AutoCloseable { synchronized(lock) { tasks -= task } }
     }
 
-    public fun onLevel(level: ThermalRisk) {
+    public fun onLevel(level: ThermalRisk) { onLevel { level } }
+
+    /** O nível é lido sob a trava: um aviso atrasado encontra o nível atual, não o de quando foi disparado. */
+    internal fun onLevel(level: () -> ThermalRisk) {
         val targets = synchronized(lock) {
-            emergency = level.severity >= ThermalRisk.CRITICAL.severity
+            emergency = level().severity >= ThermalRisk.CRITICAL.severity
             if (!emergency) return
             tasks.filter { !it.cancelled }.onEach { it.cancelled = true }
         }

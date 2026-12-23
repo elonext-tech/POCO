@@ -20,7 +20,7 @@ import kotlinx.coroutines.launch
 
 /**
  * O mesmo hospedeiro do pilar 01, visto com os limites térmicos. A contagem continua única, no POCO Engine:
- * quem não usa este hospedeiro também é contado. Comandos rápidos (prioridade crítica, sem peso) passam direto.
+ * quem não usa este hospedeiro também é contado, mas pode encontrar as vagas ocupadas durante a sondagem, por microssegundos. Comandos rápidos (prioridade crítica, sem peso) passam direto.
  */
 public class ThermalHost internal constructor(
     private val host: NeuralEngineHost,
@@ -34,7 +34,12 @@ public class ThermalHost internal constructor(
 
     init { scope.launch { host.policy.collect { refresh() } } }
 
-    internal fun refresh() { synchronized(lock) { _policy.value = adjusted() } }
+    internal fun covers(other: NeuralEngineHost) = host === other || other === this
+
+    /** Sem trava, porque um coletor pode rodar aqui dentro: repete até publicar o que vale agora. */
+    internal fun refresh() {
+        do { val now = adjusted(); _policy.value = now } while (adjusted() != now)
+    }
 
     /** Mantém a ordem do pilar 01 e só tira o que o calor suspendeu. */
     override fun select(operation: Operation): Selection {
@@ -62,7 +67,7 @@ public class ThermalHost internal constructor(
             is Admission.Refused -> return admission
             is Admission.Granted -> admission
         }
-        if (withinHeat(request, base, limited)) granted else { granted.close(); Admission.Refused("Limite térmico de trabalho simultâneo") }
+        if (withinHeat(request, base, limited)) granted else { granted.close(); Admission.Refused("Vagas restantes reservadas a comandos rápidos ou suspensas por temperatura") }
     }
 
     /**

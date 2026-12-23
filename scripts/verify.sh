@@ -20,18 +20,21 @@ step catalogo-reproduzivel python3 tools/catalog/build_catalog.py --check
 step nucleo ./gradlew :core:test
 step neural-nucleo ./gradlew :neural-core:test
 step instant-nucleo ./gradlew :instant-core:test -Ppoco.instant.report=build/instant
+step thermal-nucleo ./gradlew :thermal-core:test -Ppoco.thermal.report=build/thermal
 step android ./gradlew :engine:testDebugUnitTest
 step neural-android ./gradlew :neural:testDebugUnitTest
 step instant-acuracia grep -Eq "transcrições: (98|99|100)\." reports/instant/evaluation/conjunto-9-primeira-medicao.txt
 step instant-android ./gradlew :instant:testDebugUnitTest
-step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :sample:lintRelease
-step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :sample:assembleMinified
+step thermal-android ./gradlew :thermal:testDebugUnitTest
+step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :thermal:lintRelease :sample:lintRelease
+step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :thermal:assembleRelease :sample:assembleMinified
 step elf-aar python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar
 step elf-apk python3 tools/native/check_elf.py sample/build/outputs/apk/minified/sample-minified.apk
 step nativo-arm bash tools/native/run_native_tests.sh "$OUT/native.json"
 step cadeia-suprimentos python3 tools/security/supply_chain.py
 step neural-cadeia-suprimentos python3 tools/security/supply_chain.py --neural
 step instant-cadeia-suprimentos python3 tools/security/supply_chain.py --instant
+step thermal-cadeia-suprimentos python3 tools/security/supply_chain.py --thermal
 step neural-benchmark python3 tools/report/neural_benchmark.py --check
 step instant-benchmark python3 tools/report/instant_benchmark.py --check
 step testes python3 tools/report/neural_tests.py --check

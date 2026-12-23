@@ -159,7 +159,24 @@ class ThermalControllerTest {
             assertNull(report.sustained.batteryCelsiusAfter)
             assertNull(report.sustained.headroomPeak)
             assertEquals(100L, report.sustained.peakMemoryKb)
-            assertNotNull(report.recoveryMs)
+            // Nunca aqueceu: não há recuperação a relatar.
+            assertNull(report.recoveryMs)
+        }
+    }
+
+    @Test
+    fun `recuperacao medida so depois de aquecer`() = runTest {
+        val platform = Bench()
+        controller(platform).use { thermal ->
+            thermal.start()
+            val time = object : EngineClock {
+                override fun wallMs() = testScheduler.currentTime
+                override fun monotonicNs() = testScheduler.currentTime * 1_000_000
+            }
+            platform.emit(ThermalState.SEVERE); platform.emit(ThermalState.NONE)
+            val measured = ThermalBenchmark(thermal, time, MeasurementEnvironment.HOST_JVM).recovery(3_600_000)
+            assertNotNull(measured)
+            assertTrue("$measured", measured!! >= 90_000)
         }
     }
 }

@@ -23,17 +23,19 @@ public class ThermalBudgetGovernor(
         val risk = if (informed != ThermalRisk.UNKNOWN && informed.severity > own.severity) informed else own
         val recovery = recovery()
         val limits = limits(risk, recovery)
+        val reason = if (recovery.active) "Temperatura: nível ${label(risk)}, recuperação em ${recovery.percent}%" else "Temperatura: nível ${label(risk)}"
+        // A política que veio do ThermalHost já traz estes percentuais; aplicá-los de novo cortaria duas vezes.
+        val applied = reason in policy.restrictions
         val concurrency = minOf(policy.maxConcurrency, limits.maxConcurrency)
         val adjusted = policy.copy(
-            memoryBudgetMb = percentOf(policy.memoryBudgetMb.toLong(), limits.memoryPercent).toInt(),
+            memoryBudgetMb = percentOf(policy.memoryBudgetMb.toLong(), if (applied) 100 else limits.memoryPercent).toInt(),
             maxConcurrency = concurrency,
             maxHeavyOperations = minOf(policy.maxHeavyOperations, limits.maxHeavy, concurrency),
-            operationTimeoutMs = percentOf(policy.operationTimeoutMs, limits.timeoutPercent),
+            operationTimeoutMs = percentOf(policy.operationTimeoutMs, if (applied) 100 else limits.timeoutPercent),
             backendPreference = accelerators.allowed(policy.backendPreference, limits),
             allowedPriorities = policy.allowedPriorities intersect limits.priorities,
         )
         if (adjusted == policy) return policy
-        val reason = if (recovery.active) "Temperatura: nível ${label(risk)}, recuperação em ${recovery.percent}%" else "Temperatura: nível ${label(risk)}"
         return adjusted.copy(restrictions = (policy.restrictions + reason).distinct())
     }
 
@@ -49,8 +51,8 @@ public class ThermalBudgetGovernor(
             maxConcurrency = concurrency,
             maxHeavy = minOf(scale(full.maxHeavy, floor.maxHeavy), concurrency),
             maxThreads = scale(full.maxThreads, floor.maxThreads),
-            gpuAllowed = full.gpuAllowed && accelerators.gpuSuspendedMs() == 0L,
-            npuAllowed = full.npuAllowed && accelerators.npuSuspendedMs() == 0L,
+            gpuAllowed = full.gpuAllowed && !accelerators.held && accelerators.gpuSuspendedMs() == 0L,
+            npuAllowed = full.npuAllowed && !accelerators.held && accelerators.npuSuspendedMs() == 0L,
         )
     }
 

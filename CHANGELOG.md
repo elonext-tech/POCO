@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## Pilar 04, Thermal Control: desenvolvimento antecipado (2026-12-23)
+
+- `thermal-core`: leitura confiável dos sinais, tendência, sete níveis de risco, máquina de estados com histerese, orçamento por perfil, recuperação gradual, coordenador de recursos, segundo plano, emergência, diagnóstico e medição.
+- `thermal`: estado, margem e limiares térmicos do Android, temperatura da bateria e sessão de dicas, cada API só na versão em que existe.
+- `ThermalHost`: os pilares 01, 02 e 03 com os limites térmicos, sem mudança no código deles e com vaga para comandos rápidos.
+- Correção: o controlador só consultava a margem prevista e não reconhecia o limiar severo já atingido. Os cenários independentes mostraram.
+- Correção: exceção inesperada de um serviço do fabricante derrubava o início.
+- O registro aceita os IDs de dois dígitos do pedido (TC-01).
+- Roteiro de homologação física: `tools/homologation/thermal_physical.py`.
+
 ## Pilar 03, Instant Response: desenvolvimento antecipado (2026-12-23)
 
 - Comandos simples em português executados no aparelho, sem modelo de linguagem e sem internet: `instant-core` (núcleo), `instant` (Android) e `instant-sample` (teste).

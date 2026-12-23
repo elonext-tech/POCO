@@ -73,17 +73,21 @@ class ThermalStateMachineTest {
         }
     }
 
-    @Test fun `perder o sensor nao relaxa na hora`() {
+    @Test fun `perder o sensor nunca relaxa um nivel alto`() {
         machine.update(CRITICAL)
-        assertEquals(CRITICAL, machine.update(UNKNOWN).level)
+        machine.update(NORMAL)
+        repeat(100) {
+            clock.seconds(30)
+            assertEquals(CRITICAL, machine.update(UNKNOWN).level)
+        }
+        assertEquals(null, machine.holdRemainingMs())
+        // A volta do sensor recomeça a espera inteira.
+        assertEquals(CRITICAL, machine.update(NORMAL).level)
         clock.seconds(30)
-        assertEquals(ELEVATED, machine.update(UNKNOWN).level)
-        clock.seconds(30)
-        assertEquals(UNKNOWN, machine.update(UNKNOWN).level)
-        // Há histórico: a volta do sensor também passa pela histerese.
-        assertEquals(UNKNOWN, machine.update(NORMAL).level)
-        clock.seconds(30)
-        assertEquals(ATTENTION, machine.update(NORMAL).level)
+        assertEquals(ELEVATED, machine.update(NORMAL).level)
+        // Em nível baixo, perder o sensor sobe para desconhecido na hora.
+        repeat(3) { clock.seconds(30); machine.update(NORMAL) }
+        assertEquals(NORMAL, machine.level)
         assertEquals(UNKNOWN, machine.update(UNKNOWN).level)
     }
 

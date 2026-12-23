@@ -5,6 +5,7 @@ import com.elonext.poco.core.contracts.EngineClock
 import com.elonext.poco.core.policy.WorkPriority
 import com.elonext.poco.thermal.HeavyOutcome
 import com.elonext.poco.thermal.ThermalController
+import com.elonext.poco.thermal.ThermalSnapshot
 import com.elonext.poco.thermal.contracts.ResourceRequest
 import com.elonext.poco.thermal.contracts.ThermalResource
 import com.elonext.poco.thermal.contracts.ThermalRisk
@@ -54,7 +55,7 @@ public data class ThermalBenchmarkReport(
     val sdk: Int,
     val monitor: MonitorCost,
     val sustained: SustainedRun,
-    /** Tempo até o orçamento cheio no nível normal; null quando não ocorreu no prazo. */
+    /** Tempo até o orçamento cheio no nível normal; null quando não houve aquecimento ou o prazo acabou antes. */
     val recoveryMs: Long?,
 )
 
@@ -122,14 +123,17 @@ public class ThermalBenchmark(
         )
     }
 
-    /** Tempo até o nível normal com orçamento cheio, por evento e sem consulta repetida. */
+    /** Tempo até o nível normal com orçamento cheio, por evento. null se já estava assim: sem aquecimento não há recuperação. */
     public suspend fun recovery(limitMs: Long): Long? {
+        if (full(controller.state.value)) return null
         val start = clock.monotonicNs()
         return withTimeoutOrNull(limitMs) {
-            controller.state.first { it.level == ThermalRisk.NORMAL && !it.recovery.active }
+            controller.state.first(::full)
             (clock.monotonicNs() - start) / 1_000_000
         }
     }
+
+    private fun full(state: ThermalSnapshot) = state.level == ThermalRisk.NORMAL && !state.recovery.active
 
     private inline fun timed(block: () -> Unit): Long { val start = clock.monotonicNs(); block(); return clock.monotonicNs() - start }
 

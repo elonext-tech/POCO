@@ -58,7 +58,9 @@ public class SensorReliability(
         }
         val state = fresh(status, if (statusLive) Long.MAX_VALUE else statusMaxAgeNs)?.state
         val margin = fresh(headroom, headroomMaxAgeNs)?.value
-        val ahead = fresh(forecast, headroomMaxAgeNs)?.value
+        // A previsão só é consultada no ritmo rápido; parar de pedi-la não é defeito do sensor.
+        val ahead = forecast.last?.takeIf { now - it.atNs <= headroomMaxAgeNs }?.value
+        if (ahead != null) forecast.issue?.let(issues::add)
         val heat = fresh(battery, batteryMaxAgeNs)
         val readings = TrustedReadings(state, margin, ahead, heat?.batteryCelsius, heat?.overheated)
         if (!readings.reliable) issues += SensorIssue.NO_READING

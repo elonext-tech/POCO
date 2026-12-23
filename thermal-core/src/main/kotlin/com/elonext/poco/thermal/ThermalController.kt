@@ -36,7 +36,6 @@ import com.elonext.poco.thermal.sensing.HeadroomGate
 import com.elonext.poco.thermal.sensing.RiskClassifier
 import com.elonext.poco.thermal.sensing.SensorReliability
 import com.elonext.poco.thermal.sensing.TrendEstimator
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -77,6 +76,8 @@ public data class ThermalSnapshot(
     val capabilities: ThermalCapabilities,
     val running: Boolean,
     val sampling: SamplingPlan,
+    /** Ordem da decisão; um retrato mais antigo nunca substitui um mais novo. */
+    val sequence: Long = 0,
 )
 
 public sealed interface HeavyOutcome<out T> {
@@ -109,6 +110,8 @@ public class ThermalController(
 
     @Volatile private var level = ThermalRisk.UNKNOWN
     @Volatile private var recovery = Recovery.DONE
+    /** Conta os avisos do ouvinte: uma consulta iniciada antes de um aviso não pode apagá-lo. */
+    private var statusEvents = 0L
     private var classifier = RiskClassifier()
     private var listener: AutoCloseable? = null
     private var timer: Job? = null
@@ -137,7 +140,8 @@ public class ThermalController(
     private val optimizer = InferenceOptimizer(::limits)
     public val diagnostics: ThermalDiagnostics = ThermalDiagnostics(config.historySize, clock, ::report)
 
-    private val _state = MutableStateFlow(snapshot(RiskAssessment(ThermalRisk.UNKNOWN, listOf(RiskReason.NO_RELIABLE_READING))))
+    private var latest = snapshot(RiskAssessment(ThermalRisk.UNKNOWN, listOf(RiskReason.NO_RELIABLE_READING)))
+    private val _state = MutableStateFlow(latest)
     public val state: StateFlow<ThermalSnapshot> = _state.asStateFlow()
 
     /** Limites vigentes, já com a recuperação gradual. Consultar não toca em sensor. */
@@ -151,14 +155,12 @@ public class ThermalController(
             check(!closed) { "Controlador encerrado" }
             if (running) return
             running = true
-            // Um risco alto de antes da parada continua valendo até a recuperação normal.
-            if (level.severity <= ThermalRisk.UNKNOWN.severity && !recovery.active) { machine.reset(); level = machine.level }
             ++generation
         }
         val thresholds = safely("limiares", emptyMap()) { platform.headroomThresholds() }
         synchronized(lock) { classifier = RiskClassifier(thresholds) }
         val handle = safely("ouvinte", null) {
-            platform.listen { state -> if (current(turn)) accept(ThermalSignal.Status(state, clock.monotonicNs())) }
+            platform.listen { state -> if (current(turn)) onStatus(state) }
         }
         val keep = synchronized(lock) { (running && turn == generation).also { if (it) listener = handle } }
         if (!keep) { release(handle); return }
@@ -166,14 +168,14 @@ public class ThermalController(
         evaluate(sample = true)
     }
 
-    /** Remove o ouvinte e as esperas. As leituras deixam de valer, e o nível não relaxa. */
+    /** Remove o ouvinte e as esperas. As leituras deixam de valer: o nível vira desconhecido ou, se era mais alto, fica como estava. */
     public fun stop() {
         val handle = synchronized(lock) {
             if (!running) return
             running = false
             generation++
             timer?.cancel(); timer = null
-            reliability.reset(); estimator.reset()
+            reliability.reset(); estimator.reset(); machine.pause()
             listener.also { listener = null }
         }
         release(handle)
@@ -181,8 +183,9 @@ public class ThermalController(
     }
 
     override fun close() {
+        synchronized(lock) { if (closed) return; closed = true }
         stop()
-        synchronized(lock) { if (closed) return; closed = true; hosts.clear() }
+        synchronized(lock) { generation++; timer?.cancel(); timer = null; hosts.clear() }
         background.close()
         scope.cancel()
     }
@@ -194,7 +197,7 @@ public class ThermalController(
     public fun begin(activity: ThermalActivity): AutoCloseable {
         val key = Any()
         synchronized(lock) { active[key] = activity }
-        if (activity != ThermalActivity.IDLE && synchronized(lock) { running }) { if (listenerMissing()) readStatus(); evaluate(sample = true) }
+        if (activity != ThermalActivity.IDLE && synchronized(lock) { running }) { if (statusMissing()) readStatus(); evaluate(sample = true) }
         return AutoCloseable { if (synchronized(lock) { active.remove(key) } != null) evaluate(sample = false) }
     }
 
@@ -203,9 +206,13 @@ public class ThermalController(
 
     public fun suspendNpu(ms: Long) { accelerators.suspendNpu(ms); evaluate(sample = false); notifyHosts() }
 
-    /** Hospedeiro para os pilares 02, 03 e 17, com a admissão do POCO Engine e os limites térmicos juntos. */
-    public fun guard(host: NeuralEngineHost): ThermalHost = ThermalHost(host, this, scope).also { created ->
-        synchronized(lock) { check(!closed) { "Controlador encerrado" }; hosts += created }
+    /**
+     * Hospedeiro para os pilares 02, 03 e 17, com a admissão do POCO Engine e os limites térmicos juntos. Um por engine:
+     * pedir de novo devolve o mesmo. Depois de [close], a política dele deixa de ser atualizada; volte a usar o engine.
+     */
+    public fun guard(host: NeuralEngineHost): ThermalHost = synchronized(lock) {
+        check(!closed) { "Controlador encerrado" }
+        hosts.firstOrNull { it.covers(host) } ?: ThermalHost(host, this, scope).also { hosts += it }
     }
 
     /**
@@ -215,8 +222,9 @@ public class ThermalController(
     public suspend fun <T> heavy(request: ResourceRequest, waitMs: Long, block: suspend () -> T): HeavyOutcome<T> = supervisorScope {
         class Box(val value: T)
         val interrupted = AtomicBoolean()
+        val started = AtomicBoolean()
         val work = async(start = CoroutineStart.LAZY) {
-            resources.use(request, waitMs) { begin(ThermalActivity.HEAVY).use { Box(block()) } }
+            resources.use(request, waitMs) { started.set(true); begin(ThermalActivity.HEAVY).use { Box(block()) } }
         }
         val registration = emergency.register(request.id) { interrupted.set(true); work.cancel() }
         if (registration == null) {
@@ -225,18 +233,25 @@ public class ThermalController(
         }
         try {
             work.await()?.let { HeavyOutcome.Done(it.value) } ?: HeavyOutcome.Refused("Recurso ocupado")
-        } catch (e: CancellationException) {
+        } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
-            if (interrupted.get()) HeavyOutcome.Interrupted(level) else throw e
+            // Um bloco pode responder ao cancelamento com outro erro; a causa continua sendo a proteção.
+            when {
+                !interrupted.get() -> throw e
+                started.get() -> HeavyOutcome.Interrupted(level)
+                else -> HeavyOutcome.Refused("Trabalho pesado suspenso no nível $level")
+            }
         } finally {
             withContext(NonCancellable) { work.cancel(); work.join() }
             registration.close()
         }
     }
 
-    internal fun accept(signal: ThermalSignal) {
-        val accepted = synchronized(lock) { reliability.accept(signal).also { if (it) estimator.add(signal) } }
-        if (accepted) evaluate(sample = false)
+    /** Reavalia mesmo quando o sinal é recusado: "desconhecido" apaga o estado anterior e precisa valer na hora. */
+    private fun onStatus(state: ThermalState) {
+        val signal = ThermalSignal.Status(state, clock.monotonicNs())
+        synchronized(lock) { statusEvents++; if (reliability.accept(signal)) estimator.add(signal) }
+        evaluate(sample = false)
     }
 
     private fun notifyHosts() = synchronized(lock) { hosts.toList() }.forEach { it.refresh() }
@@ -245,7 +260,7 @@ public class ThermalController(
 
     /** O contrato proíbe exceção, mas um serviço de fabricante pode surpreender: vira ausência de leitura registrada. */
     private inline fun <T> safely(source: String, absent: T, call: () -> T): T = try {
-        call()
+        call().also { synchronized(lock) { failures -= source } }
     } catch (_: RuntimeException) {
         synchronized(lock) { failures += source }
         absent
@@ -254,8 +269,9 @@ public class ThermalController(
     private fun release(handle: AutoCloseable?) { safely("ouvinte", Unit) { handle?.close() } }
 
     private fun readStatus() {
+        val (events, startedNs) = synchronized(lock) { statusEvents to clock.monotonicNs() }
         val state = safely("estado", ThermalState.UNKNOWN) { platform.status() }
-        synchronized(lock) { if (state != ThermalState.UNKNOWN && running) reliability.accept(ThermalSignal.Status(state, clock.monotonicNs())) }
+        synchronized(lock) { if (running && events == statusEvents) reliability.accept(ThermalSignal.Status(state, startedNs)) }
     }
 
     private fun readSensors() {
@@ -281,60 +297,76 @@ public class ThermalController(
         if (sample) readSensors()
         val found = safely("capacidades", ThermalCapabilities(0)) { platform.capabilities() }
         val changed: Boolean
-        val now: ThermalRisk
+        val after: ThermalSnapshot
         val watching: List<ThermalHost>
         synchronized(lock) {
             capabilities = if (failures.isEmpty()) found else found.copy(limitations = found.limitations + failures.map { "Falha ao consultar $it" })
             readings = reliability.readings(statusLive = running && listener != null)
             trend = estimator.trend(clock.monotonicNs())
             val assessment = classifier.classify(readings, trend)
-            val step = machine.update(assessment.risk)
-            cooldown.onStep(step)
+            val before = level
+            if (running) cooldown.onStep(machine.update(assessment.risk))
+            val decided = machine.level
+            // Parado, um nível baixo não tem quem o confirme.
+            val next = if (running || decided.severity >= ThermalRisk.UNKNOWN.severity) decided else ThermalRisk.UNKNOWN
             // Nesta ordem: quem consultar no meio de uma descida vê o orçamento já reduzido, nunca o cheio.
             recovery = cooldown.recovery()
-            level = step.level
+            accelerators.held = next.severity >= ThermalRisk.ELEVATED.severity || accelerators.held && recovery.active
+            level = next
             sampling = if (running) AdaptiveSampler.plan(activity(), level, trend, capabilities) else SamplingPlan.NONE
-            val before = _state.value
-            val after = snapshot(assessment)
-            _state.value = after
-            changed = step.changed || before.limits != after.limits
-            now = level
-            if (step.changed) diagnostics.record(step.previous, step.level, assessment.reasons)
+            // Sem mudança de conteúdo, o retrato é o mesmo e ninguém é acordado.
+            after = snapshot(assessment, latest.sequence).let { if (it == latest) latest else it.copy(sequence = latest.sequence + 1) }
+            changed = before != next || latest.limits != after.limits
+            latest = after
+            if (before != next) diagnostics.record(before, next, assessment.reasons)
             schedule()
             watching = if (changed) hosts.toList() else emptyList()
         }
+        publish(after)
         if (changed) {
-            emergency.onLevel(now)
+            emergency.onLevel { level }
             resources.limitsChanged()
             background.limitsChanged()
             watching.forEach { it.refresh() }
         }
     }
 
+    /** Fora da trava: um coletor imediato roda aqui dentro e pode chamar o controlador. */
+    private fun publish(after: ThermalSnapshot) {
+        while (true) {
+            val shown = _state.value
+            if (shown.sequence >= after.sequence || _state.compareAndSet(shown, after)) return
+        }
+    }
+
     /** Uma única espera, refeita a cada decisão; sem nada pendente, nenhuma. */
     private fun schedule() {
         timer?.cancel(); timer = null
-        if (!running) return
-        val waits = listOfNotNull(
+        if (closed) return
+        // A suspensão pedida tem prazo e se desfaz mesmo com o controlador parado; o resto só interessa em execução.
+        val suspended = listOf(accelerators.gpuSuspendedMs(), accelerators.npuSuspendedMs()).filter { it > 0 }
+        val waits = suspended + if (!running) emptyList() else listOfNotNull(
             sampling.headroomMs?.coerceAtLeast(gate.remainingMs()), sampling.batteryMs, machine.holdRemainingMs(),
-            recovery.takeIf { it.active }?.remainingMs, accelerators.gpuSuspendedMs().takeIf { it > 0 }, accelerators.npuSuspendedMs().takeIf { it > 0 },
+            // Em nível elevado ou pior a recuperação está parada; não há etapa a esperar.
+            recovery.takeIf { it.active && level.severity < ThermalRisk.ELEVATED.severity }?.remainingMs,
             // Sem ouvinte, o estado precisa ser consultado enquanto há trabalho ou calor; em repouso, não.
             // Sem ouvinte, a última leitura vence mesmo que nada mais aconteça: confere uma vez, sem consultar sensor.
             READING_LIFE_MS.takeIf { listener == null && readings.reliable },
-            STATUS_POLL_MS.takeIf { listener == null && capabilities.status != Support.UNSUPPORTED && (activity() != ThermalActivity.IDLE || level.severity > 0 && readings.status != null) },
+            STATUS_POLL_MS.takeIf { (listener == null || readings.status == null) && capabilities.status != Support.UNSUPPORTED && (activity() != ThermalActivity.IDLE || level.severity > 0 && readings.status != null) },
         )
         val wait = (waits.minOrNull() ?: return).coerceAtLeast(MIN_WAIT_MS)
         val turn = generation
+        val observing = running
         val probing = sampling != SamplingPlan.NONE
-        timer = scope.launch { delay(wait); if (current(turn)) { if (listenerMissing()) readStatus(); evaluate(sample = probing); notifyHosts() } }
+        timer = scope.launch { delay(wait); if (synchronized(lock) { !closed && turn == generation }) { if (observing && statusMissing()) readStatus(); evaluate(sample = observing && probing); notifyHosts() } }
     }
 
-    private fun listenerMissing() = synchronized(lock) { listener == null }
+    private fun statusMissing() = synchronized(lock) { listener == null || readings.status == null }
 
     private fun activity() = active.values.maxOrNull() ?: ThermalActivity.IDLE
 
-    private fun snapshot(assessment: RiskAssessment) =
-        ThermalSnapshot(level, assessment, readings, trend, recovery, limits(), capabilities, running, sampling)
+    private fun snapshot(assessment: RiskAssessment, sequence: Long = 0) =
+        ThermalSnapshot(level, assessment, readings, trend, recovery, limits(), capabilities, running, sampling, sequence)
 
     private fun report() = _state.value to background.pending()
 

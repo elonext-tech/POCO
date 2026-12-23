@@ -27,6 +27,8 @@ public class ThermalStateMachine(private val clock: EngineClock, private val hol
                 current = risk
                 started = risk != ThermalRisk.UNKNOWN
             }
+            // Perder a leitura não é esfriar: o nível alto fica até um sensor confiável mostrar melhora.
+            risk == ThermalRisk.UNKNOWN && current.severity > risk.severity -> lowerSinceNs = null
             risk.severity >= current.severity -> {
                 current = risk
                 lowerSinceNs = null
@@ -48,6 +50,9 @@ public class ThermalStateMachine(private val clock: EngineClock, private val hol
     public fun holdRemainingMs(): Long? = synchronized(lock) {
         lowerSinceNs?.let { ceilMs(holdNs - (clock.monotonicNs() - it).coerceAtLeast(0)) }
     }
+
+    /** Sem observação, o tempo não conta como estabilidade; o nível e o histórico ficam. */
+    public fun pause(): Unit = synchronized(lock) { lowerSinceNs = null }
 
     public fun reset(): Unit = synchronized(lock) {
         current = ThermalRisk.UNKNOWN

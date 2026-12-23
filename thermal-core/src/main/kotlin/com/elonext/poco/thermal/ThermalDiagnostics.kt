@@ -21,6 +21,7 @@ public data class ThermalReport(
     val level: ThermalRisk,
     val reasons: List<RiskReason>,
     val issues: Set<SensorIssue>,
+    /** Último motor escolhido pelo [ThermalHost] ou informado pelo aplicativo. */
     val backend: Backend?,
     val limits: ThermalLimits,
     /** Só a quantidade: o nome dado por quem pediu pode conter texto da pessoa. */
@@ -28,6 +29,8 @@ public data class ThermalReport(
     val recovery: Recovery,
     val trend: ThermalTrend,
     val headroom: Float?,
+    /** Margem prevista para daqui a alguns segundos. */
+    val headroomForecast: Float?,
     val batteryCelsius: Double?,
     val capabilities: ThermalCapabilities,
     val history: List<ThermalEvent>,
@@ -47,7 +50,7 @@ public class ThermalDiagnostics internal constructor(
         events += ThermalEvent(clock.wallMs(), from, to, reasons)
     }
 
-    /** Informe aqui o motor que atendeu à última inferência. */
+    /** Informe aqui o motor que atendeu de fato, quando ele for diferente do escolhido. */
     public fun backend(used: Backend) { backend = used }
 
     public fun history(): List<ThermalEvent> = synchronized(events) { events.toList() }
@@ -57,7 +60,7 @@ public class ThermalDiagnostics internal constructor(
         val (state, deferred) = current()
         return ThermalReport(
             state.level, state.assessment.reasons, state.readings.issues, backend, state.limits, deferred.size, state.recovery, state.trend,
-            state.readings.forecast ?: state.readings.headroom, state.readings.batteryCelsius, state.capabilities, history(),
+            state.readings.headroom, state.readings.forecast, state.readings.batteryCelsius, state.capabilities, history(),
         )
     }
 

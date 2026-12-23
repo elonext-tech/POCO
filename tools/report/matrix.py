@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera a matriz de componentes dos pilares 02 e 03 a partir do registro: python3 tools/report/matrix.py [--check]"""
+"""Gera a matriz de componentes dos pilares 02 a 04 a partir do registro: python3 tools/report/matrix.py [--check]"""
 import json
 import sys
 from pathlib import Path
@@ -14,7 +14,7 @@ STATES = {"NOT_STARTED": "Não iniciado", "IN_PROGRESS": "Em implementação", "
           "VERIFIED": "Validado", "BLOCKED": "Bloqueado", "FAILED": "Bloqueado"}
 
 
-OUTPUT = {"02": "docs/neural/MATRIX.md", "03": "docs/instant/MATRIX.md"}
+OUTPUT = {"02": "docs/neural/MATRIX.md", "03": "docs/instant/MATRIX.md", "04": "docs/thermal/MATRIX.md"}
 
 
 def main() -> int:

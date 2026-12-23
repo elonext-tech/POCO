@@ -1,4 +1,4 @@
-"""Gera docs/neural/TESTS.md e docs/instant/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
+"""Gera docs/{neural,instant,thermal}/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
 import json, sys
 from pathlib import Path
 
@@ -16,9 +16,15 @@ INSTANT = ("Instant Response", "instant-", "docs/instant/TESTS.md", [], [
     "python3 tools/homologation/instant_physical.py --rehearsal   # emulador ligado", "```", "",
     "Os conjuntos de avaliação de linguagem ficam em `tests/instant/` e foram escritos por quem não viu a implementação.", ""])
 
+THERMAL = ("Thermal Control", "thermal-", "docs/thermal/TESTS.md", [], [
+    "```bash", "./gradlew :thermal-core:test :thermal:testDebugUnitTest :thermal:lintRelease -Ppoco.thermal.report=build/thermal",
+    "./gradlew :thermal:connectedDebugAndroidTest -Ppoco.emulator=true   # emulador ligado",
+    "python3 tools/homologation/thermal_physical.py --rehearsal --seconds 30", "```", "",
+    "Os vinte cenários obrigatórios ficam em `thermal-core/src/test/.../thermal/scenario/` e foram escritos sem acesso à implementação.", ""])
+
 
 def main() -> int:
-    return max([write(*pillar) for pillar in (NEURAL, INSTANT)])
+    return max([write(*pillar) for pillar in (NEURAL, INSTANT, THERMAL)])
 
 
 def write(title, prefix, output, notes, repeat) -> int:
