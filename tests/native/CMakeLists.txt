@@ -23,6 +23,14 @@ else()
     target_link_options(poco_vulkan_host PRIVATE -fsanitize=address,undefined)
     target_link_libraries(poco_vulkan_host PRIVATE ${CMAKE_DL_LIBS})
 
+    # Driver Vulkan simulado: injeta uma falha em cada etapa e conta objetos vivos.
+    add_library(mock_vulkan SHARED mock_vulkan.cpp)
+    set_target_properties(mock_vulkan PROPERTIES OUTPUT_NAME vulkan
+      LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/mock)
+    target_include_directories(mock_vulkan SYSTEM PRIVATE ${POCO_NDK_HEADERS})
+    target_compile_features(mock_vulkan PRIVATE cxx_std_20)
+    add_dependencies(poco_vulkan_host mock_vulkan)
+
     add_library(neuralnetworks SHARED mock_nnapi.cpp)
     target_include_directories(neuralnetworks SYSTEM PRIVATE ${POCO_NDK_HEADERS})
     add_executable(poco_neural_host neural_host.cpp ${POCO_CORE_DIR}/probe/neural_probe.cpp

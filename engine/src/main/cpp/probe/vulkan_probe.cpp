@@ -4,6 +4,8 @@
 #include <string.h>
 #include <vulkan/vulkan_core.h>
 
+#include <atomic>
+
 #include "probe/probes.h"
 
 namespace poco {
@@ -34,6 +36,10 @@ const char* const kRelevantExtensions[] = {
   X(EndCommandBuffer) X(CmdFillBuffer) X(CmdPipelineBarrier) X(QueueSubmit) X(CreateFence) \
   X(DestroyFence) X(WaitForFences)
 
+// Depois de um travamento os recursos ficam com o driver. Repetir o teste só acumularia mais deles,
+// então a sonda não volta a ser executada neste processo.
+std::atomic<bool> gHung{false};
+
 struct Vulkan {
   void* lib = nullptr;
   PFN_vkGetInstanceProcAddr getInstanceProcAddr = nullptr;
@@ -56,7 +62,10 @@ struct Vulkan {
   // Após timeout a GPU ainda pode usar os recursos: destruí-los é inválido e
   // vkDeviceWaitIdle poderia bloquear para sempre. Nesse caso ficam abandonados.
   ~Vulkan() {
-    if (abandoned) return;
+    if (abandoned) {
+      gHung.store(true);
+      return;
+    }
     if (device) {
       if (fence) DestroyFence(device, fence, nullptr);
       if (pool) DestroyCommandPool(device, pool, nullptr);
@@ -287,6 +296,7 @@ Outcome probe(bool run, Text& body) {
   if (enumerateVersion && enumerateVersion(&version) != VK_SUCCESS) version = VK_API_VERSION_1_0;
   kvVersion(body, "version", version);
   if (!run) return {"AVAILABLE", "loader_ok"};
+  if (gHung.load()) return {"DRIVER_FAILURE", "previous_timeout_not_repeated"};
 
   VkApplicationInfo app{};
   app.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;

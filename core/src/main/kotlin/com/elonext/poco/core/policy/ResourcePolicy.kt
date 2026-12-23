@@ -1,6 +1,6 @@
 package com.elonext.poco.core.policy
 
-import com.elonext.poco.core.contracts.HardwareProfile
+import com.elonext.poco.core.capabilities.CapabilitySnapshot
 import com.elonext.poco.core.contracts.MemoryPressure
 import com.elonext.poco.core.contracts.SystemState
 import com.elonext.poco.core.contracts.ThermalState
@@ -70,15 +70,15 @@ public object ResourcePolicyEngine {
         PerformanceProfile.ULTRA to Limits(20, 3072, 8, 3, 30_000),
     )
 
-    public fun derive(decision: AdaptiveDecision, hw: HardwareProfile, state: SystemState): ResourcePolicy {
-        val physicalMb = hw.memory.physicalBytes.value?.div(MB)
-        val availableMb = (state.availableMemoryBytes ?: hw.memory.availableBytes.value)?.div(MB)
-        val cores = hw.cpu.coresOnline.value ?: hw.cpu.coresConfigured.value
+    public fun derive(decision: AdaptiveDecision, caps: CapabilitySnapshot, state: SystemState): ResourcePolicy {
+        val physicalMb = caps.amount("memory.physical")?.div(MB)
+        val availableMb = (state.availableMemoryBytes ?: caps.amount("memory.available"))?.div(MB)
+        val cores = (caps.amount("cpu.cores-online") ?: caps.amount("cpu.cores-configured"))?.toInt()
         if (physicalMb == null || availableMb == null || cores == null) {
             return conservative(state)
         }
         val limits = table.getValue(decision.profile)
-        val thresholdMb = (hw.memory.lowThresholdBytes.value ?: 0) / MB
+        val thresholdMb = (caps.amount("memory.low-threshold") ?: 0) / MB
         // Nunca reserva mais do que metade do que sobra acima do limite de pouca memória do Android.
         val headroom = ((availableMb - thresholdMb) / 2).coerceAtLeast(0)
         val budget = minOf(physicalMb * limits.memoryPercent / 100, headroom, limits.memoryCapMb.toLong()).coerceAtLeast(16).toInt()

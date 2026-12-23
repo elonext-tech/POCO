@@ -51,6 +51,7 @@ import com.elonext.poco.core.contracts.SystemState
 import com.elonext.poco.core.contracts.SystemStateProvider
 import com.elonext.poco.core.device.DeviceDetector
 import com.elonext.poco.core.device.SocDetector
+import com.elonext.poco.core.fallback.CircuitBreaker
 import com.elonext.poco.core.fallback.Degradation
 import com.elonext.poco.core.fallback.SafeRunner
 import com.elonext.poco.core.policy.AdaptiveConfigurator
@@ -68,6 +69,7 @@ import com.elonext.poco.core.profiling.CpuAnalyzer
 import com.elonext.poco.core.profiling.GpuAnalyzer
 import com.elonext.poco.core.profiling.MemoryAnalyzer
 import com.elonext.poco.core.profiling.StorageAnalyzer
+import com.elonext.poco.core.runtime.Backend
 import com.elonext.poco.core.runtime.BasicCpuRuntime
 import com.elonext.poco.core.runtime.Execution
 import com.elonext.poco.core.runtime.Operation
@@ -177,7 +179,11 @@ public class PocoEngine(
         val update = log.optional("catalog-update", ErrorCode.CATALOG_CORRUPTED, catalogTimeoutMs, "catálogo embutido") { StoredUpdate(store.load()) }?.update ?: return null
         val result = verifier.verify(update, embedded)
         // Versão igual ou anterior à embutida é normal depois de atualizar o aplicativo.
-        result.errorOrNull()?.takeIf { it.cause != CatalogUpdateVerifier.NOT_NEWER }?.let { log.degrade("catalog-update", it, "catálogo embutido") }
+        result.errorOrNull()?.takeIf { it.cause != CatalogUpdateVerifier.NOT_NEWER }?.let {
+            log.degrade("catalog-update", it, "catálogo embutido")
+            // Inválida hoje, inválida sempre: guardá-la só repetiria a falha a cada abertura.
+            runner.run(ErrorCode.CATALOG_CORRUPTED, stepTimeoutMs) { store.clear() }
+        }
         return result.valueOrNull()
     }
 
@@ -234,14 +240,15 @@ public class PocoEngine(
     }
 
     private fun reconfigure(base: EngineSnapshot, state: SystemState): EngineSnapshot {
-        val decision = configurator.evaluate(base.hardware, state, preference)
-        return base.copy(state = state, configuration = decision, policy = ResourcePolicyEngine.derive(decision, base.hardware, state))
+        val decision = configurator.evaluate(base.capabilities, state, preference)
+        return base.copy(state = state, configuration = decision, policy = ResourcePolicyEngine.derive(decision, base.capabilities, state))
     }
 
     public fun validate(): ValidationReport? = _snapshot.value?.let { ValidationEngine.validate(it, activeCatalog) }
 
     /** Troca o catálogo somente após verificação completa; o perfil salvo é invalidado pela nova versão. */
     public suspend fun installCatalog(update: SignedCatalogUpdate, verifier: CatalogUpdateVerifier): Outcome<EngineSnapshot> {
+        var unsaved: EngineError? = null
         val rejected = withContext(dispatcher) {
             mutex.withLock {
                 // A versão embutida precisa estar carregada para que uma mais antiga seja recusada.
@@ -249,19 +256,42 @@ public class PocoEngine(
                 val result = verifier.verify(update, activeCatalog)
                 result.valueOrNull()?.let {
                     activeCatalog = it
-                    runner.run(ErrorCode.CATALOG_CORRUPTED, stepTimeoutMs) { providers.catalogUpdates?.save(update) }
+                    unsaved = runner.run(ErrorCode.CATALOG_CORRUPTED, stepTimeoutMs) { providers.catalogUpdates?.save(update) }.errorOrNull()
                 }
                 result as? Outcome.Failed
             }
         }
-        return rejected ?: Outcome.Ok(initialize())
+        if (rejected != null) return rejected
+        val s = initialize()
+        // Vale nesta sessão, mas não sobreviverá ao reinício: o chamador precisa saber.
+        return unsaved?.let { Outcome.Degraded(s, it) } ?: Outcome.Ok(s)
     }
 
     override fun select(operation: Operation): Selection = executor.select(operation, context())
 
     override fun admit(request: WorkRequest): Admission = governor.admit(request)
 
-    public suspend fun dotI8(a: ByteArray, b: ByteArray): Outcome<Execution> = executor.dotI8(a, b, context())
+    public suspend fun dotI8(a: ByteArray, b: ByteArray): Outcome<Execution> {
+        val result = executor.dotI8(a, b, context())
+        val failures = result.valueOrNull()?.failures.orEmpty()
+        failures.filter { (backend, _) -> executor.breaker(backend).state == CircuitBreaker.State.DISABLED }
+            .forEach { (backend, error) -> withdraw(backend, error) }
+        return result
+    }
+
+    /** Backend desativado em uso deixa de constar como comprovado: registro e seletor não podem discordar. */
+    private fun withdraw(backend: Backend, error: EngineError) {
+        synchronized(publishLock) {
+            val old = registry.current[RuntimeCapabilities.id(backend, Operation.DOT_I8)] ?: return
+            if (old.state != FactState.VERIFIED) return
+            val updated = registry.publish(listOf(old.copy(
+                state = FactState.ERROR, confidence = Confidence.NONE, evidence = "desativado após falhas repetidas",
+                restrictions = listOf(error.code.code), lastCheckedMs = clock.wallMs(),
+            )))
+            val cause = Degradation("runtime-" + CapabilityMapper.slug(backend.name), EngineError(ErrorCode.BACKEND_DISABLED, error.cause), "próximo backend")
+            _snapshot.value?.let { emit(it.copy(capabilities = updated, degradations = it.degradations + cause)) }
+        }
+    }
 
     private fun context(): SelectionContext {
         val s = _snapshot.value
@@ -303,7 +333,7 @@ public class PocoEngine(
         val shell = EngineSnapshot(
             catalogVersion = activeCatalog.version, createdAtMs = clock.wallMs(), cacheKey = key,
             device = device, hardware = hw,
-            android = AndroidAnalyzer.analyze(build, cpuReading.arch == CpuArch.ARM64 || cpuReading.arch == CpuArch.X86_64),
+            android = AndroidAnalyzer.analyze(build, if (cpuReading.arch == CpuArch.UNKNOWN) null else cpuReading.arch == CpuArch.ARM64 || cpuReading.arch == CpuArch.X86_64),
             oem = GenericAndroidFallback().profile(build, BackgroundState()),
             permissions = PermissionMatrix(build.sdkInt, emptyMap()), state = SystemState(),
             configuration = com.elonext.poco.core.policy.AdaptiveDecision.failSafe(EngineError(ErrorCode.CONFIGURATION_INVALID, "não calculada")),
@@ -337,9 +367,10 @@ public class PocoEngine(
         val state = log.step("system-state", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "estado desconhecido", { SystemState() }) { providers.systemState.current() }
         val mapped = CapabilityMapper.map(base.device, base.hardware, base.android, oem, permissions, clock.wallMs())
         val caps = unique((if (base.origin == SnapshotOrigin.CACHE) keepCheckTime(mapped, base.capabilities) else mapped) + runtime, log)
-        val configured = synchronized(publishLock) { reconfigure(base, state) }
-        return configured.copy(
-            oem = oem, permissions = permissions, capabilities = registry.replaceAll(caps),
+        // Configuração e política só enxergam o registro, por isso ele é preenchido antes.
+        val registered = base.copy(capabilities = registry.replaceAll(caps))
+        return synchronized(publishLock) { reconfigure(registered, state) }.copy(
+            oem = oem, permissions = permissions,
             degradations = log.degradations, timingsMs = log.timings,
         )
     }
@@ -366,12 +397,13 @@ public class PocoEngine(
         return providers.runtimes.filter { it.supports(Operation.DOT_I8) }.map { p ->
             val value = log.optional("runtime-" + CapabilityMapper.slug(p.backend.name), ErrorCode.BACKEND_FAILED, stepTimeoutMs, "CPU básica") { p.dotI8(a, b) }
             val ok = value == expected
-            if (!ok) executor.breaker(p.backend).disable()
+            // Resultado errado desativa o backend; uma falha passageira só o deixa sem comprovação.
+            if (ok) executor.breaker(p.backend).reset() else if (value != null) executor.breaker(p.backend).disable()
             Capability(
                 id = RuntimeCapabilities.id(p.backend, Operation.DOT_I8), name = "${p.backend} dot-i8", category = CapabilityCategory.RUNTIME,
                 state = if (ok) FactState.VERIFIED else FactState.ERROR, source = "operação de diagnóstico",
                 confidence = if (ok) Confidence.HIGH else Confidence.NONE,
-                evidence = if (ok) "resultado $value igual à referência" else "esperado $expected, obtido $value",
+                evidence = if (ok) "resultado $value igual à referência" else if (value == null) "não respondeu" else "esperado $expected, obtido $value",
                 lastCheckedMs = clock.wallMs(), fallback = "CPU_BASIC",
             )
         }
@@ -435,11 +467,11 @@ public class PocoEngine(
         val DETECTION_STEPS = setOf("catalog", "build", "cpu", "gpu", "memory", "storage", "display", "peripherals", "abi")
 
         /** Etapas relidas a cada abertura; a falha antiga não acompanha o perfil salvo. */
-        val VOLATILE_STEPS = setOf("memory", "storage", "background", "oem", "permissions", "system-state", "cache-read")
+        val VOLATILE_STEPS = setOf("memory", "storage", "background", "oem", "permissions", "system-state", "cache-read", "catalog-update")
         val REREAD = setOf(CapabilityCategory.MEMORY, CapabilityCategory.STORAGE, CapabilityCategory.PERMISSION, CapabilityCategory.SYSTEM)
         val UNKNOWN_CPU = CpuReading(CpuArch.UNKNOWN, nativeAvailable = false)
         val UNKNOWN_GPU = GpuReading(GraphicsApi("OpenGL ES", GraphicsStage.UNKNOWN), GraphicsApi("Vulkan", GraphicsStage.UNKNOWN))
-        val UNKNOWN_STORAGE = StorageReading(null, null, null, null, null, null, null, scopedStorage = true)
+        val UNKNOWN_STORAGE = StorageReading(null, null, null, null, null, null, null, scopedStorage = null)
         val UNKNOWN_DISPLAY = DisplayProfile(Fact.unknown(), Fact.unknown(), Fact.unknown(), Fact.unknown())
     }
 }

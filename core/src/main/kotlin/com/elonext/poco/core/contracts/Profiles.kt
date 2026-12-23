@@ -188,6 +188,8 @@ public data class GraphicsApi(
     val limits: Map<String, Long> = emptyMap(),
     val formats: List<String> = emptyList(),
     val detail: String = "",
+    /** O teste não foi repetido porque uma execução anterior derrubou o processo neste mesmo sistema. */
+    val previousCrash: Boolean = false,
 )
 
 @Serializable
@@ -290,7 +292,7 @@ public data class StorageReading(
     val cacheQuotaBytes: Long?,
     val privateWritable: Boolean?,
     val externalState: String?,
-    val scopedStorage: Boolean,
+    val scopedStorage: Boolean?,
 )
 
 @Serializable
@@ -301,7 +303,7 @@ public data class StorageProfile(
     val cacheQuotaBytes: Fact<Long>,
     val privateWritable: Fact<Boolean>,
     val external: Fact<String>,
-    val scopedStorage: Boolean,
+    val scopedStorage: Fact<Boolean>,
 )
 
 @Serializable
@@ -318,7 +320,7 @@ public data class AndroidProfile(
     val apiLevel: Int,
     val preview: Boolean,
     val supported: Boolean,
-    val process64Bit: Boolean,
+    val process64Bit: Fact<Boolean>,
     val features: Map<AndroidFeature, Boolean>,
     val restrictions: List<String>,
 )

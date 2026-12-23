@@ -69,6 +69,8 @@ public data class SelectionContext(
 
 /** Função pura: as mesmas entradas produzem sempre a mesma ordem. */
 public object RuntimeSelector {
+    internal const val DISABLED = "Desativado após falhas"
+
     public fun select(
         operation: Operation,
         providers: Collection<RuntimeProvider>,
@@ -113,7 +115,7 @@ public object RuntimeSelector {
         // A rotina básica é Kotlin puro e dispensa comprovação; todo o resto precisa dela.
         backend != Backend.CPU_BASIC && !context.capabilities.verified(RuntimeCapabilities.id(backend, operation)) ->
             "Operação ainda não comprovada neste backend"
-        !available(backend) -> "Desativado após falhas"
+        !available(backend) -> DISABLED
         else -> null
     }
 }
@@ -132,18 +134,24 @@ public class RuntimeExecutor(
 
     public fun breaker(backend: Backend): CircuitBreaker = breakers.getValue(backend)
 
+    /** A rotina básica é a saída final da cadeia: nunca é desativada. */
+    private fun usable(b: Backend) = b == Backend.CPU_BASIC ||
+        breaker(b).state.let { it == CircuitBreaker.State.CLOSED || it == CircuitBreaker.State.HALF_OPEN }
+
     public fun select(operation: Operation, context: SelectionContext): Selection =
         RuntimeSelector.select(operation, providers, context) {
-            breaker(it).state.let { s -> s == CircuitBreaker.State.CLOSED || s == CircuitBreaker.State.HALF_OPEN }
+            usable(it)
         }
 
     /** Tenta cada backend no máximo uma vez, na ordem da seleção. */
     public suspend fun dotI8(a: ByteArray, b: ByteArray, context: SelectionContext, operation: Operation = Operation.DOT_I8): Outcome<Execution> {
         require(a.size == b.size) { "Vetores de tamanhos diferentes" }
         val failures = mutableListOf<Pair<Backend, EngineError>>()
-        for (backend in select(operation, context).order) {
+        val selection = select(operation, context)
+        selection.rejected.filter { it.reason == RuntimeSelector.DISABLED }.mapTo(failures) { it.backend to EngineError(ErrorCode.BACKEND_DISABLED, it.backend.name) }
+        for (backend in selection.order) {
             val breaker = breaker(backend)
-            if (!breaker.tryAcquire()) continue
+            if (backend != Backend.CPU_BASIC && !breaker.tryAcquire()) continue
             var settled = false
             try {
                 val provider = providers.first { it.backend == backend }

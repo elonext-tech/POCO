@@ -68,8 +68,8 @@ class AdaptiveConfigurationTest {
 
     @Test fun `reducao e imediata e elevacao sobe um nivel por janela`() {
         val clock = VirtualClock(); val c = AdaptiveConfigurator(clock, 60_000); val hot = healthyState.copy(thermal = ThermalState.CRITICAL)
-        fun now() = c.evaluate(Tiers.flagship, healthyState).profile
-        assertEquals(ULTRA, now()); assertEquals(ULTRA_LITE, c.evaluate(Tiers.flagship, hot).profile)
+        fun now() = c.evaluate(caps(Tiers.flagship), healthyState).profile
+        assertEquals(ULTRA, now()); assertEquals(ULTRA_LITE, c.evaluate(caps(Tiers.flagship), hot).profile)
         assertEquals(ULTRA_LITE, now()); clock.advanceMs(59_999); assertEquals(ULTRA_LITE, now()); clock.advanceMs(1); assertEquals(LITE, now())
         for (next in listOf(BALANCED, PERFORMANCE, PRO, ULTRA)) { assertNotEquals(next, now()); clock.advanceMs(60_000); assertEquals(next, now()) }
         clock.advanceMs(600_000); assertEquals(ULTRA, now())
@@ -77,14 +77,14 @@ class AdaptiveConfigurationTest {
 
     @Test fun `ausencia longa sobe um unico nivel`() {
         val clock = VirtualClock(); val c = AdaptiveConfigurator(clock, 60_000)
-        c.evaluate(Tiers.flagship, healthyState.copy(thermal = ThermalState.CRITICAL)); c.evaluate(Tiers.flagship, healthyState); clock.advanceMs(86_400_000)
-        assertEquals(LITE, c.evaluate(Tiers.flagship, healthyState).profile)
+        c.evaluate(caps(Tiers.flagship), healthyState.copy(thermal = ThermalState.CRITICAL)); c.evaluate(caps(Tiers.flagship), healthyState); clock.advanceMs(86_400_000)
+        assertEquals(LITE, c.evaluate(caps(Tiers.flagship), healthyState).profile)
     }
 
     @Test fun `oscilacao nao faz o perfil ir e voltar`() {
         val clock = VirtualClock(); val c = AdaptiveConfigurator(clock, 60_000); val hot = healthyState.copy(thermal = ThermalState.SEVERE)
-        c.evaluate(Tiers.flagship, hot); val seen = mutableSetOf<PerformanceProfile>()
-        repeat(200) { clock.advanceMs(20_000); seen += c.evaluate(Tiers.flagship, if (it % 2 == 0) healthyState else hot).profile }
+        c.evaluate(caps(Tiers.flagship), hot); val seen = mutableSetOf<PerformanceProfile>()
+        repeat(200) { clock.advanceMs(20_000); seen += c.evaluate(caps(Tiers.flagship), if (it % 2 == 0) healthyState else hot).profile }
         assertEquals(setOf(LITE), seen)
     }
 }
@@ -94,7 +94,7 @@ class ResourcePolicyTest {
 
     @Test fun `todas as combinacoes de temperatura, memoria e perfil geram politica limitada`() {
         for (hw in Tiers.all) for (t in ThermalState.entries) for (m in MemoryPressure.entries) for (max in PerformanceProfile.entries) for (avail in listOf(null, 0L, 100 * MIB, 4 * GIB)) {
-            val s = healthyState.copy(thermal = t, pressure = m, availableMemoryBytes = avail); val d = decide(hw, s, UserPreference(max)); val p = ResourcePolicyEngine.derive(d, hw, s)
+            val s = healthyState.copy(thermal = t, pressure = m, availableMemoryBytes = avail); val d = decide(hw, s, UserPreference(max)); val p = ResourcePolicyEngine.derive(d, caps(hw), s)
             bounded(p); assertTrue(p.profile <= d.profile)
             hw.memory.physicalBytes.value?.let { assertTrue(p.memoryBudgetMb * MIB <= it / 4) }
             if (t >= ThermalState.SEVERE || m >= MemoryPressure.LOW) assertEquals(0, p.maxHeavyOperations)
@@ -103,11 +103,11 @@ class ResourcePolicyTest {
 
     @Test fun `condicao critica so deixa passar trabalho critico, mesmo sem dados de memoria`() {
         for (hw in listOf(Tiers.flagship, Tiers.unknown)) for (s in listOf(healthyState.copy(thermal = ThermalState.CRITICAL), healthyState.copy(pressure = MemoryPressure.CRITICAL)))
-            assertEquals(setOf(WorkPriority.CRITICAL), ResourcePolicyEngine.derive(decide(hw, s), hw, s).allowedPriorities)
+            assertEquals(setOf(WorkPriority.CRITICAL), ResourcePolicyEngine.derive(decide(hw, s), caps(hw), s).allowedPriorities)
     }
 
     @Test fun `sem dados essenciais a politica e a conservadora`() {
-        assertEquals(ULTRA_LITE, ResourcePolicyEngine.derive(decide(Tiers.unknown), Tiers.unknown, SystemState()).profile)
+        assertEquals(ULTRA_LITE, ResourcePolicyEngine.derive(decide(Tiers.unknown), caps(Tiers.unknown), SystemState()).profile)
         assertEquals(1, ResourcePolicy.CONSERVATIVE.maxConcurrency); assertEquals(0, ResourcePolicy.CONSERVATIVE.maxHeavyOperations)
     }
 
@@ -168,5 +168,5 @@ class SystemStateTest {
     }
 
     @Test fun `segundo plano bloqueia trabalho oportunista`() { val s = healthyState.copy(foreground = false)
-        assertFalse(WorkPriority.OPPORTUNISTIC in ResourcePolicyEngine.derive(decide(Tiers.upper, s), Tiers.upper, s).allowedPriorities) }
+        assertFalse(WorkPriority.OPPORTUNISTIC in ResourcePolicyEngine.derive(decide(Tiers.upper, s), caps(Tiers.upper), s).allowedPriorities) }
 }

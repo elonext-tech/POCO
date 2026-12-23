@@ -1,7 +1,11 @@
 package com.elonext.poco.core
 
 import com.elonext.poco.core.capabilities.Capability
+import com.elonext.poco.core.adapters.GenericAndroidFallback
 import com.elonext.poco.core.capabilities.CapabilityCategory
+import com.elonext.poco.core.capabilities.CapabilityMapper
+import com.elonext.poco.core.capabilities.CapabilitySnapshot
+import com.elonext.poco.core.capabilities.InMemoryCapabilityRegistry
 import com.elonext.poco.core.catalog.CatalogDevice
 import com.elonext.poco.core.catalog.CatalogDocument
 import com.elonext.poco.core.catalog.CatalogModel
@@ -14,10 +18,12 @@ import com.elonext.poco.core.catalog.CatalogSourceRef
 import com.elonext.poco.core.catalog.PocoCatalog
 import com.elonext.poco.core.catalog.SourceKind
 import com.elonext.poco.core.contracts.*
+import com.elonext.poco.core.device.DeviceDetector
 import com.elonext.poco.core.device.SocDetector
 import com.elonext.poco.core.policy.AdaptiveRules
 import com.elonext.poco.core.policy.UserPreference
 import com.elonext.poco.core.profiling.AbiAnalyzer
+import com.elonext.poco.core.profiling.AndroidAnalyzer
 import com.elonext.poco.core.profiling.CpuAnalyzer
 import com.elonext.poco.core.profiling.GpuAnalyzer
 import com.elonext.poco.core.profiling.MemoryAnalyzer
@@ -27,6 +33,7 @@ import com.elonext.poco.core.runtime.BasicCpuRuntime
 import com.elonext.poco.core.runtime.Operation
 import com.elonext.poco.core.runtime.RuntimeProvider
 import com.elonext.poco.core.system.EnginePermission
+import com.elonext.poco.core.system.PermissionMatrix
 import com.elonext.poco.core.system.PermissionProvider
 import com.elonext.poco.core.system.PermissionStatus
 import java.util.concurrent.ConcurrentHashMap
@@ -151,7 +158,12 @@ fun hardware(
     )
 }
 
-fun decide(hw: HardwareProfile, state: SystemState = healthyState, pref: UserPreference = UserPreference()) = AdaptiveRules.decide(hw, state, pref)
+fun decide(hw: HardwareProfile, state: SystemState = healthyState, pref: UserPreference = UserPreference()) = AdaptiveRules.decide(caps(hw), state, pref)
+
+/** Registro preenchido pelo mapeador real a partir de um perfil SIMULADO. */
+fun caps(hw: HardwareProfile): CapabilitySnapshot = InMemoryCapabilityRegistry().replaceAll(CapabilityMapper.map(
+    DeviceDetector(SimCatalog.catalog).detect(Builds.f5), hw, AndroidAnalyzer.analyze(Builds.f5, true),
+    GenericAndroidFallback().profile(Builds.f5, BackgroundState()), PermissionMatrix(35, emptyMap()), 0))
 
 val npuVerified = NeuralBackend("qnn-htp", NeuralKind.QUALCOMM, FactState.VERIFIED, setOf("dot-i8"))
 val npuDetected = NeuralBackend("qnn-htp", NeuralKind.QUALCOMM, FactState.DETECTED)
@@ -174,6 +186,7 @@ class MemoryStore(@Volatile var text: String? = null) : ProfileStore {
 class MemoryUpdates(@Volatile var saved: SignedCatalogUpdate? = null) : CatalogUpdateStore {
     override fun load() = saved
     override fun save(update: SignedCatalogUpdate) { saved = update }
+    override fun clear() { saved = null }
 }
 
 /** Bancada: cada provider é uma lambda trocável e toda chamada é contada. */

@@ -242,6 +242,75 @@ class AndroidProvidersTest {
         assertFalse(FileCrashSentinel(folder.root, "build-2").crashedBefore("gpu"))
     }
 
+    /** Processo morto no meio da gravação: o arquivo temporário fica incompleto e o perfil anterior continua válido. */
+    @Test fun interruptedWriteKeepsThePreviousProfile() {
+        val store = FileProfileStore(folder.root); store.save("anterior")
+        android.util.AtomicFile(File(folder.root, "poco-profile.json")).startWrite().use { it.write("{\"incomp".toByteArray()) } // sem finishWrite
+        assertEquals("anterior", FileProfileStore(folder.root).load())
+        store.save("novo"); assertEquals("novo", FileProfileStore(folder.root).load())
+        assertEquals(listOf("poco-profile.json"), folder.root.list()!!.toList())
+    }
+
+    /** Até a API 29 o AtomicFile usa cópia de segurança, coberta por [interruptedWriteKeepsThePreviousProfile]. */
+    @Config(sdk = [30, 31, 33, 34, 35, 36])
+    @Test fun failedWriteKeepsThePreviousProfileAndLeavesNothingBehind() {
+        val target = File(folder.root, "sub").apply { mkdir() }; val store = FileProfileStore(target); store.save("anterior")
+        // Um diretório no lugar do arquivo temporário faz a gravação falhar, inclusive para root.
+        val temporary = File(target, "poco-profile.json.new").apply { File(this, "x").mkdirs() }
+        assertThrows(IOException::class.java) { store.save("novo") }
+        temporary.deleteRecursively()
+        assertEquals("anterior", store.load())
+    }
+
+    @Test fun markerThatCannotBeWrittenIsNotLeftBehind() {
+        val sentinel = FileCrashSentinel(File(folder.root, "ausente"), "b")
+        assertThrows(IOException::class.java) { sentinel.guard("gpu") { error("não deveria executar") } }
+        assertFalse(sentinel.crashedBefore("gpu"))
+    }
+
+    @Test fun onlyHarmlessExitReleasesTheMarker() {
+        fun marker() = File(folder.root, "poco-probe-gpu-" + "b".hashCode().toUInt().toString(16)).apply { writeText("") }
+        val file = marker()
+        assertTrue(FileCrashSentinel(folder.root, "b") { false }.crashedBefore("gpu")); assertTrue(file.exists())
+        assertFalse(FileCrashSentinel(folder.root, "b") { it == file.lastModified() }.crashedBefore("gpu")); assertFalse(file.exists())
+    }
+
+    @Test fun exitReasonDecidesIfTheDriverIsToBlame() {
+        val since = 1_000_000L
+        assertFalse("sem informação o bloqueio permanece", PocoEngineFactory.harmlessExitSince(context, since))
+        if (Build.VERSION.SDK_INT < 30) return
+        fun record(reason: Int, at: Long) = shadowOf(context.getSystemService(android.app.ActivityManager::class.java)).addApplicationExitInfo(
+            ShadowActivityManager.ApplicationExitInfoBuilder.newBuilder().setReason(reason).setTimestamp(at).build())
+        record(android.app.ApplicationExitInfo.REASON_USER_REQUESTED, since - 60_000)
+        assertFalse("encerramento anterior ao teste não conta", PocoEngineFactory.harmlessExitSince(context, since))
+        record(android.app.ApplicationExitInfo.REASON_LOW_MEMORY, since + 500)
+        assertTrue(PocoEngineFactory.harmlessExitSince(context, since))
+        record(android.app.ApplicationExitInfo.REASON_CRASH_NATIVE, since + 100)
+        assertFalse("a queda veio primeiro", PocoEngineFactory.harmlessExitSince(context, since))
+    }
+
+    @Test fun corruptedStoredUpdateIsRemoved() {
+        val store = FileCatalogUpdateStore(folder.root); val file = File(folder.root, "poco-catalog-update.bin")
+        file.writeBytes(byteArrayOf(70, 1, 2)); assertThrows(IOException::class.java) { store.load() }
+        assertFalse(file.exists()); assertNull(store.load())
+    }
+
+    @Test fun measurementIsLabelledByWhatTheDeviceReallyIs() = runBlocking {
+        val snapshot = engine().initialize()
+        fun label(hardware: String, product: String, fingerprint: String): com.elonext.poco.core.benchmark.MeasurementContext {
+            ShadowBuild.setHardware(hardware); ShadowBuild.setProduct(product); ShadowBuild.setFingerprint(fingerprint)
+            return PocoEngineFactory.measurementContext(snapshot)
+        }
+        val physical = com.elonext.poco.core.benchmark.MeasurementEnvironment.PHYSICAL_DEVICE
+        val emulator = com.elonext.poco.core.benchmark.MeasurementEnvironment.EMULATOR
+        assertEquals(emulator, label("ranchu", "sdk_gphone64_x86_64", "google/sdk_gphone64_x86_64/emu64xa:16/B/1:userdebug/dev-keys").environment)
+        assertEquals(emulator, label("goldfish", "generic_x86", "generic/x86").environment)
+        assertEquals(emulator, label("robolectric", "robolectric", "robolectric").environment)
+        val phone = label("qcom", "marble_global", "POCO/marble_global/marble:15/A/OS2:user/release-keys")
+        assertEquals(physical, phone.environment); assertFalse("aparelho não identificado como POCO", phone.isPoco)
+        assertTrue(PocoEngineFactory.measurementContext(snapshot.copy(device = snapshot.device.copy(match = com.elonext.poco.core.contracts.MatchKind.EXACT))).isPoco)
+    }
+
     @Test fun profileStoreIsAtomicAndClearable() {
         val store = FileProfileStore(folder.root)
         assertNull(store.load())

@@ -15,6 +15,7 @@ public class SignedCatalogUpdate(public val payload: ByteArray, public val signa
 public interface CatalogUpdateStore : EngineProvider {
     public fun load(): SignedCatalogUpdate?
     public fun save(update: SignedCatalogUpdate)
+    public fun clear()
 }
 
 /**

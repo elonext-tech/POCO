@@ -1,5 +1,7 @@
 package com.elonext.poco.engine
 
+import android.app.ActivityManager
+import android.app.ApplicationExitInfo
 import android.content.Context
 import android.os.Build
 import android.os.Process
@@ -38,7 +40,7 @@ public object PocoEngineFactory {
     public fun providers(context: Context): EngineProviders {
         val app = context.applicationContext
         val directory = app.noBackupFilesDir
-        val sentinel = FileCrashSentinel(directory, Build.VERSION.INCREMENTAL.orEmpty())
+        val sentinel = FileCrashSentinel(directory, Build.VERSION.INCREMENTAL.orEmpty()) { harmlessExitSince(app, it) }
         return EngineProviders(
             device = AndroidDeviceProvider({ hostRevision(app) }),
             cpu = NativeCpuProvider(),
@@ -57,6 +59,24 @@ public object PocoEngineFactory {
             catalogUpdates = FileCatalogUpdateStore(directory),
         )
     }
+
+    /** API 30+: só encerramentos sem relação com o teste liberam nova tentativa; sem informação, o bloqueio permanece. */
+    internal fun harmlessExitSince(context: Context, sinceMs: Long): Boolean {
+        if (Build.VERSION.SDK_INT < 30) return false
+        val exits = try {
+            context.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(context.packageName, 0, 8)
+        } catch (_: RuntimeException) {
+            return false
+        }
+        // A data do arquivo pode ter resolução de segundos.
+        val first = exits.filter { it.timestamp >= sinceMs - 1_000 }.minByOrNull { it.timestamp } ?: return false
+        return first.reason in HARMLESS_EXITS
+    }
+
+    private val HARMLESS_EXITS = setOf(
+        ApplicationExitInfo.REASON_USER_REQUESTED, ApplicationExitInfo.REASON_USER_STOPPED, ApplicationExitInfo.REASON_LOW_MEMORY,
+        ApplicationExitInfo.REASON_PERMISSION_CHANGE, ApplicationExitInfo.REASON_DEPENDENCY_DIED,
+    )
 
     /** Data de instalação do pacote e largura do processo: ambas mudam o que o engine enxerga. */
     private fun hostRevision(context: Context): String =

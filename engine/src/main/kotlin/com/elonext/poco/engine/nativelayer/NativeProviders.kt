@@ -90,7 +90,7 @@ internal class NativeCpuRuntime : RuntimeProvider {
 internal class NativeNeuralProvider(private val sentinel: CrashSentinel) : NeuralCapabilityProvider {
     override fun discover(): List<NeuralBackend>? {
         val bridge = NativeBridge.requireLoaded()
-        if (sentinel.crashedBefore(KEY)) return null
+        check(!sentinel.crashedBefore(KEY)) { "queda anterior registrada; teste não repetido neste sistema" }
         val nnapi = if (Build.VERSION.SDK_INT >= 29) sentinel.guard(KEY) { bridge.nNeuralDevices() } else null
         val vendors = VENDOR_LIBRARIES.filter { bridge.nLoadable(it.key) }.map { (library, kind) ->
             NeuralBackend(library, kind, FactState.DETECTED, detail = "biblioteca pública do fabricante carregável")

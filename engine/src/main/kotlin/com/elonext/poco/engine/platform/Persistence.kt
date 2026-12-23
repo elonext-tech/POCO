@@ -48,7 +48,10 @@ internal class FileCatalogUpdateStore(directory: File) : CatalogUpdateStore {
             return null
         }
         val size = if (bytes.isEmpty()) 0 else bytes[0].toInt() and 0xff
-        if (size == 0 || bytes.size <= size + 1) throw IOException("atualização guardada incompleta")
+        if (size == 0 || bytes.size <= size + 1) {
+            clear()
+            throw IOException("atualização guardada incompleta")
+        }
         return SignedCatalogUpdate(bytes.copyOfRange(size + 1, bytes.size), bytes.copyOfRange(1, size + 1))
     }
 
@@ -56,23 +59,40 @@ internal class FileCatalogUpdateStore(directory: File) : CatalogUpdateStore {
         require(update.signature.size in 1..255) { "assinatura de ${update.signature.size} bytes" }
         file.replace(byteArrayOf(update.signature.size.toByte()) + update.signature + update.payload)
     }
+
+    override fun clear(): Unit = file.delete()
 }
 
 /**
  * Cria um marcador antes da operação e o apaga depois. Se o processo cair no meio, o marcador sobrevive
  * e a próxima execução evita a operação neste mesmo build do sistema.
  */
-internal class FileCrashSentinel(private val directory: File, buildId: String) : CrashSentinel {
+internal class FileCrashSentinel(
+    private val directory: File,
+    buildId: String,
+    /** true quando o sistema informa que o processo terminou depois do instante dado por motivo alheio à operação. */
+    private val harmlessExitSince: (Long) -> Boolean = { false },
+) : CrashSentinel {
     private val suffix = buildId.hashCode().toUInt().toString(16)
 
     private fun marker(key: String) = File(directory, "poco-probe-$key-$suffix")
 
-    override fun crashedBefore(key: String): Boolean = marker(key).exists()
+    override fun crashedBefore(key: String): Boolean = marker(key).let { file ->
+        if (!file.exists()) return false
+        // Fechar o app ou o sistema liberar memória no meio do teste não é culpa do driver.
+        if (harmlessExitSince(file.lastModified())) file.delete()
+        file.exists()
+    }
 
     override fun <T> guard(key: String, block: () -> T): T {
         val file = marker(key)
         // Sem conseguir gravar o marcador não há proteção: a operação arriscada não roda.
-        file.outputStream().use { it.fd.sync() }
+        try {
+            file.outputStream().use { it.fd.sync() }
+        } catch (e: IOException) {
+            file.delete() // marcador incompleto pareceria uma queda na próxima abertura
+            throw e
+        }
         try {
             return block()
         } finally {

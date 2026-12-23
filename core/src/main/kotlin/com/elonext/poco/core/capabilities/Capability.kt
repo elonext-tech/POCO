@@ -27,6 +27,8 @@ public data class Capability(
     val lastCheckedMs: Long = 0,
     val restrictions: List<String> = emptyList(),
     val fallback: String? = null,
+    /** Valor numérico lido (bytes, núcleos), para que as regras usem o registro e não o perfil. */
+    val amount: Long? = null,
 ) {
     init {
         require(ID.matches(id)) { "Identificador inválido: $id" }
@@ -52,6 +54,9 @@ public data class CapabilitySnapshot(
     public fun state(id: String): FactState = items[id]?.state ?: FactState.UNKNOWN
     public fun usable(id: String): Boolean = items[id]?.usable == true
     public fun verified(id: String): Boolean = state(id) == FactState.VERIFIED
+    public fun amount(id: String): Long? = items[id]?.amount
+    /** Texto lido, somente quando a capacidade carrega um valor. */
+    public fun text(id: String): String? = items[id]?.takeIf { it.state.carriesValue }?.evidence
     public fun byCategory(category: CapabilityCategory): List<Capability> =
         items.values.filter { it.category == category }
 
@@ -78,7 +83,7 @@ public class InMemoryCapabilityRegistry : CapabilityRegistry {
 
     override fun publish(capabilities: Collection<Capability>): CapabilitySnapshot {
         val changes = index(capabilities)
-        return state.updateAndGet { CapabilitySnapshot(revision = it.revision + 1, items = it.items + changes) }
+        return state.updateAndGet { CapabilitySnapshot(revision = it.revision + 1, items = frozen(it.items + changes)) }
     }
 
     override fun replaceAll(capabilities: Collection<Capability>): CapabilitySnapshot {
@@ -86,14 +91,19 @@ public class InMemoryCapabilityRegistry : CapabilityRegistry {
         return state.updateAndGet { CapabilitySnapshot(revision = it.revision + 1, items = items) }
     }
 
+    /** Cópia somente leitura: nem código Java consegue alterar um snapshot publicado. */
+    private fun frozen(items: Map<String, Capability>): Map<String, Capability> =
+        java.util.Collections.unmodifiableMap(LinkedHashMap(items))
+
     private fun index(capabilities: Collection<Capability>): Map<String, Capability> {
         val items = capabilities.associateBy { it.id }
         require(items.size == capabilities.size) { "Capacidades duplicadas na mesma publicação" }
-        return items
+        return frozen(items)
     }
 
     override fun restore(snapshot: CapabilitySnapshot) {
         require(snapshot.schemaVersion == CapabilitySnapshot.SCHEMA_VERSION) { "Schema ${snapshot.schemaVersion}" }
-        state.updateAndGet { snapshot.copy(revision = maxOf(it.revision, snapshot.revision) + 1) }
+        val items = frozen(snapshot.items)
+        state.updateAndGet { snapshot.copy(items = items, revision = maxOf(it.revision, snapshot.revision) + 1) }
     }
 }

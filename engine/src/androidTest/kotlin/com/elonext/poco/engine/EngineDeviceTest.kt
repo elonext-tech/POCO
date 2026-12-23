@@ -1,5 +1,7 @@
 package com.elonext.poco.engine
 
+import android.opengl.EGL14
+import android.opengl.EGLConfig
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -122,11 +124,35 @@ class EngineDeviceTest {
     @Test fun gpuDiagnosisReleasesResources() {
         val provider = GraphicsProvider(context, CrashSentinel.None)
         val first = provider.diagnose()
-        val fd = { File("/proc/self/fd").list()?.size ?: 0 }
+        fun open(): Map<String, Int> = File("/proc/self/fd").listFiles().orEmpty()
+            .mapNotNull { runCatching { android.system.Os.readlink(it.path) }.getOrNull()?.replace(Regex("\\d+"), "#") }.groupingBy { it }.eachCount()
         repeat(5) { provider.diagnose() }
-        val before = fd()
+        val before = open()
         repeat(35) { assertEquals(first.openGlEs.stage, provider.diagnose().openGlEs.stage) }
-        assertTrue("descritores: $before -> ${fd()}", fd() <= before + 5)
+        val after = open()
+        val grown = after.filter { (name, n) -> n > (before[name] ?: 0) }.mapValues { (name, n) -> "${before[name] ?: 0} -> $n" }
+        // Controle: ciclo EGL mínimo com encerramento completo. O driver do emulador da API 36 perde um canal
+        // por contexto mesmo assim; só o que passar disso é vazamento do engine. Em driver correto o controle é zero.
+        val control = if (grown.isEmpty()) 0 else { repeat(35) { bareEglCycle() }; open().values.sum() - after.values.sum() }
+        assertTrue("descritores: $grown, controle: $control", after.values.sum() - before.values.sum() <= control + 5)
+    }
+
+    private fun bareEglCycle() {
+        val thread = Thread {
+            val display = EGL14.eglGetDisplay(EGL14.EGL_DEFAULT_DISPLAY)
+            val out = IntArray(2)
+            EGL14.eglInitialize(display, out, 0, out, 1)
+            val configs = arrayOfNulls<EGLConfig>(1)
+            val wanted = intArrayOf(EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT, EGL14.EGL_SURFACE_TYPE, EGL14.EGL_PBUFFER_BIT, EGL14.EGL_NONE)
+            EGL14.eglChooseConfig(display, wanted, 0, configs, 0, 1, out, 0)
+            val gl = EGL14.eglCreateContext(display, configs[0], EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0)
+            EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
+            EGL14.eglDestroyContext(display, gl)
+            EGL14.eglReleaseThread()
+            EGL14.eglTerminate(display)
+        }
+        thread.start()
+        thread.join()
     }
 
     @Test fun systemMonitorEmitsAndStops() = runBlocking {

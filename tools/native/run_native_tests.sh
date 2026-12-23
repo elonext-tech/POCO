@@ -112,6 +112,9 @@ if echo 'int main(){}' | clang++ -x c++ -fsanitize=address,undefined -o "$WORK/s
     line=$(LD_LIBRARY_PATH="$WORK/host" "$WORK/host/poco_neural_host" 2>&1); rc=$?
     line=$(tr '\n' ' ' <<< "$line")
     [ $rc = 0 ] && record nnapi-mock host-x86_64 PASS "$line" || record nnapi-mock host-x86_64 FAIL "rc=$rc $line"
+    line=$(LD_LIBRARY_PATH="$WORK/host/mock" "$WORK/host/poco_vulkan_host" --failures 2>&1); rc=$?
+    line=$(tr '\n' ' ' <<< "$line")
+    [ $rc = 0 ] && record vulkan-mock host-x86_64 PASS "$line" || record vulkan-mock host-x86_64 FAIL "rc=$rc $line"
     VKLIB=$(ldconfig -p | awk '/libvulkan\.so\.1 .*x86-64/ {print $NF; exit}')
     if [ -n "$VKLIB" ]; then
       mkdir -p "$WORK/vklib"; ln -sfn "$VKLIB" "$WORK/vklib/libvulkan.so"

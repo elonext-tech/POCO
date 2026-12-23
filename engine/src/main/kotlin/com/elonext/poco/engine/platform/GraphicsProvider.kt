@@ -61,7 +61,7 @@ internal class GraphicsProvider(private val context: Context, private val sentin
     private fun guarded(key: String, name: String, announced: GraphicsApi, block: () -> ProbeResult): ProbeResult {
         if (announced.stage == GraphicsStage.UNAVAILABLE) return ProbeResult(announced)
         if (sentinel.crashedBefore("gpu-$key")) {
-            return ProbeResult(GraphicsApi(name, GraphicsStage.DRIVER_FAILURE, announced.version, detail = "PE-GPU-003 queda anterior registrada"))
+            return ProbeResult(GraphicsApi(name, GraphicsStage.DRIVER_FAILURE, announced.version, detail = "queda anterior registrada", previousCrash = true))
         }
         return try {
             sentinel.guard("gpu-$key", block)

@@ -105,7 +105,7 @@ public object DiagnosticEngine {
         if (hw.cpu.contradictions.isNotEmpty()) add(ErrorCode.CPU_CONTRADICTION, hw.cpu.contradictions.joinToString())
         hw.cpu.features.filterValues { it == FactState.ERROR }.keys.takeIf { it.isNotEmpty() }?.let { add(ErrorCode.CPU_KERNEL_MISMATCH, it.joinToString()) }
         val apis = listOf(hw.gpu.openGlEs, hw.gpu.vulkan)
-        apis.filter { it.stage == GraphicsStage.DRIVER_FAILURE }.forEach { add(ErrorCode.GPU_DRIVER_FAILURE, "${it.name}: ${it.detail}") }
+        apis.filter { it.stage == GraphicsStage.DRIVER_FAILURE }.forEach { add(if (it.previousCrash) ErrorCode.GPU_PREVIOUS_CRASH else ErrorCode.GPU_DRIVER_FAILURE, "${it.name}: ${it.detail}") }
         if (apis.all { it.stage == GraphicsStage.UNAVAILABLE }) add(ErrorCode.GPU_UNAVAILABLE, "OpenGL ES e Vulkan ausentes")
         if (hw.neural.announced.value != null && hw.neural.discoveryCompleted && hw.neural.status !in setOf(NeuralStatus.AVAILABLE, NeuralStatus.VERIFIED)) {
             add(ErrorCode.NPU_NOT_ACCESSIBLE, "anunciada: ${hw.neural.announced.value}")

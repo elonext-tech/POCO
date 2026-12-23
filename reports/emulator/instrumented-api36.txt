@@ -1,0 +1,1 @@
+api 36 x86_64 commit ac153b4 com.elonext.poco.engine.test/androidx.test.runner.AndroidJUnitRunner

@@ -79,6 +79,10 @@ public class CircuitBreaker(
 
     @Synchronized
     public fun disable() { state = State.DISABLED }
+
+    /** Volta ao início depois de uma nova comprovação pedida pelo usuário. */
+    @Synchronized
+    public fun reset() { failures = 0; trips = 0; probing = false; state = State.CLOSED }
 }
 
 /** Componente operando em modo degradado, com a causa. */

@@ -171,7 +171,7 @@ public object StorageAnalyzer {
             cacheQuotaBytes = Fact.ofNullable(r.cacheQuotaBytes?.takeIf { it >= 0 }, "StorageManager"),
             privateWritable = Fact.ofNullable(r.privateWritable, "gravação de teste no diretório privado"),
             external = Fact.ofNullable(r.externalState, "Environment.getExternalStorageState"),
-            scopedStorage = r.scopedStorage,
+            scopedStorage = Fact.ofNullable(r.scopedStorage, "Environment.isExternalStorageLegacy"),
         )
     }
 
@@ -194,12 +194,12 @@ public object StorageAnalyzer {
 public object AndroidAnalyzer {
     public const val MIN_API: Int = 27
 
-    public fun analyze(build: BuildInfo, process64Bit: Boolean): AndroidProfile = AndroidProfile(
+    public fun analyze(build: BuildInfo, process64Bit: Boolean?): AndroidProfile = AndroidProfile(
         release = Fact.ofNullable(build.release.takeIf { it.isNotBlank() }, "Build.VERSION.RELEASE"),
         apiLevel = build.sdkInt,
         preview = build.previewSdk > 0,
         supported = build.sdkInt >= MIN_API,
-        process64Bit = process64Bit,
+        process64Bit = Fact.ofNullable(process64Bit, "arquitetura do processo"),
         features = AndroidFeature.entries.associateWith { build.sdkInt >= it.minApi },
         restrictions = restrictions(build.sdkInt),
     )
@@ -235,7 +235,7 @@ public object AbiAnalyzer {
                 selected != null -> Fact.detected(selected, "Build.SUPPORTED_ABIS x pacote")
                 else -> Fact.unavailable("Build.SUPPORTED_ABIS x pacote", "nenhuma ABI em comum")
             },
-            pageSize = Fact.ofNullable(cpu.pageSize, "sysconf(_SC_PAGESIZE)"),
+            pageSize = Fact.ofNullable(cpu.pageSize?.takeIf { it > 0 }, "sysconf(_SC_PAGESIZE)"),
         )
     }
 }
