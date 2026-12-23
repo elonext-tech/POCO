@@ -26,9 +26,8 @@ bool isLoadable(const char* soname) {
   if (!soname) return false;
   for (const char* allowed : kAllowed) {
     if (strcmp(soname, allowed) != 0) continue;
-    void* handle = dlopen(allowed, RTLD_NOW | RTLD_LOCAL);
+    void* handle = openSystemLibrary(allowed);
     if (!handle) return false;
-    dlclose(handle);
     return true;
   }
   return false;

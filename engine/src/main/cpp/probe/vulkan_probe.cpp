@@ -65,7 +65,6 @@ struct Vulkan {
       if (DestroyDevice) DestroyDevice(device, nullptr);
     }
     if (instance && DestroyInstance) DestroyInstance(instance, nullptr);
-    if (lib) dlclose(lib);
   }
 
   bool loadInstance() {
@@ -274,7 +273,7 @@ Outcome runFill(Vulkan& vk, VkPhysicalDevice gpu, uint32_t family) {
 
 Outcome probe(bool run, Text& body) {
   Vulkan vk;
-  vk.lib = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
+  vk.lib = openSystemLibrary("libvulkan.so");
   if (!vk.lib) return {"UNAVAILABLE", "loader_missing"};
   vk.getInstanceProcAddr =
       reinterpret_cast<PFN_vkGetInstanceProcAddr>(dlsym(vk.lib, "vkGetInstanceProcAddr"));

@@ -13,3 +13,4 @@ __pycache__/
 .idea/
 .serena/
 .DS_Store
+reports/verify/*.log

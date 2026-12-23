@@ -1,0 +1,8081 @@
+{
+ "schemaVersion": 1,
+ "catalogVersion": "2026.12.23.1",
+ "generatedAt": "2026-12-23",
+ "note": "accessedVia=WEB_SEARCH_SNIPPET: o fato veio do resumo da busca apontando para a URL; a página não foi aberta diretamente. evidence é resumo do conteúdo, não citação literal.",
+ "sources": {
+  "91m-c81": {
+   "kind": "COMMUNITY",
+   "url": "https://www.91mobiles.com/hub/poco-c81-series-launched-in-india-price-specifications-availability/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "91m-c85x": {
+   "kind": "COMMUNITY",
+   "url": "https://www.91mobiles.com/hub/poco-c85x-5g-launched-india-6300mah-price-specifications/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "91m-m8-power": {
+   "kind": "COMMUNITY",
+   "url": "https://www.91mobiles.com/hub/poco-m8-power-launched-india-price-specifications/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "91m-x8-power": {
+   "kind": "COMMUNITY",
+   "url": "https://www.91mobiles.com/hub/poco-x8-power-x8-5g-launched-india-price-specifications/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "arm-a725": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.arm.com/products/silicon-ip-cpu/cortex-a/cortex-a725",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "arm-table": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.arm.com/-/media/Arm%20Developer%20Community/PDF/Cortex-A%20R%20M%20datasheets/Arm%20Cortex-A%20Comparison%20Table_v4.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "arm-v8x": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://developer.arm.com/-/media/Arm%20Developer%20Community/PDF/Learn%20the%20Architecture/Understanding%20the%20Armv8.x%20extensions.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "arm-x925": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://support.arm.com/documentation/102807/0002/Technical-overview",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "beebom-c81x": {
+   "kind": "COMMUNITY",
+   "url": "https://gadgets.beebom.com/mobile/poco-c81x",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "cpoco-102034": {
+   "kind": "COMMUNITY",
+   "url": "https://c.po.co/global/post/102034",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "cpoco-113564": {
+   "kind": "COMMUNITY",
+   "url": "https://c.po.co/global/post/113564",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "cpoco-120402": {
+   "kind": "COMMUNITY",
+   "url": "https://c.po.co/global/post/120402",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "croma-c85-5g": {
+   "kind": "COMMUNITY",
+   "url": "https://www.croma.com/unboxed/poco-c85-5g-launched-india",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "dh-m7-5g": {
+   "kind": "COMMUNITY",
+   "url": "https://www.deccanherald.com/technology/gadgets/poco-m7-5g-with-qualcomm-snapdragon-4-gen-2-launched-in-india-3429150",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "digit-c85-5g": {
+   "kind": "COMMUNITY",
+   "url": "https://www.digit.in/news/mobile-phones/poco-c85-with-mediatek-dimensity-6300-chipset-launched-in-india-check-price-and-specs.html",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "fa-m8x": {
+   "kind": "COMMUNITY",
+   "url": "https://www.fonearena.com/blog/490143/poco-m8x-price-india-specifications.html",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gplay": {
+   "kind": "GOOGLE_PLAY",
+   "url": "https://storage.googleapis.com/play_public/supported_devices.csv",
+   "retrievedAt": "2026-12-23",
+   "sha256": "6dd2ce1fe61a0fd65c04ac0d8eed79d968116627fd09c0d4faf92ff13af23115",
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "gsma-10050": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_x2-10050.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-10482": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c3-10482.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-10886": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_f3_gt-10886.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-11134": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c31-11134.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-11468": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c40-11468.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-12053": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c50-12053.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-12092": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_x5-12092.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-12126": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c55-12126.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-12215": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c51-12215.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-12452": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_m6_pro_5g-12452.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-13119": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_m6_plus-13119.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-13279": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_pad_5g-13279.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-13435": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c75-ampp-13435.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-13571": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_c75_5g-13571.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-14046": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_m7_plus_5g-14046.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-14071": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/xiaomi_poco_m7_4g-ampp-14071.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-45151": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/poco_m2_specs_price_sale_date-news-45151.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "gsma-r2866": {
+   "kind": "COMMUNITY",
+   "url": "https://m.gsmarena.com/poco_m7_pro_5g-review-2866.php",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-bd-f1": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/bd/poco-f1/specs",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-bd-m3": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/bd/poco-m3/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-07267": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-07267/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-11461": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-11461/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-12522": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-12522/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-12524": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-12524/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-13661": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-13661/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-13700": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/uk/support/faq/details/KA-13700/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-165333": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-165333/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-166446": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-166446/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-167204": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-167204/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-169272": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-169272/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-206711": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-206711/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-36608": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-36608/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-47283": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-47283/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-485190": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-485190/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-485419": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-485419/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-522489": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-522489/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-546584": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-546584/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-546593": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-546593/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-549941": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-549941/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-598270": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-598270/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-628081": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-628081/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-628083": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/uk/support/faq/details/KA-628083/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-628087": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/ph/support/faq/details/KA-628087/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-649316": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-649316/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-649318": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-649318/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-676346": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-676346/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-676361": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-676361/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-692393": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-692393/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-703034": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-703034/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-728421": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-728421/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-728426": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-728426/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-728427": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-728427/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-732590": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-732590/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-737031": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-737031/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-90057": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-90057/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-ka-90062": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.mi.com/global/support/faq/details/KA-90062/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-c61": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-c61/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-c71": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-c71/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-c75": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-c75/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-c81-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-c81-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-c95-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-c95-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-f5": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-f5/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-f6-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-f6-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-m7-pro-5g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/uk/product/poco-m7-pro-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-pad": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-pad/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-pad-m1": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-pad-m1/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-x5-5g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-x5-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-x7": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/gr/product/poco-x7/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-poco-x8-pro-max": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/global/product/poco-x8-pro-max/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-uk-f2-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://mobile.mi.com/uk/app/poco-f2-pro/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mi-uk-x3-nfc": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mi.com/uk/poco-x3-nfc/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "micode": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://raw.githubusercontent.com/MiCode/Xiaomi_Kernel_OpenSource/README/README.md",
+   "retrievedAt": "2026-12-23",
+   "sha256": "d509a60c09441d36ffb6e9c47bbc97e0e9badf4761edb86fe5b09ee2db55348b",
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "mtk-7300": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-7300",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mtk-8300": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8300",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mtk-8400": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8400",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mtk-8500": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-8500",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "mtk-9500s": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.mediatek.com/products/smartphones/mediatek-dimensity-9500s",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "nbc-f4": {
+   "kind": "COMMUNITY",
+   "url": "https://www.notebookcheck.net/POCO-F4-launches-with-Android-12-up-to-8-GB-of-RAM-and-minor-upgrades-compared-to-the-POCO-F3.631275.0.html",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-f2-pro-old": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/poco-f2-pro/specs",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-c40": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-c40/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-c85": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-c85/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-f3": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-f3/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-f4": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-f4/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-f4-gt": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-f4-gt/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-f7": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-f7/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-f7-ultra": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-f7-ultra/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-f9-ultra": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-f9-ultra/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m3-pro-5g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m3-pro-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m4-5g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m4-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m4-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m4-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m4-pro-5g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m4-pro-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m5": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m5/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m5s": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m5s/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m6": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m6/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m6-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m6-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m7": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m7/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-m8-5g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-m8-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x3-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x3-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x4-gt": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x4-gt/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x4-pro-5g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x4-pro-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x6": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x6/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x7": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x7/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x7-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x7-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x8": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x8/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x8-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x8-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-x8s": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-x8s/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "pocoin-m2-pro": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.poco.in/in/m2-pro/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "pocoin-m7-plus": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.poco.in/poco-m7plus-specs",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "pocoin-x3": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.poco.in/specs-x3",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-4g2": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/bundle/publicresource/87-64330-1_REV_B_Snapdragon_4_Gen2_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-4g4": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.qualcomm.com/smartphones/products/4-series/snapdragon-4-gen-4-mobile-platform",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-4g5": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-4-Gen-5-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-4sg2": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/bundle/publicresource/87-78935-1_REV_C_Snapdragon_4s_Gen_2_Mobile_Platform_Product_Brief____.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-662": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/snapdragon-662-mobile-platform-product-brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-685": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.qualcomm.com/smartphones/products/6-series/snapdragon-685-4g-mobile-platform",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-695": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/product_brief_-_snapdragon_695_5g_mobile_platform.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-6g3": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/bundle/publicresource/87-82624-1_REV_A_Snapdragon_6_Gen_3_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-6g5": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-6-Gen-5-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-6s4g2": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/snadragon-6s-4g-gen-2-product-brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-6sg3": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/bundle/publicresource/87-75277-1_REV_A_Snapdragon_6s_Gen_3_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-6sg4": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-6s-Gen-4-Mobile-Platform-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-720g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-720g-mobile-platform",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-730g": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/qualcomm-snapdragon-730g-mobile-platform-product-brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-732g": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.qualcomm.com/smartphones/products/7-series/snapdragon-732g-mobile-platform",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-778g": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-778G-5G-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-7g4": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-7-Gen-4-Mobile-Platform-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-7pg2": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/doc/87-43682-1/87-43682-1_REV_B_Snapdragon_7__Gen_2_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-7sg2": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/bundle/publicresource/87-64361-1_REV_B_Snapdragon_7s_Gen_2_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-7sg4": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-7s-Gen-4-product-brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-845": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/sdm-sda845-product_brief_87-pu778-1.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-865": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/prod_brief_qcom_sd865_5g.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-870": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/prod_brief_qcom_sd870_5g.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8e": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/bundle/publicresource/87-83196-1_REV_D_Snapdragon_8_Elite_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8eg5": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Gen-5-SM8850-5-AC-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8eg5v": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Gen-5-SM8850-1-AB-V-Series.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8g1": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/snapdragon-8-gen-1-mobile-platform-product-brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8g2": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Gen-2-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8g3": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/doc/87-71408-1/87-71408-1_REV_G_Snapdragon_8_gen_3_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8pg1": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-plus-Gen-1-Product-Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8sg3": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://docs.qualcomm.com/bundle/publicresource/87-73942-1_REV_C_Snapdragon_8s_Gen_3_Mobile_Platform_Product_Brief.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "qc-8sg4": {
+   "kind": "OFFICIAL_DOC",
+   "url": "https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Product-Brief-Snapdragon-8s-Gen-4.pdf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "tree-alioth": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/AOSPA/android_device_xiaomi_alioth/tree/c5a6e7e7e4d5cebf52cbf769f0ba0c5f68f82436",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-angelicain": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/PitchBlackRecoveryProject/android_device_xiaomi_angelicain-pbrp/tree/1acfdc120e2c549e29a23906d915de10a6de1c54",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-annibale": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_annibale/tree/3b9401fef8e7b6b3903eb65b9142e5c9f310e531",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-arctic": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/mohamedali102003/android_device_xiaomi_arctic/tree/e676514007759bfd1212d755276bf0d0bcc518f4",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-ares": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/mt6893/android_device_xiaomi_ares/tree/4db5b6286f0d44843bf90cf02d0bbf891aede285",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-athens": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_athens/tree/c32d7d8d33c47d795adbb2b88121680831f118a5",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-beryl": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_beryl/tree/7864e554924d9563d418df3cd3ba9bcbcdf14608",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-beryllium": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/PainKiller3/android_device_xiaomi_beryllium/tree/53eda7af0d4e5e224a285d02866c85c951979af7",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-breeze": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_breeze/tree/ea9dd3c60f063cdc82cb6e89de4cea5a459ec363",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-brussels": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_brussels/tree/b8317930362f33a6103ae10bee85dd23e36e38cf",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-camellia": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_camellia/tree/35fdce87029029b811cfec7edef05c613d7d820b",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-citrine": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/EAGLECOINPREMUIN/android_device_xiaomi_citrine/tree/f33b6484fb7c20e527adcc6c257d699c5bcf39b3",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-citrus": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/IDN-Labs/device_xiaomi_citrus/tree/3e160dd5a9b5461102fa58066014421d34028e54",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-creek": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_creek/tree/454831c7204c1f475b11822bddc71e87ecb96c15",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-dash": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Kyuuju2/android_device_xiaomi_dash/tree/f0af8f846551a01126c0d6da52e2540f784c0c1a",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-dew": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/etanquispem-sys/android_device_xiaomi_dew/tree/38f356ad19e7ff6062d7b33669dbeb1631180897",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-dizi": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_dizi/tree/5d50eca0096181b1ebdef207df8de52252b92fd4",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-duchamp": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_duchamp/tree/64e8a73f7f7568b72a26bc6486fe45d03337cf99",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-earth": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/android_device_xiaomi_earth/tree/40faa30eeb097198c614b823470b79f4d9e7f968",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-emerald": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_emerald/tree/8935d7044b31b93be69c3fd83393cb1babf9287d",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-evergreen": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_evergreen/tree/f6b8c36a85d61dc43304b3f459d46ba09235606d",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-flame": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/AsTechpro20/device_xiaomi_flame/tree/f0213f988c66759eee390452568ad7617a7b6103",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-fleur": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/OrangeFoxRecovery/device_xiaomi_fleur/tree/296faf0d170ddcfcb9783b34eece4e1f76428b6f",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-flourite": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_flourite/tree/3c8beb04571a820b4e92380baad06ba7dd08204e",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-flute": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/mahirburaktekin/device_xiaomi_flute/tree/ef1db0ccc0cc754c5604d7ada92ff7668052bb3b",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-frost": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/CkickerDev/device_xiaomi_frost/tree/c0e1f240741b33ffd13c0daef378e9c32839083d",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-gale": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_gale/tree/21ac709d36cf8c5509d1b1971e3dcc1294c7a724",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-garnet": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/android_device_xiaomi_garnet/tree/0675e86a5edd4eaedb25538cbed16df2cfb39f97",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-gram": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Arjun-Ingole/device_xiaomi_gram/tree/ad77226675eee4f99f8f62dc7ae7e37190e3f892",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-gust": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/vannkyle/device_xiaomi_gust/tree/bdfb48eaf4146c78965d545ef0ddcb32c6dab654",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-ice": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_ice/tree/774bb438ad841bef846a7d371b7449cd34f38a85",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-ingres": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Ingres-stuff/device_xiaomi_ingres-TWRP/tree/ce935389975ad5e61f2fc792875240934560da1f",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-iolite": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_iolite/tree/b6837630bc833bbdcfa4ffe796f0c75970a87eda",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-karna": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/ArrowOS-Devices/android_device_xiaomi_karna/tree/1bffdb3c629f6d67bc25cd7737f6375287f2b165",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-klee": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/AlphaDroid-devices/device_xiaomi_klee/tree/8557f6175d4f33f6f3300c3154acc4f686ae2ab4",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-kunzite": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_kunzite/tree/4855c6674c9d601d99857d240c2f9e268fa069f3",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-lake": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_lake/tree/adfaededf8eb594c5cd8e83d056b9b3dd2a581b2",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-light": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_light/tree/d19ceadd55f4b91753be2a3f187c92a5318047c2",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-lmi": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/ArrowOS-Devices/android_device_xiaomi_lmi/tree/e668204d082e622b0121af7fccb2f8a6f1fc75eb",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-malachite": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/ASaxcs/orangefox_device_xiaomi_malachite/tree/fb536bf577fe08676a4b0ad6043c744dc9c4fcce",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-marble": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/marble-development/android_device_xiaomi_marble/tree/a71b59ef6c6c757de61987e872a1d8b7658befb2",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-miel": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/SimpleBoy99/device_xiaomi_miel/tree/5d933a2311d2323790335bb31282ef513fc2d68f",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-miro": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_miro/tree/53e9b90703b4114bdf9f34d2db3391fa73130834",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-mist": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_mist/tree/f8bc9e02161a91215631b146b7a31cac241de4db",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-mondrian": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Evolution-X-Devices/device_xiaomi_mondrian/tree/fae0ca54a0058a36e474796d606729f557861730",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-moon": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_moon/tree/12deb054d3ca7c82521a2dd2e3ca890d49e62c98",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-moonstone": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_moonstone/tree/07e1aa6b18bdfb1f0536b5f2c06421958507e73e",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-munch": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/AOSPA/android_device_xiaomi_munch/tree/6202df32fc64fa7c82fe03f1a836645660962b03",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-myron": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_myron/tree/1ccd14102160d841edb5203bf9b527770c7360b1",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-onyx": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_onyx/tree/f2a4a51adad2f653884b70313318a73edb0e0e0a",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-peridot": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/android_device_xiaomi_peridot/tree/d06df5534d003efc0d8a98fe030ae509c685eac5",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-peux": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Igris-Arise/device_xiaomi_peux/tree/588a65af9c16a71d03f2539dc7a61a726c5cddd4",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-phoenixin": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_phoenixin/tree/c5e038cf6ef84e22a400d233084527d0b36f29c7",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-redwood": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/BladeRunner-A2C/android_device_xiaomi_redwood/tree/7d2f7b706a6e84b83674b513e212a6988d467022",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-rock": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Andrii7575/device_xiaomi_rock/tree/3730c73b29828a5b371623c4f40c9e25e04c5b5b",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-rodin": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Digimend-X-Rodin/android_device_xiaomi_rodin/tree/a6bf3f75ccd851ff03eefbc9612c002e5c995726",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-rosemary": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/android_device_xiaomi_rosemary/tree/5f6de9f809b13816687e946b0ff67b236ba3b5a3",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-ruan": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Aditya-Kumar2008/android_device_xiaomi_ruan/tree/22c366794c0ff7e6aaa8ccee860db95e254a7676",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-serenity": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/KSN2redawew/android_device_xiaomi_serenity-twrp/tree/ab6d00ca14bc9c8cd23ad1b7aecf9cce36c6a3d0",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-shiva": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_shiva/tree/323cd577dce2c0432a5c198341bd9e1969bdfaf9",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-sky": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/AOSPA/android_device_xiaomi_sky/tree/6446db54f2ce9c41f08e9b892061a6b2d7600038",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-spring": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_spring/tree/9ce7260d5302f3a3da86c40e8e799496f65c667d",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-steppe": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/Awmid/device_xiaomi_steppe/tree/f967b8effdfebcbb85e581d102982f0dbd6ad68a",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-surya": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/android_device_xiaomi_surya/tree/e5a8a8a42c95d8ad588f261bdc9d60c75ca3b3fd",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-tornado": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_tornado/tree/2c6ef26810356bedd9a50428d571e5404d195ee7",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-vayu": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/AOSPA/android_device_xiaomi_vayu/tree/0eda102aa9cbf2543e1ef2d63eab56c4aed25906",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-vermeer": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_vermeer/tree/8e0ae5bcde06b7852613d5874d310d4f0d5eee42",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-veux": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_veux/tree/b15d835e64e6980cc93140c2a3b0f53821b859d4",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-warm": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_warm/tree/2117e4a6a80433b65b05fe9961e4f520b32b7381",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-water": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_water/tree/ebe042d9543f1f195db8a4c372e12b0bc0578eac",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-xaga": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/AfterLife-Devices/device_xiaomi_xaga/tree/f1809fd4820461fdca20381a340612e9da081321",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "tree-zorn": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/twrpdtgen/android_device_xiaomi_zorn/tree/3edae3d57c65aff6fd579255a7d27565b9d7d903",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "wiki-beryllium": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/beryllium.yml",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "wiki-garnet": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/garnet.yml",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "wiki-marble": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/marble.yml",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "wiki-mondrian": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/mondrian.yml",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "wiki-vayu": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/vayu.yml",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  },
+  "wiki-vermeer": {
+   "kind": "COMMUNITY",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/vermeer.yml",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "DIRECT_DOWNLOAD"
+  }
+ },
+ "socs": [
+  {
+   "id": "dimensity-1200",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 1200",
+   "platform": "mt6893",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6893"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-ares"
+     ],
+     "evidence": "código do chip: MT6893"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-10886"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G77 MC9",
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-10886"
+     ],
+     "evidence": "GPU Mali-G77 MC9"
+    }
+   }
+  },
+  {
+   "id": "dimensity-6300",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 6300",
+   "platform": "mt6835",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6835"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-tornado"
+     ],
+     "evidence": "código do chip: MT6835"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "digit-c85-5g"
+     ],
+     "evidence": "8 núcleos"
+    }
+   }
+  },
+  {
+   "id": "dimensity-700",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 700",
+   "platform": "mt6833",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6833"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-camellia"
+     ],
+     "evidence": "código do chip: MT6833"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m3-pro-5g"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G57 MC2",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m3-pro-5g"
+     ],
+     "evidence": "GPU Mali-G57 MC2"
+    }
+   }
+  },
+  {
+   "id": "dimensity-7025-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 7025-Ultra",
+   "platform": "mt6855",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6855"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-beryl"
+     ],
+     "evidence": "código do chip: MT6855"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-m7-pro-5g"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "IMG BXM-8-256",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-m7-pro-5g"
+     ],
+     "evidence": "GPU IMG BXM-8-256"
+    }
+   }
+  },
+  {
+   "id": "dimensity-7300-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 7300-Ultra",
+   "platform": "mt6878",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6878"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-malachite"
+     ],
+     "evidence": "código do chip: MT6878"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x7"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G615 MC2",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x7"
+     ],
+     "evidence": "GPU Mali-G615 MC2"
+    },
+    "npu": {
+     "value": "MediaTek NPU 655",
+     "confidence": "MEDIUM",
+     "sources": [
+      "mtk-7300"
+     ],
+     "evidence": "NPU anunciada para o Dimensity 7300 (chip base)"
+    }
+   }
+  },
+  {
+   "id": "dimensity-810",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 810",
+   "platform": "mt6833",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6833"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-evergreen"
+     ],
+     "evidence": "código do chip: MT6833"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m4-pro-5g"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G57",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m4-pro-5g"
+     ],
+     "evidence": "GPU Mali-G57"
+    }
+   }
+  },
+  {
+   "id": "dimensity-8100",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 8100",
+   "platform": "mt6895",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6895"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-xaga"
+     ],
+     "evidence": "código do chip: MT6895"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x4-gt"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G610 MC6",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x4-gt"
+     ],
+     "evidence": "GPU Mali-G610 MC6"
+    }
+   }
+  },
+  {
+   "id": "dimensity-8300-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 8300-Ultra",
+   "platform": "mt6897",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6897",
+      "MT6897Z_A/ZA"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-duchamp"
+     ],
+     "evidence": "código do chip: MT6897, MT6897Z_A/ZA"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-90062"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G615 MC6",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-90062"
+     ],
+     "evidence": "GPU Mali-G615 MC6"
+    },
+    "isa": {
+     "value": "armv9-a",
+     "confidence": "MEDIUM",
+     "sources": [
+      "mtk-8300",
+      "arm-table"
+     ],
+     "evidence": "4x Cortex-A715 + 4x Cortex-A510, ambos Armv9.0-A na tabela da Arm (chip base)"
+    },
+    "npu": {
+     "value": "MediaTek NPU 780",
+     "confidence": "MEDIUM",
+     "sources": [
+      "mtk-8300"
+     ],
+     "evidence": "NPU anunciada para o Dimensity 8300 (chip base)"
+    }
+   }
+  },
+  {
+   "id": "dimensity-8400-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 8400-Ultra",
+   "platform": "mt6899",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6899"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-rodin"
+     ],
+     "evidence": "código do chip: MT6899"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x7-pro"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G720",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x7-pro"
+     ],
+     "evidence": "GPU Mali-G720"
+    },
+    "isa": {
+     "value": "armv9.2-a",
+     "confidence": "MEDIUM",
+     "sources": [
+      "mtk-8400",
+      "arm-a725"
+     ],
+     "evidence": "8x Cortex-A725, Armv9.2-A segundo a Arm (chip base)"
+    },
+    "npu": {
+     "value": "MediaTek NPU 880",
+     "confidence": "MEDIUM",
+     "sources": [
+      "mtk-8400"
+     ],
+     "evidence": "NPU anunciada para o Dimensity 8400 (chip base)"
+    }
+   }
+  },
+  {
+   "id": "dimensity-8500-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 8500-Ultra",
+   "platform": "mt6899",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6899"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-klee"
+     ],
+     "evidence": "código do chip: MT6899"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x8-pro"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G720 MC8",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-x8-pro"
+     ],
+     "evidence": "GPU Mali-G720 MC8"
+    },
+    "isa": {
+     "value": "armv9.2-a",
+     "confidence": "MEDIUM",
+     "sources": [
+      "mtk-8500",
+      "arm-a725"
+     ],
+     "evidence": "8x Cortex-A725, Armv9.2-A segundo a Arm (chip base)"
+    },
+    "npu": {
+     "value": "MediaTek NPU 880",
+     "confidence": "MEDIUM",
+     "sources": [
+      "mtk-8500"
+     ],
+     "evidence": "NPU anunciada para o Dimensity 8500 (chip base)"
+    }
+   }
+  },
+  {
+   "id": "dimensity-9500s",
+   "vendor": "MEDIATEK",
+   "family": "Dimensity",
+   "name": "Dimensity 9500s",
+   "platform": "mt6991",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6991",
+      "MT6991Z"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-dash"
+     ],
+     "evidence": "código do chip: MT6991, MT6991Z"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-x8-pro-max"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Immortalis-G925 MC11",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-x8-pro-max"
+     ],
+     "evidence": "GPU Immortalis-G925 MC11"
+    },
+    "isa": {
+     "value": "armv9.2-a",
+     "confidence": "HIGH",
+     "sources": [
+      "mtk-9500s",
+      "arm-x925",
+      "arm-a725"
+     ],
+     "evidence": "1x Cortex-X925 + 3x Cortex-X4 + 4x Cortex-A720, todos Armv9.2-A segundo a Arm"
+    }
+   }
+  },
+  {
+   "id": "helio-a22",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio A22",
+   "platform": "mt6761",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6761"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-ice"
+     ],
+     "evidence": "código do chip: MT6761"
+    },
+    "cores": {
+     "value": 4,
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-12053"
+     ],
+     "evidence": "4 núcleos"
+    },
+    "gpu": {
+     "value": "PowerVR GE8320",
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-12053"
+     ],
+     "evidence": "GPU PowerVR GE8320"
+    }
+   }
+  },
+  {
+   "id": "helio-g35",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G35",
+   "platform": "mt6765",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6765"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-angelicain"
+     ],
+     "evidence": "código do chip: MT6765"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-10482"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "PowerVR GE8320",
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-10482"
+     ],
+     "evidence": "GPU PowerVR GE8320"
+    }
+   }
+  },
+  {
+   "id": "helio-g36",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G36",
+   "platform": "mt6765",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6765V/XB",
+      "MT6765"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-485190"
+     ],
+     "evidence": "código do chip: MT6765V/XB, MT6765"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-485190"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "IMG GE8320",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-485190"
+     ],
+     "evidence": "GPU IMG GE8320"
+    },
+    "isa": {
+     "value": "armv8-a",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-c61",
+      "arm-v8x"
+     ],
+     "evidence": "8 núcleos Cortex-A53 na página oficial; Cortex-A53 é Armv8.0-A no guia da Arm"
+    }
+   }
+  },
+  {
+   "id": "helio-g80",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G80",
+   "platform": "mt6768",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6768"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-shiva"
+     ],
+     "evidence": "código do chip: MT6768"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-45151"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G52 MC2",
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-45151"
+     ],
+     "evidence": "GPU Mali-G52 MC2"
+    }
+   }
+  },
+  {
+   "id": "helio-g81-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G81-Ultra",
+   "platform": "mt6768",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6768"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-lake"
+     ],
+     "evidence": "código do chip: MT6768"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-13435"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G52 MC2",
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-13435"
+     ],
+     "evidence": "GPU Mali-G52 MC2"
+    },
+    "isa": {
+     "value": "armv8.2-a",
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-13435",
+      "arm-v8x"
+     ],
+     "evidence": "2x Cortex-A75 + 6x Cortex-A55; ambos Armv8.2-A no guia da Arm"
+    }
+   }
+  },
+  {
+   "id": "helio-g85",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G85",
+   "platform": "mt6768",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6768"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-gale"
+     ],
+     "evidence": "código do chip: MT6768"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-12126"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G52 MC2",
+     "confidence": "MEDIUM",
+     "sources": [
+      "gsma-12126"
+     ],
+     "evidence": "GPU Mali-G52 MC2"
+    }
+   }
+  },
+  {
+   "id": "helio-g91-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G91-Ultra",
+   "platform": "mt6768",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6769",
+      "MT6768"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-206711"
+     ],
+     "evidence": "código do chip: MT6769, MT6768"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-206711"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G52 MC2",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-206711"
+     ],
+     "evidence": "GPU Mali-G52 MC2"
+    }
+   }
+  },
+  {
+   "id": "helio-g95",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G95",
+   "platform": "mt6785",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6785"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-rosemary"
+     ],
+     "evidence": "código do chip: MT6785"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m5s"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G76 MC4",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m5s"
+     ],
+     "evidence": "GPU Mali-G76 MC4"
+    }
+   }
+  },
+  {
+   "id": "helio-g96",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G96",
+   "platform": "mt6781",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6781"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-fleur"
+     ],
+     "evidence": "código do chip: MT6781"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m4-pro"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G57 MC2",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m4-pro"
+     ],
+     "evidence": "GPU Mali-G57 MC2"
+    }
+   }
+  },
+  {
+   "id": "helio-g99",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G99",
+   "platform": "mt6789",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6789",
+      "MT6789V/CD",
+      "MT8781V/NA"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-rock"
+     ],
+     "evidence": "código do chip: MT6789, MT6789V/CD, MT8781V/NA"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m5"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G57 MC2",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m5"
+     ],
+     "evidence": "GPU Mali-G57 MC2"
+    }
+   }
+  },
+  {
+   "id": "helio-g99-ultra",
+   "vendor": "MEDIATEK",
+   "family": "Helio",
+   "name": "Helio G99-Ultra",
+   "platform": "mt6789",
+   "facts": {
+    "codes": {
+     "value": [
+      "MT6789G",
+      "MT6789",
+      "MT8781V/NA"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-emerald"
+     ],
+     "evidence": "código do chip: MT6789G, MT6789, MT8781V/NA"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m6-pro"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G57 MC2",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-m6-pro"
+     ],
+     "evidence": "GPU Mali-G57 MC2"
+    }
+   }
+  },
+  {
+   "id": "jlq-jr510",
+   "vendor": "OTHER",
+   "family": "JLQ",
+   "name": "JLQ JR510",
+   "platform": "jr510",
+   "facts": {
+    "codes": {
+     "value": [
+      "JR510"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-frost"
+     ],
+     "evidence": "código do chip: JR510"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-c40"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G52",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-c40"
+     ],
+     "evidence": "GPU Mali-G52"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-4-gen-2",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 4 Gen 2",
+   "platform": "parrot",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM4450"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g2"
+     ],
+     "evidence": "código do chip: SM4450"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g2"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 613",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g2"
+     ],
+     "evidence": "GPU Adreno 613"
+    },
+    "generation": {
+     "value": "Gen 2",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g2"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-4-gen-4",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 4 Gen 4",
+   "platform": "parrot",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM4450-AF",
+      "SM4450"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g4"
+     ],
+     "evidence": "código do chip: SM4450-AF, SM4450"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g4"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 613",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g4"
+     ],
+     "evidence": "GPU Adreno 613"
+    },
+    "generation": {
+     "value": "Gen 4",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g4"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-4-gen-5",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 4 Gen 5",
+   "platform": "malabar",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM4850"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g5"
+     ],
+     "evidence": "código do chip: SM4850"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g5"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 5",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4g5"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-4s-gen-2",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 4s Gen 2",
+   "platform": "pitti",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM4635"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4sg2"
+     ],
+     "evidence": "código do chip: SM4635"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4sg2"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 2",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-4sg2"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-6-gen-3",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 6 Gen 3",
+   "platform": "parrot",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6475-AB",
+      "SM6475"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6g3"
+     ],
+     "evidence": "código do chip: SM6475-AB, SM6475"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6g3"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 3",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6g3"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-6-gen-5",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 6 Gen 5",
+   "platform": "chora",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6850"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6g5"
+     ],
+     "evidence": "código do chip: SM6850"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6g5"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 5",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6g5"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-662",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 662",
+   "platform": "bengal",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6115"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-662"
+     ],
+     "evidence": "código do chip: SM6115"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-662"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 610",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-662"
+     ],
+     "evidence": "GPU Adreno 610"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-685",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 685",
+   "platform": "bengal",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6225-AD",
+      "SM6225"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-685"
+     ],
+     "evidence": "código do chip: SM6225-AD, SM6225"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-685"
+     ],
+     "evidence": "8 núcleos"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-695",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 695",
+   "platform": "holi",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6375"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-695"
+     ],
+     "evidence": "código do chip: SM6375"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-695"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 619",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-x5-5g"
+     ],
+     "evidence": "GPU Adreno 619"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-6s-4g-gen-2",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 6s 4G Gen 2",
+   "platform": "bengal",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6225-AF",
+      "SM6225"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6s4g2"
+     ],
+     "evidence": "código do chip: SM6225-AF, SM6225"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6s4g2"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 610",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-703034"
+     ],
+     "evidence": "GPU Adreno 610"
+    },
+    "generation": {
+     "value": "Gen 2",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6s4g2"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-6s-gen-3",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 6s Gen 3",
+   "platform": "blair",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6375-AC",
+      "SM6370",
+      "SM6375"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6sg3"
+     ],
+     "evidence": "código do chip: SM6375-AC, SM6370, SM6375"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6sg3"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 3",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6sg3"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-6s-gen-4",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 6s Gen 4",
+   "platform": "parrot",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM6435-AA",
+      "SM6435"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6sg4"
+     ],
+     "evidence": "código do chip: SM6435-AA, SM6435"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6sg4"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 4",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-6sg4"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-7-gen-4",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 7 Gen 4",
+   "platform": null,
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7750-AB",
+      "SM7750"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7g4"
+     ],
+     "evidence": "código do chip: SM7750-AB, SM7750"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7g4"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 4",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7g4"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-7-plus-gen-2",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 7+ Gen 2",
+   "platform": "taro",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7475-AB",
+      "SM7475"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7pg2"
+     ],
+     "evidence": "código do chip: SM7475-AB, SM7475"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7pg2"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 725",
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-marble"
+     ],
+     "evidence": "GPU Adreno 725"
+    },
+    "generation": {
+     "value": "Gen 2",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7pg2"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-720g",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 720G",
+   "platform": "atoll",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7125"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-720g"
+     ],
+     "evidence": "código do chip: SM7125"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-720g"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 618",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-720g"
+     ],
+     "evidence": "GPU Adreno 618"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-730g",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 730G",
+   "platform": "sm6150",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7150-AB",
+      "SM7150"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-730g"
+     ],
+     "evidence": "código do chip: SM7150-AB, SM7150"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-730g"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 618",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-730g"
+     ],
+     "evidence": "GPU Adreno 618"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-732g",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 732G",
+   "platform": "sm6150",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7150-AC",
+      "SM7150"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-732g"
+     ],
+     "evidence": "código do chip: SM7150-AC, SM7150"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-732g"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 618",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-732g"
+     ],
+     "evidence": "GPU Adreno 618"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-778g",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 778G",
+   "platform": "lahaina",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7325"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-778g"
+     ],
+     "evidence": "código do chip: SM7325"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-778g"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 642L",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-778g"
+     ],
+     "evidence": "GPU Adreno 642L"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-7s-gen-2",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 7s Gen 2",
+   "platform": "parrot",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7435-AB",
+      "SM7435"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7sg2"
+     ],
+     "evidence": "código do chip: SM7435-AB, SM7435"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7sg2"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 710",
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-garnet"
+     ],
+     "evidence": "GPU Adreno 710"
+    },
+    "generation": {
+     "value": "Gen 2",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7sg2"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-7s-gen-4",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 7s Gen 4",
+   "platform": "volcano",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM7635-AC",
+      "SM7635"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7sg4"
+     ],
+     "evidence": "código do chip: SM7635-AC, SM7635"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7sg4"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 810",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-628081"
+     ],
+     "evidence": "GPU Adreno 810"
+    },
+    "generation": {
+     "value": "Gen 4",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-7sg4"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8-elite",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8 Elite",
+   "platform": "sun",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8750-AB",
+      "SM8750-AC",
+      "SM8750-3-AB",
+      "SM8750"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8e"
+     ],
+     "evidence": "código do chip: SM8750-AB, SM8750-AC, SM8750-3-AB, SM8750"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8e"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 830",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-628083"
+     ],
+     "evidence": "GPU Adreno 830"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8-elite-gen-5",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8 Elite Gen 5",
+   "platform": "canoe",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8850-AC",
+      "SM8850-5-AC",
+      "SM8850"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8eg5"
+     ],
+     "evidence": "código do chip: SM8850-AC, SM8850-5-AC, SM8850"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8eg5"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 840",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-628087"
+     ],
+     "evidence": "GPU Adreno 840"
+    },
+    "generation": {
+     "value": "Gen 5",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8eg5"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8-elite-gen-5-v",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8 Elite Gen 5 V Series",
+   "platform": "canoe",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8850-1-AB",
+      "SM8850"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8eg5v"
+     ],
+     "evidence": "código do chip: SM8850-1-AB, SM8850"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8eg5v"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 5",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8eg5v"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8-gen-1",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8 Gen 1",
+   "platform": "taro",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8450"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g1"
+     ],
+     "evidence": "código do chip: SM8450"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g1"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 1",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g1"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8-gen-2",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8 Gen 2",
+   "platform": "kalama",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8550-AB",
+      "SM8550-AC2",
+      "SM8550"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g2"
+     ],
+     "evidence": "código do chip: SM8550-AB, SM8550-AC2, SM8550"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g2"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 740",
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-vermeer"
+     ],
+     "evidence": "GPU Adreno 740"
+    },
+    "generation": {
+     "value": "Gen 2",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g2"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8-gen-3",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8 Gen 3",
+   "platform": "pineapple",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8650-AB",
+      "SM8650-AC",
+      "SM8650-AA",
+      "SM8650"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g3"
+     ],
+     "evidence": "código do chip: SM8650-AB, SM8650-AC, SM8650-AA, SM8650"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g3"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "generation": {
+     "value": "Gen 3",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8g3"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8-plus-gen-1",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8+ Gen 1",
+   "platform": "taro",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8475",
+      "SM8425"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8pg1"
+     ],
+     "evidence": "código do chip: SM8475, SM8425"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8pg1"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 730",
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-mondrian"
+     ],
+     "evidence": "GPU Adreno 730"
+    },
+    "generation": {
+     "value": "Gen 1",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8pg1"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-845",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 845",
+   "platform": "sdm845",
+   "facts": {
+    "codes": {
+     "value": [
+      "SDM845"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-845"
+     ],
+     "evidence": "código do chip: SDM845"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-845"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 630",
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-beryllium"
+     ],
+     "evidence": "GPU Adreno 630"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-860",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 860",
+   "platform": "msmnile",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8150-AC",
+      "SM8150"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-vayu"
+     ],
+     "evidence": "código do chip: SM8150-AC, SM8150"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-vayu"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 640",
+     "confidence": "MEDIUM",
+     "sources": [
+      "wiki-vayu"
+     ],
+     "evidence": "GPU Adreno 640"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-865",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 865",
+   "platform": "kona",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8250"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-865"
+     ],
+     "evidence": "código do chip: SM8250"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-865"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 650",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-865"
+     ],
+     "evidence": "GPU Adreno 650"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-870",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 870",
+   "platform": "kona",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8250-AC",
+      "SM8250"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-870"
+     ],
+     "evidence": "código do chip: SM8250-AC, SM8250"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-870"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 650",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-870"
+     ],
+     "evidence": "GPU Adreno 650"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8s-gen-3",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8s Gen 3",
+   "platform": "pineapple",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8635"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8sg3"
+     ],
+     "evidence": "código do chip: SM8635"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8sg3"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 735",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-ka-165333"
+     ],
+     "evidence": "GPU Adreno 735"
+    },
+    "generation": {
+     "value": "Gen 3",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8sg3"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "snapdragon-8s-gen-4",
+   "vendor": "QUALCOMM",
+   "family": "Snapdragon",
+   "name": "Snapdragon 8s Gen 4",
+   "platform": "sun",
+   "facts": {
+    "codes": {
+     "value": [
+      "SM8735"
+     ],
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8sg4"
+     ],
+     "evidence": "código do chip: SM8735"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8sg4"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Adreno 825",
+     "confidence": "HIGH",
+     "sources": [
+      "poco-poco-f7"
+     ],
+     "evidence": "GPU Adreno 825"
+    },
+    "generation": {
+     "value": "Gen 4",
+     "confidence": "HIGH",
+     "sources": [
+      "qc-8sg4"
+     ],
+     "evidence": "geração contida no nome oficial"
+    }
+   }
+  },
+  {
+   "id": "unisoc-t7250",
+   "vendor": "OTHER",
+   "family": "UNISOC",
+   "name": "UNISOC T7250",
+   "platform": "ums9230",
+   "facts": {
+    "codes": {
+     "value": [
+      "T7250",
+      "UMS9230E",
+      "UMS9230"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "tree-serenity"
+     ],
+     "evidence": "código do chip: T7250, UMS9230E, UMS9230"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-c71"
+     ],
+     "evidence": "8 núcleos"
+    },
+    "gpu": {
+     "value": "Mali-G57",
+     "confidence": "HIGH",
+     "sources": [
+      "mi-poco-c71"
+     ],
+     "evidence": "GPU Mali-G57"
+    }
+   }
+  },
+  {
+   "id": "unisoc-t8300",
+   "vendor": "OTHER",
+   "family": "UNISOC",
+   "name": "UNISOC T8300",
+   "platform": null,
+   "facts": {
+    "codes": {
+     "value": [
+      "T8300"
+     ],
+     "confidence": "MEDIUM",
+     "sources": [
+      "91m-c85x"
+     ],
+     "evidence": "código do chip: T8300"
+    },
+    "cores": {
+     "value": 8,
+     "confidence": "MEDIUM",
+     "sources": [
+      "91m-c85x"
+     ],
+     "evidence": "8 núcleos"
+    }
+   }
+  }
+ ],
+ "devices": {
+  "alioth|POCO F3": {
+   "soc": {
+    "value": "snapdragon-870",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f3"
+    ],
+    "evidence": "POCO F3 com Snapdragon 870"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f3"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f3"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f3"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-alioth"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma kona"
+   }
+  },
+  "angelicain|POCO C3": {
+   "soc": {
+    "value": "helio-g35",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10482"
+    ],
+    "evidence": "POCO C3 com Helio G35"
+   },
+   "ramGb": {
+    "value": [
+     3,
+     4
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10482"
+    ],
+    "evidence": "variantes físicas: 3/4 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10482"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10482"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "angelicain|POCO C31": {
+   "soc": {
+    "value": "helio-g35",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-11134"
+    ],
+    "evidence": "POCO C31 com Helio G35"
+   },
+   "ramGb": {
+    "value": [
+     3,
+     4
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-11134"
+    ],
+    "evidence": "variantes físicas: 3/4 GB"
+   }
+  },
+  "annibale|POCO F8 Pro": {
+   "soc": {
+    "value": "snapdragon-8-elite",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628083"
+    ],
+    "evidence": "POCO F8 Pro com Snapdragon 8 Elite"
+   },
+   "ramGb": {
+    "value": [
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628083"
+    ],
+    "evidence": "variantes físicas: 12 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628083"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628083"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-annibale"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma sun"
+   }
+  },
+  "arctic|POCO C81": {
+   "soc": {
+    "value": "unisoc-t7250",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c81"
+    ],
+    "evidence": "POCO C81 com UNISOC T7250"
+   },
+   "ramGb": {
+    "value": [
+     4
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c81"
+    ],
+    "evidence": "variantes físicas: 4 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c81"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c81"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-arctic"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma ums9230"
+   }
+  },
+  "arctic|POCO C81 Pro": {
+   "soc": {
+    "value": "unisoc-t7250",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c81-pro"
+    ],
+    "evidence": "POCO C81 Pro com UNISOC T7250"
+   },
+   "ramGb": {
+    "value": [
+     4
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c81-pro"
+    ],
+    "evidence": "variantes físicas: 4 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-692393"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-692393"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-arctic"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma ums9230"
+   }
+  },
+  "aresin|POCO F3 GT": {
+   "soc": {
+    "value": "dimensity-1200",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10886"
+    ],
+    "evidence": "POCO F3 GT com Dimensity 1200"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10886"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10886"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10886"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "athens|POCO F9 Pro": {
+   "soc": {
+    "value": "snapdragon-8-elite-gen-5-v",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728426"
+    ],
+    "evidence": "POCO F9 Pro com Snapdragon 8 Elite Gen 5 V Series"
+   },
+   "ramGb": {
+    "value": [
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728426"
+    ],
+    "evidence": "variantes físicas: 12 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728426"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728426"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-athens"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 2 de 2 árvores com plataforma canoe"
+   }
+  },
+  "beryllium|POCO F1": {
+   "soc": {
+    "value": "snapdragon-845",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-bd-f1"
+    ],
+    "evidence": "POCO F1 com Snapdragon 845"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "wiki-beryllium"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 27,
+    "confidence": "HIGH",
+    "sources": [
+     "micode"
+    ],
+    "evidence": "lançado com Android 8.1"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "wiki-beryllium"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-beryllium"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 4 de 4 árvores com plataforma sdm845"
+   }
+  },
+  "beryl|POCO M7 Pro 5G": {
+   "soc": {
+    "value": "dimensity-7025-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-m7-pro-5g"
+    ],
+    "evidence": "POCO M7 Pro 5G com Dimensity 7025-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-549941"
+    ],
+    "evidence": "variantes físicas: 6/8/12 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-r2866"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-r2866"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-beryl"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma mt6855"
+   }
+  },
+  "bhima|POCO X3 Pro": {
+   "soc": {
+    "value": "snapdragon-860",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x3-pro"
+    ],
+    "evidence": "POCO X3 Pro com Snapdragon 860"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x3-pro"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-vayu"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x3-pro"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "blue|POCO C61": {
+   "soc": {
+    "value": "helio-g36",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-485190"
+    ],
+    "evidence": "POCO C61 com Helio G36"
+   },
+   "ramGb": {
+    "value": [
+     3,
+     4
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c61"
+    ],
+    "evidence": "variantes físicas: 3/4 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-485419"
+    ],
+    "evidence": "lançado com Android 14"
+   }
+  },
+  "breeze|POCO M6 Plus 5G": {
+   "soc": {
+    "value": "snapdragon-4-gen-2",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13119"
+    ],
+    "evidence": "POCO M6 Plus 5G com Snapdragon 4 Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13119"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13119"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13119"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-breeze"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 9 de 9 árvores com plataforma parrot"
+   }
+  },
+  "brussels|POCO X8 Power": {
+   "soc": {
+    "value": "snapdragon-6-gen-5",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-x8-power"
+    ],
+    "evidence": "POCO X8 Power com Snapdragon 6 Gen 5"
+   },
+   "ramGb": {
+    "value": [
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-x8-power"
+    ],
+    "evidence": "variantes físicas: 8 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-x8-power"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-x8-power"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-brussels"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 1 de 1 árvores com plataforma chora"
+   }
+  },
+  "camellian|POCO M3 Pro 5G": {
+   "soc": {
+    "value": "dimensity-700",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "POCO M3 Pro 5G com Dimensity 700"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "camellia|POCO M3 Pro 5G": {
+   "soc": {
+    "value": "dimensity-700",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "POCO M3 Pro 5G com Dimensity 700"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m3-pro-5g"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-camellia"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 12 de 12 árvores com plataforma mt6833"
+   }
+  },
+  "citrine|POCO M7 Pro 5G": {
+   "soc": {
+    "value": "dimensity-7025-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-m7-pro-5g"
+    ],
+    "evidence": "POCO M7 Pro 5G com Dimensity 7025-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-549941"
+    ],
+    "evidence": "variantes físicas: 6/8/12 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-r2866"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-r2866"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-citrine"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 1 de 1 árvores com plataforma mt6855"
+   }
+  },
+  "citrus|POCO M3": {
+   "soc": {
+    "value": "snapdragon-662",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-07267"
+    ],
+    "evidence": "POCO M3 com Snapdragon 662"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-bd-m3"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-07267"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-07267"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-citrus"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma bengal"
+   }
+  },
+  "creek|POCO M7": {
+   "soc": {
+    "value": "snapdragon-685",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m7"
+    ],
+    "evidence": "POCO M7 com Snapdragon 685"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m7"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-14071"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m7"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-creek"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma bengal"
+   }
+  },
+  "darwin|POCO X8s": {
+   "soc": {
+    "value": "snapdragon-7-gen-4",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x8s"
+    ],
+    "evidence": "POCO X8s com Snapdragon 7 Gen 4"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x8s"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-737031"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-737031"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   }
+  },
+  "dash|POCO X8 Pro Max": {
+   "soc": {
+    "value": "dimensity-9500s",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-x8-pro-max"
+    ],
+    "evidence": "POCO X8 Pro Max com Dimensity 9500s"
+   },
+   "ramGb": {
+    "value": [
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-x8-pro-max"
+    ],
+    "evidence": "variantes físicas: 12 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-676346"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-676346"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-dash"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 9 de 9 árvores com plataforma mt6991"
+   }
+  },
+  "dew|POCO C85": {
+   "soc": {
+    "value": "helio-g81-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-c85"
+    ],
+    "evidence": "POCO C85 com Helio G81-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-c85"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-598270"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-598270"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-dew"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 7 de 7 árvores com plataforma mt6768"
+   }
+  },
+  "dizi|POCO Pad": {
+   "soc": {
+    "value": "snapdragon-7s-gen-2",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-167204"
+    ],
+    "evidence": "POCO Pad com Snapdragon 7s Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-pad"
+    ],
+    "evidence": "variantes físicas: 8 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-167204"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-167204"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-dizi"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma parrot"
+   }
+  },
+  "duchamp|POCO X6 Pro 5G": {
+   "soc": {
+    "value": "dimensity-8300-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-90062"
+    ],
+    "evidence": "POCO X6 Pro 5G com Dimensity 8300-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-90062"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-90062"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-90062"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-duchamp"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma mt6897"
+   }
+  },
+  "earth|POCO C55": {
+   "soc": {
+    "value": "helio-g85",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12126"
+    ],
+    "evidence": "POCO C55 com Helio G85"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12126"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12126"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12126"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-earth"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 10 de 10 árvores com plataforma mt6768"
+   }
+  },
+  "emerald|POCO M6 Pro": {
+   "soc": {
+    "value": "helio-g99-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m6-pro"
+    ],
+    "evidence": "POCO M6 Pro com Helio G99-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m6-pro"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "MEDIUM",
+    "sources": [
+     "cpoco-102034"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m6-pro"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-emerald"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 11 de 11 árvores com plataforma mt6789"
+   }
+  },
+  "evergreen|POCO M4 Pro 5G": {
+   "soc": {
+    "value": "dimensity-810",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro-5g"
+    ],
+    "evidence": "POCO M4 Pro 5G com Dimensity 810"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro-5g"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro-5g"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro-5g"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-evergreen"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 5 de 5 árvores com plataforma mt6833"
+   }
+  },
+  "flame|POCO M7 5G": {
+   "soc": {
+    "value": "snapdragon-4-gen-2",
+    "confidence": "MEDIUM",
+    "sources": [
+     "dh-m7-5g"
+    ],
+    "evidence": "POCO M7 5G com Snapdragon 4 Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "dh-m7-5g"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "dh-m7-5g"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "dh-m7-5g"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-flame"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma parrot"
+   }
+  },
+  "fleur|POCO M4 Pro": {
+   "soc": {
+    "value": "helio-g96",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "POCO M4 Pro com Helio G96"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-fleur"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma mt6781"
+   }
+  },
+  "flourite|POCO M8 Pro 5G": {
+   "soc": {
+    "value": "snapdragon-7s-gen-4",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-649316"
+    ],
+    "evidence": "POCO M8 Pro 5G com Snapdragon 7s Gen 4"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-649316"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-649316"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-649316"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-flourite"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 2 de 2 árvores com plataforma volcano"
+   }
+  },
+  "flute|POCO Pad M1": {
+   "soc": {
+    "value": "snapdragon-7s-gen-4",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628081"
+    ],
+    "evidence": "POCO Pad M1 com Snapdragon 7s Gen 4"
+   },
+   "ramGb": {
+    "value": [
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-pad-m1"
+    ],
+    "evidence": "variantes físicas: 8 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628081"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628081"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-flute"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 1 de 1 árvores com plataforma volcano"
+   }
+  },
+  "frost|POCO C40": {
+   "soc": {
+    "value": "jlq-jr510",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-c40"
+    ],
+    "evidence": "POCO C40 com JLQ JR510"
+   },
+   "ramGb": {
+    "value": [
+     3,
+     4
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-c40"
+    ],
+    "evidence": "variantes físicas: 3/4 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-11461"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-11461"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-frost"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 4 de 4 árvores com plataforma jr510"
+   }
+  },
+  "gale|POCO C65": {
+   "soc": {
+    "value": "helio-g85",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-47283"
+    ],
+    "evidence": "POCO C65 com Helio G85"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-47283"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "HIGH",
+    "sources": [
+     "micode"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-47283"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-gale"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 12 de 12 árvores com plataforma mt6768"
+   }
+  },
+  "garnet|POCO X6 5G": {
+   "soc": {
+    "value": "snapdragon-7s-gen-2",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x6"
+    ],
+    "evidence": "POCO X6 5G com Snapdragon 7s Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x6"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-90057"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-90057"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-garnet"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 7 de 7 árvores com plataforma parrot"
+   }
+  },
+  "gram|POCO M2 Pro": {
+   "soc": {
+    "value": "snapdragon-720g",
+    "confidence": "HIGH",
+    "sources": [
+     "pocoin-m2-pro"
+    ],
+    "evidence": "POCO M2 Pro com Snapdragon 720G"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "pocoin-m2-pro"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-gram"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-gram"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-gram"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 4 de 4 árvores com plataforma atoll"
+   }
+  },
+  "guitar|POCO Pad C1": {
+   "soc": {
+    "value": "snapdragon-6s-4g-gen-2",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-703034"
+    ],
+    "evidence": "POCO Pad C1 com Snapdragon 6s 4G Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-703034"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-703034"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-703034"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   }
+  },
+  "gust|POCO C65": {
+   "soc": {
+    "value": "helio-g85",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-47283"
+    ],
+    "evidence": "POCO C65 com Helio G85"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-47283"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "HIGH",
+    "sources": [
+     "micode"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-47283"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-gust"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 1 de 1 árvores com plataforma mt6768"
+   }
+  },
+  "ingres|POCO F4 GT": {
+   "soc": {
+    "value": "snapdragon-8-gen-1",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f4-gt"
+    ],
+    "evidence": "POCO F4 GT com Snapdragon 8 Gen 1"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f4-gt"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f4-gt"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f4-gt"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-ingres"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 4 de 4 árvores com plataforma taro"
+   }
+  },
+  "iolite|POCO X8": {
+   "soc": {
+    "value": "snapdragon-6s-gen-4",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x8"
+    ],
+    "evidence": "POCO X8 com Snapdragon 6s Gen 4"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x8"
+    ],
+    "evidence": "variantes físicas: 6/8/12 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728421"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728421"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-iolite"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 1 de 1 árvores com plataforma parrot"
+   }
+  },
+  "karna|POCO X3": {
+   "soc": {
+    "value": "snapdragon-732g",
+    "confidence": "HIGH",
+    "sources": [
+     "pocoin-x3"
+    ],
+    "evidence": "POCO X3 com Snapdragon 732G"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "pocoin-x3"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-karna"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-karna"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma sm6150"
+   }
+  },
+  "klee|POCO X8 Pro": {
+   "soc": {
+    "value": "dimensity-8500-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x8-pro"
+    ],
+    "evidence": "POCO X8 Pro com Dimensity 8500-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x8-pro"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-676361"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-676361"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-klee"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 10 de 10 árvores com plataforma mt6899"
+   }
+  },
+  "kunzite|POCO M8 5G": {
+   "soc": {
+    "value": "snapdragon-6-gen-3",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m8-5g"
+    ],
+    "evidence": "POCO M8 5G com Snapdragon 6 Gen 3"
+   },
+   "ramGb": {
+    "value": [
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m8-5g"
+    ],
+    "evidence": "variantes físicas: 8 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-649318"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-649318"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-kunzite"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 5 de 5 árvores com plataforma parrot"
+   }
+  },
+  "lake|POCO C75": {
+   "soc": {
+    "value": "helio-g81-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c75"
+    ],
+    "evidence": "POCO C75 com Helio G81-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c75"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13435"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c75"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-lake"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 9 de 9 árvores com plataforma mt6768"
+   }
+  },
+  "leedsa|POCO C95 Pro": {
+   "soc": {
+    "value": "helio-g91-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c95-pro"
+    ],
+    "evidence": "POCO C95 Pro com Helio G91-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c95-pro"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-732590"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-732590"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   }
+  },
+  "light|POCO M4 5G": {
+   "soc": {
+    "value": "dimensity-700",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "POCO M4 5G com Dimensity 700"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-light"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma mt6833"
+   }
+  },
+  "lmi|POCO F2 Pro": {
+   "soc": {
+    "value": "snapdragon-865",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-f2-pro-old"
+    ],
+    "evidence": "POCO F2 Pro com Snapdragon 865"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-uk-f2-pro"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-lmi"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-f2-pro-old"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-lmi"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 9 de 9 árvores com plataforma kona"
+   }
+  },
+  "malachite|POCO X7": {
+   "soc": {
+    "value": "dimensity-7300-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x7"
+    ],
+    "evidence": "POCO X7 com Dimensity 7300-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-x7"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "cpoco-113564"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "cpoco-113564"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-malachite"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 5 de 5 árvores com plataforma mt6878"
+   }
+  },
+  "marblein|POCO F5": {
+   "soc": {
+    "value": "snapdragon-7-plus-gen-2",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-f5"
+    ],
+    "evidence": "POCO F5 com Snapdragon 7+ Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-f5"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13661"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13661"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "marble|POCO F5": {
+   "soc": {
+    "value": "snapdragon-7-plus-gen-2",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-f5"
+    ],
+    "evidence": "POCO F5 com Snapdragon 7+ Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-f5"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13661"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13661"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-marble"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 2 de 2 árvores com plataforma taro"
+   }
+  },
+  "miel|POCO M4 Pro": {
+   "soc": {
+    "value": "helio-g96",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "POCO M4 Pro com Helio G96"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-pro"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-miel"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 1 de 1 árvores com plataforma mt6781"
+   }
+  },
+  "miro|POCO F7 Ultra": {
+   "soc": {
+    "value": "snapdragon-8-elite",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f7-ultra"
+    ],
+    "evidence": "POCO F7 Ultra com Snapdragon 8 Elite"
+   },
+   "ramGb": {
+    "value": [
+     12,
+     16
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f7-ultra"
+    ],
+    "evidence": "variantes físicas: 12/16 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-546593"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-546593"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-miro"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 2 de 2 árvores com plataforma sun"
+   }
+  },
+  "mist|POCO M8 Power 5G": {
+   "soc": {
+    "value": "snapdragon-4-gen-4",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-m8-power"
+    ],
+    "evidence": "POCO M8 Power 5G com Snapdragon 4 Gen 4"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-m8-power"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-m8-power"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-m8-power"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-mist"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 2 de 2 árvores com plataforma parrot"
+   }
+  },
+  "mondrian|POCO F5 Pro": {
+   "soc": {
+    "value": "snapdragon-8-plus-gen-1",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13700"
+    ],
+    "evidence": "POCO F5 Pro com Snapdragon 8+ Gen 1"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13700"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13700"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-13700"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-mondrian"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 3 de 3 árvores com plataforma taro"
+   }
+  },
+  "moonstone|POCO X5 5G": {
+   "soc": {
+    "value": "snapdragon-695",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-x5-5g"
+    ],
+    "evidence": "POCO X5 5G com Snapdragon 695"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-x5-5g"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12522"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12522"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-moonstone"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 6 de 6 árvores com plataforma holi"
+   }
+  },
+  "moon|POCO M6": {
+   "soc": {
+    "value": "helio-g91-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m6"
+    ],
+    "evidence": "POCO M6 com Helio G91-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m6"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-206711"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-206711"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-moon"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 4 de 4 árvores com plataforma mt6768"
+   }
+  },
+  "munch|POCO F4": {
+   "soc": {
+    "value": "snapdragon-870",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f4"
+    ],
+    "evidence": "POCO F4 com Snapdragon 870"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f4"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "MEDIUM",
+    "sources": [
+     "nbc-f4"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f4"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-munch"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 7 de 7 árvores com plataforma kona"
+   }
+  },
+  "myron|POCO F8 Ultra": {
+   "soc": {
+    "value": "snapdragon-8-elite-gen-5",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628087"
+    ],
+    "evidence": "POCO F8 Ultra com Snapdragon 8 Elite Gen 5"
+   },
+   "ramGb": {
+    "value": [
+     12,
+     16
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628087"
+    ],
+    "evidence": "variantes físicas: 12/16 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628087"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-628087"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-myron"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 4 de 4 árvores com plataforma canoe"
+   }
+  },
+  "onyx|POCO F7": {
+   "soc": {
+    "value": "snapdragon-8s-gen-4",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f7"
+    ],
+    "evidence": "POCO F7 com Snapdragon 8s Gen 4"
+   },
+   "ramGb": {
+    "value": [
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f7"
+    ],
+    "evidence": "variantes físicas: 12 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "MEDIUM",
+    "sources": [
+     "cpoco-120402"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "cpoco-120402"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-onyx"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 9 de 9 árvores com plataforma sun"
+   }
+  },
+  "peridot|POCO F6": {
+   "soc": {
+    "value": "snapdragon-8s-gen-3",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-166446"
+    ],
+    "evidence": "POCO F6 com Snapdragon 8s Gen 3"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-166446"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-166446"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-166446"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-peridot"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma pineapple"
+   }
+  },
+  "peux|POCO X4 Pro 5G": {
+   "soc": {
+    "value": "snapdragon-695",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "POCO X4 Pro 5G com Snapdragon 695"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-peux"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 1 de 1 árvores com plataforma holi"
+   }
+  },
+  "phoenixin|POCO X2": {
+   "soc": {
+    "value": "snapdragon-730g",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10050"
+    ],
+    "evidence": "POCO X2 com Snapdragon 730G"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10050"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10050"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-10050"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-phoenixin"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 2 de 2 árvores com plataforma sm6150"
+   }
+  },
+  "redwoodin|POCO X5 Pro 5G": {
+   "soc": {
+    "value": "snapdragon-778g",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12524"
+    ],
+    "evidence": "POCO X5 Pro 5G com Snapdragon 778G"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12524"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12524"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "redwood|POCO X5 Pro 5G": {
+   "soc": {
+    "value": "snapdragon-778g",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12524"
+    ],
+    "evidence": "POCO X5 Pro 5G com Snapdragon 778G"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12524"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-12524"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-redwood"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 7 de 7 árvores com plataforma lahaina"
+   }
+  },
+  "rock|POCO M5": {
+   "soc": {
+    "value": "helio-g99",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "POCO M5 com Helio G99"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-rock"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 11 de 11 árvores com plataforma mt6789"
+   }
+  },
+  "rodin|POCO X7 Pro": {
+   "soc": {
+    "value": "dimensity-8400-ultra",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x7-pro"
+    ],
+    "evidence": "POCO X7 Pro com Dimensity 8400-Ultra"
+   },
+   "ramGb": {
+    "value": [
+     8,
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x7-pro"
+    ],
+    "evidence": "variantes físicas: 8/12 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-522489"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-522489"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-rodin"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 11 de 11 árvores com plataforma mt6899"
+   }
+  },
+  "rosemary|POCO M5s": {
+   "soc": {
+    "value": "helio-g95",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5s"
+    ],
+    "evidence": "POCO M5s com Helio G95"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5s"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5s"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5s"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-rosemary"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 10 de 10 árvores com plataforma mt6785"
+   }
+  },
+  "ruan|POCO Pad 5G": {
+   "soc": {
+    "value": "snapdragon-7s-gen-2",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13279"
+    ],
+    "evidence": "POCO Pad 5G com Snapdragon 7s Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13279"
+    ],
+    "evidence": "variantes físicas: 8 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13279"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13279"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-ruan"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 6 de 6 árvores com plataforma parrot"
+   }
+  },
+  "serenity|POCO C71": {
+   "soc": {
+    "value": "unisoc-t7250",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c71"
+    ],
+    "evidence": "POCO C71 com UNISOC T7250"
+   },
+   "ramGb": {
+    "value": [
+     3,
+     4
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c71"
+    ],
+    "evidence": "variantes físicas: 3/4 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c71"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "ANDROID_GO",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-c71"
+    ],
+    "evidence": "sistema de lançamento ANDROID_GO"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-serenity"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 6 de 6 árvores com plataforma ums9230"
+   }
+  },
+  "serenity|POCO C81x": {
+   "soc": {
+    "value": "unisoc-t7250",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c81"
+    ],
+    "evidence": "POCO C81x com UNISOC T7250"
+   },
+   "ramGb": {
+    "value": [
+     3
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c81"
+    ],
+    "evidence": "variantes físicas: 3 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "MEDIUM",
+    "sources": [
+     "beebom-c81x"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "beebom-c81x"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-serenity"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 6 de 6 árvores com plataforma ums9230"
+   }
+  },
+  "shiva|POCO M2": {
+   "soc": {
+    "value": "helio-g80",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-45151"
+    ],
+    "evidence": "POCO M2 com Helio G80"
+   },
+   "ramGb": {
+    "value": [
+     6
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-45151"
+    ],
+    "evidence": "variantes físicas: 6 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-45151"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-45151"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-shiva"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 5 de 5 árvores com plataforma mt6768"
+   }
+  },
+  "sky|POCO M6 Pro 5G": {
+   "soc": {
+    "value": "snapdragon-4-gen-2",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12452"
+    ],
+    "evidence": "POCO M6 Pro 5G com Snapdragon 4 Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12452"
+    ],
+    "evidence": "variantes físicas: 4/6/8 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12452"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12452"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-sky"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 11 de 11 árvores com plataforma parrot"
+   }
+  },
+  "snow|POCO C50": {
+   "soc": {
+    "value": "helio-a22",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12053"
+    ],
+    "evidence": "POCO C50 com Helio A22"
+   },
+   "ramGb": {
+    "value": [
+     2,
+     3
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12053"
+    ],
+    "evidence": "variantes físicas: 2/3 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12053"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "ANDROID_GO",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12053"
+    ],
+    "evidence": "sistema de lançamento ANDROID_GO"
+   },
+   "abis": {
+    "value": [
+     "armeabi-v7a",
+     "armeabi"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-ice",
+     "micode"
+    ],
+    "evidence": "MiCode publica o C50 no mesmo núcleo \"ice\"; árvores ice geradas do recovery de fábrica usam arm/armeabi-v7a (inferência via aparelho gêmeo)"
+   }
+  },
+  "somalia|POCO C85x 5G": {
+   "soc": {
+    "value": "unisoc-t8300",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c85x"
+    ],
+    "evidence": "POCO C85x 5G com UNISOC T8300"
+   },
+   "ramGb": {
+    "value": [
+     4
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c85x"
+    ],
+    "evidence": "variantes físicas: 4 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c85x"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "91m-c85x"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   }
+  },
+  "songyuan|POCO F9 Ultra": {
+   "soc": {
+    "value": "snapdragon-8-elite-gen-5",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f9-ultra"
+    ],
+    "evidence": "POCO F9 Ultra com Snapdragon 8 Elite Gen 5"
+   },
+   "ramGb": {
+    "value": [
+     12,
+     16
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-f9-ultra"
+    ],
+    "evidence": "variantes físicas: 12/16 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728427"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-728427"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   }
+  },
+  "spring|POCO M7 Plus 5G": {
+   "soc": {
+    "value": "snapdragon-6s-gen-3",
+    "confidence": "HIGH",
+    "sources": [
+     "pocoin-m7-plus"
+    ],
+    "evidence": "POCO M7 Plus 5G com Snapdragon 6s Gen 3"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-14046"
+    ],
+    "evidence": "variantes físicas: 4/6/8 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-14046"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-14046"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-spring"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 5 de 5 árvores com plataforma blair"
+   }
+  },
+  "steppe|POCO M8x 5G": {
+   "soc": {
+    "value": "snapdragon-4-gen-5",
+    "confidence": "MEDIUM",
+    "sources": [
+     "fa-m8x"
+    ],
+    "evidence": "POCO M8x 5G com Snapdragon 4 Gen 5"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "fa-m8x"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 36,
+    "confidence": "MEDIUM",
+    "sources": [
+     "fa-m8x"
+    ],
+    "evidence": "lançado com Android 16"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "fa-m8x"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-steppe"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 4 de 4 árvores com plataforma malabar"
+   }
+  },
+  "stone|POCO M5": {
+   "soc": {
+    "value": "helio-g99",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "POCO M5 com Helio G99"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m5"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "surya|POCO X3 NFC": {
+   "soc": {
+    "value": "snapdragon-732g",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-uk-x3-nfc"
+    ],
+    "evidence": "POCO X3 NFC com Snapdragon 732G"
+   },
+   "ramGb": {
+    "value": [
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-uk-x3-nfc"
+    ],
+    "evidence": "variantes físicas: 6 GB"
+   },
+   "launchApi": {
+    "value": 29,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-uk-x3-nfc"
+    ],
+    "evidence": "lançado com Android 10"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-uk-x3-nfc"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-surya"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma sm6150"
+   }
+  },
+  "thunder|POCO M4 5G": {
+   "soc": {
+    "value": "dimensity-700",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "POCO M4 5G com Dimensity 700"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "variantes físicas: 4/6 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-m4-5g"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   }
+  },
+  "tornado|POCO C85 5G": {
+   "soc": {
+    "value": "dimensity-6300",
+    "confidence": "MEDIUM",
+    "sources": [
+     "digit-c85-5g"
+    ],
+    "evidence": "POCO C85 5G com Dimensity 6300"
+   },
+   "ramGb": {
+    "value": [
+     4,
+     6,
+     8
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "croma-c85-5g"
+    ],
+    "evidence": "variantes físicas: 4/6/8 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "MEDIUM",
+    "sources": [
+     "digit-c85-5g"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "digit-c85-5g"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-tornado"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 10 de 10 árvores com plataforma mt6835"
+   }
+  },
+  "vayu|POCO X3 Pro": {
+   "soc": {
+    "value": "snapdragon-860",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x3-pro"
+    ],
+    "evidence": "POCO X3 Pro com Snapdragon 860"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x3-pro"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-vayu"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x3-pro"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-vayu"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 9 de 9 árvores com plataforma msmnile"
+   }
+  },
+  "vermeer|POCO F6 Pro": {
+   "soc": {
+    "value": "snapdragon-8-gen-2",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-f6-pro"
+    ],
+    "evidence": "POCO F6 Pro com Snapdragon 8 Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     12,
+     16
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-poco-f6-pro"
+    ],
+    "evidence": "variantes físicas: 12/16 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-169272"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-169272"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-vermeer"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 5 de 5 árvores com plataforma kalama"
+   }
+  },
+  "veux|POCO X4 Pro 5G": {
+   "soc": {
+    "value": "snapdragon-695",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "POCO X4 Pro 5G com Snapdragon 695"
+   },
+   "ramGb": {
+    "value": [
+     6,
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "variantes físicas: 6/8 GB"
+   },
+   "launchApi": {
+    "value": 30,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "lançado com Android 11"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-pro-5g"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-veux"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 11 de 11 árvores com plataforma holi"
+   }
+  },
+  "warm|POCO C75 5G": {
+   "soc": {
+    "value": "snapdragon-4s-gen-2",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13571"
+    ],
+    "evidence": "POCO C75 5G com Snapdragon 4s Gen 2"
+   },
+   "ramGb": {
+    "value": [
+     4
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13571"
+    ],
+    "evidence": "variantes físicas: 4 GB"
+   },
+   "launchApi": {
+    "value": 34,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13571"
+    ],
+    "evidence": "lançado com Android 14"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-13571"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-warm"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 8 de 8 árvores com plataforma pitti"
+   }
+  },
+  "water|POCO C51": {
+   "soc": {
+    "value": "helio-g36",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-36608"
+    ],
+    "evidence": "POCO C51 com Helio G36"
+   },
+   "ramGb": {
+    "value": [
+     2,
+     3,
+     4
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-36608"
+    ],
+    "evidence": "variantes físicas: 2/3/4 GB"
+   },
+   "launchApi": {
+    "value": 33,
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12215"
+    ],
+    "evidence": "lançado com Android 13"
+   },
+   "launchOs": {
+    "value": "ANDROID_GO",
+    "confidence": "MEDIUM",
+    "sources": [
+     "gsma-12215"
+    ],
+    "evidence": "sistema de lançamento ANDROID_GO"
+   },
+   "abis": {
+    "value": [
+     "armeabi-v7a",
+     "armeabi"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-water"
+    ],
+    "evidence": "TARGET_ARCH := arm em 6 de 6 árvores com plataforma mt6765"
+   }
+  },
+  "xaga|POCO X4 GT": {
+   "soc": {
+    "value": "dimensity-8100",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-gt"
+    ],
+    "evidence": "POCO X4 GT com Dimensity 8100"
+   },
+   "ramGb": {
+    "value": [
+     8
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-gt"
+    ],
+    "evidence": "variantes físicas: 8 GB"
+   },
+   "launchApi": {
+    "value": 31,
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-gt"
+    ],
+    "evidence": "lançado com Android 12"
+   },
+   "launchOs": {
+    "value": "MIUI",
+    "confidence": "HIGH",
+    "sources": [
+     "poco-poco-x4-gt"
+    ],
+    "evidence": "sistema de lançamento MIUI"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-xaga"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 5 de 5 árvores com plataforma mt6895"
+   }
+  },
+  "zorn|POCO F7 Pro": {
+   "soc": {
+    "value": "snapdragon-8-gen-3",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-546584"
+    ],
+    "evidence": "POCO F7 Pro com Snapdragon 8 Gen 3"
+   },
+   "ramGb": {
+    "value": [
+     12
+    ],
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-546584"
+    ],
+    "evidence": "variantes físicas: 12 GB"
+   },
+   "launchApi": {
+    "value": 35,
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-546584"
+    ],
+    "evidence": "lançado com Android 15"
+   },
+   "launchOs": {
+    "value": "HYPEROS",
+    "confidence": "HIGH",
+    "sources": [
+     "mi-ka-546584"
+    ],
+    "evidence": "sistema de lançamento HYPEROS"
+   },
+   "abis": {
+    "value": [
+     "arm64-v8a"
+    ],
+    "confidence": "MEDIUM",
+    "sources": [
+     "tree-zorn"
+    ],
+    "evidence": "TARGET_ARCH := arm64 em 6 de 6 árvores com plataforma pineapple"
+   }
+  }
+ },
+ "supplementary": [
+  {
+   "codename": "frost",
+   "name": "POCO C40",
+   "identity": {
+    "value": "POCO C40",
+    "confidence": "HIGH",
+    "sources": [
+     "micode"
+    ],
+    "evidence": "par codename e nome publicado pela fonte"
+   },
+   "models": [
+    {
+     "code": "220333QPG",
+     "source": "gsma-11468"
+    }
+   ]
+  },
+  {
+   "codename": "moonstone",
+   "name": "POCO X5 5G",
+   "identity": {
+    "value": "POCO X5 5G",
+    "confidence": "HIGH",
+    "sources": [
+     "micode"
+    ],
+    "evidence": "par codename e nome publicado pela fonte"
+   },
+   "models": [
+    {
+     "code": "22111317PG",
+     "source": "gsma-12092"
+    },
+    {
+     "code": "22111317PI",
+     "source": "gsma-12092"
+    }
+   ]
+  },
+  {
+   "codename": "mondrian",
+   "name": "POCO F5 Pro",
+   "identity": {
+    "value": "POCO F5 Pro",
+    "confidence": "MEDIUM",
+    "sources": [
+     "wiki-mondrian"
+    ],
+    "evidence": "par codename e nome publicado pela fonte"
+   },
+   "models": [
+    {
+     "code": "23013PC75G",
+     "source": "wiki-mondrian"
+    }
+   ]
+  },
+  {
+   "codename": "ruan",
+   "name": "POCO Pad 5G",
+   "identity": {
+    "value": "POCO Pad 5G",
+    "confidence": "HIGH",
+    "sources": [
+     "micode"
+    ],
+    "evidence": "par codename e nome publicado pela fonte"
+   },
+   "models": [
+    {
+     "code": "24074PCD2I",
+     "source": "gsma-13279"
+    }
+   ]
+  },
+  {
+   "codename": "darwin",
+   "name": "POCO X8s",
+   "identity": {
+    "value": "POCO X8s",
+    "confidence": "HIGH",
+    "sources": [
+     "micode"
+    ],
+    "evidence": "par codename e nome publicado pela fonte"
+   },
+   "models": [
+    {
+     "code": "2609CPC5FG",
+     "source": "poco-poco-x8s"
+    }
+   ]
+  }
+ ],
+ "discrepancies": [
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "lmi",
+   "detail": "Página oficial: 6/8 GB; wiki do LineageOS: 6/8/12 GB.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "munch",
+   "detail": "Página oficial: 6/8 GB; GSMArena e wiki do LineageOS citam 12 GB.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "surya",
+   "detail": "Página oficial: 6 GB; wiki do LineageOS: 6/8 GB.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "redwood, redwoodin",
+   "detail": "FAQs oficiais discordam entre idiomas: 4/6/8 GB em inglês, 6/8/12 GB em alemão, francês, italiano e espanhol.",
+   "decision": "RAM fica nula."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "shiva",
+   "detail": "Fonte principal: 6 GB; outra listagem cita 4 GB.",
+   "decision": "Mantido 6 GB, confiança MEDIUM."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "rosemary",
+   "detail": "Página oficial: 4/6 GB; wiki do LineageOS: 4/6/8 GB.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "kunzite",
+   "detail": "Página oficial: 8 GB; FAQ oficial cita 6/8/16 GB.",
+   "decision": "Vale a página de especificações."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "dizi",
+   "detail": "Página oficial: 8 GB; FAQ oficial cita 6/8 GB.",
+   "decision": "Vale a página de especificações."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "flute",
+   "detail": "Página oficial: 8 GB; FAQ oficial cita 6/8/12 GB.",
+   "decision": "Vale a página de especificações."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "moonstone",
+   "detail": "Página oficial: 6/8 GB; FAQ oficial cita 4/6/8 GB.",
+   "decision": "Vale a página de especificações."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "water",
+   "detail": "FAQ oficial: 2/3/4 GB; GSMArena: 4/6 GB.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "blue",
+   "detail": "Página oficial: 3/4 GB; GSMArena: 3/4/6 GB; Gizmochina: 4/6 GB.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "gale, gust",
+   "detail": "FAQ oficial: 6/8 GB; wiki do LineageOS: 4/6/8 GB.",
+   "decision": "Vale a oficial. Não consta fonte oficial específica da Índia."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "earth",
+   "detail": "GSMArena: 4/6 GB; wiki do LineageOS: 3/4/6 GB.",
+   "decision": "Mantido 4/6 GB, confiança MEDIUM."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "brussels",
+   "detail": "91mobiles: 8 GB; outra listagem cita até 12 GB.",
+   "decision": "Mantido 8 GB, confiança MEDIUM."
+  },
+  {
+   "kind": "RAM_CONFLICT",
+   "subject": "frost",
+   "detail": "Página oficial: 3/4 GB; GSMArena cita também 2 GB.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "LAUNCH_CONFLICT",
+   "subject": "angelicain (POCO C31)",
+   "detail": "GSMArena: Android 10; Beebom: Android 11.",
+   "decision": "launchApi e launchOs ficam nulos."
+  },
+  {
+   "kind": "LAUNCH_CONFLICT",
+   "subject": "rosemary",
+   "detail": "Página oficial: Android 12; árvores comunitárias declaram API 30, herdada do Redmi Note 10S.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "LAUNCH_CONFLICT",
+   "subject": "munch",
+   "detail": "Notebookcheck: Android 12; árvores divididas entre API 30 e 31.",
+   "decision": "Mantida API 31, confiança MEDIUM."
+  },
+  {
+   "kind": "LAUNCH_CONFLICT",
+   "subject": "creek",
+   "detail": "GSMArena: Android 15; árvores comunitárias declaram API 33.",
+   "decision": "Mantida API 35, confiança MEDIUM."
+  },
+  {
+   "kind": "LAUNCH_CONFLICT",
+   "subject": "lake",
+   "detail": "GSMArena: Android 14; árvores divididas entre API 32 e 34.",
+   "decision": "Mantida API 34, confiança MEDIUM."
+  },
+  {
+   "kind": "ABI_CONFLICT",
+   "subject": "angelicain",
+   "detail": "Uma árvore gerada do recovery de fábrica usa arm; três árvores de recovery usam arm64.",
+   "decision": "ABI fica nula."
+  },
+  {
+   "kind": "ABI_CONFLICT",
+   "subject": "blue",
+   "detail": "Duas árvores usam arm, uma delas gerada do recovery de fábrica; uma usa arm64.",
+   "decision": "ABI fica nula."
+  },
+  {
+   "kind": "SOC_CONFLICT",
+   "subject": "warm",
+   "detail": "Fontes citam Adreno 611 e Adreno 613 para o Snapdragon 4s Gen 2.",
+   "decision": "GPU fica nula."
+  },
+  {
+   "kind": "SOC_CONFLICT",
+   "subject": "serenity, arctic",
+   "detail": "Páginas usam o nome T7250; uma FAQ regional informa UMS9230E.",
+   "decision": "Os dois códigos apontam para o mesmo SoC."
+  },
+  {
+   "kind": "SOC_CONFLICT",
+   "subject": "somalia",
+   "detail": "91mobiles: UNISOC T8300; um título da GSMArena cita Dimensity 6300.",
+   "decision": "Mantido T8300, confiança MEDIUM."
+  },
+  {
+   "kind": "SOC_CONFLICT",
+   "subject": "klee",
+   "detail": "O POCO X8 Pro usa Dimensity 8500-Ultra, não 8400-Ultra; o código MT6899 serve aos dois.",
+   "decision": "Vale a página oficial do aparelho."
+  },
+  {
+   "kind": "SOC_CONFLICT",
+   "subject": "frost",
+   "detail": "Página oficial: Mali-G52; GSMArena: Mali-G57.",
+   "decision": "Vale a oficial."
+  },
+  {
+   "kind": "IDENTITY_CONFLICT",
+   "subject": "stone",
+   "detail": "Google Play associa stone ao POCO M5 (Helio G99); no GitHub, xiaomi_stone é outro aparelho, com SM6375.",
+   "decision": "Vale o Google Play. Nenhum fato técnico veio dessas árvores, e a ABI fica nula."
+  },
+  {
+   "kind": "IDENTITY_CONFLICT",
+   "subject": "angelicain, camellian",
+   "detail": "MobileModels usa codenames diferentes para POCO C3 e POCO M3 Pro 5G.",
+   "decision": "Vale o Google Play."
+  },
+  {
+   "kind": "IDENTITY_CONFLICT",
+   "subject": "snow, frost, mist, moon",
+   "detail": "Buscas por codename também acham árvores de aparelhos de outra plataforma.",
+   "decision": "Só entram árvores cuja plataforma coincide com o SoC da ficha."
+  }
+ ],
+ "gaps": [
+  {
+   "subject": "POCO X3 GT (chopin)",
+   "detail": "Fora da lista do Google Play; sem código de modelo confirmado."
+  },
+  {
+   "subject": "POCO M4 Pro 5G Índia (evergo)",
+   "detail": "Fora da lista do Google Play."
+  },
+  {
+   "subject": "POCO M6 5G (air)",
+   "detail": "Fora da lista do Google Play."
+  },
+  {
+   "subject": "POCO X6 Neo (gold)",
+   "detail": "Fora da lista do Google Play."
+  },
+  {
+   "subject": "POCO M8s 5G (spring)",
+   "detail": "Fora da lista do Google Play."
+  },
+  {
+   "subject": "POCO C75 Índia (pond)",
+   "detail": "Fora da lista do Google Play."
+  },
+  {
+   "subject": "POCO Pad X1 (uke)",
+   "detail": "Fora da lista do Google Play."
+  },
+  {
+   "subject": "Códigos alternativos: M1805E10A (F1), M2004J11G (F2 Pro), M2003J6CI (M2 Pro), M1912G7BI (X2)",
+   "detail": "Só constam do MobileModels, cuja licença é CC BY-NC-SA 4.0; usado apenas para conferência."
+  },
+  {
+   "subject": "220333QPI (POCO C40)",
+   "detail": "Só consta do MobileModels; sem segunda fonte."
+  }
+ ]
+}

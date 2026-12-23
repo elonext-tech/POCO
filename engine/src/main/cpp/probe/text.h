@@ -1,8 +1,16 @@
 #pragma once
+#include <dlfcn.h>
 #include <stddef.h>
 #include <stdint.h>
 
 namespace poco {
+
+// Bibliotecas do sistema nunca são descarregadas: a NNAPI e os drivers criam threads próprias
+// (HwBinder) que continuam executando dentro delas; dlclose derrubaria o processo.
+inline void* openSystemLibrary(const char* soname) {
+  return dlopen(soname, RTLD_NOW | RTLD_LOCAL | RTLD_NODELETE);
+}
+
 
 // Buffer de texto fixo, truncado em segurança e sempre terminado em NUL.
 struct Text {

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Atualiza os arquivos de trava depois de uma mudança intencional de dependência.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+./gradlew :core:dependencies :engine:dependencies :sample:dependencies :benchmark:dependencies :macrobenchmark:dependencies --write-locks --no-configuration-cache -q > /dev/null

@@ -49,7 +49,7 @@ struct Nnapi {
   }
 
   Nnapi() {
-    handle = dlopen("libneuralnetworks.so", RTLD_NOW | RTLD_LOCAL);
+    handle = openSystemLibrary("libneuralnetworks.so");
     if (!handle) return;
     canList = load(getDeviceCount, "ANeuralNetworks_getDeviceCount") &&
               load(getDevice, "ANeuralNetworks_getDevice") &&
@@ -73,9 +73,6 @@ struct Nnapi {
              load(setOutput, "ANeuralNetworksExecution_setOutput") &&
              load(compute, "ANeuralNetworksExecution_compute") &&
              load(executionFree, "ANeuralNetworksExecution_free");
-  }
-  ~Nnapi() {
-    if (handle) dlclose(handle);
   }
   Nnapi(const Nnapi&) = delete;
   Nnapi& operator=(const Nnapi&) = delete;

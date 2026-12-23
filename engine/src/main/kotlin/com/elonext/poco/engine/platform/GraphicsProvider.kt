@@ -81,7 +81,7 @@ internal class GraphicsProvider(private val context: Context, private val sentin
                 limits = values.filterKeys { it.startsWith("max") }.mapNotNull { (k, v) -> v.toLongOrNull()?.let { k to it } }.toMap(),
                 detail = values["detail"].orEmpty(),
             ),
-            renderer = values["name"], vendor = values["vendorID"], driver = values["driverVersion"],
+            renderer = values["device"], vendor = values["vendorID"], driver = values["driverVersion"],
         )
     }
 

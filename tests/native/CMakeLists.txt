@@ -12,15 +12,28 @@ else()
   target_compile_options(poco_native_tests PRIVATE -O1 -g -fsanitize=address,undefined
     -fno-sanitize-recover=all)
   target_link_options(poco_native_tests PRIVATE -fsanitize=address,undefined)
-  if(EXISTS "${POCO_VULKAN_HEADERS}/vulkan/vulkan_core.h")
+  if(EXISTS "${POCO_NDK_HEADERS}/vulkan/vulkan_core.h")
     add_executable(poco_vulkan_host vulkan_host.cpp ${POCO_CORE_DIR}/probe/vulkan_probe.cpp
       ${POCO_CORE_DIR}/probe/text.cpp)
     target_include_directories(poco_vulkan_host PRIVATE ${POCO_CORE_DIR})
-    target_include_directories(poco_vulkan_host SYSTEM PRIVATE ${POCO_VULKAN_HEADERS})
+    target_include_directories(poco_vulkan_host SYSTEM PRIVATE ${POCO_NDK_HEADERS})
     target_compile_features(poco_vulkan_host PRIVATE cxx_std_20)
     target_compile_options(poco_vulkan_host PRIVATE ${POCO_CXX_FLAGS} -O1 -g
       -fsanitize=address,undefined -fno-sanitize-recover=all)
     target_link_options(poco_vulkan_host PRIVATE -fsanitize=address,undefined)
     target_link_libraries(poco_vulkan_host PRIVATE ${CMAKE_DL_LIBS})
+
+    add_library(neuralnetworks SHARED mock_nnapi.cpp)
+    target_include_directories(neuralnetworks SYSTEM PRIVATE ${POCO_NDK_HEADERS})
+    add_executable(poco_neural_host neural_host.cpp ${POCO_CORE_DIR}/probe/neural_probe.cpp
+      ${POCO_CORE_DIR}/probe/text.cpp)
+    target_include_directories(poco_neural_host PRIVATE ${POCO_CORE_DIR})
+    target_include_directories(poco_neural_host SYSTEM PRIVATE ${POCO_NDK_HEADERS})
+    target_compile_features(poco_neural_host PRIVATE cxx_std_20)
+    target_compile_options(poco_neural_host PRIVATE ${POCO_CXX_FLAGS} -O1 -g
+      -fsanitize=address,undefined -fno-sanitize-recover=all)
+    target_link_options(poco_neural_host PRIVATE -fsanitize=address,undefined)
+    target_link_libraries(poco_neural_host PRIVATE ${CMAKE_DL_LIBS})
+    add_dependencies(poco_neural_host neuralnetworks)
   endif()
 endif()

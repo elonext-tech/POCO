@@ -80,15 +80,15 @@ class Resources(RegistryCase):
     def start(self, title, *extra):
         return self.run_cli("task-start", "--agent", "mobile-engineer", "--title", title, *extra)
 
-    def test_three_agents_at_most(self):
-        for title in ("um", "dois", "três"):
+    def test_four_agents_at_most(self):
+        for title in ("um", "dois", "três", "quatro"):
             self.assertEqual(self.start(title)[0], 0)
-        self.assertIn("limite de 3", self.start("quatro")[1])
-        self.assertIn("WAITING", self.start("quatro", "--queue")[1])
-        self.refused("task-update", "T-0004", "--start", says="Limite de 3")
+        self.assertIn("limite de 4", self.start("cinco")[1])
+        self.assertIn("WAITING", self.start("cinco", "--queue")[1])
+        self.refused("task-update", "T-0005", "--start", says="Limite de 4")
         self.ok("task-finish", "T-0001")
-        self.ok("task-update", "T-0004", "--start")
-        self.assertEqual(self.state["tasks"]["T-0004"]["state"], "IN_PROGRESS")
+        self.ok("task-update", "T-0005", "--start")
+        self.assertEqual(self.state["tasks"]["T-0005"]["state"], "IN_PROGRESS")
 
     def test_duplicates_locked_pillars_and_dependencies(self):
         self.assertEqual(self.start("Detector de aparelho", "--requirement", "PE-001.1")[0], 0)

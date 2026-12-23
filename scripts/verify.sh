@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Regressão completa local. Uso: scripts/verify.sh [--device]
+#   --device  inclui os testes instrumentados no aparelho ou emulador conectado por ADB.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+export ANDROID_HOME="${ANDROID_HOME:-/opt/android-sdk}"
+OUT=reports/verify; mkdir -p "$OUT"
+status=0
+step() { # nome, comando...
+  local name=$1; shift
+  local begin=$SECONDS
+  if "$@" > "$OUT/$name.log" 2>&1; then echo "OK    $name ($((SECONDS - begin)) s)"; else echo "FALHA $name ($((SECONDS - begin)) s) -> $OUT/$name.log"; status=1; fi
+}
+step orquestracao python3 -m unittest discover -s tests/orchestration
+step catalogo python3 -m unittest discover -s tests/catalog
+step catalogo-reproduzivel python3 tools/catalog/build_catalog.py --check
+step nucleo ./gradlew :core:test
+step android ./gradlew :engine:testDebugUnitTest
+step lint ./gradlew :engine:lintRelease :sample:lintRelease
+step aar ./gradlew :engine:assembleRelease :sample:assembleMinified
+step elf-aar python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar
+step elf-apk python3 tools/native/check_elf.py sample/build/outputs/apk/minified/sample-minified.apk
+step nativo-arm bash tools/native/run_native_tests.sh "$OUT/native.json"
+step cadeia-suprimentos python3 tools/security/supply_chain.py
+if [[ "${1:-}" == "--device" ]]; then
+  step instrumentado ./gradlew -Ppoco.emulator=true :engine:connectedDebugAndroidTest
+fi
+exit $status

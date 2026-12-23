@@ -17,7 +17,7 @@ FAILED=0
 record() { # nome abi status detalhe
   printf '%-34s %-12s %-5s %s\n' "$1" "$2" "$3" "$4"
   ROWS+=("$1"$'\t'"$2"$'\t'"$3"$'\t'"$4")
-  [ "$3" = PASS ] || [ "$3" = SKIP ] || FAILED=1
+  [ "$3" = PASS ] || FAILED=1
 }
 
 build() { # abi
@@ -49,15 +49,28 @@ control() { # abi qemu cpu rc-esperado
     record "ungated-dotprod:$3" "$1" FAIL "rc=$rc, esperado $4 $line"
 }
 
+disasm() { # abi objetos...
+  local attrs=--mattr=+all abi=$1; shift
+  [ "$abi" = armeabi-v7a ] && attrs=--mattr=+v8.6a,+dotprod,+i8mm,+bf16,+fullfp16,+neon,+crypto,+crc
+  "$LLVM/bin/llvm-objdump" -d $attrs --no-show-raw-insn "$@" 2>/dev/null
+}
+
 leaks() { # abi regex : instruções opcionais nos objetos de base
-  local objs hits
-  objs=$(find "$WORK/$1" -name '*.o' \( -name 'cpu_info*' -o -name 'dispatch*' -o -name 'dot_scalar*' \
-    -o -name 'text*' -o -path '*cpu_features*' \) | sort)
-  [ "$(wc -l <<< "$objs")" -ge 5 ] || { record baseline-leak "$1" FAIL "objetos em falta"; return; }
-  # shellcheck disable=SC2086
-  hits=$("$LLVM/bin/llvm-objdump" -d --mattr=+all --no-show-raw-insn $objs 2>/dev/null | grep -ciE "$2")
-  [ "$hits" = 0 ] && record baseline-leak "$1" PASS "$(wc -l <<< "$objs") objetos, 0 instruções opcionais" ||
-    record baseline-leak "$1" FAIL "$hits instruções opcionais"
+  local objs hits o n=0
+  mapfile -t objs < <(find "$WORK/$1" -name '*.o' \( -name 'cpu_info*' -o -name 'dispatch*' \
+    -o -name 'dot_scalar*' -o -name 'text*' -o -path '*cpu_features*' \) | sort)
+  [ ${#objs[@]} -ge 5 ] || { record baseline-leak "$1" FAIL "objetos em falta"; return; }
+  # Controlo positivo (sem grep -q: SIGPIPE + pipefail): o filtro tem de reconhecer cada ficheiro opcional.
+  while IFS= read -r o; do
+    n=$((n + 1))
+    disasm "$1" "$o" | grep -iE "$2" > /dev/null || { record baseline-leak "$1" FAIL "filtro cego a $(basename "$o")"; return; }
+  done < <(find "$WORK/$1" -name '*.o' \( -name 'dot_dotprod*' -o -name 'dot_i8mm*' -o -name 'check_*' \))
+  hits=$(disasm "$1" "${objs[@]}" | grep -ciE "$2")
+  if [ "$hits" = 0 ] && [ $n -ge 8 ]; then
+    record baseline-leak "$1" PASS "${#objs[@]} objetos, 0 instruções opcionais ($n controlos positivos)"
+  else
+    record baseline-leak "$1" FAIL "$hits instruções opcionais, $n controlos"
+  fi
 }
 
 if build arm64-v8a; then
@@ -67,12 +80,13 @@ if build arm64-v8a; then
   model $A cortex-a72    9e01 1
   model $A cortex-a76    9e27 2
   model $A neoverse-n1   9e27 2
-  model $A neoverse-v1   fe7f 2
+  # O V1 real tem BF16; o modelo do QEMU 8.2 não o expõe (ISAR1.BF16=0 e BFDOT dá SIGILL).
+  model $A neoverse-v1   fe6f 2
   model $A a64fx         9e63 1
   model $A max           ffff 2
   control $A cortex-a53 132
   control $A cortex-a76 0
-  leaks arm64-v8a '\s(sdot|udot|usdot|smmla|ummla|bfdot|bfmmla|fmlal|ldadd|ldset|ldclr|swp|cas)[a-z]*\s|\s(aes|sha|crc32)[a-z0-9]*\s|\sp?mull2?\s.*1q|\.[48]h,.*fadd'
+  leaks arm64-v8a '\s([su]dot|usdot|[su]mmla|bfdot|bfmmla|(ld(add|set|clr|eor)|swp|cas)[a-z]*|(aes|sha|crc32)[a-z0-9]*|pmull2?)\b|\sf[a-z]+\s.*(\.[48]h|\bh[0-9])'
 fi
 if build armeabi-v7a; then
   A="armeabi-v7a qemu-arm-static"
@@ -85,15 +99,19 @@ if build armeabi-v7a; then
 fi
 
 # Host x86_64: lógica pura e escalar sob ASan/UBSan.
-if command -v clang++ > /dev/null; then
-  HDR=$WORK/vkhdr; mkdir -p "$HDR"
+if echo 'int main(){}' | clang++ -x c++ -fsanitize=address,undefined -o "$WORK/san" - 2> /dev/null; then
+  HDR=$WORK/ndkhdr; mkdir -p "$HDR"
   ln -sfn "$LLVM/sysroot/usr/include/vulkan" "$HDR/vulkan"
   ln -sfn "$LLVM/sysroot/usr/include/vk_video" "$HDR/vk_video"
+  ln -sfn "$LLVM/sysroot/usr/include/android" "$HDR/android"
   if { cmake -S "$ROOT/tests/native" -B "$WORK/host" -G Ninja -DCMAKE_BUILD_TYPE=Debug \
-        -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DPOCO_VULKAN_HEADERS="$HDR" &&
-      cmake --build "$WORK/host" --target poco_native_tests poco_vulkan_host; } > "$WORK/host.log" 2>&1; then
+        -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DPOCO_NDK_HEADERS="$HDR" &&
+      cmake --build "$WORK/host" --target poco_native_tests poco_vulkan_host poco_neural_host; } > "$WORK/host.log" 2>&1; then
     line=$("$WORK/host/poco_native_tests" 2>&1); rc=$?
     [ $rc = 0 ] && record asan-ubsan host-x86_64 PASS "$line" || record asan-ubsan host-x86_64 FAIL "rc=$rc $line"
+    line=$(LD_LIBRARY_PATH="$WORK/host" "$WORK/host/poco_neural_host" 2>&1); rc=$?
+    line=$(tr '\n' ' ' <<< "$line")
+    [ $rc = 0 ] && record nnapi-mock host-x86_64 PASS "$line" || record nnapi-mock host-x86_64 FAIL "rc=$rc $line"
     VKLIB=$(ldconfig -p | awk '/libvulkan\.so\.1 .*x86-64/ {print $NF; exit}')
     if [ -n "$VKLIB" ]; then
       mkdir -p "$WORK/vklib"; ln -sfn "$VKLIB" "$WORK/vklib/libvulkan.so"
@@ -108,7 +126,7 @@ if command -v clang++ > /dev/null; then
     record build host-x86_64 FAIL "ver $WORK/host.log"; tail -20 "$WORK/host.log" >&2
   fi
 else
-  record asan-ubsan host-x86_64 SKIP "clang++ ausente"
+  record asan-ubsan host-x86_64 SKIP "clang++ ou runtime ASan ausente"
 fi
 
 if [ -n "$OUT" ]; then
@@ -121,7 +139,7 @@ for raw in sys.stdin:
     rows.append({"name": name, "abi": abi, "status": status, "detail": detail.strip(),
                  "values": dict(re.findall(r"(\w+)=(0x[0-9a-f]+|\d+)\b", detail))
                  if detail.startswith("arch=") else {}})
-json.dump({"passed": all(r["status"] in ("PASS", "SKIP") for r in rows), "results": rows},
+json.dump({"passed": all(r["status"] == "PASS" for r in rows), "results": rows},
           open(sys.argv[1], "w"), indent=2, ensure_ascii=False)' "$OUT"
 fi
 [ $FAILED = 0 ] && echo "RESULTADO: PASS" || echo "RESULTADO: FAIL"

@@ -64,8 +64,13 @@ FetchContent_Declare(cpu_features
   DOWNLOAD_EXTRACT_TIMESTAMP FALSE
   EXCLUDE_FROM_ALL)
 FetchContent_MakeAvailable(cpu_features)
-set_target_properties(cpu_features PROPERTIES POSITION_INDEPENDENT_CODE ON)
-target_compile_options(cpu_features PRIVATE ${POCO_BASE_FLAGS})
+# Inclui as OBJECT libraries internas: sem isto hwcaps.c sairia com NEON em armv7.
+foreach(_t cpu_features utils unix_based_hardware_detection)
+  if(TARGET ${_t})
+    set_target_properties(${_t} PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    target_compile_options(${_t} PRIVATE ${POCO_BASE_FLAGS})
+  endif()
+endforeach()
 
 function(poco_add_core target)
   target_sources(${target} PRIVATE ${POCO_CORE_SOURCES} ${POCO_OPTIONAL_SOURCES})
@@ -74,5 +79,7 @@ function(poco_add_core target)
   target_compile_options(${target} PRIVATE ${POCO_BASE_FLAGS} ${POCO_CXX_FLAGS})
   target_link_libraries(${target} PRIVATE CpuFeatures::cpu_features)
   # Sem dependência de libc++ (independente de ANDROID_STL).
-  target_link_options(${target} PRIVATE -nostdlib++)
+  if(ANDROID)
+    target_link_options(${target} PRIVATE -nostdlib++)
+  endif()
 endfunction()
