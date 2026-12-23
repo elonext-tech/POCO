@@ -178,7 +178,7 @@
   },
   {
    "id": "panel.wifi",
-   "phrases": [
+   "phrases": ["trocar rede wifi", "trocar [<em>] wifi", "troca rede wifi", "mudar rede wifi", 
     "<abrir> wifi",
     "<abrir> <tela> wifi",
     "<usar> [<em>] <tela> wifi",
@@ -211,7 +211,7 @@
   },
   {
    "id": "panel.bluetooth",
-   "phrases": [
+   "phrases": ["parear <em> bluetooth", 
     "conecta fone [<em>] bluetooth",
     "conectar fone [<em>] bluetooth",
     "conecta caixa [<em>] bluetooth",
@@ -301,7 +301,7 @@
   },
   {
    "id": "panel.sound",
-   "phrases": [
+   "phrases": ["mexer <em> toque", "mexer <em> som", "mudar toque", "trocar toque", 
     "<abrir> <som>",
     "<abrir> <tela> <som>",
     "<usar> [<em>] <tela> <som>",
@@ -318,7 +318,7 @@
   },
   {
    "id": "panel.display",
-   "phrases": [
+   "phrases": ["mudar brilho", "mudar brilho tela", "ajustar brilho", "ajustar brilho tela", 
     "<abrir> <tela> exibicao",
     "<abrir> exibicao",
     "<usar> [<em>] <tela> exibicao",
@@ -372,7 +372,7 @@
   },
   {
    "id": "panel.battery",
-   "phrases": [
+   "phrases": ["<abrir> informacoes bateria", "informacoes bateria", "ver que esta gastando bateria", "que esta gastando bateria", 
     "consumo bateria",
     "ver consumo bateria",
     "mostra consumo bateria",
@@ -411,7 +411,7 @@
   },
   {
    "id": "light.on",
-   "phrases": [
+   "phrases": ["da luz com <lanterna>", "da 1 luz com <lanterna>", 
     "<ligar> [<em>] <lanterna>",
     "<colocar> <lanterna> para <ligar>",
     "<lanterna> on",

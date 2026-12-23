@@ -187,6 +187,39 @@ class NeuralAndroidTest {
         assertNull(parse(text = "Created TensorFlow Lite XNNPACK delegate for CPU."))
     }
 
+    @Test fun interruptedLogReadKeepsWhatWasAlreadyWritten() {
+        val started = System.nanoTime()
+        val lines = DelegateLog.read(listOf("sh", "-c", "echo prova; exec sleep 20")) { System.nanoTime() - started > 1_000_000_000 }
+        assertTrue("prova" in lines)
+        assertTrue(System.nanoTime() - started < 10_000_000_000)
+    }
+
+    @Test fun logReadStartsAtTheOpening() {
+        val command = DelegateLog.command(1798021004009)
+        assertEquals("1798021004.009", command[command.indexOf("-T") + 1])
+        assertFalse("-T" in DelegateLog.command(null))
+    }
+
+    @Test fun proofSearchResumesAfterLoadAndIsBounded() {
+        var calls = 0; var found = 0
+        val late = PendingProof({ if (++calls < 7) null else XnnpackDelegation(8, 9) }) { found++ }
+        val results = (1..100).mapNotNull { late.find { false } }
+        assertEquals(listOf(XnnpackDelegation(8, 9)), results)
+        assertEquals(7, calls); assertEquals(1, found)
+        calls = 0
+        val never = PendingProof({ calls++; null }) { found++ }
+        repeat(2_000) { assertNull(never.find { true }) }
+        assertEquals(9, calls); assertEquals(1, found)
+    }
+
+    @Test fun lateProofReenablesTheSearchOnOpening() {
+        val silence = LogSilence()
+        repeat(LogSilence.MAX_SILENT) { assertTrue(silence.shouldSearch()); silence.missed() }
+        assertFalse(silence.shouldSearch())
+        PendingProof({ XnnpackDelegation(8, 9) }, silence::found).find { false }
+        assertTrue(silence.shouldSearch())
+    }
+
     // --- queda do driver ---
 
     @Test fun markerExistsDuringAccessAndIsRemovedAfterwards() {

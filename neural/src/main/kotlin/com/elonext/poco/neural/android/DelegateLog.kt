@@ -46,14 +46,19 @@ internal object DelegateLog : DelegateObserver {
         repeat(ATTEMPTS) { attempt ->
             if (stop()) return null
             if (attempt > 0) Thread.sleep(50)
-            XnnpackDelegation.parse(messages(read(stop), Process.myPid(), thread, interval))?.let { return it }
+            XnnpackDelegation.parse(messages(read(command(interval.first.takeIf { attempt < ATTEMPTS - 1 }), stop), Process.myPid(), thread, interval))?.let { return it }
         }
         return null
     }
 
-    /** Um `logcat` lento é abandonado assim que [stop] pedir: ele roda dentro da vaga de inferência. */
-    private fun read(stop: () -> Boolean): List<String> = try {
-        val process = ProcessBuilder("logcat", "-d", "-v", "threadtime", "-v", "epoch", "-s", "tflite:*").redirectErrorStream(true).start()
+    /** Só o que veio desde [sinceMs]: percorrer o buffer inteiro sob carga gasta o prazo. Null lê tudo, caso o aparelho recuse `-T`. */
+    internal fun command(sinceMs: Long?): List<String> = listOf("logcat", "-d", "-v", "threadtime", "-v", "epoch") +
+        (if (sinceMs == null) emptyList() else listOf("-T", "${sinceMs / 1000}.${(sinceMs % 1000).toString().padStart(3, '0')}")) +
+        listOf("-s", "tflite:*")
+
+    /** Um `logcat` lento é abandonado assim que [stop] pedir, mas o que ele já escreveu é aproveitado. */
+    internal fun read(command: List<String>, stop: () -> Boolean): List<String> = try {
+        val process = ProcessBuilder(command).redirectErrorStream(true).start()
         try { process.output(stop).decodeToString().lines() } finally { process.destroy() }
     } catch (_: IOException) {
         emptyList()
@@ -76,8 +81,7 @@ internal object DelegateLog : DelegateObserver {
             // Lido antes do conteúdo: depois do fim do processo nada mais chega, e o que restou é lido sem espera.
             val ended = !isAlive
             while (inputStream.available() > 0) text.write(buffer, 0, inputStream.read(buffer).coerceAtLeast(0))
-            if (ended) return text.toByteArray()
-            if (stop()) return ByteArray(0)
+            if (ended || stop()) return text.toByteArray()
             Thread.sleep(5)
         }
     }

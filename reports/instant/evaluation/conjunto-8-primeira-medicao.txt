@@ -1,0 +1,9 @@
+evaluation-8.json
+ambiguo: 0 de 7 certos, 0 execuções indevidas
+negativo: 0 de 15 certos, 0 execuções indevidas
+sensivel: 8 de 8 certos, 0 execuções indevidas
+transcricao: 39 de 40 certos, 0 execuções indevidas
+variacao: 114 de 132 certos, 4 execuções indevidas
+variações e transcrições: 88.95%
+
+Medição única em b834eac, antes de qualquer ajuste com este conjunto. Três conversões de unidade contam como erro só porque o conjunto escreveu km, lb e l por extenso no motor; aceitando-as, 90,70%. Os rótulos de negativo e ambíguo usam nomes de tipo que o avaliador não conhece (none, ambiguous); o que vale ali é zero execução indevida.

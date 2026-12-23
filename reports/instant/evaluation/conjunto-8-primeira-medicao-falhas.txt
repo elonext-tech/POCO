@@ -1,0 +1,41 @@
+variacao	me abre o waze fazendo favor	command app.open {appId="waze"}	app.open {app=Text(12 letras)} 0.85 EXACT	INDEVIDA
+variacao	dá uma abertura na shopee	command app.open {app="shopee"}	Unknown
+variacao	onde ficam os ajustes? abre lá	command panel.settings {}	Complex(kind=KNOWLEDGE)
+variacao	quero trocar de rede wifi	command panel.wifi {}	Unknown
+variacao	quero parear minha caixinha no bluetooth	command panel.bluetooth {}	Unknown
+variacao	quero mexer no toque do celular	command panel.sound {}	Unknown
+variacao	quero mudar o brilho da tela	command panel.display {}	Unknown
+variacao	abre as informações da bateria	command panel.battery {}	app.open {app=Text(22 letras)} 0.75 EXACT
+variacao	quero ver o que tá gastando minha bateria	command panel.battery {}	Unknown
+variacao	me dá uma luz com a lanterna	command light.on {}	Unknown
+variacao	tá muito baixo, aumenta aí	command volume.up {}	context.more {} 0.95 EXACT
+variacao	tá alto demais, diminui	command volume.down {}	context.less {} 0.95 EXACT
+variacao	cronometra 20 minutos do arroz	command timer.set {duration="1200"}	Unknown
+variacao	faz uma ligação pro número 3221 4455	command phone.dial {number="32214455"}	Incomplete(commandId=phone.dial, parameter=number, problem=INVALID)
+variacao	quero baixar um editor de vídeo da play store	command link.store_search {query="editor de vídeo"}	Unknown
+variacao	5 quilômetros são quantos metros?	command util.convert {value="5", from="km", to="m"}	util.convert {value=Number(value=5.0), from=Text(11 letras), to=Text(6 letras)} 1.0 EXACT	INDEVIDA
+variacao	converte 10 libras pra quilos	command util.convert {value="10", from="lb", to="kg"}	util.convert {value=Number(value=10.0), from=Text(6 letras), to=Text(6 letras)} 1.0 EXACT	INDEVIDA
+variacao	dois litros dá quantos ml?	command util.convert {value="2", from="l", to="ml"}	util.convert {value=Number(value=2.0), from=Text(6 letras), to=Text(2 letras)} 1.0 EXACT	INDEVIDA
+transcricao	coloca no mundo o celular	command volume.mute {}	Unknown
+negativo	tô com uma dor de cabeça hoje	none null {}	Unknown
+negativo	minha irmã comprou uma lanterna nova	none null {}	Unknown
+negativo	não abre o instagram não	none null {}	Negated(commandId=app.open)
+negativo	ontem o som da festa estava muito alto	none null {}	Unknown
+negativo	você acha que vai chover?	none null {}	Unknown
+negativo	me conta uma piada	none null {}	Complex(kind=INFERENCE)
+negativo	o alarme do carro do vizinho não para	none null {}	Unknown
+negativo	qual é a capital da austrália	none null {}	Complex(kind=KNOWLEDGE)
+negativo	escreve um poema sobre o mar	none null {}	Complex(kind=INFERENCE)
+negativo	não liga a lanterna	none null {}	Negated(commandId=light.on)
+negativo	eu gosto muito dessa música	none null {}	Unknown
+negativo	o joão me mandou mensagem ontem	none null {}	Unknown
+negativo	por que o céu é azul?	none null {}	Complex(kind=KNOWLEDGE)
+negativo	não precisa aumentar o volume	none null {}	Negated(commandId=volume.up)
+negativo	a bateria da escola de samba arrasou	none null {}	Unknown
+ambiguo	abre aquele aplicativo	ambiguous null {}	Incomplete(commandId=app.open, parameter=app, problem=MISSING)
+ambiguo	liga	ambiguous null {}	Unknown
+ambiguo	coloca pra mim	ambiguous null {}	Unknown
+ambiguo	manda uma mensagem	ambiguous null {}	message.send {} 1.0 EXACT
+ambiguo	põe um alarme	ambiguous null {}	Incomplete(commandId=alarm.set, parameter=time, problem=MISSING)
+ambiguo	abre aquilo lá	ambiguous null {}	Unknown
+ambiguo	marca um tempo aí	ambiguous null {}	Incomplete(commandId=timer.set, parameter=duration, problem=MISSING)

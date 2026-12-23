@@ -30,8 +30,7 @@ public class LiteRtCpuBackend internal constructor(
 ) : InferenceBackend {
     public constructor(useXnnpack: Boolean = true) : this(useXnnpack, NativeLibraries.App, DelegateLog)
 
-    /** Aberturas seguidas sem nenhuma prova: há aparelhos com o log desativado, e insistir custaria tempo a cada sessão. */
-    private val silent = AtomicInteger()
+    private val silence = LogSilence()
 
     override val backend: Backend = Backend.CPU_OPTIMIZED
     override val name: String = if (useXnnpack) "litert-xnnpack" else "litert-builtin"
@@ -57,7 +56,7 @@ public class LiteRtCpuBackend internal constructor(
         try {
             var delegation: XnnpackDelegation? = null
             var search: DelegationSearch? = null
-            if (useXnnpack && silent.get() < MAX_SILENT) {
+            if (useXnnpack && silence.shouldSearch()) {
                 // O sistema pode ter descartado a linha: abre-se de novo uma única vez, e a prova é sempre da sessão entregue.
                 search = observer.start(create)
                 delegation = search.find(options.stopProof)
@@ -65,13 +64,14 @@ public class LiteRtCpuBackend internal constructor(
                     search = observer.start(create)
                     delegation = search.find(options.stopProof)
                 }
-                if (delegation != null) silent.set(0)
-                // Interrompida pelo prazo, a busca não diz nada sobre o log; ela continua depois da execução.
-                else if (!options.stopProof()) { silent.incrementAndGet(); search = null }
+                if (delegation != null) silence.found()
+                // Interrompida pelo prazo, a busca não diz nada sobre o log. Nos dois casos ela continua depois da execução:
+                // sob carga a linha pode chegar ao log mais tarde.
+                else if (!options.stopProof()) silence.missed()
             } else {
                 create()
             }
-            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, delegation), search.takeIf { delegation == null })
+            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, delegation), search.takeIf { delegation == null }?.let { PendingProof(it, silence::found) })
         } catch (e: LinkageError) {
             created?.close()
             throw NeuralException(NeuralErrorCode.BACKEND_FAILED, "Runtime LiteRT não carregou: ${e.message}", e)
@@ -80,6 +80,18 @@ public class LiteRtCpuBackend internal constructor(
             throw e
         }
     }
+}
+
+/**
+ * Aberturas seguidas sem nenhuma prova: há aparelhos com o log desativado, e insistir custaria tempo a cada sessão.
+ * Uma carga passageira parece igual: a prova que uma sessão já aberta achar depois libera a procura de novo.
+ */
+internal class LogSilence {
+    private val silent = AtomicInteger()
+
+    fun shouldSearch(): Boolean = silent.get() < MAX_SILENT
+    fun missed() { silent.incrementAndGet() }
+    fun found() { silent.set(0) }
 
     internal companion object {
         /** Alto o bastante para o descarte ocasional de linhas não ser confundido com log desativado. */
@@ -87,7 +99,24 @@ public class LiteRtCpuBackend internal constructor(
     }
 }
 
-private const val MAX_SEARCHES = 5
+/** Busca da prova ainda sem resposta. Com o log lento ou desativado, insistir a cada inferência custaria tempo e bateria. */
+internal class PendingProof(private var search: DelegationSearch?, private val onFound: () -> Unit) {
+    private var runs = 0
+    private var next = 1
+
+    /** Procura nas execuções 1, 2, 4, 8... até a [LAST_RUN]: uma carga passageira não esgota as tentativas de uma vez. */
+    fun find(stop: () -> Boolean): XnnpackDelegation? {
+        val current = search ?: return null
+        if (++runs < next) return null
+        next *= 2
+        val found = current.find(stop)
+        if (found != null) onFound()
+        if (found != null || next > LAST_RUN) search = null
+        return found
+    }
+
+    private companion object { const val LAST_RUN = 256 }
+}
 
 /** Operadores personalizados e do TensorFlow completo não existem neste runtime. */
 internal fun externalOperators(graph: ModelGraph): Set<String> =
@@ -110,10 +139,9 @@ internal fun cpuPlacement(useXnnpack: Boolean, delegation: XnnpackDelegation?): 
     )
 }
 
-private class LiteRtCpuSession(private val interpreter: Interpreter, placement: Placement, private var search: DelegationSearch?) : InferenceSession {
+private class LiteRtCpuSession(private val interpreter: Interpreter, placement: Placement, private val proof: PendingProof?) : InferenceSession {
     override var placement: Placement = placement
         private set
-    private var searches = 0
 
     private val gate = Any()
     private var running = false
@@ -141,10 +169,7 @@ private class LiteRtCpuSession(private val interpreter: Interpreter, placement: 
     }
 
     override fun prove(stop: () -> Boolean) {
-        val found = (search ?: return).find(stop)
-        if (found != null) placement = cpuPlacement(useXnnpack = true, found)
-        // Com o log lento ou desativado, insistir a cada inferência custaria tempo e bateria.
-        if (found != null || ++searches == MAX_SEARCHES) search = null
+        proof?.find(stop)?.let { placement = cpuPlacement(useXnnpack = true, it) }
     }
 
     /** Devolve se houve pedido de cancelamento durante a execução e deixa a sessão pronta para outra. */

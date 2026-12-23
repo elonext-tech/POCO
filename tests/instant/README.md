@@ -163,3 +163,5 @@ Primeira medição, em 23/12/2026: **95,13%** em variações e transcrições (2
 Contestações: nenhuma.
 
 `python3 -m unittest discover -s tests/instant` confere a integridade dos sete conjuntos, não a precisão do interpretador.
+
+`evaluation-8.json` foi escrito em 23/12/2026 por outro agente, que viu só os identificadores dos comandos e o começo do conjunto 7, para o formato. Medido uma vez com a linguagem congelada em `b834eac`: 88,95% (90,70% aceitando unidades abreviadas). Quem desenvolve leu sete frases dele no relato do autor antes de congelar e não corrigiu nenhuma delas antes da medição. Depois virou desenvolvimento.
