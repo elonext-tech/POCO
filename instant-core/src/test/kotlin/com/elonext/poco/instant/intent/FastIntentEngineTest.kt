@@ -61,6 +61,12 @@ class FastIntentEngineTest {
         esqueci a senha do banco, me mostra => system.password
         bota o zap na tela => app.open app=zap
         ela disse, abre o zap => ?
+        se der meia-noite, desliga a lanterna => ?
+        se der, desliga a lanterna => light.off
+        a lanterna tá ligada à toa, apaga => light.off
+        minha mãe falou da lanterna, apaga => ?
+        aumenta um pouco => context.more
+        aumenta um pouco o volume => volume.up levels=1
     """)
 
     @Test fun `os comandos obrigatórios`() = check("""

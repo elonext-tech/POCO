@@ -97,7 +97,7 @@ class EvaluationTest {
     /** O motor inteiro, e não só o interpretador: nenhum pedido negado, alheio ou protegido chega ao executor. */
     @Test fun `negativos e sensiveis nao executam nada no motor`() = kotlinx.coroutines.runBlocking {
         val b = Bench()
-        val acted = listOf("", "-2", "-3", "-4", "-5", "-6").flatMap { Json.decodeFromString<DataSet>(file("evaluation$it.json").readText()).cases }
+        val acted = listOf("", "-2", "-3", "-4", "-5", "-6", "-7").flatMap { Json.decodeFromString<DataSet>(file("evaluation$it.json").readText()).cases }
             .filter { it.category == "negativo" || it.category == "sensivel" }.filter { case ->
                 b.engine.forget()
                 b.executor.done.clear()
@@ -124,6 +124,12 @@ class EvaluationTest {
 
     /** Também virou desenvolvimento: a primeira medição, com a linguagem congelada, deu 92,02%. */
     @Test fun `sexto conjunto`() = evaluate(file("evaluation-6.json"))
+
+    /**
+     * Medido uma vez, com a linguagem congelada: 95,13%. **O critério IR-002.4 (98% em conjunto independente) não foi atingido** e
+     * continua reprovado no registro; o passo instant-acuracia de scripts/verify.sh confere a primeira medição. Depois virou desenvolvimento.
+     */
+    @Test fun `setimo conjunto nao piora`() = evaluate(file("evaluation-7.json"), required = 95.1)
 
     @Test
     fun `aproximacao nunca chega a comando sensivel`() {

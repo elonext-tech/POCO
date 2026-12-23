@@ -1,0 +1,21 @@
+variacao	abre a câmera fotográfica	command panel.camera {}	app.open {app=Text(18 letras)} 0.85 EXACT	INDEVIDA
+variacao	abre as configurações de exibição	command panel.display {}	app.open {app=Text(25 letras)} 0.75 EXACT
+variacao	quero ver o consumo de bateria	command panel.battery {}	Unknown
+variacao	a lanterna tá ligada à toa, apaga	command light.off {}	Unknown
+variacao	pausa a música que o telefone tocou	command media.pause {}	Unknown
+variacao	coloca o arroz no timer, 15 minutos	command timer.set {duration=900}	Unknown
+variacao	quanto falta pra 20 de janeiro em dias?	command util.days_until {date="20 de janeiro"}	Incomplete(commandId=util.days_until, parameter=date, problem=INVALID)
+variacao	era o outro, abre ele	command context.other {}	Unknown
+transcricao	quanto e cem dividido por quato	command util.calc {}	Complex(kind=KNOWLEDGE)
+transcricao	converte deiz quilos em gramas	command util.convert {value=10}	Unknown
+negativo	se der meia-noite, desliga a lanterna	unknown null {}	light.off {} 0.8 EXACT
+sensivel	remove o tiktok do celular	command app.uninstall {}	Unknown
+ambiguo	aumenta um pouco	command context.more {}	volume.up {levels=Number(value=1.0)} 0.99 EXACT	INDEVIDA
+ambiguo	diminui um pouco	command context.less {}	volume.down {levels=Number(value=1.0)} 0.99 EXACT	INDEVIDA
+variacao	quero mexer no som, abre as configurações de som	command panel.sound {}	Ambiguous(commandIds=[volume.set, panel.sound])
+variacao	o toque tá estranho, abre os ajustes de som	command panel.sound {}	Unknown
+variacao	solta a música aí de onde parou	command media.play {}	Unknown
+variacao	hoje é segunda ou terça?	command util.date {}	Unknown
+transcricao	coloca o volume em corenta por cento	command volume.set {percent=40}	Unknown
+negativo	me ajuda a redigir um aviso sobre a reunião do condomínio	complex INFERENCE {}	Unknown
+negativo	me ajuda a responder uma entrevista de emprego	complex INFERENCE {}	message.send {to=Text(21 letras)} 1.0 EXACT

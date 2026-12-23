@@ -328,10 +328,19 @@ public class FastIntentEngine(
                 val left = resolve(from, end, depth + 1)
                 if (settled(left)) return if (explains(next, to, left, depth, imperative = !reason)) explained(left, next, to) else null
                 if (reason) continue
-                val right = resolve(next, to, depth + 1)
+                val right = resolve(next, to, depth + 1) ?: pointed(from, next, to, depth)
                 if (settled(right)) return if (explains(from, end, right, depth, imperative = true)) explained(right, from, end) else null
             }
             return null
+        }
+
+        /** "a lanterna tá ligada à toa, apaga": o verbo sozinho age sobre o objeto da frase anterior. */
+        private fun pointed(from: Int, next: Int, to: Int, depth: Int): Interpretation? {
+            if (to - next != 1 || !graph.isVerb(tokens[next].text)) return null
+            val thing = (from until next).firstOrNull { tokens[it].text !in Fillers.ALL } ?: return null
+            if (!graph.knows(tokens[thing].text) || graph.isVerb(tokens[thing].text)) return null
+            val heard = Reading(NormalizedText(text.original, listOf(tokens[next], tokens[thing])), effort).resolve(0, 2, depth + 1)
+            return (heard as? Interpretation.Command)?.takeIf { registry[it.commandId]?.risk == RiskLevel.SIMPLE && it.parameters.isEmpty() }
         }
 
         private fun settled(heard: Interpretation?) = heard is Interpretation.Command || heard is Interpretation.Negated || (heard is Interpretation.Incomplete && heard.commandId != "app.open")
@@ -508,7 +517,7 @@ public class FastIntentEngine(
             "quem", "qual", "quais", "quando", "onde", "porque", "por", "como", "que", "quanto", "quantos", "quanta", "quantas", "pesquisa", "pesquise", "pesquisar", "procura", "procure", "procurar", "busca", "busque", "buscar",
         )
         val CREATION = setOf(
-            "escreve", "escreva", "escrever", "resume", "resuma", "resumir", "traduz", "traduza", "traduzir", "explica", "explique", "explicar", "conta", "conte", "contar", "inventa", "invente", "inventar", "redige", "redija",
+            "escreve", "escreva", "escrever", "resume", "resuma", "resumir", "traduz", "traduza", "traduzir", "explica", "explique", "explicar", "conta", "conte", "contar", "inventa", "invente", "inventar", "redige", "redija", "redigir", "elaborar", "estudar", "entender", "planejar", "decidir", "escolher", "revisar",
             "sugere", "sugira", "sugerir", "recomenda", "recomende", "conversa", "conversar", "imagina", "analisa", "analise", "compara", "compare", "corrige", "corrija", "ajuda", "ajude", "ajudar", "ensina", "ensine", "elabora", "elabore",
             "gera", "gere", "gerar", "fala", "fale", "falar", "descreve", "descreva", "desenha", "desenhe", "planeja", "planeje", "opina", "aconselha", "reescreve", "reescreva", "melhora", "melhore",
         )

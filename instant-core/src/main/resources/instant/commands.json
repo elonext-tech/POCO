@@ -143,6 +143,10 @@
   {
    "id": "panel.camera",
    "phrases": [
+    "<abrir> camera fotografica",
+    "<abrir> camera de foto",
+    "<abrir> camera de fotos",
+    "<abrir> camera de video",
     "<abrir> camera frontal",
     "<abrir> camera traseira",
     "<abrir> camera selfie",
@@ -315,6 +319,10 @@
   {
    "id": "panel.display",
    "phrases": [
+    "<abrir> <tela> exibicao",
+    "<abrir> exibicao",
+    "<usar> [<em>] <tela> exibicao",
+    "<ajustes> exibicao",
     "<colocar> tela mais clara",
     "<colocar> tela mais escura",
     "tela mais clara",
@@ -365,6 +373,13 @@
   {
    "id": "panel.battery",
    "phrases": [
+    "consumo bateria",
+    "ver consumo bateria",
+    "mostra consumo bateria",
+    "<abrir> consumo bateria",
+    "uso bateria",
+    "ver uso bateria",
+    "<abrir> uso bateria",
     "economia bateria",
     "economia energia",
     "modo economia",
@@ -1248,6 +1263,7 @@
   {
    "id": "util.days_until",
    "phrases": [
+    "<quanto_tempo> <faltar> <ate_data> {date} em dias",
     "<quanto_tempo> <faltar> <ate_data> {date}",
     "<faltar> <quanto_tempo> <ate_data> {date}",
     "<quanto_tempo> <ate_data> {date}",
@@ -1383,6 +1399,8 @@
   {
    "id": "context.more",
    "phrases": [
+    "<aumentar> 1 pouco",
+    "<aumentar> mais 1 pouco",
     "<aumentar>",
     "<aumentar> <de_novo>",
     "<aumentar> mais",
@@ -1400,6 +1418,8 @@
   {
    "id": "context.less",
    "phrases": [
+    "<diminuir> 1 pouco",
+    "<diminuir> mais 1 pouco",
     "<diminuir>",
     "<diminuir> <de_novo>",
     "<diminuir> mais",
@@ -1491,6 +1511,8 @@
   {
    "id": "app.uninstall",
    "phrases": [
+    "remove <aplicativo> *",
+    "remover <aplicativo> *",
     "<desinstalar> *",
     "<apagar> <aplicativo> *",
     "<apagar> * celular desinstalado"

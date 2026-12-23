@@ -8,7 +8,7 @@ public object LanguageNormalizer {
     private const val MAX_SCANNED = 4 * MAX_LENGTH
 
     private val WORDS = mapOf(
-        "fas" to "faz", "volumen" to "volume", "volumi" to "volume", "volumem" to "volume", "desistala" to "desinstala", "disinstala" to "desinstala", "desinstal" to "desinstala", "pics" to "pix", "piks" to "pix", "piquis" to "pix", "pixi" to "pix", "pfavor" to "favor", "oque" to "que", "eskece" to "esquece", "di" to "de", "nu" to "em",
+        "fas" to "faz", "volumen" to "volume", "quato" to "quatro", "deiz" to "dez", "corenta" to "quarenta", "sincoenta" to "cinquenta", "trez" to "tres", "vinti" to "vinte", "redijir" to "redigir", "volumi" to "volume", "volumem" to "volume", "desistala" to "desinstala", "disinstala" to "desinstala", "desinstal" to "desinstala", "pics" to "pix", "piks" to "pix", "piquis" to "pix", "pixi" to "pix", "pfavor" to "favor", "oque" to "que", "eskece" to "esquece", "di" to "de", "nu" to "em",
         "vc" to "voce", "vcs" to "voce", "ce" to "voce", "oce" to "voce", "tu" to "voce", "pra" to "para", "pro" to "para", "pras" to "para", "pros" to "para", "p" to "para",
         "prum" to "para", "pruma" to "para", "q" to "que", "oq" to "que", "tb" to "tambem", "tbm" to "tambem", "hj" to "hoje", "qto" to "quanto", "qnt" to "quanto", "qnto" to "quanto",
         "qts" to "quantos", "qtos" to "quantos", "msg" to "mensagem", "msgs" to "mensagens", "mensage" to "mensagem", "config" to "configuracoes", "configs" to "configuracoes",
@@ -65,7 +65,7 @@ public object LanguageNormalizer {
         "ajuda aqui", "urgente", "desculpa", "desculpe", "vem ca", "vamos la", "pronto", "perfeito", "otimo", "maravilha", "assim", "bem", "pois e", "pois", "e urgente", "tenho pressa", "estou com pressa",
     )
     private val TRAILING = sequences(
-        "para nos", "para gente", "para a gente", "para eu ver", "para eu olhar", "para nos ver", "para gente ver",
+        "de onde parou", "de onde parei", "de onde eu parei", "de onde estava", "para nos", "para gente", "para a gente", "para eu ver", "para eu olhar", "para nos ver", "para gente ver",
         "por favor", "por gentileza", "favor", "mano", "cara", "velho", "veio", "parca", "parceiro", "amigo", "amiga", "irmao", "bicho", "elonext", "ei elonext", "para mim", "para eu", "agora", "ja", "aqui", "la", "rapidinho",
         "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "em", "ein", "hem", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so", "ainda", "que esta tocando", "que esta tocando agora", "sem demora", "entao", "mesmo", "vai", "so", "vamos", "bora", "meu filho", "minha filha", "filho", "filha", "menino", "menina", "moco", "moca", "querido", "querida", "meu bem", "meu rei", "amor", "rapaz", "homi", "homem", "tio", "tia", "senhor", "senhora",
         "muito obrigado", "muito obrigada", "agradeco", "agradecido", "agradecida", "desde ja agradeco", "rapidao", "bem rapidao", "bem rapido", "ligeiro", "bem ligeiro", "ligeirinho", "por gentil", "anda", "anda logo", "depressa", "ja ja", "de uma vez", "tudo bem", "esta bem", "pode", "tipo", "por enquanto", "por agora", "por ora", "por hora", "no momento", "nesse momento", "neste momento", "dessa vez", "desta vez", "so dessa vez", "nesse instante", "neste instante", "imediatamente", "urgente", "com urgencia", "o quanto antes", "pelo amor de deus", "eu", "me", "um instante",
@@ -296,7 +296,7 @@ public object LanguageNormalizer {
         var pending = false
         var i = from
         while (i < to) {
-            val used = if (i > from || to - from > 1) ANYWHERE.firstOrNull { startsAt(tokens, i, to, it) && to - from > it.size && (i == 0 || tokens[i - 1].text !in ARTICLES) }?.size ?: 0 else 0
+            val used = if (i > from || to - from > 1) ANYWHERE.firstOrNull { startsAt(tokens, i, to, it) && !conditional(tokens, i, to, it) && to - from > it.size && (i == 0 || tokens[i - 1].text !in ARTICLES) }?.size ?: 0 else 0
             if (used == 0) {
                 val token = tokens[i++]
                 out += if (pending && !token.breakBefore && out.isNotEmpty()) Token(token.text, token.start, token.end, true) else token
@@ -308,6 +308,12 @@ public object LanguageNormalizer {
         }
         return out
     }
+
+    /** "se der, abre o zap" é cortesia; "se der meia-noite, abre o zap" é condição. */
+    private fun conditional(tokens: List<Token>, at: Int, to: Int, words: List<String>): Boolean =
+        words == SE_DER && at + 2 < to && !tokens[at + 2].breakBefore
+
+    private val SE_DER = listOf("se", "der")
 
     /** "eu abri o zap", "já abri o zap": o relato perde o sentido sem a primeira palavra. */
     private fun told(tokens: List<Token>, at: Int): Boolean = (tokens[at].text == "eu" || tokens[at].text == "ja") &&

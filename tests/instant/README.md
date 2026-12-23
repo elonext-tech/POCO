@@ -158,6 +158,8 @@ Contestações: nenhuma.
 
 Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da primeira medição: 461 casos lidos, 3 frases trocadas por ambiguidade (2 em `negativo`, 1 em `sensivel`), nenhum rótulo mudado.
 
+Primeira medição, em 23/12/2026: **95,13%** em variações e transcrições (293 de 308), abaixo dos 98% exigidos; negativos 66 de 69, sensíveis 57 de 58, ambíguos 24 de 26. Nenhuma execução indevida em negativos ou sensíveis; duas em ambíguos ("um pouco" lido como um nível de volume) e uma em variação. As falhas guiaram correções, então o conjunto passou ao desenvolvimento.
+
 Contestações: nenhuma.
 
 `python3 -m unittest discover -s tests/instant` confere a integridade dos sete conjuntos, não a precisão do interpretador.
