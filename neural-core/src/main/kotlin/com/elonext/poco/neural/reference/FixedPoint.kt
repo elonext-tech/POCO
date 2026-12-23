@@ -2,7 +2,7 @@ package com.elonext.poco.neural.reference
 
 import com.elonext.poco.neural.tensor.roundAway
 
-/** Aritmética de ponto fixo do TFLite: real = [value]/2^31 × 2^[shift]. Reproduz os dois arredondamentos do runtime oficial. */
+/** Aritmética de ponto fixo do TFLite: real = [value]/2^31 × 2^[shift]. */
 internal class Multiplier(real: Double) {
     val value: Int
     val shift: Int
@@ -20,19 +20,20 @@ internal class Multiplier(real: Double) {
         shift = if (exponent < -31) 0 else exponent
     }
 
-    fun apply(x: Int): Int = multiply(x, value, shift)
+    private val right = 31 - shift
+    private val half = 1L shl (right - 1)
 
-    companion object {
-        fun multiply(x: Int, value: Int, shift: Int): Int {
-            val a = x shl maxOf(shift, 0)
-            val product = a.toLong() * value
-            // Divisão que trunca, com o empurrão de meia unidade para o lado do sinal.
-            val high = ((product + if (product >= 0) 1L shl 30 else 1 - (1L shl 30)) / (1L shl 31)).toInt()
-            val right = maxOf(-shift, 0)
-            if (right == 0) return high
-            val mask = ((1L shl right) - 1).toInt()
-            val threshold = (mask ushr 1) + if (high < 0) 1 else 0
-            return (high shr right) + if ((high and mask) > threshold) 1 else 0
-        }
+    /** Dois arredondamentos: núcleos oficiais de convolução, soma e multiplicação. */
+    fun apply(x: Int): Int {
+        val product = (x shl maxOf(shift, 0)).toLong() * value
+        // Divisão que trunca, com o empurrão de meia unidade para o lado do sinal.
+        val high = ((product + if (product >= 0) 1L shl 30 else 1 - (1L shl 30)) / (1L shl 31)).toInt()
+        if (shift >= 0) return high
+        val mask = ((1L shl -shift) - 1).toInt()
+        val threshold = (mask ushr 1) + if (high < 0) 1 else 0
+        return (high shr -shift) + if ((high and mask) > threshold) 1 else 0
     }
+
+    /** Um só arredondamento, com empate para cima: núcleo oficial da camada densa com escala por canal. */
+    fun applyOnce(x: Int): Int = ((x.toLong() * value + half) shr right).coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt()
 }

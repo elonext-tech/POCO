@@ -4,6 +4,8 @@ import com.elonext.poco.core.runtime.Backend
 import com.elonext.poco.neural.contracts.ElementType
 import com.elonext.poco.neural.contracts.GraphOperator
 import com.elonext.poco.neural.contracts.ModelGraph
+import com.elonext.poco.neural.contracts.NeuralErrorCode
+import com.elonext.poco.neural.contracts.NeuralException
 import com.elonext.poco.neural.contracts.OperatorPlacement
 import com.elonext.poco.neural.contracts.Tensor
 import com.elonext.poco.neural.contracts.TensorSpec
@@ -90,9 +92,9 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
                 {}
             }
             "SOFTMAX" -> softmax(op)
-            "RELU" -> unary(op) { it.coerceAtLeast(0.0) }
-            "RELU6" -> unary(op) { it.coerceIn(0.0, 6.0) }
-            "LOGISTIC" -> unary(op) { 1 / (1 + exp(-it)) }
+            "RELU" -> unary(op, Unary { it.coerceAtLeast(0.0) })
+            "RELU6" -> unary(op, Unary { it.coerceIn(0.0, 6.0) })
+            "LOGISTIC" -> unary(op, Unary { 1 / (1 + exp(-it)) })
             "QUANTIZE" -> if (x.type == ElementType.FLOAT32) {
                 expect(x.shape == out.shape, op)
                 val from = value(input).f
@@ -101,7 +103,7 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
                 val zero = out.zero();
                 { for (i in to.indices) to[i] = quantize(from[i].toDouble(), scale, zero, out.name) }
             } else {
-                unary(op) { it }
+                unary(op, Unary { it })
             }
             "ADD", "MUL" -> binary(op)
             "MEAN" -> mean(op)
@@ -114,12 +116,12 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
     private fun kernelOf(op: GraphOperator) = if (spec(op.inputs[1]).type == ElementType.FLOAT32) "" else kernel.name
 
     private fun quantize(value: Double, scale: Float, zero: Int, name: String): Byte {
-        if (value.isNaN()) throw ArithmeticException("$name: NaN não pode ser quantizado")
+        if (value.isNaN()) throw NeuralException(NeuralErrorCode.BACKEND_FAILED, "$name: NaN não pode ser quantizado")
         return (roundAway(value / scale) + zero).coerceIn(-128.0, 127.0).toInt().toByte()
     }
 
     /** Operação de um valor. Em 8 bits só existem 256 entradas: o resultado vem de uma tabela. */
-    private fun unary(op: GraphOperator, function: (Double) -> Double): () -> Unit {
+    private fun unary(op: GraphOperator, function: Unary): () -> Unit {
         val x = spec(op.inputs[0])
         val out = spec(op.outputs[0])
         expect(x.shape == out.shape, op)
@@ -128,9 +130,9 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
         if (x.type == ElementType.FLOAT32) {
             val from = source.f
             val to = target.f
-            return { for (i in to.indices) to[i] = function(from[i].toDouble()).toFloat() }
+            return { for (i in to.indices) to[i] = function.of(from[i].toDouble()).toFloat() }
         }
-        val table = ByteArray(256) { quantize(function((it - 128 - x.zero()) * x.scale().toDouble()), out.scale(), out.zero(), out.name) }
+        val table = ByteArray(256) { quantize(function.of((it - 128 - x.zero()) * x.scale().toDouble()), out.scale(), out.zero(), out.name) }
         val from = source.b
         val to = target.b
         return { for (i in to.indices) to[i] = table[from[i] + 128] }
@@ -182,7 +184,8 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
         val target = spec(op.outputs[0])
         return Int8Linear(
             x.b, byteConstant(weights), bias?.let(::intConstant) ?: IntArray(units), out.b, depth, spec(op.inputs[0]).zero(), target.zero(),
-            multipliers(op, scales), bounds.quantizedLow(target.scale(), target.zero()), bounds.quantizedHigh(target.scale(), target.zero()), kernel, cancel,
+            multipliers(op, scales), bounds.quantizedLow(target.scale(), target.zero()), bounds.quantizedHigh(target.scale(), target.zero()),
+            roundOnce = op.code == "FULLY_CONNECTED", kernel, cancel,
         )
     }
 
@@ -277,53 +280,32 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
         val target = allocate(op.outputs[0])
         val bounds = Bounds(op.option("fused_activation_function"))
 
-        // Percorre as posições da saída e, em cada uma, somente a parte da janela que cai dentro da imagem.
-        val rows = { n: Int, row: Int, body: (from: Int, weight: Int) -> Unit, begin: () -> Unit, end: (Int) -> Unit ->
-            for (col in 0 until win.outW) {
-                begin()
-                for (ky in 0 until win.kh) {
-                    val iy = row * win.sh - win.top + ky * win.dh
-                    if (iy < 0 || iy >= win.h) continue
-                    for (kx in 0 until win.kw) {
-                        val ix = col * win.sw - win.left + kx * win.dw
-                        if (ix >= 0 && ix < win.w) body(((n * win.h + iy) * win.w + ix) * win.c, (ky * win.kw + kx) * channels)
-                    }
-                }
-                end(((n * win.outH + row) * win.outW + col) * channels)
-            }
-        }
-        val begin: () -> Unit
-        val body: (Int, Int) -> Unit
-        val end: (Int) -> Unit
-        if (x.type == ElementType.FLOAT32) {
+        val core = if (x.type == ElementType.FLOAT32) {
             // Pesos inteiros são convertidos para float: mais exato do que quantizar também a entrada.
-            val weights = floatConstant(op.inputs[1])
-            val offsets = bias?.let(::floatConstant) ?: FloatArray(channels)
-            val from = source.f
-            val to = target.f
-            val sums = FloatArray(channels)
-            begin = { sums.fill(0f) }
-            body = { i, k -> for (o in 0 until channels) sums[o] += from[i + o / multiplier] * weights[k + o] }
-            end = { at -> for (o in 0 until channels) to[at + o] = (sums[o] + offsets[o]).coerceIn(bounds.low, bounds.high) }
+            FloatChannels(source.f, floatConstant(op.inputs[1]), bias?.let(::floatConstant) ?: FloatArray(channels), target.f, multiplier, bounds)
         } else {
-            val weights = byteConstant(op.inputs[1])
-            val offsets = bias?.let(::intConstant) ?: IntArray(channels)
-            val scaling = multipliers(op, channelScales(op, channels))
-            val from = source.b
-            val to = target.b
-            val inputZero = x.zero()
-            val zero = out.zero()
-            val low = bounds.quantizedLow(out.scale(), zero)
-            val high = bounds.quantizedHigh(out.scale(), zero)
-            val sums = IntArray(channels)
-            begin = { offsets.copyInto(sums) }
-            body = { i, k -> for (o in 0 until channels) sums[o] += (from[i + o / multiplier] - inputZero) * weights[k + o] }
-            end = { at -> for (o in 0 until channels) to[at + o] = (scaling[o].apply(sums[o]) + zero).coerceIn(low, high).toByte() }
+            Int8Channels(
+                source.b, byteConstant(op.inputs[1]), bias?.let(::intConstant) ?: IntArray(channels), target.b, multiplier, x.zero(), out.zero(),
+                multipliers(op, channelScales(op, channels)), bounds.quantizedLow(out.scale(), out.zero()), bounds.quantizedHigh(out.scale(), out.zero()),
+            )
         }
         return {
+            var at = 0
             for (n in 0 until x.shape[0]) for (row in 0 until win.outH) {
                 cancel.check()
-                rows(n, row, body, begin, end)
+                for (col in 0 until win.outW) {
+                    core.begin()
+                    for (ky in 0 until win.kh) {
+                        val iy = row * win.sh - win.top + ky * win.dh
+                        if (iy < 0 || iy >= win.h) continue
+                        for (kx in 0 until win.kw) {
+                            val ix = col * win.sw - win.left + kx * win.dw
+                            if (ix >= 0 && ix < win.w) core.add(((n * win.h + iy) * win.w + ix) * win.c, (ky * win.kw + kx) * channels)
+                        }
+                    }
+                    core.end(at)
+                    at += channels
+                }
             }
         }
     }
@@ -390,22 +372,20 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
             for (row in 0 until x.elements / size) {
                 cancel.check()
                 val base = row * size
-                fun logit(i: Int): Double = source.floats?.let { it[base + i].toDouble() } ?: source.b[base + i].toDouble()
                 var top = Double.NEGATIVE_INFINITY
-                for (i in 0 until size) top = maxOf(top, logit(i))
+                for (i in 0 until size) top = maxOf(top, source[base + i])
                 var sum = 0.0
-                for (i in 0 until size) sum += exp((logit(i) - top) * step)
+                for (i in 0 until size) sum += exp((source[base + i] - top) * step)
                 for (i in 0 until size) {
-                    val p = exp((logit(i) - top) * step) / sum
+                    val p = exp((source[base + i] - top) * step) / sum
                     if (target.floats != null) target.floats[base + i] = p.toFloat() else target.b[base + i] = quantize(p, scale, zero, out.name)
                 }
             }
         }
     }
 
-    /** Posição de origem de cada elemento da saída, com a regra de difusão do TFLite; null quando as formas são iguais. */
-    private fun broadcast(op: GraphOperator, from: List<Int>, to: List<Int>): IntArray? {
-        if (from == to) return null
+    /** Posição de origem de cada elemento da saída, com a regra de difusão do TFLite. */
+    private fun broadcast(op: GraphOperator, from: List<Int>, to: List<Int>): IntArray {
         expect(from.size <= to.size, op)
         val shape = List(to.size - from.size) { 1 } + from
         expect(shape.indices.all { shape[it] == to[it] || shape[it] == 1 }, op)
@@ -440,8 +420,8 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
         val add = op.code == "ADD"
         if (out.type == ElementType.FLOAT32) return {
             for (i in target.f.indices) {
-                val p = left.f[ia?.get(i) ?: i]
-                val q = right.f[ib?.get(i) ?: i]
+                val p = left.f[ia[i]]
+                val q = right.f[ib[i]]
                 target.f[i] = (if (add) p + q else p * q).coerceIn(bounds.low, bounds.high)
             }
         }
@@ -457,8 +437,8 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
         val mo = multiplier(if (add) common / ((1 shl 20).toDouble() * out.scale()) else a.scale().toDouble() * b.scale() / out.scale())
         return {
             for (i in target.b.indices) {
-                val p = left.b[ia?.get(i) ?: i] - za
-                val q = right.b[ib?.get(i) ?: i] - zb
+                val p = left.b[ia[i]] - za
+                val q = right.b[ib[i]] - zb
                 val raw = if (add) ma.apply(p shl 20) + mb.apply(q shl 20) else p * q
                 target.b[i] = (mo.apply(raw) + zero).coerceIn(low, high).toByte()
             }
@@ -484,7 +464,7 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
         val outZero = out.zero()
         return {
             sums.fill(0.0)
-            for (i in map.indices) sums[map[i]] += source.floats?.let { it[i].toDouble() } ?: (source.b[i] - zero).toDouble()
+            for (i in map.indices) sums[map[i]] += source[i] - zero
             for (i in sums.indices) {
                 if (target.floats != null) target.floats[i] = (sums[i] / count).toFloat() else target.b[i] = quantize(sums[i] * scale / count, outScale, outZero, out.name)
             }
