@@ -99,4 +99,24 @@ Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da pri
 
 Contestações: nenhuma.
 
-`python3 -m unittest discover -s tests/instant` confere a integridade dos quatro conjuntos, não a precisão do interpretador.
+## Quinto conjunto
+
+`evaluation-5.json` foi escrito em 23/12/2026, depois que o quarto conjunto foi medido e passou a servir ao desenvolvimento. O autor é o mesmo agente do quarto conjunto; ele não leu o código, os dicionários, os relatórios nem as frases dos três primeiros, e não recebeu o resultado da medição. Um script descartou as repetidas e as que só mudavam palavras de cortesia em relação ao quarto. Não há gravações nem dados de usuários reais.
+
+| Categoria | Casos | Mínimo |
+|---|---|---|
+| `variacao` | 250 | 200 |
+| `transcricao` | 63 | 60 |
+| `negativo` | 61 | 60 |
+| `sensivel` | 48 | 45 |
+| `ambiguo` | 28 | 25 |
+| Total | 450 | 390 |
+
+- Valem as convenções e a proporção do quarto conjunto. Como o autor é o mesmo, o estilo das frases é parecido, e o resultado pode ficar um pouco acima do que teria com outro autor.
+- Vale a mesma regra: depois da primeira medição o arquivo não muda, e a contestação entra abaixo.
+
+Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da primeira medição: 450 casos lidos, 1 alterado. Em `variacao`, "bota a música pra tocar de novo" virou "bota a música pra continuar de onde parou", com o mesmo rótulo (`media.play`), porque "tocar de novo" também se lê como recomeçar a música.
+
+Contestações: nenhuma.
+
+`python3 -m unittest discover -s tests/instant` confere a integridade dos cinco conjuntos, não a precisão do interpretador.
