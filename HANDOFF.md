@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 45, 2026-12-23T04:45:25Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 47, 2026-12-23T04:48:18Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/beautiful-cannon-i7wcnt` |
-| Commit na geração | `0ac1b39 Evidências de emulador das APIs 27, 30 e 37 no commit do código, com as tentativas que falharam por lentidão` |
-| Última atividade | 2026-12-23T04:45:25Z |
+| Commit na geração | `caec370 Junta o parecer da outra sessão; evidências da API 36 ficam as de 056d2c9` |
+| Última atividade | 2026-12-23T04:48:18Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
-| Homologação | 1.1% (1/93 obrigatórios) |
+| Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Verificar com outro agente PE-001.1: Todos os modelos do catálogo são identificados corretamente pelos campos do Build
+1) PE-015.1: definir o limite de variação, aumentar o aquecimento do aplicativo de diagnóstico e refazer a amostra. 2) POCO X8 Pro ligado por USB: python3 tools/homologation/physical.py e enviar reports/physical/. 3) Outro agente confere e registra os 7 bloqueados; depois auditoria do pilar e aprovação do proprietário.
 
 ## Em andamento
 
@@ -36,36 +36,98 @@ Nenhuma.
 
 ## Aprovado
 
+- PE-001.1 Todos os modelos do catálogo são identificados corretamente pelos campos do Build
+- PE-001.2 Nenhuma identificação é inventada: sem prova suficiente o resultado é desconhecido
+- PE-001.3 Modelo não cadastrado é tratado sem travamento
+- PE-001.4 Funciona integralmente offline
+- PE-001.5 Nomes comerciais parecidos, variantes regionais e aparelhos rebatizados são distinguidos; ROM modificada é sinalizada sem presumir autenticidade
+- PE-001.6 IMEI, número de série, MAC e identificadores pessoais nunca são coletados
+- PE-002.1 HardwareProfile versionado e consistente entre consultas
+- PE-002.2 Informação que não pode ser consultada aparece como desconhecida, nunca com valor falso
+- PE-002.3 Cada recurso distingue informado pelo fabricante, detectado, testado, indisponível e desconhecido
+- PE-002.4 Câmera e microfone nunca são abertos na identificação básica
+- PE-003.1 Os SoCs cadastrados são reconhecidos
+- PE-003.2 SoC desconhecido recebe perfil conservador
+- PE-003.3 Nenhuma capacidade é declarada apenas pela marca do SoC
+- PE-004.1 Zero falhas por instrução inválida nos caminhos otimizados
+- PE-004.2 Fallback genérico funciona quando a instrução não existe
+- PE-004.3 Recursos detectados são consistentes com o que o sistema informa
+- PE-004.4 Testes executados em arquitetura ARM, com o ambiente usado declarado
+- PE-005.1 GPU detectada sem travar aparelhos incompatíveis
+- PE-005.2 Todos os recursos gráficos são liberados, inclusive nos caminhos de erro
+- PE-005.3 Anunciado, disponível, inicialização OK, teste OK e falha de driver são estados distintos
+- PE-006.1 Classificação em disponível, indisponível, desconhecido e verificado
+- PE-006.2 Nenhum falso positivo: sem prova de execução não há estado verificado
+- PE-006.3 Hardware presente, interface acessível e execução comprovada são três fatos separados
+- PE-007.1 Perfis corretos para aparelhos de entrada, intermediários e avançados
+- PE-007.2 Situação de pouca memória é detectada e muda o perfil
+- PE-007.3 RAM virtual não é contada como RAM física
+- PE-008.1 Espaço insuficiente é detectado antes da escrita
+- PE-008.2 Falhas de escrita são evitadas ou tratadas sem deixar arquivo parcial
+- PE-008.3 Nenhuma permissão de armazenamento desnecessária é declarada
+- PE-009.1 Nenhum acesso a API incompatível na versão mínima suportada
+- PE-009.2 Nenhum acesso a API incompatível ou removida nas versões atuais
+- PE-009.3 minSdk definido por levantamento real dos aparelhos POCO, com a fonte registrada
+- PE-010.2 Limitações do HyperOS documentadas
+- PE-010.3 Resultado UNKNOWN quando a versão não pode ser detectada
+- PE-011.1 Versões conhecidas da MIUI são identificadas
+- PE-011.2 Comportamento seguro quando a versão da MIUI não é identificável
+- PE-011.3 MIUI e HyperOS implementam a interface comum OemAdapter
+- PE-012.1 Nenhuma biblioteca nativa incompatível com as ABIs declaradas
+- PE-012.2 Bibliotecas compatíveis com páginas de memória de 4 KB e 16 KB
+- PE-012.3 Impacto de tamanho medido para cada ABI
+- PE-013.1 Todos os componentes consultam o registro, sem detecção duplicada
+- PE-013.2 Atualização atômica sob concorrência
+- PE-013.3 Snapshots entregues aos consumidores são imutáveis
+- PE-013.4 Esquema do registro é versionado
+- PE-014.1 Cobertura integral dos modelos POCO encontrados nas fontes adotadas
+- PE-014.2 Divergências entre fontes registradas
+- PE-014.3 Nenhum modelo fictício: toda entrada tem fonte rastreável
+- PE-014.4 A base pode ser atualizada de forma independente do código
+- PE-015.3 Medição em desktop ou emulador é rotulada e nunca apresentada como desempenho em POCO
+- PE-016.1 Configuração consistente em todos os cenários testados
+- PE-016.2 Aparelhos desconhecidos e de entrada recebem configuração segura
+- PE-016.3 Histerese impede oscilação entre configurações
+- PE-016.4 Cada decisão informa o motivo
+- PE-017.1 Nenhuma política permite execução ilimitada de threads, memória ou tempo
+- PE-017.2 Nenhuma política permite execução incompatível com as capacidades do aparelho
+- PE-017.3 Combinações extremas de entrada continuam dentro dos limites
+- PE-018.1 Mesma entrada produz sempre a mesma escolha
+- PE-018.2 Somente backend compatível é escolhido
+- PE-018.3 Falha do backend leva ao fallback correto
+- PE-019.1 Testes de injeção de falhas passam sem travamento
+- PE-019.2 Nenhum estado inconsistente permanece depois da falha
+- PE-019.3 A cadeia de fallback sempre termina em uma opção segura
+- PE-020.1 Nenhum monitoramento contínuo em repouso
+- PE-020.3 Todos os observadores são encerrados quando não há consumidor
+- PE-021.1 Inicialização completa sem permissões sensíveis
+- PE-021.2 Comportamento seguro quando o usuário nega uma permissão
+- PE-021.3 Estado das permissões informado sem abrir solicitação ao usuário
+- PE-022.1 Cada provedor pode ser substituído sem mudar os consumidores
+- PE-022.2 Cada provedor é testável de forma isolada
+- PE-022.3 Cada provedor pode ser integrado de forma independente
+- PE-023.1 Toda falha prevista tem código de diagnóstico identificável
+- PE-023.2 Cada diagnóstico indica uma ação
+- PE-023.3 O diagnóstico não expõe dados pessoais
+- PE-024.1 Modelo não cadastrado segue fluxo seguro
+- PE-024.2 Modelo não cadastrado nunca é marcado como homologado
+- PE-024.3 Atualização do catálogo só é aceita com assinatura válida
+- PE-024.4 Atualização do catálogo não executa código
+- PE-025.2 Inconsistências entre componentes são detectadas
+- PE-025.3 A validação falha quando falta evidência
+- PG-003 SBOM gerado e conferido
+- PG-004 Licenças das dependências conferidas
+- PG-005 Verificação de vulnerabilidades das dependências executada
+- PG-006 Build reproduzível: duas compilações limpas geram o mesmo artefato
 - PG-008 Os 15 documentos obrigatórios estão completos
 
 ## Pendências por componente
 
-- PE-001: TESTED 1, 2, 3, 4, 5, 6
-- PE-002: TESTED 1, 2, 3, 4
-- PE-003: TESTED 1, 2, 3
-- PE-004: TESTED 1, 2, 3, 4
-- PE-005: TESTED 1, 2, 3
-- PE-006: TESTED 1, 2, 3
-- PE-007: TESTED 1, 2, 3
-- PE-008: TESTED 1, 2, 3
-- PE-009: TESTED 1, 2, 3
-- PE-010: BLOCKED 1; TESTED 2, 3
-- PE-011: TESTED 1, 2, 3
-- PE-012: TESTED 1, 2, 3
-- PE-013: TESTED 1, 2, 3, 4
-- PE-014: TESTED 1, 2, 3, 4
-- PE-015: TESTED 1, 3; BLOCKED 2
-- PE-016: TESTED 1, 2, 3, 4
-- PE-017: TESTED 1, 2, 3
-- PE-018: TESTED 1, 2, 3
-- PE-019: TESTED 1, 2, 3
-- PE-020: TESTED 1, 3; BLOCKED 2
-- PE-021: TESTED 1, 2, 3
-- PE-022: TESTED 1, 2, 3
-- PE-023: TESTED 1, 2, 3
-- PE-024: TESTED 1, 2, 3, 4
-- PE-025: BLOCKED 1; TESTED 2, 3
-- PG: BLOCKED PG-001, PG-002, PG-009; TESTED PG-003, PG-004, PG-005, PG-006; NOT_STARTED PG-007
+- PE-010: BLOCKED 1
+- PE-015: TESTED 1; BLOCKED 2
+- PE-020: BLOCKED 2
+- PE-025: BLOCKED 1
+- PG: BLOCKED PG-001, PG-002, PG-009; NOT_STARTED PG-007
 
 ## Testes (última execução registrada)
 
@@ -92,25 +154,44 @@ Nenhuma.
 
 ## Evidências
 
+- `THIRD_PARTY_LICENSES.md` (document)
+- `catalog/poco/discrepancies.json` (static)
+- `docs/DEVICE_COMPATIBILITY.md` (document)
+- `docs/OEM_LIMITATIONS.md` (document)
+- `reports/audit/revisao-2.md` (audit)
+- `reports/elf.txt` (static)
 - `reports/elf.txt` (testes elf)
+- `reports/emulator/instrumented-api27.txt` (emulator)
 - `reports/emulator/instrumented-api27.txt` (testes instrumented-api27)
+- `reports/emulator/instrumented-api30.txt` (emulator)
 - `reports/emulator/instrumented-api30.txt` (testes instrumented-api30)
 - `reports/emulator/instrumented-api36-atd.txt` (testes instrumented-api36-atd)
+- `reports/emulator/instrumented-api36.txt` (emulator)
 - `reports/emulator/instrumented-api36.txt` (testes instrumented-api36)
+- `reports/emulator/instrumented-api37.txt` (emulator)
 - `reports/emulator/instrumented-api37.txt` (testes instrumented-api37)
 - `reports/emulator/sample-api27.json` (testes sample-api27)
 - `reports/emulator/sample-api30.json` (testes sample-api30)
 - `reports/emulator/sample-api36-atd.json` (testes sample-api36-atd)
 - `reports/emulator/sample-api36.json` (testes sample-api36)
 - `reports/emulator/sample-api37.json` (testes sample-api37)
+- `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
+- `reports/reproducible.txt` (static)
 - `reports/reproducible.txt` (testes reproducible-build)
+- `reports/sbom.cdx.json` (static)
 - `reports/tests/android-unit.txt` (testes android-unit)
+- `reports/tests/android-unit.txt` (unit)
+- `reports/tests/catalog.txt` (static)
 - `reports/tests/catalog.txt` (testes catalog)
 - `reports/tests/core-unit.txt` (testes core-unit)
+- `reports/tests/core-unit.txt` (unit)
 - `reports/tests/homologation.txt` (testes homologation)
+- `reports/tests/orchestration.txt` (static)
 - `reports/tests/orchestration.txt` (testes orchestration)
+- `reports/tests/policy.txt` (static)
 - `reports/tests/policy.txt` (testes policy)
+- `reports/vulnerabilities.json` (static)
 - `reports/vulnerabilities.json` (testes supply-chain)
 
 ## Reproduzir

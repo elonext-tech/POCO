@@ -19,7 +19,7 @@ def tests() -> str:
     total = {k: sum(r[k] for r in suites.values()) for k in ("passed", "failed", "skipped")}
     physical = sum(r["environment"] == "physical" for r in suites.values())
     headers = [f.read_text("utf-8").splitlines()[0] for f in sorted((ROOT / "reports/emulator").glob("instrumented-api*.txt"))]
-    large = [h.split()[1] for h in headers if " pagina 16384 " in h]
+    large = sorted({h.split()[1] for h in headers if " pagina 16384 " in h})
     api37 = any(h.startswith("api 37 ") for h in headers)
     return "\n".join([
         "# Relatório de testes", "", NOTE, "",
@@ -61,6 +61,8 @@ def performance() -> str:
     out += [f"- {line}" for line in (ROOT / "reports/elf.txt").read_text("utf-8").splitlines() if ":" in line and not line.startswith("OK")]
     out += ["", "## Emulador: três processos novos por versão", "", "Variação = (máximo - mínimo) / mediana entre as três execuções.", ""]
     for file in sorted((ROOT / "reports/emulator").glob("sample-api*.json")):
+        if "descartada" in file.name:
+            continue  # guardada só como histórico; o motivo está em reports/audit/revisao-2.md
         d = json.loads(file.read_text("utf-8"))
         t = d["diagnosisMs"]
         out += [f"### API {d['apiLevel']} ({d['environment']}, `{file.relative_to(ROOT)}`)", "",
