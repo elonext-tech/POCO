@@ -1,0 +1,270 @@
+12-23 11:06:15.243  1973  2083 I TestRunner: run started: 10 tests
+12-23 11:06:15.294  1973  2083 I TestRunner: started: kernelChoiceFollowsTheDiagnosis(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:27.883  1973  2083 I TestRunner: finished: kernelChoiceFollowsTheDiagnosis(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:28.083  1973  2083 I TestRunner: started: reopeningNeverClaimsWithoutProofAndRateIsReported(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:28.726  1973  2083 I tflite  : Initialized TensorFlow Lite runtime.
+12-23 11:07:28.786  1973  2083 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-23 11:07:28.803  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:29.566  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:30.237  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:07:30.383  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:07:31.047  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:31.581  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:07:31.962  1973  2083 I PocoNeural: open 682361154320
+12-23 11:07:31.987  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:31.998  1973  2083 I PocoNeural: opened 682361154320
+12-23 11:07:33.003  1973  2083 I PocoNeural: open 683403364697
+12-23 11:07:33.025  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:33.032  1973  2083 I PocoNeural: opened 683403364697
+12-23 11:07:33.931  1973  2083 I PocoNeural: open 684330518481
+12-23 11:07:33.967  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:33.974  1973  2083 I PocoNeural: opened 684330518481
+12-23 11:07:35.052  1973  2083 I PocoNeural: open 685451576844
+12-23 11:07:35.069  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:35.084  1973  2083 I PocoNeural: opened 685451576844
+12-23 11:07:35.983  1973  2083 I PocoNeural: open 686383262207
+12-23 11:07:36.003  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:36.012  1973  2083 I PocoNeural: opened 686383262207
+12-23 11:07:37.076  1973  2083 I PocoNeural: open 687475673461
+12-23 11:07:37.091  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:37.095  1973  2083 I PocoNeural: opened 687475673461
+12-23 11:07:37.959  1973  2083 I PocoNeural: open 688358832987
+12-23 11:07:37.964  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:37.985  1973  2083 I PocoNeural: opened 688358832987
+12-23 11:07:38.850  1973  2083 I PocoNeural: open 689250245835
+12-23 11:07:38.862  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:38.873  1973  2083 I PocoNeural: opened 689250245835
+12-23 11:07:39.700  1973  2083 I PocoNeural: open 690099771464
+12-23 11:07:39.704  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:39.729  1973  2083 I PocoNeural: opened 690099771464
+12-23 11:07:40.541  1973  2083 I PocoNeural: open 690936186175
+12-23 11:07:40.554  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:40.558  1973  2083 I PocoNeural: opened 690936186175
+12-23 11:07:41.729  1973  2083 I TestRunner: finished: reopeningNeverClaimsWithoutProofAndRateIsReported(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:41.918  1973  2083 I TestRunner: started: packageHasOneRuntimeAndNoDuplicateLibraries(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:42.362  1973  2083 I TestRunner: finished: packageHasOneRuntimeAndNoDuplicateLibraries(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:42.454  1973  2083 I TestRunner: started: builtinKernelsRunEveryRealModelWithoutDelegate(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:42.808  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:43.433  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:44.319  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:07:44.637  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:07:45.834  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:46.627  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:07:51.131  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:51.609  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:51.945  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:07:52.072  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:07:52.537  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:52.962  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:07:53.259  1973  2083 I PocoNeural: open 703658550600
+12-23 11:07:53.274  1973  2083 I PocoNeural: opened 703658550600
+12-23 11:07:56.643  1973  2083 I PocoNeural: open 707043193566
+12-23 11:07:56.665  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:56.683  1973  2083 I PocoNeural: opened 707043193566
+12-23 11:07:57.829  1973  2083 I TestRunner: finished: builtinKernelsRunEveryRealModelWithoutDelegate(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:57.894  1973  2083 I TestRunner: started: gpuIsProvenOrNotClaimedAndCpuStillWorks(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:07:58.525  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:59.043  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:07:59.865  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:00.111  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:08:00.835  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:02.165  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:02.667  1973  2083 I litert  : [litert_runtime_builtin.cc:63] Loaded runtime library and found kLiteRtRuntimeBuiltin.
+12-23 11:08:02.669  1973  2083 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 11:08:02.674  1973  2083 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 11:08:02.682  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 11:08:02.759  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 11:08:02.814  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:02.829  1973  2083 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 11:08:02.830  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c77fd0, name=CpuAccelerator
+12-23 11:08:02.831  1973  2083 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 11:08:02.945  1973  2083 I litert  : [compiled_model.cc:1161] NPU JIT compilation caching enabled with cache dir: /data/user/0/com.elonext.poco.neural.android.test/cache
+12-23 11:08:02.947  1973  2083 I litert  : [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+12-23 11:08:03.055  1973  2083 I litert  : [ml_drift_cl_gl_accelerator.cc:119] OpenCL not supported on this platform. Using OpenGL instead.
+12-23 11:08:03.269  1973  2083 E native  : E0000 00:00:1798024083.254815    2083 delegate_opengl.cc:440] Failed to get or create delegate OpenGL environment: INTERNAL: [GL_INVALID_ENUM]: An unacceptable value is specified for an enumerated argument.
+12-23 11:08:03.269  1973  2083 E native  : === Source Location Trace: === 
+12-23 11:08:03.269  1973  2083 E native  : third_party/ml_drift/pelong/gl_errors.cc:71
+12-23 11:08:03.269  1973  2083 E native  : third_party/ml_drift/pelong/request_gpu_info.cc:173
+12-23 11:08:03.269  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:105
+12-23 11:08:03.269  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:63
+12-23 11:08:03.269  1973  2083 E native  : third_party/odml/litert/ml_drift/delegate/delegate_opengl.cc:169
+12-23 11:08:03.277  1973  2083 E litert  : [litert_compiled_model.cc:82] Failed to create compiled model: ERROR: [third_party/odml/litert/litert/runtime/compiled_model.cc:1553]
+12-23 11:08:03.279  1973  2083 E litert  : [litert_compiled_model_jni.cc:475] Failed to create compiled model: Failed to compile model
+12-23 11:08:03.302  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c77fd0, name=CpuAccelerator
+12-23 11:08:03.305  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:03.401  1973  2083 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 11:08:03.403  1973  2083 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 11:08:03.404  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 11:08:03.416  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 11:08:03.427  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:03.433  1973  2083 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 11:08:03.434  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c77940, name=CpuAccelerator
+12-23 11:08:03.435  1973  2083 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 11:08:03.443  1973  2083 I litert  : [compiled_model.cc:1161] NPU JIT compilation caching enabled with cache dir: /data/user/0/com.elonext.poco.neural.android.test/cache
+12-23 11:08:03.444  1973  2083 I litert  : [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+12-23 11:08:03.449  1973  2083 I litert  : [ml_drift_cl_gl_accelerator.cc:119] OpenCL not supported on this platform. Using OpenGL instead.
+12-23 11:08:03.482  1973  2083 E native  : E0000 00:00:1798024083.482455    2083 delegate_opengl.cc:440] Failed to get or create delegate OpenGL environment: INTERNAL: [GL_INVALID_ENUM]: An unacceptable value is specified for an enumerated argument.
+12-23 11:08:03.482  1973  2083 E native  : === Source Location Trace: === 
+12-23 11:08:03.482  1973  2083 E native  : third_party/ml_drift/pelong/gl_errors.cc:71
+12-23 11:08:03.482  1973  2083 E native  : third_party/ml_drift/pelong/request_gpu_info.cc:173
+12-23 11:08:03.482  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:105
+12-23 11:08:03.482  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:63
+12-23 11:08:03.482  1973  2083 E native  : third_party/odml/litert/ml_drift/delegate/delegate_opengl.cc:169
+12-23 11:08:03.490  1973  2083 E litert  : [litert_compiled_model.cc:82] Failed to create compiled model: ERROR: [third_party/odml/litert/litert/runtime/compiled_model.cc:1553]
+12-23 11:08:03.513  1973  2083 E litert  : [litert_compiled_model_jni.cc:475] Failed to create compiled model: Failed to compile model
+12-23 11:08:03.518  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c77940, name=CpuAccelerator
+12-23 11:08:03.522  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:03.601  1973  2083 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 11:08:03.606  1973  2083 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 11:08:03.607  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 11:08:03.624  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 11:08:03.627  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:03.629  1973  2083 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 11:08:03.630  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c77fd0, name=CpuAccelerator
+12-23 11:08:03.631  1973  2083 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 11:08:03.642  1973  2083 I litert  : [compiled_model.cc:1161] NPU JIT compilation caching enabled with cache dir: /data/user/0/com.elonext.poco.neural.android.test/cache
+12-23 11:08:03.644  1973  2083 I litert  : [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+12-23 11:08:03.651  1973  2083 I litert  : [ml_drift_cl_gl_accelerator.cc:119] OpenCL not supported on this platform. Using OpenGL instead.
+12-23 11:08:03.682  1973  2083 E native  : E0000 00:00:1798024083.682124    2083 delegate_opengl.cc:440] Failed to get or create delegate OpenGL environment: INTERNAL: [GL_INVALID_ENUM]: An unacceptable value is specified for an enumerated argument.
+12-23 11:08:03.682  1973  2083 E native  : === Source Location Trace: === 
+12-23 11:08:03.682  1973  2083 E native  : third_party/ml_drift/pelong/gl_errors.cc:71
+12-23 11:08:03.682  1973  2083 E native  : third_party/ml_drift/pelong/request_gpu_info.cc:173
+12-23 11:08:03.682  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:105
+12-23 11:08:03.682  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:63
+12-23 11:08:03.682  1973  2083 E native  : third_party/odml/litert/ml_drift/delegate/delegate_opengl.cc:169
+12-23 11:08:03.684  1973  2083 E litert  : [litert_compiled_model.cc:82] Failed to create compiled model: ERROR: [third_party/odml/litert/litert/runtime/compiled_model.cc:1553]
+12-23 11:08:03.690  1973  2083 E litert  : [litert_compiled_model_jni.cc:475] Failed to create compiled model: Failed to compile model
+12-23 11:08:03.691  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c77fd0, name=CpuAccelerator
+12-23 11:08:03.692  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:03.781  1973  2083 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 11:08:03.782  1973  2083 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 11:08:03.783  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 11:08:03.833  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 11:08:03.839  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:03.841  1973  2083 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 11:08:03.851  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c77940, name=CpuAccelerator
+12-23 11:08:03.852  1973  2083 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 11:08:03.860  1973  2083 I litert  : [compiled_model.cc:1161] NPU JIT compilation caching enabled with cache dir: /data/user/0/com.elonext.poco.neural.android.test/cache
+12-23 11:08:03.868  1973  2083 I litert  : [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+12-23 11:08:03.875  1973  2083 I litert  : [ml_drift_cl_gl_accelerator.cc:119] OpenCL not supported on this platform. Using OpenGL instead.
+12-23 11:08:03.903  1973  2083 E native  : E0000 00:00:1798024083.902596    2083 delegate_opengl.cc:440] Failed to get or create delegate OpenGL environment: INTERNAL: [GL_INVALID_ENUM]: An unacceptable value is specified for an enumerated argument.
+12-23 11:08:03.903  1973  2083 E native  : === Source Location Trace: === 
+12-23 11:08:03.903  1973  2083 E native  : third_party/ml_drift/pelong/gl_errors.cc:71
+12-23 11:08:03.903  1973  2083 E native  : third_party/ml_drift/pelong/request_gpu_info.cc:173
+12-23 11:08:03.903  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:105
+12-23 11:08:03.903  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:63
+12-23 11:08:03.903  1973  2083 E native  : third_party/odml/litert/ml_drift/delegate/delegate_opengl.cc:169
+12-23 11:08:03.906  1973  2083 E litert  : [litert_compiled_model.cc:82] Failed to create compiled model: ERROR: [third_party/odml/litert/litert/runtime/compiled_model.cc:1553]
+12-23 11:08:03.908  1973  2083 E litert  : [litert_compiled_model_jni.cc:475] Failed to create compiled model: Failed to compile model
+12-23 11:08:03.914  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c77940, name=CpuAccelerator
+12-23 11:08:03.922  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:04.022  1973  2083 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 11:08:04.025  1973  2083 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 11:08:04.029  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 11:08:04.067  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 11:08:04.074  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:04.077  1973  2083 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 11:08:04.078  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c77fd0, name=CpuAccelerator
+12-23 11:08:04.079  1973  2083 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 11:08:04.084  1973  2083 I litert  : [compiled_model.cc:1161] NPU JIT compilation caching enabled with cache dir: /data/user/0/com.elonext.poco.neural.android.test/cache
+12-23 11:08:04.093  1973  2083 I litert  : [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+12-23 11:08:04.098  1973  2083 I litert  : [ml_drift_cl_gl_accelerator.cc:119] OpenCL not supported on this platform. Using OpenGL instead.
+12-23 11:08:04.143  1973  2083 E native  : E0000 00:00:1798024084.142711    2083 delegate_opengl.cc:440] Failed to get or create delegate OpenGL environment: INTERNAL: [GL_INVALID_ENUM]: An unacceptable value is specified for an enumerated argument.
+12-23 11:08:04.143  1973  2083 E native  : === Source Location Trace: === 
+12-23 11:08:04.143  1973  2083 E native  : third_party/ml_drift/pelong/gl_errors.cc:71
+12-23 11:08:04.143  1973  2083 E native  : third_party/ml_drift/pelong/request_gpu_info.cc:173
+12-23 11:08:04.143  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:105
+12-23 11:08:04.143  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:63
+12-23 11:08:04.143  1973  2083 E native  : third_party/odml/litert/ml_drift/delegate/delegate_opengl.cc:169
+12-23 11:08:04.153  1973  2083 E litert  : [litert_compiled_model.cc:82] Failed to create compiled model: ERROR: [third_party/odml/litert/litert/runtime/compiled_model.cc:1553]
+12-23 11:08:04.156  1973  2083 E litert  : [litert_compiled_model_jni.cc:475] Failed to create compiled model: Failed to compile model
+12-23 11:08:04.164  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c77fd0, name=CpuAccelerator
+12-23 11:08:04.166  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c817a0, name=LiteRT GPU
+12-23 11:08:04.298  1973  2083 I litert  : [environment.cc:36] Creating LiteRT environment with options
+12-23 11:08:04.300  1973  2083 W litert  : [npu_registry.cc:34] NPU accelerator could not be loaded and registered: kLiteRtStatusErrorNotFound.
+12-23 11:08:04.301  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtGpuAccelerator.so).
+12-23 11:08:04.328  1973  2083 I litert  : [gpu_registry.cc:140] Attempting to load GPU accelerator(libLiteRtClGlAccelerator.so).
+12-23 11:08:04.345  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c779b0, name=LiteRT GPU
+12-23 11:08:04.349  1973  2083 I litert  : [gpu_registry.cc:148] Dynamically loaded GPU accelerator(libLiteRtClGlAccelerator.so) registered.
+12-23 11:08:04.351  1973  2083 I litert  : [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7aa2d6c73a40, name=CpuAccelerator
+12-23 11:08:04.351  1973  2083 I litert  : [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+12-23 11:08:04.363  1973  2083 I litert  : [compiled_model.cc:1161] NPU JIT compilation caching enabled with cache dir: /data/user/0/com.elonext.poco.neural.android.test/cache
+12-23 11:08:04.369  1973  2083 I litert  : [compiled_model.cc:1277] Flatbuffer model initialized directly from incoming litert model.
+12-23 11:08:04.376  1973  2083 I litert  : [ml_drift_cl_gl_accelerator.cc:119] OpenCL not supported on this platform. Using OpenGL instead.
+12-23 11:08:04.419  1973  2083 E native  : E0000 00:00:1798024084.419292    2083 delegate_opengl.cc:440] Failed to get or create delegate OpenGL environment: INTERNAL: [GL_INVALID_ENUM]: An unacceptable value is specified for an enumerated argument.
+12-23 11:08:04.419  1973  2083 E native  : === Source Location Trace: === 
+12-23 11:08:04.419  1973  2083 E native  : third_party/ml_drift/pelong/gl_errors.cc:71
+12-23 11:08:04.419  1973  2083 E native  : third_party/ml_drift/pelong/request_gpu_info.cc:173
+12-23 11:08:04.419  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:105
+12-23 11:08:04.419  1973  2083 E native  : third_party/ml_drift/pelong/egl_environment.cc:63
+12-23 11:08:04.419  1973  2083 E native  : third_party/odml/litert/ml_drift/delegate/delegate_opengl.cc:169
+12-23 11:08:04.426  1973  2083 E litert  : [litert_compiled_model.cc:82] Failed to create compiled model: ERROR: [third_party/odml/litert/litert/runtime/compiled_model.cc:1553]
+12-23 11:08:04.428  1973  2083 E litert  : [litert_compiled_model_jni.cc:475] Failed to create compiled model: Failed to compile model
+12-23 11:08:04.431  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c73a40, name=CpuAccelerator
+12-23 11:08:04.442  1973  2083 I litert  : [accelerator_registry.cc:43] DestroyAccelerator: ptr=0x7aa2d6c779b0, name=LiteRT GPU
+12-23 11:08:04.630  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:05.035  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:05.808  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:06.008  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:08:06.519  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:06.957  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:07.191  1973  2083 I PocoNeural: open 717583889517
+12-23 11:08:07.201  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:07.213  1973  2083 I PocoNeural: opened 717583889517
+12-23 11:08:08.931  1973  2083 I PocoNeural: open 719330545884
+12-23 11:08:08.937  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:08.947  1973  2083 I PocoNeural: opened 719330545884
+12-23 11:08:11.661  1973  2083 I PocoNeural: open 722060972575
+12-23 11:08:11.682  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:11.694  1973  2083 I PocoNeural: opened 722060972575
+12-23 11:08:13.435  1973  2083 I PocoNeural: open 723835114168
+12-23 11:08:13.446  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:08:13.465  1973  2083 I PocoNeural: opened 723835114168
+12-23 11:08:15.358  1973  2083 I PocoNeural: open 725757842309
+12-23 11:08:15.374  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:15.398  1973  2083 I PocoNeural: opened 725757842309
+12-23 11:08:16.789  1973  2083 I PocoNeural: open 727187126403
+12-23 11:08:16.795  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:16.798  1973  2083 I PocoNeural: opened 727187126403
+12-23 11:08:18.652  1973  2083 I TestRunner: finished: gpuIsProvenOrNotClaimedAndCpuStillWorks(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:18.698  1973  2083 I TestRunner: started: npuIsUnavailableHereWithSeparateReasons(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:39.199  1973  2083 I TestRunner: finished: npuIsUnavailableHereWithSeparateReasons(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:39.258  1973  2083 I TestRunner: started: environmentIsIdentified(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:39.413  1973  2083 I TestRunner: finished: environmentIsIdentified(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:39.527  1973  2083 I TestRunner: started: cancelledRunThrowsCancellationAndSessionStaysUsable(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:39.915  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:40.583  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:41.290  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:41.541  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:08:42.198  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:42.907  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:45.543  1973  2083 I TestRunner: finished: cancelledRunThrowsCancellationAndSessionStaysUsable(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:45.765  1973  2083 I TestRunner: started: xnnpackRunsEveryRealModelWithProofOfDelegation(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:08:46.595  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:47.509  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:48.523  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:48.711  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:08:49.402  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:50.342  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:50.602  1973  2083 I PocoNeural: open 761002224239
+12-23 11:08:50.629  1973  2083 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:50.647  1973  2083 I PocoNeural: opened 761002224239
+12-23 11:08:53.762  1973  2083 I PocoNeural: open 764161692232
+12-23 11:08:53.777  1973  2083 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:08:53.796  1973  2083 I PocoNeural: opened 764161692232
+12-23 11:08:56.767  1973  2083 I PocoNeural: open 767159988981
+12-23 11:08:56.774  1973  2083 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:08:56.783  1973  2083 I PocoNeural: opened 767159988981
+12-23 11:08:58.862  1973  2083 I PocoNeural: open 769261919662
+12-23 11:08:58.876  1973  2083 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 11:08:58.893  1973  2083 I PocoNeural: opened 769261919662
+12-23 11:09:01.115  1973  2083 I PocoNeural: open 771514602507
+12-23 11:09:01.134  1973  2083 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 11:09:01.146  1973  2083 I PocoNeural: opened 771514602507
+12-23 11:09:02.919  1973  2083 I PocoNeural: open 773318688192
+12-23 11:09:02.933  1973  2083 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 11:09:02.936  1973  2083 I PocoNeural: opened 773318688192
+12-23 11:09:04.356  1973  2083 I TestRunner: finished: xnnpackRunsEveryRealModelWithProofOfDelegation(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:09:04.399  1973  2083 I TestRunner: started: probesMeasureMemoryAndRefuseBatteryOnEmulator(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:09:24.020  1973  2083 I TestRunner: finished: probesMeasureMemoryAndRefuseBatteryOnEmulator(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 11:09:24.156  1973  2083 I TestRunner: run finished: 10 tests, 0 failed, 0 ignored

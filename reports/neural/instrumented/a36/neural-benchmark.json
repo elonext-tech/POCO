@@ -1,0 +1,874 @@
+[
+ {
+  "engine": "litert-xnnpack",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-fp32",
+  "precision": "FLOAT32",
+  "threads": 1,
+  "loadNs": 1325592409,
+  "firstNs": 69786373,
+  "iterations": 96,
+  "medianNs": 35602765,
+  "p95Ns": 52511597,
+  "inferencesPerSecond": 28.08770610934291,
+  "peakResidentKb": 189164,
+  "residentGrowthKb": 124,
+  "energyMwhPer1000": null,
+  "spread": 1.4749303038682529,
+  "repeatable": true,
+  "releaseNs": 1039988,
+  "truncated": true,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "XNNPACK recebeu 9 de 9 nós"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "referencia-kotlin",
+  "requested": "CPU_BASIC",
+  "modelId": "digits-cnn-fp32",
+  "precision": "FLOAT32",
+  "threads": 1,
+  "loadNs": 22473204,
+  "firstNs": 51303372,
+  "iterations": 64,
+  "medianNs": 60868393,
+  "p95Ns": 80722998,
+  "inferencesPerSecond": 16.428887813745963,
+  "peakResidentKb": 188656,
+  "residentGrowthKb": 128,
+  "energyMwhPer1000": null,
+  "spread": 1.3261890781312395,
+  "repeatable": true,
+  "releaseNs": 23426,
+  "truncated": true,
+  "placement": {
+   "requested": "CPU_BASIC",
+   "effective": [
+    "CPU_BASIC"
+   ],
+   "evidence": "ENGINE_TRACE",
+   "operators": [
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "DEPTHWISE_CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "MAX_POOL_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "RESHAPE",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "SOFTMAX",
+     "backend": "CPU_BASIC"
+    }
+   ],
+   "detail": "Uma thread, Kotlin puro"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-builtin",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-fp32",
+  "precision": "FLOAT32",
+  "threads": 1,
+  "loadNs": 12875026,
+  "firstNs": 49522410,
+  "iterations": 100,
+  "medianNs": 36613681,
+  "p95Ns": 51639192,
+  "inferencesPerSecond": 27.31219513274287,
+  "peakResidentKb": 188656,
+  "residentGrowthKb": 0,
+  "energyMwhPer1000": null,
+  "spread": 1.4103796884011743,
+  "repeatable": true,
+  "releaseNs": 511607,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "Interpreter sem delegado: rotinas próprias do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-xnnpack",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-fp16",
+  "precision": "FLOAT16",
+  "threads": 1,
+  "loadNs": 1107613102,
+  "firstNs": 54197955,
+  "iterations": 90,
+  "medianNs": 40616221,
+  "p95Ns": 60192414,
+  "inferencesPerSecond": 24.620705111881286,
+  "peakResidentKb": 189040,
+  "residentGrowthKb": 384,
+  "energyMwhPer1000": null,
+  "spread": 1.4819796750662746,
+  "repeatable": true,
+  "releaseNs": 1326226,
+  "truncated": true,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "XNNPACK recebeu 21 de 21 nós"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "referencia-kotlin",
+  "requested": "CPU_BASIC",
+  "modelId": "digits-cnn-fp16",
+  "precision": "FLOAT16",
+  "threads": 1,
+  "loadNs": 46703083,
+  "firstNs": 78977057,
+  "iterations": 54,
+  "medianNs": 69261243,
+  "p95Ns": 96744951,
+  "inferencesPerSecond": 14.438089134496186,
+  "peakResidentKb": 188980,
+  "residentGrowthKb": 128,
+  "energyMwhPer1000": null,
+  "spread": 1.3968122258504658,
+  "repeatable": true,
+  "releaseNs": 19650,
+  "truncated": true,
+  "placement": {
+   "requested": "CPU_BASIC",
+   "effective": [
+    "CPU_BASIC"
+   ],
+   "evidence": "ENGINE_TRACE",
+   "operators": [
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "DEQUANTIZE",
+     "backend": "CPU_BASIC",
+     "kernel": "constante convertida na abertura"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "DEPTHWISE_CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "MAX_POOL_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "RESHAPE",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "SOFTMAX",
+     "backend": "CPU_BASIC"
+    }
+   ],
+   "detail": "Uma thread, Kotlin puro"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-builtin",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-fp16",
+  "precision": "FLOAT16",
+  "threads": 1,
+  "loadNs": 35450530,
+  "firstNs": 99915280,
+  "iterations": 100,
+  "medianNs": 36178560,
+  "p95Ns": 45614704,
+  "inferencesPerSecond": 27.64068000495321,
+  "peakResidentKb": 188648,
+  "residentGrowthKb": 256,
+  "energyMwhPer1000": null,
+  "spread": 1.2608214367846593,
+  "repeatable": true,
+  "releaseNs": 3896603,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "Interpreter sem delegado: rotinas próprias do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-xnnpack",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-int8",
+  "precision": "INT8",
+  "threads": 1,
+  "loadNs": 973013582,
+  "firstNs": 1380858,
+  "iterations": 100,
+  "medianNs": 909881,
+  "p95Ns": 17255819,
+  "inferencesPerSecond": 1099.0448201468105,
+  "peakResidentKb": 188632,
+  "residentGrowthKb": 256,
+  "energyMwhPer1000": null,
+  "spread": 18.964918489340914,
+  "repeatable": true,
+  "releaseNs": 509274,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "XNNPACK recebeu 8 de 9 nós; os demais usam rotinas do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "referencia-kotlin",
+  "requested": "CPU_BASIC",
+  "modelId": "digits-cnn-int8",
+  "precision": "INT8",
+  "threads": 1,
+  "loadNs": 28754524,
+  "firstNs": 9476319,
+  "iterations": 100,
+  "medianNs": 10868926,
+  "p95Ns": 23113063,
+  "inferencesPerSecond": 92.00541065418975,
+  "peakResidentKb": 190168,
+  "residentGrowthKb": 1536,
+  "energyMwhPer1000": null,
+  "spread": 2.126526852791159,
+  "repeatable": true,
+  "releaseNs": 12841,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_BASIC",
+   "effective": [
+    "CPU_BASIC"
+   ],
+   "evidence": "ENGINE_TRACE",
+   "operators": [
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "DEPTHWISE_CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "MAX_POOL_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "RESHAPE",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "SOFTMAX",
+     "backend": "CPU_BASIC"
+    }
+   ],
+   "detail": "Uma thread, Kotlin puro"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-builtin",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-int8",
+  "precision": "INT8",
+  "threads": 1,
+  "loadNs": 17376974,
+  "firstNs": 52770528,
+  "iterations": 100,
+  "medianNs": 14186987,
+  "p95Ns": 29911205,
+  "inferencesPerSecond": 70.48713021306074,
+  "peakResidentKb": 190936,
+  "residentGrowthKb": 768,
+  "energyMwhPer1000": null,
+  "spread": 2.1083550016645534,
+  "repeatable": true,
+  "releaseNs": 480834,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "Interpreter sem delegado: rotinas próprias do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-xnnpack",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-int4",
+  "precision": "INT4",
+  "threads": 1,
+  "loadNs": 1199126813,
+  "firstNs": 8566516,
+  "iterations": 100,
+  "medianNs": 11625613,
+  "p95Ns": 23742025,
+  "inferencesPerSecond": 86.01696959979658,
+  "peakResidentKb": 192644,
+  "residentGrowthKb": 1452,
+  "energyMwhPer1000": null,
+  "spread": 2.0422170426626107,
+  "repeatable": true,
+  "releaseNs": 500788,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "XNNPACK recebeu 6 de 9 nós; os demais usam rotinas do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "referencia-kotlin",
+  "requested": "CPU_BASIC",
+  "modelId": "digits-cnn-int4",
+  "precision": "INT4",
+  "threads": 1,
+  "loadNs": 106822339,
+  "firstNs": 10026741,
+  "iterations": 100,
+  "medianNs": 11991194,
+  "p95Ns": 18009216,
+  "inferencesPerSecond": 83.39453102001352,
+  "peakResidentKb": 188496,
+  "residentGrowthKb": 128,
+  "energyMwhPer1000": null,
+  "spread": 1.501870122358124,
+  "repeatable": true,
+  "releaseNs": 12148,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_BASIC",
+   "effective": [
+    "CPU_BASIC"
+   ],
+   "evidence": "ENGINE_TRACE",
+   "operators": [
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "DEPTHWISE_CONV_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "MAX_POOL_2D",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "CONV_2D",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "RESHAPE",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "SOFTMAX",
+     "backend": "CPU_BASIC"
+    }
+   ],
+   "detail": "Uma thread, Kotlin puro"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-builtin",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-cnn-int4",
+  "precision": "INT4",
+  "threads": 1,
+  "loadNs": 23538295,
+  "firstNs": 40332587,
+  "iterations": 100,
+  "medianNs": 13317394,
+  "p95Ns": 23553611,
+  "inferencesPerSecond": 75.08976606083743,
+  "peakResidentKb": 188360,
+  "residentGrowthKb": 0,
+  "energyMwhPer1000": null,
+  "spread": 1.7686351398779672,
+  "repeatable": true,
+  "releaseNs": 9574547,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "Interpreter sem delegado: rotinas próprias do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-xnnpack",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-mlp-fp32",
+  "precision": "FLOAT32",
+  "threads": 1,
+  "loadNs": 1250973433,
+  "firstNs": 949546,
+  "iterations": 100,
+  "medianNs": 351321,
+  "p95Ns": 9408558,
+  "inferencesPerSecond": 2846.3997312998654,
+  "peakResidentKb": 188616,
+  "residentGrowthKb": 128,
+  "energyMwhPer1000": null,
+  "spread": 26.780516963119197,
+  "repeatable": true,
+  "releaseNs": 348929,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "XNNPACK recebeu 4 de 4 nós"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "referencia-kotlin",
+  "requested": "CPU_BASIC",
+  "modelId": "digits-mlp-fp32",
+  "precision": "FLOAT32",
+  "threads": 1,
+  "loadNs": 1299567,
+  "firstNs": 572811,
+  "iterations": 100,
+  "medianNs": 314580,
+  "p95Ns": 9484326,
+  "inferencesPerSecond": 3178.841630109988,
+  "peakResidentKb": 188616,
+  "residentGrowthKb": 0,
+  "energyMwhPer1000": null,
+  "spread": 30.14917032233454,
+  "repeatable": true,
+  "releaseNs": 10360,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_BASIC",
+   "effective": [
+    "CPU_BASIC"
+   ],
+   "evidence": "ENGINE_TRACE",
+   "operators": [
+    {
+     "operator": "RESHAPE",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "SOFTMAX",
+     "backend": "CPU_BASIC"
+    }
+   ],
+   "detail": "Uma thread, Kotlin puro"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-builtin",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-mlp-fp32",
+  "precision": "FLOAT32",
+  "threads": 1,
+  "loadNs": 17223138,
+  "firstNs": 11988480,
+  "iterations": 100,
+  "medianNs": 222037,
+  "p95Ns": 8882599,
+  "inferencesPerSecond": 4503.753878858028,
+  "peakResidentKb": 188616,
+  "residentGrowthKb": 0,
+  "energyMwhPer1000": null,
+  "spread": 40.005039700590444,
+  "repeatable": true,
+  "releaseNs": 305271,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "Interpreter sem delegado: rotinas próprias do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-xnnpack",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-mlp-int8",
+  "precision": "INT8",
+  "threads": 1,
+  "loadNs": 668517887,
+  "firstNs": 568579,
+  "iterations": 100,
+  "medianNs": 53241,
+  "p95Ns": 174174,
+  "inferencesPerSecond": 18782.517232959563,
+  "peakResidentKb": 188616,
+  "residentGrowthKb": 0,
+  "energyMwhPer1000": null,
+  "spread": 3.2714261565334986,
+  "repeatable": true,
+  "releaseNs": 364349,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "referencia-kotlin",
+  "requested": "CPU_BASIC",
+  "modelId": "digits-mlp-int8",
+  "precision": "INT8",
+  "threads": 1,
+  "loadNs": 1415824,
+  "firstNs": 646032,
+  "iterations": 100,
+  "medianNs": 97417,
+  "p95Ns": 261254,
+  "inferencesPerSecond": 10265.148793331758,
+  "peakResidentKb": 188616,
+  "residentGrowthKb": 0,
+  "energyMwhPer1000": null,
+  "spread": 2.6818111828530955,
+  "repeatable": true,
+  "releaseNs": 10711,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_BASIC",
+   "effective": [
+    "CPU_BASIC"
+   ],
+   "evidence": "ENGINE_TRACE",
+   "operators": [
+    {
+     "operator": "RESHAPE",
+     "backend": "CPU_BASIC"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "FULLY_CONNECTED",
+     "backend": "CPU_BASIC",
+     "kernel": "basic"
+    },
+    {
+     "operator": "SOFTMAX",
+     "backend": "CPU_BASIC"
+    }
+   ],
+   "detail": "Uma thread, Kotlin puro"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ },
+ {
+  "engine": "litert-builtin",
+  "requested": "CPU_OPTIMIZED",
+  "modelId": "digits-mlp-int8",
+  "precision": "INT8",
+  "threads": 1,
+  "loadNs": 12295922,
+  "firstNs": 518590,
+  "iterations": 100,
+  "medianNs": 58481,
+  "p95Ns": 158269,
+  "inferencesPerSecond": 17099.5708007729,
+  "peakResidentKb": 188616,
+  "residentGrowthKb": 0,
+  "energyMwhPer1000": null,
+  "spread": 2.706331971067526,
+  "repeatable": true,
+  "releaseNs": 323902,
+  "truncated": false,
+  "placement": {
+   "requested": "CPU_OPTIMIZED",
+   "effective": [
+    "CPU_OPTIMIZED"
+   ],
+   "evidence": "RUNTIME_REPORT",
+   "detail": "Interpreter sem delegado: rotinas próprias do LiteRT na CPU"
+  },
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "sdk_gphone16k_x86_64",
+   "systemBuild": "13894323",
+   "engineVersion": "0.1.0"
+  }
+ }
+]
