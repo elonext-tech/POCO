@@ -1,0 +1,13 @@
+Testes em Python que cobrem o Smart RAM. commit 0525b5b659da190dad97db771f41e3ce104d8817 executado 2026-12-23T21:02:02Z
+
+tests/policy (inclui MemoryPolicyTest):
+----------------------------------------------------------------------
+Ran 12 tests in 0.055s
+
+OK
+
+tests/homologation (inclui test_memory_physical.py):
+----------------------------------------------------------------------
+Ran 43 tests in 0.026s
+
+OK

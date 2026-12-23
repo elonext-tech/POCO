@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 239, 2026-12-23T20:14:15Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 266, 2026-12-23T21:02:16Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-05-smart-ram` |
-| Commit na geração | `cc41c8a Pilar 05: 100 critérios travados antes da implementação e contratos do Smart RAM` |
-| Última atividade | 2026-12-23T20:14:15Z |
+| Commit na geração | `0525b5b Pilar 05: medição, evidências e resumo da revisão` |
+| Última atividade | 2026-12-23T21:02:16Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -196,36 +196,20 @@ Pendências por componente:
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 0.0% (0/110 obrigatórios)
-- Homologação: 0.0% (0/110 obrigatórios)
+- Implementação: 77.3% (85/110 obrigatórios)
+- Homologação: 77.3% (85/110 obrigatórios)
 - Tarefas em andamento: T-0014 poco-master: Núcleo Smart RAM: coordenador, orçamento, controlador, integração; T-0015 mobile-engineer: Android: leitura, avisos, encerramentos, memória nativa; T-0016 software-engineer: Memória neural: ciclo, pool, KV, contexto, caches; T-0017 udp-testing: Cenários, compatibilidade e homologação
-- Bloqueios abertos: nenhum
+- Bloqueios abertos: B-0007 Homologação física do Smart RAM: 8 critérios e 2 gates aguardam POCO real (tools/homologation/memory_physical.py); BUG-0015 Achados baixos abertos da auditoria do Smart RAM, listados em docs/memory/SECURITY.md
 
 Pendências por componente:
 
-- SR-01: NOT_STARTED 1, 2, 3, 4
-- SR-02: NOT_STARTED 1, 2, 3, 4
-- SR-03: NOT_STARTED 1, 2, 3, 4
-- SR-04: NOT_STARTED 1, 2, 3, 4
-- SR-05: NOT_STARTED 1, 2, 3, 4
-- SR-06: NOT_STARTED 1, 2, 3, 4
-- SR-07: NOT_STARTED 1, 2, 3, 4
-- SR-08: NOT_STARTED 1, 2, 3, 4
-- SR-09: NOT_STARTED 1, 2, 3, 4
-- SR-10: NOT_STARTED 1, 2, 3, 4
-- SR-11: NOT_STARTED 1, 2, 3, 4
-- SR-12: NOT_STARTED 1, 2, 3, 4
-- SR-13: NOT_STARTED 1, 2, 3, 4
-- SR-14: NOT_STARTED 1, 2, 3, 4
-- SR-15: NOT_STARTED 1, 2, 3, 4
-- SR-16: NOT_STARTED 1, 2, 3, 4
-- SR-17: NOT_STARTED 1, 2, 3, 4
-- SR-18: NOT_STARTED 1, 2, 3, 4
-- SR-19: NOT_STARTED 1, 2, 3, 4
-- SR-20: NOT_STARTED 1, 2, 3, 4
-- SR-21: NOT_STARTED 1, 2, 3, 4
-- SR-22: NOT_STARTED 1, 2, 3, 4
-- SR-23: NOT_STARTED 1, 2, 3, 4
+- SR-02: BLOCKED 4
+- SR-03: BLOCKED 4
+- SR-05: BLOCKED 4
+- SR-07: BLOCKED 4
+- SR-11: BLOCKED 4
+- SR-21: BLOCKED 4
+- SR-23: BLOCKED 4
 - SR-24: NOT_STARTED 1, 2, 3, 4
 - SR-25: NOT_STARTED 1, 2, 3, 4
 - PG: NOT_STARTED SG-001, SG-002, SG-003, SG-004, SG-005, SG-006, SG-007, SG-008, SG-009, SG-010
@@ -294,6 +278,10 @@ Pendências por componente:
 - thermal-instrumented-api27: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:20:03Z)
 - thermal-instrumented-api36: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:20:05Z)
 - thermal-instrumented-api30: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:34:32Z)
+- memory-core-unit: 237 ok, 0 falhas, 0 pulados (2026-12-23T21:00:25Z)
+- memory-android-unit: 100 ok, 0 falhas, 0 pulados (2026-12-23T21:00:29Z)
+- memory-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T21:00:33Z)
+- memory-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T21:00:36Z)
 
 ## Evidências
 
@@ -335,6 +323,10 @@ Pendências por componente:
 - `reports/instant/tests/neural-regression.txt` (testes instant-regression-neural)
 - `reports/instant/tests/policy.txt` (testes instant-policy)
 - `reports/instant/vulnerabilities.json` (testes instant-supply-chain)
+- `reports/memory/instrumented/api27/instrumentacao.txt` (testes memory-instrumented-api27)
+- `reports/memory/instrumented/api36/instrumentacao.txt` (testes memory-instrumented-api36)
+- `reports/memory/tests/android-unit.txt` (testes memory-android-unit)
+- `reports/memory/tests/core-unit.txt` (testes memory-core-unit)
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
 - `reports/neural/instrumented/a27-38c3d81/instrumentation.txt` (testes neural-instrumented-api27)

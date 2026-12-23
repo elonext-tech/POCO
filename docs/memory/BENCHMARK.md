@@ -29,7 +29,7 @@ O acréscimo foi de 1,7 µs. Os dois primeiros casos se alternam a cada comando.
 
 ## Emuladores
 
-Em emulação completa por software, com disputa de CPU. Os tempos servem só para mostrar que a ferramenta funciona. "Modelo" é um bloco de 32 MB de memória compartilhada, não uma inferência.
+Em emulação completa por software, com disputa de CPU. Os tempos servem só para mostrar que a ferramenta funciona. "Modelo" é um bloco de memória compartilhada, de 30 MB na API 27 e 32 MB na API 36, não uma inferência.
 
 | Medida | API 27 | API 30 | API 36 |
 |---|---|---|---|
@@ -58,4 +58,4 @@ A reavaliação completa levou 42 ms (API 27) e 95 ms (API 36) de mediana, domin
 python3 tools/homologation/memory_physical.py --help
 ```
 
-O roteiro recusa emulador, mede PSS, heaps, latência fria e quente e ciclos, e grava o resultado em `reports/memory/physical/`. Os perfis de RAM só devem ser recalibrados com essas medições.
+O roteiro recusa emulador, mede PSS, heaps, ciclos e o tempo do primeiro uso e do uso repetido de um bloco de memória, não de inferência, e grava o resultado em `reports/memory/physical/`. Os perfis de RAM só devem ser recalibrados com essas medições.

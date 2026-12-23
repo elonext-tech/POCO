@@ -66,7 +66,7 @@ O udp-testing escreveu os cenários 1 a 22 na pasta `scenario/`, a partir dos co
 
 ## Repetição, falhas injetadas e corridas
 
-- Cenário 13: 10 sementes fixas, em threads reais. As entradas se repetem; a ordem entre as threads, não. Ele prova que os limites valem em qualquer ordem que aparecer, não que a ordem seja a mesma.
+- Cenário 13: 10 sementes fixas, em threads reais. As entradas se repetem; a ordem entre as threads, não. Ele mostra que os limites valeram nas ordens que ocorreram nessas execuções, não em todas as possíveis.
 - As corridas achadas pela auditoria têm teste com ordem forçada em `audit/`, e por isso se repetem sempre igual.
 - Tempo e níveis usam relógio controlado. As exceções são os testes que medem custo e os que usam threads reais.
 - Falhas injetadas: leitura ausente ou impossível, abertura que falha, falta de memória ao abrir, destruição que lança erro, estado gravado corrompido, consumidor com defeito, cancelamento antes, durante e depois da carga.

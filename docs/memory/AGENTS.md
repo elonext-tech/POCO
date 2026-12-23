@@ -7,7 +7,7 @@ Agentes são papéis de trabalho na construção do código. Nenhum roda no tele
 | Master Agent (Memory Architect) | poco-master | critérios, contratos, controlador, orçamento, coordenador, integração, medição, registro | Não |
 | Android Memory Engineer | mobile-engineer | leitura, classificação, perfis, recuperação e camada Android | Não |
 | Neural Memory Engineer | software-engineer | modelos, KV Cache, tensores, recursos nativos e cache | Não |
-| Quality & Performance Engineer (testes) | udp-testing | cenários 1 a 25 escritos sem ver a implementação (`scenario/`) | Não |
+| Quality & Performance Engineer (testes) | udp-testing | cenários 1 a 22 escritos sem ver a implementação (`scenario/`) | Não |
 | Quality & Performance Engineer (auditoria) | quality-auditor, em duas execuções separadas | conferência dos critérios e das correções (`audit/`) | Sim |
 
 No máximo três subagentes ao mesmo tempo, cada um em cópia própria do repositório.

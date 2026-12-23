@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 239,
- "eventHash": "b546bfeff658e4a18381426aa6f8538d9d51e0c84a709b56462a16ce35ad281a",
- "updatedAt": "2026-12-23T20:14:15Z",
+ "seq": 266,
+ "eventHash": "993c5b6594ee4dcc69ba251a28614bc6dce260487e93048e9e1ac537cd8097da",
+ "updatedAt": "2026-12-23T21:02:16Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -15449,6 +15449,4383 @@
    "verifiedBy": "quality-auditor",
    "seq": 231,
    "updatedAt": "2026-12-23T19:35:21Z"
+  },
+  "SR-01.1": {
+   "id": "SR-01.1",
+   "component": "SR-01",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Signals.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Reservations.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Profiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-01.2": {
+   "id": "SR-01.2",
+   "component": "SR-01",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Signals.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Reservations.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Profiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-01.3": {
+   "id": "SR-01.3",
+   "component": "SR-01",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Signals.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Reservations.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Profiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-01.4": {
+   "id": "SR-01.4",
+   "component": "SR-01",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Signals.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Reservations.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/contracts/Profiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-06.1": {
+   "id": "SR-06.1",
+   "component": "SR-06",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ControlAuditTest",
+    "memory-core-unit::FourthControlAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-06.2": {
+   "id": "SR-06.2",
+   "component": "SR-06",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ControlAuditTest",
+    "memory-core-unit::FourthControlAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-06.3": {
+   "id": "SR-06.3",
+   "component": "SR-06",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ControlAuditTest",
+    "memory-core-unit::FourthControlAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-06.4": {
+   "id": "SR-06.4",
+   "component": "SR-06",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ControlAuditTest",
+    "memory-core-unit::FourthControlAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-07.1": {
+   "id": "SR-07.1",
+   "component": "SR-07",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/SystemReserve.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ThirdControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-07.2": {
+   "id": "SR-07.2",
+   "component": "SR-07",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/SystemReserve.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ThirdControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "O teto da margem é 10% da RAM física."
+   ],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-07.3": {
+   "id": "SR-07.3",
+   "component": "SR-07",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/SystemReserve.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ThirdControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-07.4": {
+   "id": "SR-07.4",
+   "component": "SR-07",
+   "pillar": "05",
+   "state": "BLOCKED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/SystemReserve.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryBudgetTest",
+    "memory-core-unit::ThirdControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/memory_physical.py"
+   ],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 240,
+   "updatedAt": "2026-12-23T21:00:00Z"
+  },
+  "SR-17.1": {
+   "id": "SR-17.1",
+   "component": "SR-17",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::MemoryHostTest",
+    "memory-core-unit::PillarIntegrationTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-17.2": {
+   "id": "SR-17.2",
+   "component": "SR-17",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::MemoryHostTest",
+    "memory-core-unit::PillarIntegrationTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-17.3": {
+   "id": "SR-17.3",
+   "component": "SR-17",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::MemoryHostTest",
+    "memory-core-unit::PillarIntegrationTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-17.4": {
+   "id": "SR-17.4",
+   "component": "SR-17",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::MemoryHostTest",
+    "memory-core-unit::PillarIntegrationTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-18.1": {
+   "id": "SR-18.1",
+   "component": "SR-18",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::ConcurrencyScenariosTest",
+    "memory-core-unit::FourthControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Trabalho do hospedeiro sem sessão conta pelo maior dos últimos 10 s, porque o fim dele não é observável sem mudar o pilar 01."
+   ],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-18.2": {
+   "id": "SR-18.2",
+   "component": "SR-18",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::ConcurrencyScenariosTest",
+    "memory-core-unit::FourthControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-18.3": {
+   "id": "SR-18.3",
+   "component": "SR-18",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::ConcurrencyScenariosTest",
+    "memory-core-unit::FourthControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-18.4": {
+   "id": "SR-18.4",
+   "component": "SR-18",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/AllocationCoordinator.kt"
+   ],
+   "tests": [
+    "memory-core-unit::AllocationCoordinatorTest",
+    "memory-core-unit::ConcurrencyScenariosTest",
+    "memory-core-unit::FourthControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-controle.md",
+     "kind": "audit",
+     "sha256": "4a5ed94d31469628c98edcf98ab097211386e07a48c99f99746371ed901d14a6",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-4-controle.md",
+     "kind": "audit",
+     "sha256": "94dfa34c434a404f84b702eb273953628610bd8924ee6878d136673df56da897",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-5-controle.md",
+     "kind": "audit",
+     "sha256": "4e1203b88f5f9ede26fe6fc67a76624366ebbb39706d946ec250c7f339619f0b",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-6-controle.md",
+     "kind": "audit",
+     "sha256": "0d2494d7fe6561f327c10502f07723b1dab088538588f3d00ef77f9c5ca7e89a",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-7-controle.md",
+     "kind": "audit",
+     "sha256": "ea7383ee7a3a58f65f4f2f2741c273f6b841cdea95fa1552fe7c0078d36e7375",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-19.1": {
+   "id": "SR-19.1",
+   "component": "SR-19",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VoiceMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-19.2": {
+   "id": "SR-19.2",
+   "component": "SR-19",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VoiceMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-19.3": {
+   "id": "SR-19.3",
+   "component": "SR-19",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VoiceMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Contrato exercitado com modelos simulados; não há motor de voz."
+   ],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-19.4": {
+   "id": "SR-19.4",
+   "component": "SR-19",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VoiceMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-20.1": {
+   "id": "SR-20.1",
+   "component": "SR-20",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VisionMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-20.2": {
+   "id": "SR-20.2",
+   "component": "SR-20",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VisionMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-20.3": {
+   "id": "SR-20.3",
+   "component": "SR-20",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VisionMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Contrato exercitado com quadros simulados; não há câmera."
+   ],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-20.4": {
+   "id": "SR-20.4",
+   "component": "SR-20",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/policy/VisionMemoryPolicy.kt"
+   ],
+   "tests": [
+    "memory-core-unit::FuturePolicyTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-21.1": {
+   "id": "SR-21.1",
+   "component": "SR-21",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-21.2": {
+   "id": "SR-21.2",
+   "component": "SR-21",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-21.3": {
+   "id": "SR-21.3",
+   "component": "SR-21",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-21.4": {
+   "id": "SR-21.4",
+   "component": "SR-21",
+   "pillar": "05",
+   "state": "BLOCKED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/governor/MemoryBudget.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/memory_physical.py"
+   ],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 240,
+   "updatedAt": "2026-12-23T21:00:00Z"
+  },
+  "SR-22.1": {
+   "id": "SR-22.1",
+   "component": "SR-22",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-22.2": {
+   "id": "SR-22.2",
+   "component": "SR-22",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-22.3": {
+   "id": "SR-22.3",
+   "component": "SR-22",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-22.4": {
+   "id": "SR-22.4",
+   "component": "SR-22",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryController.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MemoryControllerTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-02.1": {
+   "id": "SR-02.1",
+   "component": "SR-02",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/MemoryCalls.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SampleGate.kt"
+   ],
+   "tests": [
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::SensingTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-02.2": {
+   "id": "SR-02.2",
+   "component": "SR-02",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/MemoryCalls.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SampleGate.kt"
+   ],
+   "tests": [
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::SensingTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-02.3": {
+   "id": "SR-02.3",
+   "component": "SR-02",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/MemoryCalls.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SampleGate.kt"
+   ],
+   "tests": [
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::SensingTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-02.4": {
+   "id": "SR-02.4",
+   "component": "SR-02",
+   "pillar": "05",
+   "state": "BLOCKED",
+   "implementation": [
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/MemoryCalls.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SampleGate.kt"
+   ],
+   "tests": [
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::SensingTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/memory_physical.py"
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 265,
+   "updatedAt": "2026-12-23T21:02:12Z"
+  },
+  "SR-03.1": {
+   "id": "SR-03.1",
+   "component": "SR-03",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SamplingPlanner.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/ProcessSampler.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-03.2": {
+   "id": "SR-03.2",
+   "component": "SR-03",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SamplingPlanner.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/ProcessSampler.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-03.3": {
+   "id": "SR-03.3",
+   "component": "SR-03",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SamplingPlanner.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/ProcessSampler.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-03.4": {
+   "id": "SR-03.4",
+   "component": "SR-03",
+   "pillar": "05",
+   "state": "BLOCKED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/SamplingPlanner.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/ProcessSampler.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/AndroidMemoryPlatform.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-android-unit::AndroidMemoryPlatformTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/memory_physical.py"
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 265,
+   "updatedAt": "2026-12-23T21:02:12Z"
+  },
+  "SR-04.1": {
+   "id": "SR-04.1",
+   "component": "SR-04",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureClassifier.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureStateMachine.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-04.2": {
+   "id": "SR-04.2",
+   "component": "SR-04",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureClassifier.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureStateMachine.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-04.3": {
+   "id": "SR-04.3",
+   "component": "SR-04",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureClassifier.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureStateMachine.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-04.4": {
+   "id": "SR-04.4",
+   "component": "SR-04",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureClassifier.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/sensing/PressureStateMachine.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SensingTest",
+    "memory-core-unit::PressureScenariosTest",
+    "memory-core-unit::SecondControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-05.1": {
+   "id": "SR-05.1",
+   "component": "SR-05",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/profile/RamProfiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::RamProfilesTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Percentuais e prazos são ponto de partida, sem calibração em aparelho."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-05.2": {
+   "id": "SR-05.2",
+   "component": "SR-05",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/profile/RamProfiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::RamProfilesTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-05.3": {
+   "id": "SR-05.3",
+   "component": "SR-05",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/profile/RamProfiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::RamProfilesTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-05.4": {
+   "id": "SR-05.4",
+   "component": "SR-05",
+   "pillar": "05",
+   "state": "BLOCKED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/profile/RamProfiles.kt"
+   ],
+   "tests": [
+    "memory-core-unit::RamProfilesTest",
+    "memory-core-unit::PressureScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/memory_physical.py"
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 265,
+   "updatedAt": "2026-12-23T21:02:12Z"
+  },
+  "SR-23.1": {
+   "id": "SR-23.1",
+   "component": "SR-23",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/recovery/ProcessRecovery.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/FileStateStore.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ProcessRecoveryTest",
+    "memory-android-unit::FileStateStoreTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "A sugestão de modelos recentes ganha data nova a cada início (achado baixo aberto)."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-23.2": {
+   "id": "SR-23.2",
+   "component": "SR-23",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/recovery/ProcessRecovery.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/FileStateStore.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ProcessRecoveryTest",
+    "memory-android-unit::FileStateStoreTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-23.3": {
+   "id": "SR-23.3",
+   "component": "SR-23",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/recovery/ProcessRecovery.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/FileStateStore.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ProcessRecoveryTest",
+    "memory-android-unit::FileStateStoreTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "2413415471f66835b6704b918144c839939b2bb28d063ad19c911bc49a27b8b8",
+     "device": null
+    },
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-controle.md",
+     "kind": "audit",
+     "sha256": "5d38264b7b63aa0295b307753e12f31c0b2220c009adf4ee09695254325d59cd",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-controle.md",
+     "kind": "audit",
+     "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-23.4": {
+   "id": "SR-23.4",
+   "component": "SR-23",
+   "pillar": "05",
+   "state": "BLOCKED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/recovery/ProcessRecovery.kt",
+    "memory/src/main/kotlin/com/elonext/poco/memory/android/FileStateStore.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ProcessRecoveryTest",
+    "memory-android-unit::FileStateStoreTest",
+    "memory-core-unit::ControlAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/memory_physical.py"
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 265,
+   "updatedAt": "2026-12-23T21:02:12Z"
+  },
+  "SR-08.1": {
+   "id": "SR-08.1",
+   "component": "SR-08",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelRegistry.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelRegistryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "O pico medido só aparece quando quem integra o registra."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-08.2": {
+   "id": "SR-08.2",
+   "component": "SR-08",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelRegistry.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelRegistryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-08.3": {
+   "id": "SR-08.3",
+   "component": "SR-08",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelRegistry.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelRegistryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-08.4": {
+   "id": "SR-08.4",
+   "component": "SR-08",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelRegistry.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelRegistryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-09.1": {
+   "id": "SR-09.1",
+   "component": "SR-09",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ModelScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-09.2": {
+   "id": "SR-09.2",
+   "component": "SR-09",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ModelScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-09.3": {
+   "id": "SR-09.3",
+   "component": "SR-09",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ModelScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-09.4": {
+   "id": "SR-09.4",
+   "component": "SR-09",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt"
+   ],
+   "tests": [
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ModelScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-10.1": {
+   "id": "SR-10.1",
+   "component": "SR-10",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelUnloader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ResourcesAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-10.2": {
+   "id": "SR-10.2",
+   "component": "SR-10",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelUnloader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ResourcesAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-10.3": {
+   "id": "SR-10.3",
+   "component": "SR-10",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelUnloader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ResourcesAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Em nível normal, a saída pode atrasar até cerca de 30 s depois do prazo."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-10.4": {
+   "id": "SR-10.4",
+   "component": "SR-10",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/ModelUnloader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/SmartModelLoader.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::SmartModelLoaderTest",
+    "memory-core-unit::ResourcesAuditTest",
+    "memory-core-unit::PillarIntegrationTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-11.1": {
+   "id": "SR-11.1",
+   "component": "SR-11",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/MappedModelRepository.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MappedModelRepositoryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "As páginas usadas ocupam RAM; mapear não elimina o consumo."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-11.2": {
+   "id": "SR-11.2",
+   "component": "SR-11",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/MappedModelRepository.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MappedModelRepositoryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Vale no instante da conferência; o diretório precisa ser privado e o arquivo, trocado por renomeação."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-11.3": {
+   "id": "SR-11.3",
+   "component": "SR-11",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/MappedModelRepository.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MappedModelRepositoryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-11.4": {
+   "id": "SR-11.4",
+   "component": "SR-11",
+   "pillar": "05",
+   "state": "BLOCKED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/MappedModelRepository.kt"
+   ],
+   "tests": [
+    "memory-core-unit::MappedModelRepositoryTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [],
+   "limitations": [
+    "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/memory_physical.py"
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 242,
+   "updatedAt": "2026-12-23T21:00:07Z"
+  },
+  "SR-12.1": {
+   "id": "SR-12.1",
+   "component": "SR-12",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/VariantSelector.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-12.2": {
+   "id": "SR-12.2",
+   "component": "SR-12",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/VariantSelector.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Supõe métrica em que maior é melhor."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-12.3": {
+   "id": "SR-12.3",
+   "component": "SR-12",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/VariantSelector.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-12.4": {
+   "id": "SR-12.4",
+   "component": "SR-12",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/VariantSelector.kt"
+   ],
+   "tests": [
+    "memory-core-unit::ModelPolicyTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-13.1": {
+   "id": "SR-13.1",
+   "component": "SR-13",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/KvCacheManager.kt"
+   ],
+   "tests": [
+    "memory-core-unit::KvCacheManagerTest",
+    "memory-core-unit::ResourceScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-13.2": {
+   "id": "SR-13.2",
+   "component": "SR-13",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/KvCacheManager.kt"
+   ],
+   "tests": [
+    "memory-core-unit::KvCacheManagerTest",
+    "memory-core-unit::ResourceScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-13.3": {
+   "id": "SR-13.3",
+   "component": "SR-13",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/KvCacheManager.kt"
+   ],
+   "tests": [
+    "memory-core-unit::KvCacheManagerTest",
+    "memory-core-unit::ResourceScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-13.4": {
+   "id": "SR-13.4",
+   "component": "SR-13",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/model/KvCacheManager.kt"
+   ],
+   "tests": [
+    "memory-core-unit::KvCacheManagerTest",
+    "memory-core-unit::ResourceScenariosTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-14.1": {
+   "id": "SR-14.1",
+   "component": "SR-14",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/TensorPool.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/Buffers.kt"
+   ],
+   "tests": [
+    "memory-core-unit::TensorPoolTest",
+    "memory-core-unit::ResourceScenariosTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-14.2": {
+   "id": "SR-14.2",
+   "component": "SR-14",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/TensorPool.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/Buffers.kt"
+   ],
+   "tests": [
+    "memory-core-unit::TensorPoolTest",
+    "memory-core-unit::ResourceScenariosTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "A segunda devolução não tem efeito; não lança erro."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-14.3": {
+   "id": "SR-14.3",
+   "component": "SR-14",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/TensorPool.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/Buffers.kt"
+   ],
+   "tests": [
+    "memory-core-unit::TensorPoolTest",
+    "memory-core-unit::ResourceScenariosTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-14.4": {
+   "id": "SR-14.4",
+   "component": "SR-14",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/TensorPool.kt",
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/tensor/Buffers.kt"
+   ],
+   "tests": [
+    "memory-core-unit::TensorPoolTest",
+    "memory-core-unit::ResourceScenariosTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-15.1": {
+   "id": "SR-15.1",
+   "component": "SR-15",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/resource/NativeResources.kt"
+   ],
+   "tests": [
+    "memory-core-unit::NativeResourcesTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-15.2": {
+   "id": "SR-15.2",
+   "component": "SR-15",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/resource/NativeResources.kt"
+   ],
+   "tests": [
+    "memory-core-unit::NativeResourcesTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-15.3": {
+   "id": "SR-15.3",
+   "component": "SR-15",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/resource/NativeResources.kt"
+   ],
+   "tests": [
+    "memory-core-unit::NativeResourcesTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-15.4": {
+   "id": "SR-15.4",
+   "component": "SR-15",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/resource/NativeResources.kt"
+   ],
+   "tests": [
+    "memory-core-unit::NativeResourcesTest",
+    "memory-core-unit::ResourcesAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "O dono aparece em NativeResources.leaks(); o diagnóstico exportado o omite por privacidade."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-16.1": {
+   "id": "SR-16.1",
+   "component": "SR-16",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/cache/CostAwareCache.kt"
+   ],
+   "tests": [
+    "memory-core-unit::CostAwareCacheTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-16.2": {
+   "id": "SR-16.2",
+   "component": "SR-16",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/cache/CostAwareCache.kt"
+   ],
+   "tests": [
+    "memory-core-unit::CostAwareCacheTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-16.3": {
+   "id": "SR-16.3",
+   "component": "SR-16",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/cache/CostAwareCache.kt"
+   ],
+   "tests": [
+    "memory-core-unit::CostAwareCacheTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Regravar em paralelo o mesmo objeto pode descartá-lo mais de uma vez (achado baixo aberto)."
+   ],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
+  },
+  "SR-16.4": {
+   "id": "SR-16.4",
+   "component": "SR-16",
+   "pillar": "05",
+   "state": "VERIFIED",
+   "implementation": [
+    "memory-core/src/main/kotlin/com/elonext/poco/memory/cache/CostAwareCache.kt"
+   ],
+   "tests": [
+    "memory-core-unit::CostAwareCacheTest",
+    "memory-core-unit::SecondAuditTest"
+   ],
+   "result": null,
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "evidence": [
+    {
+     "path": "reports/memory/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c3dffd7eaa10fa71da0d91df77329cd5c8c58c6093157042d77c89497ba48033",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-1-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "ac78b202707474b66f1ad1ebd3f280e34239e7049fe6d4d450ee61d6ed3c6244",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-2-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "4bc28fa64bf99300705131c08ed3e33c9a6ad29f44216cf5da691000eca71446",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-3-neural-e-seguranca.md",
+     "kind": "audit",
+     "sha256": "866088d6110328a7ed8212efc18636fecf9f2133f3e1231d943e75767097ce86",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 266,
+   "updatedAt": "2026-12-23T21:02:16Z"
   }
  },
  "tasks": {
@@ -17805,61 +22182,227 @@
    "commit": "00bbc6140a2bd9ae7a0929a67f1f6cd3866657e7",
    "durationSeconds": null,
    "at": "2026-12-23T19:34:32Z"
+  },
+  "memory-core-unit": {
+   "suite": "memory-core-unit",
+   "command": "./gradlew :memory-core:test",
+   "environment": "host",
+   "passed": 237,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.memory.MemoryControllerTest": {
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.MemoryHostTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.PillarIntegrationTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.ControlAuditTest": {
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.FifthControlAuditTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.FourthControlAuditTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.ResourcesAuditTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.SecondAuditTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.SecondControlAuditTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.SixthControlAuditTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.ThirdControlAuditTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.benchmark.ModelCycleBenchmarkTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.cache.CostAwareCacheTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.governor.AllocationCoordinatorTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.governor.MemoryBudgetTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.KvCacheManagerTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.MappedModelRepositoryTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.ModelPolicyTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.ModelRegistryTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.SmartModelLoaderTest": {
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.policy.FuturePolicyTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.profile.RamProfilesTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.recovery.ProcessRecoveryTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.resource.NativeResourcesTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.ConcurrencyScenariosTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.ModelScenariosTest": {
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.PressureScenariosTest": {
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.ResourceScenariosTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.sensing.SensingTest": {
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.tensor.TensorPoolTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": "reports/memory/tests/core-unit.txt",
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:25Z"
+  },
+  "memory-android-unit": {
+   "suite": "memory-android-unit",
+   "command": "./gradlew :memory:testDebugUnitTest",
+   "environment": "host",
+   "passed": 100,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.memory.android.AndroidMemoryPlatformTest": {
+     "passed": 80,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.android.FileStateStoreTest": {
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": "reports/memory/tests/android-unit.txt",
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:29Z"
+  },
+  "memory-instrumented-api27": {
+   "suite": "memory-instrumented-api27",
+   "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/memory/instrumented/api27/instrumentacao.txt",
+   "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:33Z"
+  },
+  "memory-instrumented-api36": {
+   "suite": "memory-instrumented-api36",
+   "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/memory/instrumented/api36/instrumentacao.txt",
+   "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:36Z"
   }
  },
  "runs": [
-  {
-   "suite": "homologation",
-   "command": "python3 -m unittest discover -s tests/homologation",
-   "environment": "host",
-   "passed": 7,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/tests/homologation.txt",
-   "commit": "299f3b6",
-   "durationSeconds": null,
-   "at": "2026-12-23T02:55:05Z"
-  },
-  {
-   "suite": "native-arm",
-   "command": "bash tools/native/run_native_tests.sh reports/native.json",
-   "environment": "qemu",
-   "passed": 23,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/native.json",
-   "commit": "299f3b6",
-   "durationSeconds": null,
-   "at": "2026-12-23T02:55:05Z"
-  },
-  {
-   "suite": "elf",
-   "command": "python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar",
-   "environment": "host",
-   "passed": 2,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/elf.txt",
-   "commit": "299f3b6",
-   "durationSeconds": null,
-   "at": "2026-12-23T02:55:05Z"
-  },
-  {
-   "suite": "reproducible-build",
-   "command": "bash scripts/reproducible.sh",
-   "environment": "host",
-   "passed": 2,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/reproducible.txt",
-   "commit": "299f3b6",
-   "durationSeconds": null,
-   "at": "2026-12-23T02:55:05Z"
-  },
   {
    "suite": "supply-chain",
    "command": "python3 tools/security/supply_chain.py",
@@ -19107,6 +23650,58 @@
    "commit": "00bbc6140a2bd9ae7a0929a67f1f6cd3866657e7",
    "durationSeconds": null,
    "at": "2026-12-23T19:34:32Z"
+  },
+  {
+   "suite": "memory-core-unit",
+   "command": "./gradlew :memory-core:test",
+   "environment": "host",
+   "passed": 237,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/memory/tests/core-unit.txt",
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:25Z"
+  },
+  {
+   "suite": "memory-android-unit",
+   "command": "./gradlew :memory:testDebugUnitTest",
+   "environment": "host",
+   "passed": 100,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/memory/tests/android-unit.txt",
+   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:29Z"
+  },
+  {
+   "suite": "memory-instrumented-api27",
+   "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/memory/instrumented/api27/instrumentacao.txt",
+   "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:33Z"
+  },
+  {
+   "suite": "memory-instrumented-api36",
+   "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/memory/instrumented/api36/instrumentacao.txt",
+   "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
+   "durationSeconds": null,
+   "at": "2026-12-23T21:00:36Z"
   }
  ],
  "issues": {
@@ -19253,6 +23848,126 @@
    "openedAt": "2026-12-23T19:18:54Z",
    "resolvedAt": null,
    "resolution": null
+  },
+  "BUG-0007": {
+   "id": "BUG-0007",
+   "kind": "bug",
+   "title": "Limites antigos continuavam no estado depois de mudar a política do POCO Engine",
+   "pillar": "05",
+   "component": "SR-06",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:00:40Z",
+   "resolvedAt": "2026-12-23T21:00:44Z",
+   "resolution": "Corrigido em 89af905; coberto pelo cenário 15 (PressureScenariosTest)."
+  },
+  "BUG-0008": {
+   "id": "BUG-0008",
+   "kind": "bug",
+   "title": "GRAVE: reserva ativa em nível normal não era relida",
+   "pillar": "05",
+   "component": "SR-01",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:00:47Z",
+   "resolvedAt": "2026-12-23T21:00:51Z",
+   "resolution": "Corrigido em ede81f2; ControlAuditTest; conferido na segunda rodada."
+  },
+  "BUG-0009": {
+   "id": "BUG-0009",
+   "kind": "bug",
+   "title": "GRAVE: limite antigo podia chegar a um consumidor depois do novo",
+   "pillar": "05",
+   "component": "SR-01",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:00:55Z",
+   "resolvedAt": "2026-12-23T21:00:59Z",
+   "resolution": "Corrigido em ede81f2; ControlAuditTest; conferido na segunda rodada."
+  },
+  "BUG-0010": {
+   "id": "BUG-0010",
+   "kind": "bug",
+   "title": "GRAVE: sessão do Neural Engine aberta depois da leitura não descontava do disponível",
+   "pillar": "05",
+   "component": "SR-06",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:01:03Z",
+   "resolvedAt": "2026-12-23T21:01:06Z",
+   "resolution": "Corrigido em ede81f2; ControlAuditTest; conferido na segunda rodada."
+  },
+  "BUG-0011": {
+   "id": "BUG-0011",
+   "kind": "bug",
+   "title": "Modelo ocioso nunca era descarregado sozinho",
+   "pillar": "05",
+   "component": "SR-10",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:01:10Z",
+   "resolvedAt": "2026-12-23T21:01:14Z",
+   "resolution": "Corrigido em ede81f2; ResourcesAuditTest e PillarIntegrationTest; conferido na segunda rodada."
+  },
+  "BUG-0012": {
+   "id": "BUG-0012",
+   "kind": "bug",
+   "title": "14 achados médios da primeira auditoria (controle M1 a M10, neural M1 a M4)",
+   "pillar": "05",
+   "component": "SR-17",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:01:17Z",
+   "resolvedAt": "2026-12-23T21:01:21Z",
+   "resolution": "Corrigidos em ede81f2 e 247c41a, cada um com teste em audit/; lista em reports/memory/audit/resumo.md."
+  },
+  "BUG-0013": {
+   "id": "BUG-0013",
+   "kind": "bug",
+   "title": "8 achados médios da segunda auditoria (controle N1 a N6, neural N1 e N2)",
+   "pillar": "05",
+   "component": "SR-17",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:01:25Z",
+   "resolvedAt": "2026-12-23T21:01:29Z",
+   "resolution": "N2 a N6 e os dois do neural corrigidos em 247c41a; N1 fechado em 0243ea1."
+  },
+  "BUG-0014": {
+   "id": "BUG-0014",
+   "kind": "bug",
+   "title": "Admissões simultâneas do Neural Engine contadas a menos ou em dobro (N1 e as três regressões das correções)",
+   "pillar": "05",
+   "component": "SR-18",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-23T21:01:33Z",
+   "resolvedAt": "2026-12-23T21:01:38Z",
+   "resolution": "Corrigido em 0243ea1: uma entrada por pedido, por modelo. Third a SixthControlAuditTest; aprovado na sétima rodada."
+  },
+  "B-0007": {
+   "id": "B-0007",
+   "kind": "blocker",
+   "title": "Homologação física do Smart RAM: 8 critérios e 2 gates aguardam POCO real (tools/homologation/memory_physical.py)",
+   "pillar": "05",
+   "component": "SR-24",
+   "mandatory": true,
+   "status": "OPEN",
+   "openedAt": "2026-12-23T21:01:42Z",
+   "resolvedAt": null,
+   "resolution": null
+  },
+  "BUG-0015": {
+   "id": "BUG-0015",
+   "kind": "bug",
+   "title": "Achados baixos abertos da auditoria do Smart RAM, listados em docs/memory/SECURITY.md",
+   "pillar": "05",
+   "component": "SR-18",
+   "mandatory": false,
+   "status": "OPEN",
+   "openedAt": "2026-12-23T21:01:45Z",
+   "resolvedAt": null,
+   "resolution": null
   }
  },
  "audits": [
@@ -19394,5 +24109,5 @@
   }
  ],
  "note": "Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Não iniciar o Pilar 05 sem pedido do proprietário. Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "58aae8686452d98af44f0dc670ddee286b56cd80de076838fde92148c304979f"
+ "checksum": "3283beb8429ea9dc6ac4eb2f94118bd2d3bc57bc6ca5ae6c90a203d0e47f4ac8"
 }

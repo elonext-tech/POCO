@@ -18,7 +18,7 @@
 
 ## Auditoria
 
-Dois agentes que não escreveram o código revisaram o pilar em sete rodadas; o resumo está em `reports/memory/audit/resumo.md`. A segurança foi aprovada, e nenhum achado grave ou médio ficou aberto. Ficam registrados, todos baixos:
+Dois agentes que não escreveram o código revisaram o pilar em sete rodadas de controle e três de neural e segurança, mais a conferência das provas; o resumo está em `reports/memory/audit/resumo.md`. A segurança foi aprovada, e nenhum achado grave ou médio ficou aberto. Ficam registrados, todos baixos:
 
 | Achado | Situação |
 |---|---|
@@ -34,4 +34,7 @@ Dois agentes que não escreveram o código revisaram o pilar em sete rodadas; o 
 | Espera depois de uma sessão abrir | pode levar até 30 s em nível normal |
 | Mesmo objeto regravado no cache em paralelo | pode ser descartado mais de uma vez |
 | Pico de memória do modelo no cadastro | só aparece se quem integra o registrar |
+| B6: buffer direto pode contar no heap Java do Android | tensores e KV Cache não passam pela conferência desse heap; não provado, e a falta de memória ao alocar é contida |
+| B7: a reserva volta antes da memória real | buffers e mapas dependem do coletor de lixo; a leitura do sistema pode mostrar a devolução depois; não provado |
+| Limpeza das cópias antigas de tokens | conferida só por leitura do código, sem teste |
 | 7 avisos de vulnerabilidade em ferramentas de desenvolvimento | nenhuma vai para o aplicativo |
