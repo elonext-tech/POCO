@@ -8,7 +8,7 @@ Comportamento garantido. Requisitos e evidências ficam em `pillars/01-poco-engi
 - **`diagnose(userAuthorized)`**: recusa sem autorização. Compara as rotinas de CPU com a referência, cria e libera contextos GLES e Vulkan, enumera e testa aceleradores.
 - **`onSystemState(state)`**: recalcula perfil e política sem repetir a detecção.
 - **`validate()`**: confere o resultado por regras independentes dos detectores.
-- **`installCatalog(update, verifier)`**: aceita somente catálogo assinado (ECDSA P-256), válido e mais novo.
+- **`installCatalog(update, verifier)`**: aceita somente catálogo assinado (ECDSA P-256), válido e mais novo. A atualização fica guardada e é autenticada de novo a cada abertura; se não puder ser guardada, o resultado é `Degraded`.
 
 ## Identificação
 
@@ -33,7 +33,7 @@ Memória ≤ 4096 MB, 8 operações simultâneas, 60 s por operação. Orçament
 
 ## NPU
 
-Três fatos separados: anunciada (catálogo), acessível (NNAPI ou biblioteca pública do fabricante) e comprovada (operação `add-f32` com resultado conferido naquele dispositivo). A implementação de referência em CPU da NNAPI não conta como NPU. NNAPI foi descontinuada no Android 15; por isso a falta dela resulta em UNKNOWN, não em UNAVAILABLE.
+Três fatos separados: anunciada (catálogo), acessível (NNAPI ou biblioteca pública do fabricante) e comprovada (operação `add-f32` com resultado conferido naquele dispositivo). Só dispositivos do tipo ACCELERATOR contam como NPU; a referência em CPU, GPUs e tipos desconhecidos não contam. NNAPI foi descontinuada no Android 15; por isso a falta dela resulta em UNKNOWN, não em UNAVAILABLE.
 
 ## Plataforma
 
@@ -42,3 +42,11 @@ minSdk 27, compileSdk 37, targetSdk 36 (aplicativo de teste). ABIs distribuídas
 ## Fora do escopo
 
 Modelos de IA, SDKs QNN e NeuroPilot, controle térmico, Smart RAM, bateria, transporte de atualizações e interface do ELONEXT.
+
+## Quem consulta o registro
+
+Seleção de backend, configuração adaptativa e política de recursos recebem somente o `CapabilitySnapshot`. Diagnóstico e validação leem o `EngineSnapshot` publicado, que contém o registro. Só `PocoEngine` chama os providers de detecção. Os testes `politica e configuracao so conhecem o registro` e `cada deteccao ocorre uma vez...` protegem essa regra.
+
+## Falhas em uso
+
+A rotina básica nunca é desativada. Um backend que falha repetidamente é desativado, deixa de constar como VERIFIED no registro e gera `PE-RUN-002`; um novo diagnóstico autorizado pode comprová-lo outra vez. Uma GPU que travou no teste do Vulkan não é testada de novo no mesmo processo; uma que derrubou o processo não é testada de novo no mesmo sistema (`PE-GPU-003`), salvo se o Android informar que o encerramento teve outro motivo (API 30+).

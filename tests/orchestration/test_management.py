@@ -54,6 +54,18 @@ class Gate(RegistryCase):
         self.implement("PE-001.2")
         self.refused("gate", says="mudaram depois da auditoria")
 
+    def test_audit_expires_when_the_source_changes(self):
+        self.suite()
+        self.implement("PE-001.1")
+        self.assertEqual(self.audit()[0], 0)
+        self.assertNotIn("[auditoria]", self.refused("gate"))
+        source = self.root / "core/src/main/kotlin/Novo.kt"
+        source.parent.mkdir(parents=True)
+        source.write_text("class Novo", "utf-8")
+        self.refused("gate", says="o código mudou depois da auditoria")
+        source.unlink()
+        self.assertNotIn("[auditoria]", self.refused("gate"))
+
 
 class Audit(RegistryCase):
     def test_executor_is_never_the_auditor(self):

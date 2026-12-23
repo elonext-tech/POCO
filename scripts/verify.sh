@@ -12,6 +12,7 @@ step() { # nome, comando...
   if "$@" > "$OUT/$name.log" 2>&1; then echo "OK    $name ($((SECONDS - begin)) s)"; else echo "FALHA $name ($((SECONDS - begin)) s) -> $OUT/$name.log"; status=1; fi
 }
 step orquestracao python3 -m unittest discover -s tests/orchestration
+step politica python3 -m unittest discover -s tests/policy
 step catalogo python3 -m unittest discover -s tests/catalog
 step catalogo-reproduzivel python3 tools/catalog/build_catalog.py --check
 step nucleo ./gradlew :core:test
@@ -23,6 +24,8 @@ step elf-apk python3 tools/native/check_elf.py sample/build/outputs/apk/minified
 step nativo-arm bash tools/native/run_native_tests.sh "$OUT/native.json"
 step cadeia-suprimentos python3 tools/security/supply_chain.py
 if [[ "${1:-}" == "--device" ]]; then
-  step instrumentado ./gradlew -Ppoco.emulator=true :engine:connectedDebugAndroidTest
+  serial=$("$ANDROID_HOME/platform-tools/adb" devices | awk '$2 == "device" {print $1; exit}')
+  step apk-instrumentado ./gradlew -Ppoco.emulator=true :engine:assembleDebugAndroidTest
+  step instrumentado bash scripts/instrument.sh "$serial" "$OUT/instrumentado.txt"
 fi
 exit $status

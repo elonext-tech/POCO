@@ -7,3 +7,5 @@
 - Catálogo POCO a partir do Google Play e fontes complementares.
 - Orquestração dos 20 pilares, painel e bloqueio automático de avanço.
 - Correção: queda do processo ao descarregar `libneuralnetworks.so` com threads HwBinder ativas.
+- Correção: 11 achados da revisão independente (`reports/audit/revisao-1.md`).
+- Correção: 11 lacunas da auditoria por critério (`reports/audit/criterios.md`): leitura falha não vira valor, política lê o registro, snapshot imutável, disjuntor e registro coerentes, sonda Vulkan sem repetição após travamento, códigos `PE-GPU-003` e `PE-RUN-002` emitidos.

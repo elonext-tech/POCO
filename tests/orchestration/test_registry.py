@@ -88,6 +88,14 @@ class Requirements(RegistryCase):
         self.refused(*verify, "physical:reports/unit.txt", "--device", "x", says="JSON gerado")
         self.ok(*verify, "physical:reports/device.json", "--device", "aparelho de teste")
 
+    def test_altered_evidence_stops_counting(self):
+        self.suite()
+        self.implement("PE-001.1")
+        self.ok("req-set", "PE-001.1", "--agent", "quality-auditor", "--state", "VERIFIED", "--evidence", "unit:reports/unit.txt")
+        self.assertNotIn("evidência alterada", self.refused("gate"))
+        (self.root / "reports/unit.txt").write_text("outro resultado", "utf-8")
+        self.refused("gate", says="evidência alterada depois do registro")
+
     def test_blocked_needs_a_reason_and_derived_gates_are_not_writable(self):
         self.refused("req-set", "PE-010.1", "--agent", "mobile-engineer", "--state", "BLOCKED", says="motivo")
         self.refused("req-set", "PG-007", "--agent", "mobile-engineer", "--state", "IN_PROGRESS", says="automaticamente")

@@ -132,8 +132,9 @@ class EngineDeviceTest {
         val after = open()
         val grown = after.filter { (name, n) -> n > (before[name] ?: 0) }.mapValues { (name, n) -> "${before[name] ?: 0} -> $n" }
         // Controle: ciclo EGL mínimo com encerramento completo. O driver do emulador da API 36 perde um canal
-        // por contexto mesmo assim; só o que passar disso é vazamento do engine. Em driver correto o controle é zero.
+        // por ciclo mesmo assim; só o que passar disso é vazamento do engine. Em driver correto o controle é zero.
         val control = if (grown.isEmpty()) 0 else { repeat(35) { bareEglCycle() }; open().values.sum() - after.values.sum() }
+        android.util.Log.i("PocoEngineTest", "FD crescimento=${after.values.sum() - before.values.sum()} controle=$control")
         assertTrue("descritores: $grown, controle: $control", after.values.sum() - before.values.sum() <= control + 5)
     }
 
@@ -146,7 +147,10 @@ class EngineDeviceTest {
             val wanted = intArrayOf(EGL14.EGL_RENDERABLE_TYPE, EGL14.EGL_OPENGL_ES2_BIT, EGL14.EGL_SURFACE_TYPE, EGL14.EGL_PBUFFER_BIT, EGL14.EGL_NONE)
             EGL14.eglChooseConfig(display, wanted, 0, configs, 0, 1, out, 0)
             val gl = EGL14.eglCreateContext(display, configs[0], EGL14.EGL_NO_CONTEXT, intArrayOf(EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, EGL14.EGL_NONE), 0)
+            val pixel = EGL14.eglCreatePbufferSurface(display, configs[0], intArrayOf(EGL14.EGL_WIDTH, 1, EGL14.EGL_HEIGHT, 1, EGL14.EGL_NONE), 0)
+            EGL14.eglMakeCurrent(display, pixel, pixel, gl)
             EGL14.eglMakeCurrent(display, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT)
+            EGL14.eglDestroySurface(display, pixel)
             EGL14.eglDestroyContext(display, gl)
             EGL14.eglReleaseThread()
             EGL14.eglTerminate(display)

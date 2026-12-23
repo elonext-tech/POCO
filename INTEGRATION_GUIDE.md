@@ -49,3 +49,12 @@ Diagnóstico completo, depois do consentimento: `engine.diagnose(userAuthorized 
 ## Trocar um provider
 
 `EngineProviders` recebe cada interface pelo construtor. Copie o resultado de `PocoEngineFactory.providers(context)` e substitua apenas o que precisar.
+
+## Atualização do catálogo
+
+```kotlin
+val engine = PocoEngineFactory.create(context, catalogKey)     // chave pública ECDSA P-256 do ELONEXT
+engine.installCatalog(update, CatalogUpdateVerifier(catalogKey)) // baixar o arquivo é responsabilidade do aplicativo
+```
+
+Sem `catalogKey`, atualizações guardadas são ignoradas e só o catálogo embutido é usado.

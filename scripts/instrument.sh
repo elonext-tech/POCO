@@ -1,14 +1,20 @@
 #!/usr/bin/env bash
-# Instala e executa os testes instrumentados direto pelo ADB, sem o Gradle. Uso: scripts/instrument.sh <serial> <saida.txt>
-# Alternativa a connectedDebugAndroidTest para aparelhos lentos ou que o plugin Android não reconhece.
+# Instala e executa os testes instrumentados direto pelo ADB. Uso: scripts/instrument.sh <serial> <saida.txt>
+# Serve para aparelhos lentos ou que o plugin Android não reconhece como compatíveis.
 set -uo pipefail
 cd "$(dirname "$0")/.."
-adb="${ANDROID_HOME:-/opt/android-sdk}/platform-tools/adb"
-apk=engine/build/outputs/apk/androidTest/debug/engine-debug-androidTest.apk
-"$adb" -s "$1" install -r -t "$apk" > /dev/null || exit 1
-runner=$("$adb" -s "$1" shell pm list instrumentation | tr -d '\r' | sed -n 's/^instrumentation:\(com\.elonext\.poco\.engine[^ ]*\) .*/\1/p' | head -1)
+adb=("${ANDROID_HOME:-/opt/android-sdk}/platform-tools/adb" -s "$1")
+runner=com.elonext.poco.engine.test/androidx.test.runner.AndroidJUnitRunner
+"${adb[@]}" install -r -t engine/build/outputs/apk/androidTest/debug/engine-debug-androidTest.apk > /dev/null || exit 1
+prop() { "${adb[@]}" shell getprop "$1" | tr -d '\r'; }
 {
-  echo "api $("$adb" -s "$1" shell getprop ro.build.version.sdk | tr -d '\r') $("$adb" -s "$1" shell getprop ro.product.cpu.abi | tr -d '\r') commit $(git rev-parse --short HEAD) $runner"
-  "$adb" -s "$1" shell am instrument -w "$runner" | tr -d '\r'
+  echo "api $(prop ro.build.version.sdk) abi $(prop ro.product.cpu.abi) modelo $(prop ro.product.model) commit $(git rev-parse --short HEAD)"
+  "${adb[@]}" shell am instrument -w -r "$runner" | tr -d '\r' | awk '
+    /INSTRUMENTATION_STATUS: test=/ { sub(/.*test=/, ""); test = $0 }
+    /INSTRUMENTATION_STATUS_CODE: 0$/ { print "PASS", test }
+    /INSTRUMENTATION_STATUS_CODE: -[12]$/ { print "FAIL", test }
+    /INSTRUMENTATION_STATUS_CODE: -[34]$/ { print "SKIP", test }
+    /AssertionError|Exception:/ && !seen[$0]++ { print "  " $0 }
+    /^OK \(|^Tests run/ { print }'
 } | tee "$2"
-grep -q '^OK (' "$2"
+grep -q '^OK (' "$2" && ! grep -qE '^(FAIL|SKIP)' "$2"

@@ -1,1 +1,14 @@
-api 36 x86_64 commit ac153b4 com.elonext.poco.engine.test/androidx.test.runner.AndroidJUnitRunner
+api 36 abi x86_64 modelo Android ATD built for x86_64 commit 2f2388c
+PASS nativeLibraryLoadsAndAgreesWithReference
+PASS corruptedCacheIsDiscarded
+PASS concurrentInitializationIsSafe
+PASS secondStartUsesCacheAndSnapshotRoundTrips
+PASS basicInitializationIsConsistentAndAsksNothing
+PASS diagnosisRequiresAuthorization
+PASS nativeRejectsDifferentLengths
+PASS fullDiagnosisVerifiesOnlyWhatRan
+  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: descritores: {/dev/goldfish_pipe_dprctd=11 -> 46}, controle: 0
+  java.lang.AssertionError: descritores: {/dev/goldfish_pipe_dprctd=11 -> 46}, controle: 0
+FAIL gpuDiagnosisReleasesResources
+PASS systemMonitorEmitsAndStops
+Tests run: 10,  Failures: 1
