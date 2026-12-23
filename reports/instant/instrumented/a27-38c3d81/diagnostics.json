@@ -1,0 +1,13 @@
+{
+ "version": "0.1.0-dev",
+ "catalogVersion": 1,
+ "profile": "ULTRA_LITE",
+ "unsupported": {
+  "light.on": "NO_HARDWARE",
+  "light.off": "NO_HARDWARE"
+ },
+ "handled": 0,
+ "byState": {},
+ "busyMs": 0,
+ "events": []
+}

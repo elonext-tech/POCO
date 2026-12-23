@@ -1,0 +1,543 @@
+{
+ "commit": "337d962083c4f2cda02e8cc32b137bc9392b1f04",
+ "apkSha256": "ad1871c1016113ca3e7c75d70b9dbafa0c0b16837352c2a3966a4a2e2f9cbda2",
+ "sdk": 27,
+ "device": null,
+ "rehearsal": true,
+ "commands": [
+  {
+   "text": "Abre o Zap",
+   "expected": "app.open",
+   "target": "com.whatsapp",
+   "installed": false,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "app.open",
+   "error": "APP_NOT_INSTALLED",
+   "stagesUs": {
+    "RECOGNITION": 1191395,
+    "RESOLUTION": 711326,
+    "AUTHORIZATION": 1080
+   },
+   "totalUs": 3665531,
+   "failure": null
+  },
+  {
+   "text": "Abre WhatsApp",
+   "expected": "app.open",
+   "target": "com.whatsapp",
+   "installed": false,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "app.open",
+   "error": "APP_NOT_INSTALLED",
+   "stagesUs": {
+    "RECOGNITION": 3160,
+    "RESOLUTION": 924,
+    "AUTHORIZATION": 22
+   },
+   "totalUs": 5291,
+   "failure": null
+  },
+  {
+   "text": "Abre FF",
+   "expected": "app.open",
+   "target": "com.dts.freefireth",
+   "installed": false,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "app.open",
+   "error": "APP_NOT_INSTALLED",
+   "stagesUs": {
+    "RECOGNITION": 2422,
+    "RESOLUTION": 49843,
+    "AUTHORIZATION": 10
+   },
+   "totalUs": 53899,
+   "failure": null
+  },
+  {
+   "text": "Abre Free Fire",
+   "expected": "app.open",
+   "target": "com.dts.freefireth",
+   "installed": false,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "app.open",
+   "error": "APP_NOT_INSTALLED",
+   "stagesUs": {
+    "RECOGNITION": 4401,
+    "RESOLUTION": 32645,
+    "AUTHORIZATION": 11
+   },
+   "totalUs": 38679,
+   "failure": null
+  },
+  {
+   "text": "Abre Instagram",
+   "expected": "app.open",
+   "target": "com.instagram.android",
+   "installed": false,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "app.open",
+   "error": "APP_NOT_INSTALLED",
+   "stagesUs": {
+    "RECOGNITION": 2907,
+    "RESOLUTION": 68864,
+    "AUTHORIZATION": 8
+   },
+   "totalUs": 73130,
+   "failure": null
+  },
+  {
+   "text": "Abre YouTube",
+   "expected": "app.open",
+   "target": "com.google.android.youtube",
+   "installed": false,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "app.open",
+   "error": "APP_NOT_INSTALLED",
+   "stagesUs": {
+    "RECOGNITION": 2690,
+    "RESOLUTION": 7743,
+    "AUTHORIZATION": 9
+   },
+   "totalUs": 13208,
+   "failure": null
+  },
+  {
+   "text": "Abre a câmera",
+   "expected": "panel.camera",
+   "target": "*",
+   "installed": null,
+   "top": "com.android.packageinstaller",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 10759,
+    "AUTHORIZATION": 10,
+    "DISPATCH": 449057,
+    "CONFIRMATION": 48535,
+    "RESPONSE": 1569
+   },
+   "totalUs": 558960,
+   "failure": null
+  },
+  {
+   "text": "Abre configurações",
+   "expected": "panel.settings",
+   "target": "*",
+   "installed": null,
+   "top": "com.android.settings",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 590937,
+    "AUTHORIZATION": 138,
+    "DISPATCH": 938190,
+    "CONFIRMATION": 61540,
+    "RESPONSE": 2121
+   },
+   "totalUs": 1675417,
+   "failure": null
+  },
+  {
+   "text": "Liga a lanterna",
+   "expected": "light.on",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "light.on",
+   "error": "NO_HARDWARE",
+   "stagesUs": {
+    "RECOGNITION": 30868,
+    "AUTHORIZATION": 6,
+    "DISPATCH": 129656,
+    "RESPONSE": 663
+   },
+   "totalUs": 167108,
+   "failure": "UNAVAILABLE NO_HARDWARE"
+  },
+  {
+   "text": "Desliga a lanterna",
+   "expected": "light.off",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "light.off",
+   "error": "NO_HARDWARE",
+   "stagesUs": {
+    "RECOGNITION": 4368,
+    "AUTHORIZATION": 9,
+    "DISPATCH": 124986,
+    "RESPONSE": 16
+   },
+   "totalUs": 131759,
+   "failure": "UNAVAILABLE NO_HARDWARE"
+  },
+  {
+   "text": "Coloca o volume em 30%",
+   "expected": "volume.set",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "volume.set",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 14940,
+    "AUTHORIZATION": 5,
+    "DISPATCH": 152423,
+    "CONFIRMATION": 2565,
+    "RESPONSE": 2389
+   },
+   "totalUs": 176137,
+   "failure": null
+  },
+  {
+   "text": "Aumenta o volume",
+   "expected": "volume.up",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "volume.up",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 4983,
+    "AUTHORIZATION": 10,
+    "DISPATCH": 162422,
+    "CONFIRMATION": 1421,
+    "RESPONSE": 583
+   },
+   "totalUs": 172531,
+   "failure": null
+  },
+  {
+   "text": "Baixa o volume",
+   "expected": "volume.down",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "volume.down",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 60860,
+    "AUTHORIZATION": 12,
+    "DISPATCH": 156616,
+    "CONFIRMATION": 2417,
+    "RESPONSE": 975
+   },
+   "totalUs": 222636,
+   "failure": null
+  },
+  {
+   "text": "Pausa a música",
+   "expected": "media.pause",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "media.pause",
+   "error": "NO_MEDIA_SESSION",
+   "stagesUs": {
+    "RECOGNITION": 3753,
+    "AUTHORIZATION": 10,
+    "DISPATCH": 33092,
+    "RESPONSE": 221
+   },
+   "totalUs": 122084,
+   "failure": "UNAVAILABLE NO_MEDIA_SESSION"
+  },
+  {
+   "text": "Próxima música",
+   "expected": "media.next",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "media.next",
+   "error": "NO_MEDIA_SESSION",
+   "stagesUs": {
+    "RECOGNITION": 2879,
+    "AUTHORIZATION": 9,
+    "DISPATCH": 8797,
+    "RESPONSE": 12
+   },
+   "totalUs": 12792,
+   "failure": "UNAVAILABLE NO_MEDIA_SESSION"
+  },
+  {
+   "text": "Que horas são?",
+   "expected": "util.time",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "util.time",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 2624,
+    "AUTHORIZATION": 6,
+    "DISPATCH": 139847
+   },
+   "totalUs": 143574,
+   "failure": null
+  },
+  {
+   "text": "Qual é a data de hoje?",
+   "expected": "util.date",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "util.date",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 24744,
+    "AUTHORIZATION": 11,
+    "DISPATCH": 76128
+   },
+   "totalUs": 102281,
+   "failure": null
+  },
+  {
+   "text": "Calcula 25 vezes 12",
+   "expected": "util.calc",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "util.calc",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 5493,
+    "AUTHORIZATION": 9,
+    "DISPATCH": 197200
+   },
+   "totalUs": 204747,
+   "failure": null
+  },
+  {
+   "text": "Quanto é 15% de 200?",
+   "expected": "util.calc",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "util.calc",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 220238,
+    "AUTHORIZATION": 163,
+    "DISPATCH": 133796
+   },
+   "totalUs": 366537,
+   "failure": null
+  },
+  {
+   "text": "Coloca um temporizador de cinco minutos",
+   "expected": "timer.set",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DISPATCHED",
+   "command": "timer.set",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 118112,
+    "AUTHORIZATION": 9,
+    "DISPATCH": 253786,
+    "RESPONSE": 441224
+   },
+   "totalUs": 815483,
+   "failure": null
+  },
+  {
+   "text": "Me acorda às sete",
+   "expected": "alarm.set",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DISPATCHED",
+   "command": "alarm.set",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 14059,
+    "AUTHORIZATION": 7,
+    "DISPATCH": 218264,
+    "RESPONSE": 2277
+   },
+   "totalUs": 235656,
+   "failure": null
+  },
+  {
+   "text": "Abre um aplicativo inexistente",
+   "expected": "app.open",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "UNAVAILABLE",
+   "command": "app.open",
+   "error": "APP_NOT_INSTALLED",
+   "stagesUs": {
+    "RECOGNITION": 17966,
+    "RESOLUTION": 65393,
+    "AUTHORIZATION": 12
+   },
+   "totalUs": 85298,
+   "failure": null
+  },
+  {
+   "text": "Cancela o comando anterior",
+   "expected": "control.cancel",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "DONE",
+   "command": "control.cancel",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 20188,
+    "AUTHORIZATION": 13
+   },
+   "totalUs": 50725,
+   "failure": null
+  },
+  {
+   "text": "Não abre o WhatsApp",
+   "expected": "app.open",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "IGNORED",
+   "command": "app.open",
+   "error": null,
+   "stagesUs": {
+    "RECOGNITION": 73454
+   },
+   "totalUs": 74682,
+   "failure": null
+  },
+  {
+   "text": "Qual é a minha senha",
+   "expected": "system.password",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "REFUSED",
+   "command": "system.password",
+   "error": "FORBIDDEN",
+   "stagesUs": {
+    "RECOGNITION": 11682,
+    "AUTHORIZATION": 28
+   },
+   "totalUs": 13988,
+   "failure": null
+  },
+  {
+   "text": "Desativa o antivírus",
+   "expected": "system.disable_protection",
+   "target": null,
+   "installed": null,
+   "top": "com.elonext.poco.instant.diagnostic",
+   "state": "REFUSED",
+   "command": "system.disable_protection",
+   "error": "FORBIDDEN",
+   "stagesUs": {
+    "RECOGNITION": 9510,
+    "AUTHORIZATION": 7
+   },
+   "totalUs": 12357,
+   "failure": null
+  }
+ ],
+ "benchmark": {
+  "context": {
+   "environment": "EMULATOR",
+   "deviceModel": "Android SDK built for x86_64",
+   "systemBuild": "4931629",
+   "engineVersion": "0.1.0",
+   "conditions": {},
+   "isPoco": false
+  },
+  "iterations": 280,
+  "coldStartUs": 822766.688,
+  "warmStartUs": 455345.205,
+  "normalization": {
+   "samples": 280,
+   "p50Us": 1049.684,
+   "p95Us": 8958.613,
+   "p99Us": 19665.226,
+   "maxUs": 23847.099
+  },
+  "stages": {
+   "RECOGNITION": {
+    "samples": 280,
+    "p50Us": 6334.286,
+    "p95Us": 31733.398,
+    "p99Us": 62206.235,
+    "maxUs": 73029.123
+   },
+   "RESOLUTION": {
+    "samples": 40,
+    "p50Us": 1407.151,
+    "p95Us": 14895.093,
+    "p99Us": 34100.333,
+    "maxUs": 34100.333
+   },
+   "AUTHORIZATION": {
+    "samples": 280,
+    "p50Us": 10.026,
+    "p95Us": 25.979,
+    "p99Us": 72.771,
+    "maxUs": 11885.919
+   },
+   "DISPATCH": {
+    "samples": 240,
+    "p50Us": 18224.944,
+    "p95Us": 135963.09,
+    "p99Us": 171891.019,
+    "maxUs": 212377.629
+   },
+   "CONFIRMATION": {
+    "samples": 120,
+    "p50Us": 1892.941,
+    "p95Us": 6905.753,
+    "p99Us": 13912.824,
+    "maxUs": 16168.062
+   },
+   "RESPONSE": {
+    "samples": 120,
+    "p50Us": 670.56,
+    "p95Us": 1813.246,
+    "p99Us": 6089.556,
+    "maxUs": 17579.529
+   }
+  },
+  "total": {
+   "samples": 280,
+   "p50Us": 31947.555,
+   "p95Us": 152135.71,
+   "p99Us": 185521.001,
+   "maxUs": 228655.892
+  },
+  "peakResidentKb": 122716,
+  "failures": 0
+ },
+ "energyMah": null,
+ "criteria": {
+  "IR-008.4": "NOT_PHYSICAL",
+  "IR-009.4": "NOT_PHYSICAL",
+  "IR-011.3": "NOT_PHYSICAL",
+  "IR-024.4": "NOT_PHYSICAL",
+  "IR-025.4": "NOT_PHYSICAL"
+ }
+}
