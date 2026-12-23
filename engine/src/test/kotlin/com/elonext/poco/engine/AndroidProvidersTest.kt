@@ -70,7 +70,7 @@ class AndroidProvidersTest {
         assertFalse(NativeBridge.available)
         val s = engine().initialize()
         assertEquals(Build.VERSION.SDK_INT, s.android.apiLevel)
-        assertTrue(s.android.supported)
+        assertEquals(true, s.android.supported)
         assertTrue(s.degradations.any { it.component == "cpu" })
         assertTrue(s.hardware.cpu.features.values.all { it == FactState.UNKNOWN })
         assertEquals(emptyList<Any>(), com.elonext.poco.core.validation.ValidationEngine.validate(s, engineCatalog()).failures)
@@ -268,25 +268,31 @@ class AndroidProvidersTest {
         assertFalse(sentinel.crashedBefore("gpu"))
     }
 
-    @Test fun onlyHarmlessExitReleasesTheMarker() {
-        fun marker() = File(folder.root, "poco-probe-gpu-" + "b".hashCode().toUInt().toString(16)).apply { writeText("") }
-        val file = marker()
-        assertTrue(FileCrashSentinel(folder.root, "b") { false }.crashedBefore("gpu")); assertTrue(file.exists())
-        assertFalse(FileCrashSentinel(folder.root, "b") { it == file.lastModified() }.crashedBefore("gpu")); assertFalse(file.exists())
+    @Test fun onlyHarmlessExitOfTheSameProcessReleasesTheMarker() {
+        val file = File(folder.root, "poco-probe-gpu-" + "b".hashCode().toUInt().toString(16)).apply { writeText("4321") }
+        assertTrue(FileCrashSentinel(folder.root, "b") { _, _ -> false }.crashedBefore("gpu")); assertTrue(file.exists())
+        assertFalse(FileCrashSentinel(folder.root, "b") { pid, since -> pid == 4321 && since == file.lastModified() }.crashedBefore("gpu")); assertFalse(file.exists())
+        file.writeText("") // sem o número do processo não há como inocentar
+        assertTrue(FileCrashSentinel(folder.root, "b") { _, _ -> true }.crashedBefore("gpu"))
+        var written = ""
+        FileCrashSentinel(folder.root, "c").guard("gpu") { written = folder.root.listFiles()!!.single { it != file }.readText() }
+        assertEquals(android.os.Process.myPid().toString(), written)
     }
 
     @Test fun exitReasonDecidesIfTheDriverIsToBlame() {
         val since = 1_000_000L
-        assertFalse("sem informação o bloqueio permanece", PocoEngineFactory.harmlessExitSince(context, since))
+        assertFalse("sem informação o bloqueio permanece", PocoEngineFactory.harmlessExit(context, 10, since))
         if (Build.VERSION.SDK_INT < 30) return
-        fun record(reason: Int, at: Long) = shadowOf(context.getSystemService(android.app.ActivityManager::class.java)).addApplicationExitInfo(
-            ShadowActivityManager.ApplicationExitInfoBuilder.newBuilder().setReason(reason).setTimestamp(at).build())
-        record(android.app.ApplicationExitInfo.REASON_USER_REQUESTED, since - 60_000)
-        assertFalse("encerramento anterior ao teste não conta", PocoEngineFactory.harmlessExitSince(context, since))
-        record(android.app.ApplicationExitInfo.REASON_LOW_MEMORY, since + 500)
-        assertTrue(PocoEngineFactory.harmlessExitSince(context, since))
-        record(android.app.ApplicationExitInfo.REASON_CRASH_NATIVE, since + 100)
-        assertFalse("a queda veio primeiro", PocoEngineFactory.harmlessExitSince(context, since))
+        fun record(pid: Int, reason: Int, at: Long) = shadowOf(context.getSystemService(android.app.ActivityManager::class.java)).addApplicationExitInfo(
+            ShadowActivityManager.ApplicationExitInfoBuilder.newBuilder().setPid(pid).setReason(reason).setTimestamp(at).build())
+        val harmless = android.app.ApplicationExitInfo.REASON_LOW_MEMORY; val crash = android.app.ApplicationExitInfo.REASON_CRASH_NATIVE
+        record(10, harmless, since - 60_000)
+        assertFalse("mesmo número, processo antigo", PocoEngineFactory.harmlessExit(context, 10, since))
+        record(11, harmless, since + 500)
+        assertFalse("outro processo do pacote não inocenta", PocoEngineFactory.harmlessExit(context, 10, since))
+        assertTrue(PocoEngineFactory.harmlessExit(context, 11, since))
+        record(12, crash, since + 100); record(12, harmless, since + 900)
+        assertFalse("a queda veio primeiro", PocoEngineFactory.harmlessExit(context, 12, since))
     }
 
     @Test fun corruptedStoredUpdateIsRemoved() {

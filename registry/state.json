@@ -1,20 +1,42 @@
 {
  "schemaVersion": 1,
- "seq": 9,
- "eventHash": "8c59a0157533e9c520486565490f66b8e40ce453a77d726ba67ecbad58ad832f",
- "updatedAt": "2026-12-23T01:25:02Z",
+ "seq": 11,
+ "eventHash": "46a8577b71c9a83f70b7b43c86c05f54048279ca126d9a15378035458b6858f6",
+ "updatedAt": "2026-12-23T01:58:42Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
    "status": "IN_PROGRESS",
    "approval": null,
    "criteriaSha256": "a8c5477677e8e9c50a6ca567210cbe5c5f919467b32f457d4ff8217e695bdc97",
-   "requiredDocs": [],
+   "requiredDocs": [
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "CAPABILITY_SCHEMA.md",
+    "CHANGELOG.md",
+    "HANDOFF.md",
+    "INTEGRATION_GUIDE.md",
+    "PERFORMANCE_REPORT.md",
+    "PILLAR_01_ACCEPTANCE.md",
+    "POCO_ENGINE_SPEC.md",
+    "README.md",
+    "ROADMAP.md",
+    "SECURITY_REPORT.md",
+    "TEST_REPORT.md",
+    "THIRD_PARTY_LICENSES.md",
+    "docs/DEVICE_COMPATIBILITY.md"
+   ],
    "history": [
     {
      "seq": 2,
      "at": "2026-12-23T00:48:21Z",
      "type": "criteria.locked",
+     "actor": "cli"
+    },
+    {
+     "seq": 10,
+     "at": "2026-12-23T01:58:42Z",
+     "type": "docs.declared",
      "actor": "cli"
     }
    ]
@@ -520,8 +542,21 @@
    "at": "2026-12-23T01:25:02Z"
   }
  ],
- "issues": {},
+ "issues": {
+  "B-0001": {
+   "id": "B-0001",
+   "kind": "blocker",
+   "title": "Homologação física exige um POCO X8 Pro com depuração USB; nenhum aparelho disponível nesta sessão",
+   "pillar": "01",
+   "component": "PE-010",
+   "mandatory": true,
+   "status": "OPEN",
+   "openedAt": "2026-12-23T01:58:42Z",
+   "resolvedAt": null,
+   "resolution": null
+  }
+ },
  "audits": [],
  "note": null,
- "checksum": "910bc055725429d16b5b87e5dfe6d5a1bf01824bc64a60892a4621205b626566"
+ "checksum": "902c5d321c9d8bc058a0b65454bb33affe6581a424028ef4a16cd3855a17156f"
 }

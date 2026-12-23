@@ -40,7 +40,7 @@ public object PocoEngineFactory {
     public fun providers(context: Context): EngineProviders {
         val app = context.applicationContext
         val directory = app.noBackupFilesDir
-        val sentinel = FileCrashSentinel(directory, Build.VERSION.INCREMENTAL.orEmpty()) { harmlessExitSince(app, it) }
+        val sentinel = FileCrashSentinel(directory, Build.VERSION.INCREMENTAL.orEmpty()) { pid, since -> harmlessExit(app, pid, since) }
         return EngineProviders(
             device = AndroidDeviceProvider({ hostRevision(app) }),
             cpu = NativeCpuProvider(),
@@ -60,17 +60,17 @@ public object PocoEngineFactory {
         )
     }
 
-    /** API 30+: só encerramentos sem relação com o teste liberam nova tentativa; sem informação, o bloqueio permanece. */
-    internal fun harmlessExitSince(context: Context, sinceMs: Long): Boolean {
+    /** API 30+: só o encerramento do próprio processo [pid], por motivo alheio ao teste, libera nova tentativa. Sem informação, o bloqueio permanece. */
+    internal fun harmlessExit(context: Context, pid: Int, sinceMs: Long): Boolean {
         if (Build.VERSION.SDK_INT < 30) return false
         val exits = try {
-            context.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(context.packageName, 0, 8)
+            context.getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(context.packageName, pid, 0)
         } catch (_: RuntimeException) {
             return false
         }
-        // A data do arquivo pode ter resolução de segundos.
-        val first = exits.filter { it.timestamp >= sinceMs - 1_000 }.minByOrNull { it.timestamp } ?: return false
-        return first.reason in HARMLESS_EXITS
+        // O número do processo pode ser reutilizado; a data do arquivo pode ter resolução de segundos.
+        val own = exits.filter { it.pid == pid && it.timestamp >= sinceMs - 1_000 }.minByOrNull { it.timestamp } ?: return false
+        return own.reason in HARMLESS_EXITS
     }
 
     private val HARMLESS_EXITS = setOf(

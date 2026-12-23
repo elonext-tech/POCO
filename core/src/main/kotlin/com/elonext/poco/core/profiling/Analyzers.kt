@@ -194,15 +194,17 @@ public object StorageAnalyzer {
 public object AndroidAnalyzer {
     public const val MIN_API: Int = 27
 
-    public fun analyze(build: BuildInfo, process64Bit: Boolean?): AndroidProfile = AndroidProfile(
-        release = Fact.ofNullable(build.release.takeIf { it.isNotBlank() }, "Build.VERSION.RELEASE"),
-        apiLevel = build.sdkInt,
-        preview = build.previewSdk > 0,
-        supported = build.sdkInt >= MIN_API,
-        process64Bit = Fact.ofNullable(process64Bit, "arquitetura do processo"),
-        features = AndroidFeature.entries.associateWith { build.sdkInt >= it.minApi },
-        restrictions = restrictions(build.sdkInt),
-    )
+    public fun analyze(build: BuildInfo, process64Bit: Boolean?): AndroidProfile = build.sdkInt.takeIf { it > 0 }.let { api ->
+        AndroidProfile(
+            release = Fact.ofNullable(build.release.takeIf { it.isNotBlank() }, "Build.VERSION.RELEASE"),
+            apiLevel = api,
+            preview = api?.let { build.previewSdk > 0 },
+            supported = api?.let { it >= MIN_API },
+            process64Bit = Fact.ofNullable(process64Bit, "arquitetura do processo"),
+            features = if (api == null) emptyMap() else AndroidFeature.entries.associateWith { api >= it.minApi },
+            restrictions = api?.let(::restrictions).orEmpty(),
+        )
+    }
 
     private fun restrictions(api: Int): List<String> = buildList {
         add("Serviços em segundo plano limitados (API 26+)")

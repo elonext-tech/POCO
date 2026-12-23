@@ -51,6 +51,12 @@
    "at": "2026-12-23T00:48:21Z",
    "type": "criteria.locked",
    "actor": "cli"
+  },
+  {
+   "seq": 10,
+   "at": "2026-12-23T01:58:42Z",
+   "type": "docs.declared",
+   "actor": "cli"
   }
  ],
  "approval": null,

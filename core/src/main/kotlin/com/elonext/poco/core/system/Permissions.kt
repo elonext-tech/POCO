@@ -64,7 +64,11 @@ public data class PermissionMatrix(val apiLevel: Int, val entries: Map<EnginePer
         public fun build(apiLevel: Int, provider: PermissionProvider): PermissionMatrix = PermissionMatrix(
             apiLevel,
             EnginePermission.entries.associateWith {
-                if (it.appliesTo(apiLevel)) provider.status(it) else PermissionStatus.NOT_APPLICABLE
+                when {
+                    apiLevel <= 0 -> PermissionStatus.UNKNOWN
+                    it.appliesTo(apiLevel) -> provider.status(it)
+                    else -> PermissionStatus.NOT_APPLICABLE
+                }
             },
         )
     }

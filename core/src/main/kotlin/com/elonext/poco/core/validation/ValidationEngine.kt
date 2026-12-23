@@ -128,7 +128,7 @@ public object ValidationEngine {
             check(Component.ABI_MANAGER, "ABI selecionada existe no sistema e no pacote",
                 abi.selected.value == null || (abi.selected.value in abi.systemAbis && abi.selected.value in abi.packagedAbis), abi.selected)
             check(Component.ANDROID_DETECTOR, "Recursos por versão coerentes com o nível de API",
-                s.android.features.all { (f, on) -> on == (s.android.apiLevel >= f.minApi) }, "API ${s.android.apiLevel}")
+                s.android.apiLevel?.let { api -> s.android.features.all { (f, on) -> on == (api >= f.minApi) } }, "API ${s.android.apiLevel}")
         }
 
         private fun policy() {

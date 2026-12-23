@@ -35,7 +35,22 @@ class AuditRegressionTest {
         assertEquals(true, t.android.process64Bit.value); assertEquals(false, AndroidAnalyzer.analyze(Builds.f5, false).process64Bit.value)
     }
 
+    @Test fun `sem leitura do Build a versao fica desconhecida e nada e dado como ausente`() = runBlocking {
+        val e = Rig().apply { build = { error("sim") } }.engine(); val s = e.initialize()
+        assertNull(s.android.apiLevel); assertNull(s.android.supported); assertNull(s.android.preview)
+        assertTrue(s.capabilities.items.keys.none { it.startsWith("android.") })
+        assertEquals(setOf(FactState.UNKNOWN), s.capabilities.items.values.filter { it.id.startsWith("permission.") }.map { it.state }.toSet())
+        val codes = DiagnosticEngine.report(s).findings.map { it.code }
+        assertFalse(ErrorCode.ANDROID_UNSUPPORTED.code in codes); assertFalse(ErrorCode.ANDROID_API_MISSING.code in codes); assertTrue(e.validate()!!.failures.isEmpty())
+    }
+
     // PE-013.1
+    @Test fun `diagnostico relata o que esta no registro`() = runBlocking {
+        val s = Rig().engine().initialize(); val vulkan = s.capabilities["gpu.vulkan"]!!
+        val changed = s.copy(capabilities = s.capabilities.copy(items = s.capabilities.items + ("gpu.vulkan" to vulkan.copy(state = FactState.ERROR, confidence = Confidence.NONE, evidence = "sim"))))
+        assertFalse(DiagnosticEngine.report(s).findings.any { it.code == ErrorCode.GPU_DRIVER_FAILURE.code }); assertTrue(DiagnosticEngine.report(changed).findings.any { it.code == ErrorCode.GPU_DRIVER_FAILURE.code })
+    }
+
     @Test fun `politica e configuracao so conhecem o registro`() {
         val main = File("src/main/kotlin/com/elonext/poco/core"); assertTrue(main.absolutePath, main.isDirectory)
         val profiles = Regex("HardwareProfile|CpuReading|GpuReading|MemoryReading|StorageReading|\\b(Device|Cpu|Gpu|Memory|Storage|Hardware|NeuralCapability)Provider\\b")
@@ -68,6 +83,8 @@ class AuditRegressionTest {
         frozen(registry.publish(source.values).items); frozen(registry.replaceAll(source.values).items)
         registry.restore(registry.current.copy(items = source)); source.clear()
         assertEquals(setOf("sensor.a"), registry.current.items.keys); frozen(registry.current.items)
+        registry.publish(listOf(peripheral("sensor.b").copy(restrictions = arrayListOf("x"))))
+        assertThrows(UnsupportedOperationException::class.java) { (registry.current["sensor.b"]!!.restrictions as MutableList<String>).clear() }
     }
 
     // PE-019.2
@@ -88,6 +105,8 @@ class AuditRegressionTest {
         assertEquals(FactState.ERROR, s.capabilities.state(gpuId)); assertEquals(s.capabilities, e.capabilities.value)
         assertFalse(Backend.GPU in e.select(Operation.DOT_I8).order); assertEquals(1, s.degradations.count { it.error.code == ErrorCode.BACKEND_DISABLED })
         assertTrue(DiagnosticEngine.report(s).findings.any { it.code == ErrorCode.BACKEND_DISABLED.code })
+        // O perfil salvo ainda diz VERIFIED; reabrir na mesma sessão não pode ressuscitar o backend no registro.
+        val again = e.initialize(); assertEquals(SnapshotOrigin.CACHE, again.origin); assertEquals(FactState.ERROR, again.capabilities.state(gpuId)); assertEquals(again.capabilities, e.capabilities.value)
         broken.set(false); assertEquals(FactState.VERIFIED, e.diagnose(true).ok().capabilities.state(gpuId)); assertTrue(Backend.GPU in e.select(Operation.DOT_I8).order)
     }
 

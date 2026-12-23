@@ -9,3 +9,4 @@
 - Correção: queda do processo ao descarregar `libneuralnetworks.so` com threads HwBinder ativas.
 - Correção: 11 achados da revisão independente (`reports/audit/revisao-1.md`).
 - Correção: 11 lacunas da auditoria por critério (`reports/audit/criterios.md`): leitura falha não vira valor, política lê o registro, snapshot imutável, disjuntor e registro coerentes, sonda Vulkan sem repetição após travamento, códigos `PE-GPU-003` e `PE-RUN-002` emitidos.
+- Correção: lacunas da segunda rodada: versão do sistema não lida fica desconhecida, diagnóstico e seletor leem o registro, backend desativado não volta pelo perfil salvo, marcador de queda com número do processo.

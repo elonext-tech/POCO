@@ -90,6 +90,9 @@ public object DiagnosticEngine {
         fun add(code: ErrorCode, evidence: String) { add(finding(code, evidence)) }
         val d = s.device
         val hw = s.hardware
+        // O estado de cada recurso vem do registro; o perfil só completa a evidência.
+        val caps = s.capabilities
+        fun items(prefix: String, state: FactState) = caps.items.values.filter { it.id.startsWith(prefix) && it.state == state }.takeIf { it.isNotEmpty() }
         when (d.match) {
             MatchKind.UNREGISTERED_POCO -> add(ErrorCode.DEVICE_UNREGISTERED, "MODEL=${d.modelCode.value} DEVICE=${d.codename.value}")
             MatchKind.CODENAME_ONLY -> add(ErrorCode.DEVICE_UNREGISTERED, "codename ${d.codename.value} conhecido, código ${d.modelCode.value} não cadastrado")
@@ -103,23 +106,23 @@ public object DiagnosticEngine {
         hw.soc.contradiction?.let { add(ErrorCode.DEVICE_CONTRADICTION, it) }
         (d.romSignals - RomSignal.IDENTITY_CONTRADICTION).takeIf { it.isNotEmpty() }?.let { add(ErrorCode.DEVICE_ROM_MODIFIED, it.joinToString()) }
         if (hw.cpu.contradictions.isNotEmpty()) add(ErrorCode.CPU_CONTRADICTION, hw.cpu.contradictions.joinToString())
-        hw.cpu.features.filterValues { it == FactState.ERROR }.keys.takeIf { it.isNotEmpty() }?.let { add(ErrorCode.CPU_KERNEL_MISMATCH, it.joinToString()) }
-        val apis = listOf(hw.gpu.openGlEs, hw.gpu.vulkan)
-        apis.filter { it.stage == GraphicsStage.DRIVER_FAILURE }.forEach { add(if (it.previousCrash) ErrorCode.GPU_PREVIOUS_CRASH else ErrorCode.GPU_DRIVER_FAILURE, "${it.name}: ${it.detail}") }
-        if (apis.all { it.stage == GraphicsStage.UNAVAILABLE }) add(ErrorCode.GPU_UNAVAILABLE, "OpenGL ES e Vulkan ausentes")
+        items("cpu.", FactState.ERROR)?.let { failed -> add(ErrorCode.CPU_KERNEL_MISMATCH, failed.joinToString { it.name }) }
+        val apis = listOf("gpu.opengl-es", "gpu.vulkan").mapNotNull { caps[it] }
+        apis.filter { it.state == FactState.ERROR }.forEach { add(if (ErrorCode.GPU_PREVIOUS_CRASH.code in it.restrictions) ErrorCode.GPU_PREVIOUS_CRASH else ErrorCode.GPU_DRIVER_FAILURE, "${it.name}: ${it.evidence}") }
+        if (apis.isNotEmpty() && apis.all { it.state == FactState.UNAVAILABLE }) add(ErrorCode.GPU_UNAVAILABLE, "OpenGL ES e Vulkan ausentes")
         if (hw.neural.announced.value != null && hw.neural.discoveryCompleted && hw.neural.status !in setOf(NeuralStatus.AVAILABLE, NeuralStatus.VERIFIED)) {
             add(ErrorCode.NPU_NOT_ACCESSIBLE, "anunciada: ${hw.neural.announced.value}")
         }
         hw.neural.backends.filter { it.failure != null && it.kind != NeuralKind.REFERENCE_CPU }.forEach { add(ErrorCode.NPU_OPERATION_FAILED, "${it.id}: ${it.failure}") }
         if (hw.memory.pressure >= MemoryPressure.LOW) add(ErrorCode.MEMORY_LOW, "disponível: ${hw.memory.availableBytes.value} B, limite: ${hw.memory.lowThresholdBytes.value} B")
-        if (hw.storage.privateWritable.value == false) add(ErrorCode.STORAGE_NOT_WRITABLE, "gravação de teste recusada")
+        if (caps.state("storage.writable") == FactState.UNAVAILABLE) add(ErrorCode.STORAGE_NOT_WRITABLE, "gravação de teste recusada")
         if (StorageAnalyzer.admit(hw.storage, 0) == StorageAnalyzer.Admission.INSUFFICIENT) add(ErrorCode.STORAGE_INSUFFICIENT, "livre: ${hw.storage.usableBytes.value} B")
-        if (!s.android.supported) add(ErrorCode.ANDROID_UNSUPPORTED, "API ${s.android.apiLevel}")
-        if (hw.abi.selected.state == FactState.UNAVAILABLE) add(ErrorCode.ABI_INCOMPATIBLE, "sistema: ${hw.abi.systemAbis}, pacote: ${hw.abi.packagedAbis}")
+        if (s.android.supported == false) add(ErrorCode.ANDROID_UNSUPPORTED, "API ${s.android.apiLevel}")
+        if (caps.state("abi.selected") == FactState.UNAVAILABLE) add(ErrorCode.ABI_INCOMPATIBLE, "sistema: ${hw.abi.systemAbis}, pacote: ${hw.abi.packagedAbis}")
         if (s.oem.kind != OemKind.GENERIC && s.oem.version.value == null) add(ErrorCode.OEM_VERSION_UNKNOWN, s.oem.kind.name)
         s.oem.restrictions.firstOrNull { it.id == "background-restricted" && it.active.value == true }?.let { add(ErrorCode.OEM_BACKGROUND_RESTRICTED, it.active.source) }
-        s.permissions.entries.filterValues { it == PermissionStatus.DENIED }.keys.takeIf { it.isNotEmpty() }?.let { add(ErrorCode.PERMISSION_DENIED, it.joinToString()) }
-        s.android.features.filterValues { !it }.keys.takeIf { it.isNotEmpty() }?.let { add(ErrorCode.ANDROID_API_MISSING, it.joinToString()) }
+        items("permission.", FactState.BLOCKED)?.let { denied -> add(ErrorCode.PERMISSION_DENIED, denied.joinToString { it.name }) }
+        items("android.", FactState.UNAVAILABLE)?.let { missing -> add(ErrorCode.ANDROID_API_MISSING, missing.joinToString { it.name }) }
         missing(s).takeIf { it.isNotEmpty() }?.let { add(ErrorCode.DATA_INCOMPLETE, it.joinToString()) }
     }
 
@@ -131,7 +134,7 @@ public object DiagnosticEngine {
 
     private fun summary(s: EngineSnapshot): Map<String, String> {
         fun v(x: Any?) = x?.toString() ?: "desconhecido"
-        val system = "Sistema" to "Android ${v(s.android.release.value)} API ${s.android.apiLevel}, ${s.oem.kind} ${v(s.oem.version.value)}"
+        val system = "Sistema" to "Android ${v(s.android.release.value)} API ${v(s.android.apiLevel)}, ${s.oem.kind} ${v(s.oem.version.value)}"
         // A versão da MIUI (14.0.5.0) tem o formato de um endereço IP e não passa pela máscara.
         return linkedMapOf(
             "Aparelho" to "${v(s.device.commercialName.value)} (${s.device.match}, ${s.device.homologation})",

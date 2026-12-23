@@ -93,7 +93,9 @@ public class InMemoryCapabilityRegistry : CapabilityRegistry {
 
     /** Cópia somente leitura: nem código Java consegue alterar um snapshot publicado. */
     private fun frozen(items: Map<String, Capability>): Map<String, Capability> =
-        java.util.Collections.unmodifiableMap(LinkedHashMap(items))
+        java.util.Collections.unmodifiableMap(items.mapValuesTo(LinkedHashMap()) { (_, c) ->
+            c.copy(restrictions = java.util.Collections.unmodifiableList(ArrayList(c.restrictions)))
+        })
 
     private fun index(capabilities: Collection<Capability>): Map<String, Capability> {
         val items = capabilities.associateBy { it.id }

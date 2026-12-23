@@ -5,6 +5,7 @@ import com.elonext.poco.core.contracts.Confidence
 import com.elonext.poco.core.contracts.CpuArch
 import com.elonext.poco.core.contracts.CpuFeature
 import com.elonext.poco.core.contracts.DeviceProfile
+import com.elonext.poco.core.contracts.ErrorCode
 import com.elonext.poco.core.contracts.Fact
 import com.elonext.poco.core.contracts.FactState
 import com.elonext.poco.core.contracts.GraphicsApi
@@ -110,7 +111,7 @@ public object CapabilityMapper {
             id, name, CapabilityCategory.GPU, state, "etapa ${api.stage}",
             if (state.carriesValue) Confidence.HIGH else Confidence.NONE,
             evidence = api.detail.ifBlank { if (state == FactState.VERIFIED) "operação de teste concluída" else "" },
-            version = api.version, fallback = "CPU",
+            version = api.version, restrictions = if (api.previousCrash) listOf(ErrorCode.GPU_PREVIOUS_CRASH.code) else emptyList(), fallback = "CPU",
         )
     }
 

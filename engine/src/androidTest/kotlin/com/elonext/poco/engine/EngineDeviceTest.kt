@@ -130,12 +130,15 @@ class EngineDeviceTest {
         val before = open()
         repeat(35) { assertEquals(first.openGlEs.stage, provider.diagnose().openGlEs.stage) }
         val after = open()
-        val grown = after.filter { (name, n) -> n > (before[name] ?: 0) }.mapValues { (name, n) -> "${before[name] ?: 0} -> $n" }
+        fun growth(old: Map<String, Int>, new: Map<String, Int>) = new.mapValues { (name, n) -> n - (old[name] ?: 0) }.filterValues { it > 0 }
+        val grown = growth(before, after)
         // Controle: ciclo EGL mínimo com encerramento completo. O driver do emulador da API 36 perde um canal
         // por ciclo mesmo assim; só o que passar disso é vazamento do engine. Em driver correto o controle é zero.
-        val control = if (grown.isEmpty()) 0 else { repeat(35) { bareEglCycle() }; open().values.sum() - after.values.sum() }
-        android.util.Log.i("PocoEngineTest", "FD crescimento=${after.values.sum() - before.values.sum()} controle=$control")
-        assertTrue("descritores: $grown, controle: $control", after.values.sum() - before.values.sum() <= control + 5)
+        repeat(35) { bareEglCycle() }
+        val control = growth(after, open())
+        android.util.Log.i("PocoEngineTest", "FD engine=$grown controle=$control")
+        val leaked = grown.filter { (name, n) -> n > (control[name] ?: 0) + 5 }
+        assertTrue("descritores: $leaked, controle: $control", leaked.isEmpty())
     }
 
     private fun bareEglCycle() {

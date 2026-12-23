@@ -1368,7 +1368,7 @@
    "id": "PG-008",
    "title": "Os 15 documentos obrigatórios estão completos",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "VERIFIED",
    "implementation": [],
    "tests": [],
    "result": null,

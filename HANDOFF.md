@@ -1,15 +1,15 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 9, 2026-12-23T01:25:02Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 11, 2026-12-23T01:58:42Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/beautiful-cannon-i7wcnt` |
-| Commit na geração | `ee280bc Corrige os 11 achados da revisão independente` |
-| Última atividade | 2026-12-23T01:25:02Z |
-| Implementação | 0.0% (0/93 obrigatórios) |
-| Homologação | 0.0% (0/93 obrigatórios) |
+| Commit na geração | `7e5c9c3 Relatórios de testes e desempenho gerados a partir das evidências` |
+| Última atividade | 2026-12-23T01:58:42Z |
+| Implementação | 1.1% (1/93 obrigatórios) |
+| Homologação | 1.1% (1/93 obrigatórios) |
 
 ## Próxima ação
 
@@ -25,11 +25,11 @@ Nenhuma.
 
 ## Bloqueios e bugs abertos
 
-Nenhum registrado.
+- B-0001 [obrigatório] Homologação física exige um POCO X8 Pro com depuração USB; nenhum aparelho disponível nesta sessão
 
 ## Aprovado
 
-Nada aprovado ainda.
+- PG-008 Os 15 documentos obrigatórios estão completos
 
 ## Pendências por componente
 
@@ -58,7 +58,7 @@ Nada aprovado ainda.
 - PE-023: NOT_STARTED 1, 2, 3
 - PE-024: NOT_STARTED 1, 2, 3, 4
 - PE-025: NOT_STARTED 1, 2, 3
-- PG: NOT_STARTED PG-001, PG-002, PG-003, PG-004, PG-005, PG-006, PG-007, PG-008, PG-009
+- PG: NOT_STARTED PG-001, PG-002, PG-003, PG-004, PG-005, PG-006, PG-007, PG-009
 
 ## Testes (última execução registrada)
 

@@ -1,5 +1,6 @@
 package com.elonext.poco.engine.platform
 
+import android.os.Process
 import android.util.AtomicFile
 import com.elonext.poco.core.catalog.CatalogUpdateStore
 import com.elonext.poco.core.catalog.SignedCatalogUpdate
@@ -70,8 +71,8 @@ internal class FileCatalogUpdateStore(directory: File) : CatalogUpdateStore {
 internal class FileCrashSentinel(
     private val directory: File,
     buildId: String,
-    /** true quando o sistema informa que o processo terminou depois do instante dado por motivo alheio à operação. */
-    private val harmlessExitSince: (Long) -> Boolean = { false },
+    /** Recebe o PID que criou o marcador e quando; true se o sistema informar que ele terminou por motivo alheio à operação. */
+    private val harmlessExit: (Int, Long) -> Boolean = { _, _ -> false },
 ) : CrashSentinel {
     private val suffix = buildId.hashCode().toUInt().toString(16)
 
@@ -80,7 +81,8 @@ internal class FileCrashSentinel(
     override fun crashedBefore(key: String): Boolean = marker(key).let { file ->
         if (!file.exists()) return false
         // Fechar o app ou o sistema liberar memória no meio do teste não é culpa do driver.
-        if (harmlessExitSince(file.lastModified())) file.delete()
+        val pid = try { file.readText().toIntOrNull() } catch (_: IOException) { null }
+        if (pid != null && harmlessExit(pid, file.lastModified())) file.delete()
         file.exists()
     }
 
@@ -88,7 +90,10 @@ internal class FileCrashSentinel(
         val file = marker(key)
         // Sem conseguir gravar o marcador não há proteção: a operação arriscada não roda.
         try {
-            file.outputStream().use { it.fd.sync() }
+            file.outputStream().use {
+                it.write(Process.myPid().toString().toByteArray())
+                it.fd.sync()
+            }
         } catch (e: IOException) {
             file.delete() // marcador incompleto pareceria uma queda na próxima abertura
             throw e

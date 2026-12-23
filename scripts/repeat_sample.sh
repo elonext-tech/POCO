@@ -20,9 +20,10 @@ for n in $(seq "${4:-3}"); do
   "${adb[@]}" logcat -d -s PocoDiagnostic | sed -n 's/.*\(DONE.*\)/\1/p'
   "${adb[@]}" exec-out cat "/sdcard/Android/data/$package/files/poco-homologation.json" > "$work/$n.json"
 done
-python3 - "$3" "$(git rev-parse --short HEAD)" "$work"/*.json <<'P'
+python3 - "$3" "$(git describe --always --dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
 import json, statistics as st, sys
-out, commit, *files = sys.argv[1:]
+out, origin, *files = sys.argv[1:]
+commit, apk = origin.split()
 runs = [json.load(open(f)) for f in files]
 context = runs[0]["context"]
 assert all(r["context"]["environment"] == context["environment"] for r in runs)
@@ -34,7 +35,7 @@ names = [m["name"] for m in runs[0]["measurements"]]
 def series(name, key):
     return spread([next(m[key] for m in r["measurements"] if m["name"] == name) for r in runs])
 result = {
-    "commit": commit, "context": context, "environment": context["environment"], "representsPocoPerformance": context["environment"] == "PHYSICAL_DEVICE" and context["isPoco"],
+    "commit": commit, "apkSha256": apk, "context": context, "environment": context["environment"], "representsPocoPerformance": context["environment"] == "PHYSICAL_DEVICE" and context["isPoco"],
     "deviceModel": context["deviceModel"], "systemBuild": context["systemBuild"], "apiLevel": runs[0]["snapshot"]["android"]["apiLevel"],
     "repetitions": len(runs), "diagnosisMs": spread([round(r["elapsedMs"], 1) for r in runs]),
     "measurements": {n: {"medianNs": series(n, "medianNs"), "p95Ns": series(n, "p95Ns")} for n in names},

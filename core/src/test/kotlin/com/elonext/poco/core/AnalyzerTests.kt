@@ -203,10 +203,10 @@ class AndroidAnalyzerTest {
     }
 
     @Test fun `minimo suportado e versoes futuras`() {
-        assertFalse(at(26).supported); assertFalse(at(0).supported)
-        for (api in 27..37) assertTrue(at(api).supported)
+        assertEquals(false, at(26).supported); assertNull(at(0).supported); assertNull(at(0).apiLevel); assertTrue(at(0).features.isEmpty())
+        for (api in 27..37) assertEquals(true, at(api).supported)
         assertTrue(at(99).features.values.all { it })
-        assertTrue(AndroidAnalyzer.analyze(BuildInfo(sdkInt = 36, previewSdk = 1), true).preview)
+        assertEquals(true, AndroidAnalyzer.analyze(BuildInfo(sdkInt = 36, previewSdk = 1), true).preview)
     }
 
     @Test fun `restricoes so crescem com a versao`() { for (api in 26..36) assertTrue(at(api + 1).restrictions.containsAll(at(api).restrictions)) }

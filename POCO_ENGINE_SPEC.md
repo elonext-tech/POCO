@@ -45,7 +45,7 @@ Modelos de IA, SDKs QNN e NeuroPilot, controle térmico, Smart RAM, bateria, tra
 
 ## Quem consulta o registro
 
-Seleção de backend, configuração adaptativa e política de recursos recebem somente o `CapabilitySnapshot`. Diagnóstico e validação leem o `EngineSnapshot` publicado, que contém o registro. Só `PocoEngine` chama os providers de detecção. Os testes `politica e configuracao so conhecem o registro` e `cada deteccao ocorre uma vez...` protegem essa regra.
+Seleção de backend, configuração adaptativa e política de recursos recebem somente o `CapabilitySnapshot`. O diagnóstico tira do registro o estado de cada recurso e usa o perfil só para completar a evidência; a validação confere um contra o outro. Só `PocoEngine` chama os providers de detecção. Os testes `politica e configuracao so conhecem o registro` e `cada deteccao ocorre uma vez...` protegem essa regra.
 
 ## Falhas em uso
 

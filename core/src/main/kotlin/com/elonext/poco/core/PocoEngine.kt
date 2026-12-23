@@ -273,30 +273,35 @@ public class PocoEngine(
 
     public suspend fun dotI8(a: ByteArray, b: ByteArray): Outcome<Execution> {
         val result = executor.dotI8(a, b, context())
-        val failures = result.valueOrNull()?.failures.orEmpty()
-        failures.filter { (backend, _) -> executor.breaker(backend).state == CircuitBreaker.State.DISABLED }
-            .forEach { (backend, error) -> withdraw(backend, error) }
+        if (result.valueOrNull()?.failures.orEmpty().isNotEmpty()) synchronized(publishLock) {
+            _snapshot.value?.let { old -> reconcile(old).takeIf { it != old }?.let(::emit) }
+        }
         return result
     }
 
-    /** Backend desativado em uso deixa de constar como comprovado: registro e seletor não podem discordar. */
-    private fun withdraw(backend: Backend, error: EngineError) {
-        synchronized(publishLock) {
-            val old = registry.current[RuntimeCapabilities.id(backend, Operation.DOT_I8)] ?: return
-            if (old.state != FactState.VERIFIED) return
-            val updated = registry.publish(listOf(old.copy(
-                state = FactState.ERROR, confidence = Confidence.NONE, evidence = "desativado após falhas repetidas",
-                restrictions = listOf(error.code.code), lastCheckedMs = clock.wallMs(),
-            )))
-            val cause = Degradation("runtime-" + CapabilityMapper.slug(backend.name), EngineError(ErrorCode.BACKEND_DISABLED, error.cause), "próximo backend")
-            _snapshot.value?.let { emit(it.copy(capabilities = updated, degradations = it.degradations + cause)) }
+    /**
+     * Backend desativado em uso deixa de constar como comprovado: registro, snapshot e seletor não podem discordar,
+     * nem depois de reler o perfil salvo. Chamado sempre dentro de [publishLock].
+     */
+    private fun reconcile(s: EngineSnapshot): EngineSnapshot {
+        val disabled = Backend.entries.filter { b ->
+            executor.breaker(b).state == CircuitBreaker.State.DISABLED && registry.current.verified(RuntimeCapabilities.id(b, Operation.DOT_I8))
         }
+        if (disabled.isEmpty()) return s.copy(capabilities = registry.current)
+        val updated = registry.publish(disabled.map { b ->
+            registry.current.items.getValue(RuntimeCapabilities.id(b, Operation.DOT_I8)).copy(
+                state = FactState.ERROR, confidence = Confidence.NONE, evidence = "desativado após falhas repetidas",
+                restrictions = listOf(ErrorCode.BACKEND_DISABLED.code), lastCheckedMs = clock.wallMs(),
+            )
+        })
+        val causes = disabled.map { Degradation("runtime-" + CapabilityMapper.slug(it.name), EngineError(ErrorCode.BACKEND_DISABLED, it.name), "próximo backend") }
+        return s.copy(capabilities = updated, degradations = (s.degradations + causes).distinct())
     }
 
     private fun context(): SelectionContext {
         val s = _snapshot.value
         return SelectionContext(
-            capabilities = registry.current, policy = _policy.value, abi = s?.hardware?.abi?.selected?.value,
+            capabilities = registry.current, policy = _policy.value, abi = registry.current.text("abi.selected"),
             availableMemoryMb = s?.state?.availableMemoryBytes?.div(1024 * 1024),
         )
     }
@@ -412,7 +417,7 @@ public class PocoEngine(
     /** Publica o resultado; um estado do sistema recebido durante a detecção é mais novo e prevalece. */
     private fun publish(s: EngineSnapshot): EngineSnapshot = synchronized(publishLock) {
         // Reconfigura sempre: a preferência do usuário também pode ter mudado durante a detecção.
-        emit(reconfigure(s, pendingState ?: s.state))
+        emit(reconfigure(reconcile(s), pendingState ?: s.state))
     }
 
     private fun emit(s: EngineSnapshot): EngineSnapshot {

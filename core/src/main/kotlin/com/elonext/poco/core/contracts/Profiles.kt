@@ -317,9 +317,10 @@ public data class DisplayProfile(
 @Serializable
 public data class AndroidProfile(
     val release: Fact<String>,
-    val apiLevel: Int,
-    val preview: Boolean,
-    val supported: Boolean,
+    /** null quando o sistema não informou a versão; nesse caso [features] fica vazio. */
+    val apiLevel: Int?,
+    val preview: Boolean?,
+    val supported: Boolean?,
     val process64Bit: Fact<Boolean>,
     val features: Map<AndroidFeature, Boolean>,
     val restrictions: List<String>,
