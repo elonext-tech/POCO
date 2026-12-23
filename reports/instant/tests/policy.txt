@@ -9,6 +9,6 @@ test_advisories_are_downloaded_on_every_run (test_project_policy.SupplyChainTest
 test_versions_are_pinned (test_project_policy.SupplyChainTest.test_versions_are_pinned) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.062s
+Ran 8 tests in 0.034s
 
 OK

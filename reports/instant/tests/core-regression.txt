@@ -1,4 +1,4 @@
-commit 3c00feb aprovados 321 falhas 0 pulados 0 executado 2026-12-23T13:46:23.742Z
+commit 6fe45fa aprovados 321 falhas 0 pulados 0 executado 2026-12-23T03:03:43.903Z
 PASS AbiAnalyzerTest :: ordem do sistema decide a ABI
 PASS AbiAnalyzerTest :: sem ABI em comum e UNAVAILABLE, sem lista e UNKNOWN
 PASS AbiAnalyzerTest :: sistema de 32 bits em chip de 64 bits nao e tratado como chip de 32

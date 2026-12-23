@@ -1,4 +1,4 @@
-commit b71a193 aprovados 139 falhas 0 pulados 0 executado 2026-12-23T13:51:16.845Z
+commit 38c3d81 aprovados 146 falhas 0 pulados 0 executado 2026-12-23T15:11:23.918Z
 PASS AppResolverTest :: apelido abre o primeiro pacote instalado
 PASS AppResolverTest :: aviso durante a leitura nao se perde
 PASS AppResolverTest :: conhecido ausente nunca vira outro parecido
@@ -38,10 +38,12 @@ PASS CommandRegistryTest :: risco e permissões seguem o contrato
 PASS CommandRegistryTest :: todos os identificadores do contrato existem
 PASS CriteriaTest :: IR-002_2 o mesmo texto da sempre o mesmo resultado
 PASS CriteriaTest :: IR-004_1 siglas e apelidos obrigatorios
+PASS CriteriaTest :: IR-006_1 todo comando registra os campos e a pergunta de duvida
 PASS CriteriaTest :: IR-008_1 desativado e ausente tem respostas proprias
 PASS CriteriaTest :: IR-009_2 ligar wifi e bluetooth informa que falta a pessoa
 PASS CriteriaTest :: IR-009_3 versao antiga do android e informada
 PASS CriteriaTest :: IR-019_2 apelido novo e catalogo novo valem com o cache cheio
+PASS CriteriaTest :: IR-020_1 e IR-018_3 criar o motor nao le nada e em repouso nao ha thread propria
 PASS CriteriaTest :: IR-022_2 aberto so depois da prova
 PASS CriteriaTest :: IR-022_3 todo comando implementado responde com frase propria
 PASS CriteriaTest :: IR-024 etapas separadas e lista de ausentes medida
@@ -60,12 +62,16 @@ PASS EvaluationTest :: aproximacao nunca chega a comando sensivel
 PASS EvaluationTest :: negativos e sensiveis nao executam nada no motor
 PASS EvaluationTest :: primeiro conjunto
 PASS EvaluationTest :: quarto conjunto
-PASS EvaluationTest :: quinto conjunto independente nao piora
+PASS EvaluationTest :: quinto conjunto
 PASS EvaluationTest :: segundo conjunto
+PASS EvaluationTest :: setimo conjunto nao piora
+PASS EvaluationTest :: sexto conjunto
 PASS EvaluationTest :: terceiro conjunto
+PASS FastIntentEngineTest :: adiamento ou outro pedido depois da vírgula não executa
 PASS FastIntentEngineTest :: aplicativo desconhecido nunca tem certeza alta demais
 PASS FastIntentEngineTest :: aplicativos e telas na fala informal
 PASS FastIntentEngineTest :: busca contas conversões e datas
+PASS FastIntentEngineTest :: condição com se nunca vira reflexivo
 PASS FastIntentEngineTest :: condição ou relato pergunta antes
 PASS FastIntentEngineTest :: confiança e tipo de casamento
 PASS FastIntentEngineTest :: contas datas e telas ditas de outro jeito
@@ -79,6 +85,7 @@ PASS FastIntentEngineTest :: estilos de fala diferentes levam ao mesmo comando
 PASS FastIntentEngineTest :: finalidade e conversa em volta não mudam o pedido
 PASS FastIntentEngineTest :: gírias e tropeços de transcrição
 PASS FastIntentEngineTest :: lanterna volume e mídia
+PASS FastIntentEngineTest :: necessidade pronome motivo e canal
 PASS FastIntentEngineTest :: negação logo depois do verbo impede qualquer comando
 PASS FastIntentEngineTest :: negação nunca executa
 PASS FastIntentEngineTest :: não antes da pausa nega a busca na loja

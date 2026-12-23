@@ -1,4 +1,4 @@
-commit 807f116 aprovados 142 falhas 0 pulados 0 executado 2026-12-23T12:25:16.123Z
+commit 38c3d81 aprovados 155 falhas 0 pulados 0 executado 2026-12-23T15:11:35.761Z
 PASS AuditConcurrencyTest :: acelerador mais lento que a CPU de referencia nao passa a frente dela
 PASS AuditConcurrencyTest :: acelerador usado como alternativa tambem precisa de vaga custosa
 PASS AuditConcurrencyTest :: cancelamento atrasado nao interrompe o pedido de outro chamador
@@ -108,6 +108,19 @@ PASS RouterTest :: motivos de recusa sao especificos
 PASS RouterTest :: nenhum campo do retrato de hardware traz nome comercial ou codename
 PASS RouterTest :: orcamento nunca passa da politica e aceita so restricao dos outros pilares
 PASS RouterTest :: perfil vem das capacidades e o desconhecido e o mais conservador
+PASS RuntimePreparationTest :: acelerador que perde a vaga enquanto carrega deixa tempo para a referencia
+PASS RuntimePreparationTest :: biblioteca lenta nao prende a unica vaga e a CPU de referencia atende
+PASS RuntimePreparationTest :: biblioteca que falha leva a referencia e pode ser tentada de novo
+PASS RuntimePreparationTest :: busca da prova nunca faz o pedido vencer e continua no seguinte
+PASS RuntimePreparationTest :: cancelar durante o carregamento devolve tudo
+PASS RuntimePreparationTest :: defeito na busca da prova nao descarta o resultado
+PASS RuntimePreparationTest :: encerrar durante o carregamento nao espera a biblioteca
+PASS RuntimePreparationTest :: fila nao estica a busca da prova
+PASS RuntimePreparationTest :: muitos pedidos e motores carregam um de cada vez e uma so vez
+PASS RuntimePreparationTest :: quem espera a biblioteca nao faz o vizinho ser recusado
+PASS RuntimePreparationTest :: uma carga que falha conta uma vez por mais que esperem por ela
+PASS RuntimePreparationTest :: validar e medir esperam a biblioteca sem ocupar a vaga
+PASS RuntimePreparationTest :: validar nao repete com a vaga uma carga que falhou
 PASS SchedulerTest :: aviso durante a manutencao nao se perde
 PASS SchedulerTest :: cancelamento do chamador interrompe em execucao e remove da fila
 PASS SchedulerTest :: concorrencia nunca passa do limite nem quando ele diminui
@@ -141,3 +154,30 @@ PASS TensorTest :: quantidade, tipo, forma e quantizacao sao conferidos
 PASS TensorTest :: quantizacao erra no maximo meio passo e satura nas pontas
 PASS TensorTest :: quatro bits ocupam meio byte com o primeiro valor na parte baixa
 PASS TensorTest :: validacao recusa saida errada, vazia ou nao finita
+commit 38c3d81 aprovados 26 falhas 0 pulados 0 executado 2026-12-23T15:14:16.197Z
+PASS AuditCompiledBackendTest :: concurrentSilentOpeningsNeverSearchWithoutLimit
+PASS AuditCompiledBackendTest :: manifestDeclaresNoPermissionNorComponent
+PASS AuditCompiledBackendTest :: partialAccelerationDoesNotWriteTheMarkerOnEveryInference
+PASS AuditCompiledBackendTest :: silentLogIsAbandonedOnlyAfterEightOpeningsInARow
+PASS BatteryEnergyTest :: contador de energia tem prioridade
+PASS BatteryEnergyTest :: leitura ausente devolve null e nao soma o trecho perdido
+PASS BatteryEnergyTest :: queda de tensao sem queda de carga nao conta como consumo
+PASS FileCalibrationStoreTest :: arquivo ausente, corrompido ou enorme vale como sem medicao
+PASS FileCalibrationStoreTest :: diretorio sem escrita nao derruba o engine
+PASS FileCalibrationStoreTest :: grava, substitui e le de volta
+PASS NeuralAndroidTest :: acceleratorIsClaimedOnlyWhenTheRuntimeConfirmsIt
+PASS NeuralAndroidTest :: callerBufferPositionIsPreserved
+PASS NeuralAndroidTest :: crashDisablesOnlyThatBackendUntilTheSystemChanges
+PASS NeuralAndroidTest :: delegationIsReadOnlyFromOwnProcessThreadAndInterval
+PASS NeuralAndroidTest :: detectionFailureBecomesUnavailable
+PASS NeuralAndroidTest :: failedRunProvesNothing
+PASS NeuralAndroidTest :: gpuNamesTheMissingModule
+PASS NeuralAndroidTest :: hardwarePictureComesFromTheRealPocoEngineSnapshot
+PASS NeuralAndroidTest :: linkageErrorIsTypedAndMultipleInputsAreRefused
+PASS NeuralAndroidTest :: markerExistsDuringAccessAndIsRemovedAfterwards
+PASS NeuralAndroidTest :: nativeKernelRequiresVerifiedCapability
+PASS NeuralAndroidTest :: npuSeparatesHardwareFromRuntime
+PASS NeuralAndroidTest :: ordinaryFailureIsNotACrashAndUnwritableMarkerBlocksTheDriver
+PASS NeuralAndroidTest :: statusFieldsAreParsedOrAbsent
+PASS NeuralAndroidTest :: withoutLibrariesEveryBackendIsUnavailableWithReasonAndNeverThrows
+PASS NeuralAndroidTest :: xnnpackWithoutRuntimeReportIsNotClaimed
