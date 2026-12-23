@@ -3,7 +3,7 @@
 # Uso: scripts/neural_sample.sh <serial> <neural-sample.apk> <pasta de saída> [espera máxima em segundos]
 set -euo pipefail
 adb=("${ANDROID_HOME:-/opt/android-sdk}/platform-tools/adb" -s "$1")
-package=com.elonext.poco.neural.diagnostic
+package=${PACKAGE:-com.elonext.poco.neural.diagnostic}   # variante com GPU: PACKAGE=com.elonext.poco.neural.diagnostic.gpu
 mkdir -p "$3"
 rm -f "$3"/neural-diagnostics.json "$3"/neural-benchmark.json
 "${adb[@]}" install -r "$2" > /dev/null

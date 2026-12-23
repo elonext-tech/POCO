@@ -41,3 +41,15 @@ A chave **privada** nunca entra no repositório nem no aplicativo.
 ## Erros
 
 `NeuralErrorCode` tem um código estável por causa. Os mais comuns: `ADMISSION_REFUSED` (a política recusou agora, pode tentar depois), `MODEL_OVER_BUDGET`, `INPUT_INVALID`, `TIMEOUT`, `QUEUE_FULL` e `MODEL_UNTRUSTED`.
+
+## Medir em um aparelho
+
+Nenhum aparelho POCO passou por isto ainda. Com a depuração USB ligada:
+
+```bash
+./gradlew :neural-sample:assembleCpuMinified :neural-sample:assembleGpuMinified
+scripts/neural_sample.sh <serial> neural-sample/build/outputs/apk/cpu/minified/neural-sample-cpu-minified.apk <pasta>
+PACKAGE=com.elonext.poco.neural.diagnostic.gpu scripts/neural_sample.sh <serial> neural-sample/build/outputs/apk/gpu/minified/neural-sample-gpu-minified.apk <pasta>
+```
+
+O script guarda o log, `neural-diagnostics.json` e `neural-benchmark.json`. As medições saem por `dumpsys activity`, que só o ADB pode chamar, sem root e também no Android 11. Só uma execução em POCO físico serve de evidência para os critérios físicos.
