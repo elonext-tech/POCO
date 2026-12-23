@@ -1,0 +1,137 @@
+12-23 10:46:31.341  2682  2702 I TestRunner: run started: 10 tests
+12-23 10:46:31.395  2682  2702 I TestRunner: started: kernelChoiceFollowsTheDiagnosis(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:48.464  2682  2702 I TestRunner: finished: kernelChoiceFollowsTheDiagnosis(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:48.496  2682  2702 I TestRunner: started: reopeningNeverClaimsWithoutProofAndRateIsReported(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:48.688  2682  2702 I tflite  : Initialized TensorFlow Lite runtime.
+12-23 10:46:48.726  2682  2702 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-23 10:46:48.735  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:49.067  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:49.150  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:46:49.195  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:46:49.241  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:49.270  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:46:49.304  2682  2702 I PocoNeural: open 535509777148
+12-23 10:46:49.309  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:49.316  2682  2702 I PocoNeural: opened 535509777148
+12-23 10:46:49.605  2682  2702 I PocoNeural: open 535810949795
+12-23 10:46:49.611  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:49.614  2682  2702 I PocoNeural: opened 535810949795
+12-23 10:46:50.057  2682  2702 I PocoNeural: open 536263032555
+12-23 10:46:50.072  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:50.077  2682  2702 I PocoNeural: opened 536263032555
+12-23 10:46:50.439  2682  2702 I PocoNeural: open 536644687564
+12-23 10:46:50.447  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:50.452  2682  2702 I PocoNeural: opened 536644687564
+12-23 10:46:50.747  2682  2702 I PocoNeural: open 536953025584
+12-23 10:46:50.753  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:50.756  2682  2702 I PocoNeural: opened 536953025584
+12-23 10:46:51.117  2682  2702 I PocoNeural: open 537322899427
+12-23 10:46:51.124  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:51.128  2682  2702 I PocoNeural: opened 537322899427
+12-23 10:46:51.475  2682  2702 I PocoNeural: open 537681091444
+12-23 10:46:51.483  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:51.493  2682  2702 I PocoNeural: opened 537681091444
+12-23 10:46:51.903  2682  2702 I PocoNeural: open 538108871718
+12-23 10:46:51.913  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:51.919  2682  2702 I PocoNeural: opened 538108871718
+12-23 10:46:52.305  2682  2702 I PocoNeural: open 538511134434
+12-23 10:46:52.316  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:52.323  2682  2702 I PocoNeural: opened 538511134434
+12-23 10:46:52.656  2682  2702 I PocoNeural: open 538861580520
+12-23 10:46:52.664  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:52.669  2682  2702 I PocoNeural: opened 538861580520
+12-23 10:46:53.028  2682  2702 I TestRunner: finished: reopeningNeverClaimsWithoutProofAndRateIsReported(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:53.081  2682  2702 I TestRunner: started: packageHasOneRuntimeAndNoDuplicateLibraries(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:53.238  2682  2702 I TestRunner: finished: packageHasOneRuntimeAndNoDuplicateLibraries(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:53.280  2682  2702 I TestRunner: started: builtinKernelsRunEveryRealModelWithoutDelegate(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:53.387  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:53.423  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:53.465  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:46:53.497  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:46:53.527  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:53.557  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:46:56.555  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:56.641  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:56.743  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:46:56.813  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:46:56.886  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:56.955  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:46:56.983  2682  2702 I PocoNeural: open 543188571300
+12-23 10:46:56.996  2682  2702 I PocoNeural: opened 543188571300
+12-23 10:46:59.318  2682  2702 I PocoNeural: open 545523388937
+12-23 10:46:59.329  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:46:59.336  2682  2702 I PocoNeural: opened 545523388937
+12-23 10:46:59.941  2682  2702 I TestRunner: finished: builtinKernelsRunEveryRealModelWithoutDelegate(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:46:59.989  2682  2702 I TestRunner: started: gpuIsProvenOrNotClaimedAndCpuStillWorks(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:00.251  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:00.324  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:00.408  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:00.472  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:47:00.522  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:00.568  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:01.938  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:01.985  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:02.023  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:02.048  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:47:02.072  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:02.101  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:02.123  2682  2702 I PocoNeural: open 548327790789
+12-23 10:47:02.127  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:02.132  2682  2702 I PocoNeural: opened 548327790789
+12-23 10:47:03.208  2682  2702 I PocoNeural: open 549414261544
+12-23 10:47:03.216  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:03.228  2682  2702 I PocoNeural: opened 549414261544
+12-23 10:47:04.571  2682  2702 I PocoNeural: open 550775775383
+12-23 10:47:04.583  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:04.587  2682  2702 I PocoNeural: opened 550775775383
+12-23 10:47:05.457  2682  2702 I PocoNeural: open 551662677206
+12-23 10:47:05.464  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:47:05.469  2682  2702 I PocoNeural: opened 551662677206
+12-23 10:47:06.402  2682  2702 I PocoNeural: open 552608166435
+12-23 10:47:06.408  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:06.412  2682  2702 I PocoNeural: opened 552608166435
+12-23 10:47:07.059  2682  2702 I PocoNeural: open 553263800541
+12-23 10:47:07.071  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:07.074  2682  2702 I PocoNeural: opened 553263800541
+12-23 10:47:07.943  2682  2702 I TestRunner: finished: gpuIsProvenOrNotClaimedAndCpuStillWorks(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:07.972  2682  2702 I TestRunner: started: npuIsUnavailableHereWithSeparateReasons(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:11.070  2682  2702 I TestRunner: finished: npuIsUnavailableHereWithSeparateReasons(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:11.103  2682  2702 I TestRunner: started: environmentIsIdentified(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:11.158  2682  2702 I TestRunner: finished: environmentIsIdentified(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:11.194  2682  2702 I TestRunner: started: cancelledRunThrowsCancellationAndSessionStaysUsable(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:11.284  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:11.313  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:11.352  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:11.380  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:47:11.401  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:11.433  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:12.084  2682  2702 I TestRunner: finished: cancelledRunThrowsCancellationAndSessionStaysUsable(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:12.130  2682  2702 I TestRunner: started: xnnpackRunsEveryRealModelWithProofOfDelegation(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:12.233  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:12.265  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:12.297  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:12.322  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:47:12.345  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:12.365  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:12.388  2682  2702 I PocoNeural: open 558593698091
+12-23 10:47:12.393  2682  2702 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:12.397  2682  2702 I PocoNeural: opened 558593698091
+12-23 10:47:13.397  2682  2702 I PocoNeural: open 559602884621
+12-23 10:47:13.403  2682  2702 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:13.412  2682  2702 I PocoNeural: opened 559602884621
+12-23 10:47:14.556  2682  2702 I PocoNeural: open 560761925322
+12-23 10:47:14.566  2682  2702 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:14.572  2682  2702 I PocoNeural: opened 560761925322
+12-23 10:47:15.392  2682  2702 I PocoNeural: open 561597793024
+12-23 10:47:15.398  2682  2702 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 10:47:15.404  2682  2702 I PocoNeural: opened 561597793024
+12-23 10:47:16.092  2682  2702 I PocoNeural: open 562297397047
+12-23 10:47:16.097  2682  2702 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 10:47:16.101  2682  2702 I PocoNeural: opened 562297397047
+12-23 10:47:16.552  2682  2702 I PocoNeural: open 562757400896
+12-23 10:47:16.556  2682  2702 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 10:47:16.561  2682  2702 I PocoNeural: opened 562757400896
+12-23 10:47:17.013  2682  2702 I TestRunner: finished: xnnpackRunsEveryRealModelWithProofOfDelegation(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:17.035  2682  2702 I TestRunner: started: probesMeasureMemoryAndRefuseBatteryOnEmulator(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:21.214  2682  2702 I TestRunner: finished: probesMeasureMemoryAndRefuseBatteryOnEmulator(com.elonext.poco.neural.android.NeuralDeviceTest)
+12-23 10:47:21.277  2682  2702 I TestRunner: run finished: 10 tests, 0 failed, 0 ignored
