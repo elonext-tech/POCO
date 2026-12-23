@@ -58,7 +58,7 @@ INSTRUMENTATION_STATUS: test=cargaSustentadaComRecuperacao
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 41.251
+Time: 30.52
 
 OK (4 tests)
 

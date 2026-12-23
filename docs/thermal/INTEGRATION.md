@@ -36,3 +36,5 @@ Parado, o controlador mantém o nível alto que tinha; se estava baixo, passa a 
 | 06 Battery Intelligence | `BatteryIntelligence` em `BudgetControls`; temperatura da bateria em `ThermalSnapshot.readings` | política de bateria |
 | 17 Agent Orchestrator | `ThermalHost` é `AgentOrchestratorHost`; recurso `AGENT` no coordenador | orquestrador |
 | 18 Self-Recovery | `ThermalController.state`, `emergency.stuck()` e `diagnostics` | recuperação automática |
+
+Chame `start()`, `refresh()` e `begin()` fora da thread principal: eles consultam serviços do sistema.

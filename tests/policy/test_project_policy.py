@@ -29,6 +29,14 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual([], list(root.iter("uses-permission")))
 
 
+class ThermalManifestTest(unittest.TestCase):
+    def test_module_declares_no_permission_and_no_component(self):
+        manifest = ROOT / "thermal/src/main/AndroidManifest.xml"
+        if manifest.exists():
+            root = ET.parse(manifest).getroot()
+            self.assertEqual([], [e.tag for e in root.iter() if e.tag.startswith("uses-") or e.tag in ("activity", "activity-alias", "service", "receiver", "provider")])
+
+
 class InstantManifestTest(unittest.TestCase):
     """O pilar 03 não ganha permissão, componente nem visibilidade além do que a documentação declara."""
 

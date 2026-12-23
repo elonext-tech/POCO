@@ -4,7 +4,7 @@ Nenhum número daqui descreve um POCO. Temperatura, energia e desempenho sustent
 
 ## Custo do próprio Thermal Control
 
-Medido no computador de desenvolvimento (JVM), em 23/12/2026, com sinais simulados: `reports/thermal/benchmark/host.json`.
+Medido no computador de desenvolvimento (JVM), em 23/12/2026, com sinais simulados: `reports/thermal/benchmark/host.json`. O campo `sdk` do arquivo vem da plataforma simulada, não de um Android.
 
 | Operação | Mediana | P95 | Quando ocorre |
 |---|---|---|---|
@@ -21,6 +21,8 @@ O valor não inclui a chamada ao serviço do Android, que só o aparelho mede. A
 | Trabalho pesado | a cada 15 s; 10 s com calor ou tendência de alta | uma |
 
 O limite de 10 s vale para qualquer sequência de chamadas; o teste pede 1.000 reavaliações seguidas.
+
+No Android 16 emulado e sob carga, a reavaliação levou 60 ms de mediana e 132 ms no P95, dominada pelas chamadas ao sistema num emulador lento. Não é número de POCO, mas é motivo para chamar `start()`, `refresh()` e `begin()` fora da thread principal.
 
 ## Ferramenta
 
@@ -41,3 +43,7 @@ adb shell perfetto -o /data/misc/perfetto-traces/termico.pftrace -t 60s sched fr
 ```
 
 O Perfetto não foi executado: depende de aparelho.
+
+## Ensaio do roteiro
+
+`reports/thermal/instrumented/ensaio-api36/summary.json`, em emulador, com os estados 3 e 4 injetados pelo `cmd thermalservice`. Mostra o caminho completo do aviso do Android: o nível foi de normal a elevado e a crítico, e o trabalho pesado passou a ser recusado (127 recusas, 1 bloco concluído). O APK do ensaio tinha uma mudança só na ordem do log do teste, gravada logo depois, no commit 62ff63a. Não prova nenhum critério físico.
