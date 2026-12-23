@@ -69,7 +69,9 @@ stateDiagram-v2
   Atenção --> Normal: 30 s estáveis
 ```
 
-O aumento pode saltar níveis. Desconhecido tem os limites do moderado.
+O aumento pode saltar níveis. Desconhecido tem os limites do moderado. Perder a leitura em elevado ou acima não reduz o nível.
+
+Na recuperação, memória, simultaneidade, threads e trabalho pesado voltam em quatro etapas (40, 60, 80 e 100%). GPU e NPU voltam só no fim. Prazo, contexto, tamanho da resposta e pausas seguem o nível, que desce um por vez.
 
 ## Decisões
 

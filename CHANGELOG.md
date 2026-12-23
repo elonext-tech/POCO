@@ -6,6 +6,7 @@
 - `thermal`: estado, margem e limiares térmicos do Android, temperatura da bateria e sessão de dicas, cada API só na versão em que existe.
 - `ThermalHost`: os pilares 01, 02 e 03 com os limites térmicos, sem mudança no código deles e com vaga para comandos rápidos.
 - Correção: o controlador só consultava a margem prevista e não reconhecia o limiar severo já atingido. Os cenários independentes mostraram.
+- Correção: onze achados graves e médios da auditoria independente, entre eles perda de leitura tratada como esfriamento (`reports/thermal/audit/`).
 - Correção: exceção inesperada de um serviço do fabricante derrubava o início.
 - O registro aceita os IDs de dois dígitos do pedido (TC-01).
 - Roteiro de homologação física: `tools/homologation/thermal_physical.py`.

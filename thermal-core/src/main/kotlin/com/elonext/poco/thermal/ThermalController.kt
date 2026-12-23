@@ -352,7 +352,7 @@ public class ThermalController(
             // Sem ouvinte, o estado precisa ser consultado enquanto há trabalho ou calor; em repouso, não.
             // Sem ouvinte, a última leitura vence mesmo que nada mais aconteça: confere uma vez, sem consultar sensor.
             READING_LIFE_MS.takeIf { listener == null && readings.reliable },
-            STATUS_POLL_MS.takeIf { (listener == null || readings.status == null) && capabilities.status != Support.UNSUPPORTED && (activity() != ThermalActivity.IDLE || level.severity > 0 && readings.status != null) },
+            STATUS_POLL_MS.takeIf { (listener == null || readings.status == null) && capabilities.status != Support.UNSUPPORTED && (activity() != ThermalActivity.IDLE || level.severity > ThermalRisk.UNKNOWN.severity || level.severity > 0 && readings.status != null) },
         )
         val wait = (waits.minOrNull() ?: return).coerceAtLeast(MIN_WAIT_MS)
         val turn = generation

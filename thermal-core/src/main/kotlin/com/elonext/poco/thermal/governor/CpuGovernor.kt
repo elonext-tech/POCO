@@ -29,16 +29,17 @@ public class CpuGovernor(private val limits: () -> ThermalLimits) {
     /** Dica é opcional: falha dela não pode derrubar o trabalho. Depois de fechada, a sessão ignora chamadas. */
     private class SafeSession(private val session: HintSession, private val hot: () -> Boolean) : HintSession {
         private var closed = false
+        private var asked = false
         private var efficient = false
 
         init { follow() }
 
-        /** Acompanha a mudança de nível a cada ciclo de trabalho informado. */
-        private fun follow() { hot().let { if (it != efficient) { efficient = it; attempt { session.preferEfficiency(it) } } } }
+        /** Vale o pedido do aplicativo ou o calor; acompanha o nível a cada ciclo de trabalho informado. */
+        private fun follow() { (asked || hot()).let { if (it != efficient) { efficient = it; attempt { session.preferEfficiency(it) } } } }
 
         @Synchronized override fun target(ns: Long) { if (!closed && ns > 0) attempt { session.target(ns) } }
         @Synchronized override fun report(actualNs: Long) { if (!closed && actualNs > 0) { follow(); attempt { session.report(actualNs) } } }
-        @Synchronized override fun preferEfficiency(enabled: Boolean) { if (!closed) { efficient = enabled; attempt { session.preferEfficiency(enabled) } } }
+        @Synchronized override fun preferEfficiency(enabled: Boolean) { if (!closed) { asked = enabled; follow() } }
         @Synchronized override fun close() {
             if (closed) return
             closed = true

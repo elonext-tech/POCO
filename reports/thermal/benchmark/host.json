@@ -1,0 +1,40 @@
+{
+    "environment": "HOST_JVM",
+    "sdk": 36,
+    "monitor": {
+        "limits": {
+            "samples": 200,
+            "medianNs": 154,
+            "p95Ns": 179
+        },
+        "refresh": {
+            "samples": 200,
+            "medianNs": 6202,
+            "p95Ns": 16047
+        }
+    },
+    "sustained": {
+        "environment": "HOST_JVM",
+        "durationMs": 1500,
+        "completed": 6401,
+        "refused": 0,
+        "interrupted": 0,
+        "maxSimultaneous": 1,
+        "latency": {
+            "samples": 6401,
+            "medianNs": 35023,
+            "p95Ns": 76416
+        },
+        "firstQuarterNs": 35214,
+        "lastQuarterNs": 35046,
+        "peakMemoryKb": 131189,
+        "levelsSeen": [
+            "NORMAL"
+        ],
+        "energyMwh": null,
+        "batteryCelsiusBefore": null,
+        "batteryCelsiusAfter": null,
+        "headroomPeak": null
+    },
+    "recoveryMs": null
+}

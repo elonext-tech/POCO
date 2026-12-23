@@ -280,6 +280,36 @@ class AuditRegressionTest {
             bench.emit(ThermalState.MODERATE)
             session.report(10); session.report(10)
             assertEquals(listOf(true), efficiency)
+            // O pedido do aplicativo não é desfeito com o aparelho frio.
+            bench.emit(ThermalState.NONE)
+            advanceToFull(thermal)
+            efficiency.clear()
+            session.preferEfficiency(true)
+            session.report(10); session.report(10)
+            assertTrue(efficiency.none { !it })
+        }
+    }
+
+    @Test
+    fun `N2 sem ouvinte o nivel alto volta a ser conferido depois de uma falha`() = runTest {
+        val bench = Bench(ThermalState.CRITICAL, margin = null)
+        var broken = false
+        val platform = object : ThermalPlatform by bench {
+            override fun listen(listener: (ThermalState) -> Unit): AutoCloseable? = null
+            override fun battery() = null
+            override fun status(): ThermalState = if (broken) ThermalState.UNKNOWN else bench.status()
+        }
+        controller(platform).use { thermal ->
+            thermal.start()
+            assertEquals(ThermalRisk.CRITICAL, thermal.state.value.level)
+            broken = true
+            pass(120_000)
+            assertEquals(ThermalRisk.CRITICAL, thermal.state.value.level)
+            broken = false
+            bench.emit(ThermalState.NONE)
+            pass(600_000)
+            // Sem ouvinte e em repouso, o normal vence e vira desconhecido; o crítico, porém, não fica preso.
+            assertTrue("${thermal.state.value.level}", thermal.state.value.level.severity <= ThermalRisk.UNKNOWN.severity)
         }
     }
 

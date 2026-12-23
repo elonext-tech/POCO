@@ -8,8 +8,7 @@ val thermal = ThermalControlFactory.create(context, engine)
 thermal.start()                       // na tela visível ou no serviço em uso
 val host = thermal.guard(engine)      // pilares 01, 02 e 03 com os limites térmicos
 
-// Pilar 02: o orçamento de cada inferência passa pelo Thermal Control.
-val config = NeuralConfig(controls = BudgetControls(thermal = thermal.control))
+// Pilar 02: basta o hospedeiro. `BudgetControls(thermal = thermal.control)` é opcional; usado junto, no mesmo nível, não reduz duas vezes.
 
 // Trabalho pesado fora do Neural Engine
 when (val result = thermal.heavy(ResourceRequest("resumo", setOf(CPU_HEAVY, MODEL), USER_VISIBLE), waitMs = 2_000) { gerar() }) {
@@ -21,7 +20,9 @@ when (val result = thermal.heavy(ResourceRequest("resumo", setOf(CPU_HEAVY, MODE
 thermal.stop()                        // remove o ouvinte
 ```
 
-Use `host` no lugar do engine em `NeuralPlatform(host = …)` e `InstantPlatform(host = …)`.
+Use `host` no lugar do engine em `NeuralPlatform(host = …)` e `InstantPlatform(host = …)`. Há um hospedeiro por engine: pedir de novo devolve o mesmo.
+
+Parado, o controlador mantém o nível alto que tinha; se estava baixo, passa a desconhecido.
 
 ## Redução que muda a resposta
 

@@ -57,10 +57,21 @@ class InstantManifestTest(unittest.TestCase):
         for file in (f for m in ("instant-core", "instant") for f in (ROOT / m / "src/main").rglob("*.kt")):
             for raw, plain in re.findall(r'Regex\((?:"""(.*?)"""|"((?:\\.|[^"\\])*)")', file.read_text("utf-8")):
                 pattern = raw or plain.replace("\\\\", "\\")
-                rest = re.sub(r"\\[pP]\{\w+\}|\\.|\{\d+(,\d*)?\}|\$\w+", "", pattern)
-                if "{" in rest or "}" in rest:
+                if self.loose_brace(pattern):
                     bad.append(f"{file.name}: {pattern}")
         self.assertEqual([], bad)
+
+    @staticmethod
+    def loose_brace(pattern):
+        # Interpolação do Kotlin não faz parte do padrão; com aspas dentro, a leitura a corta no meio.
+        rest = re.sub(r"\$\{[^{}]*(\}|$)|\\[pP]\{\w+\}|\\.|\{\d+(,\d*)?\}|\$\w+", "", pattern)
+        return "{" in rest or "}" in rest
+
+    def test_the_brace_check_still_finds_the_real_defect(self):
+        for broken in (r"\{x}", "a}", "{a", "${x}b}"):
+            self.assertTrue(self.loose_brace(broken), broken)
+        for fine in (r"\{x\}", r"\p{L}{2,3}", "(${stems.joinToString(", "${a}b$c"):
+            self.assertFalse(self.loose_brace(fine), fine)
 
 
 class SupplyChainTest(unittest.TestCase):
