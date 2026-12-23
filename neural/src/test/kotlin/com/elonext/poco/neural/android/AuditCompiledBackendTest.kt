@@ -52,4 +52,23 @@ class AuditCompiledBackendTest {
         val text = java.io.File("src/main/AndroidManifest.xml").readText()
         for (word in listOf("uses-permission", "<service", "<receiver", "<provider", "<activity", "<application")) assertTrue(word, word !in text)
     }
+
+    /** Sem runtime no computador, a abertura sempre falha; o que se confere é quantas vezes o log foi procurado. */
+    @Test fun silentLogIsAbandonedOnlyAfterEightOpeningsInARow() {
+        val calls = java.util.concurrent.atomic.AtomicInteger(); var answer: XnnpackDelegation? = null
+        val backend = LiteRtCpuBackend(true, NativeLibraries { "/lib/$it" }, DelegateObserver { calls.incrementAndGet(); answer })
+        fun open() = calls.get().let { before -> runCatching { backend.open(model, SessionOptions()) }; calls.get() - before }
+        repeat(7) { assertEquals(2, open()) }
+        answer = XnnpackDelegation(9, 9); assertEquals(1, open())
+        answer = null; repeat(8) { assertEquals("abertura $it depois de uma prova", 2, open()) }
+        repeat(3) { assertEquals(0, open()) }
+    }
+
+    @Test fun concurrentSilentOpeningsNeverSearchWithoutLimit() {
+        val calls = java.util.concurrent.atomic.AtomicInteger()
+        val backend = LiteRtCpuBackend(true, NativeLibraries { "/lib/$it" }, DelegateObserver { calls.incrementAndGet(); Thread.sleep(1); null })
+        (1..4).map { kotlin.concurrent.thread { repeat(20) { runCatching { backend.open(model, SessionOptions()) } } } }.forEach { it.join() }
+        // Oito aberturas mais as que já estavam em curso nas outras três threads.
+        assertTrue("${calls.get()} leituras", calls.get() in 16..22)
+    }
 }

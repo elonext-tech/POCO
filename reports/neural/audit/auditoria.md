@@ -1,6 +1,64 @@
 # Auditoria independente do Neural Engine
 
-Três rodadas, da mais recente para a mais antiga. As anteriores foram mantidas sem alteração e descrevem o código da época.
+Quatro rodadas, da mais recente para a mais antiga. As anteriores foram mantidas sem alteração e descrevem o código da época.
+
+# Quarta rodada: evidências de computador e prova do XNNPACK
+
+**Commit conferido:** `face1e5`, sobre a diferença desde `49e2673`. **Parecer sobre o código: APPROVED.** Nenhum achado crítico, alto ou médio aberto. A aprovação do pilar (NG-007) continua dependendo da conferência das rodadas do emulador.
+
+Executado aqui em `face1e5`, só em computador: 137 testes de `neural-core` e 21 de `neural`, todos aprovados; mais 2 testes novos de auditoria, também aprovados; lint de `neural` com 0 erros e nenhum `NewApi`; montagem do APK minificado, sem executá-lo. O emulador não foi usado.
+
+## Pontos contestados
+
+**1. Prova em 10 de 10 aberturas: a troca é legítima, não um teste afrouxado.** NE-005.1 pede prova de que os operadores foram delegados, e a delegação depende do modelo e do runtime, não da abertura. A linha do log é o meio de leitura, e perdê-la não muda a execução. A exigência que importa ficou: sem a linha não há afirmação, e cada modelo real precisa ser provado. NE-005.2 também se mantém, porque a sessão provada é a mesma comparada com a referência. Duas ressalvas:
+
+- `assertProvenOrNotClaimed` quase não acrescenta nada, porque o próprio `Placement` já impede a combinação errada. Quem sustenta a regra são os testes de computador `xnnpackWithoutRuntimeReportIsNotClaimed` e `delegationIsReadOnlyFromOwnProcessThreadAndInterval`.
+- A igualdade ao reabrir cobre só o primeiro modelo.
+
+**2. Ausência de delegação sem XNNPACK: prova fraca sozinha.** O controle mostra que o canal funciona logo depois, não que a linha anterior deixou de existir. Basta um par favorável para o teste passar. Não invalida o código, que pede `setUseXNNPACK(false)` pela opção oficial.
+
+**3. Desistência após 8 aberturas: correta.** Os 2 testes novos confirmam a contagem, o reinício depois de uma prova e o limite com 4 threads. A corrida no contador só permite as aberturas já em curso. Depois da desistência a instância declara "sem prova" até o processo reiniciar, o que está documentado.
+
+**4. Linhas próprias com `nanoTime`: corretas.** Ficam fora do intervalo lido, não servem de prova e não contêm dado pessoal. A explicação da junção de linhas pelo logd combina com a execução arquivada, mas só a taxa das novas rodadas a confirma.
+
+**5. Relatórios:** T1, T2 e T3 corrigidos. Os três `--check` passam e estão no `verify.sh`.
+
+## Achados desta rodada
+
+| Id | Severidade | Onde | Falha |
+|---|---|---|---|
+| V1 | baixa | registro, suíte `neural-native-arm` | O registro diz 19 aprovados; `native-arm.json` tem 23 resultados, todos aprovados |
+| V2 | baixa | `reports/neural/tests/android-unit.txt` e `lint.txt` | São de `d87df31`; o código de `neural` mudou depois, em `823435b` e `62a772d`. Os testes e o lint passaram aqui em `face1e5`, mas os arquivos e o registro precisam ser refeitos |
+| V3 | baixa | `tools/report/neural_tests.py` | A frase "nenhuma suíte rodou em aparelho POCO físico" é fixa e ficará errada após a homologação, como era em T2 |
+| V4 | baixa | `NeuralDeviceTest`, `builtinKernelsRunEveryRealModelWithoutDelegate` | Um único par decide. Exigir vários pares alternados, com o controle provado em pelo menos 3 e nenhuma delegação do outro lado |
+
+## O que a conferência final vai exigir das rodadas do emulador
+
+- Os 6 modelos com prova e dentro da tolerância em cada rodada, com o número da abertura.
+- A mesma delegação por modelo entre as versões do Android. Na execução arquivada do Android 11 foram 9 de 9, 21 de 21, 8 de 9, 6 de 9, 4 de 4 e 3 de 4 nós.
+- A taxa de prova ao reabrir, registrada como limitação.
+- Para o item 2, o log arquivado sem nenhuma linha de delegação durante as aberturas sem XNNPACK. Isso dispensa mudar o teste agora.
+
+## Critérios confirmados com evidência de computador
+
+Confirmo como verificados em `face1e5`, já com execução minha dos testes que os sustentam:
+
+**Os 67 que o registro traz como testados:** NE-001.1, NE-001.2, NE-001.3, NE-001.4, NE-002.1, NE-002.2, NE-002.3, NE-003.2, NE-003.3, NE-004.1, NE-004.2, NE-006.1, NE-006.3, NE-007.1, NE-007.3, NE-008.1, NE-010.1, NE-010.2, NE-010.3, NE-011.1, NE-011.2, NE-011.3, NE-011.4, NE-012.1, NE-012.2, NE-012.3, NE-013.1, NE-013.2, NE-013.3, NE-014.1, NE-014.2, NE-014.3, NE-015.1, NE-015.2, NE-015.3, NE-016.1, NE-016.2, NE-016.3, NE-017.1, NE-017.2, NE-017.3, NE-018.1, NE-018.2, NE-018.3, NE-019.1, NE-019.2, NE-019.3, NE-020.1, NE-020.2, NE-020.3, NE-021.1, NE-021.2, NE-021.3, NE-022.1, NE-022.2, NE-022.3, NE-023.1, NE-023.2, NE-023.3, NE-024.1, NE-024.2, NE-024.3, NE-024.4, NE-025.1, NE-025.2, NE-025.3, NG-002.
+
+- **NE-004.2:** a prova é ARM emulado por QEMU. Foi lida, não reexecutada; `engine`, `core` e `tools/native` não mudaram desde `a66079d`. A ponte `NativeDotKernel` não rodou em ARM.
+- **NE-006.1, NE-006.3 e NE-016.2:** confirmados como regra do engine, com motores simulados. GPU real continua em NE-006.4.
+- **NG-002:** os 33 componentes de execução travados em `neural` constam do SBOM, e nenhuma vulnerabilidade de execução foi registrada. A consulta à base não foi repetida.
+
+**Mais 5, que o registro ainda traz como não iniciados e precisam antes de implementação e evidência registradas:**
+
+| Critério | Evidência |
+|---|---|
+| NE-005.4, NG-001 | APK minificado de `neural-sample`: por ABI, uma `libLiteRt.so`, uma `liblitert_jni.so` e uma `libpoco_engine.so`, sem biblioteca de acelerador. O XNNPACK fica dentro de `libLiteRt.so` |
+| NE-009.2 | Lint de `neural` com dependências: 0 erros e nenhum `NewApi` |
+| NE-009.3 | Leitura: nenhuma chamada ou dependência de NNAPI em `neural` e `neural-core` |
+| NG-006 | Nenhum achado crítico ou alto aberto nesta auditoria |
+
+**Total confirmado: 72 de 95.** Ficam de fora os 10 de aparelho físico e os 13 restantes, que aguardam o emulador ou a conferência final: NE-003.1, NE-005.1, NE-005.2, NE-005.3, NE-006.2, NE-007.2, NE-008.2, NE-009.1, NG-003, NG-004, NG-005, NG-007 e NG-008.
 
 # Terceira rodada: conferência das correções
 
