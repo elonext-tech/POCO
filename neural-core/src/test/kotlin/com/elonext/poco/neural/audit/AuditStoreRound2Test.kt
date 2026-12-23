@@ -90,4 +90,29 @@ class AuditStoreRound2Test {
         assertTrue("${bad.size}: ${bad.toSet().take(4)}", bad.isEmpty()); assertTrue(reads > 0)
         assertEquals("sobra no diretorio", 6, directory.list()!!.size)
     }
+
+    // --- terceira conferência: catálogos anteriores por versão e reparo pela mesma versão ---
+
+    /** Cada catálogo atualiza outro modelo; os arquivos chegam fora de ordem e nada pode sumir nem sobrar. */
+    @Test(timeout = 10_000) fun `varios catalogos pendentes atendem ate cada arquivo chegar`() {
+        catalog("1", entry("a", "1", 1), entry("b", "1", 2), entry("c", "1", 3)); put("a", 1); put("b", 2); put("c", 3)
+        catalog("9", entry("a", "2", 4), entry("b", "1", 2), entry("c", "1", 3)); put("a", 4)
+        catalog("10", entry("a", "3", 5), entry("b", "2", 6), entry("c", "1", 3))
+        catalog("11", entry("a", "3", 5), entry("b", "2", 6), entry("c", "2", 7))
+        assertEquals(mapOf("a" to "2", "b" to "1", "c" to "1"), versions()); store.manifests().forEach { store.model(it); store.references(it) }
+        put("b", 6); put("c", 7); assertEquals(mapOf("a" to "2", "b" to "2", "c" to "2"), versions())
+        put("a", 5); assertEquals(mapOf("a" to "3", "b" to "2", "c" to "2"), versions())
+        assertEquals("sobra no diretorio", 8, directory.list()!!.size)
+    }
+
+    /** O reparo não pode virar porta para trocar o conteúdo de uma versão nem para voltar. */
+    @Test(timeout = 10_000) fun `reparo so aceita o mesmo catalogo`() {
+        catalog("1.0", entry("a", "1.0", 1)); catalog("2.0", entry("a", "2.0", 2)); put("a", 2)
+        assertThrows(NeuralException::class.java) { catalog("2.0", entry("a", "2.0", 2)) }
+        File(directory, "catalog.signed").writeBytes(ByteArray(3))
+        assertThrows(NeuralException::class.java) { catalog("1.0", entry("a", "1.0", 1)) }
+        assertThrows(NeuralException::class.java) { catalog("2.0", entry("a", "2.1", 3)) }
+        assertThrows(NeuralException::class.java) { catalog("2", entry("a", "2.0", 2)) }
+        catalog("2.0", entry("a", "2.0", 2)); assertEquals(mapOf("a" to "2.0"), versions())
+    }
 }

@@ -2,6 +2,7 @@ package com.elonext.poco.neural.audit
 
 import com.elonext.poco.core.benchmark.MeasurementContext
 import com.elonext.poco.core.benchmark.MeasurementEnvironment
+import com.elonext.poco.core.contracts.SystemState
 import com.elonext.poco.core.policy.Admission
 import com.elonext.poco.core.policy.WorkPriority
 import com.elonext.poco.core.policy.WorkRequest
@@ -13,6 +14,9 @@ import com.elonext.poco.neural.NeuralPlatform
 import com.elonext.poco.neural.STRONG
 import com.elonext.poco.neural.await
 import com.elonext.poco.neural.benchmark.NeuralBenchmark
+import com.elonext.poco.neural.budget.BudgetControls
+import com.elonext.poco.neural.budget.ResourceBudget
+import com.elonext.poco.neural.budget.accelerator
 import com.elonext.poco.neural.contracts.InferenceBackend
 import com.elonext.poco.neural.contracts.InferenceRequest
 import com.elonext.poco.neural.contracts.InferenceSession
@@ -22,6 +26,8 @@ import com.elonext.poco.neural.contracts.NeuralException
 import com.elonext.poco.neural.contracts.NeuralResult
 import com.elonext.poco.neural.contracts.SessionOptions
 import com.elonext.poco.neural.policy
+import com.elonext.poco.neural.routing.EngineFacts
+import com.elonext.poco.neural.routing.Router
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
@@ -137,4 +143,22 @@ class AuditEngineRound2Test {
         val e = engine(); e.run(InferenceRequest(emptyList(), modelId = "nome_da_pessoa_Error"))
         assertFalse("nome_da_pessoa" in e.diagnostics().toJson())
     }
+
+    /** Fatos sorteados: em qualquer estado, a referência é a última e um acelerador só passa à frente da CPU se for mais rápido. */
+    @Test fun `ordem dos motores respeita as regras em qualquer combinacao`() {
+        val r = Random(11); val limits = budget()
+        fun ns() = if (r.nextInt(4) == 0) null else r.nextLong(1, 8)
+        fun wh() = if (r.nextInt(4) == 0) null else r.nextDouble(1.0, 9.0)
+        repeat(50_000) {
+            val facts = listOf(Backend.CPU_BASIC, Backend.CPU_OPTIMIZED, Backend.GPU, Backend.NPU_QUALCOMM).filter { it == Backend.CPU_BASIC || r.nextInt(5) > 0 }
+                .map { EngineFacts(it.name, it, accepted = if (it.accelerator) true else null, medianNs = ns(), energyMwhPer1000 = wh()) }.shuffled(r)
+            val route = Router.order(facts, limits, SystemState(powerSave = r.nextBoolean()))
+            val order = route.order; val cpu = order.indexOfFirst { it.backend == Backend.CPU_OPTIMIZED }
+            assertEquals("$facts", Backend.CPU_BASIC, order.last().backend)
+            assertEquals("$facts", facts.size, order.size + route.rejected.size)
+            if (cpu >= 0) order.take(cpu).forEach { a -> assertTrue("$facts -> $order", a.medianNs != null && order[cpu].medianNs != null && a.medianNs < order[cpu].medianNs!!) }
+        }
+    }
+
+    private fun budget() = ResourceBudget.derive(policy(), STRONG, SystemState(), null, BudgetControls())
 }

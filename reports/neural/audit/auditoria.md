@@ -1,6 +1,49 @@
 # Auditoria independente do Neural Engine
 
-Duas rodadas. A segunda, mais recente, vem primeiro; a primeira foi mantida sem alteração abaixo.
+Três rodadas, da mais recente para a mais antiga. As anteriores foram mantidas sem alteração e descrevem o código da época.
+
+# Terceira rodada: conferência das correções
+
+**Parecer sobre o código: APPROVED.** R1 a R9 estão corrigidos e nenhum achado crítico, alto ou médio está aberto. A aprovação vale para o código em `49e2673`; as evidências do emulador ficam para a conferência final.
+
+- **Escopo:** diferença de `0c89391` a `49e2673`.
+- **Ambiente:** JVM em computador e Robolectric. O código instrumentado foi lido, não executado.
+- **Testes:** os 137 de `neural-core` passaram em 4 execuções completas seguidas, e os 21 de `neural` passaram em uma. Dos 137, 3 são novos desta rodada: vários catálogos pendentes, reparo só pelo mesmo catálogo e 50.000 rotas sorteadas.
+
+## Pontos contestados
+
+| Mudança | Conclusão |
+|---|---|
+| `catalog.previous-<versão>` | Correta. Com três catálogos pendentes e arquivos fora de ordem, cada modelo atendeu na versão mais nova que abre, sem sobra no diretório |
+| Reparo com payload idêntico | Correta. Outra versão, outro conteúdo ou repetição sobre um catálogo íntegro continuam recusados |
+| Energia por SHA-256 do modelo | Correta |
+| Consumo só reordena quem já podia estar à frente | Correta em todas as rotas sorteadas, com a referência sempre por último |
+| `NeuralError.type` | Correta. O histórico guarda código e classe da exceção, sem texto recebido |
+| `measure` e `calibrate` | Corretas: erro sempre tipado, e a CPU é validada sem vaga custosa |
+| `SchedulerTest` | Correta. Espera a thread retirar o primeiro pedido |
+| `BudgetTest` | Útil: confere os tetos em todas as combinações do teste |
+| Prova do XNNPACK pelo log | Correta por leitura: exige processo, thread, intervalo e texto do delegado; sem linha, declara "sem prova" |
+| `NativeDotKernel` | Correta: sem rotina ARM, usa a básica sem passar pelo JNI |
+
+## Achados desta rodada, só por leitura
+
+| Id | Severidade | Onde | Falha |
+|---|---|---|---|
+| T1 | baixa | `LiteRtCpuBackend.kt`, `open`; `DelegateLog.kt` | Em aparelho com o log desativado, toda abertura de sessão cria o interpretador duas vezes, chama `logcat` seis vezes e espera 200 ms. Sugestão: depois da primeira falha, não repetir no mesmo processo |
+| T2 | baixa | `tools/report/neural_benchmark.py` | O rótulo usa `PHYSICAL`, mas o ambiente se chama `PHYSICAL_DEVICE`. A frase "nenhum número foi medido em um aparelho POCO" é fixa e ficará errada após a homologação |
+| T3 | baixa | `scripts/verify.sh` | Não executa `neural_benchmark.py --check`; o documento pode ficar defasado das medições. Hoje ele confere |
+
+Nenhum impede a aprovação do código.
+
+## Critérios em `49e2673`
+
+- **Passaram a atendidos:** NE-001.2, NE-006.3, NE-015.1, NE-024.4 e NE-025.2.
+- **Dependem do emulador:** NE-005.1, NE-005.2, NE-005.3, NE-009.1, NG-003, NG-004, NG-005, NG-007 e NG-008.
+- **NG-007:** aprovado quanto ao código; fecha com a conferência final.
+- **NG-008:** 13 dos 14 documentos existem. Faltam `docs/neural/TESTS.md` e a parte comprovada de `COMPATIBILITY.md`.
+- **Dependem de aparelho POCO físico:** os mesmos 10 da primeira rodada.
+
+**Total de 95:** 76 atendidos, 9 dependentes do emulador e 10 dependentes de aparelho.
 
 # Segunda rodada
 
