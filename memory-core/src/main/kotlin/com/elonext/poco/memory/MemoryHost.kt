@@ -18,6 +18,7 @@ import com.elonext.poco.memory.contracts.MemoryLimits
 import com.elonext.poco.memory.contracts.MemoryRequest
 import com.elonext.poco.memory.contracts.ReleaseStage
 import com.elonext.poco.memory.contracts.TaskClass
+import com.elonext.poco.memory.governor.AllocationCoordinator
 import com.elonext.poco.neural.NeuralEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,9 +63,10 @@ public class MemoryHost internal constructor(
         val bytes = request.memoryMb * MemoryController.MB
         val task = if (critical) TaskClass.VOICE else request.priority.task(request.heavy)
         // Conferência no coordenador; a sessão que o Neural Engine abrir passa a contar por NeuralMemory.
-        when (val grant = controller.admit(MemoryRequest("host", bytes, task, MemoryKind.NATIVE), hosted = true)) {
+        val owner = if (request.id.startsWith(NeuralMemory.PREFIX)) request.id.take(80) else AllocationCoordinator.HOST_WORK
+        val lease = when (val grant = controller.admit(MemoryRequest(owner, bytes, task, MemoryKind.NATIVE), hosted = true)) {
             is MemoryGrant.Refused -> return Admission.Refused("Memória: ${grant.detail}")
-            is MemoryGrant.Lease -> grant.close()
+            is MemoryGrant.Lease -> grant.also { it.close() }
         }
         val admission = synchronized(lock) {
             val base = host.policy.value
@@ -77,7 +79,7 @@ public class MemoryHost internal constructor(
                 else -> host.admit(request)
             }
         }
-        if (admission is Admission.Refused) { controller.allocations.hostRefused(); controller.hosted() }
+        if (admission is Admission.Refused) { controller.allocations.hostRefused(lease); controller.hosted() }
         return admission
     }
 
@@ -124,6 +126,9 @@ public class NeuralMemory(private val engine: NeuralEngine, private val clock: E
     private var activity = -1L
     private var sinceNs = 0L
 
+    /** Modelos abertos, com o mesmo nome que o Neural Engine usa ao pedir a vaga. */
+    internal fun openModels(): Set<String> = engine.diagnostics().loadedModels.mapTo(HashSet()) { PREFIX + it }
+
     override val name: String get() = "neural-engine"
     override val stage: ReleaseStage get() = ReleaseStage.IDLE_MODEL
     override fun heldBytes(): Long = engine.diagnostics().sessions.memoryMb * MemoryController.MB
@@ -153,4 +158,6 @@ public class NeuralMemory(private val engine: NeuralEngine, private val clock: E
     }
 
     override fun recentModelIds(): List<String> = engine.diagnostics().loadedModels.toList()
+
+    internal companion object { const val PREFIX = "neural:" }
 }

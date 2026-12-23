@@ -37,14 +37,14 @@ public class AllocationCoordinator internal constructor(
     private val waiting = ArrayList<Waiter>()
     private var sequence = 0L
     private var closed = false
-    /** Memória que o Neural Engine guarda por conta própria, entre um pedido e outro. */
+    /** Memória do Neural Engine: o que ele informa em sessões mais as admissões cuja sessão ainda não abriu. */
     private var hostedBytes = 0L
+    private var reported = 0L
+    private var openModels: Set<String> = emptySet()
+    private val pledges = ArrayList<Pledge>()
     private var bridged = false
     /** Quanto as sessões cresceram desde [grownAtNs]: a leitura anterior a isso ainda mostra essa memória como livre. */
     private var grown = 0L
-    /** Já admitido, com a sessão ainda por abrir: até [pledgeUntilNs], um valor menor do Neural Engine não apaga isto. */
-    private var pledge = 0L
-    private var pledgeUntilNs = 0L
     private var grownAtNs = Long.MIN_VALUE
     @Volatile private var total = 0L
 
@@ -66,22 +66,61 @@ public class AllocationCoordinator internal constructor(
         grant(request, hosted, waiting).also { if (it is HeldLease && request.bytes > 0) passed(request) }
     }
 
-    /** Quanto o Neural Engine informa ter em sessões; null quando ele deixa de ser acompanhado. */
-    internal fun hostedHeld(bytes: Long?) {
+    /** Quanto o Neural Engine informa ter em sessões e com quais modelos; null quando ele deixa de ser acompanhado. */
+    internal fun hostedHeld(bytes: Long?, models: Set<String> = emptySet()) {
         synchronized(lock) {
             bridged = bytes != null
             val now = bytes?.coerceAtLeast(0) ?: 0
-            if (bytes == null || now >= pledge || clock.monotonicNs() >= pledgeUntilNs) pledge = 0
-            sessions(maxOf(now, pledge))
+            if (bytes == null) pledges.clear()
+            if (now > reported) opened(now - reported, models)
+            val time = clock.monotonicNs()
+            pledges.removeAll { time >= it.untilNs }
+            reported = now
+            openModels = models
+            sessions()
             recount()
         }
         pump()
     }
 
-    /** O hospedeiro recusou depois da conferência: nenhuma sessão vai abrir. */
-    internal fun hostRefused(): Unit = synchronized(lock) { pledge = 0 }
+    /** As sessões cresceram: sai primeiro a admissão do modelo que abriu; o resto, por ordem de chegada. */
+    private fun opened(growth: Long, models: Set<String>) {
+        val matched = pledges.filter { it.owner in models }
+        pledges.removeAll(matched)
+        var left = growth - matched.sumOf { it.bytes }
+        while (left > 0 && pledges.isNotEmpty()) {
+            val first = pledges.first()
+            val used = minOf(left, first.bytes)
+            first.bytes -= used
+            left -= used
+            if (first.bytes == 0L) pledges.removeAt(0)
+        }
+    }
 
-    private fun sessions(now: Long) {
+    /** O hospedeiro recusou depois da conferência: a sessão deste pedido, e só dele, não vai abrir. */
+    internal fun hostRefused(grant: MemoryGrant.Lease) {
+        synchronized(lock) { (grant as? HeldLease)?.pledge?.let(pledges::remove); sessions(); recount() }
+        pump()
+    }
+
+    /** O que este pedido do hospedeiro acrescenta: nada, se o modelo dele já está aberto. */
+    private fun hostedAdds(request: MemoryRequest): Long = when {
+        request.owner in openModels && request.bytes <= reported -> 0
+        // Trabalho sem sessão não diz quando termina: vale o maior dos recentes, sem somar.
+        request.owner == HOST_WORK -> (request.bytes - (pledges.firstOrNull { it.owner == HOST_WORK }?.bytes ?: 0)).coerceAtLeast(0)
+        else -> request.bytes
+    }
+
+    private fun pledge(request: MemoryRequest): Pledge? {
+        val adds = hostedAdds(request)
+        if (adds == 0L) return null
+        val until = clock.monotonicNs() + PLEDGE_NS
+        if (request.owner == HOST_WORK) pledges.firstOrNull { it.owner == HOST_WORK }?.let { it.bytes += adds; it.untilNs = until; return null }
+        return Pledge(request.owner, adds, until).also(pledges::add)
+    }
+
+    private fun sessions() {
+        val now = reported + pledges.sumOf { it.bytes }
         if (seen(sampledAtNs())) grown = 0
         grown = (grown + now - hostedBytes).coerceAtLeast(0)
         if (now > hostedBytes) grownAtNs = clock.monotonicNs()
@@ -143,7 +182,11 @@ public class AllocationCoordinator internal constructor(
         if (closed) return MemoryGrant.Refused(RefusalReason.CLOSED, CLOSED)
         val free = local(request)
         if (!free) refusal(request, hosted, limits(), ahead)?.let { return it }
-        return HeldLease(request, hosted, free).also { held += it; recount() }
+        return HeldLease(request, hosted, free).also {
+            if (hosted) { it.pledge = pledge(request); sessions() }
+            held += it
+            recount()
+        }
     }
 
     /** Um punhado de comandos leves ao mesmo tempo; além disso, valem as regras comuns. */
@@ -153,14 +196,12 @@ public class AllocationCoordinator internal constructor(
         fun no(reason: RefusalReason, detail: String) = MemoryGrant.Refused(reason, detail)
         if (request.task !in limits.tasks) return no(RefusalReason.TASK_SUSPENDED, "${request.task} suspensa no nível ${limits.level}")
         if (request.heavy && held.count { it.request.heavy } >= limits.maxHeavy) return no(RefusalReason.LEVEL, "Limite de ${limits.maxHeavy} modelos pesados no nível ${limits.level}")
-        // Pedido hospedado: só pesa o que passar do que o Neural Engine já guarda.
-        val adds = if (hosted) maxOf(hostedBytes, hostedLeases() + request.bytes) - maxOf(hostedBytes, hostedLeases()) else request.bytes
+        val adds = if (hosted) hostedAdds(request) else request.bytes
         if (adds > limits.budgetBytes - total) return no(RefusalReason.OVER_BUDGET, "$adds bytes pedidos, ${(limits.budgetBytes - total).coerceAtLeast(0)} livres no orçamento")
         limits.freeBytes?.let { free ->
             val sampled = sampledAtNs()
-            fun unseen(ofHost: Boolean) = held.sumOf { if (it.hosted != ofHost || it.free || it.committedNs?.let { at -> at <= sampled } == true) 0L else it.bytes }
-            // A sessão aberta e a admissão que a pediu são a mesma memória.
-            val unseen = unseen(false) + maxOf(unseen(true), if (seen(sampled)) 0 else grown)
+            val direct = held.sumOf { if (it.hosted || it.free || it.committedNs?.let { at -> at <= sampled } == true) 0L else it.bytes }
+            val unseen = direct + maxOf(pledges.sumOf { it.bytes }, if (seen(sampled)) 0 else grown)
             if (adds > free - unseen) return no(RefusalReason.NO_FREE_MEMORY, "$adds bytes pedidos, ${(free - unseen).coerceAtLeast(0)} livres no aparelho")
         }
         if (request.kind == MemoryKind.JAVA_HEAP) javaFreeBytes()?.let { free ->
@@ -178,14 +219,12 @@ public class AllocationCoordinator internal constructor(
 
     private fun passed(request: MemoryRequest) { waiting.forEach { if (it.request.task <= request.task) it.passes++ } }
 
-    private fun hostedLeases() = held.sumOf { if (it.hosted) it.bytes else 0L }
-
     private fun recount() {
-        total = held.sumOf { if (it.hosted || it.free) 0L else it.bytes } + maxOf(hostedBytes, hostedLeases())
+        total = held.sumOf { if (it.hosted || it.free) 0L else it.bytes } + hostedBytes
     }
 
     /** Memória reservada fora do Neural Engine: o orçamento dele é o que sobra. */
-    internal fun heldOutsideHost(): Long = synchronized(lock) { total - maxOf(hostedBytes, hostedLeases()) }
+    internal fun heldOutsideHost(): Long = synchronized(lock) { total - hostedBytes }
 
     private fun pump() {
         val ready = synchronized(lock) {
@@ -211,9 +250,12 @@ public class AllocationCoordinator internal constructor(
         if (lease != null) lease.close() else pump()
     }
 
+    private class Pledge(val owner: String, var bytes: Long, var untilNs: Long)
+
     private inner class HeldLease(override val request: MemoryRequest, val hosted: Boolean, val free: Boolean) : MemoryGrant.Lease {
         val sinceNs = clock.monotonicNs()
         var committedNs: Long? = null
+        var pledge: Pledge? = null
         private var size = request.bytes
         private var open = true
 
@@ -224,6 +266,7 @@ public class AllocationCoordinator internal constructor(
                 if (!open) return
                 require(toBytes in 0..size) { "A reserva só diminui: $size para $toBytes" }
                 size = toBytes
+                pledge?.let { it.bytes = minOf(it.bytes, toBytes); sessions() }
                 recount()
             }
             pump()
@@ -234,12 +277,8 @@ public class AllocationCoordinator internal constructor(
         override fun close() {
             synchronized(lock) {
                 if (!open) return
-                // A sessão continua aberta depois do pedido: segue contada até o Neural Engine informar de novo.
-                if (hosted && bridged) {
-                    val now = maxOf(hostedBytes, hostedLeases())
-                    if (now > hostedBytes) { pledge = now; pledgeUntilNs = clock.monotonicNs() + PLEDGE_NS }
-                    sessions(now)
-                }
+                // Com o Neural Engine acompanhado, a admissão segue contada até a sessão abrir.
+                if (hosted && !bridged) { pledges.remove(pledge); sessions() }
                 open = false
                 held -= this
                 recount()
@@ -264,6 +303,9 @@ public class AllocationCoordinator internal constructor(
 
         const val MAX_LOCAL = 8
         const val SETTLE_NS = 2_000_000_000L
+        /** Dono dos pedidos do hospedeiro que não abrem sessão no Neural Engine. */
+        const val HOST_WORK = "host"
+        /** Tempo que uma admissão espera a sessão abrir antes de deixar de contar. */
         const val PLEDGE_NS = 10_000_000_000L
         const val MAX_PASSES = 8
         const val CLOSED = "Smart RAM encerrado"

@@ -524,7 +524,7 @@ public class MemoryController(
     /** Atualiza o que o Neural Engine guarda em sessões. Sem ele registrado, nada é contado. */
     internal fun hosted() {
         val engines = synchronized(lock) { consumers.map { it.consumer }.filterIsInstance<NeuralMemory>() }
-        allocations.hostedHeld(if (engines.isEmpty()) null else engines.sumOf { safely("Neural Engine", 0L) { it.heldBytes() } })
+        allocations.hostedHeld(if (engines.isEmpty()) null else engines.sumOf { safely("Neural Engine", 0L) { it.heldBytes() } }, engines.flatMapTo(HashSet()) { safely("Neural Engine", emptySet()) { it.openModels() } })
     }
 
     private fun publish(after: MemorySnapshot) {
