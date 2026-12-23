@@ -1,0 +1,45 @@
+avd=a30 api=30 pagina=4096 abi=x86_64 build=Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys data=2026-12-23T10:47:50Z commit=face1e5 ambiente=EMULADOR_TCG apk_sha256=3ecaaecc5c1899befe50429cedcadd409f806a3ba7d56f2bd2da9cb1485b32f8
+Starting: Intent { cmp=com.elonext.poco.neural.diagnostic/com.elonext.poco.neural.sample.Homologation }
+Status: ok
+LaunchState: COLD
+Activity: com.elonext.poco.neural.diagnostic/com.elonext.poco.neural.sample.Homologation
+TotalTime: 6164
+WaitTime: 6271
+Complete
+PocoNeuralSample: OK digits-cnn-fp32 24 casos motor=litert-xnnpack efetivo=[CPU_OPTIMIZED]
+PocoNeuralSample: OK digits-cnn-fp16 24 casos motor=litert-xnnpack efetivo=[CPU_OPTIMIZED]
+PocoNeuralSample: OK digits-cnn-int8 24 casos motor=litert-xnnpack efetivo=[CPU_OPTIMIZED]
+PocoNeuralSample: OK digits-cnn-int4 24 casos motor=litert-xnnpack efetivo=[CPU_OPTIMIZED]
+PocoNeuralSample: OK digits-mlp-fp32 24 casos motor=litert-xnnpack efetivo=[CPU_OPTIMIZED]
+PocoNeuralSample: OK digits-mlp-int8 24 casos motor=litert-xnnpack efetivo=[CPU_OPTIMIZED]
+PocoNeuralSample: CALIBRADO digits-cnn-fp32 litert-xnnpack aceito=true mediana=15590313 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-cnn-fp32 referencia-kotlin aceito=true mediana=24484775 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-cnn-fp16 litert-xnnpack aceito=true mediana=33154416 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-cnn-fp16 referencia-kotlin aceito=true mediana=19027037 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-cnn-int8 litert-xnnpack aceito=true mediana=925802 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-cnn-int8 referencia-kotlin aceito=true mediana=3605422 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-cnn-int4 litert-xnnpack aceito=true mediana=4053683 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-cnn-int4 referencia-kotlin aceito=true mediana=5149832 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-mlp-fp32 litert-xnnpack aceito=true mediana=503848 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-mlp-fp32 referencia-kotlin aceito=true mediana=418609 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-mlp-int8 litert-xnnpack aceito=true mediana=180163 Dentro da tolerância
+PocoNeuralSample: CALIBRADO digits-mlp-int8 referencia-kotlin aceito=true mediana=372221 Dentro da tolerância
+PocoNeuralSample: MEDIDO digits-cnn-fp32 litert-xnnpack mediana=43884898 p95=54509883 carga=328432908 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-fp32 referencia-kotlin mediana=61306167 p95=172335048 carga=32268121 efetivo=[CPU_BASIC] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-fp32 litert-builtin mediana=20416807 p95=24872959 carga=15290378 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-fp16 litert-xnnpack mediana=16389461 p95=22249400 carga=394882970 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-fp16 referencia-kotlin mediana=19969291 p95=50053442 carga=14930150 efetivo=[CPU_BASIC] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-fp16 litert-builtin mediana=21488700 p95=46994226 carga=11597786 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-int8 litert-xnnpack mediana=1757270 p95=2664923 carga=414247559 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-int8 referencia-kotlin mediana=5594983 p95=8425917 carga=60132740 efetivo=[CPU_BASIC] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-int8 litert-builtin mediana=5114847 p95=8032116 carga=11537371 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-int4 litert-xnnpack mediana=4116585 p95=6920408 carga=320512322 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-int4 referencia-kotlin mediana=4652462 p95=6938653 carga=9855226 efetivo=[CPU_BASIC] EMULATOR
+PocoNeuralSample: MEDIDO digits-cnn-int4 litert-builtin mediana=3928582 p95=6029533 carga=7720524 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-mlp-fp32 litert-xnnpack mediana=442578 p95=1101235 carga=287594397 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-mlp-fp32 referencia-kotlin mediana=414365 p95=955190 carga=1406951 efetivo=[CPU_BASIC] EMULATOR
+PocoNeuralSample: MEDIDO digits-mlp-fp32 litert-builtin mediana=412710 p95=1194332 carga=7718839 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-mlp-int8 litert-xnnpack mediana=250914 p95=1048372 carga=307917006 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: MEDIDO digits-mlp-int8 referencia-kotlin mediana=417914 p95=1279118 carga=5296705 efetivo=[CPU_BASIC] EMULATOR
+PocoNeuralSample: MEDIDO digits-mlp-int8 litert-builtin mediana=274336 p95=1162466 carga=8622677 efetivo=[CPU_OPTIMIZED] EMULATOR
+PocoNeuralSample: APROVADO 6 modelos
