@@ -157,7 +157,10 @@ class PillarIntegrationTest {
     }
 
     @Serializable
-    private data class HostReport(val cost: MemoryCostReport, val commands: Int, val aloneMedianNs: Long, val guardedMedianNs: Long, val criticalMedianNs: Long)
+    private data class HostReport(
+        val commit: String, val warning: String, val cost: MemoryCostReport,
+        val commands: Int, val aloneMedianNs: Long, val guardedMedianNs: Long, val criticalMedianNs: Long, val addedMedianNs: Long,
+    )
 
     /** Só o acréscimo do Smart RAM interessa. O número só é publicado com -Ppoco.memory.report, rotulado como de computador. */
     @Test
@@ -190,7 +193,7 @@ class PillarIntegrationTest {
             assertEquals(0L, ram.allocations.heldBytes)
             phone.availableMb = 5_000; ram.mode(ForegroundMode.NORMAL)
             val cost = MemoryBenchmark(ram, EngineClock.System, MeasurementEnvironment.HOST_JVM) { ProcMemoryProbe.residentKb() }.run(20_000)
-            val report = HostReport(cost, COMMANDS, alone, guarded, critical)
+            val report = HostReport(System.getenv("POCO_COMMIT") ?: "não informado", "Computador, com sinais simulados: não representa um POCO.", cost, COMMANDS, alone, guarded, critical, guarded - alone)
             assertTrue("$report", cost.limits.p95Ns < 1_000_000)
             assertTrue("$report", critical < 20_000_000)
             System.getProperty("poco.memory.report")?.let { File(it).apply { mkdirs() }.resolve("host.json").writeText(PRETTY.encodeToString(HostReport.serializer(), report) + "\n") }
