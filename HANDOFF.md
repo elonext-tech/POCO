@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 119, 2026-12-23T13:39:01Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 132, 2026-12-23T15:42:02Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-03-instant-response` |
-| Commit na geração | `5133242 Pilar 03: conjunto 5 escrito e revisado por agentes diferentes, congelado antes da medição` |
-| Última atividade | 2026-12-23T13:39:01Z |
+| Commit na geração | `c3a5e81 Segunda conferência do auditor, regressão sem cache e medida de abertura de telas` |
+| Última atividade | 2026-12-23T15:42:02Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -133,8 +133,8 @@ Nenhuma.
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 89.5% (85/95 obrigatórios)
-- Homologação: 88.4% (84/95 obrigatórios)
+- Implementação: 88.4% (84/95 obrigatórios)
+- Homologação: 87.4% (83/95 obrigatórios)
 - Tarefas em andamento: nenhuma
 - Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01; BUG-0001 Com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT pode vencer o prazo do pedido e segurar a única vaga
 
@@ -148,7 +148,7 @@ Pendências por componente:
 - NE-009: BLOCKED 4
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
-- PG: INVALIDADO NG-005; BLOCKED NG-009, NG-010
+- PG: INVALIDADO NG-005; NOT_STARTED NG-007; BLOCKED NG-009, NG-010
 
 ## Pilar 03 Instant Response: desenvolvimento antecipado
 
@@ -210,9 +210,9 @@ Pendências por componente:
 - sample-api36: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api37: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api36-atd: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
-- neural-core-unit: 142 ok, 0 falhas, 0 pulados (2026-12-23T12:25:54Z)
-- neural-android-unit: 26 ok, 0 falhas, 0 pulados (2026-12-23T12:25:55Z)
-- neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:56Z)
+- neural-core-unit: 155 ok, 0 falhas, 0 pulados (2026-12-23T15:41:59Z)
+- neural-android-unit: 26 ok, 0 falhas, 0 pulados (2026-12-23T15:42:00Z)
+- neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T15:42:01Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:57Z)
 - neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T13:34:16Z)
@@ -222,6 +222,16 @@ Pendências por componente:
 - neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
 - neural-homologation-tools: 27 ok, 0 falhas, 0 pulados (2026-12-23T12:38:41Z)
 - neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:38:42Z)
+- instant-core-unit: 146 ok, 0 falhas, 0 pulados (2026-12-23T15:41:48Z)
+- instant-android-unit: 24 ok, 0 falhas, 0 pulados (2026-12-23T15:41:50Z)
+- instant-dataset: 60 ok, 0 falhas, 0 pulados (2026-12-23T15:41:51Z)
+- instant-policy: 8 ok, 0 falhas, 0 pulados (2026-12-23T15:41:52Z)
+- instant-homologation-tools: 34 ok, 0 falhas, 0 pulados (2026-12-23T15:41:53Z)
+- instant-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T15:41:54Z)
+- instant-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T15:41:55Z)
+- instant-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-23T15:41:57Z)
+- instant-regression-engine: 231 ok, 0 falhas, 0 pulados (2026-12-23T15:41:58Z)
+- instant-regression-neural: 181 ok, 0 falhas, 0 pulados (2026-12-23T15:42:02Z)
 
 ## Evidências
 
@@ -247,6 +257,16 @@ Pendências por componente:
 - `reports/emulator/sample-api36-atd.json` (testes sample-api36-atd)
 - `reports/emulator/sample-api36.json` (testes sample-api36)
 - `reports/emulator/sample-api37.json` (testes sample-api37)
+- `reports/instant/tests/android-unit.txt` (testes instant-android-unit)
+- `reports/instant/tests/core-regression.txt` (testes instant-regression-core)
+- `reports/instant/tests/core-unit.txt` (testes instant-core-unit)
+- `reports/instant/tests/dataset.txt` (testes instant-dataset)
+- `reports/instant/tests/engine-regression.txt` (testes instant-regression-engine)
+- `reports/instant/tests/homologation.txt` (testes instant-homologation-tools)
+- `reports/instant/tests/lint.txt` (testes instant-lint)
+- `reports/instant/tests/neural-regression.txt` (testes instant-regression-neural)
+- `reports/instant/tests/policy.txt` (testes instant-policy)
+- `reports/instant/vulnerabilities.json` (testes instant-supply-chain)
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
 - `reports/neural/instrumented/a27-807f116/instrumentation.txt` (testes neural-instrumented-api27)
@@ -255,10 +275,10 @@ Pendências por componente:
 - `reports/neural/instrumented/a36-807f116/logcat-homologation.txt` (testes neural-sample-r8)
 - `reports/neural/native-arm.json` (testes neural-native-arm)
 - `reports/neural/rehearsal/api30.json` (testes neural-rehearsal-api30)
-- `reports/neural/tests/android-unit-2.txt` (testes neural-android-unit)
-- `reports/neural/tests/core-unit-2.txt` (testes neural-core-unit)
+- `reports/neural/tests/android-unit-3.txt` (testes neural-android-unit)
+- `reports/neural/tests/core-unit-3.txt` (testes neural-core-unit)
 - `reports/neural/tests/homologation.txt` (testes neural-homologation-tools)
-- `reports/neural/tests/lint-2.txt` (testes neural-lint)
+- `reports/neural/tests/lint-3.txt` (testes neural-lint)
 - `reports/neural/vulnerabilities.json` (testes neural-supply-chain)
 - `reports/reproducible.txt` (static)
 - `reports/reproducible.txt` (testes reproducible-build)

@@ -3038,7 +3038,7 @@
    "id": "NG-007",
    "title": "Revisão independente do pilar aprovada",
    "mandatory": true,
-   "state": "VERIFIED",
+   "state": "NOT_STARTED",
    "implementation": [],
    "tests": [],
    "result": null,

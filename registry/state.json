@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 119,
- "eventHash": "664b630d556dc694e1ca9d9d4edf78c88a1ba43f197407eef10ed61dcf0513a7",
- "updatedAt": "2026-12-23T13:39:01Z",
+ "seq": 132,
+ "eventHash": "f69b65556651212dcfb9b4685da0dcb46417d241fcc58dade670abf5871a4af4",
+ "updatedAt": "2026-12-23T15:42:02Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -7986,7 +7986,7 @@
    "suite": "neural-core-unit",
    "command": "./gradlew :neural-core:test",
    "environment": "host",
-   "passed": 142,
+   "passed": 155,
    "failed": 0,
    "skipped": 0,
    "cases": {
@@ -8022,6 +8022,11 @@
     },
     "com.elonext.poco.neural.RouterTest": {
      "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.RuntimePreparationTest": {
+     "passed": 13,
      "failed": 0,
      "skipped": 0
     },
@@ -8082,10 +8087,10 @@
     }
    },
    "source": "junit",
-   "evidence": "reports/neural/tests/core-unit-2.txt",
-   "commit": "807f116",
+   "evidence": "reports/neural/tests/core-unit-3.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
    "durationSeconds": null,
-   "at": "2026-12-23T12:25:54Z"
+   "at": "2026-12-23T15:41:59Z"
   },
   "neural-android-unit": {
    "suite": "neural-android-unit",
@@ -8117,10 +8122,10 @@
     }
    },
    "source": "junit",
-   "evidence": "reports/neural/tests/android-unit-2.txt",
-   "commit": "807f116",
+   "evidence": "reports/neural/tests/android-unit-3.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
    "durationSeconds": null,
-   "at": "2026-12-23T12:25:55Z"
+   "at": "2026-12-23T15:42:00Z"
   },
   "neural-lint": {
    "suite": "neural-lint",
@@ -8131,10 +8136,10 @@
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": "reports/neural/tests/lint-2.txt",
-   "commit": "807f116",
+   "evidence": "reports/neural/tests/lint-3.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
    "durationSeconds": null,
-   "at": "2026-12-23T12:25:56Z"
+   "at": "2026-12-23T15:42:01Z"
   },
   "neural-native-arm": {
    "suite": "neural-native-arm",
@@ -8261,6 +8266,228 @@
    "commit": "8637655",
    "durationSeconds": null,
    "at": "2026-12-23T12:38:42Z"
+  },
+  "instant-core-unit": {
+   "suite": "instant-core-unit",
+   "command": "./gradlew :instant-core:test",
+   "environment": "host",
+   "passed": 146,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.instant.AuditTest": {
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.CriteriaTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.EvaluationTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.InstantEngineTest": {
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.apps.AppResolverTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.decision.DecisionTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.deeplink.DeepLinksTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.intent.FastIntentEngineTest": {
+     "passed": 38,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.language.LanguageNormalizerTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.language.NamesTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.memory.MemoryTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.registry.CommandRegistryTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.runtime.PrioritySchedulerTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.utility.QuickUtilitiesTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": "reports/instant/tests/core-unit.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:48Z"
+  },
+  "instant-android-unit": {
+   "suite": "instant-android-unit",
+   "command": "./gradlew :instant:testDebugUnitTest",
+   "environment": "host",
+   "passed": 24,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.instant.android.AndroidActionExecutorTest": {
+     "passed": 21,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.android.AndroidAppCatalogTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": "reports/instant/tests/android-unit.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:50Z"
+  },
+  "instant-dataset": {
+   "suite": "instant-dataset",
+   "command": "python3 -m unittest discover -s tests/instant",
+   "environment": "host",
+   "passed": 60,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/tests/dataset.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:51Z"
+  },
+  "instant-policy": {
+   "suite": "instant-policy",
+   "command": "python3 -m unittest discover -s tests/policy",
+   "environment": "host",
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/tests/policy.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:52Z"
+  },
+  "instant-homologation-tools": {
+   "suite": "instant-homologation-tools",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 34,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/tests/homologation.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:53Z"
+  },
+  "instant-lint": {
+   "suite": "instant-lint",
+   "command": "./gradlew :instant:lintRelease",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/tests/lint.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:54Z"
+  },
+  "instant-supply-chain": {
+   "suite": "instant-supply-chain",
+   "command": "python3 tools/security/supply_chain.py --instant",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/vulnerabilities.json",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:55Z"
+  },
+  "instant-regression-core": {
+   "suite": "instant-regression-core",
+   "command": "./gradlew :core:test --rerun",
+   "environment": "host",
+   "passed": 321,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/tests/core-regression.txt",
+   "commit": "2db26bcf73963c054f78dacb58a49f670f37d5be",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:57Z"
+  },
+  "instant-regression-engine": {
+   "suite": "instant-regression-engine",
+   "command": "./gradlew :engine:testDebugUnitTest --rerun",
+   "environment": "host",
+   "passed": 231,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/tests/engine-regression.txt",
+   "commit": "2db26bcf73963c054f78dacb58a49f670f37d5be",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:58Z"
+  },
+  "instant-regression-neural": {
+   "suite": "instant-regression-neural",
+   "command": "./gradlew :neural-core:test :neural:testDebugUnitTest",
+   "environment": "host",
+   "passed": 181,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/instant/tests/neural-regression.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:42:02Z"
   }
  },
  "runs": [
@@ -9069,6 +9296,175 @@
    "commit": "807f116",
    "durationSeconds": null,
    "at": "2026-12-23T13:34:18Z"
+  },
+  {
+   "suite": "instant-core-unit",
+   "command": "./gradlew :instant-core:test",
+   "environment": "host",
+   "passed": 146,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/instant/tests/core-unit.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:48Z"
+  },
+  {
+   "suite": "instant-android-unit",
+   "command": "./gradlew :instant:testDebugUnitTest",
+   "environment": "host",
+   "passed": 24,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/instant/tests/android-unit.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:50Z"
+  },
+  {
+   "suite": "instant-dataset",
+   "command": "python3 -m unittest discover -s tests/instant",
+   "environment": "host",
+   "passed": 60,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/tests/dataset.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:51Z"
+  },
+  {
+   "suite": "instant-policy",
+   "command": "python3 -m unittest discover -s tests/policy",
+   "environment": "host",
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/tests/policy.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:52Z"
+  },
+  {
+   "suite": "instant-homologation-tools",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 34,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/tests/homologation.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:53Z"
+  },
+  {
+   "suite": "instant-lint",
+   "command": "./gradlew :instant:lintRelease",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/tests/lint.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:54Z"
+  },
+  {
+   "suite": "instant-supply-chain",
+   "command": "python3 tools/security/supply_chain.py --instant",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/vulnerabilities.json",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:55Z"
+  },
+  {
+   "suite": "instant-regression-core",
+   "command": "./gradlew :core:test --rerun",
+   "environment": "host",
+   "passed": 321,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/tests/core-regression.txt",
+   "commit": "2db26bcf73963c054f78dacb58a49f670f37d5be",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:57Z"
+  },
+  {
+   "suite": "instant-regression-engine",
+   "command": "./gradlew :engine:testDebugUnitTest --rerun",
+   "environment": "host",
+   "passed": 231,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/tests/engine-regression.txt",
+   "commit": "2db26bcf73963c054f78dacb58a49f670f37d5be",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:58Z"
+  },
+  {
+   "suite": "neural-core-unit",
+   "command": "./gradlew :neural-core:test",
+   "environment": "host",
+   "passed": 155,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/neural/tests/core-unit-3.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:41:59Z"
+  },
+  {
+   "suite": "neural-android-unit",
+   "command": "./gradlew :neural:testDebugUnitTest",
+   "environment": "host",
+   "passed": 26,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/neural/tests/android-unit-3.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:42:00Z"
+  },
+  {
+   "suite": "neural-lint",
+   "command": "./gradlew :neural:lintRelease",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/tests/lint-3.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:42:01Z"
+  },
+  {
+   "suite": "instant-regression-neural",
+   "command": "./gradlew :neural-core:test :neural:testDebugUnitTest",
+   "environment": "host",
+   "passed": 181,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/instant/tests/neural-regression.txt",
+   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
+   "durationSeconds": null,
+   "at": "2026-12-23T15:42:02Z"
   }
  ],
  "issues": {
@@ -9163,5 +9559,5 @@
   }
  ],
  "note": "Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. O pilar 03 segue na branch claude/pilar-03-instant-response",
- "checksum": "7531ce9733aaa9cb2a61fd81bdb50b9fc722319b7857c77c1cd66466e8fe2663"
+ "checksum": "4779f55651f474bca436e17421cceb1fe59d4754a131f26a0ea37ddaf73cf5b3"
 }
