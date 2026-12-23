@@ -73,8 +73,7 @@ public class AllocationCoordinator internal constructor(
             val now = bytes?.coerceAtLeast(0) ?: 0
             if (bytes == null) pledges.clear()
             if (now > reported) opened(now - reported, models)
-            val time = clock.monotonicNs()
-            pledges.removeAll { time >= it.untilNs }
+            expirePledges()
             reported = now
             openModels = models
             sessions()
@@ -88,7 +87,7 @@ public class AllocationCoordinator internal constructor(
         var left = growth
         for (pledge in pledges.sortedBy { it.owner !in models }) {
             val used = minOf(left, pledge.bytes)
-            pledge.bytes -= used
+            pledge.opened += used
             left -= used
         }
         pledges.removeAll { it.bytes == 0L }
@@ -101,7 +100,7 @@ public class AllocationCoordinator internal constructor(
     }
 
     /**
-     * O que este pedido do hospedeiro acrescenta. O Neural Engine mantém uma sessão por modelo, e o segundo pedido espera por ela:
+     * O que este pedido do hospedeiro acrescenta. O Neural Engine mantém uma sessão por modelo e motor, e o segundo pedido espera por ela:
      * por modelo vale o maior valor, e modelos diferentes somam. Trabalho sem sessão divide uma conta só, porque não há como saber quando termina.
      */
     private fun hostedAdds(request: MemoryRequest): Long =
@@ -109,18 +108,27 @@ public class AllocationCoordinator internal constructor(
         else (request.bytes - (pledges.firstOrNull { it.owner == request.owner }?.bytes ?: 0)).coerceAtLeast(0)
 
     private fun promise(lease: HeldLease) {
-        lease.added = hostedAdds(lease.request)
-        val until = clock.monotonicNs() + PLEDGE_NS
-        val same = pledges.firstOrNull { it.owner == lease.request.owner }
-        if (same != null) { same.bytes += lease.added; same.untilNs = until } else if (lease.added > 0) pledges += Pledge(lease.request.owner, lease.added, until)
+        expirePledges()
+        if (hostedAdds(lease.request) > 0 || pledges.any { it.owner == lease.request.owner }) {
+            val account = pledges.firstOrNull { it.owner == lease.request.owner } ?: Pledge(lease.request.owner).also(pledges::add)
+            account.live[lease] = lease.request.bytes to clock.monotonicNs() + PLEDGE_NS
+            // Só o maior conta; o teto evita acumular pedidos repetidos dentro do prazo.
+            if (account.live.size > MAX_LIVE) account.live.remove(account.live.minByOrNull { it.value.first }!!.key)
+        }
         sessions()
     }
 
+    /** Desfaz só este pedido: outro do mesmo modelo, já admitido, continua contado. */
     private fun withdraw(lease: HeldLease) {
-        pledges.firstOrNull { it.owner == lease.request.owner }?.let { it.bytes = (it.bytes - lease.added).coerceAtLeast(0) }
+        pledges.forEach { it.live.remove(lease) }
         pledges.removeAll { it.bytes == 0L }
-        lease.added = 0
         sessions()
+    }
+
+    private fun expirePledges() {
+        val now = clock.monotonicNs()
+        pledges.forEach { pledge -> pledge.live.values.removeAll { now >= it.second } }
+        pledges.removeAll { it.bytes == 0L }
     }
 
     private fun sessions() {
@@ -254,13 +262,17 @@ public class AllocationCoordinator internal constructor(
         if (lease != null) lease.close() else pump()
     }
 
-    private class Pledge(val owner: String, var bytes: Long, var untilNs: Long)
+    /** Admissões de um modelo cuja sessão ainda não abriu: bytes e prazo de cada pedido. */
+    private class Pledge(val owner: String) {
+        val live = LinkedHashMap<MemoryGrant.Lease, Pair<Long, Long>>()
+        /** Parte que já apareceu nas sessões informadas. */
+        var opened = 0L
+        val bytes: Long get() = ((live.values.maxOfOrNull { it.first } ?: 0) - opened).coerceAtLeast(0)
+    }
 
     private inner class HeldLease(override val request: MemoryRequest, val hosted: Boolean, val free: Boolean) : MemoryGrant.Lease {
         val sinceNs = clock.monotonicNs()
         var committedNs: Long? = null
-        /** Quanto este pedido somou à conta do seu modelo. */
-        var added = 0L
         private var size = request.bytes
         private var open = true
 
@@ -307,6 +319,7 @@ public class AllocationCoordinator internal constructor(
 
         const val MAX_LOCAL = 8
         const val SETTLE_NS = 2_000_000_000L
+        const val MAX_LIVE = 64
         /** Dono dos pedidos do hospedeiro que não abrem sessão no Neural Engine. */
         const val HOST_WORK = "host"
         /** Tempo que uma admissão espera a sessão abrir antes de deixar de contar. */
