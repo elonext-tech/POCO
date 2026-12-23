@@ -12,7 +12,8 @@ work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 for n in $(seq "${4:-3}"); do
   "${adb[@]}" shell am force-stop "$package"
   # Sem o arquivo e o registro do processo anterior, uma execução nunca é contada duas vezes.
-  "${adb[@]}" shell rm -f "$evidence"
+  "${adb[@]}" shell rm -f "$evidence" || {
+    echo "o Android não deixa o adb acessar os arquivos do aplicativo (limite do Android 11). Em emulador, rode 'adb root' antes."; exit 1; }
   "${adb[@]}" shell am start -W -n "$package/com.elonext.poco.sample.Homologation" > /dev/null
   pid=$("${adb[@]}" shell pidof "$package" | tr -d '\r' || true)
   [[ -n $pid ]] || { echo "o aplicativo encerrou ao abrir (execução $n)"; exit 1; }

@@ -33,6 +33,8 @@ O script compila os APKs de teste (chave de debug, sem uso comercial), instala, 
 
 GPU, NPU, tamanho de página e ABI reais ficam em `summary.json` e `full.json`.
 
+No Android 11 o adb não pode ler os arquivos do aplicativo, e o procedimento para com esse aviso em `diagnosis.log`. A partir do 12 o Android libera esse acesso; no X8 Pro isso ainda não foi testado.
+
 ## Registrar
 
 Envie `reports/physical/<codinome>/` para a branch. O script imprime os comandos `req-set` do que passou; o agente verificador confere o resumo antes de rodá-los. Resultado de emulador é recusado pelo script e pelo registro.
