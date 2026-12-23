@@ -12,11 +12,18 @@
      "id": "PE-001.1",
      "title": "Todos os modelos do catálogo são identificados corretamente pelos campos do Build",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+      "catalog/poco/poco-catalog.json"
+     ],
+     "tests": [
+      "core-unit::DeviceDetectorTest",
+      "core-unit::RealCatalogModelTest",
+      "core-unit::RealCatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -25,11 +32,17 @@
      "id": "PE-001.2",
      "title": "Nenhuma identificação é inventada: sem prova suficiente o resultado é desconhecido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt"
+     ],
+     "tests": [
+      "core-unit::DeviceDetectorTest",
+      "core-unit::FactTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -38,11 +51,17 @@
      "id": "PE-001.3",
      "title": "Modelo não cadastrado é tratado sem travamento",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::DeviceDetectorTest",
+      "core-unit::FutureDeviceTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -51,11 +70,18 @@
      "id": "PE-001.4",
      "title": "Funciona integralmente offline",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/AndroidManifest.xml",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+      "catalog/poco/poco-catalog.json"
+     ],
+     "tests": [
+      "core-unit::PocoEngineTest",
+      "policy"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -64,11 +90,17 @@
      "id": "PE-001.5",
      "title": "Nomes comerciais parecidos, variantes regionais e aparelhos rebatizados são distinguidos; ROM modificada é sinalizada sem presumir autenticidade",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+      "catalog/poco/poco-catalog.json"
+     ],
+     "tests": [
+      "core-unit::DeviceDetectorTest",
+      "core-unit::RealCatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -77,11 +109,19 @@
      "id": "PE-001.6",
      "title": "IMEI, número de série, MAC e identificadores pessoais nunca são coletados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+      "engine/src/main/AndroidManifest.xml"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "policy",
+      "core-unit::ProviderContractTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -110,11 +150,19 @@
      "id": "PE-002.2",
      "title": "Informação que não pode ser consultada aparece como desconhecida, nunca com valor falso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::AuditRegressionTest",
+      "core-unit::DeviceDetectorTest",
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -123,11 +171,19 @@
      "id": "PE-002.3",
      "title": "Cada recurso distingue informado pelo fabricante, detectado, testado, indisponível e desconhecido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt"
+     ],
+     "tests": [
+      "core-unit::FactTest",
+      "core-unit::CapabilityRegistryTest",
+      "core-unit::GpuAnalyzerTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -156,11 +212,17 @@
      "id": "PE-003.1",
      "title": "Os SoCs cadastrados são reconhecidos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
+      "catalog/poco/poco-catalog.json"
+     ],
+     "tests": [
+      "core-unit::SocDetectorTest",
+      "core-unit::RealCatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -169,11 +231,17 @@
      "id": "PE-003.2",
      "title": "SoC desconhecido recebe perfil conservador",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::SocDetectorTest",
+      "core-unit::RealCatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -182,11 +250,19 @@
      "id": "PE-003.3",
      "title": "Nenhuma capacidade é declarada apenas pela marca do SoC",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::SocDetectorTest",
+      "core-unit::NeuralProfileTest",
+      "core-unit::AdaptiveConfigurationTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -202,24 +278,45 @@
      "id": "PE-004.1",
      "title": "Zero falhas por instrução inválida nos caminhos otimizados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/cpp/kernels/dispatch.cpp",
+      "engine/src/main/cpp/cpu/cpu_info.cpp",
+      "engine/src/main/cpp/kernels/dot_scalar.cpp",
+      "engine/src/main/cpp/kernels/dot_neon.cpp",
+      "engine/src/main/cpp/kernels/dot_dotprod.cpp",
+      "engine/src/main/cpp/kernels/dot_i8mm.cpp"
+     ],
+     "tests": [
+      "native-arm"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Execução em QEMU, não em ARM físico."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "PE-004.2",
      "title": "Fallback genérico funciona quando a instrução não existe",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/cpp/kernels/dispatch.cpp",
+      "engine/src/main/cpp/kernels/dot_scalar.cpp",
+      "engine/src/main/cpp/kernels/dot_neon.cpp",
+      "engine/src/main/cpp/kernels/dot_dotprod.cpp",
+      "engine/src/main/cpp/kernels/dot_i8mm.cpp",
+      "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+     ],
+     "tests": [
+      "native-arm",
+      "core-unit::RuntimeExecutorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -228,11 +325,17 @@
      "id": "PE-004.3",
      "title": "Recursos detectados são consistentes com o que o sistema informa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/cpp/cpu/cpu_info.cpp",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
+     ],
+     "tests": [
+      "native-arm",
+      "core-unit::CpuAnalyzerTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -241,13 +344,20 @@
      "id": "PE-004.4",
      "title": "Testes executados em arquitetura ARM, com o ambiente usado declarado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/cpp/cpu/cpu_info.cpp",
+      "engine/src/main/cpp/kernels/dispatch.cpp"
+     ],
+     "tests": [
+      "native-arm"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Execução em QEMU, não em ARM físico."
+     ],
      "needsPhysicalDevice": false
     }
    ]
@@ -287,11 +397,18 @@
      "id": "PE-005.3",
      "title": "Anunciado, disponível, inicialização OK, teste OK e falha de driver são estados distintos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt"
+     ],
+     "tests": [
+      "core-unit::GpuAnalyzerTest",
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -307,11 +424,16 @@
      "id": "PE-006.1",
      "title": "Classificação em disponível, indisponível, desconhecido e verificado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
+     ],
+     "tests": [
+      "core-unit::NeuralProfileTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -320,11 +442,18 @@
      "id": "PE-006.2",
      "title": "Nenhum falso positivo: sem prova de execução não há estado verificado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/nativelayer/NativeProviders.kt",
+      "engine/src/main/cpp/probe/neural_probe.cpp"
+     ],
+     "tests": [
+      "core-unit::NeuralProfileTest",
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -333,11 +462,17 @@
      "id": "PE-006.3",
      "title": "Hardware presente, interface acessível e execução comprovada são três fatos separados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/cpp/probe/neural_probe.cpp",
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt"
+     ],
+     "tests": [
+      "core-unit::NeuralProfileTest",
+      "native-arm"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -353,11 +488,17 @@
      "id": "PE-007.1",
      "title": "Perfis corretos para aparelhos de entrada, intermediários e avançados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::MemoryAnalyzerTest",
+      "core-unit::AdaptiveConfigurationTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -366,11 +507,19 @@
      "id": "PE-007.2",
      "title": "Situação de pouca memória é detectada e muda o perfil",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "core-unit::MemoryAnalyzerTest",
+      "core-unit::AdaptiveConfigurationTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -379,11 +528,17 @@
      "id": "PE-007.3",
      "title": "RAM virtual não é contada como RAM física",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+     ],
+     "tests": [
+      "core-unit::MemoryAnalyzerTest",
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -399,11 +554,17 @@
      "id": "PE-008.1",
      "title": "Espaço insuficiente é detectado antes da escrita",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+     ],
+     "tests": [
+      "core-unit::StorageAnalyzerTest",
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -412,11 +573,15 @@
      "id": "PE-008.2",
      "title": "Falhas de escrita são evitadas ou tratadas sem deixar arquivo parcial",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/Persistence.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -425,11 +590,15 @@
      "id": "PE-008.3",
      "title": "Nenhuma permissão de armazenamento desnecessária é declarada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/AndroidManifest.xml"
+     ],
+     "tests": [
+      "policy"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -471,13 +640,21 @@
      "id": "PE-009.3",
      "title": "minSdk definido por levantamento real dos aparelhos POCO, com a fonte registrada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "gradle/libs.versions.toml",
+      "catalog/poco/poco-catalog.json"
+     ],
+     "tests": [
+      "catalog",
+      "core-unit::AndroidAnalyzerTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "API de lançamento do POCO C31 desconhecida."
+     ],
      "needsPhysicalDevice": false
     }
    ]
@@ -491,24 +668,34 @@
      "id": "PE-010.1",
      "title": "Compatibilidade comprovada em aparelho HyperOS físico disponível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+     ],
+     "tests": [
+      "core-unit::HyperOsAdapterTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Exige aparelho HyperOS físico. Procedimento pronto: tools/homologation/physical.py."
+     ],
      "needsPhysicalDevice": true
     },
     {
      "id": "PE-010.2",
      "title": "Limitações do HyperOS documentadas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+     ],
+     "tests": [
+      "core-unit::HyperOsAdapterTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -517,11 +704,15 @@
      "id": "PE-010.3",
      "title": "Resultado UNKNOWN quando a versão não pode ser detectada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+     ],
+     "tests": [
+      "core-unit::HyperOsAdapterTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -537,11 +728,15 @@
      "id": "PE-011.1",
      "title": "Versões conhecidas da MIUI são identificadas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+     ],
+     "tests": [
+      "core-unit::MiuiAdapterTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -550,11 +745,16 @@
      "id": "PE-011.2",
      "title": "Comportamento seguro quando a versão da MIUI não é identificável",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+     ],
+     "tests": [
+      "core-unit::MiuiAdapterTest",
+      "core-unit::GenericFallbackTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -563,11 +763,17 @@
      "id": "PE-011.3",
      "title": "MIUI e HyperOS implementam a interface comum OemAdapter",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+     ],
+     "tests": [
+      "core-unit::MiuiAdapterTest",
+      "core-unit::HyperOsAdapterTest",
+      "core-unit::GenericFallbackTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -583,11 +789,18 @@
      "id": "PE-012.1",
      "title": "Nenhuma biblioteca nativa incompatível com as ABIs declaradas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/build.gradle.kts",
+      "tools/native/check_elf.py",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
+     ],
+     "tests": [
+      "elf",
+      "core-unit::AbiAnalyzerTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -609,11 +822,16 @@
      "id": "PE-012.3",
      "title": "Impacto de tamanho medido para cada ABI",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/build.gradle.kts",
+      "tools/native/check_elf.py"
+     ],
+     "tests": [
+      "elf"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -629,11 +847,17 @@
      "id": "PE-013.1",
      "title": "Todos os componentes consultam o registro, sem detecção duplicada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -642,11 +866,17 @@
      "id": "PE-013.2",
      "title": "Atualização atômica sob concorrência",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::CapabilityRegistryTest",
+      "core-unit::PocoEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -655,11 +885,17 @@
      "id": "PE-013.3",
      "title": "Snapshots entregues aos consumidores são imutáveis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt"
+     ],
+     "tests": [
+      "core-unit::AuditRegressionTest",
+      "core-unit::CapabilityRegistryTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -668,11 +904,17 @@
      "id": "PE-013.4",
      "title": "Esquema do registro é versionado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/SchemaMigrations.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt"
+     ],
+     "tests": [
+      "core-unit::SchemaMigrationsTest",
+      "core-unit::CapabilityRegistryTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -688,11 +930,18 @@
      "id": "PE-014.1",
      "title": "Cobertura integral dos modelos POCO encontrados nas fontes adotadas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "catalog/poco/poco-catalog.json",
+      "catalog/poco/coverage.json",
+      "tools/catalog/build_catalog.py"
+     ],
+     "tests": [
+      "catalog",
+      "core-unit::RealCatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -701,11 +950,16 @@
      "id": "PE-014.2",
      "title": "Divergências entre fontes registradas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "catalog/poco/discrepancies.json",
+      "tools/catalog/build_catalog.py"
+     ],
+     "tests": [
+      "catalog"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -714,11 +968,17 @@
      "id": "PE-014.3",
      "title": "Nenhum modelo fictício: toda entrada tem fonte rastreável",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "catalog/poco/poco-catalog.json",
+      "tools/catalog/build_catalog.py"
+     ],
+     "tests": [
+      "catalog",
+      "core-unit::RealCatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -727,11 +987,18 @@
      "id": "PE-014.4",
      "title": "A base pode ser atualizada de forma independente do código",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/Persistence.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::SignedCatalogUpdateTest",
+      "core-unit::PocoEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -760,24 +1027,38 @@
      "id": "PE-015.2",
      "title": "Medições reais obtidas em aparelho POCO físico",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
+      "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+      "tools/homologation/physical.py"
+     ],
+     "tests": [
+      "core-unit::BoundedBenchmarkTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Exige medição em POCO físico. Procedimento pronto: tools/homologation/physical.py."
+     ],
      "needsPhysicalDevice": true
     },
     {
      "id": "PE-015.3",
      "title": "Medição em desktop ou emulador é rotulada e nunca apresentada como desempenho em POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
+     ],
+     "tests": [
+      "core-unit::BoundedBenchmarkTest",
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -793,11 +1074,15 @@
      "id": "PE-016.1",
      "title": "Configuração consistente em todos os cenários testados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::AdaptiveConfigurationTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -806,11 +1091,16 @@
      "id": "PE-016.2",
      "title": "Aparelhos desconhecidos e de entrada recebem configuração segura",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::AdaptiveConfigurationTest",
+      "core-unit::FutureDeviceTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -819,11 +1109,15 @@
      "id": "PE-016.3",
      "title": "Histerese impede oscilação entre configurações",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::AdaptiveConfigurationTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -832,11 +1126,15 @@
      "id": "PE-016.4",
      "title": "Cada decisão informa o motivo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::AdaptiveConfigurationTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -852,11 +1150,15 @@
      "id": "PE-017.1",
      "title": "Nenhuma política permite execução ilimitada de threads, memória ou tempo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt"
+     ],
+     "tests": [
+      "core-unit::ResourcePolicyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -865,11 +1167,17 @@
      "id": "PE-017.2",
      "title": "Nenhuma política permite execução incompatível com as capacidades do aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+     ],
+     "tests": [
+      "core-unit::ResourcePolicyTest",
+      "core-unit::RuntimeSelectorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -878,11 +1186,16 @@
      "id": "PE-017.3",
      "title": "Combinações extremas de entrada continuam dentro dos limites",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt"
+     ],
+     "tests": [
+      "core-unit::ResourcePolicyTest",
+      "core-unit::SystemStateTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -898,11 +1211,15 @@
      "id": "PE-018.1",
      "title": "Mesma entrada produz sempre a mesma escolha",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+     ],
+     "tests": [
+      "core-unit::RuntimeSelectorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -911,11 +1228,15 @@
      "id": "PE-018.2",
      "title": "Somente backend compatível é escolhido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+     ],
+     "tests": [
+      "core-unit::RuntimeSelectorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -924,11 +1245,16 @@
      "id": "PE-018.3",
      "title": "Falha do backend leva ao fallback correto",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt"
+     ],
+     "tests": [
+      "core-unit::RuntimeExecutorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -944,11 +1270,17 @@
      "id": "PE-019.1",
      "title": "Testes de injeção de falhas passam sem travamento",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::PocoEngineTest",
+      "core-unit::SafeFallbackTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -957,11 +1289,18 @@
      "id": "PE-019.2",
      "title": "Nenhum estado inconsistente permanece depois da falha",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+     ],
+     "tests": [
+      "core-unit::PocoEngineTest",
+      "core-unit::AuditRegressionTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -970,11 +1309,18 @@
      "id": "PE-019.3",
      "title": "A cadeia de fallback sempre termina em uma opção segura",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+     ],
+     "tests": [
+      "core-unit::AuditRegressionTest",
+      "core-unit::SafeFallbackTest",
+      "core-unit::RuntimeExecutorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1003,13 +1349,20 @@
      "id": "PE-020.2",
      "title": "Sobrecarga mínima de CPU e bateria medida em aparelho físico",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt",
+      "tools/homologation/physical.py"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Exige medição de CPU e bateria em aparelho físico. Procedimento pronto: tools/homologation/physical.py."
+     ],
      "needsPhysicalDevice": true
     },
     {
@@ -1049,11 +1402,17 @@
      "id": "PE-021.2",
      "title": "Comportamento seguro quando o usuário nega uma permissão",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "core-unit::PermissionTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1062,11 +1421,16 @@
      "id": "PE-021.3",
      "title": "Estado das permissões informado sem abrir solicitação ao usuário",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1082,11 +1446,17 @@
      "id": "PE-022.1",
      "title": "Cada provedor pode ser substituído sem mudar os consumidores",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
+     ],
+     "tests": [
+      "core-unit::ProviderContractTest",
+      "core-unit::PocoEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1095,11 +1465,17 @@
      "id": "PE-022.2",
      "title": "Cada provedor é testável de forma isolada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "core-unit::PocoEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1108,11 +1484,17 @@
      "id": "PE-022.3",
      "title": "Cada provedor pode ser integrado de forma independente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+      "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
+     ],
+     "tests": [
+      "core-unit::ProviderContractTest",
+      "core-unit::PocoEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1128,11 +1510,17 @@
      "id": "PE-023.1",
      "title": "Toda falha prevista tem código de diagnóstico identificável",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt"
+     ],
+     "tests": [
+      "core-unit::AuditRegressionTest",
+      "core-unit::DiagnosticEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1141,11 +1529,16 @@
      "id": "PE-023.2",
      "title": "Cada diagnóstico indica uma ação",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt"
+     ],
+     "tests": [
+      "core-unit::DiagnosticEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1154,13 +1547,21 @@
      "id": "PE-023.3",
      "title": "O diagnóstico não expõe dados pessoais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt"
+     ],
+     "tests": [
+      "core-unit::DiagnosticEngineTest",
+      "core-unit::PocoEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Caminhos de cartão SD (/storage/XXXX-XXXX/) não são mascarados."
+     ],
      "needsPhysicalDevice": false
     }
    ]
@@ -1174,11 +1575,16 @@
      "id": "PE-024.1",
      "title": "Modelo não cadastrado segue fluxo seguro",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+     ],
+     "tests": [
+      "core-unit::FutureDeviceTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1187,11 +1593,17 @@
      "id": "PE-024.2",
      "title": "Modelo não cadastrado nunca é marcado como homologado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+      "catalog/poco/poco-catalog.json"
+     ],
+     "tests": [
+      "core-unit::FutureDeviceTest",
+      "core-unit::RealCatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1200,11 +1612,15 @@
      "id": "PE-024.3",
      "title": "Atualização do catálogo só é aceita com assinatura válida",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt"
+     ],
+     "tests": [
+      "core-unit::SignedCatalogUpdateTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1213,11 +1629,17 @@
      "id": "PE-024.4",
      "title": "Atualização do catálogo não executa código",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/catalog/Catalog.kt"
+     ],
+     "tests": [
+      "core-unit::SignedCatalogUpdateTest",
+      "core-unit::CatalogTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1233,24 +1655,35 @@
      "id": "PE-025.1",
      "title": "Todos os requisitos obrigatórios têm evidência rastreável",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "orchestration/rules.py",
+      "orchestration/gate.py"
+     ],
+     "tests": [
+      "orchestration"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Só se cumpre quando os 6 critérios físicos tiverem evidência."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "PE-025.2",
      "title": "Inconsistências entre componentes são detectadas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/validation/ValidationEngine.kt"
+     ],
+     "tests": [
+      "core-unit::ValidationEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1259,11 +1692,18 @@
      "id": "PE-025.3",
      "title": "A validação falha quando falta evidência",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "orchestration/rules.py",
+      "orchestration/gate.py",
+      "core/src/main/kotlin/com/elonext/poco/core/validation/ValidationEngine.kt"
+     ],
+     "tests": [
+      "orchestration",
+      "core-unit::ValidationEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "5574f4d",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1276,37 +1716,57 @@
    "id": "PG-001",
    "title": "Perfil básico concluído em até 1 s em aparelho POCO físico",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "BLOCKED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "5574f4d",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "Exige tempo medido em POCO físico. Procedimento pronto: tools/homologation/physical.py."
+   ],
    "needsPhysicalDevice": true
   },
   {
    "id": "PG-002",
    "title": "Consulta em cache com P95 de até 50 ms em aparelho POCO físico",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "BLOCKED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "5574f4d",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "Exige P95 medido em POCO físico. Procedimento pronto: tools/homologation/physical.py."
+   ],
    "needsPhysicalDevice": true
   },
   {
    "id": "PG-003",
    "title": "SBOM gerado e conferido",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "supply-chain"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "5574f4d",
    "evidence": [],
    "limitations": [],
    "needsPhysicalDevice": false
@@ -1315,11 +1775,15 @@
    "id": "PG-004",
    "title": "Licenças das dependências conferidas",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "supply-chain"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "5574f4d",
    "evidence": [],
    "limitations": [],
    "needsPhysicalDevice": false
@@ -1328,24 +1792,34 @@
    "id": "PG-005",
    "title": "Verificação de vulnerabilidades das dependências executada",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "supply-chain"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "5574f4d",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "cpu_features fica fora da base Maven consultada; 8 avisos em ferramentas de desenvolvimento, nenhum no que é distribuído."
+   ],
    "needsPhysicalDevice": false
   },
   {
    "id": "PG-006",
    "title": "Build reproduzível: duas compilações limpas geram o mesmo artefato",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "scripts/reproducible.sh"
+   ],
+   "tests": [
+    "reproducible-build"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "5574f4d",
    "evidence": [],
    "limitations": [],
    "needsPhysicalDevice": false
@@ -1382,13 +1856,20 @@
    "id": "PG-009",
    "title": "Homologação física no POCO X8 Pro",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "BLOCKED",
+   "implementation": [
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "homologation"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "5574f4d",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "Exige o POCO X8 Pro. Procedimento pronto: tools/homologation/physical.py."
+   ],
    "needsPhysicalDevice": true
   }
  ]
