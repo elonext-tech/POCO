@@ -14,7 +14,7 @@ import com.elonext.poco.instant.deeplink.DeepLinks
 /** Transforma a definição do catálogo em ação. Só dados: um comando novo que use um executor existente não exige código. */
 internal object ActionPlanner {
     /** null quando o catálogo pede algo que nenhum executor atende. */
-    fun plan(command: CommandDefinition, parameters: Map<String, Parameter>, app: InstalledApp?): Action? {
+    fun plan(command: CommandDefinition, parameters: Map<String, Parameter>, app: InstalledApp?, messenger: String? = null): Action? {
         val arguments = command.arguments
         return when (command.executor) {
             ExecutorKind.APP -> app?.let(Action::OpenApp)
@@ -25,12 +25,10 @@ internal object ActionPlanner {
             ExecutorKind.TIMER -> (parameters["duration"] as? Parameter.Duration)?.let { Action.Timer(it.seconds) }
             ExecutorKind.ALARM -> (parameters["time"] as? Parameter.Clock)?.let { Action.Alarm(it.hour, it.minute) }
             ExecutorKind.DIAL -> Action.Dial(text(parameters["number"])?.filter { it.isDigit() || it == '+' }?.ifEmpty { null })
-            ExecutorKind.LINK -> DeepLinks.build(arguments["target"].orEmpty(), raw(parameters["query"]).orEmpty())?.let(Action::OpenLink)
+            // Mensagem só pelo executor próprio, que sempre pede confirmação.
+            ExecutorKind.LINK -> DeepLinks.build(arguments["target"].orEmpty().takeUnless { it.endsWith("_message") }.orEmpty(), raw(parameters["query"]).orEmpty())?.let(Action::OpenLink)
             // Só abre a tela de composição: quem escolhe o contato e envia é o usuário.
-            ExecutorKind.MESSAGE -> {
-                val target = if (text(parameters["app"]).orEmpty().contains("sms")) "sms_message" else "whatsapp_message"
-                DeepLinks.build(target, raw(parameters["body"]).orEmpty())?.let(Action::OpenLink)
-            }
+            ExecutorKind.MESSAGE -> messenger?.let { DeepLinks.build(it, raw(parameters["body"]).orEmpty()) }?.let(Action::OpenLink)
             ExecutorKind.UTILITY, ExecutorKind.CONTROL, ExecutorKind.NONE -> null
         }
     }

@@ -29,6 +29,7 @@ public enum class Handler { NONE, INSTANT, NEURAL_ENGINE, KNOWLEDGE_CENTRAL }
 public enum class InstantErrorCode(public val code: String, public val component: String) {
     ENGINE_CLOSED("IR-COR-001", "IR-001"),
     CATALOG_INVALID("IR-COR-002", "IR-006"),
+    INTERNAL("IR-COR-003", "IR-001"),
     NOT_UNDERSTOOD("IR-INT-001", "IR-002"),
     LOW_CONFIDENCE("IR-INT-002", "IR-016"),
     AMBIGUOUS("IR-INT-003", "IR-016"),

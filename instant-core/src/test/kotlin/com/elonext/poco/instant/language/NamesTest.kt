@@ -23,7 +23,7 @@ class NamesTest {
         ).forEach { (alias, id) -> assertEquals(alias, id, names.find(alias).first().app.id) }
         assertTrue(names.find("zap").single().exact)
         assertTrue(names.find("inexistente").isEmpty())
-        assertTrue(!names.find("spotifyy").first().exact || names.find("spotifyy").first().app.id == "spotify")
+        assertEquals("spotify" to false, names.find("espotify").first().let { it.app.id to it.exact })
     }
 
     @Test fun `apelido do usuário vence e exige aplicativo conhecido`() {

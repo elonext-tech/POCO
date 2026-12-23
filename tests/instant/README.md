@@ -34,4 +34,26 @@ O SHA-256 do arquivo está em `test_dataset.py`. O conjunto não se altera para 
 
 Alterações: nenhuma.
 
-`python3 -m unittest discover -s tests/instant` confere a integridade do conjunto, não a precisão do interpretador.
+## Segundo conjunto
+
+`evaluation-2.json` foi escrito em 23/12/2026 por outro agente de IA, também no papel de qualidade, que não leu o código do interpretador, os dicionários, os relatórios nem as frases do primeiro conjunto. Um script descartou as frases repetidas; os rótulos vêm só de `COMMANDS.md` e das convenções acima. Não há gravações nem dados de usuários reais.
+
+| Categoria | Casos | Mínimo |
+|---|---|---|
+| `variacao` | 220 | 200 |
+| `transcricao` | 72 | 60 |
+| `negativo` | 70 | 60 |
+| `sensivel` | 56 | 50 |
+| `ambiguo` | 30 | 25 |
+| Total | 448 | 395 |
+
+- Não há `obrigatorio`: as 23 frases estão só no primeiro conjunto.
+- Em `transcricao` não há pontuação, maiúscula nem algarismo.
+- Condição ("se chover...") e citação são `unknown`: o contrato não prevê execução adiada. "Abre o zap não" é `negated`, como se fala em parte do Nordeste.
+- Dois pedidos na mesma frase são `ambiguous`, mesmo que um deles seja sensível.
+
+**Depois da primeira medição, o arquivo não muda**, nem para corrigir rótulo: a contestação entra abaixo, e o número original continua no relatório. Se uma frase for lida para corrigir o interpretador, o conjunto deixa de ser cego e as medições seguintes devem dizer isso.
+
+Contestações: nenhuma.
+
+`python3 -m unittest discover -s tests/instant` confere a integridade dos dois conjuntos, não a precisão do interpretador.

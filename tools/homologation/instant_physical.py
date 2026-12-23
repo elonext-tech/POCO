@@ -148,7 +148,7 @@ def main():
                "top": top_package(adb.shell("dumpsys activity activities", check=False)), **result}
         row["failure"] = judge(row)
         rows.append(row)
-        print(f"  {'FALHA' if row['failure'] else 'ok   '} {text}: {row['state']}{' ' + row['error'] if row['error'] else ''}{' | ' + row['failure'] if row['failure'] else ''}")
+        print(f"  {'FALHA' if row['failure'] else 'ok   '} {text}: {row['state']}{' ' + row['error'] if row['error'] else ''}{' | ' + row['failure'] if row['failure'] else ''}", flush=True)
 
     plugged = powered(adb.shell("dumpsys battery", check=False))
     if not plugged:
@@ -158,7 +158,7 @@ def main():
     benchmark = found.get("benchmark")
     uid = app_uid(adb.shell(f"dumpsys package {PACKAGE}", check=False))
     energy = None if plugged or emulator else power_mah(adb.shell("dumpsys batterystats", check=False), uid)
-    if git("rev-parse", "HEAD") != commit or (not emulator and git("status", "--porcelain", "--", *SOURCES)):
+    if not emulator and (git("rev-parse", "HEAD") != commit or git("status", "--porcelain", "--", *SOURCES)):
         raise SystemExit("Medição descartada: o código mudou durante a medição")
     device = identify(adb.prop("ro.product.model"), adb.prop("ro.product.device"), json.loads(CATALOG.read_text("utf-8")))
     run = {"commit": commit, "apkSha256": package_sha, "sdk": int(adb.prop("ro.build.version.sdk")), "device": device, "rehearsal": emulator, "commands": rows,

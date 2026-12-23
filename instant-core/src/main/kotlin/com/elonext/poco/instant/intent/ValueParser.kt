@@ -101,8 +101,8 @@ internal object ValueParser {
                 hour = whole(at) ?: return invalid(at)
                 at++
                 if (word(at) == "minutos") { if (word(at + 1) == "para") at++ else return null }
-                // "15 para as 8"
-                if (word(at) == "para" && (word(at + 1) == "as" || word(at + 1) == "a" || word(at + 1) == "o") && hour in 1..59) {
+                // "15 para as 8", "10 pras 8"
+                if (word(at) == "para" && hour in 1..59 && at + 1 < end) {
                     val target = clock(tokens, at + 1 + (if (word(at + 1) == "o") 1 else 0), end) ?: return null
                     val time = target.value as? Parameter.Clock ?: return target
                     val minutes = (time.hour * 60 + time.minute - hour + 1440) % 1440

@@ -14,7 +14,10 @@ public data class CommandPack(
 @Serializable
 public data class CommandDefinition(
     val id: String,
-    /** `<classe>` usa sinônimos, `[opcional]` pode faltar e `{nome}` captura um parâmetro. Texto já normalizado. */
+    /**
+     * Texto já normalizado. `<classe>` usa sinônimos, `[opcional]` pode faltar, `{nome}` captura um parâmetro, `{nome!}` só aceita
+     * nome conhecido, `{nome=100}` fixa o valor e `*`, permitido só em comando protegido, aceita qualquer resto.
+     */
     val phrases: List<String>,
     val parameters: List<ParameterSpec> = emptyList(),
     /** Permissões do Android que o executor usa; vazio quando nenhuma é necessária. */

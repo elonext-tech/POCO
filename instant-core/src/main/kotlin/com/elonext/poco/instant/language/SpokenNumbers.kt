@@ -7,7 +7,7 @@ internal object SpokenNumbers {
     private val TEENS = values("dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove", first = 10) +
         mapOf("catorze" to 14L, "dezasseis" to 16L, "dezassete" to 17L, "dezanove" to 19L)
     private val TENS = mapOf(
-        "vinte" to 20L, "trinta" to 30L, "quarenta" to 40L, "cinquenta" to 50L, "cincoenta" to 50L, "sessenta" to 60L, "setenta" to 70L, "oitenta" to 80L, "noventa" to 90L,
+        "vinte" to 20L, "trinta" to 30L, "quarenta" to 40L, "cinquenta" to 50L, "cincoenta" to 50L, "cincuenta" to 50L, "sessenta" to 60L, "setenta" to 70L, "oitenta" to 80L, "noventa" to 90L,
     )
     private val HUNDREDS = HashMap<String, Long>().apply {
         put("cem", 100); put("cento", 100)
@@ -23,7 +23,11 @@ internal object SpokenNumbers {
         "dividido", "mil", "milhao", "quilo", "quilometro", "km", "kg", "metro", "centimetro", "milimetro", "litro", "mililitro", "grama", "tonelada", "milha",
         "polegada", "pe", "libra", "onca", "giga", "mega", "tera", "gigabyte", "megabyte", "terabyte", "kilobyte", "hectare", "virgula", "tracinho", "risquinho",
     )
+    private val PERIODS = setOf("manha", "tarde", "noite", "madrugada")
     private val BEFORE = setOf("vezes", "mais", "menos", "por", "x", "+", "-", "*", "/", "as", "numero", "volume")
+
+    /** Palavras que a transcrição costuma trocar por outra de mesmo som. */
+    val spoken: Set<String> get() = WORDS.keys
 
     private fun values(vararg names: String, first: Long = 0) = names.mapIndexed { i, name -> name to first + i }.toMap()
 
@@ -47,6 +51,11 @@ internal object SpokenNumbers {
                 i++
                 continue
             }
+            if (token.text == "por" && next == "cento") {
+                out += Token("%", token.start, source[i + 1].end)
+                i += 2
+                continue
+            }
             val end = if (accepts(source, i, out)) read(source, i, token, out) else -1
             if (end < 0) { out += token; i++ } else i = end
         }
@@ -59,6 +68,9 @@ internal object SpokenNumbers {
         if (text != "um" && text != "uma") return text in WORDS || (isNumber(text) && source.getOrNull(i + 1)?.text in SCALES)
         val next = source.getOrNull(i + 1)?.text
         val previous = out.lastOrNull()?.text
+        val after = source.getOrNull(i + 2)?.text
+        // "uma da tarde", "uma e meia", "uma e quinze"
+        if (text == "uma" && ((next == "da" && after in PERIODS) || (next == "e" && (after == "meia" || after in TEENS || after in TENS)))) return true
         return (next != null && (next in COUNTED || next in WORDS)) || (previous != null && (isNumber(previous) || (next == null && previous in BEFORE)))
     }
 
@@ -124,7 +136,6 @@ internal object SpokenNumbers {
                 else if (plain && at(0) == "e" && at(1) == "meio") { text = "$text,5"; used += 2 }
                 when {
                     at(0) == "%" || at(0) == "porcento" -> { text += "%"; used++ }
-                    at(0) == "por" && at(1) == "cento" -> { text += "%"; used += 2 }
                 }
             }
             out += if (used == 1) token else Token(text, token.start, tokens[i + used - 1].end, token.breakBefore)

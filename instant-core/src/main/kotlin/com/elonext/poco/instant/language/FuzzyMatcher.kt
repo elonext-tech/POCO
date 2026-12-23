@@ -14,9 +14,9 @@ public object FuzzyMatcher : Similarity {
     internal fun ofKeys(a: String, b: String, shortest: Int): Float {
         if (a.isEmpty() || b.isEmpty() || a.length > MAX_LENGTH || b.length > MAX_LENGTH) return 0f
         if (a == b) return SAME_SOUND
-        if (shortest <= SHORT || hasDigit(a) || hasDigit(b)) return 0f
         val longest = maxOf(a.length, b.length)
         val limit = maxOf(1, longest / 3)
+        if (shortest <= SHORT || kotlin.math.abs(a.length - b.length) > limit || hasDigit(a) || hasDigit(b)) return 0f
         val distance = distance(a, b, limit)
         return if (distance > limit) 0f else SAME_SOUND * (1f - distance.toFloat() / longest)
     }
@@ -61,6 +61,8 @@ public object FuzzyMatcher : Similarity {
                     'h' -> { used = 2; 'x' }
                     'e', 'i', 'y' -> 's'
                     'k' -> { used = 2; 'k' }
+                    // O "ç" chega aqui sem cedilha: "configuracoes".
+                    'a', 'o' -> if (word.startsWith("ao", i + 1) || word.startsWith("oes", i + 1)) 's' else 'k'
                     else -> 'k'
                 }
                 's' -> if (next == 'h') { used = 2; 'x' } else c
@@ -80,6 +82,11 @@ public object FuzzyMatcher : Similarity {
         if (out.length > 2) when (out.last()) {
             'e' -> out.setCharAt(out.length - 1, 'i')
             'o' -> out.setCharAt(out.length - 1, 'u')
+            's' -> if (out.length > 3) when (out[out.length - 2]) {
+                'e' -> out.setCharAt(out.length - 2, 'i')
+                'o' -> out.setCharAt(out.length - 2, 'u')
+                else -> Unit
+            }
             else -> Unit
         }
         return out.toString()

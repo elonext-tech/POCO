@@ -2,7 +2,6 @@ package com.elonext.poco.instant.intent
 
 import com.elonext.poco.instant.contracts.CommandDefinition
 import com.elonext.poco.instant.contracts.ParameterSpec
-import com.elonext.poco.instant.contracts.RiskLevel
 import com.elonext.poco.instant.contracts.Similarity
 import com.elonext.poco.instant.language.FuzzyMatcher
 import com.elonext.poco.instant.registry.CommandRegistry
@@ -25,8 +24,6 @@ internal class PhraseGraph(private val registry: CommandRegistry, private val si
     private class Word(val text: String, val sound: String)
 
     val root = Node()
-    private val simple = HashSet<String>()
-    private val guarded = HashSet<String>()
     private val vocabulary: List<Word>
     private val known: Set<String>
 
@@ -34,14 +31,20 @@ internal class PhraseGraph(private val registry: CommandRegistry, private val si
         registry.commands.forEach { command ->
             command.phrases.forEach { add(root, command, Phrase.parse(command.id, it), 0) }
         }
-        known = simple + guarded
+        known = registry.vocabulary()
         vocabulary = known.filter { it.length > 3 }.map { Word(it, FuzzyMatcher.phonetic(it)) }
     }
 
     /** Palavra que só aparece em comando protegido: a presença dela veta qualquer aproximação. */
-    fun isGuarded(word: String): Boolean = word in guarded && word !in simple
+    fun isGuarded(word: String): Boolean = word in registry.protectedWords
 
     fun knows(word: String): Boolean = word in known
+
+    /** Formas verbais do catálogo: as classes com nome no infinitivo. */
+    private val verbs: Set<String> = registry.words.filterKeys { it.endsWith("ar") || it.endsWith("er") || it.endsWith("ir") }.values
+        .flatMapTo(HashSet()) { words -> words.map { it.substringBefore(' ') } }
+
+    fun isVerb(word: String): Boolean = word in verbs
 
     fun starts(word: String): Boolean = root.words?.containsKey(word) == true
 
@@ -67,10 +70,9 @@ internal class PhraseGraph(private val registry: CommandRegistry, private val si
         val part = parts[at]
         if (part.optional) add(node, command, parts, at + 1)
         when (part) {
-            is Part.Literal -> add(child(node, Part.Literal(part.word, false)) { learn(command, part.word); listOf(part.word) }, command, parts, at + 1)
+            is Part.Literal -> add(child(node, Part.Literal(part.word, false)) { listOf(part.word) }, command, parts, at + 1)
             is Part.Words -> {
                 val words = registry.words.getValue(part.name)
-                words.forEach { learn(command, it) }
                 add(child(node, Part.Words(part.name, false)) { words }, command, parts, at + 1)
             }
             is Part.Value -> {
@@ -83,11 +85,6 @@ internal class PhraseGraph(private val registry: CommandRegistry, private val si
             }
             is Part.Rest -> add(node.rest ?: Node().also { node.rest = it }, command, parts, at + 1)
         }
-    }
-
-    private fun learn(command: CommandDefinition, words: String) {
-        val target = if (command.risk == RiskLevel.SIMPLE) simple else guarded
-        words.split(' ').forEach { target += it }
     }
 
     private inline fun child(node: Node, key: Part, words: () -> List<String>): Node {

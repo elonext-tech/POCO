@@ -37,7 +37,9 @@ public class AppResolver(
 
         val exact = matches.filter { it.exact }.map { it.app }
         if (exact.isNotEmpty()) {
-            return known(exact, entries, spoken) { if (plain(it.name) in spoken) MatchKind.EXACT else MatchKind.ALIAS }
+            // "Free Fire" é o nome completo de um deles; só a sigla, comum aos dois, precisa de escolha.
+            val named = exact.filter { plain(it.name) in spoken && it.packages.any { name -> entries.any { e -> e.app.packageName == name && e.app.enabled } } }
+            return known(named.ifEmpty { exact }, entries, spoken) { if (plain(it.name) in spoken) MatchKind.EXACT else MatchKind.ALIAS }
         }
 
         val sameLabel = entries.filter { it.label in spoken }

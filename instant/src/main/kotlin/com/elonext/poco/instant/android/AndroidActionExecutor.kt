@@ -27,7 +27,7 @@ public class AndroidActionExecutor(context: Context, notificationListener: Compo
     private val device = DeviceActions(application, screens)
     private val audio = AudioControl(application)
     private val media = MediaControl(application, notificationListener)
-    private val links = LinkOpener(screens)
+    private val links = LinkOpener(application, screens)
 
     override fun unavailable(action: Action): ActionResult? = when (action) {
         is Action.OpenApp -> if (!action.app.enabled) refuse(ActionReason.APP_DISABLED) else screens.restricted()

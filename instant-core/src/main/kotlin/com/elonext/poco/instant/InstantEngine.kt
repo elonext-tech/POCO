@@ -55,6 +55,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.EnumMap
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicInteger
 
 public object InstantInfo { public const val VERSION: String = "0.1.0-dev" }
 
@@ -99,6 +100,11 @@ public class InstantEngine(
         private val stages = EnumMap<Stage, Long>(Stage::class.java)
         var match: MatchKind? = null
         var cached = false
+        var turn = 0
+        val epoch = this@InstantEngine.epoch.get()
+
+        /** Depois de [forget], um pedido antigo que ainda rodava não volta a gravar nada. */
+        fun remember(heard: Interpretation.Command, app: InstalledApp?) { if (epoch == this@InstantEngine.epoch.get()) context.remember(heard, app) }
 
         inline fun <T> time(stage: Stage, block: () -> T): T {
             val from = clock.monotonicNs()
@@ -114,6 +120,8 @@ public class InstantEngine(
     private val packs = packs.toMutableList()
     private val aliases = LinkedHashMap(aliases)
     private val lock = Any()
+    private val turns = AtomicInteger()
+    private val epoch = AtomicInteger()
     @Volatile private var language = lazy { Language(packs, aliases) }
     @Volatile private var closed = false
 
@@ -177,9 +185,12 @@ public class InstantEngine(
                 throw e
             } catch (_: IllegalArgumentException) {
                 trace.result(InstantState.FAILED, ResponseEngine.BROKEN, error = InstantError(InstantErrorCode.CATALOG_INVALID))
+            } catch (_: RuntimeException) {
+                // O serviço do Android pode cair no meio do pedido. Quem chamou recebe um estado, não uma exceção.
+                trace.result(InstantState.FAILED, ResponseEngine.SYSTEM_FAILED, error = InstantError(InstantErrorCode.INTERNAL))
             }
         }
-        history.record(result, trace.source, trace.match, trace.cached)
+        if (trace.epoch == epoch.get()) history.record(result, trace.source, trace.match, trace.cached)
         if (result.response.isNotEmpty()) platform.speech?.speak(result.response)
         return result
     }
@@ -188,13 +199,20 @@ public class InstantEngine(
         if (closed) return closed(trace)
         if (!request.final) return trace.result(InstantState.IGNORED, "")
         if (!duplicates.accept(request)) return trace.result(InstantState.IGNORED, "", error = InstantError(InstantErrorCode.DUPLICATE))
-        reply(request.text)?.let { yes -> gate.waiting()?.let { return answer(it, yes, trace) } }
+        trace.turn = turns.incrementAndGet()
+        reply(request.text)?.let { yes ->
+            gate.waiting()?.let { token ->
+                if (yes && !clearly(request)) return trace.result(InstantState.NEEDS_CONFIRMATION, ResponseEngine.CONFIRM_AGAIN, confirmation = token)
+                return answer(token, yes, trace)
+            }
+        }
         gate.drop()
+        // A geração é lida antes do catálogo: se ele mudar no meio, o resultado antigo não entra no cache.
+        val generation = cache.generation()
         val kit = language.value
-        choice(request.text)?.let { return open(it, trace) }
+        choice(request.text)?.let { return open(it, trace, request.transcriptionConfidence) }
 
         val key = request.text.trim().lowercase()
-        val generation = cache.generation()
         val known = if (request.source == InputSource.TEXT) cache.get(key) else null
         if (known != null) {
             trace.cached = true
@@ -218,9 +236,10 @@ public class InstantEngine(
     private fun interpret(kit: Language, request: InstantRequest): Interpretation {
         val first = kit.intents.interpret(request.text)
         if (request.source != InputSource.SPEECH || request.alternatives.isEmpty()) return first
-        val others = request.alternatives.take(MAX_ALTERNATIVES).map(kit.intents::interpret)
+        val others = request.alternatives.map(kit.intents::interpret)
+        // Vale para todas as hipóteses, inclusive quando a primeira não foi entendida.
+        if (first !is Interpretation.Negated && others.any { it is Interpretation.Negated }) return Interpretation.Unknown
         return when (first) {
-            is Interpretation.Command -> if (others.any { it is Interpretation.Negated }) Interpretation.Unknown else first
             Interpretation.Unknown -> others.firstNotNullOfOrNull { other ->
                 (other as? Interpretation.Command)?.takeIf { kit.registry[it.commandId]?.risk == RiskLevel.SIMPLE }?.let { it.copy(confidence = it.confidence * ALTERNATIVE_WEIGHT) }
             } ?: first
@@ -242,16 +261,17 @@ public class InstantEngine(
         }
         if (definition.executor == ExecutorKind.NONE) return notImplemented(definition, trace)
         if (certainty == Certainty.MEDIUM) {
-            val token = gate.hold(Held(heard, trace.source, authorized = false))
+            val token = hold(heard, trace, authorized = false) ?: return overtaken(definition, trace)
             return trace.result(
                 InstantState.NEEDS_CLARIFICATION, ResponseEngine.didYouMean(definition, heard.parameters), definition.id,
                 error = InstantError(InstantErrorCode.LOW_CONFIDENCE), confirmation = token,
             )
         }
-        when (definition.executor) {
-            ExecutorKind.CONTROL -> return control(kit, definition, trace)
-            ExecutorKind.UTILITY -> return calculate(definition, heard, trace)
-            else -> Unit
+        val asks = authorization == Authorization.ConfirmationRequired && !authorized
+        if (definition.executor == ExecutorKind.CONTROL || definition.executor == ExecutorKind.UTILITY) return when {
+            asks -> ask(definition, heard, null, trace)
+            definition.executor == ExecutorKind.CONTROL -> control(kit, definition, trace)
+            else -> calculate(definition, heard, trace)
         }
         val target = if (definition.executor != ExecutorKind.APP || app != null) app else {
             when (val found = trace.time(Stage.RESOLUTION) { kit.resolver.resolve(text(heard, "app"), raw(heard, "app")) }) {
@@ -264,15 +284,34 @@ public class InstantEngine(
                 InstantState.NEEDS_CLARIFICATION, ResponseEngine.parameter("body", ParameterProblem.MISSING), definition.id, error = InstantError(InstantErrorCode.PARAMETER),
             )
         }
-        if (authorization == Authorization.ConfirmationRequired && !authorized) {
-            val token = gate.hold(Held(heard, trace.source, authorized = true))
-            return trace.result(InstantState.NEEDS_CONFIRMATION, ResponseEngine.confirm(definition, heard.parameters), definition.id, confirmation = token)
-        }
-        val action = ActionPlanner.plan(definition, heard.parameters, target?.app) ?: return notImplemented(definition, trace)
+        val action = ActionPlanner.plan(definition, heard.parameters, target?.app, messenger(kit, heard)) ?: return notImplemented(definition, trace)
+        if (asks) return ask(definition, heard, action, trace)
         val simple = definition.risk == RiskLevel.SIMPLE
         // Texto livre (busca, número) não vai para o cache.
         if (simple && heard.parameters.all { (name, value) -> value !is Parameter.Text || name in CLOSED_TEXT }) remember(target)
-        return execute(definition, heard, action, trace).also { if (simple && it.state in KEPT) context.remember(heard, target?.app) }
+        return execute(definition, heard, action, trace).also { if (simple && it.state in KEPT) trace.remember(heard, target?.app) }
+    }
+
+    /** O pedido exato que será feito, com destino e texto, para a pessoa saber o que confirma. */
+    private fun ask(definition: CommandDefinition, heard: Interpretation.Command, action: Action?, trace: Trace): InstantResult {
+        val token = hold(heard, trace, authorized = true) ?: return overtaken(definition, trace)
+        return trace.result(InstantState.NEEDS_CONFIRMATION, ResponseEngine.confirm(definition, heard.parameters, action), definition.id, confirmation = token)
+    }
+
+    /** null se um pedido mais novo já chegou: a pergunta antiga não pode ficar esperando o "sim" dele. */
+    private fun hold(heard: Interpretation.Command, trace: Trace, authorized: Boolean): String? =
+        synchronized(lock) { if (trace.turn == turns.get()) gate.hold(Held(heard, trace.source, authorized)) else null }
+
+    private fun overtaken(definition: CommandDefinition, trace: Trace) = trace.result(InstantState.CANCELLED, ResponseEngine.CANCELLED, definition.id)
+
+    /** Destino da mensagem; null quando o aplicativo pedido não é um dos suportados, para nunca abrir outro no lugar. */
+    private fun messenger(kit: Language, heard: Interpretation.Command): String? {
+        val asked = text(heard, "app")
+        return when {
+            asked.isEmpty() || kit.names.find(asked).any { it.exact && it.app.id == "whatsapp" } -> "whatsapp_message"
+            asked == "sms" -> "sms_message"
+            else -> null
+        }
     }
 
     private suspend fun execute(definition: CommandDefinition, heard: Interpretation.Command, action: Action, trace: Trace): InstantResult {
@@ -289,7 +328,7 @@ public class InstantEngine(
         return when (outcome) {
             is Scheduled.Completed -> outcome.value?.let { acted(definition, heard, action, it, trace) } ?: failed(InstantState.UNAVAILABLE, ResponseEngine.BUSY, InstantErrorCode.BUSY)
             Scheduled.QueueFull -> failed(InstantState.UNAVAILABLE, ResponseEngine.BUSY, InstantErrorCode.BUSY)
-            Scheduled.Interrupted -> trace.result(InstantState.CANCELLED, ResponseEngine.CANCELLED, definition.id)
+            Scheduled.Interrupted -> trace.result(InstantState.CANCELLED, ResponseEngine.INTERRUPTED, definition.id)
         }
     }
 
@@ -321,7 +360,7 @@ public class InstantEngine(
     private fun calculate(definition: CommandDefinition, heard: Interpretation.Command, trace: Trace): InstantResult = try {
         val answer = trace.time(Stage.DISPATCH) { utilities.run(definition.arguments["op"], heard.parameters) }
         if (answer == null) notImplemented(definition, trace) else {
-            context.remember(heard, null)
+            if (definition.risk == RiskLevel.SIMPLE) trace.remember(heard, null)
             trace.result(InstantState.DONE, answer, definition.id)
         }
     } catch (e: CalculationException) {
@@ -332,7 +371,7 @@ public class InstantEngine(
         fun ask(response: String) = trace.result(InstantState.NEEDS_CLARIFICATION, response, definition.id, error = InstantError(InstantErrorCode.NO_CONTEXT))
         val last = context.lastCommand()
         return when (definition.arguments["op"]) {
-            "cancel" -> if (cancel()) trace.result(InstantState.CANCELLED, ResponseEngine.CANCELLED, definition.id)
+            "cancel" -> if (actions.cancelAll() + specialists.cancelAll() > 0) trace.result(InstantState.CANCELLED, ResponseEngine.INTERRUPTED, definition.id)
             else trace.result(InstantState.DONE, ResponseEngine.NOTHING_TO_CANCEL, definition.id)
             "repeat" -> if (last == null) ask(ResponseEngine.NOTHING_TO_REPEAT) else command(kit, last.copy(confidence = 1f, match = MatchKind.CONTEXT), trace)
             "more", "less" -> {
@@ -353,8 +392,8 @@ public class InstantEngine(
     }
 
     /** Abre o aplicativo que o contexto ou a escolha do usuário já determinou. */
-    private suspend fun open(app: InstalledApp, trace: Trace): InstantResult = command(
-        language.value, Interpretation.Command("app.open", mapOf("app" to Parameter.Text(app.label.lowercase(), app.label)), 1f, MatchKind.CONTEXT), trace,
+    private suspend fun open(app: InstalledApp, trace: Trace, transcription: Float? = null): InstantResult = command(
+        language.value, Interpretation.Command("app.open", mapOf("app" to Parameter.Text(app.label.lowercase(), app.label)), 1f, MatchKind.CONTEXT), trace, transcription,
         app = AppResolution.Found(app, MatchKind.CONTEXT),
     )
 
@@ -407,6 +446,10 @@ public class InstantEngine(
         return command(language.value, held.command, trace, clarified = true, authorized = held.authorized)
     }
 
+    /** Um "sim" ouvido mal, ou com um "não" entre as hipóteses, não confirma nada. */
+    private fun clearly(request: InstantRequest): Boolean = request.source != InputSource.SPEECH ||
+        ((request.transcriptionConfidence ?: 1f) >= CLEAR_REPLY && request.alternatives.none { reply(it) == false || it.trim().lowercase().substringBefore(' ') in setOf("não", "nao") })
+
     private fun reply(text: String): Boolean? = when (text.trim().trimEnd('.', '!').lowercase()) {
         "sim", "confirmo", "confirma", "pode", "pode sim", "isso", "isso mesmo", "ok", "claro" -> true
         "não", "nao", "não confirmo", "nao confirmo", "deixa", "esquece" -> false
@@ -446,7 +489,7 @@ public class InstantEngine(
     public fun exportDiagnostics(): String = InstantDiagnostics.export(diagnostics())
 
     /** Apaga histórico, contexto e cache. */
-    public fun forget() { history.clear(); context.clear(); cache.invalidate(); gate.drop() }
+    public fun forget() { epoch.incrementAndGet(); history.clear(); context.clear(); cache.invalidate(); gate.drop() }
 
     override fun close() {
         synchronized(lock) {
@@ -459,8 +502,8 @@ public class InstantEngine(
     }
 
     private companion object {
-        const val MAX_ALTERNATIVES = 4
         const val ALTERNATIVE_WEIGHT = 0.95f
+        const val CLEAR_REPLY = 0.6f
         const val ADMISSION_TRIES = 20
         const val ADMISSION_WAIT_MS = 50L
         val CLOSED_TEXT = setOf("app", "stream")

@@ -51,6 +51,17 @@ class InstantManifestTest(unittest.TestCase):
         found = [str(f.relative_to(ROOT)) for m in ("instant-core", "instant") for f in (ROOT / m / "src/main").rglob("*") if f.is_file() and forbidden.search(re.sub(r"//.*|/\*.*?\*/", "", f.read_text("utf-8"), flags=re.S if f.suffix == ".xml" else 0))]
         self.assertEqual([], found)
 
+    def test_patterns_compile_on_android(self):
+        """O Android recusa a chave de fechamento sem escape que o Java aceita: derrubaria o aplicativo só no aparelho."""
+        bad = []
+        for file in (f for m in ("instant-core", "instant") for f in (ROOT / m / "src/main").rglob("*.kt")):
+            for raw, plain in re.findall(r'Regex\((?:"""(.*?)"""|"((?:\\.|[^"\\])*)")', file.read_text("utf-8")):
+                pattern = raw or plain.replace("\\\\", "\\")
+                rest = re.sub(r"\\[pP]\{\w+\}|\\.|\{\d+(,\d*)?\}|\$\w+", "", pattern)
+                if "{" in rest or "}" in rest:
+                    bad.append(f"{file.name}: {pattern}")
+        self.assertEqual([], bad)
+
 
 class SupplyChainTest(unittest.TestCase):
     def test_advisories_are_downloaded_on_every_run(self):

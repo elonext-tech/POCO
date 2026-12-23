@@ -15,6 +15,9 @@ public fun interface SpeechOutput { public fun speak(text: String) }
 /** Frases curtas. Só existe texto de sucesso para um [ActionResult] já devolvido pelo executor. */
 public object ResponseEngine {
     public const val CANCELLED: String = "Cancelado."
+    public const val INTERRUPTED: String = "Parei o pedido. O que já tinha aberto continua aberto."
+    public const val CONFIRM_AGAIN: String = "Não ouvi bem. Confirma, sim ou não?"
+    public const val SYSTEM_FAILED: String = "O celular recusou o pedido. Tente de novo."
     public const val NOTHING_TO_CANCEL: String = "Não há nada em andamento para cancelar."
     public const val NEGATED: String = "Certo, não vou fazer isso."
     public const val NOT_UNDERSTOOD: String = "Não entendi. Pode repetir?"
@@ -40,8 +43,14 @@ public object ResponseEngine {
         return fill(template, action, parameters, result) ?: "Certo."
     }
 
-    public fun confirm(command: CommandDefinition, parameters: Map<String, Parameter>): String =
-        command.responses["confirm"]?.let { fill(it, null, parameters, null) } ?: "Você confirma?"
+    public fun confirm(command: CommandDefinition, parameters: Map<String, Parameter>, action: Action? = null): String = messageQuestion(action, parameters)
+        ?: command.responses["confirm"]?.let { fill(it, null, parameters, null) } ?: "Você confirma?"
+
+    private fun messageQuestion(action: Action?, parameters: Map<String, Parameter>): String? {
+        val link = (action as? Action.OpenLink)?.link ?: return null
+        val body = (parameters["body"] as? Parameter.Text)?.raw ?: return null
+        return "Abro ${if (link.uri.startsWith("smsto:")) "o SMS" else "o WhatsApp"} com a mensagem \"$body\"? Você escolhe o contato e envia."
+    }
 
     public fun didYouMean(command: CommandDefinition, parameters: Map<String, Parameter>): String {
         val phrase = command.responses["ask"]?.let { fill(it, null, parameters, null) }
@@ -90,7 +99,7 @@ public object ResponseEngine {
         ActionReason.NO_MEDIA_SESSION -> "Não há nada tocando agora."
         ActionReason.OPENED_SYSTEM_SCREEN -> "Abri a tela do Android para você concluir."
         ActionReason.UNSUPPORTED_VERSION -> "Esta versão do Android não permite isso."
-        ActionReason.SYSTEM_ERROR -> "O celular recusou o pedido. Tente de novo."
+        ActionReason.SYSTEM_ERROR -> SYSTEM_FAILED
         ActionReason.TIMEOUT -> TIMEOUT
     }
 
@@ -127,5 +136,5 @@ public object ResponseEngine {
         return if (parts.size < 2) parts.joinToString() else parts.dropLast(1).joinToString(", ") + " e " + parts.last()
     }
 
-    private val SLOT = Regex("""\{(\w+)}""")
+    private val SLOT = Regex("""\{(\w+)\}""")
 }

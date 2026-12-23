@@ -61,7 +61,12 @@ class Gate(RegistryCase):
         self.assertEqual(self.state["requirements"]["NE-001.1"]["pillar"], "02")
         self.assertIn("foi só antecipado", self.refused("gate", "--pillar", "02"))
         self.refused("owner-approve", "--pillar", "02", *words, says="foi só antecipado")
-        self.refused("anticipate", "--pillar", "03", *words, says="seguinte")
+        self.refused("anticipate", "--pillar", "04", *words, says="seguinte")
+        self.ok("anticipate", "--pillar", "03", *words)
+        self.refused("anticipate", "--pillar", "03", *words, says="ANTICIPATED")
+        self.refused("task-start", "--pillar", "04", "--title", "cedo", "--agent", "mobile-engineer", says="LOCKED")
+        self.refused("owner-approve", "--pillar", "03", *words, says="foi só antecipado")
+        self.assertEqual(self.state["currentPillar"], "01")
         self.ok("validate")
 
     def test_audit_expires_when_a_requirement_changes(self):

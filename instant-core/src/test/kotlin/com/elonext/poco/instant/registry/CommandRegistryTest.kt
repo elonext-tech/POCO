@@ -3,6 +3,8 @@ package com.elonext.poco.instant.registry
 import com.elonext.poco.instant.contracts.CommandDefinition
 import com.elonext.poco.instant.contracts.CommandPack
 import com.elonext.poco.instant.contracts.ExecutorKind
+import com.elonext.poco.instant.contracts.ParameterSpec
+import com.elonext.poco.instant.contracts.ParameterType
 import com.elonext.poco.instant.contracts.RiskLevel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -35,6 +37,32 @@ class CommandRegistryTest {
         val more = registry.with(CommandPack(1, mapOf("novos" to listOf("novidade")), listOf(command(phrase = "<novos> agora"))))
         assertNotNull(more["novo.teste"])
         assertEquals(null, registry["novo.teste"])
+    }
+
+    @Test fun `pacote simples não captura frase nem palavra protegida`() {
+        val text = listOf(ParameterSpec("x", ParameterType.TEXT))
+        fun pack(phrase: String, words: Map<String, List<String>> = emptyMap(), risk: RiskLevel = RiskLevel.SIMPLE) = CommandPack(1, words, listOf(
+            CommandDefinition("novo.teste", listOf(phrase), text, risk = risk, executor = ExecutorKind.CONTROL),
+        ))
+        listOf("faz pix para {x}", "faz um pix para {x}", "apaga tudo", "limpa todos os {x}", "manda {x} para {x}", "mostra senha {x}", "<abrir> senha").forEach { refused(pack(it)) }
+        refused(pack("<fazer> {x}", mapOf("fazer" to listOf("cozinha", "faz pix"))))
+        refused(pack("<limpar> tudo", mapOf("limpar" to listOf("arruma", "apaga"))))
+        listOf("passa cafe {x}", "procura {x} no trem", "abre janela {x}").forEach { assertNotNull(registry.with(pack(it))["novo.teste"]) }
+        assertNotNull(registry.with(pack("faz pix para {x}", risk = RiskLevel.SENSITIVE))["novo.teste"])
+    }
+
+    @Test fun `link de mensagem nunca é simples`() {
+        fun pack(risk: RiskLevel) = CommandPack(1, commands = listOf(command(phrase = "recadinho novo", executor = ExecutorKind.LINK, risk = risk).copy(arguments = mapOf("target" to "whatsapp_message"))))
+        refused(pack(RiskLevel.SIMPLE))
+        assertNotNull(registry.with(pack(RiskLevel.SENSITIVE))["novo.teste"])
+    }
+
+    @Test fun `resposta de pedido entregue não afirma efeito`() {
+        fun said(id: String) = registry[id]!!.responses["dispatched"]
+        assertEquals("Pedi ao relógio um temporizador de {duration}.", said("timer.set"))
+        assertEquals("Pedi ao relógio um alarme para {time}.", said("alarm.set"))
+        assertEquals("Mandei tocar.", said("media.play"))
+        assertEquals("Abri a mensagem para você conferir e enviar.", said("message.send"))
     }
 
     @Test fun `pacote inválido é recusado com motivo`() {

@@ -13,9 +13,9 @@ public object LanguageNormalizer {
         "qts" to "quantos", "qtos" to "quantos", "msg" to "mensagem", "msgs" to "mensagens", "mensage" to "mensagem", "config" to "configuracoes", "configs" to "configuracoes",
         "cfg" to "configuracoes", "conf" to "configuracoes", "vol" to "volume", "naum" to "nao", "n" to "nao", "nn" to "nao", "hrs" to "horas", "hr" to "horas", "bt" to "bluetooth",
         "blutufe" to "bluetooth", "blutuf" to "bluetooth", "blututi" to "bluetooth", "bluetuf" to "bluetooth", "uaifai" to "wifi", "waifai" to "wifi", "uifi" to "wifi", "ta" to "esta", "tah" to "esta",
-        "amanhan" to "amanha", "num" to "em", "numa" to "em", "pq" to "porque", "dps" to "depois", "agr" to "agora", "cam" to "camera", "tel" to "telefone",
+        "amanhan" to "amanha", "numa" to "em", "pq" to "porque", "dps" to "depois", "agr" to "agora", "cam" to "camera", "tel" to "telefone",
         "foninho" to "telefone", "cel" to "celular", "celu" to "celular", "pfv" to "favor", "pfvr" to "favor", "pf" to "favor", "tampo" to "tempo", "maximu" to "maximo", "d" to "de",
-        "simbora" to "bora", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
+        "deis" to "dez", "manhan" to "manha", "simbora" to "bora", "vamo" to "vamos", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
     )
 
     /** Só depois de número: "5 min", "30s", "7h". */
@@ -23,6 +23,22 @@ public object LanguageNormalizer {
         "h" to "horas", "hs" to "horas", "hr" to "horas", "hrs" to "horas", "min" to "minutos", "mins" to "minutos", "minuto" to "minuto", "seg" to "segundos", "segs" to "segundos", "s" to "segundos",
         "m" to "m", "km" to "km", "cm" to "cm", "mm" to "mm", "kg" to "kg", "g" to "g", "mg" to "mg", "l" to "l", "ml" to "ml", "gb" to "gb", "mb" to "mb", "kb" to "kb", "tb" to "tb", "x" to "x", "c" to "c", "f" to "f",
     )
+
+    /** Números, unidades e perguntas de mesmo som: "sinco", "por sento", "qe oras", "quilometrus". */
+    private val HEARD: Map<String, String> by lazy {
+        val words = SpokenNumbers.spoken + setOf(
+            "que", "hoje", "amanha", "quanto", "quantos", "quantas", "qual", "quais", "quem", "hora", "horas", "minuto", "minutos", "segundo", "segundos", "vezes", "dividido", "por", "metro", "metros",
+            "quilometro", "quilometros", "centimetro", "centimetros", "grama", "gramas", "quilo", "quilos", "litro", "litros", "mililitros", "milha", "milhas", "celsius", "fahrenheit", "dias", "semana", "semanas", "meses",
+            "segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo", "marco", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "janeiro", "fevereiro",
+        )
+        words.associateBy(FuzzyMatcher::phonetic)
+    }
+
+    /** Palavras corretas com o mesmo som de uma das anteriores. */
+    private val HOMOPHONES = setOf("sem", "ora", "cede", "sede", "sesta", "cesta", "marca", "quinto", "quarto", "cinto", "sinto", "conta", "ce", "ke")
+
+    private fun heard(word: String): String? =
+        if (word.length < 2 || word[0] in '0'..'9' || word in HOMOPHONES || word in SpokenNumbers.spoken) null else HEARD[FuzzyMatcher.phonetic(word)]
 
     private fun sequences(vararg phrases: String) = phrases.map { it.split(' ') }.sortedByDescending { it.size }
 
@@ -34,18 +50,18 @@ public object LanguageNormalizer {
         "me ajuda a", "me faz um favor", "me faz o favor de", "me faz favor", "rapidinho", "ah", "eh", "hum", "hmm", "ne", "aqui", "please", "vai la e", "vai la", "tambem",
     )
     private val TRAILING = sequences(
-        "por favor", "por gentileza", "favor", "mano", "cara", "velho", "veio", "parca", "parceiro", "amigo", "amiga", "irmao", "bicho", "elonext", "o elonext", "para mim", "para eu", "agora", "ja", "aqui", "la", "rapidinho",
-        "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so",
+        "por favor", "por gentileza", "favor", "mano", "cara", "velho", "veio", "parca", "parceiro", "amigo", "amiga", "irmao", "bicho", "elonext", "ei elonext", "para mim", "para eu", "agora", "ja", "aqui", "la", "rapidinho",
+        "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so", "ainda", "que esta tocando", "que esta tocando agora", "sem demora",
     )
-    private val ANYWHERE = sequences("ai", "ae", "por favor", "por gentileza", "para mim", "por obsequio")
+    private val ANYWHERE = sequences("ai", "ae", "por favor", "por gentileza", "para mim", "por obsequio", "fazendo favor", "fazendo o favor")
 
     /** Depois destas palavras, o que vem é nome ou complemento, não cortesia: "o jogo do cara", "abre o já". */
-    private val LINKS = setOf("o", "a", "os", "as", "de", "do", "da", "dos", "das", "um", "uma", "em", "no", "na", "para", "com", "que", "e", "meu", "minha")
+    private val LINKS = setOf("o", "a", "os", "as", "de", "do", "da", "dos", "das", "um", "uma", "em", "no", "na", "para", "com", "que", "e", "por", "meu", "minha")
 
     public fun normalize(text: String): NormalizedText {
         val lexed = ArrayList<Token>()
         if (!lex(text, lexed)) return NormalizedText(text, emptyList(), overlong = true)
-        var tokens = expand(lexed)
+        var tokens = expand(text, lexed)
         tokens = trim(tokens)
         return NormalizedText(text, trim(SpokenNumbers.rewrite(tokens)))
     }
@@ -165,7 +181,7 @@ public object LanguageNormalizer {
         return out.toString()
     }
 
-    private fun expand(tokens: List<Token>): List<Token> {
+    private fun expand(original: String, tokens: List<Token>): List<Token> {
         val out = ArrayList<Token>(tokens.size)
         var i = 0
         while (i < tokens.size) {
@@ -176,10 +192,15 @@ public object LanguageNormalizer {
                 i += 2
                 continue
             }
+            if (token.text == "e" && next?.text == "mail") {
+                out += Token("email", token.start, next.end, token.breakBefore)
+                i += 2
+                continue
+            }
             val afterNumber = out.lastOrNull()?.text?.let { SpokenNumbers.isNumber(it) || it in SPOKEN } == true
             val text = (if (afterNumber) UNITS[token.text] else null)
-                // "num abre": não, dito depressa; "num minuto" continua sendo "em um".
-                ?: (if (token.text == "num" && out.isEmpty()) "nao" else WORDS[token.text])
+                // "ô Elonext" chama alguém; "o Elonext" é o nome do aplicativo.
+                ?: (if (token.text == "o" && original[token.start] in "ôÔóÓ") "ei" else WORDS[token.text] ?: heard(token.text))
             out += if (text == null || text == token.text) token else Token(text, token.start, token.end, token.breakBefore)
             i++
         }
@@ -192,7 +213,8 @@ public object LanguageNormalizer {
         var from = 0
         var to = tokens.size
         while (true) {
-            val used = LEADING.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size }?.size ?: break
+            val used = LEADING.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size }?.size
+                ?: invitation(tokens, from, to) ?: break
             from += used
         }
         while (true) {
@@ -217,6 +239,17 @@ public object LanguageNormalizer {
             }
         }
         return out
+    }
+
+    private val INVITING = setOf("bora", "vamos", "vai")
+    private val ASKING = sequences("me diz", "me diga", "me fala", "me fale", "me informa", "me responde", "sabe me dizer", "sabe dizer", "sabe", "saber", "diz", "me ve", "ve", "confere", "descobre")
+    private val QUESTIONS = setOf("que", "qual", "quais", "quanto", "quantos", "quantas", "quem", "onde", "quando")
+
+    /** "bora aumentar o volume", "me diz quantos dias faltam": a abertura não muda o pedido. */
+    private fun invitation(tokens: List<Token>, from: Int, to: Int): Int? {
+        val next = tokens.getOrNull(from + 1)?.takeIf { from + 1 < to }?.text ?: return null
+        if (tokens[from].text in INVITING && next.length > 3 && next.last() == 'r') return 1
+        return ASKING.firstOrNull { startsAt(tokens, from, to, it) && from + it.size < to && tokens[from + it.size].text in QUESTIONS }?.size
     }
 
     private val ARTICLES = setOf("o", "a", "do", "da", "um", "uma")

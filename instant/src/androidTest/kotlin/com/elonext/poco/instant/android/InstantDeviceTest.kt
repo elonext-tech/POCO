@@ -5,15 +5,19 @@ import android.content.Intent
 import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.elonext.poco.engine.PocoEngineFactory
 import com.elonext.poco.instant.contracts.Action
+import com.elonext.poco.instant.contracts.ActionExecutor
 import com.elonext.poco.instant.contracts.ActionReason
 import com.elonext.poco.instant.contracts.ActionResult
 import com.elonext.poco.instant.contracts.ActionState
 import com.elonext.poco.instant.contracts.AudioStream
 import com.elonext.poco.instant.contracts.InstalledApp
+import com.elonext.poco.instant.contracts.InstantRequest
 import com.elonext.poco.instant.contracts.MediaCommand
 import com.elonext.poco.instant.contracts.SystemPanel
 import com.elonext.poco.instant.contracts.VolumeChange
@@ -85,10 +89,23 @@ class InstantDeviceTest {
         host()
         val result = run(Action.OpenPanel(SystemPanel.SETTINGS))
         report("settings", result.toString())
+        // As imagens reduzidas do Android 11 e 16 não têm Configurações: aí a única resposta certa é dizer isso.
+        if (context.packageManager.resolveActivity(Intent(Settings.ACTION_SETTINGS), 0) == null) {
+            assertEquals(result.toString(), ActionReason.NO_HANDLER, result.reason)
+            return
+        }
         assertEquals(result.toString(), ActionState.CONFIRMED, result.state)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             assertEquals(ActionReason.BACKGROUND_RESTRICTED, run(Action.OpenPanel(SystemPanel.WIFI)).reason)
         }
+    }
+
+    @Test fun aplicativoRealDoCatalogoAbre() {
+        val app = runBlocking { AndroidAppCatalog(context).installed() }.first { it.enabled }
+        host()
+        val result = run(Action.OpenApp(app))
+        report("open", "${app.packageName} $result")
+        assertEquals(result.toString(), ActionState.CONFIRMED, result.state)
     }
 
     @Test fun aplicativoAusente() {
@@ -111,6 +128,25 @@ class InstantDeviceTest {
         assertEquals("$on / $off", on.done, off.done)
     }
 
+    /** O caminho inteiro no Android de verdade: expressões regulares, recursos e serialização se comportam diferente do computador. */
+    @Test fun motorCompletoEntendeOsComandos() {
+        val sent = mutableListOf<Action>()
+        val recorder = object : ActionExecutor {
+            override fun unavailable(action: Action): ActionResult? = null
+            override suspend fun execute(action: Action): ActionResult = ActionResult(ActionState.CONFIRMED).also { sent += action }
+        }
+        val engine = InstantResponseFactory.create(context, PocoEngineFactory.create(context), recorder)
+        val wrong = runBlocking {
+            assertEquals(null, engine.warmUp())
+            engine.handle(InstantRequest("Não abre o WhatsApp"))
+            EXPECTED.filter { (text, command) -> engine.handle(InstantRequest(text)).also { assertTrue(text, it.response.isNotBlank()) }.commandId != command }
+        }
+        engine.close()
+        assertEquals(emptyMap<String, String>(), wrong)
+        assertTrue(sent.toString(), Action.Flashlight(true) in sent && Action.Media(MediaCommand.PAUSE) in sent)
+        assertFalse("negação executou", sent.any { it is Action.OpenApp && it.app.packageName == "com.whatsapp" })
+    }
+
     /** Só mede e relata: emulador não representa um POCO. */
     @Test fun tempoDeDespacho() {
         val absent = Action.OpenApp(InstalledApp("org.example.absent", "Ausente"))
@@ -123,5 +159,17 @@ class InstantDeviceTest {
         }.sorted()
         instrumentation.runOnMainSync(activity::finish)
         report("dispatch_us", "p50=${micros[100]} p95=${micros[190]} max=${micros.last()}")
+    }
+
+    private companion object {
+        val EXPECTED = mapOf(
+            "Abre o Zap" to "app.open", "Abre FF" to "app.open", "Abre a câmera" to "panel.camera", "Abre configurações" to "panel.settings",
+            "Liga a lanterna" to "light.on", "Desliga a lanterna" to "light.off", "Coloca o volume em 30%" to "volume.set",
+            "Aumenta o volume" to "volume.up", "Baixa o volume" to "volume.down", "Pausa a música" to "media.pause", "Próxima música" to "media.next",
+            "Que horas são?" to "util.time", "Qual é a data de hoje?" to "util.date", "Calcula 25 vezes 12" to "util.calc", "Quanto é 15% de 200?" to "util.calc",
+            "quantos metros tem 3 km" to "util.convert", "quantos dias faltam para 25 de dezembro" to "util.days_until",
+            "Coloca um temporizador de cinco minutos" to "timer.set", "Me acorda às sete" to "alarm.set", "procura gols no youtube" to "link.youtube_search",
+            "Abre um aplicativo inexistente" to "app.open", "Cancela o comando anterior" to "control.cancel", "qual a minha senha" to "system.password",
+        )
     }
 }

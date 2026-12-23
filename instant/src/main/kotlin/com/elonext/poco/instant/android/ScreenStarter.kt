@@ -63,11 +63,11 @@ internal class ScreenStarter(private val application: Application, private val f
     /** startActivity sem erro é só [ActionState.DISPATCHED]; a prova é a nossa tela sair do primeiro plano. */
     suspend fun start(intent: Intent): ActionResult {
         val activity = foreground.activity
-        val focused = activity?.hasWindowFocus() == true
         val pauses = foreground.pauses.value
         dispatch(intent).let { if (!it.done || activity == null) return it }
         val paused = withTimeoutOrNull(CONFIRMATION_MS) { foreground.pauses.first { it != pauses } } != null
-        val left = if (paused) foreground.activity == null else focused && !activity.hasWindowFocus()
+        // Perder só o foco não prova nada: a cortina de notificações também o tira.
+        val left = paused && foreground.activity == null
         return ActionResult(if (left) ActionState.CONFIRMED else ActionState.DISPATCHED)
     }
 

@@ -141,8 +141,12 @@ class AndroidActionExecutorTest {
         screen()
         run(Action.OpenLink(DeepLinks.build("youtube_search", "gols")!!))
         started()!!.let { assertEquals(Intent.ACTION_VIEW to "com.google.android.youtube", it.action to it.`package`) }
+        org.robolectric.shadows.ShadowTelephony.ShadowSms.setDefaultSmsPackage("br.sms")
         run(Action.OpenLink(DeepLinks.build("sms_message", "oi")!!))
-        started()!!.let { assertEquals(Intent.ACTION_SENDTO to "smsto:?body=oi", it.action to it.dataString) }
+        started()!!.let { assertEquals(listOf(Intent.ACTION_SENDTO, "smsto:?body=oi", "br.sms"), listOf(it.action, it.dataString, it.`package`)) }
+        org.robolectric.shadows.ShadowTelephony.ShadowSms.setDefaultSmsPackage(null)
+        assertEquals("sem aplicativo padrão o texto não vai a outro", ActionReason.NO_HANDLER, run(Action.OpenLink(DeepLinks.build("sms_message", "oi")!!)).reason)
+        assertNull(started())
         assertNull(DeepLinks.validate("intent://www.youtube.com/#Intent;end"))
     }
 

@@ -1,4 +1,4 @@
-"""Integridade do conjunto de avaliação independente do Instant Response. Não mede o interpretador."""
+"""Integridade dos conjuntos de avaliação independentes do Instant Response. Não mede o interpretador."""
 
 import hashlib
 import json
@@ -10,11 +10,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATASET = HERE / "evaluation.json"
+SECOND = HERE / "evaluation-2.json"
 CONTRACT = HERE.parents[1] / "instant-core" / "COMMANDS.md"
 # Congelado: só muda com justificativa registrada no README.
 SHA256 = "1978fcf724c34d24274a45f649a1127f61696b2ddb3375d4bd66301d5d95d134"
+SECOND_SHA256 = "8b7aff3ad81a5a1ed05bda9ce4625ab5b0f0631e7dc90196a4147e46adcfea2e"
 
 MINIMUMS = {"obrigatorio": 23, "variacao": 230, "transcricao": 60, "negativo": 60, "sensivel": 45, "ambiguo": 20}
+SECOND_MINIMUMS = {"variacao": 200, "transcricao": 60, "negativo": 60, "sensivel": 50, "ambiguo": 25}
 KINDS = {"command", "negated", "incomplete", "ambiguous", "complex", "unknown"}
 APP_IDS = {
     "whatsapp", "whatsapp_business", "free_fire", "free_fire_max", "instagram", "youtube", "facebook", "telegram",
@@ -52,15 +55,17 @@ def contract():
     return commands
 
 
-class DatasetTest(unittest.TestCase):
+class DatasetChecks:
+    """Verificações comuns aos dois conjuntos."""
+
     @classmethod
     def setUpClass(cls):
-        cls.data = json.loads(DATASET.read_text(encoding="utf-8"))
+        cls.data = json.loads(cls.path.read_text(encoding="utf-8"))
         cls.cases = cls.data["cases"]
         cls.commands = contract()
 
     def test_frozen(self):
-        self.assertEqual(SHA256, hashlib.sha256(DATASET.read_bytes()).hexdigest())
+        self.assertEqual(self.sha256, hashlib.sha256(self.path.read_bytes()).hexdigest())
 
     def test_schema(self):
         self.assertEqual({"version", "cases"}, set(self.data))
@@ -71,7 +76,7 @@ class DatasetTest(unittest.TestCase):
                 self.assertLessEqual(set(case), {"text", "kind", "command", "parameters", "category"})
                 self.assertTrue(case["text"].strip())
                 self.assertIn(case["kind"], KINDS)
-                self.assertIn(case["category"], MINIMUMS)
+                self.assertIn(case["category"], self.minimums)
                 self.assertIsInstance(case["parameters"], dict)
 
     def test_commands_exist_in_contract(self):
@@ -116,8 +121,8 @@ class DatasetTest(unittest.TestCase):
 
     def test_minimums(self):
         counts = Counter(c["category"] for c in self.cases)
-        self.assertGreaterEqual(len(self.cases), 420)
-        for category, minimum in MINIMUMS.items():
+        self.assertGreaterEqual(len(self.cases), self.total)
+        for category, minimum in self.minimums.items():
             with self.subTest(category=category):
                 self.assertGreaterEqual(counts[category], minimum)
 
@@ -125,8 +130,20 @@ class DatasetTest(unittest.TestCase):
         counts = Counter(key(c["text"]) for c in self.cases)
         self.assertEqual([], [text for text, total in counts.items() if total > 1])
 
+
+class DatasetTest(DatasetChecks, unittest.TestCase):
+    path, sha256, minimums, total = DATASET, SHA256, MINIMUMS, 420
+
     def test_mandatory_phrases(self):
         self.assertEqual(sorted(MANDATORY), sorted(c["text"] for c in self.cases if c["category"] == "obrigatorio"))
+
+
+class SecondDatasetTest(DatasetChecks, unittest.TestCase):
+    path, sha256, minimums, total = SECOND, SECOND_SHA256, SECOND_MINIMUMS, 395
+
+    def test_no_phrase_repeats_the_first_set(self):
+        first = {key(c["text"]) for c in json.loads(DATASET.read_text(encoding="utf-8"))["cases"]}
+        self.assertEqual([], [c["text"] for c in self.cases if key(c["text"]) in first])
 
 
 if __name__ == "__main__":

@@ -32,6 +32,7 @@ step cadeia-suprimentos python3 tools/security/supply_chain.py
 step neural-cadeia-suprimentos python3 tools/security/supply_chain.py --neural
 step instant-cadeia-suprimentos python3 tools/security/supply_chain.py --instant
 step neural-benchmark python3 tools/report/neural_benchmark.py --check
+step instant-benchmark python3 tools/report/instant_benchmark.py --check
 step testes python3 tools/report/neural_tests.py --check
 step matriz python3 tools/report/matrix.py --check
 step instant-compatibilidade python3 tools/report/instant_compat.py --check

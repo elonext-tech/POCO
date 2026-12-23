@@ -72,6 +72,8 @@ class InstantActivity : Activity() {
 
     /** Só o atalho protegido por DUMP entrega comandos de fora; o ícone do aplicativo ignora os extras. */
     private fun homologate(intent: Intent) {
+        // Voltar pelos aplicativos recentes entrega o mesmo pedido outra vez.
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
         if (intent.component?.className != "com.elonext.poco.instant.sample.Homologation") return
         val number = intent.getIntExtra("n", 0)
         if (intent.getBooleanExtra("benchmark", false)) measure(number)

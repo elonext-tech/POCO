@@ -1,6 +1,7 @@
 package com.elonext.poco.instant.utility
 
 import java.math.BigDecimal
+import java.math.BigInteger
 import java.math.MathContext
 import java.math.RoundingMode
 
@@ -17,6 +18,20 @@ public object Calculator {
     private val LIMIT = BigDecimal.TEN.pow(30)
     private val PRECISION = MathContext.DECIMAL128
     private val HUNDRED = BigDecimal(100)
+    private const val MAX_ZEROS = 100
+    private const val ROOT_DIGITS = 90
+
+    /** Método de Newton em inteiros: `BigDecimal.sqrt` só existe a partir do Android 13. */
+    private fun root(value: BigDecimal): BigDecimal {
+        val n = value.movePointRight(2 * ROOT_DIGITS).toBigInteger()
+        if (n.signum() == 0) return BigDecimal.ZERO
+        var x = BigInteger.ONE.shiftLeft((n.bitLength() + 1) / 2)
+        while (true) {
+            val next = (x + n / x).shiftRight(1)
+            if (next >= x) return BigDecimal(x, ROOT_DIGITS).round(PRECISION)
+            x = next
+        }
+    }
 
     private val PHRASES = listOf(
         "dividido por" to "/", "dividida por" to "/", "sobre" to "/", "multiplicado por" to "*", "multiplicada por" to "*", "vezes" to "*",
@@ -37,7 +52,7 @@ public object Calculator {
             tokens += match.groupValues[1].let { if (it == "x") "*" else if (it == "do" || it == "da") "de" else it }
             at = match.range.last + 1
         }
-        return Parser(tokens).parse()
+        return try { Parser(tokens).parse() } catch (_: ArithmeticException) { throw CalculationException("Não consigo fazer essa conta.") }
     }
 
     /** Aceita "1.234,5", "1234.5" e "1.000" (milhar). */
@@ -109,7 +124,7 @@ public object Calculator {
             val token = tokens.getOrNull(at++) ?: throw malformed()
             val value = when (token) {
                 "(" -> sum().also { if (!take(")")) throw malformed() }.number
-                "raiz" -> nested { unary().number }.let { if (it.signum() < 0) throw CalculationException("Não existe raiz real de número negativo.") else it.sqrt(PRECISION) }
+                "raiz" -> nested { unary().number }.let { if (it.signum() < 0) throw CalculationException("Não existe raiz real de número negativo.") else root(it) }
                 "metade" -> nested { unary().number }.divide(BigDecimal(2), PRECISION)
                 "dobro" -> nested { unary().number }.multiply(BigDecimal(2), PRECISION)
                 "triplo" -> nested { unary().number }.multiply(BigDecimal(3), PRECISION)
@@ -122,7 +137,11 @@ public object Calculator {
 
         private fun peek(token: String) = tokens.getOrNull(at) == token
         private fun take(token: String) = peek(token).also { if (it) at++ }
-        private fun check(value: BigDecimal) = value.also { if (it.abs() > LIMIT) throw CalculationException("Esse resultado é grande demais.") }
+        private fun check(value: BigDecimal) = value.also {
+            if (it.abs() > LIMIT) throw CalculationException("Esse resultado é grande demais.")
+            // Sem este piso, potências de números minúsculos criariam milhões de casas decimais.
+            if (it.signum() != 0 && it.scale().toLong() - it.precision() > MAX_ZEROS) throw CalculationException("Esse resultado é pequeno demais.")
+        }
         private fun <T> nested(block: () -> T): T {
             if (++depth > MAX_DEPTH) throw CalculationException("Essa conta é complicada demais.")
             return block().also { depth-- }

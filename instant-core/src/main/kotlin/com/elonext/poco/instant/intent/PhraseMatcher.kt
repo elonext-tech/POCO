@@ -1,5 +1,6 @@
 package com.elonext.poco.instant.intent
 
+import com.elonext.poco.instant.contracts.AppMatch
 import com.elonext.poco.instant.contracts.AppNames
 import com.elonext.poco.instant.contracts.CommandDefinition
 import com.elonext.poco.instant.contracts.ExecutorKind
@@ -8,6 +9,8 @@ import com.elonext.poco.instant.contracts.ParameterProblem
 import com.elonext.poco.instant.contracts.ParameterType
 import com.elonext.poco.instant.contracts.RiskLevel
 import com.elonext.poco.instant.language.NormalizedText
+import com.elonext.poco.instant.registry.CommandRegistry
+import com.elonext.poco.instant.registry.Fillers
 
 /** Uma leitura completa da frase. Mais palavras fixas ganham; depois, menos correção e menos sobra. */
 internal class Candidate(
@@ -33,7 +36,7 @@ internal class Candidate(
 }
 
 /** Percorre o grafo sobre um trecho da frase. Descartável: uma instância por consulta. */
-internal class PhraseMatcher(private val graph: PhraseGraph, private val names: AppNames, private val text: NormalizedText) {
+internal class PhraseMatcher(private val registry: CommandRegistry, private val graph: PhraseGraph, private val names: AppNames, private val text: NormalizedText) {
     private val tokens = text.tokens
     private val fixes = arrayOfNulls<PhraseGraph.Close>(tokens.size)
     private var fixed = false
@@ -41,24 +44,31 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
     private var end = 0
     private var fuzzy = false
     private val found = ArrayList<Candidate>(4)
+    private val apps = HashMap<String, List<AppMatch>>(4)
 
     private val capturedEdges = arrayOfNulls<PhraseGraph.Edge>(MAX_VALUES)
     private val captured = arrayOfNulls<Parameter>(MAX_VALUES)
     private val problems = arrayOfNulls<ParameterProblem>(MAX_VALUES)
 
+    /** A mesma busca de nome se repete em várias leituras da frase. */
+    fun find(name: String): List<AppMatch> = apps.getOrPut(name) { names.find(name) }
+
     val exhausted: Boolean get() = budget <= 0
 
     /** Melhores leituras de [from] até [to]; mais de uma quando comandos diferentes empatam. */
-    fun match(from: Int, to: Int): List<Candidate> {
+    fun match(from: Int, to: Int, exactOnly: Boolean = false): List<Candidate> {
         if (from >= to) return emptyList()
         val exact = search(from, to, false)
         val top = exact.firstOrNull()
         if (top != null && !top.unknownApp && top.problem == null) return exact
-        if (to - from > MAX_FUZZY_WORDS || !fix() || (from until to).any { graph.isGuarded(tokens[it].text) || fixes[it]?.let { fix -> graph.isGuarded(fix.word) } == true }) return exact
+        if (exactOnly || to - from > MAX_FUZZY_WORDS || !fix() || (from until to).any { sensitive(tokens[it].text) || fixes[it]?.let { fix -> graph.isGuarded(fix.word) } == true }) return exact
         val close = search(from, to, true)
         val near = close.firstOrNull() ?: return exact
         return if (top == null || near.literals > top.literals && near.problem == null) close else exact
     }
+
+    /** Palavra de comando protegido; "zap" também é nome de aplicativo e não conta. */
+    fun sensitive(word: String): Boolean = graph.isGuarded(word) && find(word).none { it.exact }
 
     private fun search(from: Int, to: Int, fuzzy: Boolean): List<Candidate> {
         end = to
@@ -66,6 +76,13 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
         found.clear()
         walk(graph.root, from, 0, 0, 0, 0, 0f, 0, false)
         val best = found.reduceOrNull { a, b -> if (b.beats(a)) b else a } ?: return emptyList()
+        // Um pacote externo nunca passa na frente de um comando protegido.
+        if (registry.isExternal(best.command.id) && best.command.risk == RiskLevel.SIMPLE) {
+            found.filter { it.command.risk != RiskLevel.SIMPLE }.reduceOrNull { a, b -> if (b.beats(a)) b else a }?.let { return listOf(it) }
+        }
+        // Na dúvida entre recusar e agir com a mesma evidência, recusar.
+        val refused = found.filter { it.command.executor == ExecutorKind.NONE && it.literals >= best.literals }
+        if (refused.isNotEmpty()) return listOf(refused.reduce { a, b -> if (b.beats(a)) b else a })
         return found.filter { it.compareTo(best) == 0 }.distinctBy { it.command.id }
     }
 
@@ -103,7 +120,7 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
             }
         }
         node.values?.forEach { if (it.fixed == null && values < MAX_VALUES) capture(it, at, literals, skipped, cost, corrected, loss, values) }
-        if (!closed && word in SKIPPED) walk(node, at + 1, literals, skipped + (if (word in ARTICLES) 0 else 1), cost + 3, corrected, loss, values, false)
+        if (!closed && word in Fillers.ALL) walk(node, at + 1, literals, skipped + (if (word in Fillers.ARTICLES) 0 else 1), cost + 3, corrected, loss, values, false)
     }
 
     private fun capture(edge: PhraseGraph.Edge, at: Int, literals: Int, skipped: Int, cost: Int, corrected: Int, loss: Float, values: Int) {
@@ -116,10 +133,11 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
         val read = when (edge.spec.type) {
             ParameterType.TEXT -> {
                 if (at > 0 && tokens[at].text in OPEN_ENDS && edge.command.executor == ExecutorKind.APP) return
-                val dropsArticle = edge.command.executor != ExecutorKind.MESSAGE || edge.known
-                for (stop in at + 1..minOf(end, at + if (edge.command.executor == ExecutorKind.APP) MAX_APP_WORDS else MAX_TEXT_WORDS)) {
+                // Nome conhecido custa menos que texto livre: em "manda sms", "sms" é o meio e não a mensagem.
+                val price = if (edge.command.executor != ExecutorKind.MESSAGE) 4 else if (edge.known) 1 else 2
+                for (stop in at + 1..minOf(end, at + if (edge.known) MAX_KNOWN_WORDS else if (edge.command.executor == ExecutorKind.APP) MAX_APP_WORDS else MAX_TEXT_WORDS)) {
                     val value = textValue(edge, at, stop) ?: continue
-                    go(Read(stop, value.value, value.problem), cost + (stop - at) * (if (dropsArticle) 4 else 2), closed = edge.command.executor != ExecutorKind.APP)
+                    go(Read(stop, value.value, value.problem), cost + (stop - at) * price, closed = edge.command.executor != ExecutorKind.APP)
                 }
                 return
             }
@@ -134,10 +152,12 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
     }
 
     /** null quando o trecho não serve para o parâmetro, e a frase não casa. */
-    private fun textValue(edge: PhraseGraph.Edge, from: Int, to: Int): Read? {
+    private fun textValue(edge: PhraseGraph.Edge, first: Int, to: Int): Read? {
+        // "para o Rafael": o artigo não faz parte do nome da pessoa.
+        val from = if (edge.spec.name == "to" && edge.command.executor == ExecutorKind.MESSAGE && first + 1 < to && tokens[first].text in Fillers.ARTICLES) first + 1 else first
         val executor = edge.command.executor
         val value = text.value(from, to)
-        if (edge.known && executor != ExecutorKind.DIAL && names.find(value).none { it.exact }) return null
+        if (edge.known && executor != ExecutorKind.DIAL && !(executor == ExecutorKind.MESSAGE && value in CHANNELS) && find(value).none { it.exact }) return null
         val checked = when (executor) {
             ExecutorKind.DIAL -> TextRules.phone(value) ?: return if (edge.known) null else Read(to, null, ParameterProblem.INVALID)
             ExecutorKind.UTILITY -> when (edge.command.arguments["op"]) {
@@ -181,7 +201,9 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
         val present: Map<String, Parameter> = values ?: emptyMap()
         if (problem == null) command.parameters.firstOrNull { it.required && it.name !in present }?.let { problem = it.name to ParameterProblem.MISSING }
         val app = (present["app"] as? Parameter.Text)?.value
-        val unknownApp = command.executor == ExecutorKind.APP && app != null && names.find(app).isEmpty()
+        val unknownApp = command.executor == ExecutorKind.APP && app != null && find(app).isEmpty()
+        // "abri o zap ontem", "abre o que eu falei": relato ou referência, não nome de aplicativo.
+        if (unknownApp && app.split(' ').any { it in NARRATIVE }) return
         // Verbo corrigido e aplicativo desconhecido seriam dois palpites seguidos.
         if (unknownApp && corrected > 0) return
         found += Candidate(command, present, problem, literals, skipped, cost, corrected, loss, unknownApp)
@@ -191,15 +213,12 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
         const val BUDGET = 40_000
         const val MAX_VALUES = 4
         const val MAX_APP_WORDS = 7
+        const val MAX_KNOWN_WORDS = 4
         const val MAX_TEXT_WORDS = 40
         const val MAX_FUZZY_WORDS = 14
-        val ARTICLES = setOf("o", "a", "os", "as", "um", "uma", "de", "do", "da", "dos", "das")
-
-        /** Palavras sem peso, puladas entre as partes fixas. Negação nunca entra aqui. */
-        val SKIPPED = ARTICLES + setOf(
-            "em", "no", "na", "nos", "nas", "ja", "logo", "agora", "aqui", "la", "so", "bem", "meu", "minha", "meus", "minhas", "seu", "sua", "esse", "essa", "este", "esta", "me",
-            "celular", "telefone", "aparelho", "poco", "rapido", "rapidinho", "pouco", "pouquinho", "bocado", "favor", "tambem", "voce", "eu", "ao", "1", "novo", "depressa", "hoje",
-        )
+        /** Meios de mensagem que não são aplicativos do dicionário. */
+        val CHANNELS = setOf("sms", "torpedo", "email")
+        val NARRATIVE = setOf("ontem", "anteontem", "que", "eu", "ele", "ela", "eles", "porque")
         val OPEN_ENDS = setOf("para", "e", "mais")
         val PAST = listOf("ou", "iu", "ava", "avam", "aram", "iram", "eram", "ando", "endo", "indo")
 
@@ -208,7 +227,7 @@ internal class PhraseMatcher(private val graph: PhraseGraph, private val names: 
             "sobre", "sobra", "cobre", "cobra", "pobre", "livro", "ligeiro", "diga", "siga", "viga", "briga", "amiga", "boca", "foca", "loca", "louca", "roca", "oca", "bola", "bolo", "cola", "cara", "caro", "carta", "carteira",
             "porta", "parte", "parque", "perto", "certo", "prato", "preto", "tempo", "templo", "campo", "corpo", "morte", "sorte", "forte", "fonte", "ponte", "conde", "onde", "quando", "tudo", "nada", "cada", "casa", "coisa", "causa",
             "pausado", "passado", "volante", "valente", "volumoso", "lenda", "linda", "lanche", "canela", "janela", "panela", "camisa", "cama", "gente", "mente", "sente", "tente", "dente", "vento", "santo", "tanto", "canto",
-            "mudou", "muito", "minha", "nunca", "jamais", "nenhum", "tarde", "noite", "manha", "ontem", "homem", "mulher", "menino", "pessoa", "mundo", "brasil", "barata", "batata", "bateu", "beber", "comer", "correr", "saber", "poder",
+            "dessa", "desse", "nessa", "nesse", "disso", "mudou", "muito", "minha", "nunca", "jamais", "nenhum", "tarde", "noite", "manha", "ontem", "homem", "mulher", "menino", "pessoa", "mundo", "brasil", "barata", "batata", "bateu", "beber", "comer", "correr", "saber", "poder",
             "poesia", "poema", "historia", "receita", "resumo", "resume", "traduz", "traduza", "explica", "explique", "significa", "criou", "inventou", "descobriu", "quem", "qual", "como", "quanto", "porque", "serve", "sirva", "segue",
             "sangue", "sala", "mala", "bala", "vaca", "saca", "maca", "praia", "chuva", "clima", "carro", "barro", "bairro", "terra", "serra", "guerra", "perna", "caverna", "taverna", "luva", "lula", "lado", "dado", "gado",
         )

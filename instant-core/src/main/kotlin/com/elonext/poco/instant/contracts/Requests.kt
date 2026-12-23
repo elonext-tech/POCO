@@ -25,7 +25,10 @@ public enum class MatchKind { EXACT, ALIAS, FUZZY, CONTEXT }
 
 /** Valores extraídos da frase, já no tipo certo. */
 public sealed interface Parameter {
-    public data class Text(val value: String, /** Trecho como foi escrito, antes de normalizar. */ val raw: String = value) : Parameter
+    public data class Text(val value: String, /** Trecho como foi escrito, antes de normalizar. */ val raw: String = value) : Parameter {
+        /** O que a pessoa disse nunca aparece por acidente em um log. */
+        override fun toString(): String = "Text(${value.length} letras)"
+    }
     public data class Number(val value: Double) : Parameter
     public data class Percent(val value: Double) : Parameter
     public data class Duration(val seconds: Long) : Parameter

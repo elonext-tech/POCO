@@ -87,7 +87,7 @@ internal class AudioControl(context: Context) {
 
     private suspend fun unmute(stream: Int, min: Int, max: Int): ActionResult {
         audio.adjustStreamVolume(stream, AudioManager.ADJUST_UNMUTE, 0)
-        settles { !audio.isStreamMute(stream) }
+        if (!settles { !audio.isStreamMute(stream) }) return if (protectedNow()) protectedResult(0) else ActionResult(ActionState.FAILED, ActionReason.SYSTEM_ERROR, 0, "still muted")
         // Reativar um fluxo que estava no zero não devolve som; sobe um nível, como faz a tecla de volume.
         if (audio.getStreamVolume(stream) == 0) return set(stream, maxOf(min, 1), min, max, percent = false)
         return ActionResult(ActionState.CONFIRMED, observed = percent(audio.getStreamVolume(stream), min, max))

@@ -92,7 +92,11 @@ class EvaluationTest {
 
     private fun file(name: String) = File(System.getProperty("poco.instant.evaluation"), name)
 
-    @Test fun `primeiro conjunto independente`() = evaluate(file("evaluation.json"))
+    /** Virou conjunto de desenvolvimento: as falhas da primeira medição guiaram correções. */
+    @Test fun `primeiro conjunto`() = evaluate(file("evaluation.json"))
+
+    /** Escrito por outro agente depois; medido uma vez com a linguagem já congelada. */
+    @Test fun `segundo conjunto independente`() = evaluate(file("evaluation-2.json"))
 
     @Test
     fun `aproximacao nunca chega a comando sensivel`() {

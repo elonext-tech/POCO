@@ -13,7 +13,7 @@ public sealed interface Action {
     public data class Alarm(val hour: Int, val minute: Int) : Action
 
     /** Abre o discador com o número preenchido; quem liga é o usuário. */
-    public data class Dial(val number: String?) : Action
+    public data class Dial(val number: String?) : Action { override fun toString(): String = "Dial(${if (number == null) "vazio" else "com número"})" }
 
     /** Destino já conferido pela política de links; ver `deeplink`. */
     public data class OpenLink(val link: SafeLink) : Action
