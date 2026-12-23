@@ -175,7 +175,8 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
         if (executor == ExecutorKind.APP && (from until to).all { tokens[it].text in Fillers.ARTICLES }) return null
         // "abre o zap, sobe a foto": nome de aplicativo não atravessa uma pausa.
         if (executor == ExecutorKind.APP && (from + 1 until to).any { tokens[it].breakBefore } && find(value).none { it.exact }) return null
-        if (edge.known && executor != ExecutorKind.DIAL && !(executor == ExecutorKind.MESSAGE && value in CHANNELS) && find(value).none { it.exact }) return null
+        // "entra no yotube": nome quase igual vale para abrir aplicativo; [outcome] desconta a diferença.
+        if (edge.known && executor != ExecutorKind.DIAL && !(executor == ExecutorKind.MESSAGE && value in CHANNELS) && find(value).none { it.exact || executor == ExecutorKind.APP && value.length >= NEAR_LENGTH && it.similarity >= NEAR && !graph.knows(value) && value !in REAL_WORDS }) return null
         val checked = when (executor) {
             ExecutorKind.DIAL -> TextRules.phone(value) ?: return if (edge.known) null else Read(to, null, ParameterProblem.INVALID)
             ExecutorKind.UTILITY -> when (edge.command.arguments["op"]) {
@@ -230,6 +231,8 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
 
     private companion object {
         const val MAX_VALUES = 4
+        const val NEAR = 0.85f
+        const val NEAR_LENGTH = 6
         const val MAX_APP_WORDS = 7
         const val MAX_UNKNOWN_WORDS = 4
         const val MAX_KNOWN_WORDS = 4

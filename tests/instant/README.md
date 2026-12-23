@@ -139,6 +139,8 @@ Contestações: nenhuma.
 
 Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da primeira medição: 539 casos lidos, 1 frase trocada em `transcricao` por ambiguidade de tempo verbal, com o mesmo rótulo.
 
+Primeira medição, em 23/12/2026, com a linguagem congelada em `3f482b5`: **92,02%** em variações e transcrições (346 de 376), abaixo dos 98% exigidos; negativos 73 de 73, sensíveis 57 de 59, ambíguos 30 de 31. Nenhuma execução indevida em negativos, sensíveis ou ambíguos e três em pedidos legítimos entendidos como outro. O texto está em `reports/instant/evaluation/`. As falhas guiaram correções, então o conjunto passou ao desenvolvimento.
+
 Contestações: nenhuma.
 
 `python3 -m unittest discover -s tests/instant` confere a integridade dos seis conjuntos, não a precisão do interpretador.

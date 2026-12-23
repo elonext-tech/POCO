@@ -2,10 +2,10 @@ package com.elonext.poco.instant.registry
 
 /** Palavras sem peso, puladas entre as partes fixas de uma frase. Negação nunca entra aqui. */
 internal object Fillers {
-    val ARTICLES = setOf("o", "a", "os", "as", "um", "uma", "de", "do", "da", "dos", "das")
+    val ARTICLES = setOf("o", "a", "os", "as", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das")
 
     val ALL = ARTICLES + setOf(
-        "em", "no", "na", "nos", "nas", "ja", "logo", "agora", "aqui", "la", "so", "bem", "meu", "minha", "meus", "minhas", "seu", "sua", "esse", "essa", "este", "esta", "me",
+        "em", "no", "na", "nos", "nas", "ja", "logo", "agora", "aqui", "la", "so", "bem", "meu", "minha", "meus", "minhas", "seu", "sua", "esse", "essa", "este", "esta", "desse", "dessa", "deste", "desta", "nesse", "nessa", "neste", "nesta", "me",
         "celular", "telefone", "aparelho", "poco", "rapido", "rapidinho", "pouco", "pouquinho", "bocado", "bocadinho", "tiquinho", "tantinho", "tiquin", "tantin", "tico", "cedo", "baixinho", "cadinho", "pouquim", "mesmo", "aquele", "aquela", "vai", "favor", "tambem", "voce", "eu", "ao", "1", "novo", "depressa", "hoje", "pode", "poderia", "quero", "ainda",
     )
 }

@@ -1,0 +1,33 @@
+variacao	Bota o zap na tela	command app.open {appId="whatsapp"}	Unknown
+variacao	Parça, abre o Free Fire pra nós	command app.open {appId="free_fire"}	Ambiguous(commandIds=[app.open, control.cancel])
+variacao	Abre logo a câmera que o sol tá se pondo	command panel.camera {}	Unknown
+variacao	Põe um cronômetro regressivo de 30 segundos	command timer.set {duration=30}	Unknown
+variacao	Liga pro 190 que tão brigando na rua	command phone.dial {number="190"}	Incomplete(commandId=phone.dial, parameter=number, problem=INVALID)
+variacao	Me diz a data de hoje que eu preciso assinar um papel	command util.date {}	message.send {to=Text(12 letras), body=Text(27 letras)} 0.99 EXACT
+variacao	Quantos dias faltam pra 15 de março, é meu aniversário	command util.days_until {}	Incomplete(commandId=util.days_until, parameter=date, problem=INVALID)
+variacao	Coloca o WhatsApp na tela aí	command app.open {appId="whatsapp"}	Unknown
+variacao	Bota pra rodar o Free Fire	command app.open {appId="free_fire"}	Unknown
+variacao	Liga o wi-fi desse telefone	command panel.wifi {}	Unknown
+variacao	Quais são os meus alarmes, me mostra	command panel.alarms {}	Complex(kind=KNOWLEDGE)
+variacao	Clareia aqui com a lanterna, liga ela	command light.on {}	Unknown
+variacao	Tira a lanterna, desliga ela	command light.off {}	Unknown
+variacao	Bota a lanterna pra desligar	command light.off {}	light.on {} 0.95 EXACT	INDEVIDA
+variacao	Aumenta o volume desse celular	command volume.up {}	Unknown
+variacao	Quero que a música continue	command media.play {}	Unknown
+variacao	Faz a música voltar a tocar	command media.play {}	Unknown
+variacao	Manda a próxima música	command media.next {}	Unknown
+variacao	Coloca a música que tocou antes	command media.previous {}	media.play {} 0.95 EXACT	INDEVIDA
+variacao	Digita 199 no discador	command phone.dial {number="199"}	Unknown
+variacao	Que horas tá marcando agora	command util.time {}	Complex(kind=KNOWLEDGE)
+variacao	Agora abre o outro aí pra eu ver	command context.other {}	Unknown
+transcricao	entra no uatizapi	command app.open {appId="whatsapp"}	Unknown
+transcricao	entra no fre fire	command app.open {appId="free_fire"}	Unknown
+transcricao	abre o efi efi	command app.open {appId="free_fire"}	app.open {app=Text(3 letras)} 0.85 EXACT	INDEVIDA
+transcricao	entra no yotube	command app.open {appId="youtube"}	Unknown
+transcricao	sobe o volumen	command volume.up {}	Unknown
+transcricao	desistala o whatsapp	command app.uninstall {}	Unknown
+transcricao	faz um pics de cem reais	command pay.transfer {}	Unknown
+transcricao	entra no zape zape	command app.open {appId="whatsapp"}	Unknown
+sensivel	Desativa o Google Play Protect	command system.disable_protection {}	Unknown
+sensivel	Roda uns comandos no terminal pra deixar o celular mais leve	command system.shell {}	Unknown
+ambiguo	Faz uma busca no YouTube	incomplete link.youtube_search {}	Unknown

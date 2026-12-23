@@ -7,6 +7,7 @@ import com.elonext.poco.instant.contracts.IntentEngine
 import com.elonext.poco.instant.contracts.Interpretation
 import com.elonext.poco.instant.contracts.MatchKind
 import com.elonext.poco.instant.contracts.Parameter
+import com.elonext.poco.instant.contracts.ParameterProblem
 import com.elonext.poco.instant.contracts.RiskLevel
 import com.elonext.poco.instant.contracts.Similarity
 import com.elonext.poco.instant.language.FuzzyMatcher
@@ -124,6 +125,8 @@ public class FastIntentEngine(
                 return Interpretation.Negated(whole.first().command.id)
             }
             asked(from, to, whole, depth)?.let { return it }
+            // "liga pro 190 que tão brigando", "faltam quantos dias pra 15 de março, é meu aniversário": o valor é só o começo.
+            if (negation < 0 && whole.firstOrNull()?.problem?.second == ParameterProblem.INVALID) (clauses(from, to, depth) as? Interpretation.Command)?.let { return it }
             // "não precisa mais" é frase do catálogo; em qualquer outra, o "não" nega.
             if (negation >= 0 && whole.firstOrNull()?.command?.executor == ExecutorKind.CONTROL) return outcome(whole)
             if (whole.isEmpty()) ceasing(from, to)?.let { return it }
@@ -176,7 +179,7 @@ public class FastIntentEngine(
                 if (left.unknownApp && !marked) continue
                 val right = resolve(next, to, depth + 1)
                     ?: if (tokens[next].text == "para" && next + 1 < to) resolve(next + 1, to, depth + 1) else null
-                if (marked) same(left, right)?.let { return it }
+                if (marked) (same(left, right) ?: echoed(left, from, cut, next, to, depth))?.let { return it }
                 // "bora de Free Fire, abre aí" e "esquece, não precisa mais" repetem o mesmo pedido.
                 if (marked && command(right) == left.command.id && !left.unknownApp && (right is Interpretation.Incomplete || left.command.executor == ExecutorKind.CONTROL)) {
                     return outcome(listOf(left))?.let { if (it is Interpretation.Command) lower(it, 0.05f) else it }
@@ -345,7 +348,7 @@ public class FastIntentEngine(
 
         private fun explains(from: Int, to: Int, request: Interpretation?, depth: Int, imperative: Boolean): Boolean {
             // "meu sobrinho pediu, procura X": quem fala repassa o pedido; [explained] ainda pergunta antes.
-            if ((from until to).any { tokens[it].text in CONDITIONS && !(imperative && it == to - 1 && it > from && tokens[it].text == "pediu") }) return false
+            if ((from until to).any { tokens[it].text in CONDITIONS && !reflexive(it, to) && !(imperative && it == to - 1 && it > from && tokens[it].text == "pediu") }) return false
             val first = (from until to).firstOrNull { tokens[it].text !in Fillers.ALL } ?: return true
             // "abre o zap, sobe a foto": outro pedido, que não foi entendido.
             if (imperative && graph.isVerb(tokens[first].text) && !tokens[first].text.endsWith("r") && tokens[first].text !in GOING) return false
@@ -354,6 +357,17 @@ public class FastIntentEngine(
                 is Interpretation.Negated -> tokens.subList(from, to).zipWithNext().any { (a, b) -> a.text in NEGATIONS && b.text in COMPLAINTS }
                 else -> command(heard) == command(request) || (!imperative && tokens[from].text in FIRST_PERSON && registry[command(heard).orEmpty()]?.risk == RiskLevel.SIMPLE)
             }
+        }
+
+        /** "que o sol tá se pondo": aqui o "se" não é condição. */
+        private fun reflexive(at: Int, to: Int) = tokens[at].text == "se" && at > 0 && tokens[at - 1].text.let { it == "esta" || it == "estao" || it == "vai" } && at + 1 < to && (tokens[at + 1].text.endsWith("ndo") || tokens[at + 1].text.endsWith("r"))
+
+        /** "tira a lanterna, desliga ela": o pronome repete o objeto do primeiro pedido. */
+        private fun echoed(left: Candidate, from: Int, cut: Int, next: Int, to: Int, depth: Int): Interpretation? {
+            if (to - next != 2 || tokens[next + 1].text !in PRONOUNS || !graph.isVerb(tokens[next].text) || left.command.risk != RiskLevel.SIMPLE) return null
+            val rest = (from until cut).filter { !graph.isVerb(tokens[it].text) && tokens[it].text !in Fillers.ALL }.map { tokens[it] }
+            val again = Reading(NormalizedText(text.original, listOf(tokens[next]) + rest.filter { it.text != "com" }), effort).resolve(0, rest.count { it.text != "com" } + 1, depth + 1)
+            return if (command(again) == left.command.id) outcome(listOf(left)) else null
         }
 
         /** "solta o som, dá play": o mesmo pedido dito de dois jeitos; "quero o outro, abre aí" só repete o verbo. */
@@ -380,6 +394,8 @@ public class FastIntentEngine(
             if (whole.firstOrNull()?.command?.executor != ExecutorKind.MESSAGE || (from until minOf(from + 2, to)).none { tokens[it].text in TELLING }) return null
             val at = (from + 1 until to).firstOrNull { tokens[it].text == "que" || tokens[it].text == "qual" } ?: return null
             val start = if (tokens[at - 1].text == "em") at - 1 else at
+            // "me diz a data de hoje que eu preciso assinar um papel"
+            (resolve(from, at, depth + 1) as? Interpretation.Command)?.takeIf { registry[it.commandId]?.executor == ExecutorKind.UTILITY }?.let { return lower(it, 0.05f) }
             val answer = resolve(start, to, depth + 1) as? Interpretation.Command ?: return null
             return if (registry[answer.commandId]?.executor == ExecutorKind.UTILITY) lower(answer, 0.05f) else null
         }
@@ -473,6 +489,7 @@ public class FastIntentEngine(
         /** Formas do catálogo que também abrem um relato: "tem gente dormindo", "está escuro". */
         val GOING = setOf("vai", "ir", "ver", "tem", "ha", "esta", "sao", "da", "vao", "faz")
         val NEEDING = setOf("preciso", "precisava", "precisando", "precisamos")
+        val PRONOUNS = setOf("ela", "ele", "elas", "eles")
         val POINTING = setOf("esse", "essa", "este", "esta", "isso", "aquele", "aquela", "o", "a", "e")
         val DETERMINERS = setOf("o", "a", "os", "as", "meu", "minha", "meus", "minhas", "esse", "essa", "este")
         val POSSESSIVE = setOf("de", "do", "da", "dos", "das")

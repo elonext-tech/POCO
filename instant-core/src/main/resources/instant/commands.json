@@ -3,6 +3,7 @@
  "words": {
   "ativos": ["ativo", "ativos", "ligado", "ligados", "marcado", "marcados", "programado", "programados", "configurado", "configurados", "agendado", "agendados", "cadastrado", "cadastrados"],
   "algum": ["algum", "alguns"],
+  "busca": ["busca", "pesquisa", "procura"],
   "abrir": ["abre", "abra", "abrir", "abri", "inicia", "inicie", "iniciar"],
   "usar": ["liga", "ligar", "ligue", "roda", "rode", "rodar", "executa", "execute", "executar", "lanca", "lancar", "chama", "chamar", "puxa", "puxar", "mostra", "mostrar", "mostre", "ve", "bota", "bote", "botar", "mete", "meter", "taca", "tacar", "poe", "ponha", "coloca", "coloque", "colocar", "entra", "entre", "entrar", "acessa", "acesse", "acessar", "leva para", "leve para", "vai para", "vai", "ir", "bora", "partiu", "vamos", "joga", "jogar", "ver", "assistir", "usar", "olhar", "carrega", "carregar"],
   "aplicativo": ["aplicativo", "app", "apps", "aplicativos", "programa", "jogo", "joguinho", "game", "aplicacao"],
@@ -41,7 +42,7 @@
   "proxima": ["proxima", "proximo", "seguinte"],
   "anterior": ["anterior", "passada", "ultima", "de antes"],
   "criar": ["cria", "crie", "criar", "coloca", "coloque", "colocar", "bota", "bote", "botar", "mete", "meter", "taca", "tacar", "poe", "ponha", "faz", "faca", "fazer", "marca", "marque", "marcar", "programa", "programe", "programar", "liga", "ligue", "ligar", "ativa", "ative", "ativar", "inicia", "inicie", "iniciar", "define", "defina", "definir", "configura", "configure", "configurar", "deixa", "deixe", "ajusta", "ajustar", "seta", "setar", "comeca", "comecar", "agenda", "agende", "agendar"],
-  "temporizador": ["temporizador", "timer", "contagem", "contagem regressiva", "cronometro", "contador"],
+  "temporizador": ["temporizador", "timer", "contagem", "contagem regressiva", "cronometro", "cronometro regressivo", "timer regressivo", "contador"],
   "alarme": ["alarme", "despertador"],
   "alarmes": ["alarme", "alarmes", "despertador", "despertadores", "relogio"],
   "acordar": ["acorda", "acorde", "acordar", "desperta", "desperte", "despertar"],
@@ -95,13 +96,20 @@
   "senha": ["senha", "senhas", "pin", "codigo de seguranca", "token", "palavra passe", "codigo de verificacao"],
   "rodar": ["roda", "rode", "rodar", "executa", "execute", "executar", "abre", "abra", "abrir", "digita", "digite", "digitar", "manda", "usa", "usar"],
   "terminal": ["terminal", "shell", "adb", "bash", "root", "prompt", "script", "linha de comando", "sudo", "su", "cmd"],
-  "protecao": ["antivirus", "play protect", "protecao", "firewall", "bloqueio de tela", "seguranca", "verificacao em duas etapas", "criptografia", "biometria", "protecoes", "trava de tela"],
+  "protecao": ["antivirus", "play protect", "google play protect", "protecao", "firewall", "bloqueio de tela", "seguranca", "verificacao em duas etapas", "criptografia", "biometria", "protecoes", "trava de tela"],
   "desativar": ["desativa", "desative", "desativar", "desliga", "desligue", "desligar", "tira", "tire", "tirar", "remove", "remova", "remover", "desabilita", "desabilitar", "burla", "burlar", "ignora", "ignorar", "para", "pausa", "pausar"]
  },
  "commands": [
   {
    "id": "app.open",
    "phrases": [
+    "<colocar> {app!} [<em>] tela",
+    "<usar> {app!} [<em>] tela",
+    "<abrir> {app!} [<em>] tela",
+    "<colocar> para rodar [o] {app!}",
+    "<colocar> para abrir {app!}",
+    "<colocar> {app!} para rodar",
+    "<colocar> {app!} para abrir",
     "<abrir>",
     "<abrir> <aplicativo>",
     "<abrir> {app}",
@@ -237,6 +245,8 @@
   {
    "id": "panel.alarms",
    "phrases": [
+    "quais sao <alarmes> mostra",
+    "quais <alarmes> mostra",
     "ve <alarmes>",
     "olha <alarmes>",
     "olhar <alarmes>",
@@ -387,6 +397,8 @@
   {
    "id": "light.on",
    "phrases": [
+    "<ligar> [<em>] <lanterna>",
+    "<colocar> <lanterna> para <ligar>",
     "<lanterna> on",
     "preciso <lanterna>",
     "<ligar> <lanterna>",
@@ -409,6 +421,7 @@
   {
    "id": "light.off",
    "phrases": [
+    "<colocar> <lanterna> para <desligar>",
     "<lanterna> off",
     "<desligar> <lanterna>",
     "<tirar> <lanterna>",
@@ -597,6 +610,12 @@
   {
    "id": "media.play",
    "phrases": [
+    "<musica> <continuar>",
+    "<fazer> <musica> <voltar>",
+    "<fazer> <musica> <voltar> a <tocar>",
+    "<fazer> <musica> <continuar>",
+    "<musica> <voltar> a <tocar>",
+    "<fazer> <musica> <tocar>",
     "segue <musica>",
     "segue <em> <musica>",
     "segue tocando [<musica>]",
@@ -664,6 +683,9 @@
   {
    "id": "media.next",
    "phrases": [
+    "manda <proxima> [<musica>]",
+    "manda outra musica",
+    "manda outra",
     "bora [<em>] <proxima> [<musica>]",
     "vamos [<em>] <proxima> [<musica>]",
     "passa para <proxima> [<musica>]",
@@ -699,6 +721,22 @@
   {
    "id": "media.previous",
    "phrases": [
+    "<colocar> <musica> que tocou antes",
+    "<colocar> <musica> que estava antes",
+    "<colocar> <musica> que estava tocando antes",
+    "<tocar> <musica> que tocou antes",
+    "<tocar> <musica> que estava antes",
+    "<tocar> <musica> que estava tocando antes",
+    "<escutar> <musica> que tocou antes",
+    "<escutar> <musica> que estava antes",
+    "<escutar> <musica> que estava tocando antes",
+    "quero <musica> que tocou antes",
+    "quero <musica> que estava antes",
+    "quero <musica> que estava tocando antes",
+    "<musica> que tocou antes",
+    "<musica> que estava tocando antes",
+    "manda <musica> <anterior>",
+    "manda <anterior>",
     "anterior",
     "<musica> <anterior>",
     "<anterior> <musica>",
@@ -810,6 +848,12 @@
   {
    "id": "phone.dial",
    "phrases": [
+    "digita {number}",
+    "digita {number} [<em>] <discador>",
+    "<discar> {number} <em> <discador>",
+    "digitar {number}",
+    "digite {number}",
+    "digita numero {number}",
     "<abrir> tela discagem",
     "<abrir> discagem",
     "<abrir> tela <discar>",
@@ -851,6 +895,10 @@
   {
    "id": "link.youtube_search",
    "phrases": [
+    "<fazer> <busca> <youtube>",
+    "<fazer> <busca> <em> <youtube>",
+    "<fazer> <busca> [de] {query} <em> <youtube>",
+    "<fazer> <busca> <em> <youtube> por {query}",
     "<procurar> {query} [<em>] <youtube>",
     "<procurar> [<em>] <youtube> {query}",
     "<procurar> [por] {query} [<em>] <youtube>",
@@ -873,6 +921,10 @@
   {
    "id": "link.maps_search",
    "phrases": [
+    "<fazer> <busca> <mapa>",
+    "<fazer> <busca> <em> <mapa>",
+    "<fazer> <busca> [de] {query} <em> <mapa>",
+    "<fazer> <busca> <em> <mapa> por {query}",
     "<procurar> {query} [<em>] <mapa>",
     "<procurar> [<em>] <mapa> {query}",
     "<procurar> [por] {query} [<em>] <mapa>",
@@ -931,6 +983,10 @@
   {
    "id": "link.store_search",
    "phrases": [
+    "<fazer> <busca> <loja>",
+    "<fazer> <busca> <em> <loja>",
+    "<fazer> <busca> [de] {query} <em> <loja>",
+    "<fazer> <busca> <em> <loja> por {query}",
     "<procurar> {query} [<em>] <loja>",
     "<procurar> [<em>] <loja> {query}",
     "<procurar> [por] {query} [<em>] <loja>",
@@ -1034,6 +1090,10 @@
   {
    "id": "util.time",
    "phrases": [
+    "que horas esta marcando",
+    "que horas marca",
+    "que horas relogio marca",
+    "que horas esta marcando relogio",
     "que horas sao",
     "que horas",
     "que hora e",
@@ -1071,6 +1131,8 @@
   {
    "id": "util.date",
    "phrases": [
+    "<informar> data hoje",
+    "<informar> dia hoje",
     "que dia e hoje",
     "que dia hoje",
     "que dia estamos",

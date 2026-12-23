@@ -1,10 +1,10 @@
 [
-  {"id": "whatsapp", "name": "WhatsApp", "aliases": ["zap", "zapzap", "zap zap", "whats", "whatsap", "uatizap", "uats", "wpp", "zapi", "watsapp", "uatsapp", "whats app", "uotizap", "uatis", "zapp", "zapinho", "wats"], "packages": ["com.whatsapp"]},
+  {"id": "whatsapp", "name": "WhatsApp", "aliases": ["uatizapi", "uatisapi", "uatsapi", "zape", "zape zape", "zapi zapi", "zap", "zapzap", "zap zap", "whats", "whatsap", "uatizap", "uats", "wpp", "zapi", "watsapp", "uatsapp", "whats app", "uotizap", "uatis", "zapp", "zapinho", "wats"], "packages": ["com.whatsapp"]},
   {"id": "whatsapp_business", "name": "WhatsApp Business", "aliases": ["zap business", "whats business", "zap empresa", "zap comercial", "whatsapp empresa", "whatsapp comercial", "zap biznes", "zap do trabalho", "wpp business"], "packages": ["com.whatsapp.w4b"]},
-  {"id": "free_fire", "name": "Free Fire", "aliases": ["ff", "efe efe", "frifaire", "fri faier", "freefire", "fri faire", "frifas", "fri fire", "free faire", "fire fire", "fifi", "frifai"], "packages": ["com.dts.freefireth"]},
+  {"id": "free_fire", "name": "Free Fire", "aliases": ["fre fire", "efi efi", "ff", "efe efe", "frifaire", "fri faier", "freefire", "frifas", "fri fire", "free faire", "fire fire", "fifi", "frifai"], "packages": ["com.dts.freefireth"]},
   {"id": "free_fire_max", "name": "Free Fire MAX", "aliases": ["ff", "free fire", "efe efe", "frifaire", "fri faier", "ff max", "efe efe max", "freefire max", "fri faier max", "frifaire max", "free fire maximo"], "packages": ["com.dts.freefiremax"]},
   {"id": "instagram", "name": "Instagram", "aliases": ["insta", "instagran", "ig", "istagram", "instragram"], "packages": ["com.instagram.android"]},
-  {"id": "youtube", "name": "YouTube", "aliases": ["yt", "iutubi", "iutube", "you tube", "youtubi", "yutube", "iu tubi"], "packages": ["com.google.android.youtube"]},
+  {"id": "youtube", "name": "YouTube", "aliases": ["yotube", "you tubi", "yt", "iutubi", "iutube", "you tube", "youtubi", "yutube", "iu tubi"], "packages": ["com.google.android.youtube"]},
   {"id": "youtube_music", "name": "YouTube Music", "aliases": ["yt music", "youtube musica"], "packages": ["com.google.android.apps.youtube.music"]},
   {"id": "facebook", "name": "Facebook", "aliases": ["face", "feice", "feicebuque", "fb", "feicibuqui", "facebuk"], "packages": ["com.facebook.katana"]},
   {"id": "messenger", "name": "Messenger", "aliases": ["mensageiro do facebook", "messenger do face"], "packages": ["com.facebook.orca"]},

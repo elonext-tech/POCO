@@ -8,7 +8,7 @@ public object LanguageNormalizer {
     private const val MAX_SCANNED = 4 * MAX_LENGTH
 
     private val WORDS = mapOf(
-        "fas" to "faz", "porfavor" to "favor", "pfavor" to "favor", "oque" to "que", "eskece" to "esquece", "di" to "de", "nu" to "em",
+        "fas" to "faz", "volumen" to "volume", "volumi" to "volume", "volumem" to "volume", "desistala" to "desinstala", "disinstala" to "desinstala", "desinstal" to "desinstala", "pics" to "pix", "piks" to "pix", "piquis" to "pix", "pixi" to "pix", "pfavor" to "favor", "oque" to "que", "eskece" to "esquece", "di" to "de", "nu" to "em",
         "vc" to "voce", "vcs" to "voce", "ce" to "voce", "oce" to "voce", "tu" to "voce", "pra" to "para", "pro" to "para", "pras" to "para", "pros" to "para", "p" to "para",
         "prum" to "para", "pruma" to "para", "q" to "que", "oq" to "que", "tb" to "tambem", "tbm" to "tambem", "hj" to "hoje", "qto" to "quanto", "qnt" to "quanto", "qnto" to "quanto",
         "qts" to "quantos", "qtos" to "quantos", "msg" to "mensagem", "msgs" to "mensagens", "mensage" to "mensagem", "config" to "configuracoes", "configs" to "configuracoes",
@@ -65,6 +65,7 @@ public object LanguageNormalizer {
         "ajuda aqui", "urgente", "desculpa", "desculpe", "vem ca", "vamos la", "pronto", "perfeito", "otimo", "maravilha", "assim", "bem", "pois e", "pois", "e urgente", "tenho pressa", "estou com pressa",
     )
     private val TRAILING = sequences(
+        "para nos", "para gente", "para a gente", "para eu ver", "para eu olhar", "para nos ver", "para gente ver",
         "por favor", "por gentileza", "favor", "mano", "cara", "velho", "veio", "parca", "parceiro", "amigo", "amiga", "irmao", "bicho", "elonext", "ei elonext", "para mim", "para eu", "agora", "ja", "aqui", "la", "rapidinho",
         "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "em", "ein", "hem", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so", "ainda", "que esta tocando", "que esta tocando agora", "sem demora", "entao", "mesmo", "vai", "so", "vamos", "bora", "meu filho", "minha filha", "filho", "filha", "menino", "menina", "moco", "moca", "querido", "querida", "meu bem", "meu rei", "amor", "rapaz", "homi", "homem", "tio", "tia", "senhor", "senhora",
         "muito obrigado", "muito obrigada", "agradeco", "agradecido", "agradecida", "desde ja agradeco", "rapidao", "bem rapidao", "bem rapido", "ligeiro", "bem ligeiro", "ligeirinho", "por gentil", "anda", "anda logo", "depressa", "ja ja", "de uma vez", "tudo bem", "esta bem", "pode", "tipo", "por enquanto", "por agora", "por ora", "por hora", "no momento", "nesse momento", "neste momento", "dessa vez", "desta vez", "so dessa vez", "nesse instante", "neste instante", "imediatamente", "urgente", "com urgencia", "o quanto antes", "pelo amor de deus", "eu", "me", "um instante",
@@ -206,7 +207,7 @@ public object LanguageNormalizer {
         val out = ArrayList<Token>(tokens.size)
         for (token in tokens) {
             val last = out.lastOrNull()
-            if (last != null && last.text == token.text && token.text.length > 1 && token.text != "efe" && !counts(token.text)) out[out.size - 1] = Token(last.text, last.start, token.end, last.breakBefore)
+            if (last != null && last.text == token.text && token.text.length > 1 && token.text != "efe" && token.text != "efi" && !counts(token.text)) out[out.size - 1] = Token(last.text, last.start, token.end, last.breakBefore)
             else out += token
         }
         return out

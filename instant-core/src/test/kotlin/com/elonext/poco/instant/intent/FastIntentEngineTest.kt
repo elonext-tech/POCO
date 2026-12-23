@@ -42,6 +42,27 @@ class FastIntentEngineTest {
         assertTrue("\n" + wrong.joinToString("\n"), wrong.isEmpty())
     }
 
+    @Test fun `necessidade pronome motivo e canal`() = check("""
+        preciso da câmera => panel.camera
+        tô precisando de um timer de dez minutos => timer.set duration=600s
+        me leva pros alarmes => panel.alarms
+        escuta, liga a lanterna => light.on
+        escuta música => media.play
+        diminui o som do toque de notificações => volume.down stream=NOTIFICATION
+        tira a lanterna, desliga ela => light.off
+        bota a lanterna pra desligar => light.off
+        abre a câmera que o sol tá se pondo => panel.camera
+        abre a câmera se chover => ?
+        liga pro 190 que tão brigando => phone.dial number=190
+        quantos gramas tem um quilo e meio => util.convert to=gramas value=1.5 from=quilo
+        liga o blu tuf => panel.bluetooth
+        não ativa o bluetooth por enquanto => NEG panel.bluetooth
+        entra no yotubi => app.open app=yotubi
+        esqueci a senha do banco, me mostra => system.password
+        bota o zap na tela => app.open app=zap
+        ela disse, abre o zap => ?
+    """)
+
     @Test fun `os comandos obrigatórios`() = check("""
         Abre o Zap => app.open app=zap
         Abre WhatsApp => app.open app=whatsapp
