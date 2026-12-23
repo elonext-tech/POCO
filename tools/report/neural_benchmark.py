@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "reports/neural"
-LABEL = {"HOST_JVM": "computador (JVM)", "EMULATOR": "emulador sem aceleração de hardware", "PHYSICAL": "aparelho físico"}
+LABEL = {"HOST_JVM": "computador (JVM)", "EMULATOR": "emulador sem aceleração de hardware", "PHYSICAL_DEVICE": "aparelho físico"}
 
 
 def num(value: float, digits: int = 3) -> str:
@@ -33,12 +33,11 @@ def xnnpack(rows: list[dict]) -> list[str]:
 
 
 def main() -> int:
+    files = [p for p in [REPORTS / "host/benchmark.json", *sorted(REPORTS.glob("instrumented/**/*benchmark*.json")), *sorted(REPORTS.glob("physical/**/*benchmark*.json"))] if p.is_file()]
+    poco = any(r["context"]["isPoco"] for p in files for r in json.loads(p.read_text()))
     lines = ["# Relatório de benchmark do Neural Engine", "",
-             "Gerado por `tools/report/neural_benchmark.py`. **Nenhum número foi medido em um aparelho POCO.** Computador e emulador servem para comprovar o funcionamento e comparar motores no mesmo ambiente; não preveem o desempenho em um telefone.", ""]
-    files = [REPORTS / "host/benchmark.json", *sorted((REPORTS / "instrumented").glob("*benchmark*.json"))]
+             "Gerado por `tools/report/neural_benchmark.py`. " + ("" if poco else "**Nenhum número foi medido em um aparelho POCO.** ") + "Computador e emulador servem para comprovar o funcionamento e comparar motores no mesmo ambiente; não preveem o desempenho em um telefone.", ""]
     for path in files:
-        if not path.is_file():
-            continue
         rows = json.loads(path.read_text())
         if not rows:
             continue

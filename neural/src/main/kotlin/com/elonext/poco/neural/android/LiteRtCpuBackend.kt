@@ -15,6 +15,7 @@ import com.elonext.poco.neural.contracts.Tensor
 import org.tensorflow.lite.Interpreter
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
@@ -27,6 +28,9 @@ public class LiteRtCpuBackend internal constructor(
     private val observer: DelegateObserver,
 ) : InferenceBackend {
     public constructor(useXnnpack: Boolean = true) : this(useXnnpack, NativeLibraries.App, DelegateLog)
+
+    /** Aberturas seguidas sem nenhuma prova: há aparelhos com o log desativado, e insistir custaria tempo a cada sessão. */
+    private val silent = AtomicInteger()
 
     override val backend: Backend = Backend.CPU_OPTIMIZED
     override val name: String = if (useXnnpack) "litert-xnnpack" else "litert-builtin"
@@ -48,9 +52,10 @@ public class LiteRtCpuBackend internal constructor(
         }
         try {
             var delegation: XnnpackDelegation? = null
-            if (useXnnpack) {
+            if (useXnnpack && silent.get() < MAX_SILENT) {
                 // O sistema pode ter descartado a linha: abre-se de novo uma única vez, e a prova é sempre da sessão entregue.
                 delegation = observer.observe(create) ?: observer.observe(create)
+                if (delegation == null) silent.incrementAndGet() else silent.set(0)
             } else {
                 create()
             }
@@ -63,6 +68,8 @@ public class LiteRtCpuBackend internal constructor(
             throw e
         }
     }
+
+    internal companion object { const val MAX_SILENT = 2 }
 }
 
 /** Operadores personalizados e do TensorFlow completo não existem neste runtime. */
