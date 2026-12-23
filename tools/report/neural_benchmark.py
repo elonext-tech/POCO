@@ -28,8 +28,10 @@ def xnnpack(rows: list[dict]) -> list[str]:
     pairs = [(m, by[m, "litert-builtin"], ns) for (m, e), ns in sorted(by.items()) if e == "litert-xnnpack" and (m, "litert-builtin") in by]
     if not pairs:
         return []
+    worse = [m for m, a, b in pairs if b > a]
+    note = f"Ficou mais lento com XNNPACK em {len(worse)} de {len(pairs)} modelos" + (f": {', '.join(worse)}." if worse else ".")
     out = ["", "Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):", "", "| Modelo | Sem XNNPACK (ms) | Com XNNPACK (ms) | Razão |", "|---|---|---|---|"]
-    return out + [f"| {m} | {num(a / 1e6)} | {num(b / 1e6)} | {num(a / b, 2)}x |" for m, a, b in pairs]
+    return out + [f"| {m} | {num(a / 1e6)} | {num(b / 1e6)} | {num(a / b, 2)}x |" for m, a, b in pairs] + ["", note + " A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação."]
 
 
 def main() -> int:
@@ -45,7 +47,7 @@ def main() -> int:
         if any(r["context"]["environment"] != c["environment"] for r in rows):
             raise SystemExit(f"{path}: ambientes misturados")
         extra = " ".join(f"{k}={v}" for k, v in c.get("conditions", {}).items())
-        lines += [f"## {LABEL.get(c['environment'], c['environment'])}: {path.stem}", "", f"Ambiente `{c['environment']}`, {extra or 'sem condições registradas'}. Fonte: `{path.relative_to(ROOT)}`.", "", *table(rows), *xnnpack(rows), ""]
+        lines += [f"## {LABEL.get(c['environment'], c['environment'])}: {path.parent.name if path.parent.parent.name in ('instrumented', 'physical') else path.stem}", "", f"Ambiente `{c['environment']}`, {extra or 'sem condições registradas'}. Fonte: `{path.relative_to(ROOT)}`.", "", *table(rows), *xnnpack(rows), ""]
     q = json.loads((REPORTS / "host/quantization.json").read_text())
     p = json.loads((REPORTS / "host/precision.json").read_text())
     lines += ["## Quantização", "", "| Variante | Precisão | Tamanho (bytes) | Origem (bytes) | Redução | Perda de acerto | Base |", "|---|---|---|---|---|---|---|"]
