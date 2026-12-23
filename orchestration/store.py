@@ -125,13 +125,15 @@ def fold(state: dict, event: dict, prefix: list[dict]) -> dict:
         state["pillars"][data["completed"]]["status"] = "APPROVED"
         state["pillars"][data["pillar"]]["status"] = "IN_PROGRESS"
         state["currentPillar"] = data["pillar"]
+    elif kind == "pillar.anticipated":
+        state["pillars"][data["pillar"]]["status"] = "ANTICIPATED"
     elif kind == "note.set":
         state["note"] = data["text"]
     elif kind != "files.changed":
         raise RegistryError(f"Tipo de evento desconhecido: {kind}")
     pillar = data.get("pillar") if isinstance(data, dict) else None
     if pillar in state["pillars"] and kind in ("criteria.locked", "docs.declared", "owner.approved",
-                                               "pillar.unlocked", "audit.recorded"):
+                                               "pillar.unlocked", "pillar.anticipated", "audit.recorded"):
         state["pillars"][pillar]["history"].append({"seq": event["seq"], "at": at, "type": kind,
                                                     "actor": event["actor"]})
     state.update(seq=event["seq"], eventHash=event["hash"], updatedAt=at)

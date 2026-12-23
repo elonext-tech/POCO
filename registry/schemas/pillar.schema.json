@@ -162,6 +162,7 @@
    "type": "string",
    "enum": [
     "LOCKED",
+    "ANTICIPATED",
     "IN_PROGRESS",
     "APPROVED"
    ]

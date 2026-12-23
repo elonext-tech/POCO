@@ -46,6 +46,24 @@ class Gate(RegistryCase):
         self.assertEqual([self.state["pillars"][n]["status"] for n in ("01", "02", "03")], ["APPROVED", "IN_PROGRESS", "LOCKED"])
         self.ok("validate")
 
+    def test_anticipated_pillar_accepts_work_but_never_passes_the_gate(self):
+        words = ("--quote", "autorizo antecipar", "--source", "teste automatizado")
+        self.refused("anticipate", "--pillar", "03", *words, says="seguinte")
+        self.refused("task-start", "--pillar", "02", "--title", "cedo", "--agent", "mobile-engineer", says="LOCKED")
+        self.ok("anticipate", "--pillar", "02", *words)
+        self.refused("anticipate", "--pillar", "02", *words, says="ANTICIPATED")
+        self.assertEqual([self.state["pillars"][n]["status"] for n in ("01", "02", "03")], ["IN_PROGRESS", "ANTICIPATED", "LOCKED"])
+        self.assertEqual(self.state["currentPillar"], "01")
+        self.assertIsNone(self.state["pillars"]["01"]["approval"])
+        self.ok("criteria-lock", "--pillar", "02")
+        self.ok("task-start", "--pillar", "02", "--title", "contratos", "--agent", "mobile-engineer")
+        self.ok("req-set", "NE-001.1", "--agent", "mobile-engineer", "--state", "IMPLEMENTED", "--impl", "src/A.kt")
+        self.assertEqual(self.state["requirements"]["NE-001.1"]["pillar"], "02")
+        self.assertIn("foi só antecipado", self.refused("gate", "--pillar", "02"))
+        self.refused("owner-approve", "--pillar", "02", *words, says="foi só antecipado")
+        self.refused("anticipate", "--pillar", "03", *words, says="seguinte")
+        self.ok("validate")
+
     def test_audit_expires_when_a_requirement_changes(self):
         self.suite()
         self.implement("PE-001.1")

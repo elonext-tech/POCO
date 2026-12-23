@@ -23,11 +23,11 @@ def make_root(root: Path) -> None:
     shutil.copytree(REPO / "pillars", root / "pillars")
     shutil.copytree(REPO / "registry" / "schemas", root / "registry" / "schemas")
     # The real files may already hold progress: go back to a blank registry with the same criteria.
-    path = root / "pillars" / "01-poco-engine" / "requirements.json"
-    document = json.loads(path.read_text("utf-8"))
-    for item in [c for comp in document["components"] for c in comp["criteria"]] + document["gates"]:
-        item.update(state="NOT_STARTED", implementation=[], tests=[], result=None, commit=None, evidence=[], limitations=[])
-    path.write_text(dump(document), "utf-8")
+    for path in (root / "pillars").glob("*/requirements.json"):
+        document = json.loads(path.read_text("utf-8"))
+        for item in [c for comp in document["components"] for c in comp["criteria"]] + document["gates"]:
+            item.update(state="NOT_STARTED", implementation=[], tests=[], result=None, commit=None, evidence=[], limitations=[])
+        path.write_text(dump(document), "utf-8")
     for name, text in {"src/A.kt": "class A", "reports/unit.txt": "ok", "reports/audit.md": "laudo",
                        "reports/device.json": '{"context": {"environment": "PHYSICAL_DEVICE", "isPoco": true}}',
                        "reports/emulator.json": '[{"context": {"environment": "EMULATOR"}}]'}.items():

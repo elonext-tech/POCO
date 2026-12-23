@@ -191,8 +191,18 @@ def split_evidence(value: str) -> tuple[str, str]:
     return kind, path
 
 
+def pillar_of(paths, state, changes: list[dict]) -> str:
+    """One batch belongs to one open pillar; ids are unique in the whole project."""
+    first = str(changes[0]["id"]).removesuffix("*")
+    for number in SLUGS:
+        document = rules.load_requirements(paths, number) if state["pillars"][number]["status"] in rules.WORKABLE else None
+        if document and any(c["id"].startswith(first) for c in rules.criteria(document)):
+            return number
+    return state["currentPillar"]
+
+
 def requirement_events(paths, state, changes: list[dict], agent: str) -> list:
-    number = state["currentPillar"]
+    number = pillar_of(paths, state, changes)
     document = rules.load_requirements(paths, number)
     known = {c["id"]: c for c in rules.criteria(document)} if document else {}
     errors, items, working = rules.criteria_errors(paths, state), {}, json.loads(json.dumps(state))
@@ -204,7 +214,7 @@ def requirement_events(paths, state, changes: list[dict], agent: str) -> list:
             continue
         for rid in ids:
             try:
-                items[rid] = rules.apply_requirement(paths, working, known[rid], change, agent)
+                items[rid] = rules.apply_requirement(paths, working, known[rid], change, agent, number)
                 working["requirements"][rid] = items[rid]
             except (RegistryError, ValueError) as error:
                 errors.append(str(error))
@@ -271,7 +281,8 @@ def cmd_test_result(paths, store, a):
            "durationSeconds": a.duration, "at": now()}
     state = store.mutate(lambda _: [("test.recorded", run)], a.agent)
     print(f"{a.suite}: {counts['passed']} ok, {counts['failed']} falhas, {counts['skipped']} pulados")
-    broken = [i["id"] for i in rules.view(paths, state, state["currentPillar"]) if i["invalid"]]
+    broken = [i["id"] for n in SLUGS if state["pillars"][n]["status"] in rules.WORKABLE
+              for i in rules.view(paths, state, n) if i["invalid"]]
     if broken:
         print(f"Requisitos que deixaram de valer: {', '.join(broken)}", file=sys.stderr)
     return state
@@ -291,7 +302,7 @@ def cmd_audit_record(paths, store, a):
         proof = rules.evidence(paths, {"kind": "audit", "path": a.evidence})
         return [("audit.recorded", {"pillar": a.pillar, "scope": a.scope, "auditor": a.auditor, "verdict": a.verdict,
                                     "findings": a.findings, "evidence": proof, "commit": head(paths),
-                                    "sourceSha256": rules.source_sha(paths), "at": now()})]
+                                    "sourceSha256": rules.source_sha(paths, a.pillar), "at": now()})]
     return store.mutate(build, a.auditor)
 
 
@@ -325,6 +336,18 @@ def cmd_docs_set(paths, store, a):
         open_pillar(state, a.pillar)
         return [("docs.declared", {"pillar": a.pillar, "paths": sorted({paths.relative(d) for d in a.paths})})]
     return store.mutate(build, a.agent or "cli")
+
+
+def cmd_anticipate(paths, store, a):
+    """Opens the next pillar for development only. The current pillar keeps its gate, its criteria and its pending approval."""
+    def build(state):
+        if a.pillar != gate.next_pillar(state["currentPillar"]):
+            raise RegistryError(f"Só o pilar seguinte a {state['currentPillar']} pode ser antecipado")
+        if state["pillars"][a.pillar]["status"] != "LOCKED":
+            raise RegistryError(f"Pilar {a.pillar} já está {state['pillars'][a.pillar]['status']}")
+        return [("pillar.anticipated", {"pillar": a.pillar, "authorization": {"by": "owner", "quote": a.quote,
+                                                                              "source": a.source, "at": now()}})]
+    return store.mutate(build, "owner")
 
 
 def cmd_owner_approve(paths, store, a):
@@ -425,7 +448,7 @@ def cmd_gate(paths, store, a):
     def build(current):
         if gate.missing_items(paths, current, a.pillar):
             raise RegistryError("O registro mudou durante a verificação; rode o gate de novo")
-        if current["pillars"][following]["status"] != "LOCKED":
+        if current["pillars"][following]["status"] not in ("LOCKED", "ANTICIPATED"):
             raise RegistryError(f"Pilar {following} já liberado")
         return [("pillar.unlocked", {"completed": a.pillar, "pillar": following})]
     state = store.mutate(build, "gate")
@@ -540,6 +563,9 @@ def parser() -> argparse.ArgumentParser:
     c = add("owner-approve", cmd_owner_approve, "registra a aprovação do proprietário", pillar=True)
     c.add_argument("--quote", required=True, help="texto literal do proprietário")
     c.add_argument("--source", required=True, help="onde e quando ele aprovou")
+    c = add("anticipate", cmd_anticipate, "registra a autorização do proprietário para desenvolver o pilar seguinte antes do gate", pillar=True)
+    c.add_argument("--quote", required=True, help="texto literal do proprietário")
+    c.add_argument("--source", required=True, help="onde e quando ele autorizou")
     c = add("checkpoint", cmd_checkpoint, "cria um ponto de restauração")
     c.add_argument("--label", required=True)
     c = add("restore", cmd_restore, "lista ou restaura checkpoints", agent=False)

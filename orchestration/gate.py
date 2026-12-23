@@ -10,6 +10,8 @@ def missing_items(paths: Paths, state: dict, pillar: str, with_owner: bool = Tru
     out = [f"[integridade] {e}" for e in validate_all(paths, state)]
     if state["pillars"][pillar]["status"] == "LOCKED":
         return [*out, f"[pilar] {pillar} está LOCKED"]
+    if state["pillars"][pillar]["status"] == "ANTICIPATED":
+        out.append(f"[pilar] {pillar} foi só antecipado: depende da aprovação do pilar anterior")
     document = rules.load_requirements(paths, pillar)
     if not document or not state["pillars"][pillar]["criteriaSha256"]:
         return [*out, f"[requisitos] pilar {pillar} sem requisitos travados"]

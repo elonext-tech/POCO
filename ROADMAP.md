@@ -5,7 +5,7 @@ Um pilar por vez, nesta ordem. O seguinte só é liberado por `python3 -m orches
 | Pilar | Nome | Status |
 |---|---|---|
 | 01 | [POCO Engine](pillars/01-poco-engine/README.md) | IN_PROGRESS |
-| 02 | [Neural Engine](pillars/02-neural-engine/README.md) | LOCKED |
+| 02 | [Neural Engine](pillars/02-neural-engine/README.md) | ANTICIPATED |
 | 03 | [Instant Response](pillars/03-instant-response/README.md) | LOCKED |
 | 04 | [Thermal Control](pillars/04-thermal-control/README.md) | LOCKED |
 | 05 | [Smart RAM](pillars/05-smart-ram/README.md) | LOCKED |

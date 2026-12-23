@@ -37,6 +37,7 @@
     "docs.declared",
     "owner.approved",
     "pillar.unlocked",
+    "pillar.anticipated",
     "note.set",
     "files.changed",
     "state.restored"

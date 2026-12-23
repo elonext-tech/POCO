@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 47,
- "eventHash": "d60133bf81687f77dbc69269ba4f61b0715d104e4761cf16b3aad01e5d07f01f",
- "updatedAt": "2026-12-23T04:48:18Z",
+ "seq": 52,
+ "eventHash": "f410c1de1c1f486b1f86559fe454745c8480d3aa17f574d356ae30e6b22f11bc",
+ "updatedAt": "2026-12-23T09:33:31Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -42,11 +42,24 @@
    ]
   },
   "02": {
-   "status": "LOCKED",
+   "status": "ANTICIPATED",
    "approval": null,
-   "criteriaSha256": null,
+   "criteriaSha256": "286e1ae34f7c7804b24b6818b51b95336f722a5a160f957c22ce93df7217561f",
    "requiredDocs": [],
-   "history": []
+   "history": [
+    {
+     "seq": 48,
+     "at": "2026-12-23T09:33:29Z",
+     "type": "pillar.anticipated",
+     "actor": "owner"
+    },
+    {
+     "seq": 49,
+     "at": "2026-12-23T09:33:30Z",
+     "type": "criteria.locked",
+     "actor": "cli"
+    }
+   ]
   },
   "03": {
    "status": "LOCKED",
@@ -3806,7 +3819,118 @@
    "updatedAt": "2026-12-23T04:48:09Z"
   }
  },
- "tasks": {},
+ "tasks": {
+  "T-0001": {
+   "id": "T-0001",
+   "title": "Contratos, orquestração, sessões, roteamento e integração do Neural Engine",
+   "pillar": "02",
+   "component": "NE-001",
+   "requirement": null,
+   "agent": "poco-master",
+   "role": "executor",
+   "skills": [],
+   "priority": "P0",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T09:33:30Z",
+   "startedAt": "2026-12-23T09:33:30Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0002": {
+   "id": "T-0002",
+   "title": "Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado",
+   "pillar": "02",
+   "component": "NE-005",
+   "requirement": null,
+   "agent": "mobile-engineer",
+   "role": "executor",
+   "skills": [
+    "android-engineer",
+    "mobile-performance"
+   ],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T09:33:31Z",
+   "startedAt": "2026-12-23T09:33:31Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0003": {
+   "id": "T-0003",
+   "title": "Modelos, formato, referência em CPU, tensores, quantização e precisão",
+   "pillar": "02",
+   "component": "NE-003",
+   "requirement": null,
+   "agent": "ai-solution-architect",
+   "role": "executor",
+   "skills": [
+    "performance-engineering"
+   ],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T09:33:31Z",
+   "startedAt": "2026-12-23T09:33:31Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  }
+ },
  "suites": {
   "core-unit": {
    "suite": "core-unit",
@@ -4778,5 +4902,5 @@
  },
  "audits": [],
  "note": "1) PE-015.1: definir o limite de variação, aumentar o aquecimento do aplicativo de diagnóstico e refazer a amostra. 2) POCO X8 Pro ligado por USB: python3 tools/homologation/physical.py e enviar reports/physical/. 3) Outro agente confere e registra os 7 bloqueados; depois auditoria do pilar e aprovação do proprietário.",
- "checksum": "f2a1a2a3ecbe79b0ced82d8dc86ed1913f254b61c6869a5c685931fdcdb956cf"
+ "checksum": "3080cf0d645ab8d9d0b2aea48852adcb300d8a712955f65d4f84b9469eeee617"
 }

@@ -8,7 +8,9 @@ from .store import RegistryError, canonical, file_sha, sha
 
 STATES = ("NOT_STARTED", "IN_PROGRESS", "IMPLEMENTED", "TESTED", "VERIFIED", "BLOCKED", "FAILED")
 IMPLEMENTED = ("IMPLEMENTED", "TESTED", "VERIFIED")
-SOURCES = ("core/src/main", "engine/src/main", "catalog/poco")
+SOURCES = {"01": ("core/src/main", "engine/src/main", "catalog/poco"),
+           "02": ("neural-core/src/main", "neural/src/main", "models")}
+WORKABLE = ("IN_PROGRESS", "ANTICIPATED")
 DYNAMIC = ("state", "implementation", "tests", "result", "commit", "evidence", "limitations")
 KINDS = ("physical", "unit", "instrumented", "emulator", "static", "document", "audit")
 
@@ -131,9 +133,9 @@ def executors(state: dict, pillar: str, scope: str | None = None) -> set[str]:
     return out
 
 
-def source_sha(paths: Paths) -> str:
+def source_sha(paths: Paths, pillar: str) -> str:
     """Fingerprint of the delivered sources; an audit only covers the code it saw."""
-    files = sorted(f for d in SOURCES for f in (paths.root / d).rglob("*") if f.is_file())
+    files = sorted(f for d in SOURCES.get(pillar, ()) for f in (paths.root / d).rglob("*") if f.is_file())
     return sha("\n".join(f"{f.relative_to(paths.root).as_posix()} {file_sha(f)}" for f in files))
 
 
@@ -151,7 +153,7 @@ def pillar_audit(paths: Paths, state: dict, pillar: str) -> tuple[dict | None, s
                    if r["pillar"] == pillar and r["component"] != "PG"), default=0)
     if changed > audit["seq"]:
         return audit, "requisitos mudaram depois da auditoria: é preciso auditar de novo"
-    if audit.get("sourceSha256") != source_sha(paths):
+    if audit.get("sourceSha256") != source_sha(paths, pillar):
         return audit, "o código mudou depois da auditoria: é preciso auditar de novo"
     return audit, None
 
@@ -217,12 +219,12 @@ def rollup(items: list[dict]) -> str:
     return "IN_PROGRESS"
 
 
-def apply_requirement(paths: Paths, state: dict, criterion: dict, change: dict, agent: str) -> dict:
+def apply_requirement(paths: Paths, state: dict, criterion: dict, change: dict, agent: str, pillar: str) -> dict:
     """New record for one criterion, or RegistryError when a rule refuses it."""
     rid = criterion["id"]
     if criterion.get("derivedFrom"):
         raise RegistryError(f"{rid}: estado calculado automaticamente ({criterion['derivedFrom']}), não pode ser gravado")
-    record = dict(blank(rid, criterion["component"], state["currentPillar"]), **{k: v for k, v in state["requirements"].get(rid, {}).items()
+    record = dict(blank(rid, criterion["component"], pillar), **{k: v for k, v in state["requirements"].get(rid, {}).items()
                                  if k not in ("seq", "updatedAt")})
     unknown = set(change) - {"id", "state", "implementation", "tests", "result", "commit", "evidence", "limitations",
                              "replace"}

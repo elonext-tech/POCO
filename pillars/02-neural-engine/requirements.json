@@ -1,0 +1,1421 @@
+{
+ "schemaVersion": 1,
+ "pillar": "02",
+ "requiredDocsCount": 14,
+ "components": [
+  {
+   "id": "NE-001",
+   "title": "Neural Core",
+   "ownerCriteria": "Interface central de inferência. Entradas, saídas, erros, cancelamento e estado padronizados. Contrato e testes de integração.",
+   "criteria": [
+    {
+     "id": "NE-001.1",
+     "title": "Toda inferência passa por uma única interface pública, com entradas, saídas e estado padronizados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-001.2",
+     "title": "Falhas previstas voltam como erro tipado com código estável; nenhuma exceção escapa para o chamador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-001.3",
+     "title": "Uma inferência completa, do modelo verificado ao resultado, é comprovada em teste de integração com modelo real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-001.4",
+     "title": "Toda execução passa pela admissão de recursos do POCO Engine; pedido recusado não executa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-002",
+   "title": "Hardware Detector",
+   "ownerCriteria": "Integrar ao POCO Engine: arquitetura, CPU, GPU, RAM, Android, drivers, aceleradores e operações suportadas. Não decidir pelo nome comercial.",
+   "criteria": [
+    {
+     "id": "NE-002.1",
+     "title": "O retrato de hardware vem do POCO Engine e cobre arquitetura, CPU, GPU, RAM, Android, drivers e aceleradores",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-002.2",
+     "title": "O nome comercial, o modelo e o codename não influenciam nenhuma decisão do Neural Engine",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-002.3",
+     "title": "Informação ausente permanece desconhecida e leva à escolha conservadora",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-003",
+   "title": "CPU Engine",
+   "ownerCriteria": "Funcionar sem GPU e NPU. Provar com modelos pequenos reais. Caminho universal de recuperação.",
+   "criteria": [
+    {
+     "id": "NE-003.1",
+     "title": "Um modelo real executa por inteiro só com CPU, sem biblioteca nativa, GPU ou NPU",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-003.2",
+     "title": "A saída da CPU de referência coincide com a do runtime oficial dentro da tolerância declarada de cada modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-003.3",
+     "title": "A CPU de referência é sempre a última opção e nunca é desativada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-004",
+   "title": "ARM Optimization",
+   "ownerCriteria": "Detectar instruções disponíveis e selecionar apenas kernels suportados.",
+   "criteria": [
+    {
+     "id": "NE-004.1",
+     "title": "A rotina escolhida exige que o recurso esteja comprovado pelo POCO Engine; sem prova usa a rotina básica",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-004.2",
+     "title": "Rotinas NEON, DOTPROD e I8MM produzem resultado idêntico ao da rotina básica em código ARM executado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-004.3",
+     "title": "Ganho de tempo das rotinas ARM medido em aparelho POCO físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-005",
+   "title": "XNNPACK Engine",
+   "ownerCriteria": "Uso direto ou por um runtime. Medir antes e depois. Sem bibliotecas duplicadas. Resultado equivalente à referência.",
+   "criteria": [
+    {
+     "id": "NE-005.1",
+     "title": "O XNNPACK executa modelos reais e há prova de que os operadores foram delegados a ele",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-005.2",
+     "title": "O resultado com XNNPACK equivale ao da referência dentro da tolerância do modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-005.3",
+     "title": "Existe medição antes e depois do XNNPACK, no mesmo ambiente, com o ambiente identificado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-005.4",
+     "title": "O pacote contém uma única cópia do runtime e do XNNPACK",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-005.5",
+     "title": "Ganho do XNNPACK medido em aparelho POCO físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-006",
+   "title": "GPU Engine",
+   "ownerCriteria": "Validar antes de ativar. Falha volta para a CPU. Não presumir que a GPU é mais rápida.",
+   "criteria": [
+    {
+     "id": "NE-006.1",
+     "title": "A GPU só é ativada para um modelo depois de validação numérica bem-sucedida neste aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-006.2",
+     "title": "Falha, ausência ou queda anterior do driver leva à CPU sem encerrar o aplicativo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-006.3",
+     "title": "A GPU só passa à frente da CPU quando a medição deste aparelho mostra que ela é mais rápida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-006.4",
+     "title": "Modelo real executado na GPU de um aparelho POCO físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-007",
+   "title": "Qualcomm Engine",
+   "ownerCriteria": "QNN ou abstração oficial. Detectar runtime e hardware. Nenhuma afirmação de NPU sem evidência.",
+   "criteria": [
+    {
+     "id": "NE-007.1",
+     "title": "A integração usa somente o mecanismo oficial publicado, em módulo opcional",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-007.2",
+     "title": "Runtime e hardware são detectados separadamente, e a ausência de cada um é informada com o motivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-007.3",
+     "title": "Nenhum resultado declara uso da NPU Qualcomm sem a comprovação devolvida pelo runtime",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-007.4",
+     "title": "Modelo real executado na NPU Qualcomm de um aparelho POCO físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-008",
+   "title": "MediaTek Engine",
+   "ownerCriteria": "Mecanismos oficiais, modular. Sem API privada por engenharia reversa. Runtime indisponível: registrar a limitação e manter a CPU.",
+   "criteria": [
+    {
+     "id": "NE-008.1",
+     "title": "A integração usa somente o mecanismo oficial publicado, em módulo opcional e sem API privada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-008.2",
+     "title": "Sem runtime disponível a limitação é registrada e a execução continua na CPU",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-008.3",
+     "title": "Modelo real executado no acelerador MediaTek de um aparelho POCO físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-009",
+   "title": "Legacy Compatibility",
+   "ownerCriteria": "POCOs antigos. Sem exigir APIs recentes. NNAPI somente opcional. Testar sem aceleradores.",
+   "criteria": [
+    {
+     "id": "NE-009.1",
+     "title": "O engine executa um modelo real no Android 8.1 (API 27) sem nenhum acelerador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-009.2",
+     "title": "Nenhuma API acima da mínima é chamada sem verificação de versão",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-009.3",
+     "title": "O funcionamento não depende de NNAPI",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-009.4",
+     "title": "Execução comprovada em aparelho POCO físico de geração antiga",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-010",
+   "title": "Backend Registry",
+   "ownerCriteria": "Disponibilidade, versão, operações, prioridade, estado, consumo, compatibilidade e falhas recentes. Extensível.",
+   "criteria": [
+    {
+     "id": "NE-010.1",
+     "title": "O registro informa disponibilidade, versão, operações, prioridade, estado, consumo, compatibilidade e falhas recentes de cada backend",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-010.2",
+     "title": "Um backend novo entra sem alteração no código do engine",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-010.3",
+     "title": "Consumo sem medição aparece como desconhecido, nunca como estimativa apresentada como medida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-011",
+   "title": "Tensor Manager",
+   "ownerCriteria": "Buffers, conversões, cópias mínimas, liberação, validação de dimensões, limites e tipos. Testes de entradas inválidas e pressão de memória.",
+   "criteria": [
+    {
+     "id": "NE-011.1",
+     "title": "Dimensões, tipos, tamanhos e limites são validados antes de qualquer execução",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-011.2",
+     "title": "Conversões entre tipos seguem a quantização declarada e têm erro máximo testado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-011.3",
+     "title": "Buffers são reutilizados e liberados; sob pressão de memória as reservas são devolvidas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-011.4",
+     "title": "Entradas inválidas são recusadas com erro tipado, sem corrupção nem queda",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-012",
+   "title": "Model Loader",
+   "ownerCriteria": "Carregar sob demanda, não tudo na inicialização. Modelos pesados fora do APK. Reutilizar sessão e descarregar com segurança.",
+   "criteria": [
+    {
+     "id": "NE-012.1",
+     "title": "Nenhum modelo é carregado na inicialização; o carregamento ocorre na primeira utilização",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-012.2",
+     "title": "Modelos podem ser lidos de fora do APK, do armazenamento privado do aplicativo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-012.3",
+     "title": "Descarregar durante o uso não invalida a execução em curso e libera a memória ao final",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-013",
+   "title": "Model Validator",
+   "ownerCriteria": "Formato, versão, dimensões, operações e compatibilidade. Recusar corrompido ou incompatível sem travar.",
+   "criteria": [
+    {
+     "id": "NE-013.1",
+     "title": "Formato, versão, dimensões, operações e compatibilidade são verificados antes de abrir o modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-013.2",
+     "title": "Modelos corrompidos, truncados ou adulterados são recusados sem queda, inclusive sob mutação aleatória",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-013.3",
+     "title": "Operação não suportada por um backend é informada pelo nome e leva a outro backend",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-014",
+   "title": "Quantization Engine",
+   "ownerCriteria": "INT8, INT4 e FP16 quando disponíveis. Medir redução de memória e impacto na qualidade. Sem perda silenciosa.",
+   "criteria": [
+    {
+     "id": "NE-014.1",
+     "title": "Modelos reais em INT8, INT4 e FP16 executam e são comparados ao FLOAT32 de origem",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-014.2",
+     "title": "Redução de tamanho e impacto na qualidade são medidos e registrados para cada variante",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-014.3",
+     "title": "Uma variante que excede a perda aceita é recusada, e a precisão usada consta do resultado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-015",
+   "title": "Intelligent Router",
+   "ownerCriteria": "Tipo do modelo, tarefa, latência medida, compatibilidade, memória, temperatura e consumo previsto. Não usar modelo grande em operação simples.",
+   "criteria": [
+    {
+     "id": "NE-015.1",
+     "title": "A decisão considera tarefa, compatibilidade, memória, estado térmico, consumo e latência medida, e informa o motivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-015.2",
+     "title": "Entre variantes que atendem à tarefa, a menor suficiente é escolhida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-015.3",
+     "title": "Medições parciais ou de outro ambiente não alteram a ordem",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-016",
+   "title": "Execution Verifier",
+   "ownerCriteria": "Provar qual hardware executou cada operação. Execução híbrida e volta para CPU. Solicitado e efetivo.",
+   "criteria": [
+    {
+     "id": "NE-016.1",
+     "title": "O resultado separa o hardware solicitado do efetivo e cita a fonte da prova",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-016.2",
+     "title": "Execução híbrida e volta para a CPU são identificadas como tais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-016.3",
+     "title": "Sem prova por operação o resultado declara que ela não está disponível, sem supor",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-016.4",
+     "title": "Hardware efetivo comprovado em aparelho POCO físico com acelerador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-017",
+   "title": "Session Manager",
+   "ownerCriteria": "Iniciar, reutilizar e fechar sessões. Sem carga múltipla. Liberar em inatividade. Testes repetidos e simultâneos.",
+   "criteria": [
+    {
+     "id": "NE-017.1",
+     "title": "Pedidos simultâneos ao mesmo modelo causam uma única carga",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-017.2",
+     "title": "Sessões são reutilizadas e liberadas por inatividade e por pressão de memória",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-017.3",
+     "title": "Uso repetido e simultâneo não deixa sessões abertas nem mistura resultados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-018",
+   "title": "Thread Scheduler",
+   "ownerCriteria": "Filas, prioridades, número de threads. Concorrência limitada e configurável.",
+   "criteria": [
+    {
+     "id": "NE-018.1",
+     "title": "A concorrência nunca passa do limite configurado nem do limite do POCO Engine",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-018.2",
+     "title": "Pedidos de prioridade maior saem da fila antes dos de prioridade menor",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-018.3",
+     "title": "A fila tem tamanho máximo e recusa o excedente com erro tipado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-019",
+   "title": "Timeout & Cancellation",
+   "ownerCriteria": "Limites configuráveis. Recuperar sessões. Sem threads órfãs.",
+   "criteria": [
+    {
+     "id": "NE-019.1",
+     "title": "Tempo limite configurável encerra a espera e devolve erro tipado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-019.2",
+     "title": "O cancelamento pelo chamador interrompe a inferência ou descarta a sessão afetada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-019.3",
+     "title": "Depois de tempo esgotado ou cancelamento, a execução seguinte funciona e nenhuma thread fica órfã",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-020",
+   "title": "Fallback Engine",
+   "ownerCriteria": "NPU, GPU e CPU, respeitando medições. Sem laço infinito.",
+   "criteria": [
+    {
+     "id": "NE-020.1",
+     "title": "Falha em um backend leva ao próximo compatível até a CPU de referência",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-020.2",
+     "title": "Cada backend é tentado no máximo uma vez por pedido, e falhas repetidas o suspendem",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-020.3",
+     "title": "O resultado informa todas as tentativas e seus motivos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-021",
+   "title": "Precision Validator",
+   "ownerCriteria": "Conjuntos de referência, erro numérico, tolerância explícita por modelo. Recusar acima da tolerância.",
+   "criteria": [
+    {
+     "id": "NE-021.1",
+     "title": "Cada modelo declara a tolerância e traz conjunto de referência gerado pelo runtime oficial",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-021.2",
+     "title": "Erro absoluto, erro médio e concordância são calculados contra a referência",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-021.3",
+     "title": "Backend com resultado fora da tolerância, NaN ou infinito é recusado para o modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-022",
+   "title": "Benchmark Engine",
+   "ownerCriteria": "Latência inicial e após aquecimento, P50, P95, carga, velocidade, pico de RAM, consumo aproximado, estabilidade e liberação. Separar computador, emulador e aparelho físico.",
+   "criteria": [
+    {
+     "id": "NE-022.1",
+     "title": "Mede latência inicial, após aquecimento, P50, P95, carga, inferências por segundo, pico de RAM, estabilidade e liberação",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-022.2",
+     "title": "Todo resultado traz o ambiente, e computador, emulador e aparelho físico nunca são misturados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-022.3",
+     "title": "O que o ambiente não permite medir, inclusive consumo, aparece como indisponível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-022.4",
+     "title": "Relatório de desempenho obtido em aparelho POCO físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "NE-023",
+   "title": "Resource Budget",
+   "ownerCriteria": "Limites. Contratos para Thermal Control, Smart RAM e Battery Intelligence. Respeitar o POCO Engine. Não antecipar outros pilares.",
+   "criteria": [
+    {
+     "id": "NE-023.1",
+     "title": "O orçamento nunca excede a política do POCO Engine e acompanha suas mudanças",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-023.2",
+     "title": "Os contratos de temperatura, memória e bateria só podem restringir o orçamento, e nenhum outro pilar é implementado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-023.3",
+     "title": "Os perfis C, M, X e F são definidos por capacidades reais, não pelo nome da linha",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-024",
+   "title": "Secure Model Manager",
+   "ownerCriteria": "SHA-256, procedência, versões, licenças e armazenamento seguro. Bloquear código executável de servidores. Sem segredos no GitHub.",
+   "criteria": [
+    {
+     "id": "NE-024.1",
+     "title": "SHA-256 e tamanho são conferidos antes de cada carga, e a divergência recusa o modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-024.2",
+     "title": "Procedência, versão e licença são obrigatórias, e o catálogo de modelos é autenticado por assinatura",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-024.3",
+     "title": "Conteúdo executável, caminho fora do diretório e retorno a versão anterior são recusados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-024.4",
+     "title": "Os modelos ficam no armazenamento privado, com gravação atômica e sem segredos no repositório",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "NE-025",
+   "title": "Neural Diagnostics",
+   "ownerCriteria": "Hardware detectado, engine escolhido, hardware efetivo, latência, memória, falhas, recuperações, versões e resultados. Sem dados pessoais por padrão.",
+   "criteria": [
+    {
+     "id": "NE-025.1",
+     "title": "O diagnóstico reúne hardware, engine escolhido, hardware efetivo, latência, memória, falhas, recuperações e versões dos modelos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-025.2",
+     "title": "Entradas, saídas, gravações, conversas e dados pessoais não são registrados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "NE-025.3",
+     "title": "O histórico tem tamanho máximo e pode ser apagado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "NG-001",
+   "title": "Existe uma única cópia de cada runtime, e modelos pesados e aceleradores ficam fora do pacote básico",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "NG-002",
+   "title": "SBOM, licenças e vulnerabilidades das dependências conferidos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "NG-003",
+   "title": "A execução instrumentada passa no Android 8.1 e em versão atual, com páginas de 4 KB e de 16 KB",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "NG-004",
+   "title": "O pacote minificado com R8 executa um modelo real",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "NG-005",
+   "title": "Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "NG-006",
+   "title": "Auditoria de segurança do Neural Engine sem achado grave aberto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "NG-007",
+   "title": "Revisão independente do pilar aprovada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "audit"
+  },
+  {
+   "id": "NG-008",
+   "title": "Os documentos obrigatórios estão completos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "documents"
+  },
+  {
+   "id": "NG-009",
+   "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "NG-010",
+   "title": "Pilar 01 aprovado, com homologação física concluída",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  }
+ ]
+}

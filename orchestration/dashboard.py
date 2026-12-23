@@ -33,6 +33,7 @@ def _describe(event: dict) -> str:
             "audit.recorded": lambda: f"Auditoria {d['scope']}: {NAMES[d['verdict']]}",
             "docs.declared": lambda: f"{len(d['paths'])} documentos obrigatórios declarados",
             "owner.approved": lambda: f"Proprietário aprovou o pilar {d['pillar']}",
+            "pillar.anticipated": lambda: f"Proprietário autorizou antecipar o desenvolvimento do pilar {d['pillar']}",
             "pillar.unlocked": lambda: f"Pilar {d['pillar']} liberado",
             "state.restored": lambda: f"Estado restaurado para o evento {d['toSeq']}",
             "note.set": lambda: f"Próxima ação: {d['text']}",
@@ -59,7 +60,7 @@ def collect(paths: Paths, state: dict) -> dict:
                         "dependencies": meta["dependencies"], "agents": meta["agents"], "skills": meta["skills"],
                         "summary": totals[-1], "components": components, "approval": info["approval"],
                         "audit": audit, "auditPending": reason, "requiredDocs": info["requiredDocs"],
-                        "missing": gate.missing_items(paths, state, number) if info["status"] == "IN_PROGRESS" else []})
+                        "missing": gate.missing_items(paths, state, number) if info["status"] in rules.WORKABLE else []})
     # Pillars without requirements have no denominator yet, so the global figure is the mean of 20 pillars.
     overall = {k: round(sum(t[k] for t in totals) / len(SLUGS), 1)
                for k in ("implementationPercent", "homologationPercent")}

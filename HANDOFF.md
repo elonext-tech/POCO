@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 47, 2026-12-23T04:48:18Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 52, 2026-12-23T09:33:31Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `claude/beautiful-cannon-i7wcnt` |
-| Commit na geração | `caec370 Junta o parecer da outra sessão; evidências da API 36 ficam as de 056d2c9` |
-| Última atividade | 2026-12-23T04:48:18Z |
+| Branch | `claude/pilar-02-neural-engine` |
+| Commit na geração | `dd24f5d Repetição do diagnóstico compila o aplicativo antes de medir e tem limite de variação` |
+| Última atividade | 2026-12-23T09:33:31Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -128,6 +128,44 @@ Nenhuma.
 - PE-020: BLOCKED 2
 - PE-025: BLOCKED 1
 - PG: BLOCKED PG-001, PG-002, PG-009; NOT_STARTED PG-007
+
+## Pilar 02 Neural Engine: desenvolvimento antecipado
+
+O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
+
+- Implementação: 0.0% (0/95 obrigatórios)
+- Homologação: 0.0% (0/95 obrigatórios)
+- Tarefas em andamento: T-0001 poco-master: Contratos, orquestração, sessões, roteamento e integração do Neural Engine; T-0002 mobile-engineer: Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado; T-0003 ai-solution-architect: Modelos, formato, referência em CPU, tensores, quantização e precisão
+- Bloqueios abertos: nenhum
+
+Pendências por componente:
+
+- NE-001: NOT_STARTED 1, 2, 3, 4
+- NE-002: NOT_STARTED 1, 2, 3
+- NE-003: NOT_STARTED 1, 2, 3
+- NE-004: NOT_STARTED 1, 2, 3
+- NE-005: NOT_STARTED 1, 2, 3, 4, 5
+- NE-006: NOT_STARTED 1, 2, 3, 4
+- NE-007: NOT_STARTED 1, 2, 3, 4
+- NE-008: NOT_STARTED 1, 2, 3
+- NE-009: NOT_STARTED 1, 2, 3, 4
+- NE-010: NOT_STARTED 1, 2, 3
+- NE-011: NOT_STARTED 1, 2, 3, 4
+- NE-012: NOT_STARTED 1, 2, 3
+- NE-013: NOT_STARTED 1, 2, 3
+- NE-014: NOT_STARTED 1, 2, 3
+- NE-015: NOT_STARTED 1, 2, 3
+- NE-016: NOT_STARTED 1, 2, 3, 4
+- NE-017: NOT_STARTED 1, 2, 3
+- NE-018: NOT_STARTED 1, 2, 3
+- NE-019: NOT_STARTED 1, 2, 3
+- NE-020: NOT_STARTED 1, 2, 3
+- NE-021: NOT_STARTED 1, 2, 3
+- NE-022: NOT_STARTED 1, 2, 3, 4
+- NE-023: NOT_STARTED 1, 2, 3
+- NE-024: NOT_STARTED 1, 2, 3, 4
+- NE-025: NOT_STARTED 1, 2, 3
+- PG: NOT_STARTED NG-001, NG-002, NG-003, NG-004, NG-005, NG-006, NG-007, NG-008, NG-009, NG-010
 
 ## Testes (última execução registrada)
 

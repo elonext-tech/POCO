@@ -3,18 +3,51 @@
  "id": "02",
  "slug": "02-neural-engine",
  "title": "Neural Engine",
- "spec": null,
- "requirements": null,
- "planning": null,
- "agents": [],
- "skills": [],
- "tests": [],
- "evidence": null,
- "audit": null,
+ "spec": "pillars/02-neural-engine/spec.md",
+ "requirements": "pillars/02-neural-engine/requirements.json",
+ "planning": "pillars/02-neural-engine/planning.md",
+ "agents": [
+  "poco-master",
+  "mobile-engineer",
+  "ai-solution-architect",
+  "quality-auditor"
+ ],
+ "skills": [
+  "android-engineer",
+  "automated-testing",
+  "mobile-performance",
+  "performance-engineering",
+  "security-audit",
+  "software-architecture",
+  "supply-chain-security",
+  "token-optimization",
+  "checkpoint-recovery",
+  "regression-testing"
+ ],
+ "tests": [
+  "neural-core-unit",
+  "neural-android-unit",
+  "neural-instrumented"
+ ],
+ "evidence": "reports/neural",
+ "audit": "reports/neural/audit",
  "dependencies": [
   "01"
  ],
- "history": [],
+ "history": [
+  {
+   "seq": 48,
+   "at": "2026-12-23T09:33:29Z",
+   "type": "pillar.anticipated",
+   "actor": "owner"
+  },
+  {
+   "seq": 49,
+   "at": "2026-12-23T09:33:30Z",
+   "type": "criteria.locked",
+   "actor": "cli"
+  }
+ ],
  "approval": null,
- "status": "LOCKED"
+ "status": "ANTICIPATED"
 }
