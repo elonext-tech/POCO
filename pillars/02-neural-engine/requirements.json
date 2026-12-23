@@ -2867,18 +2867,18 @@
     "neural-supply-chain"
    ],
    "result": null,
-   "commit": "3cd743f",
+   "commit": "8637655",
    "evidence": [
     {
      "path": "reports/neural/vulnerabilities.json",
      "kind": "static",
-     "sha256": "5161c0865b8c6107f221598706284e995ea5b5f69d2957716bc790f52d985e40",
+     "sha256": "d0774fb7eb9f23abbf1a679365c45b3a4c63fbfb38c7cd572b4b8b4ade12c3bb",
      "device": null
     },
     {
-     "path": "reports/neural/audit/auditoria.md",
+     "path": "reports/neural/audit/ferramentas-fisicas.md",
      "kind": "audit",
-     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "sha256": "04520186ec83a26a63ef3a4fb07dd9e17fb1dd638d1b603c3759a8733d346bfb",
      "device": null
     }
    ],
@@ -3038,7 +3038,7 @@
    "id": "NG-007",
    "title": "Revisão independente do pilar aprovada",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "VERIFIED",
    "implementation": [],
    "tests": [],
    "result": null,

@@ -20,3 +20,7 @@ Conferido no agendador: sem laço infinito, inanição ou aviso perdido; `closed
 - O consumo não pôde ser exercitado: o emulador não tem medidor de bateria.
 - "Runtime" no SBOM cobre só a variante `cpu`; reclassificar GPU e NPU se um dia forem distribuídas.
 - Nada foi medido em aparelho POCO. A liberação é da ferramenta e não comprova nenhum critério físico.
+
+## Condição da rodada 4, conferida pelo coordenador
+
+Ensaio completo no Android 11 emulado, commit `8637655` do início ao fim, um só pacote, nenhuma falha, campo `proven` presente (`reports/neural/rehearsal/api30.json`). Os 27 testes do roteiro e os 10 instrumentados na API 30 passaram no mesmo commit.

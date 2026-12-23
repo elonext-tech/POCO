@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 97, 2026-12-23T12:26:11Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 103, 2026-12-23T12:38:58Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `807f116 Corrige aviso de orçamento perdido durante a manutenção do agendador neural` |
-| Última atividade | 2026-12-23T12:26:11Z |
+| Commit na geração | `8637655 Registra as suítes e a auditoria das ferramentas físicas do pilar 02` |
+| Última atividade | 2026-12-23T12:38:58Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Homologação física do pilar 01 e, depois, do pilar 02 em POCO das famílias C, M, X e F. Antes de medir o 02, o neural-sample precisa de medição de consumo, temperatura e variante para NPU
+Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. Antes do gate do 02, repetir as suítes das APIs 27 e 36
 
 ## Em andamento
 
@@ -133,8 +133,8 @@ Nenhuma.
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 88.4% (84/95 obrigatórios)
-- Homologação: 87.4% (83/95 obrigatórios)
+- Implementação: 89.5% (85/95 obrigatórios)
+- Homologação: 89.5% (85/95 obrigatórios)
 - Tarefas em andamento: nenhuma
 - Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01
 
@@ -148,7 +148,7 @@ Pendências por componente:
 - NE-009: BLOCKED 4
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
-- PG: INVALIDADO NG-002; NOT_STARTED NG-007; BLOCKED NG-009, NG-010
+- PG: BLOCKED NG-009, NG-010
 
 ## Testes (última execução registrada)
 
@@ -178,12 +178,12 @@ Pendências por componente:
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:57Z)
 - neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:48Z)
-- neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:48Z)
+- neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T12:38:43Z)
 - neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:49Z)
 - neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
 - neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
-- neural-homologation-tools: 25 ok, 0 falhas, 0 pulados (2026-12-23T12:25:58Z)
-- neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:25:59Z)
+- neural-homologation-tools: 27 ok, 0 falhas, 0 pulados (2026-12-23T12:38:41Z)
+- neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:38:42Z)
 
 ## Evidências
 
@@ -212,7 +212,7 @@ Pendências por componente:
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
 - `reports/neural/instrumented/a27/instrumentation.txt` (testes neural-instrumented-api27)
-- `reports/neural/instrumented/a30/instrumentation.txt` (testes neural-instrumented-api30)
+- `reports/neural/instrumented/a30-8637655/instrumentation.txt` (testes neural-instrumented-api30)
 - `reports/neural/instrumented/a36/homologation.txt` (testes neural-sample-r8)
 - `reports/neural/instrumented/a36/instrumentation.txt` (testes neural-instrumented-api36)
 - `reports/neural/native-arm.json` (testes neural-native-arm)

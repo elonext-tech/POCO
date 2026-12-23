@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 97,
- "eventHash": "abf9e73a4fe5f69363340db5faa6aa04755a1ca06ae74d2ae461b7659c0cafa1",
- "updatedAt": "2026-12-23T12:26:11Z",
+ "seq": 103,
+ "eventHash": "cbef6c4670896c058657cebbd9302cb339aff26b814b3822e081e0d5cd1ce48a",
+ "updatedAt": "2026-12-23T12:38:58Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -89,6 +89,12 @@
     {
      "seq": 80,
      "at": "2026-12-23T11:18:09Z",
+     "type": "audit.recorded",
+     "actor": "quality-auditor"
+    },
+    {
+     "seq": 101,
+     "at": "2026-12-23T12:38:44Z",
      "type": "audit.recorded",
      "actor": "quality-auditor"
     }
@@ -5657,18 +5663,18 @@
     "neural-supply-chain"
    ],
    "result": null,
-   "commit": "3cd743f",
+   "commit": "8637655",
    "evidence": [
     {
      "path": "reports/neural/vulnerabilities.json",
      "kind": "static",
-     "sha256": "5161c0865b8c6107f221598706284e995ea5b5f69d2957716bc790f52d985e40",
+     "sha256": "d0774fb7eb9f23abbf1a679365c45b3a4c63fbfb38c7cd572b4b8b4ade12c3bb",
      "device": null
     },
     {
-     "path": "reports/neural/audit/auditoria.md",
+     "path": "reports/neural/audit/ferramentas-fisicas.md",
      "kind": "audit",
-     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "sha256": "04520186ec83a26a63ef3a4fb07dd9e17fb1dd638d1b603c3759a8733d346bfb",
      "device": null
     }
    ],
@@ -5677,8 +5683,8 @@
     "poco-master"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 65,
-   "updatedAt": "2026-12-23T10:41:42Z"
+   "seq": 103,
+   "updatedAt": "2026-12-23T12:38:58Z"
   },
   "NE-004.1": {
    "id": "NE-004.1",
@@ -7952,10 +7958,10 @@
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": "reports/neural/instrumented/a30/instrumentation.txt",
-   "commit": "face1e5",
+   "evidence": "reports/neural/instrumented/a30-8637655/instrumentation.txt",
+   "commit": "8637655",
    "durationSeconds": null,
-   "at": "2026-12-23T11:13:48Z"
+   "at": "2026-12-23T12:38:43Z"
   },
   "neural-instrumented-api36": {
    "suite": "neural-instrumented-api36",
@@ -8003,15 +8009,15 @@
    "suite": "neural-homologation-tools",
    "command": "python3 -m unittest discover -s tests/homologation",
    "environment": "host",
-   "passed": 25,
+   "passed": 27,
    "failed": 0,
    "skipped": 0,
    "cases": {},
    "source": "manual",
    "evidence": "reports/neural/tests/homologation.txt",
-   "commit": "807f116",
+   "commit": "8637655",
    "durationSeconds": null,
-   "at": "2026-12-23T12:25:58Z"
+   "at": "2026-12-23T12:38:41Z"
   },
   "neural-rehearsal-api30": {
    "suite": "neural-rehearsal-api30",
@@ -8023,9 +8029,9 @@
    "cases": {},
    "source": "manual",
    "evidence": "reports/neural/rehearsal/api30.json",
-   "commit": "321bb4e",
+   "commit": "8637655",
    "durationSeconds": null,
-   "at": "2026-12-23T12:25:59Z"
+   "at": "2026-12-23T12:38:42Z"
   }
  },
  "runs": [
@@ -8756,6 +8762,45 @@
    "commit": "321bb4e",
    "durationSeconds": null,
    "at": "2026-12-23T12:25:59Z"
+  },
+  {
+   "suite": "neural-homologation-tools",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 27,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/tests/homologation.txt",
+   "commit": "8637655",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:38:41Z"
+  },
+  {
+   "suite": "neural-rehearsal-api30",
+   "command": "python3 tools/homologation/neural_physical.py --rehearsal --skip-build --rounds 1 --sustain-seconds 5 --variants cpu",
+   "environment": "emulator",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/rehearsal/api30.json",
+   "commit": "8637655",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:38:42Z"
+  },
+  {
+   "suite": "neural-instrumented-api30",
+   "command": "adb shell am instrument -w -r com.elonext.poco.neural.android.test/androidx.test.runner.AndroidJUnitRunner",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/instrumented/a30-8637655/instrumentation.txt",
+   "commit": "8637655",
+   "durationSeconds": null,
+   "at": "2026-12-23T12:38:43Z"
   }
  ],
  "issues": {
@@ -8818,8 +8863,25 @@
    "sourceSha256": "c97d1e18b86a46c81562062abf767652e4a448bd0e89f560bc3ad8a4b84af360",
    "at": "2026-12-23T11:18:09Z",
    "seq": 80
+  },
+  {
+   "pillar": "02",
+   "scope": "pillar",
+   "auditor": "quality-auditor",
+   "verdict": "APPROVED",
+   "findings": "Aprovado com ressalvas, só na parte não física e sobre as mudanças desde a auditoria anterior. Repetir API 27, 36 e pacote R8 antes do gate; GPU e NPU não executadas; consumo não exercitado; nada medido em POCO",
+   "evidence": {
+    "path": "reports/neural/audit/ferramentas-fisicas.md",
+    "kind": "audit",
+    "sha256": "04520186ec83a26a63ef3a4fb07dd9e17fb1dd638d1b603c3759a8733d346bfb",
+    "device": null
+   },
+   "commit": "8637655",
+   "sourceSha256": "273c5d3d4b7089388609161827b50cbc27bf6478db0f6fe0e571e9ef0a52e8bd",
+   "at": "2026-12-23T12:38:44Z",
+   "seq": 101
   }
  ],
- "note": "Homologação física do pilar 01 e, depois, do pilar 02 em POCO das famílias C, M, X e F. Antes de medir o 02, o neural-sample precisa de medição de consumo, temperatura e variante para NPU",
- "checksum": "6e5bf8c0cc155e8d4bbbf948f288393dad71097a9051cc76943dfb00fd187633"
+ "note": "Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. Antes do gate do 02, repetir as suítes das APIs 27 e 36",
+ "checksum": "5638ef607527aa90e547195865e3e7ea9036919ebc9fb46815e660c3e40b2cd4"
 }
