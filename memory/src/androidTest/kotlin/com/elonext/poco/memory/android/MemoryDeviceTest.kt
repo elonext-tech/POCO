@@ -67,7 +67,7 @@ class MemoryDeviceTest {
     }
 
     @Test fun storeSurvivesANewInstance() {
-        val directory = File(context.cacheDir, "memory-device-test").apply { mkdirs() }
+        val directory = File(context.cacheDir, "memory-device-test").apply { assertTrue("pasta privada indisponível: $this", isDirectory || mkdirs()) }
         try {
             FileStateStore({ directory }).save(byteArrayOf(1, 2, 3))
             val next = FileStateStore({ directory })

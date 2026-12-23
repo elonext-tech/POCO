@@ -41,7 +41,7 @@ class NeuralMemoryDeviceTest {
     }
 
     @Test fun modelIsMappedAndVerifiedFromPrivateStorage() {
-        val directory = File(context.noBackupFilesDir, "mapped-test").apply { mkdirs() }
+        val directory = File(context.noBackupFilesDir, "mapped-test").apply { assertTrue("pasta privada indisponível: $this", isDirectory || mkdirs()) }
         try {
             val bytes = ByteArray(256 * 1024) { (it * 31).toByte() }
             File(directory, "m.tflite").writeBytes(bytes)

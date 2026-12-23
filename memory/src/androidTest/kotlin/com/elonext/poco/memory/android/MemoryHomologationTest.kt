@@ -23,8 +23,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.nio.ByteBuffer
 
-internal data class CycleReport(val cycles: Int, val bytesEach: Long, val rssBeforeKb: Long, val rssPeakKb: Long, val rssAfterKb: Long, val leaks: Int, val heldBytes: Long) {
-    fun json() = """{"cycles":$cycles,"bytesEach":$bytesEach,"rssBeforeKb":$rssBeforeKb,"rssPeakKb":$rssPeakKb,"rssAfterKb":$rssAfterKb,"leaks":$leaks,"heldBytes":$heldBytes}"""
+internal data class CycleReport(val cycles: Int, val bytesEach: Long, val rssBeforeKb: Long, val rssPeakKb: Long, val rssGrowthKb: Long, val rssLowestKb: Long, val rssAfterKb: Long, val leaks: Int, val heldBytes: Long) {
+    fun json() = """{"cycles":$cycles,"bytesEach":$bytesEach,"rssBeforeKb":$rssBeforeKb,"rssPeakKb":$rssPeakKb,"rssGrowthKb":$rssGrowthKb,"rssLowestKb":$rssLowestKb,"rssAfterKb":$rssAfterKb,"leaks":$leaks,"heldBytes":$heldBytes}"""
 }
 
 /**
@@ -61,18 +61,26 @@ class MemoryHomologationTest {
             assertTrue("orçamento de $bytes bytes no nível ${ram.state.value.level}", bytes >= 1L shl 20)
             val task = if (TaskClass.CONVERSATION in ram.limits().tasks) TaskClass.CONVERSATION else TaskClass.VOICE
             NativeResources(ram.broker, clock = MemoryClock).use { native ->
-                suspend fun cycle(): Long {
+                // Leitura logo antes e logo depois de ocupar o bloco: a sobra de testes anteriores pode ser devolvida pelo Android a qualquer momento.
+                suspend fun cycle(): Pair<Long, Long> {
                     val handle = native.open("ciclo", bytes, task, { SharedMemory.create("ciclo", bytes.toInt()).let { it to it.mapReadWrite() } }) { (memory, map) -> SharedMemory.unmap(map); memory.close() }
-                    return handle.use { (_, map) -> touch(map); ram.rssKb() }.also { handle.close() }
+                    return handle.use { (_, map) -> val empty = ram.rssKb(); touch(map); empty to ram.rssKb() }.also { handle.close() }
                 }
                 cycle() // aquece classes e bibliotecas
                 val before = ram.rssKb()
                 var peak = 0L
-                repeat(cycles) { peak = maxOf(peak, cycle()) }
-                val report = CycleReport(cycles, bytes, before, peak, ram.rssKb(), native.leaks().size, ram.allocations.heldBytes)
+                var growth = 0L
+                var lowest = before
+                repeat(cycles) {
+                    val (empty, full) = cycle()
+                    peak = maxOf(peak, full)
+                    growth = maxOf(growth, full - empty)
+                    lowest = minOf(lowest, ram.rssKb())
+                }
+                val report = CycleReport(cycles, bytes, before, peak, growth, lowest, ram.rssKb(), native.leaks().size, ram.allocations.heldBytes)
                 emit("CYCLE", report.json())
-                assertTrue("$report", report.rssPeakKb >= before + bytes / 1024 / 2)
-                assertTrue("$report", report.rssAfterKb < before + bytes / 1024 / 2)
+                assertTrue("$report", report.rssGrowthKb >= bytes / 1024 / 2)
+                assertTrue("$report", report.rssAfterKb < report.rssLowestKb + bytes / 1024 / 2)
                 assertEquals(0, report.leaks)
                 assertEquals(0L, report.heldBytes)
 
