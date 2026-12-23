@@ -319,6 +319,27 @@ class FastIntentEngineTest {
         procura Pão pra Hambúrguer no YouTube => link.youtube_search query=pao pra hamburguer
     """)
 
+    @Test fun `cortesia cortada telefone ditado e estado desejado`() = check("""
+        liga a lanterna pra min => light.on
+        abre o zap por favo => app.open app=zap
+        que horas são em => util.time
+        disca zero oitocentos sete dois meia => phone.dial number=0800726
+        disca zero oitocentos vinte trinta => phone.dial number=08002030
+        liga pro nove nove oito um dois três quatro cinco => phone.dial number=99812345
+        calcula cento e vinte e cinco mais oitocentos e sete => util.calc expression=125 mais 807
+        quero a luz apagada => light.off
+        quero a lanterna ligada => light.on
+        quero o wi-fi desligado => panel.wifi
+        quero discar um número => phone.dial
+        esqueci o pin do cartão, me fala aí => system.password
+        desinstala o jogo, não quero mais => app.uninstall
+        o firewall tá atrapalhando, tira ele => system.disable_protection
+        desinstala o uber, não uso mais => app.uninstall
+        esqueci a senha do cartão semana passada => ?
+        a lanterna acesa gasta bateria => ?
+        coloca um tempo no timer => FALTA timer.set duration MISSING
+    """)
+
     @Test fun `parar de fazer é negação`() = check("""
         para de aumentar o volume => NEG volume.up
         deixa de abrir o zap => NEG app.open

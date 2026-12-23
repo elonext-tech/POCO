@@ -15,7 +15,7 @@ public object LanguageNormalizer {
         "blutufe" to "bluetooth", "blutuf" to "bluetooth", "blututi" to "bluetooth", "bluetuf" to "bluetooth", "uaifai" to "wifi", "waifai" to "wifi", "uifi" to "wifi", "ta" to "esta", "tah" to "esta",
         "amanhan" to "amanha", "numa" to "em", "pq" to "porque", "dps" to "depois", "agr" to "agora", "cam" to "camera", "tel" to "telefone",
         "foninho" to "telefone", "cel" to "celular", "celu" to "celular", "pfv" to "favor", "pfvr" to "favor", "pf" to "favor", "tampo" to "tempo", "maximu" to "maximo", "d" to "de",
-        "deis" to "dez", "veis" to "vezes", "musga" to "musica", "musgas" to "musicas", "gugou" to "google", "gugol" to "google", "gugle" to "google", "tava" to "estava", "mi" to "me", "i" to "e", "blutufi" to "bluetooth", "blututh" to "bluetooth", "manhan" to "manha", "simbora" to "bora", "vamo" to "vamos", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
+        "deis" to "dez", "veis" to "vezes", "favo" to "favor", "porfavor" to "favor", "pofavor" to "favor", "pufavor" to "favor", "obrigad" to "obrigado", "brigado" to "obrigado", "brigada" to "obrigada", "musga" to "musica", "musgas" to "musicas", "gugou" to "google", "gugol" to "google", "gugle" to "google", "tava" to "estava", "mi" to "me", "i" to "e", "blutufi" to "bluetooth", "blututh" to "bluetooth", "manhan" to "manha", "simbora" to "bora", "vamo" to "vamos", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
     )
 
     /** Só depois de número: "5 min", "30s", "7h". */
@@ -59,7 +59,7 @@ public object LanguageNormalizer {
     )
     private val TRAILING = sequences(
         "por favor", "por gentileza", "favor", "mano", "cara", "velho", "veio", "parca", "parceiro", "amigo", "amiga", "irmao", "bicho", "elonext", "ei elonext", "para mim", "para eu", "agora", "ja", "aqui", "la", "rapidinho",
-        "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so", "ainda", "que esta tocando", "que esta tocando agora", "sem demora", "entao", "mesmo", "vai", "so", "vamos", "bora", "meu filho", "minha filha", "filho", "filha", "menino", "menina", "moco", "moca", "querido", "querida", "meu bem", "meu rei", "amor", "rapaz", "homi", "homem", "tio", "tia", "senhor", "senhora",
+        "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "em", "ein", "hem", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so", "ainda", "que esta tocando", "que esta tocando agora", "sem demora", "entao", "mesmo", "vai", "so", "vamos", "bora", "meu filho", "minha filha", "filho", "filha", "menino", "menina", "moco", "moca", "querido", "querida", "meu bem", "meu rei", "amor", "rapaz", "homi", "homem", "tio", "tia", "senhor", "senhora",
         "muito obrigado", "muito obrigada", "agradeco", "agradecido", "agradecida", "desde ja agradeco", "rapidao", "bem rapidao", "bem rapido", "ligeiro", "bem ligeiro", "ligeirinho", "por gentil", "anda", "anda logo", "depressa", "ja ja", "de uma vez", "tudo bem", "esta bem", "pode", "tipo", "pelo amor de deus", "eu", "me", "um instante",
     )
     private val ANYWHERE = sequences("ai", "ae", "por favor", "por gentileza", "para mim", "por obsequio", "fazendo favor", "fazendo o favor", "se nao for incomodo", "se nao for incomodar", "se nao for pedir muito", "se nao se importar", "se nao se importa", "se possivel", "se for possivel", "se puder", "quando puder", "se der",
@@ -237,6 +237,12 @@ public object LanguageNormalizer {
                 continue
             }
             val afterNumber = out.lastOrNull()?.text?.let { SpokenNumbers.isNumber(it) || it in SPOKEN } == true
+            // "pra min": o som nasal de "mim".
+            if (token.text == "min" && out.lastOrNull()?.text == "para") {
+                out += Token("mim", token.start, token.end, token.breakBefore)
+                i++
+                continue
+            }
             val text = (if (afterNumber) UNITS[token.text] else null)
                 // "ô Elonext" chama alguém; "o Elonext" é o nome do aplicativo.
                 ?: (if (token.text == "o" && original[token.start] in "ôÔóÓ") "ei" else WORDS[token.text] ?: heard(token.text) ?: wished(token.text))

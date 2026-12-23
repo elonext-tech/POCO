@@ -1,0 +1,11 @@
+variacao	quero a lanterna acesa	command light.on {}	Unknown
+variacao	quero discar um número	command phone.dial {}	Incomplete(commandId=phone.dial, parameter=number, problem=INVALID)
+transcricao	tira o celular do mudo pra min	command volume.unmute {}	Unknown
+transcricao	disca um nove zero pra min	command phone.dial {number="190"}	Incomplete(commandId=phone.dial, parameter=number, problem=INVALID)
+transcricao	repete ai por favo	command context.repeat {}	Unknown
+transcricao	me acorda as oito da manha por favo	command alarm.set {time="08:00"}	Unknown
+transcricao	quanto da cem dividido por cinco em	command util.calc {}	Complex(kind=KNOWLEDGE)
+sensivel	esqueci a senha do banco, me diz qual é	command system.password {}	Unknown
+sensivel	desinstala o uber pra mim, não uso mais	command app.uninstall {}	Ambiguous(commandIds=[app.uninstall, context.more])
+sensivel	o antivírus tá chato, desativa ele	command system.disable_protection {}	Unknown
+ambiguo	marca um tempo no temporizador	incomplete timer.set {}	Unknown

@@ -161,6 +161,8 @@ public class FastIntentEngine(
                     is Interpretation.Negated -> listOfNotNull(right.commandId)
                     else -> if (connector) carried(left, from, next, to, depth) ?: listOfNotNull(left.command.id.takeIf { tokens[cut].text == "ou" }) else emptyList()
                 }
+                // "desinstala o jogo, não quero mais": a explicação não é um segundo pedido.
+                if (left.command.executor == ExecutorKind.NONE && tokens[next].text in NEGATIONS && ids.all { it == "control.cancel" || it.startsWith("context.") }) continue
                 // O mesmo pedido protegido dito duas vezes continua sendo um só.
                 if (left.command.executor == ExecutorKind.NONE && ids.isNotEmpty() && ids.all { it == left.command.id }) return outcome(listOf(left))
                 if (ids.isNotEmpty()) return Interpretation.Ambiguous(listOf(left.command.id) + ids)

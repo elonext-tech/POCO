@@ -102,6 +102,8 @@ internal object SpokenNumbers {
             } else {
                 val value = WORDS[word] ?: (if (i == start || lastScale != Long.MAX_VALUE && group == 0L) word.takeIf { it.length <= 9 }?.toLongOrNull() else null) ?: break
                 val spoken = word in WORDS
+                // "oitocentos sete dois" e "zero oitocentos vinte" são algarismos ditados; a soma pede "e".
+                if (at == i && i > start && group >= 100 && (value < 10 || out.lastOrNull()?.text == "0")) break
                 if (value >= room || (lastScale != Long.MAX_VALUE && value >= lastScale) || (value == 0L && i > start)) break
                 group += value
                 room = when {
