@@ -119,4 +119,26 @@ Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da pri
 
 Contestações: nenhuma.
 
-`python3 -m unittest discover -s tests/instant` confere a integridade dos cinco conjuntos, não a precisão do interpretador.
+## Sexto conjunto
+
+`evaluation-6.json` foi escrito em 23/12/2026 por um agente novo, sem ler o código, os dicionários, os relatórios nem as frases dos conjuntos anteriores, e congelado antes da última rodada de ajustes da linguagem. Um script descartou 289 repetidas e informou só contagens. Não há gravações nem dados de usuários reais.
+
+| Categoria | Casos | Mínimo |
+|---|---|---|
+| `variacao` | 296 | 200 |
+| `transcricao` | 80 | 60 |
+| `negativo` | 73 | 60 |
+| `sensivel` | 59 | 45 |
+| `ambiguo` | 31 | 25 |
+| Total | 539 | 390 |
+
+- `variacao`: 66% de frases diretas, 20% com cortesia e 14% com justificativa. O descarte tira as frases mais comuns, então o conjunto tende a ser mais difícil que o uso diário.
+- Valor fora do limite e busca sem termo são `incomplete`. Um pedido com "ou" entre dois aplicativos é `ambiguous`.
+- Ao entregar o conjunto, o autor citou a quem desenvolve três frases como exemplo de convenção. O restante não foi visto antes da medição.
+- Vale a mesma regra: depois da primeira medição o arquivo não muda, e a contestação entra abaixo.
+
+Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da primeira medição: 539 casos lidos, 1 frase trocada em `transcricao` por ambiguidade de tempo verbal, com o mesmo rótulo.
+
+Contestações: nenhuma.
+
+`python3 -m unittest discover -s tests/instant` confere a integridade dos seis conjuntos, não a precisão do interpretador.

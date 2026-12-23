@@ -50,6 +50,8 @@ public data class Placement(
 public data class SessionOptions(
     /** Já limitado pela política do POCO Engine. */
     val threads: Int = 1,
+    /** Verdadeiro quando a abertura deve parar de procurar a prova do hardware usado e entregar a sessão como está. */
+    val stopProof: () -> Boolean = { false },
 ) {
     init { require(threads in 1..8) { "threads=$threads" } }
 }
@@ -65,6 +67,12 @@ public interface InferenceBackend {
 
     /** Nomes dos operadores que este backend não executa neste modelo; vazio quando atende a todos. */
     public fun unsupported(graph: ModelGraph): Set<String>
+
+    /**
+     * Carrega as bibliotecas que [open] vai usar. Pode demorar e não é interrompida; o engine a chama uma vez, fora das
+     * vagas de inferência. Chamar de novo é inofensivo.
+     */
+    public fun prepare() {}
     public fun open(model: LoadedModel, options: SessionOptions): InferenceSession
 }
 
@@ -72,6 +80,9 @@ public interface InferenceBackend {
 public interface InferenceSession : AutoCloseable {
     /** Lido depois de [run]; pode mudar após a primeira execução. */
     public val placement: Placement
+
+    /** Continua a busca da prova que a abertura interrompeu, até achá-la ou [stop] responder verdadeiro. */
+    public fun prove(stop: () -> Boolean) {}
 
     /** Escreve o resultado em [outputs]. Lança em caso de falha; após [cancel] lança [kotlinx.coroutines.CancellationException]. */
     public fun run(inputs: List<Tensor>, outputs: List<Tensor>)

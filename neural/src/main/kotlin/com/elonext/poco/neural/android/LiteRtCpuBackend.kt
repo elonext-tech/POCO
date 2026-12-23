@@ -13,6 +13,7 @@ import com.elonext.poco.neural.contracts.PlacementEvidence
 import com.elonext.poco.neural.contracts.SessionOptions
 import com.elonext.poco.neural.contracts.Tensor
 import org.tensorflow.lite.Interpreter
+import org.tensorflow.lite.TensorFlowLite
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicInteger
@@ -41,6 +42,9 @@ public class LiteRtCpuBackend internal constructor(
 
     override fun unsupported(graph: ModelGraph): Set<String> = externalOperators(graph)
 
+    /** A primeira carga da biblioteca nativa pode levar mais de um segundo em um aparelho simples. */
+    override fun prepare() { if (availability().available) TensorFlowLite.init() }
+
     override fun open(model: LoadedModel, options: SessionOptions): InferenceSession {
         availability().let { if (!it.available) throw NeuralException(NeuralErrorCode.BACKEND_UNAVAILABLE, it.reason) }
         var created: Interpreter? = null
@@ -52,14 +56,22 @@ public class LiteRtCpuBackend internal constructor(
         }
         try {
             var delegation: XnnpackDelegation? = null
+            var search: DelegationSearch? = null
             if (useXnnpack && silent.get() < MAX_SILENT) {
                 // O sistema pode ter descartado a linha: abre-se de novo uma única vez, e a prova é sempre da sessão entregue.
-                delegation = observer.observe(create) ?: observer.observe(create)
-                if (delegation == null) silent.incrementAndGet() else silent.set(0)
+                search = observer.start(create)
+                delegation = search.find(options.stopProof)
+                if (delegation == null && !options.stopProof()) {
+                    search = observer.start(create)
+                    delegation = search.find(options.stopProof)
+                }
+                if (delegation != null) silent.set(0)
+                // Interrompida pelo prazo, a busca não diz nada sobre o log; ela continua depois da execução.
+                else if (!options.stopProof()) { silent.incrementAndGet(); search = null }
             } else {
                 create()
             }
-            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, delegation))
+            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, delegation), search.takeIf { delegation == null })
         } catch (e: LinkageError) {
             created?.close()
             throw NeuralException(NeuralErrorCode.BACKEND_FAILED, "Runtime LiteRT não carregou: ${e.message}", e)
@@ -74,6 +86,8 @@ public class LiteRtCpuBackend internal constructor(
         const val MAX_SILENT = 8
     }
 }
+
+private const val MAX_SEARCHES = 5
 
 /** Operadores personalizados e do TensorFlow completo não existem neste runtime. */
 internal fun externalOperators(graph: ModelGraph): Set<String> =
@@ -96,7 +110,11 @@ internal fun cpuPlacement(useXnnpack: Boolean, delegation: XnnpackDelegation?): 
     )
 }
 
-private class LiteRtCpuSession(private val interpreter: Interpreter, override val placement: Placement) : InferenceSession {
+private class LiteRtCpuSession(private val interpreter: Interpreter, placement: Placement, private var search: DelegationSearch?) : InferenceSession {
+    override var placement: Placement = placement
+        private set
+    private var searches = 0
+
     private val gate = Any()
     private var running = false
     private var cancelled = false
@@ -120,6 +138,13 @@ private class LiteRtCpuSession(private val interpreter: Interpreter, override va
         }
         if (interrupted) throw CancellationException("Inferência cancelada").apply { failure?.let(::initCause) }
         failure?.let { throw it }
+    }
+
+    override fun prove(stop: () -> Boolean) {
+        val found = (search ?: return).find(stop)
+        if (found != null) placement = cpuPlacement(useXnnpack = true, found)
+        // Com o log lento ou desativado, insistir a cada inferência custaria tempo e bateria.
+        if (found != null || ++searches == MAX_SEARCHES) search = null
     }
 
     /** Devolve se houve pedido de cancelamento durante a execução e deixa a sessão pronta para outra. */
