@@ -1,16 +1,16 @@
 # ELONEXT POCO CORE
 
-Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. Só o **pilar 01, POCO Engine**, está liberado.
+Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar 01, POCO Engine**, está em homologação; o **pilar 02, Neural Engine**, foi antecipado pelo proprietário só para desenvolvimento.
 
 ## Começar
 
 1. `python3 -m orchestration handoff --short` mostra o pilar, o progresso e a próxima ação. O completo está em `HANDOFF.md`.
-2. Abra só o componente em foco em `pillars/01-poco-engine/requirements.json`. Skills e detalhes entram sob demanda.
+2. Abra só o componente em foco em `pillars/<pilar>/requirements.json`. Skills e detalhes entram sob demanda.
 3. Não refaça o que está aprovado sem motivo técnico registrado.
 
 ## Regras
 
-- Um pilar por vez. O pilar 02 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
+- Um pilar por vez. O pilar 02 está ANTICIPATED: aceita desenvolvimento, mas não gate, aprovação nem merge definitivo antes da aprovação do 01. O 03 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
 - Critérios são travados por hash. Não altere id, título, obrigatoriedade nem exigência de aparelho físico.
 - Quem executa não verifica, audita nem aprova o próprio trabalho.
 - Nenhum resultado inventado. Teste pulado não é aprovado, tarefa bloqueada não é concluída, medição em host ou emulador não é desempenho de POCO.
@@ -26,6 +26,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. Só o **p
 
 ```bash
 ./gradlew :core:test :engine:testDebugUnitTest :engine:assembleRelease
+./gradlew :neural-core:test :neural:testDebugUnitTest :neural:assembleRelease   # pilar 02
 python3 -m unittest discover -s tests/orchestration
 bash scripts/verify.sh
 python3 -m orchestration --help        # todos os comandos

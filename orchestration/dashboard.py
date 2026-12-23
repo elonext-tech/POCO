@@ -40,6 +40,19 @@ def _describe(event: dict) -> str:
             "files.changed": lambda: f"{len(d['files'])} arquivo(s) alterado(s)"}[kind]()
 
 
+def optional(paths: Paths, number: str, name: str):
+    """Descriptive files of a pillar (responsible, dependencies, compatibility); they carry no state."""
+    path = paths.pillar(number) / name
+    return json.loads(path.read_text("utf-8")) if path.exists() else {}
+
+
+def timing(state: dict, number: str, history: list[dict]) -> dict:
+    tasks = [t for t in state["tasks"].values() if t["pillar"] == number and t["startedAt"]]
+    return {"startedAt": min([t["startedAt"] for t in tasks] + [h["at"] for h in history], default=None),
+            "lastAt": max([t["finishedAt"] or t["startedAt"] for t in tasks], default=None),
+            "workedSeconds": sum(t["durationSeconds"] or 0 for t in tasks)}
+
+
 def collect(paths: Paths, state: dict) -> dict:
     events, _, _ = Store(paths).read_events()
     pillars, totals = [], []
@@ -49,16 +62,18 @@ def collect(paths: Paths, state: dict) -> dict:
         items = rules.view(paths, state, number)
         totals.append(rules.summarize(items))
         document = rules.load_requirements(paths, number) or {"components": []}
+        details = optional(paths, number, "components.json")
         components = []
         for comp in [*document["components"], {"id": "PG", "title": "Portões do pilar", "ownerCriteria": ""}]:
             mine = [i for i in items if i["component"] == comp["id"]]
             if mine:
                 components.append({"id": comp["id"], "title": comp["title"], "ownerCriteria": comp["ownerCriteria"],
-                                   "state": rules.rollup(mine), "summary": rules.summarize(mine), "criteria": mine})
+                                   "state": rules.rollup(mine), "summary": rules.summarize(mine), "criteria": mine, "details": details.get(comp["id"])})
         audit, reason = rules.pillar_audit(paths, state, number)
         pillars.append({"id": number, "title": pillar_title(number), "status": info["status"],
                         "dependencies": meta["dependencies"], "agents": meta["agents"], "skills": meta["skills"],
-                        "summary": totals[-1], "components": components, "approval": info["approval"],
+                        "summary": totals[-1], "components": components, "time": timing(state, number, info["history"]),
+                        "compatibility": optional(paths, number, "compatibility.json"), "approval": info["approval"],
                         "audit": audit, "auditPending": reason, "requiredDocs": info["requiredDocs"],
                         "missing": gate.missing_items(paths, state, number) if info["status"] in rules.WORKABLE else []})
     # Pillars without requirements have no denominator yet, so the global figure is the mean of 20 pillars.

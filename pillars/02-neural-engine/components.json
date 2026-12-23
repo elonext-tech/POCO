@@ -1,0 +1,167 @@
+{
+ "NE-001": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-010",
+   "NE-011",
+   "NE-012",
+   "NE-015",
+   "NE-017",
+   "NE-018",
+   "NE-019",
+   "NE-020",
+   "NE-023"
+  ]
+ },
+ "NE-002": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "NE-003": {
+  "responsible": "ai-solution-architect",
+  "dependsOn": [
+   "NE-011",
+   "NE-013"
+  ]
+ },
+ "NE-004": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "NE-002",
+   "NE-003"
+  ]
+ },
+ "NE-005": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "NE-010"
+  ]
+ },
+ "NE-006": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "NE-010",
+   "NE-021"
+  ]
+ },
+ "NE-007": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "NE-010",
+   "NE-016"
+  ]
+ },
+ "NE-008": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "NE-010",
+   "NE-016"
+  ]
+ },
+ "NE-009": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "NE-003",
+   "NE-005"
+  ]
+ },
+ "NE-010": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "NE-011": {
+  "responsible": "ai-solution-architect",
+  "dependsOn": []
+ },
+ "NE-012": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-013",
+   "NE-024"
+  ]
+ },
+ "NE-013": {
+  "responsible": "ai-solution-architect",
+  "dependsOn": []
+ },
+ "NE-014": {
+  "responsible": "ai-solution-architect",
+  "dependsOn": [
+   "NE-003",
+   "NE-021"
+  ]
+ },
+ "NE-015": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-002",
+   "NE-010",
+   "NE-014",
+   "NE-023"
+  ]
+ },
+ "NE-016": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "NE-010"
+  ]
+ },
+ "NE-017": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-012"
+  ]
+ },
+ "NE-018": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-023"
+  ]
+ },
+ "NE-019": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-017",
+   "NE-018"
+  ]
+ },
+ "NE-020": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-010",
+   "NE-015",
+   "NE-021"
+  ]
+ },
+ "NE-021": {
+  "responsible": "ai-solution-architect",
+  "dependsOn": [
+   "NE-011"
+  ]
+ },
+ "NE-022": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-016",
+   "NE-017"
+  ]
+ },
+ "NE-023": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-002"
+  ]
+ },
+ "NE-024": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "NE-025": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "NE-002",
+   "NE-010",
+   "NE-016"
+  ]
+ }
+}

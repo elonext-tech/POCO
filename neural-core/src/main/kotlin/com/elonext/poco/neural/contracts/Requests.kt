@@ -22,7 +22,12 @@ public class InferenceRequest(
 }
 
 @Serializable
-public data class Attempt(val backend: Backend, val error: NeuralError?)
+public data class Attempt(
+    val backend: Backend,
+    /** Nome do motor registrado; dois motores podem usar o mesmo tipo de hardware. */
+    val engine: String,
+    val error: NeuralError?,
+)
 
 /** O que aconteceu na execução; não contém entradas nem saídas. */
 @Serializable
@@ -32,6 +37,8 @@ public data class ExecutionReport(
     val precision: Precision,
     val routing: String,
     val attempts: List<Attempt>,
+    /** Motores que nem foram tentados, com o motivo. */
+    val skipped: List<Attempt>,
     val placement: Placement?,
     /** Tempo da inferência no backend, sem fila nem carga. */
     val inferenceNs: Long?,

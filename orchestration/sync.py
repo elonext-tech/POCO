@@ -42,7 +42,7 @@ Um pilar por vez, nesta ordem. O seguinte só é liberado por `python3 -m orches
 |---|---|---|
 {rows}
 
-Tabela gerada a partir do registro. As especificações dos pilares LOCKED ainda não foram fornecidas.
+Tabela gerada a partir do registro. ANTICIPATED: desenvolvimento autorizado pelo proprietário antes do gate; a aprovação continua dependendo do pilar anterior. As especificações dos pilares LOCKED ainda não foram fornecidas.
 """
 
 

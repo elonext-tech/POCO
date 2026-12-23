@@ -25,4 +25,4 @@ Um pilar por vez, nesta ordem. O seguinte só é liberado por `python3 -m orches
 | 19 | [Smart Updates](pillars/19-smart-updates/README.md) | LOCKED |
 | 20 | [Privacy Shield](pillars/20-privacy-shield/README.md) | LOCKED |
 
-Tabela gerada a partir do registro. As especificações dos pilares LOCKED ainda não foram fornecidas.
+Tabela gerada a partir do registro. ANTICIPATED: desenvolvimento autorizado pelo proprietário antes do gate; a aprovação continua dependendo do pilar anterior. As especificações dos pilares LOCKED ainda não foram fornecidas.

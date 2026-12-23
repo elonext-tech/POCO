@@ -5,10 +5,13 @@
   const LABELS = {
     NOT_STARTED: ["Não iniciado", ""], IN_PROGRESS: ["Em andamento", "half"], IMPLEMENTED: ["Implementado", "full"],
     TESTED: ["Testado", "full"], VERIFIED: ["Verificado", "done"], BLOCKED: ["Bloqueado", "bad"], FAILED: ["Falhou", "bad"],
-    LOCKED: ["Travado", ""], APPROVED: ["Aprovado", "done"], REJECTED: ["Rejeitado", "bad"], WAITING: ["Em espera", ""],
+    LOCKED: ["Travado", ""], ANTICIPATED: ["Antecipado", "half"], APPROVED: ["Aprovado", "done"], REJECTED: ["Rejeitado", "bad"], WAITING: ["Em espera", ""],
     DONE: ["Concluída", "full"], CANCELLED: ["Cancelada", ""], OPEN: ["Aberto", "bad"], RESOLVED: ["Resolvido", "full"],
     PENDING: ["Aguarda auditoria", ""], INVALID: ["Deixou de valer", "bad"],
   };
+  // Component states as the owner names them; the criteria keep the detailed ones.
+  const COMPONENT = { NOT_STARTED: "Não iniciado", IN_PROGRESS: "Em implementação", IMPLEMENTED: "Implementado", TESTED: "Em validação",
+    VERIFIED: "Validado", BLOCKED: "Bloqueado", FAILED: "Bloqueado" };
   const ENVIRONMENTS = { host: "computador", qemu: "QEMU", emulator: "emulador", physical: "aparelho físico" };
 
   // Every value from the registry enters the page as text, never as HTML.
@@ -28,6 +31,7 @@
   const pct = (n) => `${n.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
   const when = (iso) => iso ? new Date(iso).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "sem data";
   const state = (code) => h("span", { class: `state ${(LABELS[code] || ["", ""])[1]}` }, (LABELS[code] || [code])[0]);
+  const componentState = (code) => h("span", { class: `state ${LABELS[code][1]}` }, COMPONENT[code]);
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
   function duration(seconds) {
@@ -103,7 +107,7 @@
     const metric = (value, unit) => value === null ? "indisponível" : `${value.toLocaleString("pt-BR")}${unit}`;
     return [
       h("h1", {}, `Pilar ${current.id}: ${current.title}`),
-      h("p", { class: "lead" }, `${s.verified} de ${s.mandatory} requisitos obrigatórios verificados. Os outros pilares ficam travados até a aprovação deste.`),
+      h("p", { class: "lead" }, `${s.verified} de ${s.mandatory} requisitos obrigatórios verificados. ${D.pillars.some((p) => p.status === "ANTICIPATED") ? "Um pilar foi antecipado só para desenvolvimento; a aprovação dele depende deste." : "Os outros pilares ficam travados até a aprovação deste."}`),
       h("div", { class: "totals" },
         total("Implementação do pilar", s.implementationPercent, `Projeto: ${pct(D.overall.implementationPercent)} (média dos 20 pilares)`),
         total("Homologação do pilar", s.homologationPercent, `Projeto: ${pct(D.overall.homologationPercent)} (média dos 20 pilares)`, true)),
@@ -151,8 +155,8 @@
       const shown = p.components.map((comp) => [comp, comp.criteria.filter((c) => (!f.state || c.state === f.state)
         && (!f.component || c.component === f.component) && (!f.agent || agentsOf(c).includes(f.agent)))]).filter(([, cs]) => cs.length);
       holder.replaceChildren(list(shown.map(([comp, cs]) => h("details", { open: Boolean(filtering) && shown.length <= 3 },
-        h("summary", {}, h("span", { class: "cid" }, comp.id), h("h3", {}, comp.title), state(comp.state), pair(comp.summary)),
-        h("div", { class: "inside" }, comp.ownerCriteria ? h("p", { class: "quote" }, comp.ownerCriteria) : null, cs.map(criterion)))),
+        h("summary", {}, h("span", { class: "cid" }, comp.id), h("h3", {}, comp.title), componentState(comp.state), pair(comp.summary)),
+        h("div", { class: "inside" }, comp.details ? h("p", { class: "mute small" }, [`Responsável: ${comp.details.responsible}`, `Depende de: ${comp.details.dependsOn.join(", ") || "nenhum componente"}`].join(" · ")) : null, comp.ownerCriteria ? h("p", { class: "quote" }, comp.ownerCriteria) : null, cs.map(criterion)))),
       "Nenhum requisito com esses filtros."));
     };
     draw({});
@@ -186,7 +190,10 @@
       h("div", { class: "totals" },
         total("Implementação", s.implementationPercent, `${s.implemented} de ${s.mandatory} obrigatórios`),
         total("Homologação", s.homologationPercent, `${s.verified} de ${s.mandatory} obrigatórios`, true)),
+      p.status === "ANTICIPATED" ? h("p", { class: "lead" }, "Desenvolvimento antecipado com autorização do proprietário. A homologação do pilar anterior continua pendente e bloqueia a aprovação deste.") : null,
       section("Componentes e requisitos", components(p)),
+      p.compatibility.rows ? section("Compatibilidade de hardware", h("p", { class: "mute small" }, p.compatibility.note),
+        table(p.compatibility.columns.map((c) => [c]), p.compatibility.rows, "Nenhum registro.")) : null,
       section("O que falta para liberar o próximo pilar", list(gate, "Todas as condições foram cumpridas.")),
       section("Testes, última execução", suites(D.suites)),
       section("Evidências", table([["Arquivo"], ["Tipo"], ["Aparelho"], ["Requisitos"]],
@@ -196,6 +203,9 @@
           a.findings, `${a.auditor} · ${when(a.at)} · ${a.evidence.path}`)), "Nenhuma auditoria registrada.")),
         section("Bloqueios e bugs", list(D.issues.filter((i) => i.pillar === p.id).map(issueRow), "Nenhum bloqueio ou bug registrado.")),
         section("Gestão", h("dl", { class: "facts" },
+          h("dt", {}, "Início"), h("dd", {}, when(p.time.startedAt)),
+          h("dt", {}, "Tempo somado das tarefas"), h("dd", {}, p.time.workedSeconds ? duration(p.time.workedSeconds) : "sem registro"),
+          h("dt", {}, "Agentes ativos"), h("dd", {}, D.tasks.filter((t) => t.pillar === p.id && t.state === "IN_PROGRESS").map((t) => t.agent).join(", ") || "nenhum"),
           h("dt", {}, "Dependências"), h("dd", {}, depends),
           h("dt", {}, "Documentos declarados"), h("dd", {}, p.requiredDocs.length ? p.requiredDocs.join(", ") : "nenhum"),
           h("dt", {}, "Aprovação do proprietário"), h("dd", {}, p.approval ? `“${p.approval.quote}” (${when(p.approval.at)})` : "não registrada"))),
