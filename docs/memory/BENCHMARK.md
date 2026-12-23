@@ -29,22 +29,28 @@ O acréscimo foi de 1,7 µs. Os dois primeiros casos se alternam a cada comando.
 
 ## Emuladores
 
-Em emulação completa por software, com disputa de CPU. Os tempos servem só para mostrar que a ferramenta funciona. "Modelo" é um bloco de memória compartilhada, de 30 MB na API 27 e 32 MB na API 36, não uma inferência.
+Em emulação completa por software. Os tempos servem só para mostrar que a ferramenta funciona. "Modelo" é um bloco de memória compartilhada, de 30 MB na API 27 e 32 MB nas outras, não uma inferência.
 
-| Medida | API 27 | API 36 |
-|---|---|---|
-| Carga, mediana | 8,0 ms | 124 ms |
-| Primeiro uso, mediana | 114 ms | 1.123 ms |
-| Uso repetido, mediana | 5,4 ms | 9,5 ms |
-| Descarga, mediana | 22 ms | 68 ms |
-| PSS antes | 19.149 KB | 32.778 KB |
-| PSS no pico | 50.089 KB | 65.522 KB |
-| PSS depois de 10 ciclos | 19.080 KB | 33.102 KB |
-| Reservas e recursos esquecidos | 0 | 0 |
+| Medida | API 27 | API 30 | API 36 |
+|---|---|---|---|
+| Carga, mediana | 4,7 ms | 64 ms | 88 ms |
+| Primeiro uso, mediana | 117 ms | 731 ms | 941 ms |
+| Uso repetido, mediana | 6,7 ms | 5,5 ms | 6,7 ms |
+| Descarga, mediana | 31 ms | 46 ms | 44 ms |
+| Reavaliação completa, mediana | 40 ms | 56 ms | 143 ms |
+| PSS antes | 19.488 KB | 30.371 KB | 33.662 KB |
+| PSS no pico | 50.248 KB | 63.211 KB | 66.334 KB |
+| PSS depois de 10 ciclos | 18.710 KB | 29.154 KB | 33.530 KB |
+| Reservas e recursos esquecidos | 0 | 0 | 0 |
 
-A reavaliação completa levou 42 ms (API 27) e 95 ms (API 36) de mediana, dominada por chamadas ao sistema num emulador lento. Por isso, chame `start()`, `refresh()` e `measure()` fora da thread principal.
+A reavaliação completa é dominada por chamadas ao sistema num emulador lento. Por isso, chame `start()`, `refresh()` e `measure()` fora da thread principal.
 
-No Android 11 (API 30) emulado não há medição válida: a única execução teve 5 testes aprovados e 3 falhas, e o sistema do emulador caiu antes do fim (`reports/memory/instrumented/api30/tentativa-reprovada.txt`).
+A emulação por software é tão lenta que estoura prazos internos do Android durante o início:
+
+- API 30: o sistema encerrava o processo de rede por falta de resposta e, por projeto, reiniciava inteiro. Os 3 testes que falharam na primeira tentativa rodaram num sistema que havia reiniciado assim, e não falharam mais num sistema estável. Ajuste: `anr_show_background=1`.
+- API 36: o vigia do sistema reiniciava o Android antes de qualquer teste. Foram quatro tentativas; o registro mostra o vigia em três, e o da primeira não foi guardado. Ajuste: `ro.hw_timeout_multiplier=20`, o multiplicador de prazos do próprio Android, definido antes de o framework iniciar.
+
+Os ajustes valem só para o emulador. Não mudam o aplicativo nem os limites dos testes. As duas tentativas reprovadas da API 30 estão guardadas em `reports/memory/instrumented/api30/`.
 
 ## Leitura da memória
 

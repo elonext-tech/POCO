@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 314,
- "eventHash": "abd6422dcc8c9e4925d191f0c0cf6768501fb1220ec6b058a32830ab9e3db696",
- "updatedAt": "2026-12-23T21:38:25Z",
+ "seq": 317,
+ "eventHash": "08c96cc30b0a04e689b7c685f92528d02eb488f0039ad15462ea6d28ad50e4a9",
+ "updatedAt": "2026-12-23T23:20:09Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -23081,9 +23081,9 @@
    "cases": {},
    "source": "manual",
    "evidence": "reports/memory/instrumented/api27/instrumentacao.txt",
-   "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "durationSeconds": null,
-   "at": "2026-12-23T21:00:33Z"
+   "at": "2026-12-23T23:19:59Z"
   },
   "memory-instrumented-api36": {
    "suite": "memory-instrumented-api36",
@@ -23095,9 +23095,9 @@
    "cases": {},
    "source": "manual",
    "evidence": "reports/memory/instrumented/api36/instrumentacao.txt",
-   "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "durationSeconds": null,
-   "at": "2026-12-23T21:00:36Z"
+   "at": "2026-12-23T23:20:09Z"
   },
   "memory-policy": {
    "suite": "memory-policy",
@@ -23741,57 +23741,18 @@
    "suite": "memory-instrumented-api30",
    "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
    "environment": "emulator",
-   "passed": 5,
-   "failed": 4,
-   "skipped": 1,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": "reports/memory/instrumented/api30/tentativa-reprovada.txt",
-   "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
+   "evidence": "reports/memory/instrumented/api30/instrumentacao.txt",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "durationSeconds": null,
-   "at": "2026-12-23T21:37:37Z"
+   "at": "2026-12-23T23:20:04Z"
   }
  },
  "runs": [
-  {
-   "suite": "instrumented-api27",
-   "command": "scripts/instrument.sh",
-   "environment": "emulator",
-   "passed": 10,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/emulator/instrumented-api27.txt",
-   "commit": "056d2c9",
-   "durationSeconds": null,
-   "at": "2026-12-23T04:45:23Z"
-  },
-  {
-   "suite": "instrumented-api30",
-   "command": "scripts/instrument.sh",
-   "environment": "emulator",
-   "passed": 10,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/emulator/instrumented-api30.txt",
-   "commit": "056d2c9",
-   "durationSeconds": null,
-   "at": "2026-12-23T04:45:23Z"
-  },
-  {
-   "suite": "instrumented-api36",
-   "command": "scripts/instrument.sh",
-   "environment": "emulator",
-   "passed": 10,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/emulator/instrumented-api36.txt",
-   "commit": "056d2c9",
-   "durationSeconds": null,
-   "at": "2026-12-23T04:45:23Z"
-  },
   {
    "suite": "instrumented-api37",
    "command": "scripts/instrument.sh",
@@ -25052,6 +25013,45 @@
    "commit": "0243ea17cb8ba9d5e2cb4f097d818b40eff174d8",
    "durationSeconds": null,
    "at": "2026-12-23T21:37:37Z"
+  },
+  {
+   "suite": "memory-instrumented-api27",
+   "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/memory/instrumented/api27/instrumentacao.txt",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
+   "durationSeconds": null,
+   "at": "2026-12-23T23:19:59Z"
+  },
+  {
+   "suite": "memory-instrumented-api30",
+   "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/memory/instrumented/api30/instrumentacao.txt",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
+   "durationSeconds": null,
+   "at": "2026-12-23T23:20:04Z"
+  },
+  {
+   "suite": "memory-instrumented-api36",
+   "command": "am instrument (MemoryDeviceTest, NeuralMemoryDeviceTest, MemoryHomologationTest)",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/memory/instrumented/api36/instrumentacao.txt",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
+   "durationSeconds": null,
+   "at": "2026-12-23T23:20:09Z"
   }
  ],
  "issues": {
@@ -25541,5 +25541,5 @@
   }
  ],
  "note": "Pilar 05: repetir os 10 testes instrumentados no Android 11 emulado (SG-001, SG-002, B-0009, BUG-0017), confirmando antes que o sistema iniciou e que cache e no_backup aceitam escrita, e rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "e48ec235bebf6fcd39977c3fc7a8515afade94ea8dfb9e37b439807cc251dce9"
+ "checksum": "6c673a9c6680d5bf4c5c4f3b8245aaff8cc62901e636c5feafb8fd01d8456572"
 }

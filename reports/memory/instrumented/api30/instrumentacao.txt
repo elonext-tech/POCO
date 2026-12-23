@@ -1,0 +1,158 @@
+commit 104afd2 (código de produção igual ao do commit d9fc609) ambiente emulador API 30 APK sha256 aa6f95721e29a26ec1b725c894b2efe90694f7beaa6e61087c5b37d76ded792e
+ajuste só do emulador: anr_show_background=1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.elonext.poco.memory.android.MemoryDeviceTest:
+INSTRUMENTATION_STATUS: test=processReadingIsReal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=processReadingIsReal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=listenerRegistersAndIsRemoved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=listenerRegistersAndIsRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=exitHistoryAnswersWhereItExists
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=exitHistoryAnswersWhereItExists
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=systemReadingMatchesTheActivityManager
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=systemReadingMatchesTheActivityManager
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=storeSurvivesANewInstance
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=storeSurvivesANewInstance
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.elonext.poco.memory.android.NeuralMemoryDeviceTest:
+INSTRUMENTATION_STATUS: test=poolReusesAndNeverLeaksEvenWhenAlignmentIsUnsupported
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=poolReusesAndNeverLeaksEvenWhenAlignmentIsUnsupported
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=modelIsMappedAndVerifiedFromPrivateStorage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=modelIsMappedAndVerifiedFromPrivateStorage
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.elonext.poco.memory.android.MemoryHomologationTest:
+INSTRUMENTATION_STATUS: test=nivelRealECicloDeVida
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=nivelRealECicloDeVida
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=custoDoSmartRamMedidoNoAparelho
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=custoDoSmartRamMedidoNoAparelho
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=ciclosDeMemoriaNativaDevolvemTudo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=ciclosDeMemoriaNativaDevolvemTudo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 49.161
+
+OK (10 tests)
+
+
+INSTRUMENTATION_CODE: -1
+
+Medições do emulador, que não representam aparelho:
+12-23 22:31:11.901  3385  3406 I PocoMemory: COST 0 {"environment":"EMULATOR","sdk":30,"limits":{"samples":2000,"medianNs":349649,"p95Ns":2642611},"reserve":{"samples":2000,"medianNs":815400,"p95Ns":4643990},"localCommand":{"samples":2000,"medianNs":78330,"p95Ns":501003},"refresh":{"samples":200,"medianNs":55772042,"p95Ns":154406234},"residentBeforeKb":128532,"residentAfterKb":178040}
+12-23 22:31:24.566  3385  3406 I PocoMemory: CYCLE 0 {"cycles":10,"bytesEach":33554432,"rssBeforeKb":164224,"rssPeakKb":158896,"rssGrowthKb":32604,"rssLowestKb":125984,"rssAfterKb":126224,"leaks":0,"heldBytes":0}
+12-23 22:31:35.261  3385  3406 I PocoMemory: MODEL 0 {"environment":"EMULATOR","cycles":10,"load":{"samples":10,"medianNs":63859146,"p95Ns":117314629},"cold":{"samples":10,"medianNs":731246811,"p95Ns":1309088242},"warm":{"samples":30,"medianNs":5538545,"p95Ns":14002195},"unload":{"samples":10,"medianNs":45698044,"p95Ns":86038001},"before":{"pssKb":30371,"rssKb":126300,"javaUsedKb":2829,"nativeKb":6462},"peak":{"pssKb":63211,"rssKb":159140,"javaUsedKb":2627,"nativeKb":5812},"afterFirst":{"pssKb":30503,"rssKb":126432,"javaUsedKb":2636,"nativeKb":5810},"afterLast":{"pssKb":29154,"rssKb":125080,"javaUsedKb":2623,"nativeKb":5812},"heldBytesAfter":0}

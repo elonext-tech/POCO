@@ -1,4 +1,5 @@
-commit 0243ea1 (código de produção igual ao do commit d9fc609454e2a689f52d0a01b2a575cbf5cc42f1) ambiente emulador API 27 APK sha256 0dfd765540ed707f29bde09cc2cced975f5151110bc858acb685c0a3cd763873
+commit 104afd2 (código de produção igual ao do commit d9fc609) ambiente emulador API 27 APK sha256 aa6f95721e29a26ec1b725c894b2efe90694f7beaa6e61087c5b37d76ded792e
+ajuste só do emulador: nenhum
 INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -144,7 +145,7 @@ INSTRUMENTATION_STATUS: test=ciclosDeMemoriaNativaDevolvemTudo
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 31.839
+Time: 38.489
 
 OK (10 tests)
 
@@ -152,6 +153,6 @@ OK (10 tests)
 INSTRUMENTATION_CODE: -1
 
 Medições do emulador, que não representam aparelho:
-12-23 20:55:06.952  2810  2826 I PocoMemory: COST 0 {"environment":"EMULATOR","sdk":27,"limits":{"samples":2000,"medianNs":803779,"p95Ns":6067004},"reserve":{"samples":2000,"medianNs":703154,"p95Ns":7003229},"localCommand":{"samples":2000,"medianNs":69484,"p95Ns":188905},"refresh":{"samples":200,"medianNs":41627996,"p95Ns":90641039},"residentBeforeKb":72200,"residentAfterKb":76684}
-12-23 20:55:12.057  2810  2826 I PocoMemory: CYCLE 0 {"cycles":10,"bytesEach":31439200,"rssBeforeKb":73044,"rssPeakKb":102612,"rssAfterKb":70416,"leaks":0,"heldBytes":0}
-12-23 20:55:17.688  2810  2826 I PocoMemory: MODEL 0 {"environment":"EMULATOR","cycles":10,"load":{"samples":10,"medianNs":7960666,"p95Ns":193324968},"cold":{"samples":10,"medianNs":113510443,"p95Ns":235636400},"warm":{"samples":30,"medianNs":5389245,"p95Ns":11588640},"unload":{"samples":10,"medianNs":21613957,"p95Ns":34545927},"before":{"pssKb":19149,"rssKb":70416,"javaUsedKb":1635,"nativeKb":4053},"peak":{"pssKb":50089,"rssKb":101280,"javaUsedKb":1467,"nativeKb":3585},"afterFirst":{"pssKb":19497,"rssKb":70812,"javaUsedKb":1544,"nativeKb":3818},"afterLast":{"pssKb":19080,"rssKb":70348,"javaUsedKb":1555,"nativeKb":3814},"heldBytesAfter":0}
+12-23 22:35:33.747  2718  2734 I PocoMemory: COST 0 {"environment":"EMULATOR","sdk":27,"limits":{"samples":2000,"medianNs":513206,"p95Ns":4445361},"reserve":{"samples":2000,"medianNs":494507,"p95Ns":4835421},"localCommand":{"samples":2000,"medianNs":58015,"p95Ns":218492},"refresh":{"samples":200,"medianNs":39978633,"p95Ns":96883181},"residentBeforeKb":69580,"residentAfterKb":74452}
+12-23 22:35:46.987  2718  2734 I PocoMemory: CYCLE 0 {"cycles":10,"bytesEach":31439200,"rssBeforeKb":73272,"rssPeakKb":100872,"rssGrowthKb":30920,"rssLowestKb":69880,"rssAfterKb":69908,"leaks":0,"heldBytes":0}
+12-23 22:35:52.741  2718  2734 I PocoMemory: MODEL 0 {"environment":"EMULATOR","cycles":10,"load":{"samples":10,"medianNs":4706391,"p95Ns":66486181},"cold":{"samples":10,"medianNs":117363588,"p95Ns":195763102},"warm":{"samples":30,"medianNs":6661395,"p95Ns":13048828},"unload":{"samples":10,"medianNs":30648367,"p95Ns":55941890},"before":{"pssKb":19488,"rssKb":69908,"javaUsedKb":1849,"nativeKb":4474},"peak":{"pssKb":50248,"rssKb":100648,"javaUsedKb":1472,"nativeKb":3579},"afterFirst":{"pssKb":19608,"rssKb":70124,"javaUsedKb":1560,"nativeKb":3759},"afterLast":{"pssKb":18710,"rssKb":69192,"javaUsedKb":1538,"nativeKb":3803},"heldBytesAfter":0}

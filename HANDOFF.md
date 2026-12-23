@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 314, 2026-12-23T21:38:25Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 317, 2026-12-23T23:20:09Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-05-smart-ram` |
-| Commit na geração | `9dd059b Pilar 05: registro, matriz e handoff` |
-| Última atividade | 2026-12-23T21:38:25Z |
+| Commit na geração | `104afd2 Pilar 05: medição dos ciclos por bloco, sem depender da sobra de outros testes` |
+| Última atividade | 2026-12-23T23:20:09Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -197,7 +197,7 @@ Pendências por componente:
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
 - Implementação: 89.1% (98/110 obrigatórios)
-- Homologação: 89.1% (98/110 obrigatórios)
+- Homologação: 82.7% (91/110 obrigatórios)
 - Tarefas em andamento: nenhuma
 - Bloqueios abertos: B-0007 Homologação física do Smart RAM: 8 critérios e 2 gates aguardam POCO real (tools/homologation/memory_physical.py); BUG-0015 Achados baixos abertos da auditoria do Smart RAM, listados em docs/memory/SECURITY.md; B-0009 Falta uma execução 10 de 10 no Android 11 com o código final; BUG-0017 API 30 emulada: 3 testes falharam (2 sem conseguir gravar na pasta privada; em 1 o estado salvo não voltou) e o sistema do emulador caiu. Causa não provada
 
@@ -210,8 +210,9 @@ Pendências por componente:
 - SR-11: BLOCKED 4
 - SR-21: BLOCKED 4
 - SR-23: BLOCKED 4
-- SR-24: BLOCKED 4
-- PG: BLOCKED SG-001, SG-002, SG-009, SG-010
+- SR-24: INVALIDADO 1, 2; BLOCKED 4
+- SR-25: INVALIDADO 1, 2, 3, 4
+- PG: BLOCKED SG-001, SG-002, SG-009, SG-010; INVALIDADO SG-004
 
 ## Testes (última execução registrada)
 
@@ -279,8 +280,8 @@ Pendências por componente:
 - thermal-instrumented-api30: 4 ok, 0 falhas, 0 pulados (2026-12-23T19:34:32Z)
 - memory-core-unit: 237 ok, 0 falhas, 0 pulados (2026-12-23T21:00:25Z)
 - memory-android-unit: 100 ok, 0 falhas, 0 pulados (2026-12-23T21:00:29Z)
-- memory-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T21:00:33Z)
-- memory-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T21:00:36Z)
+- memory-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T23:19:59Z)
+- memory-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T23:20:09Z)
 - memory-policy: 12 ok, 0 falhas, 0 pulados (2026-12-23T21:12:24Z)
 - memory-homologation-script: 43 ok, 0 falhas, 0 pulados (2026-12-23T21:12:29Z)
 - memory-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-23T21:12:34Z)
@@ -291,7 +292,7 @@ Pendências por componente:
 - memory-regression-instant: 24 ok, 0 falhas, 0 pulados (2026-12-23T21:12:59Z)
 - memory-regression-thermal-core: 192 ok, 0 falhas, 0 pulados (2026-12-23T21:13:03Z)
 - memory-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-23T21:13:07Z)
-- memory-instrumented-api30: 5 ok, 4 falhas, 1 pulados (2026-12-23T21:37:37Z)
+- memory-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T23:20:04Z)
 
 ## Evidências
 
@@ -334,7 +335,7 @@ Pendências por componente:
 - `reports/instant/tests/policy.txt` (testes instant-policy)
 - `reports/instant/vulnerabilities.json` (testes instant-supply-chain)
 - `reports/memory/instrumented/api27/instrumentacao.txt` (testes memory-instrumented-api27)
-- `reports/memory/instrumented/api30/tentativa-reprovada.txt` (testes memory-instrumented-api30)
+- `reports/memory/instrumented/api30/instrumentacao.txt` (testes memory-instrumented-api30)
 - `reports/memory/instrumented/api36/instrumentacao.txt` (testes memory-instrumented-api36)
 - `reports/memory/tests/android-unit.txt` (testes memory-android-unit)
 - `reports/memory/tests/core-unit.txt` (testes memory-core-unit)

@@ -23,6 +23,7 @@ Tarefas e tempos: `python3 -m orchestration progress --pillar 05`.
 | Terceira a sétima conferências, com as correções | 20:43 a 20:55 |
 | Emuladores, regressão, medição e registro | a partir de 20:55 |
 | Tentativas no Android 11, reprovadas, e fechamento | até 21:39 |
+| Causa da falha no Android 11 e repetição nas três versões | depois das 21:39 |
 
 ## Skills e plugins
 
