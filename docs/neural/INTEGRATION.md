@@ -44,12 +44,35 @@ A chave **privada** nunca entra no repositório nem no aplicativo.
 
 ## Medir em um aparelho
 
-Nenhum aparelho POCO passou por isto ainda. Com a depuração USB ligada:
+Nenhum aparelho POCO passou por isto ainda. Prepare o aparelho como em `docs/PHYSICAL_HOMOLOGATION.md`: depuração USB, instalar via USB, bateria acima de 50%, aparelho frio e tela desbloqueada.
 
 ```bash
-./gradlew :neural-sample:assembleCpuMinified :neural-sample:assembleGpuMinified
-scripts/neural_sample.sh <serial> neural-sample/build/outputs/apk/cpu/minified/neural-sample-cpu-minified.apk <pasta>
-PACKAGE=com.elonext.poco.neural.diagnostic.gpu scripts/neural_sample.sh <serial> neural-sample/build/outputs/apk/gpu/minified/neural-sample-gpu-minified.apk <pasta>
+python3 tools/homologation/neural_physical.py
 ```
 
-O script guarda o log, `neural-diagnostics.json` e `neural-benchmark.json`. As medições saem por `dumpsys activity`, que só o ADB pode chamar, sem root. Essa extração foi comprovada no Android 8.1, 11 e 16, só em emulador. Só uma execução em POCO físico serve de evidência para os critérios físicos.
+O roteiro reconhece o aparelho pelo catálogo, compila as variantes de teste (`cpu`, `gpu` e a NPU do processador), mede três rodadas em ordem alternada e depois uma carga prolongada de 60 segundos por motor. Grava tudo em `reports/neural/physical/<codinome>/`, sem número de série, e imprime os comandos de registro do que passou. Se o aplicativo cair, ele registra a falha e abre de novo, para conferir que a CPU assume.
+
+**Consumo.** Só sai com o aparelho fora da tomada: use a depuração por Wi-Fi (Android 11 ou mais novo) e tire o cabo. No USB o relatório fica sem consumo e NE-022.4 não passa sozinho. A energia é do aparelho inteiro; a potência em repouso, com a tela acesa, vai junto para a comparação. A carga para a 45 °C de bateria ou no estado térmico severo.
+
+**NPU MediaTek.** Já vai na variante `mediatek`, com o runtime oficial da Google (Apache 2.0) e as bibliotecas do próprio aparelho.
+
+**NPU Qualcomm.** A variante `qualcomm` traz a parte da Google. O runtime QNN tem licença proprietária e não acompanha o projeto; se o proprietário aceitar a licença, informe a versão exata:
+
+```bash
+python3 tools/homologation/neural_physical.py --qnn <versão>
+```
+
+| Critério | Resultado automático |
+|---|---|
+| NE-004.3, NE-005.5 | PASS com ganho em todos os modelos e rodadas; MEASURED com ganho em parte deles; FAIL sem ganho |
+| NE-006.4, NE-007.4, NE-008.3, NE-016.4 | PASS só se o runtime confirmar o modelo inteiro no acelerador e a saída for aceita na calibração |
+| NE-009.4 | aplica-se a aparelhos lançados até o Android 10; o corte é do roteiro, e quem verifica decide |
+| NE-022.4 | PASS com tempo, memória, temperatura e consumo; MEASURED sem consumo |
+
+Depois de medir um aparelho de cada família, consolide NG-009:
+
+```bash
+python3 tools/homologation/neural_physical.py --families
+```
+
+`--rehearsal` ensaia o roteiro em emulador; esse resultado é recusado pelo registro. Só uma execução em POCO físico serve de evidência.

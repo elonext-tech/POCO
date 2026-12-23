@@ -23,9 +23,8 @@ import kotlinx.coroutines.CancellationException
  * Prioriza exatidão e previsibilidade, não velocidade; usa sempre uma thread. O [kernel] só acelera os produtos
  * escalares de 8 bits e não altera o resultado.
  */
-public class ReferenceCpuBackend(private val kernel: DotKernel = BasicDotKernel) : InferenceBackend {
+public class ReferenceCpuBackend(private val kernel: DotKernel = BasicDotKernel, override val name: String = "referencia-kotlin") : InferenceBackend {
     override val backend: Backend = Backend.CPU_BASIC
-    override val name: String = "referencia-kotlin"
     override fun availability(): Availability = Availability(true, "Kotlin puro, sem dependência do aparelho", "1.0.0")
     override fun unsupported(graph: ModelGraph): Set<String> = Support.unsupported(graph)
 

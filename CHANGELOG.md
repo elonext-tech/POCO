@@ -12,6 +12,10 @@
 - Quatro conferências independentes; todos os achados altos e médios corrigidos, com teste (`reports/neural/audit/auditoria.md`).
 - Execução em emulador no Android 8.1, 11 e 16, com páginas de 4 KB e 16 KB. Nenhuma em aparelho POCO.
 - `scripts/neural_sample.sh`: mede em um aparelho por ADB, sem root.
+- Homologação física do pilar 02 em um comando (`tools/homologation/neural_physical.py`): reconhece o aparelho, mede em rodadas alternadas, conclui por critério e consolida NG-009.
+- Consumo pelo medidor da bateria, temperatura e queda de velocidade por calor em carga prolongada, com parada a 45 °C. Sem medidor, na tomada ou sem resolução, o consumo fica ausente.
+- Variantes `qualcomm` e `mediatek` do `neural-sample`, com os runtimes oficiais. O QNN, de licença proprietária, só entra se o proprietário informar `-Ppoco.qnn=<versão>`.
+- Comparação da rotina ARM com a básica e pacote compilado antes de medir.
 - Painel: responsável, dependências, tempo, compatibilidade e os seis estados pedidos pelo proprietário.
 
 ## 0.1.0 (em desenvolvimento)

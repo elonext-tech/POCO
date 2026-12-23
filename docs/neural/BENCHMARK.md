@@ -155,4 +155,4 @@ Comparação com a saída do interpretador oficial, nos casos de referência que
 
 ## O que falta
 
-P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). Por ADB, o `neural-sample` minificado mede tempo e memória na CPU e na GPU. Ele ainda não mede consumo (a sonda existe em `AndroidProbes`, mas exige uma carga longa), não tem variante para NPU e não lê temperatura.
+P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). As ferramentas estão prontas: `tools/homologation/neural_physical.py` mede tempo, memória, temperatura e consumo na CPU, na GPU e nas NPUs Qualcomm e MediaTek. Falta o aparelho; na NPU Qualcomm, também a decisão do proprietário sobre a licença do runtime QNN.

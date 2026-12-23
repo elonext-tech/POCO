@@ -8,7 +8,11 @@
         tools:ignore="MissingApplicationIcon">
         <!-- Permite Macrobenchmark e Perfetto em build não depurável. -->
         <profileable android:shell="true" tools:targetApi="29" />
-        <activity android:name=".NeuralActivity" android:exported="true">
+        <!-- Girar o aparelho não pode recriar a tela e perder a medição em curso. -->
+        <activity
+            android:name=".NeuralActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|uiMode|keyboard|keyboardHidden|density|fontScale|locale|layoutDirection"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

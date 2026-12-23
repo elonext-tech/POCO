@@ -29,6 +29,33 @@ def table(rows: list[dict]) -> list[str]:
     return out
 
 
+def reading(value: dict | None, key: str, digits: int = 1) -> str:
+    return "indisponível" if not value or value.get(key) is None else num(value[key], digits)
+
+
+def sustained(rows: list[dict]) -> list[str]:
+    """Carga prolongada: é a única fonte de consumo e de queda de velocidade por calor."""
+    rows = [r for r in rows if r.get("sustained")]
+    if not rows:
+        return []
+    out = ["", "Carga prolongada, um modelo por motor. A energia é do aparelho inteiro, tela incluída.", "",
+           "| Modelo | Motor | Duração (s) | Inferências | Potência (mW) | mWh por 1000 | Bateria antes (°C) | Maior (°C) | Estado térmico máximo | Último quarto / primeiro | Interrompida por calor |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        s = r["sustained"]
+        energy = "indisponível" if r["energyMwhPer1000"] is None else num(r["energyMwhPer1000"])
+        slower = num(s["lastQuarterNs"] / s["firstQuarterNs"], 2) if s["firstQuarterNs"] else "indisponível"
+        out.append(f"| {r['modelId']} | {r['engine']} | {num(s['durationMs'] / 1000, 0)} | {s['inferences']} | {reading(s, 'averageMilliwatts', 0)} | {energy} | {reading(s['thermalBefore'], 'batteryCelsius')} "
+                   f"| {reading(s, 'peakBatteryCelsius')} | {reading(s, 'peakStatus', 0)} | {slower} | {'sim' if s['stoppedByHeat'] else 'não'} |")
+    return out
+
+
+def title(path: Path) -> str:
+    """Aparelho, variante e rodada, no caso físico; a pasta do ambiente, no emulador."""
+    parts = path.relative_to(REPORTS).parts[1:-1]
+    return " ".join(parts) or path.stem
+
+
 def xnnpack(rows: list[dict]) -> list[str]:
     by = {(r["modelId"], r["engine"]): r["medianNs"] for r in rows}
     pairs = [(m, by[m, "litert-builtin"], ns) for (m, e), ns in sorted(by.items()) if e == "litert-xnnpack" and (m, "litert-builtin") in by]
@@ -41,7 +68,7 @@ def xnnpack(rows: list[dict]) -> list[str]:
 
 
 def main() -> int:
-    files = [p for p in [REPORTS / "host/benchmark.json", *sorted(REPORTS.glob("instrumented/**/*benchmark*.json")), *sorted(REPORTS.glob("physical/**/*benchmark*.json"))] if p.is_file()]
+    files = [p for p in [REPORTS / "host/benchmark.json", *sorted(REPORTS.glob("instrumented/**/*benchmark*.json")), *(p for p in sorted(REPORTS.glob("physical/**/*benchmark*.json")) if not p.relative_to(REPORTS / "physical").parts[0].startswith("ensaio-"))] if p.is_file()]
     poco = any(r["context"]["isPoco"] for p in files for r in load(p))
     lines = ["# Relatório de benchmark do Neural Engine", "",
              "Gerado por `tools/report/neural_benchmark.py`. " + ("" if poco else "**Nenhum número foi medido em um aparelho POCO.** ") + "Computador e emulador servem para comprovar o funcionamento e comparar motores no mesmo ambiente; não preveem o desempenho em um telefone.", ""]
@@ -53,7 +80,7 @@ def main() -> int:
         if any(r["context"]["environment"] != c["environment"] for r in rows):
             raise SystemExit(f"{path}: ambientes misturados")
         extra = " ".join(f"{k}={v}" for k, v in c.get("conditions", {}).items())
-        lines += [f"## {LABEL.get(c['environment'], c['environment'])}: {path.parent.name if path.parent.parent.name in ('instrumented', 'physical') else path.stem}", "", f"Ambiente `{c['environment']}`, {extra or 'sem condições registradas'}. Fonte: `{path.relative_to(ROOT)}`.", "", *table(rows), *xnnpack(rows), ""]
+        lines += [f"## {LABEL.get(c['environment'], c['environment'])}: {title(path)}", "", f"Ambiente `{c['environment']}`, {extra or 'sem condições registradas'}. Fonte: `{path.relative_to(ROOT)}`.", "", *table(rows), *sustained(rows), *xnnpack(rows), ""]
     q = json.loads((REPORTS / "host/quantization.json").read_text())
     p = json.loads((REPORTS / "host/precision.json").read_text())
     lines += ["## Quantização", "", "| Variante | Precisão | Tamanho (bytes) | Origem (bytes) | Redução | Perda de acerto | Base |", "|---|---|---|---|---|---|---|"]
@@ -62,7 +89,7 @@ def main() -> int:
               "Comparação com a saída do interpretador oficial, nos casos de referência que acompanham cada modelo.", "",
               "| Modelo | Casos | Erro máximo | Erro médio | Mesma classe | Resultado |", "|---|---|---|---|---|---|"]
     lines += [f"| {k} | {r['cases']} | {r['maxAbsoluteError']:.2g} | {r['meanError']:.2g} | {num(100 * r['agreement'], 0)}% | {'aceito' if r['accepted'] else 'recusado'} |" for k, r in p.items()]
-    lines += ["", "## O que falta", "", "P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). Por ADB, o `neural-sample` minificado mede tempo e memória na CPU e na GPU. Ele ainda não mede consumo (a sonda existe em `AndroidProbes`, mas exige uma carga longa), não tem variante para NPU e não lê temperatura.", ""]
+    lines += ["", "## O que falta", "", "P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). As ferramentas estão prontas: `tools/homologation/neural_physical.py` mede tempo, memória, temperatura e consumo na CPU, na GPU e nas NPUs Qualcomm e MediaTek. Falta o aparelho; na NPU Qualcomm, também a decisão do proprietário sobre a licença do runtime QNN.", ""]
     text = "\n".join(lines)
     target = ROOT / "docs/neural/BENCHMARK.md"
     if "--check" in sys.argv:

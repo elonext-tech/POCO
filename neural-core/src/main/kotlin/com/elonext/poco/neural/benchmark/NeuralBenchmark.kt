@@ -61,6 +61,10 @@ public data class NeuralMeasurement(
     val truncated: Boolean,
     val placement: Placement,
     val context: MeasurementContext,
+    /** Só existe quando uma carga prolongada foi pedida; é dela que sai [energyMwhPer1000]. */
+    val sustained: SustainedLoad? = null,
+    val thermalBefore: ThermalReading? = null,
+    val thermalAfter: ThermalReading? = null,
 )
 
 /** Mede um modelo em um backend, sempre por NeuralEngine.measure, que passa pela admissão do POCO Engine. O ambiente acompanha cada resultado; medir em computador ou emulador não descreve um POCO. */
@@ -72,9 +76,14 @@ public class NeuralBenchmark(
     private val warmup: Int = 20,
     private val iterations: Int = 100,
     private val budgetMs: Long = 5_000,
+    private val thermal: ThermalProbe = ThermalProbe { null },
+    /** Duração da carga prolongada que mede consumo e temperatura; 0 dispensa. */
+    private val sustainedMs: Long = 0,
 ) {
+    init { require(sustainedMs in 0..300_000) { "Carga prolongada de no máximo 5 minutos" } }
+
     /** Aquecimento, medição, conferência e folga para abrir a sessão. */
-    internal val limitMs: Long get() = budgetMs * 2 + 10_000
+    internal val limitMs: Long get() = budgetMs * 2 + 10_000 + sustainedMs * 5 / 4
 
     internal fun measure(model: LoadedModel, backend: InferenceBackend, options: SessionOptions = SessionOptions(), beforeRun: () -> Unit = {}): NeuralMeasurement {
         val case = model.references.first()
@@ -95,6 +104,8 @@ public class NeuralBenchmark(
         val energyAfter: Double?
         var runs = 0
         var releaseNs = 0L
+        val thermalBefore = thermal.read()
+        var sustained: SustainedLoad? = null
         try {
             sample()
             energyBefore = energy.consumedMwh()
@@ -111,6 +122,7 @@ public class NeuralBenchmark(
                 val now = outputs.map { it.data.copy() }
                 if (expected == null) expected = now else if (expected != now) repeatable = false
             }
+            if (sustainedMs > 0) sustained = sustain(sustainedMs, energy, thermal, clock) { beforeRun(); session.run(inputs, outputs) }
             placement = session.placement
         } finally {
             sample()
@@ -119,13 +131,16 @@ public class NeuralBenchmark(
             releaseNs = clock.monotonicNs() - t
         }
         val spent = if (energyBefore != null && energyAfter != null) (energyAfter - energyBefore).takeIf { it > 0 } else null
+        // A medição curta não resolve o medidor da bateria: havendo carga prolongada, só ela vale.
+        val perThousand = if (sustainedMs > 0) sustained?.let { s -> s.energyMwh?.let { it * 1000 / s.inferences } } else spent?.let { it * 1000 / runs }
         return NeuralMeasurement(
             engine = backend.name, requested = backend.backend, modelId = model.manifest.id, precision = model.manifest.precision, threads = options.threads,
             loadNs = loadNs, firstNs = timing.coldNs, iterations = timing.iterations, medianNs = timing.medianNs, p95Ns = timing.p95Ns,
             inferencesPerSecond = 1e9 / timing.medianNs.coerceAtLeast(1),
             peakResidentKb = peak, residentGrowthKb = peak?.let { p -> before?.let { p - it } },
-            energyMwhPer1000 = spent?.let { it * 1000 / runs }, spread = timing.p95Ns.toDouble() / timing.medianNs.coerceAtLeast(1),
+            energyMwhPer1000 = perThousand, spread = timing.p95Ns.toDouble() / timing.medianNs.coerceAtLeast(1),
             repeatable = repeatable, releaseNs = releaseNs, truncated = timing.truncated, placement = placement, context = context,
+            sustained = sustained, thermalBefore = thermalBefore, thermalAfter = thermal.read(),
         )
     }
 

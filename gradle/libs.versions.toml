@@ -32,6 +32,8 @@ benchmark-macro = { module = "androidx.benchmark:benchmark-macro-junit4", versio
 uiautomator = { module = "androidx.test.uiautomator:uiautomator", version.ref = "uiautomator" }
 litert = { module = "com.google.ai.edge.litert:litert", version.ref = "litert" }
 guava = { module = "com.google.guava:guava", version.ref = "guava" }
+litert-npu-qualcomm = { module = "com.google.ai.edge.litert:litert-npu-runtime-qualcomm", version.ref = "litert" }
+litert-npu-mediatek = { module = "com.google.ai.edge.litert:litert-npu-runtime-mediatek", version.ref = "litert" }
 litert-gpu = { module = "com.google.ai.edge.litert:litert-gpu", version.ref = "litert" }
 
 [plugins]

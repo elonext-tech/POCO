@@ -40,12 +40,28 @@ android {
     productFlavors {
         create("cpu") { dimension = "accelerator"; isDefault = true }
         create("gpu") { dimension = "accelerator"; applicationIdSuffix = ".gpu" }
+        create("qualcomm") { dimension = "accelerator"; applicationIdSuffix = ".qualcomm" }
+        create("mediatek") { dimension = "accelerator"; applicationIdSuffix = ".mediatek" }
     }
     lint { abortOnError = true }
+}
+// O LiteRT procura as bibliotecas da NPU por diretório: elas precisam sair do APK na instalação.
+androidComponents {
+    onVariants { if (it.flavorName in setOf("qualcomm", "mediatek")) it.packaging.jniLibs.useLegacyPackaging.set(true) }
 }
 kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17); allWarningsAsErrors.set(true) } }
 
 dependencies {
     implementation(project(":neural"))
     "gpuImplementation"(libs.litert.gpu)
+    "qualcommImplementation"(libs.litert.npu.qualcomm)
+    "mediatekImplementation"(libs.litert.npu.mediatek)
+}
+
+// O runtime QNN tem licença proprietária da Qualcomm. Informar a versão com -Ppoco.qnn=<versão> é ato do proprietário,
+// que com isso aceita a licença; sem ele a variante compila e informa a ausência. Nunca entra na trava nem no SBOM.
+providers.gradleProperty("poco.qnn").orNull?.let { version ->
+    require(Regex("""\d+(\.\d+)+""").matches(version)) { "poco.qnn exige uma versão exata" }
+    dependencies { "qualcommImplementation"("com.qualcomm.qti:qnn-runtime:$version") }
+    configurations.configureEach { if (name.startsWith("qualcomm")) resolutionStrategy.deactivateDependencyLocking() }
 }

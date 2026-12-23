@@ -86,6 +86,8 @@ O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 | com.android.tools.lint:lint-typedef-remover | 32.5.3 | Apache-2.0 |
 | com.android.tools.utp:gradle-work-action | 32.5.3 | Apache-2.0 |
 | com.google.ai.edge.litert:litert-gpu | 2.5.0 | Apache-2.0 |
+| com.google.ai.edge.litert:litert-npu-runtime-mediatek | 2.5.0 | Apache-2.0 |
+| com.google.ai.edge.litert:litert-npu-runtime-qualcomm | 2.5.0 | Apache-2.0 |
 | com.google.auto.value:auto-value-annotations | 1.11.1 | Apache-2.0 |
 | com.google.code.findbugs:jsr305 | 3.0.2 | Apache-2.0 |
 | com.google.code.gson:gson | 2.11.0 | Apache-2.0 |

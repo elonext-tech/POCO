@@ -900,6 +900,38 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/com.google.ai.edge.litert/litert-npu-runtime-mediatek@2.5.0",
+   "group": "com.google.ai.edge.litert",
+   "name": "litert-npu-runtime-mediatek",
+   "version": "2.5.0",
+   "purl": "pkg:maven/com.google.ai.edge.litert/litert-npu-runtime-mediatek@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.ai.edge.litert/litert-npu-runtime-qualcomm@2.5.0",
+   "group": "com.google.ai.edge.litert",
+   "name": "litert-npu-runtime-qualcomm",
+   "version": "2.5.0",
+   "purl": "pkg:maven/com.google.ai.edge.litert/litert-npu-runtime-qualcomm@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/com.google.auto.value/auto-value-annotations@1.11.1",
    "group": "com.google.auto.value",
    "name": "auto-value-annotations",

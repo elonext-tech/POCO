@@ -21,7 +21,7 @@ Motivos:
 | XNNPACK | **Adotado, dentro do LiteRT** | Rotinas ARM otimizadas sem biblioteca adicional |
 | ARM NEON, DOTPROD, I8MM | **Adotado, dentro do XNNPACK e do POCO Engine** | O produto escalar do pilar 01 é reaproveitado pela CPU de referência |
 | litert-gpu 2.5.0 | **Opcional** | 4,2 MB em arm64; o aplicativo declara se quiser GPU |
-| litert-npu-runtime-qualcomm 2.5.0 (QNN) | **Opcional** | Exige também `com.qualcomm.qti:qnn-runtime`, de licença proprietária, que o projeto não distribui |
+| litert-npu-runtime-qualcomm 2.5.0 (QNN) | **Opcional** | Exige também `com.qualcomm.qti:qnn-runtime`, de licença proprietária ("Qualcomm AI Hub Model License"), que o projeto não distribui. O `neural-sample` só o inclui com `-Ppoco.qnn=<versão>`, por decisão do proprietário |
 | litert-npu-runtime-mediatek 2.5.0 (NeuroPilot) | **Opcional** | Usa as bibliotecas Neuron do próprio aparelho |
 | Vulkan | Não usado para inferência | O acelerador de GPU do LiteRT usa OpenCL e OpenGL ES; o diagnóstico de Vulkan continua no pilar 01 |
 | ONNX Runtime Mobile | Não adotado | Segundo runtime com a mesma função; o AAR não foi baixado, tamanho não medido |
