@@ -134,7 +134,7 @@ class DiagnosticActivity : Activity() {
 
     /** Medição curta e sob demanda do perfil em cache e da operação de diagnóstico. */
     private fun measure(snapshot: EngineSnapshot): List<Measurement> {
-        val bench = BoundedBenchmark(PocoEngineFactory.measurementContext(snapshot, mapOf("bateria" to "${snapshot.state.batteryPercent}", "térmico" to "${snapshot.state.thermal}")))
+        val bench = BoundedBenchmark(PocoEngineFactory.measurementContext(snapshot, mapOf("bateria" to "${snapshot.state.batteryPercent}", "térmico" to "${snapshot.state.thermal}")), warmup = 200, iterations = 1_000, budgetMs = 5_000)
         val a = ByteArray(4096) { it.toByte() }
         val b = ByteArray(4096) { (it * 3).toByte() }
         val runtimes: List<RuntimeProvider> = PocoEngineFactory.providers(applicationContext).runtimes

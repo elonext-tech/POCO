@@ -72,8 +72,10 @@ def performance() -> str:
                 "| Operação | Medianas (ns) | Variação | P95 (ns) | Variação |", "|---|---|---|---|---|"]
         for name, m in d["measurements"].items():
             out.append(f"| {name} | {', '.join(ms(x) for x in m['medianNs']['runs'])} | {m['medianNs']['spreadPercent']}% | {', '.join(ms(x) for x in m['p95Ns']['runs'])} | {m['p95Ns']['spreadPercent']}% |")
-        out.append("")
-    out += ["Variações altas, sobretudo no P95, são esperadas aqui: o emulador divide 4 núcleos com o restante da máquina.", "",
+        r = d.get("repeatability")
+        out += ["", "Medida antes da compilação prévia: a mesma função saiu ora interpretada, ora compilada. Não vale como prova de repetição." if not r
+                else f"Reproduzível: {'sim' if r['ok'] else 'não (' + ', '.join(r['unstable']) + ')'}. Limite de {r['limitPercent']}% na mediana das operações a partir de {r['floorNs'] // 1000} µs, com o aplicativo compilado antes.", ""]
+    out += ["O P95 varia mais que a mediana: o emulador divide 4 núcleos com o restante da máquina.", "",
             "## Limites conferidos por teste", "",
             "- `initialize` não aciona drivers e lê cada fonte uma única vez.", "- Estado do sistema por eventos, sem consulta periódica.",
             "- Medição limitada em repetições e tempo; resultado de emulador nunca é marcado como POCO.", "",
