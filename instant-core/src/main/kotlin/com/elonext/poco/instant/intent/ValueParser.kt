@@ -15,10 +15,18 @@ internal object ValueParser {
         listOf("notificacao", "notificacoes", "toque", "campainha", "avisos").forEach { put(it, AudioStream.NOTIFICATION) }
         listOf("alarme", "alarmes", "despertador").forEach { put(it, AudioStream.ALARM) }
     }
+    private val LINKS = setOf("de", "do", "da", "dos", "das")
     private val UNIT_SECONDS = mapOf("hora" to 3600L, "horas" to 3600L, "minuto" to 60L, "minutos" to 60L, "m" to 60L, "minutinho" to 60L, "minutinhos" to 60L, "segundo" to 1L, "segundos" to 1L)
 
+    /** "do toque de alarme", "do som das notificações": o segundo nome é o canal. */
     fun stream(tokens: List<Token>, at: Int): Read? =
+        nested(tokens, at) ?:
         STREAMS[tokens[at].text]?.let { Read(at + 1, Parameter.Text(it.name, tokens[at].text)) }
+
+    private fun nested(tokens: List<Token>, at: Int): Read? {
+        if (tokens[at].text != "toque" && tokens[at].text != "som" || tokens.getOrNull(at + 1)?.text !in LINKS) return null
+        return tokens.getOrNull(at + 2)?.let { STREAMS[it.text] }?.let { Read(at + 3, Parameter.Text(it.name, tokens[at + 2].text)) }
+    }
 
     /** Número simples; [percent] exige "%", [bare] aceita sem ele. */
     fun number(tokens: List<Token>, start: Int, percent: Boolean, bare: Boolean): Read? {

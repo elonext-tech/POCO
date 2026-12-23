@@ -184,7 +184,7 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
                 "days_until", "days_between" -> TextRules.date(value) ?: return Read(to, null, ParameterProblem.INVALID)
                 else -> value
             }
-            ExecutorKind.LINK -> LanguageNormalizer.asSaid(text.raw(from, to)).ifEmpty { value }
+            ExecutorKind.LINK -> if (value in VAGUE) return Read(to, null, ParameterProblem.MISSING) else LanguageNormalizer.asSaid(text.raw(from, to)).ifEmpty { value }
             else -> value
         }
         return Read(to, Parameter.Text(checked, text.raw(from, to)))
@@ -237,7 +237,9 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
         const val MAX_FUZZY_WORDS = 14
         /** Meios de mensagem que não são aplicativos do dicionário. */
         val CHANNELS = setOf("sms", "torpedo", "email")
-        val NARRATIVE = setOf("ontem", "anteontem", "que", "eu", "ele", "ela", "eles", "porque", "outro", "outra", "aquele", "aquela", "e", "ou", "mas", "depois", "entao", "nao", "amanha", "daqui", "quando", "se", "pois", "senao", "dele", "dela", "deles", "delas")
+        /** Procura sem dizer o quê. */
+        val VAGUE = setOf("coisa", "negocio", "uma coisa", "1 coisa", "umas coisas", "algo", "alguma coisa", "um negocio", "1 negocio", "um trem", "um treco", "coisas")
+        val NARRATIVE = setOf("ontem", "anteontem", "que", "eu", "ele", "ela", "eles", "porque", "outro", "outra", "aquele", "aquela", "aquilo", "isso", "e", "ou", "mas", "depois", "entao", "nao", "amanha", "daqui", "quando", "se", "pois", "senao", "dele", "dela", "deles", "delas")
         val OPEN_ENDS = setOf("para", "e", "mais")
         val PAST = listOf("ou", "iu", "ava", "avam", "aram", "iram", "eram", "ando", "endo", "indo")
 

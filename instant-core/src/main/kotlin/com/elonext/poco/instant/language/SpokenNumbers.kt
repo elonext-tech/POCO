@@ -122,6 +122,8 @@ internal object SpokenNumbers {
         return end
     }
 
+    private val MEASURES = setOf("quilo", "quilos", "litro", "litros", "metro", "metros", "quilometro", "quilometros", "km", "kg", "l", "tonelada", "toneladas", "centimetro", "centimetros", "cm", "milha", "milhas", "giga", "gigas", "gb", "mega", "megas", "mb", "grama", "gramas")
+
     /** "2 virgula 5" -> 2,5; "7 e meia" -> 7:30; "5 e meio" -> 5,5; "30 por cento" -> 30%. */
     private fun joinFractions(tokens: List<Token>): List<Token> {
         val out = ArrayList<Token>(tokens.size)
@@ -136,6 +138,14 @@ internal object SpokenNumbers {
                 if (plain && at(0) == "virgula" && at(1)?.let(::isNumber) == true) { text = "$text,${at(1)}"; used += 2 }
                 else if (plain && at(0) == "e" && at(1) == "meia" && text.length <= 2 && at(2) != "hora") { text = "$text:30"; used += 2 }
                 else if (plain && at(0) == "e" && at(1) == "meio") { text = "$text,5"; used += 2 }
+                // "um quilo e meio", "dois metros e meio": a fração vem depois da unidade.
+                if (plain && at(0) in MEASURES && at(1) == "e" && (at(2) == "meio" || at(2) == "meia")) {
+                    val unit = tokens[i + used]
+                    out += Token("$text,5", token.start, token.end, token.breakBefore)
+                    out += Token(unit.text, unit.start, tokens[i + used + 2].end)
+                    i += used + 3
+                    continue
+                }
                 when {
                     at(0) == "%" || at(0) == "porcento" -> { text += "%"; used++ }
                 }

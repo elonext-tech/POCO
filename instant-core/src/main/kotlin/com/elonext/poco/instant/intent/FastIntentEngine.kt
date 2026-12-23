@@ -64,7 +64,7 @@ public class FastIntentEngine(
         if (text.tokens.none { it.text in SLURRED }) return text
         var verb = false
         val tokens = text.tokens.mapIndexed { i, token ->
-            if (token.text !in SLURRED) { verb = verb || graph.isVerb(token.text); return@mapIndexed token }
+            if (token.text !in SLURRED) { verb = verb || graph.isVerb(token.text) || i == 0 && graph.starts(token.text); return@mapIndexed token }
             val next = text.tokens.getOrNull(i + 1)?.text
             val denies = !verb || next == null || next in AUXILIARIES || graph.isVerb(next)
             Token(if (denies) "nao" else "em", token.start, token.end, token.breakBefore)
@@ -131,6 +131,7 @@ public class FastIntentEngine(
             if (negation >= 0 || whole.isNotEmpty()) split(from, to, depth, loose = false)?.let { return it }
             if (whole.isEmpty()) arithmetic(from, to)?.let { return it }
             if (whole.isEmpty() && creation(from, if (negation < 0) to else negation)) return Interpretation.Complex(ComplexKind.INFERENCE)
+            if (whole.isEmpty() && negation < 0) needed(from, to, depth)?.let { return it }
             if (whole.isEmpty() && negation < 0) {
                 protectedClause(from, to, depth)?.let { return it }
                 clauses(from, to, depth)?.let { return it }
@@ -148,6 +149,13 @@ public class FastIntentEngine(
             if (whole.firstOrNull()?.unknownApp == true) belonging(from, to)?.let { return it }
             if (whole.isNotEmpty()) return if (negation >= 0 && whole.none { freeText(it) }) null else outcome(whole)
             return complex(from, to)
+        }
+
+        /** "preciso da câmera", "tô precisando de um timer de 5 minutos": o que falta é o pedido. */
+        private fun needed(from: Int, to: Int, depth: Int): Interpretation? {
+            val at = (from until minOf(to, from + 2)).firstOrNull { tokens[it].text in NEEDING } ?: return null
+            if ((from until at).any { tokens[it].text != "estou" && tokens[it].text != "to" && tokens[it].text != "eu" } || at + 2 >= to || tokens[at + 1].text !in POSSESSIVE) return null
+            return (resolve(at + 2, to, depth + 1) as? Interpretation.Command)?.let { lower(it, 0.03f) } ?: resolve(at + 2, to, depth + 1) as? Interpretation.Incomplete
         }
 
         /** "é" não liga dois pedidos; sem acento não dá para saber, e vale como "e". */
@@ -184,6 +192,10 @@ public class FastIntentEngine(
                 if (left.command.executor == ExecutorKind.NONE && tokens[next].text in NEGATIONS && ids.all { it == "control.cancel" || it.startsWith("context.") }) continue
                 // O mesmo pedido protegido dito duas vezes continua sendo um só.
                 if (left.command.executor == ExecutorKind.NONE && ids.isNotEmpty() && ids.all { it == left.command.id }) return outcome(listOf(left))
+                // "volume no talo, em 100%": o número solto repete o valor.
+                if (left.command.executor == ExecutorKind.VOLUME && right is Interpretation.Command && right.commandId == "util.calc" && tokens[to - 1].text[0] in '0'..'9' && (next until to - 1).all { tokens[it].text == "em" || tokens[it].text == "a" }) continue
+                // "quero instalar uma coisa, desliga o antivírus": só o pedido protegido está completo.
+                if (left.problem != null && right is Interpretation.Command && registry[right.commandId]?.risk != RiskLevel.SIMPLE) return right
                 if (ids.isNotEmpty()) return Interpretation.Ambiguous(listOf(left.command.id) + ids)
             }
             return null
@@ -325,14 +337,15 @@ public class FastIntentEngine(
             if (heard !is Interpretation.Command) return heard
             // Número, hora ou palavra protegida na outra oração pode mudar o pedido; ligação, alarme e loja no meio de um relato
             // podem ser condição ou citação. Pergunta antes.
-            val unclear = !purpose && registry[heard.commandId]?.executor in ASK_FIRST || (from until to).any { matcher.sensitive(tokens[it].text) || quantity(tokens[it].text) }
+            val unclear = tokens[to - 1].text == "pediu" || !purpose && registry[heard.commandId]?.executor in ASK_FIRST || (from until to).any { matcher.sensitive(tokens[it].text) || quantity(tokens[it].text) }
             return if (unclear) heard.copy(confidence = minOf(heard.confidence, 0.8f)) else lower(heard, 0.05f)
         }
 
         private fun quantity(word: String) = word[0] in '0'..'9' || word == "meia" || word != "um" && word != "uma" && word != "e" && word in SpokenNumbers.spoken
 
         private fun explains(from: Int, to: Int, request: Interpretation?, depth: Int, imperative: Boolean): Boolean {
-            if ((from until to).any { tokens[it].text in CONDITIONS }) return false
+            // "meu sobrinho pediu, procura X": quem fala repassa o pedido; [explained] ainda pergunta antes.
+            if ((from until to).any { tokens[it].text in CONDITIONS && !(imperative && it == to - 1 && it > from && tokens[it].text == "pediu") }) return false
             val first = (from until to).firstOrNull { tokens[it].text !in Fillers.ALL } ?: return true
             // "abre o zap, sobe a foto": outro pedido, que não foi entendido.
             if (imperative && graph.isVerb(tokens[first].text) && !tokens[first].text.endsWith("r") && tokens[first].text !in GOING) return false
@@ -421,6 +434,8 @@ public class FastIntentEngine(
             val word = tokens[at].text
             return when {
                 creation(from, to) -> Interpretation.Complex(ComplexKind.INFERENCE)
+                // "quero desabafar, conversa comigo"
+                (at + 1 until to).any { tokens[it].breakBefore && creation(it, to) } && (from until to).none { tokens[it].text in NEGATIONS || tokens[it].text in CONDITIONS } -> Interpretation.Complex(ComplexKind.INFERENCE)
                 word == "que" && at + 2 < to && tokens[at + 1].text == "voce" -> Interpretation.Complex(ComplexKind.INFERENCE)
                 // "quando eu chegar, liga a lanterna" é condição e "que calor!" é exclamação.
                 word == "quando" && suffix(at + 1, to) != null || word == "que" && to - at <= 2 && '?' !in text.original -> null
@@ -455,7 +470,9 @@ public class FastIntentEngine(
         val TIMING = setOf("assim", "depois", "antes", "ate", "sempre", "vez", "logo", "so", "desde", "mesmo")
         val CONDITIONS = setOf("se", "quando", "caso", "enquanto", "disse", "falou", "pediu", "mandou", "gritou", "respondeu")
         val FIRST_PERSON = setOf("eu", "vou", "quero", "preciso", "to", "estou", "nos", "gente", "tenho", "ja")
-        val GOING = setOf("vai", "ir", "ver")
+        /** Formas do catálogo que também abrem um relato: "tem gente dormindo", "está escuro". */
+        val GOING = setOf("vai", "ir", "ver", "tem", "ha", "esta", "sao", "da", "vao", "faz")
+        val NEEDING = setOf("preciso", "precisava", "precisando", "precisamos")
         val POINTING = setOf("esse", "essa", "este", "esta", "isso", "aquele", "aquela", "o", "a", "e")
         val DETERMINERS = setOf("o", "a", "os", "as", "meu", "minha", "meus", "minhas", "esse", "essa", "este")
         val POSSESSIVE = setOf("de", "do", "da", "dos", "das")
@@ -481,7 +498,7 @@ public class FastIntentEngine(
         val MAKING = setOf("faz", "faca", "fazer", "cria", "crie", "criar", "monta", "monte", "montar", "manda", "prepara", "prepare", "da", "de")
         val WORKS = setOf(
             "texto", "poema", "poesia", "resumo", "redacao", "historia", "roteiro", "carta", "piada", "traducao", "lista", "plano", "receita", "codigo", "programa", "imagem", "desenho", "email", "mensagem", "discurso", "legenda",
-            "conto", "letra", "frase", "ideia", "ideias", "dica", "dicas", "sugestao", "sugestoes", "analise", "comparacao", "curriculo", "treino", "dieta", "apresentacao", "titulo", "titulos",
+            "conto", "letra", "frase", "ideia", "ideias", "dica", "dicas", "sugestao", "sugestoes", "analise", "comparacao", "curriculo", "treino", "dieta", "apresentacao", "titulo", "titulos", "rima", "rimas", "verso", "versos", "parodia", "convite", "bilhete", "slogan", "cronica", "fabula", "charada", "adivinha", "trocadilho", "relatorio", "artigo", "dialogo", "acrostico", "declaracao", "oracao", "biografia", "cartao", "discursos", "poemas", "piadas", "historias", "resumos", "textos",
         )
     }
 }

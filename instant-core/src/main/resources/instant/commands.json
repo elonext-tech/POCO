@@ -1,6 +1,8 @@
 {
  "version": 1,
  "words": {
+  "ativos": ["ativo", "ativos", "ligado", "ligados", "marcado", "marcados", "programado", "programados", "configurado", "configurados", "agendado", "agendados", "cadastrado", "cadastrados"],
+  "algum": ["algum", "alguns"],
   "abrir": ["abre", "abra", "abrir", "abri", "inicia", "inicie", "iniciar"],
   "usar": ["liga", "ligar", "ligue", "roda", "rode", "rodar", "executa", "execute", "executar", "lanca", "lancar", "chama", "chamar", "puxa", "puxar", "mostra", "mostrar", "mostre", "ve", "bota", "bote", "botar", "mete", "meter", "taca", "tacar", "poe", "ponha", "coloca", "coloque", "colocar", "entra", "entre", "entrar", "acessa", "acesse", "acessar", "leva para", "leve para", "vai para", "vai", "ir", "bora", "partiu", "vamos", "joga", "jogar", "ver", "assistir", "usar", "olhar", "carrega", "carregar"],
   "aplicativo": ["aplicativo", "app", "apps", "aplicativos", "programa", "jogo", "joguinho", "game", "aplicacao"],
@@ -133,6 +135,16 @@
   {
    "id": "panel.camera",
    "phrases": [
+    "<abrir> camera frontal",
+    "<abrir> camera traseira",
+    "<abrir> camera selfie",
+    "<abrir> camera de tras",
+    "<abrir> camera da frente",
+    "grava video",
+    "gravar video",
+    "filma",
+    "filmar",
+    "tira retrato",
     "<abrir> camera",
     "<abrir> cameras",
     "<usar> [<em>] camera",
@@ -188,6 +200,14 @@
   {
    "id": "panel.bluetooth",
    "phrases": [
+    "conecta fone [<em>] bluetooth",
+    "conectar fone [<em>] bluetooth",
+    "conecta caixa [<em>] bluetooth",
+    "conecta caixinha [<em>] bluetooth",
+    "pareia bluetooth",
+    "parear bluetooth",
+    "pareia fone [<em>] bluetooth",
+    "conecta fone de ouvido [<em>] bluetooth",
     "<abrir> bluetooth",
     "<abrir> <tela> bluetooth",
     "<usar> [<em>] <tela> bluetooth",
@@ -217,6 +237,33 @@
   {
    "id": "panel.alarms",
    "phrases": [
+    "ve <alarmes>",
+    "olha <alarmes>",
+    "olhar <alarmes>",
+    "mostre <alarmes>",
+    "lista <alarmes>",
+    "listar <alarmes>",
+    "confere <alarmes>",
+    "conferir <alarmes>",
+    "consulta <alarmes>",
+    "consultar <alarmes>",
+    "acessa <alarmes>",
+    "acessar <alarmes>",
+    "entra <em> <alarmes>",
+    "quais <alarmes> tenho",
+    "quais <alarmes> tem",
+    "quais <alarmes> estao",
+    "quais <alarmes> estao <ativos>",
+    "quais <alarmes> <ativos>",
+    "quais <alarmes> tenho <ativos>",
+    "quais sao <alarmes>",
+    "que <alarmes> tenho",
+    "que <alarmes> tenho <ativos>",
+    "tem <algum> <alarmes>",
+    "tem <algum> <alarmes> <ativos>",
+    "tenho <algum> <alarmes>",
+    "tenho <algum> <alarmes> <ativos>",
+    "<abrir> aplicativo <alarmes>",
     "<abrir> <alarmes>",
     "<abrir> <tela> <alarmes>",
     "<usar> [<em>] <tela> <alarmes>",
@@ -258,6 +305,26 @@
   {
    "id": "panel.display",
    "phrases": [
+    "<colocar> tela mais clara",
+    "<colocar> tela mais escura",
+    "tela mais clara",
+    "tela mais escura",
+    "<aumentar> luz tela",
+    "<diminuir> luz tela",
+    "<aumentar> luminosidade",
+    "<diminuir> luminosidade",
+    "<aumentar> luminosidade tela",
+    "<diminuir> luminosidade tela",
+    "escurece tela",
+    "escurecer tela",
+    "clareia tela",
+    "clarear tela",
+    "<abrir> luminosidade",
+    "<colocar> mais brilho",
+    "<colocar> menos brilho",
+    "mais brilho",
+    "menos brilho",
+    "<tirar> brilho",
     "<abrir> brilho",
     "<abrir> <tela> brilho",
     "<usar> [<em>] <tela> brilho",
@@ -288,6 +355,16 @@
   {
    "id": "panel.battery",
    "phrases": [
+    "economia bateria",
+    "economia energia",
+    "modo economia",
+    "<ligar> modo economia",
+    "<ligar> modo economia energia",
+    "<ligar> modo economia bateria",
+    "<desligar> economia energia",
+    "<desligar> economia bateria",
+    "economiza bateria",
+    "economizar bateria",
     "<abrir> bateria",
     "<abrir> <tela> bateria",
     "<usar> [<em>] <tela> bateria",
@@ -310,6 +387,8 @@
   {
    "id": "light.on",
    "phrases": [
+    "<lanterna> on",
+    "preciso <lanterna>",
     "<ligar> <lanterna>",
     "<colocar> <lanterna>",
     "<colocar> <lanterna> ligada",
@@ -330,6 +409,7 @@
   {
    "id": "light.off",
    "phrases": [
+    "<lanterna> off",
     "<desligar> <lanterna>",
     "<tirar> <lanterna>",
     "<colocar> <lanterna> desligada",
@@ -408,6 +488,9 @@
   {
    "id": "volume.set",
    "phrases": [
+    "[<colocar>] <som> [<em>] <maximo> [<em>] {percent}",
+    "[<colocar>] <som> {stream} [<em>] <maximo> [<em>] {percent}",
+    "<colocar> [<em>] <maximo> [<em>] {percent}",
     "<som>",
     "<som> {stream}",
     "<colocar> <som>",
@@ -480,6 +563,12 @@
   {
    "id": "volume.unmute",
    "phrases": [
+    "<voltar> <som> de volta",
+    "<colocar> <som> de volta",
+    "traz <som> de volta",
+    "traz de volta <som>",
+    "quero <som> de volta",
+    "<som> de volta",
     "<som> ligado",
     "<voltar> <som>",
     "<voltar> <som> {stream}",
@@ -508,6 +597,13 @@
   {
    "id": "media.play",
    "phrases": [
+    "segue <musica>",
+    "segue <em> <musica>",
+    "segue tocando [<musica>]",
+    "<continuar> <em> <musica>",
+    "segue <tocar> [<musica>]",
+    "prossegue <musica>",
+    "prossegue <em> <musica>",
     "<tocar> <musica>",
     "<escutar> <musica>",
     "play",
@@ -539,6 +635,10 @@
   {
    "id": "media.pause",
    "phrases": [
+    "stop",
+    "da stop",
+    "da stop [<em>] <musica>",
+    "stop [<em>] <musica>",
     "<pausar> <musica>",
     "<pausar> <som>",
     "<pausar> tocando",
@@ -564,6 +664,9 @@
   {
    "id": "media.next",
    "phrases": [
+    "bora [<em>] <proxima> [<musica>]",
+    "vamos [<em>] <proxima> [<musica>]",
+    "passa para <proxima> [<musica>]",
     "<proxima>",
     "<proxima> <musica>",
     "<musica> <proxima>",
@@ -596,6 +699,7 @@
   {
    "id": "media.previous",
    "phrases": [
+    "anterior",
     "<musica> <anterior>",
     "<anterior> <musica>",
     "<colocar> de volta <musica> <anterior>",
@@ -630,6 +734,11 @@
   {
    "id": "timer.set",
    "phrases": [
+    "cronometra {duration} <em> <temporizador>",
+    "cronometrar {duration}",
+    "cronometre {duration}",
+    "conta {duration} <em> <temporizador>",
+    "marca {duration} <em> <temporizador>",
     "<temporizador>",
     "<criar> <temporizador>",
     "<criar> tempo",
@@ -664,6 +773,11 @@
   {
    "id": "alarm.set",
    "phrases": [
+    "chama [para] {time}",
+    "chama amanha [para] {time}",
+    "chame [para] {time}",
+    "chama [para] {time} amanha",
+    "<alarme> [para] amanha",
     "<criar> <alarme>",
     "<criar> <alarme> [para] amanha",
     "<criar> <alarme> para tocar",
@@ -696,6 +810,15 @@
   {
    "id": "phone.dial",
    "phrases": [
+    "<abrir> tela discagem",
+    "<abrir> discagem",
+    "<abrir> tela <discar>",
+    "<usar> [<em>] tela <discar>",
+    "<abrir> tela ligacao",
+    "<abrir> tela ligacoes",
+    "<abrir> tela chamadas",
+    "<abrir> teclado",
+    "<usar> <discador>",
     "<abrir> <discador>",
     "<abrir> <aplicativo> telefone",
     "discador",
@@ -1135,6 +1258,11 @@
   {
    "id": "control.cancel",
    "phrases": [
+    "melhor nao",
+    "deixa isso",
+    "deixa para depois",
+    "nao e nada",
+    "esquece o que <falar>",
     "<cancelar>",
     "<cancelar> <comando>",
     "<cancelar> <comando> <comando>",

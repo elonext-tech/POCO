@@ -8,12 +8,12 @@ public object LanguageNormalizer {
     private const val MAX_SCANNED = 4 * MAX_LENGTH
 
     private val WORDS = mapOf(
-        "fas" to "faz",
+        "fas" to "faz", "porfavor" to "favor", "pfavor" to "favor", "oque" to "que", "eskece" to "esquece", "di" to "de", "nu" to "em",
         "vc" to "voce", "vcs" to "voce", "ce" to "voce", "oce" to "voce", "tu" to "voce", "pra" to "para", "pro" to "para", "pras" to "para", "pros" to "para", "p" to "para",
         "prum" to "para", "pruma" to "para", "q" to "que", "oq" to "que", "tb" to "tambem", "tbm" to "tambem", "hj" to "hoje", "qto" to "quanto", "qnt" to "quanto", "qnto" to "quanto",
         "qts" to "quantos", "qtos" to "quantos", "msg" to "mensagem", "msgs" to "mensagens", "mensage" to "mensagem", "config" to "configuracoes", "configs" to "configuracoes",
         "cfg" to "configuracoes", "conf" to "configuracoes", "vol" to "volume", "naum" to "nao", "n" to "nao", "nn" to "nao", "hrs" to "horas", "hr" to "horas", "bt" to "bluetooth",
-        "blutufe" to "bluetooth", "blutuf" to "bluetooth", "blututi" to "bluetooth", "bluetuf" to "bluetooth", "uaifai" to "wifi", "waifai" to "wifi", "uifi" to "wifi", "ta" to "esta", "tah" to "esta",
+        "blutufe" to "bluetooth", "blutuf" to "bluetooth", "blututi" to "bluetooth", "bluetuf" to "bluetooth", "blutufi" to "bluetooth", "blututh" to "bluetooth", "blututi" to "bluetooth", "blututu" to "bluetooth", "blutooth" to "bluetooth", "bluetufi" to "bluetooth", "bluetufe" to "bluetooth", "bluetu" to "bluetooth", "blututufi" to "bluetooth", "blutut" to "bluetooth", "uaifai" to "wifi", "waifai" to "wifi", "uifi" to "wifi", "ta" to "esta", "tah" to "esta",
         "amanhan" to "amanha", "numa" to "em", "pq" to "porque", "dps" to "depois", "agr" to "agora", "cam" to "camera", "tel" to "telefone",
         "foninho" to "telefone", "cel" to "celular", "celu" to "celular", "pfv" to "favor", "pfvr" to "favor", "pf" to "favor", "tampo" to "tempo", "maximu" to "maximo", "d" to "de",
         "deis" to "dez", "veis" to "vezes", "favo" to "favor", "porfavor" to "favor", "pofavor" to "favor", "pufavor" to "favor", "obrigad" to "obrigado", "brigado" to "obrigado", "brigada" to "obrigada", "musga" to "musica", "musgas" to "musicas", "gugou" to "google", "gugol" to "google", "gugle" to "google", "tava" to "estava", "mi" to "me", "i" to "e", "blutufi" to "bluetooth", "blututh" to "bluetooth", "manhan" to "manha", "simbora" to "bora", "vamo" to "vamos", "mininmo" to "minimo", "adiciona" to "coloca", "desligae" to "desliga",
@@ -58,10 +58,16 @@ public object LanguageNormalizer {
         "senhor", "senhora", "o senhor", "a senhora", "voce faria", "voce faria o favor de", "voce poderia fazer o favor de", "poderia fazer o favor de", "faca o favor de", "faca a gentileza de", "faria a gentileza de", "faria o favor de", "faz a gentileza de", "fazer a gentileza de", "fazer o favor de",
         "teria a bondade de", "tenha a bondade de", "gostaria que", "queria que", "eu gostaria que", "eu gostaria que voce", "e para", "ta na hora de", "esta na hora de", "e so", "trata de", "trate de", "deixa eu", "deixe eu", "me deixa", "so", "rapido", "depressa", "eu",
     )
+
+    /** Chamam a atenção só quando há pausa depois: "escuta, liga a lanterna", mas "escuta música". */
+    private val OPENINGS = sequences(
+        "escuta", "escuta aqui", "ouve", "ouve aqui", "olha so", "olha aqui", "presta atencao", "seguinte", "e o seguinte", "fala", "fala ai", "alo", "atencao", "certo", "legal", "show", "tranquilo", "me ajuda", "me ajuda aqui",
+        "ajuda aqui", "urgente", "desculpa", "desculpe", "vem ca", "vamos la", "pronto", "perfeito", "otimo", "maravilha", "assim", "bem", "pois e", "pois", "e urgente", "tenho pressa", "estou com pressa",
+    )
     private val TRAILING = sequences(
         "por favor", "por gentileza", "favor", "mano", "cara", "velho", "veio", "parca", "parceiro", "amigo", "amiga", "irmao", "bicho", "elonext", "ei elonext", "para mim", "para eu", "agora", "ja", "aqui", "la", "rapidinho",
         "rapido", "logo", "viu", "ta", "esta", "esta bom", "ok", "beleza", "valeu", "obrigado", "obrigada", "hein", "em", "ein", "hem", "ne", "please", "tambem", "agora mesmo", "se puder", "se der", "quando puder", "faz favor", "faz esse favor", "voce pode", "pode ser", "um pouquinho so", "ainda", "que esta tocando", "que esta tocando agora", "sem demora", "entao", "mesmo", "vai", "so", "vamos", "bora", "meu filho", "minha filha", "filho", "filha", "menino", "menina", "moco", "moca", "querido", "querida", "meu bem", "meu rei", "amor", "rapaz", "homi", "homem", "tio", "tia", "senhor", "senhora",
-        "muito obrigado", "muito obrigada", "agradeco", "agradecido", "agradecida", "desde ja agradeco", "rapidao", "bem rapidao", "bem rapido", "ligeiro", "bem ligeiro", "ligeirinho", "por gentil", "anda", "anda logo", "depressa", "ja ja", "de uma vez", "tudo bem", "esta bem", "pode", "tipo", "pelo amor de deus", "eu", "me", "um instante",
+        "muito obrigado", "muito obrigada", "agradeco", "agradecido", "agradecida", "desde ja agradeco", "rapidao", "bem rapidao", "bem rapido", "ligeiro", "bem ligeiro", "ligeirinho", "por gentil", "anda", "anda logo", "depressa", "ja ja", "de uma vez", "tudo bem", "esta bem", "pode", "tipo", "por enquanto", "por agora", "por ora", "por hora", "no momento", "nesse momento", "neste momento", "dessa vez", "desta vez", "so dessa vez", "nesse instante", "neste instante", "imediatamente", "urgente", "com urgencia", "o quanto antes", "pelo amor de deus", "eu", "me", "um instante",
     )
     private val ANYWHERE = sequences("ai", "ae", "por favor", "por gentileza", "para mim", "por obsequio", "fazendo favor", "fazendo o favor", "se nao for incomodo", "se nao for incomodar", "se nao for pedir muito", "se nao se importar", "se nao se importa", "se possivel", "se for possivel", "se puder", "quando puder", "se der",
         "tche", "bah", "oxe", "oxente", "visse", "vixe", "uai", "eita", "arre", "barbaridade", "guri", "guria", "macho", "hein", "ne", "viu", "tipo assim", "e e", "hum", "hmm", "ahn", "eh")
@@ -227,9 +233,21 @@ public object LanguageNormalizer {
         while (i < tokens.size) {
             val token = tokens[i]
             val next = tokens.getOrNull(i + 1)
-            if (next != null && ((token.text == "wi" || token.text == "uai") && (next.text == "fi" || next.text == "fai") || token.text == "blue" && next.text == "tooth")) {
+            if (next != null && ((token.text == "wi" || token.text == "uai" || token.text == "wai" || token.text == "uifi" || token.text == "ui") && (next.text == "fi" || next.text == "fai") || token.text == "blue" && next.text == "tooth")) {
                 out += Token(if (token.text == "blue") "bluetooth" else "wifi", token.start, next.end, token.breakBefore)
                 i += 2
+                continue
+            }
+            // "blu tuf", "blue tufi": o nome estrangeiro partido em dois.
+            if (next != null && !next.breakBefore && token.text in SPLIT_HEADS && WORDS[token.text + next.text] == "bluetooth") {
+                out += Token("bluetooth", token.start, next.end, token.breakBefore)
+                i += 2
+                continue
+            }
+            if (token.text == "denovo" || token.text == "dinovo") {
+                out += Token("de", token.start, token.start + 2, token.breakBefore)
+                out += Token("novo", token.start + 2, token.end)
+                i++
                 continue
             }
             if (token.text == "e" && next?.text == "mail") {
@@ -253,13 +271,16 @@ public object LanguageNormalizer {
         return out
     }
 
+    private val SPLIT_HEADS = setOf("blu", "blue", "blut", "blutu", "bluto")
+
     private val SPOKEN = setOf("dois", "duas", "tres", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "quinze", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "noventa", "cem")
 
     private fun trim(tokens: List<Token>): List<Token> {
         var from = 0
         var to = tokens.size
         while (true) {
-            val used = LEADING.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size && !told(tokens, from + it.size - 1) }?.size
+            val used = OPENINGS.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size && tokens[from + it.size].breakBefore }?.size
+                ?: LEADING.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size && !told(tokens, from + it.size - 1) }?.size
                 ?: invitation(tokens, from, to) ?: break
             from += used
         }
@@ -291,7 +312,7 @@ public object LanguageNormalizer {
     private fun told(tokens: List<Token>, at: Int): Boolean = (tokens[at].text == "eu" || tokens[at].text == "ja") &&
         (at + 1..minOf(at + 2, tokens.size - 1)).any { tokens[it].text == "abri" || tokens[it].text.length > 4 && tokens[it].text.endsWith("ei") }
 
-    private val INVITING = setOf("bora", "vamos", "vai")
+    private val INVITING = setOf("bora", "vamos", "vai", "preciso", "precisava", "precisamos")
     private val ASKING = sequences("me diz", "me diga", "me fala", "me fale", "me informa", "me responde", "sabe me dizer", "sabe dizer", "sabe", "saber", "diz", "me ve", "ve", "confere", "descobre", "quero saber", "queria saber", "gostaria de saber", "me lembra", "lembra", "me dizer", "dizer", "me falar", "me informar")
     private val QUESTIONS = setOf("que", "qual", "quais", "quanto", "quantos", "quantas", "quem", "onde", "quando")
 
