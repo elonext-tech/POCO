@@ -6,7 +6,7 @@ Gerado por `python3 -m orchestration handoff` (evento 108, 2026-12-23T13:34:21Z)
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `892e7ed Registra a auditoria e o ensaio das ferramentas físicas do pilar 02; 85 de 95 critérios` |
+| Commit na geração | `3ac013c Pilar 02: suítes das APIs 27 e 36 repetidas no código final e defeito da primeira abertura registrado` |
 | Última atividade | 2026-12-23T13:34:21Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
