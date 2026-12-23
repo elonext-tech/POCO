@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 187, 2026-12-23T18:35:57Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 196, 2026-12-23T18:48:29Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-04-thermal-control` |
-| Commit na geração | `7cacb5b Operação causa raiz: conjunto 9 em 94,55%, prova do XNNPACK pelo plano, auditoria registrada` |
-| Última atividade | 2026-12-23T18:35:57Z |
+| Commit na geração | `9c0ad86 Pilar 04: 100 critérios travados antes da implementação e contratos do Thermal Control` |
+| Última atividade | 2026-12-23T18:48:29Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -156,7 +156,7 @@ O proprietário autorizou antecipar o desenvolvimento. A aprovação continua de
 
 - Implementação: 88.9% (80/90 obrigatórios)
 - Homologação: 88.9% (80/90 obrigatórios)
-- Tarefas em andamento: T-0007 software-engineer: Linguagem em português: dicionário, catálogo e Fast Intent Engine; T-0009 poco-master: Núcleo, decisão, segurança, memória, integração e homologação
+- Tarefas em andamento: nenhuma
 - Bloqueios abertos: B-0003 IR-002.4: acurácia de 93,29%, 92,02% e 95,13% em três conjuntos inéditos, abaixo de 98%; falta ampliar a linguagem e medir uma vez em conjunto novo; B-0004 IR-024.3: despacho P95 de 364 ms na API 30 e de 1.045 ms ao abrir telas, acima de 300 ms no emulador; causa não isolada; B-0005 Homologação física do Instant Response depende de aparelhos POCO das famílias C, M, X e F e da aprovação dos pilares 01 e 02
 
 Pendências por componente:
@@ -175,7 +175,7 @@ O proprietário autorizou antecipar o desenvolvimento. A aprovação continua de
 
 - Implementação: 0.0% (0/110 obrigatórios)
 - Homologação: 0.0% (0/110 obrigatórios)
-- Tarefas em andamento: nenhuma
+- Tarefas em andamento: T-0010 poco-master: Contratos, controlador e integração
 - Bloqueios abertos: nenhum
 
 Pendências por componente:

@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 187,
- "eventHash": "0ff67a133a75979ec23b68a54065c7a5e27546b64aa2ad250c036ec2678defed",
- "updatedAt": "2026-12-23T18:35:57Z",
+ "seq": 196,
+ "eventHash": "c0fe62eaaedca235af92e3965b75a174ac3afce057f99d47716d496a703ec7fd",
+ "updatedAt": "2026-12-23T18:48:29Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -11066,11 +11066,11 @@
    "skills": [],
    "priority": "P1",
    "dependsOn": [],
-   "state": "IN_PROGRESS",
+   "state": "DONE",
    "createdAt": "2026-12-23T13:38:59Z",
    "startedAt": "2026-12-23T13:38:59Z",
-   "finishedAt": null,
-   "durationSeconds": null,
+   "finishedAt": "2026-12-23T18:46:51Z",
+   "durationSeconds": 18472,
    "files": [],
    "tests": {
     "run": 0,
@@ -11085,7 +11085,7 @@
    "evidence": [],
    "commit": "38c3d81",
    "approval": "PENDING",
-   "result": "16 critérios entregues; falta IR-002.4",
+   "result": "Implementação encerrada na operação causa raiz (7cacb5b); pendências seguem nos critérios e nos registros B/BUG",
    "metrics": {
     "tokensIn": null,
     "tokensOut": null,
@@ -11138,11 +11138,11 @@
    "skills": [],
    "priority": "P1",
    "dependsOn": [],
-   "state": "IN_PROGRESS",
+   "state": "DONE",
    "createdAt": "2026-12-23T13:39:01Z",
    "startedAt": "2026-12-23T13:39:01Z",
-   "finishedAt": null,
-   "durationSeconds": null,
+   "finishedAt": "2026-12-23T18:46:53Z",
+   "durationSeconds": 18472,
    "files": [],
    "tests": {
     "run": 0,
@@ -11157,7 +11157,147 @@
    "evidence": [],
    "commit": "38c3d81",
    "approval": "PENDING",
-   "result": "Falta IR-024.3 e a homologação física",
+   "result": "Implementação encerrada na operação causa raiz (7cacb5b); pendências seguem nos critérios e nos registros B/BUG",
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0010": {
+   "id": "T-0010",
+   "title": "Contratos, controlador e integração",
+   "pillar": "04",
+   "component": "TC-01",
+   "requirement": null,
+   "agent": "poco-master",
+   "role": "coordinator",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T18:40:09Z",
+   "startedAt": "2026-12-23T18:40:09Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0011": {
+   "id": "T-0011",
+   "title": "Sensores, previsão, risco e camada Android",
+   "pillar": "04",
+   "component": "TC-03",
+   "requirement": null,
+   "agent": "mobile-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "DONE",
+   "createdAt": "2026-12-23T18:40:11Z",
+   "startedAt": "2026-12-23T18:40:11Z",
+   "finishedAt": "2026-12-23T18:46:56Z",
+   "durationSeconds": 405,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": "9c0ad86",
+   "approval": "PENDING",
+   "result": "sensing e módulo Android; testes na suíte",
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0012": {
+   "id": "T-0012",
+   "title": "Orçamento, governadores, coordenação e recuperação",
+   "pillar": "04",
+   "component": "TC-12",
+   "requirement": null,
+   "agent": "software-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "DONE",
+   "createdAt": "2026-12-23T18:46:55Z",
+   "startedAt": "2026-12-23T18:46:55Z",
+   "finishedAt": "2026-12-23T18:47:19Z",
+   "durationSeconds": 24,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": "9c0ad86",
+   "approval": "PENDING",
+   "result": "governor: 11 arquivos e 10 classes de teste",
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0013": {
+   "id": "T-0013",
+   "title": "Vinte cenários obrigatórios escritos fora da implementação",
+   "pillar": "04",
+   "component": "TC-25",
+   "requirement": null,
+   "agent": "udp-testing",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "DONE",
+   "createdAt": "2026-12-23T18:46:58Z",
+   "startedAt": "2026-12-23T18:46:58Z",
+   "finishedAt": "2026-12-23T18:48:29Z",
+   "durationSeconds": 91,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": "9c0ad86",
+   "approval": "PENDING",
+   "result": "20 cenários e propriedades; acharam dois defeitos do controlador, corrigidos",
    "metrics": {
     "tokensIn": null,
     "tokensOut": null,
@@ -13709,5 +13849,5 @@
   }
  ],
  "note": "Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "c6aebe3b67810f8551dbf6c677122901306e6ae5c1a11825d4c9738012334b01"
+ "checksum": "3c7fff07c8d4b2ca7a411c54d97efc79dac958630339ef6e835961c3f2d1b328"
 }

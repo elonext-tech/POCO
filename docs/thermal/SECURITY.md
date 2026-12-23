@@ -1,0 +1,15 @@
+# Segurança e privacidade
+
+- Nenhuma permissão: o manifesto do módulo está vazio.
+- Sem root, comando de sistema, arquivo de `/sys`, API oculta ou alteração de frequência. As proteções do fabricante continuam no comando.
+- O diagnóstico fica na memória do processo. Não é gravado nem enviado.
+- A exportação não traz nome de trabalho, texto de pedido, modelo do aparelho nem identificador. Trabalho adiado aparece só como quantidade.
+- Mensagens de exceção do sistema não são copiadas; as limitações são frases fixas.
+- Funciona sem internet e sem dependência nova.
+
+| Risco | Tratamento |
+|---|---|
+| Sensor ausente, `NaN` ou antigo tratado como frio | nível desconhecido, com limites conservadores |
+| Trabalho que ignora o cancelamento | continua contado em `emergency.stuck()` e ocupa o recurso até parar |
+| Aplicativo que não usa o `ThermalHost` | o pilar 01 ainda aplica o corte dele; o reforço térmico não alcança esse trabalho |
+| Ouvinte esquecido | removido em `stop()` e `close()`; evento atrasado é ignorado |
