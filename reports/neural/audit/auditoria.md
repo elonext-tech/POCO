@@ -1,0 +1,133 @@
+# Auditoria independente do Neural Engine
+
+**Parecer: reprovado nesta rodada.** Nenhum achado crítico. Seis achados altos abertos, todos reproduzidos por teste.
+
+- Código lido: todo o `src/main` de `neural-core` e `neural` no commit `78f9aaa`.
+- Os mesmos testes foram executados sobre uma cópia da integração `eb46c77`: as mesmas falhas permanecem.
+- Ambiente: JVM em computador e Robolectric. Nenhum emulador nem aparelho foi usado. Nada aqui descreve o desempenho de um POCO.
+- Quem auditou não escreveu código de produção e não corrigiu nada.
+
+## Testes da auditoria
+
+33 testes: 11 passam e 22 falham. Cada falha corresponde a um achado abaixo.
+
+| Arquivo | Testes | Falham |
+|---|---:|---:|
+| `neural-core/.../audit/AuditConcurrencyTest.kt` | 16 | 13 |
+| `neural-core/.../audit/AuditStoreTest.kt` | 9 | 8 |
+| `neural-core/.../audit/AuditFuzzTest.kt` | 5 | 0 |
+| `neural-core/.../audit/AuditNumericTest.kt` | 1 | 0 |
+| `neural/.../android/AuditCompiledBackendTest.kt` | 2 | 1 |
+
+Reproduzir: `./gradlew :neural-core:test --tests '*audit*'` e `./gradlew :neural:testDebugUnitTest --tests '*Audit*'`.
+
+O que resistiu:
+
+- **Leitor TFLite:** 30.000 mutações e 30.000 arquivos aleatórios, só erro tipado; 5.511 grafos mutados executados sem acesso fora dos limites.
+- **Catálogo e referências:** 6.000 e 12.000 mutações, só erro tipado.
+- **Seis modelos reais:** dentro da tolerância, classe igual em 24 de 24 casos, com leitura própria do gabarito.
+- **Estresse da fila e do engine:** sem thread, sessão ou admissão perdida.
+
+`SchedulerTest`, "fila cheia recusa com erro tipado e volta a aceitar", já existente, falhou em 1 de 3 execuções completas no commit `78f9aaa` (o terceiro pedido recebeu QUEUE_FULL). A causa não foi isolada; o achado A1 é a suspeita, não uma conclusão.
+
+## Achados altos
+
+| Id | Onde | Falha | Teste |
+|---|---|---|---|
+| A1 | `InferenceScheduler.kt:95` | Com uma thread ociosa, dois pedidos seguidos geram um só aviso e nenhuma thread nova. O segundo espera o primeiro terminar, mesmo com vagas livres. 135 a 157 de 200 rodadas | `pedidos em rajada...` |
+| A2 | `SecureModelStore.kt:44, 58` | `installModel` lê o fluxo da rede com a trava que `manifests()` usa. Durante o download toda inferência para, sem respeitar o prazo | `instalacao lenta...` |
+| A3 | `SecureModelStore.kt:30, 74`; `ModelRepository.kt:145` | Com a chave trocada ou `catalog.signed` danificado, a instalação de um catálogo novo e válido é recusada para sempre, e os modelos embutidos também ficam inacessíveis | `troca da chave...`, `catalogo instalado danificado...` |
+| A4 | `NeuralEngine.kt:185-186` | A vaga custosa só é pedida se o acelerador for o primeiro da ordem. Se a CPU falha, a GPU executa sem admissão custosa e passa do limite do POCO Engine | `acelerador usado como alternativa...` |
+| A5 | `NeuralEngine.kt:208`; `InferenceScheduler.kt:127-131` | Depois do prazo, o trabalho que não parou continua no hardware, mas deixa de contar. Com limite 1 houve 2 execuções simultâneas | `trabalho que nao parou...` |
+| A6 | `NeuralEngine.kt:311-317` | Fechar o engine ou esgotar o prazo durante a calibração grava reprovação de precisão. O motor saudável fica recusado, também após reiniciar, até nova calibração ou atualização do sistema | `fechar durante a calibracao...`, `prazo esgotado na calibracao...` |
+
+## Achados médios
+
+| Id | Onde | Falha | Teste |
+|---|---|---|---|
+| M1 | `InferenceScheduler.kt:37-40`; `NeuralEngine.kt:258, 273` | A ação de cancelar roda fora da trava. Atrasada, ela interrompe o pedido seguinte, de outro chamador, na mesma sessão. Janela estreita | `cancelamento atrasado...` |
+| M2 | `SecureModelStore.kt:58-60`; `ModelRepository.kt:143-150` | Catálogo novo antes do arquivo novo: o cofre anuncia a versão nova sobre o arquivo antigo, e ela encobre a embutida. O modelo que funcionava passa a falhar | `catalogo novo sem o arquivo novo...` |
+| M3 | `Router.kt:77-80` | A comparação de latência ignora a CPU de referência. Sem CPU otimizada, uma GPU 400 vezes mais lenta passou à frente | `acelerador mais lento...` |
+| M4 | `ModelLoader.kt:24-34`; `SessionManager.kt:101, 132` | Modelo carregado sem sessão (entrada inválida, abertura com falha, cancelamento) não sai com `unload`, `trim` nem inatividade | `modelo carregado sem sessao...` |
+| M5 | `NeuralEngine.kt:157-159`; `BackendRegistry.kt:103` | Exceção em `unsupported()` de um motor falha o pedido inteiro sem chegar à CPU; `LinkageError` escapa de `run` | `consulta de operadores...`, `erro de ligacao...` |
+| M6 | `NeuralEngine.kt:171`; `SecureModelStore.kt:74-81` | Cada `run` lê o disco, confere ECDSA e interpreta JSON na thread de quem chama, possivelmente a principal | `run nao le o catalogo...` |
+| M7 | `NeuralEngine.kt:198-204, 255` | Pressão de memória entre obter o modelo e abrir a sessão deixa a sessão com um modelo órfão; o pedido seguinte carrega outra cópia | `modelo nao e lido duas vezes...` |
+| M8 | `SecureModelStore.kt:33-36` | O retorno a versão anterior passa se o modelo sair do catálogo por uma edição; a mesma versão com outro SHA-256 também é aceita. Exige catálogo assinado | `versao anterior...`, `mesma versao...` |
+| M9 | `NeuralEngine.kt:175`; `BackendRegistry.kt:176`; `Router.kt:40` | O diagnóstico guarda texto livre: mensagem de exceção do motor, `task` e `modelId` recebidos | `diagnostico nao guarda texto livre...` |
+| M10 | `NeuralEngine.kt:353-354` | Reduzir o orçamento de memória não alcança as sessões ociosas, nem com `refresh()` | `reducao do orcamento...` |
+| M11 | `NeuralEngine.kt:265` | O engine nunca usa a reserva do `TensorManager`: cada inferência aloca buffers diretos novos | só leitura |
+| M12 | `Router.kt:103` | A CPU de referência reprovada na calibração continua devolvendo resultado, sem aviso no relatório | só leitura |
+
+## Achados baixos
+
+| Id | Onde | Falha | Verificação |
+|---|---|---|---|
+| B1 | `CompiledModels.kt:76-78` | Com aceleração parcial, o marcador de queda é gravado e sincronizado em toda inferência (21 vezes em 20) | teste `partialAcceleration...` |
+| B2 | `ModelRepository.kt:55` | `references` pode se chamar `catalog.signed`, e dois modelos podem dividir o mesmo arquivo. Exige catálogo assinado | teste `nome reservado...` |
+| B3 | `ReferenceCpuBackend.kt:63`; `CompiledModels.kt:122` | Cancelamento entre dois casos da validação se perde; o temporário do modelo fica no cache se o processo cair na abertura | só leitura |
+| B4 | `NeuralEngine.kt:226, 243` | Na primeira abertura, um acelerador que demore mais da metade do prazo para compilar é contado como falha | só leitura |
+| B5 | `NeuralEngine.kt:292-324` | Uma calibração aprovada não reabre um motor suspenso (`CircuitBreaker.reset` não é chamado) | só leitura |
+
+## Segredos, privacidade e segundo plano
+
+- **Manifesto:** nenhum componente ou permissão. Os do LiteRT 2.5.0 trazem só bibliotecas opcionais e o recurso opcional de NPU.
+- **Busca em código e modelos:** nenhum segredo, endereço de telemetria, serviço, tarefa agendada ou acesso à rede.
+- **consumer-rules:** mantém todo `org.tensorflow.lite`; amplo, sem risco de segurança.
+- **Dependências de produção:** LiteRT e sua API, além dos módulos do projeto e do Kotlin. SBOM e vulnerabilidades da integração foram lidos, não gerados de novo.
+- **Android 8.1:** o bytecode cita métodos de `ByteBuffer` ausentes nesse sistema, mas o D8 com API mínima 27 os troca pelos existentes. Conferido no dex de `neural-core`.
+
+## Critérios
+
+Avaliados sobre a integração `eb46c77`: 85 critérios de componente e 10 gates.
+
+**Atendidos (53):** 001.1, 001.3, 002.2, 002.3, 003.1, 003.2, 003.3, 004.1, 006.1, 006.2, 007.1, 007.2, 007.3, 008.1, 008.2, 009.3, 010.1, 010.2, 010.3, 011.1, 011.2, 011.4, 012.1, 012.2, 013.1, 013.2, 013.3, 014.1, 014.2, 014.3, 015.2, 015.3, 016.1, 016.3, 017.3, 018.2, 018.3, 019.3, 020.2, 020.3, 021.1, 021.2, 022.1, 022.2, 022.3, 023.2, 023.3, 024.1, 024.2, 024.4, 025.1, 025.3 e NG-002.
+
+| Grupo atendido | Evidência |
+|---|---|
+| 001, 010, 020, 025 | `NeuralEngineTest`, `NeuralBenchmarkTest` |
+| 002, 015, 023 | `RouterTest`; 015.3 também em `NeuralEngineTest` |
+| 003, 013, 014, 021 | `ReferenceCpuBackendTest`, `ModelFilesTest`, `HostReport`, `AuditNumericTest`, `AuditFuzzTest` |
+| 004, 006, 007, 008, 016 | `NeuralAndroidTest`, `NeuralEngineTest`, com motores simulados |
+| 009.3 | Leitura: nenhuma chamada ou dependência de NNAPI |
+| 011, 012, 024 | `TensorTest`, `SecureModelStoreTest`, `NeuralEngineTest` |
+| 017, 018, 019 | `SessionManagerTest`, `SchedulerTest`, testes de estresse da auditoria |
+| 022 | `NeuralBenchmarkTest`; medições de computador |
+| NG-002 | `reports/neural/sbom.cdx.json`, `vulnerabilities.json` e licenças, lidos e não reexecutados |
+
+**Parciais ou não atendidos (32):**
+
+| Critério | Situação | O que falta |
+|---|---|---|
+| 001.2 | parcial | M5: nenhum erro escapar de `run` |
+| 001.4 | parcial | A4; `NeuralBenchmark.measure` também executa sem admissão |
+| 002.1 | parcial | Teste de `NeuralHardware.from` com um retrato real do POCO Engine |
+| 004.2 | parcial | A igualdade em ARM emulado é do pilar 01, commit `056d2c9`; `NativeDotKernel` não foi executado em ARM |
+| 005.1, 005.2 | parcial | Existe teste instrumentado; falta a saída da execução arquivada |
+| 005.3 | não atendido | Medição com e sem XNNPACK; só há medição da CPU de referência |
+| 005.4 | parcial | Há uma cópia no AAR; falta conferir o APK final |
+| 006.3 | parcial | M3 |
+| 009.1 | parcial | Execução no Android 8.1 arquivada |
+| 009.2 | parcial | Lint de API reexecutado e arquivado |
+| 011.3 | parcial | M4 e M11 |
+| 012.3 | parcial | M4 |
+| 015.1 | parcial | M3; nenhum código de produção registra consumo medido |
+| 016.2 | parcial | Execução parcial aparece como "sem prova", não como híbrida, e não há teste de híbrida |
+| 017.1 | parcial | M7 |
+| 017.2 | parcial | M4 e M10 |
+| 018.1 | não atendido | A5 |
+| 019.1 | parcial | A2: o prazo não cobre a leitura do catálogo |
+| 019.2 | parcial | M1 e B3 |
+| 020.1 | parcial | M5 |
+| 021.3 | parcial | A6 e M12 |
+| 023.1 | parcial | A4, A5 e M10 |
+| 024.3 | parcial | M8 |
+| 025.2 | parcial | M9 |
+| NG-001 | parcial | Conferência do APK final |
+| NG-003 | não comprovado | Execução instrumentada nas versões e tamanhos de página exigidos |
+| NG-004 | não comprovado | `neural-sample` existe; falta a execução do pacote minificado |
+| NG-005 | parcial | A parte "comprovado" da matriz está vazia |
+| NG-006 | não atendido | Achados altos abertos |
+| NG-007 | não atendido | Este parecer é de reprovação |
+| NG-008 | não verificado | A lista dos 14 documentos não foi conferida |
+
+**Dependem de aparelho POCO físico (10):** 004.3, 005.5, 006.4, 007.4, 008.3, 009.4, 016.4, 022.4, NG-009 e NG-010.
