@@ -1,0 +1,89 @@
+{
+ "note": "Previsão pela ficha do catálogo, não medição. O perfil real é decidido em cada aparelho pelas capacidades medidas, não pela família. Nenhum aparelho POCO foi testado fisicamente.",
+ "columns": [
+  "Família",
+  "Aparelhos",
+  "Android de fábrica (API)",
+  "RAM (GB)",
+  "Qualcomm",
+  "MediaTek",
+  "Outro ou sem fonte",
+  "CPU de referência",
+  "CPU com XNNPACK",
+  "GPU",
+  "NPU",
+  "Homologação física"
+ ],
+ "rows": [
+  [
+   "C",
+   "19",
+   "29 a 36",
+   "2 a 8",
+   "1",
+   "12",
+   "6",
+   "prevista",
+   "prevista",
+   "depende da calibração",
+   "depende do módulo opcional e do processador",
+   "pendente"
+  ],
+  [
+   "F",
+   "18",
+   "27 a 36",
+   "6 a 16",
+   "17",
+   "1",
+   "0",
+   "prevista",
+   "prevista",
+   "depende da calibração",
+   "depende do módulo opcional e do processador",
+   "pendente"
+  ],
+  [
+   "M",
+   "26",
+   "29 a 36",
+   "4 a 12",
+   "11",
+   "15",
+   "0",
+   "prevista",
+   "prevista",
+   "depende da calibração",
+   "depende do módulo opcional e do processador",
+   "pendente"
+  ],
+  [
+   "PAD",
+   "4",
+   "34 a 36",
+   "4 a 8",
+   "4",
+   "0",
+   "0",
+   "prevista",
+   "prevista",
+   "depende da calibração",
+   "depende do módulo opcional e do processador",
+   "pendente"
+  ],
+  [
+   "X",
+   "20",
+   "29 a 36",
+   "6 a 12",
+   "14",
+   "6",
+   "0",
+   "prevista",
+   "prevista",
+   "depende da calibração",
+   "depende do módulo opcional e do processador",
+   "pendente"
+  ]
+ ]
+}
