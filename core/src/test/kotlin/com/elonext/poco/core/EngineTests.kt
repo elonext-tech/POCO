@@ -192,7 +192,7 @@ class PocoEngineTest {
     @Test fun `todos falhando ao mesmo tempo, inclusive o cache, ainda devolve perfil minimo`() = runBlocking {
         val bad = object : ProfileStore { override fun load() = error("x"); override fun save(json: String) = error("x"); override fun clear() = error("x") }
         val s = Rig(bad).apply { injections.values.forEach { it { throw IllegalStateException("simulado") } } }.engine().initialize()
-        assertTrue(s.degradations.size >= injections.size); assertEquals(PerformanceProfile.ULTRA_LITE, s.policy.profile); assertEquals(MatchKind.NOT_POCO, s.device.match); assertNull(s.device.commercialName.value)
+        assertTrue(s.degradations.size >= injections.size); assertEquals(PerformanceProfile.ULTRA_LITE, s.policy.profile); assertEquals(MatchKind.NOT_READ, s.device.match); assertNull(s.device.commercialName.value)
     }
 
     @Test fun `inicializacao nunca aciona drivers nem descoberta neural`() = runBlocking {

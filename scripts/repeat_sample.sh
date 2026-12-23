@@ -20,7 +20,7 @@ for n in $(seq "${4:-3}"); do
   "${adb[@]}" logcat -d -s PocoDiagnostic | sed -n 's/.*\(DONE.*\)/\1/p'
   "${adb[@]}" exec-out cat "/sdcard/Android/data/$package/files/poco-homologation.json" > "$work/$n.json"
 done
-python3 - "$3" "$(git describe --always --dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
+python3 - "$3" "$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- core engine sample catalog || echo -dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
 import json, statistics as st, sys
 out, origin, *files = sys.argv[1:]
 commit, apk = origin.split()

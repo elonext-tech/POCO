@@ -1,8 +1,8 @@
 # Auditoria de critérios do pilar 01 (POCO Engine)
 
-Data: 2026-12-23. Código auditado na rodada 2: commit 7e5c9c3. Auditor independente, que não escreveu este código.
+Data: 2026-12-23. Código auditado na rodada 3: commit 3ea4651. Auditor independente, que não escreveu este código.
 
-**Resultado atual: 85 critérios avaliados, 79 VERIFIED e 6 NOT_VERIFIED** (PE-002.2, PE-013.1, PE-013.3, PE-019.2, PE-025.1 e PG-006). Na rodada 1, sobre ee280bc, eram 74 e 11. Fora do escopo: os físicos bloqueados (PE-010.1, PE-015.2, PE-020.2, PG-001, PG-002, PG-009) e PG-007 e PG-008.
+**Resultado atual: 85 critérios avaliados, 81 VERIFIED e 4 NOT_VERIFIED** (PE-002.2, PE-019.2, PE-025.1 e PG-006). Rodada 1 (ee280bc): 74 e 11. Rodada 2 (7e5c9c3): 79 e 6. Fora do escopo: os físicos bloqueados (PE-010.1, PE-015.2, PE-020.2, PG-001, PG-002, PG-009) e PG-007 e PG-008.
 
 A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são o registro da rodada 1; as linhas de código citadas ali são de ee280bc.
 
@@ -24,8 +24,8 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-001.4 | VERIFIED | Manifesto do AAR sem INTERNET, nenhuma API de rede no código, PocoEngineTest | |
 | PE-001.5 | VERIFIED | DeviceDetectorTest, RealCatalogTest | |
 | PE-001.6 | VERIFIED | `buildFieldsAreReadWithoutPersonalIdentifiers`, ProviderContractTest, busca no código | |
-| PE-002.1 | VERIFIED | SnapshotCodecTest, PocoEngineTest (cache), `secondStartUsesCacheAndSnapshotRoundTrips` | API 36: 10/10 no código atual |
-| PE-002.2 | **NOT_VERIFIED** | `leitura que falha fica desconhecida...` cobre CPU, armazenamento e página | Falta a leitura de Build: API 0 e recursos UNAVAILABLE (R2-1, reproduzido) |
+| PE-002.1 | VERIFIED | SnapshotCodecTest, PocoEngineTest (cache), `secondStartUsesCacheAndSnapshotRoundTrips` | API 30: 10/10 no código atual; condicional às APIs 27 e 36 |
+| PE-002.2 | **NOT_VERIFIED** | Versão, recursos e permissões agora ficam desconhecidos; `sem leitura do Build a versao fica desconhecida...` | Sem leitura do Build, o aparelho ainda é declarado NOT_POCO (R3-1, reproduzido) |
 | PE-002.3 | VERIFIED | FactTest, CapabilityRegistryTest, GpuAnalyzerTest | |
 | PE-002.4 | VERIFIED | Busca no código, `inicializacao nunca aciona drivers`, `peripheralsNeverOpen...` | O teste instrumentado só confere estados |
 | PE-003.1 | VERIFIED | SocDetectorTest, RealCatalogTest | |
@@ -35,8 +35,8 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-004.2 | VERIFIED | test_main.cpp, RuntimeExecutorTest | |
 | PE-004.3 | VERIFIED | test_main.cpp (biblioteca igual ao HWCAP), CpuAnalyzerTest | |
 | PE-004.4 | VERIFIED | `reports/native.json`: ABI e modelo de CPU declarados | |
-| PE-005.1 | VERIFIED | PocoEngineTest, EngineDeviceTest | API 36: 10/10 no código atual |
-| PE-005.2 | VERIFIED | `vulkan-mock`: 26 casos com falha por etapa e contagem de vivos (reexecutado); `gpuDiagnosisReleasesResources` | Condicional às APIs 27 e 30. Após travamento, 6 objetos ficam com o driver uma única vez por processo. Erros do EGL conferidos só por leitura |
+| PE-005.1 | VERIFIED | PocoEngineTest, EngineDeviceTest | API 30: 10/10 no código atual; condicional às APIs 27 e 36 |
+| PE-005.2 | VERIFIED | `vulkan-mock`: 26 casos com falha por etapa e contagem de vivos; `gpuDiagnosisReleasesResources` | API 30: 10/10, sem crescimento e com controle vazio. Condicional às APIs 27 e 36. Após travamento, 6 objetos ficam com o driver uma única vez por processo. Erros do EGL conferidos só por leitura |
 | PE-005.3 | VERIFIED | GpuAnalyzerTest, `unwritableMarkerIsNotADriverFailure` | AVAILABLE e INITIALIZED existem no enum, sem asserção própria; ambos viram DETECTED |
 | PE-006.1 | VERIFIED | NeuralProfileTest | |
 | PE-006.2 | VERIFIED | NeuralProfileTest, `onlyRealAcceleratorsCountAsNpu` | |
@@ -47,8 +47,8 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-008.1 | VERIFIED | StorageAnalyzerTest | `admit` é contrato para os módulos; as gravações do próprio motor não o chamam |
 | PE-008.2 | VERIFIED | `interruptedWriteKeepsThePreviousProfile`, `failedWriteKeepsThePreviousProfile...`, `markerThatCannotBeWrittenIsNotLeftBehind` | O caso de falha só do `sync` foi conferido por leitura |
 | PE-008.3 | VERIFIED | Manifesto do AAR: só ACCESS_NETWORK_STATE | |
-| PE-009.1 | VERIFIED | Robolectric 27, EngineDeviceTest na API 27 | Condicional à nova execução na API 27 |
-| PE-009.2 | VERIFIED | Robolectric até 36, `reports/emulator/instrumented-api36.txt` (10/10) | API 37 só compilada |
+| PE-009.1 | VERIFIED | Robolectric 27, EngineDeviceTest na API 27 | Condicional à execução na API 27 |
+| PE-009.2 | VERIFIED | Robolectric até 36, EngineDeviceTest na API 36 | Condicional à execução na API 36. API 37 só compilada |
 | PE-009.3 | VERIFIED | `docs/DEVICE_COMPATIBILITY.md:112` (POCO F1, API 27) e catálogo | API inicial do C31 desconhecida |
 | PE-010.2 | VERIFIED | `docs/OEM_LIMITATIONS.md`, HyperOsAdapterTest | |
 | PE-010.3 | VERIFIED | HyperOsAdapterTest | |
@@ -58,15 +58,15 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-012.1 | VERIFIED | `check_elf.py` no AAR, AbiAnalyzerTest | |
 | PE-012.2 | VERIFIED | `check_elf.py`: arm64 alinhado a 16384, arm32 a 4096 | Só alinhamento; não foi carregada em sistema de 16 KB |
 | PE-012.3 | VERIFIED | `reports/elf.txt`: arm64 43208 B, arm32 27724 B; conferido de novo no AAR |  |
-| PE-013.1 | **NOT_VERIFIED** | AdaptiveRules e ResourcePolicyEngine corrigidos; `cada deteccao ocorre uma vez...` | DiagnosticEngine e a ABI do seletor ainda leem o perfil (R2-2) |
+| PE-013.1 | VERIFIED | `politica e configuracao so conhecem o registro`, `diagnostico relata o que esta no registro`, `cada deteccao ocorre uma vez...` | NPU, memória e espaço livre no diagnóstico ainda vêm do perfil, que é a origem do registro |
 | PE-013.2 | VERIFIED | `publicacao e atomica...`, PocoEngineTest | |
-| PE-013.3 | **NOT_VERIFIED** | `snapshot publicado nao pode ser alterado...` cobre só o mapa | As listas `restrictions` continuam alteráveis (R2-3, reproduzido) |
+| PE-013.3 | VERIFIED | `snapshot publicado nao pode ser alterado nem por codigo Java` (mapa e listas) |  |
 | PE-013.4 | VERIFIED | SchemaMigrationsTest, CapabilityRegistryTest | |
 | PE-014.1 | VERIFIED | test_catalog.py: 104 linhas POCO do Google Play cobertas; RealCatalogTest | |
 | PE-014.2 | VERIFIED | test_catalog.py: 59 divergências registradas | |
 | PE-014.3 | VERIFIED | test_catalog.py, RealCatalogTest | |
 | PE-014.4 | VERIFIED | SignedCatalogUpdateTest, `catalogo assinado sobrevive...` | Ver achado 11 |
-| PE-015.1 | VERIFIED | `reports/emulator/sample-api36.json`: 3 processos novos, mediana, P95 e dispersão, rótulo EMULATOR | Variação registrada, mas alta: até 85,5% na mediana e 1768,7% no P95 da CPU_BASIC. Campo `commit` impreciso (R2-6) |
+| PE-015.1 | VERIFIED | `reports/emulator/sample-api36.json`: 3 processos novos, mediana, P95 e dispersão, rótulo EMULATOR | Variação registrada, mas alta: até 85,5% na mediana e 1768,7% no P95 da CPU_BASIC. Condicional à nova execução |
 | PE-015.3 | VERIFIED | `measurementIsLabelledByWhatTheDeviceReallyIs` e regra do core |  |
 | PE-016.1 | VERIFIED | AdaptiveConfigurationTest | |
 | PE-016.2 | VERIFIED | AdaptiveConfigurationTest, FutureDeviceTest | |
@@ -79,11 +79,11 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-018.2 | VERIFIED | RuntimeSelectorTest | |
 | PE-018.3 | VERIFIED | RuntimeExecutorTest | O caso em que a própria CPU básica falha está em PE-019.3 |
 | PE-019.1 | VERIFIED | PocoEngineTest (matriz de falhas), SafeFallbackTest | |
-| PE-019.2 | **NOT_VERIFIED** | Falha passageira e retirada em uso corrigidas e testadas | `initialize()` restaura VERIFIED com o backend desativado (R2-4, reproduzido) |
+| PE-019.2 | **NOT_VERIFIED** | R2-4 corrigido e testado; `reconcile()` confere dentro do lock | A CPU_BASIC é retirada do registro e continua em uso (R3-2, reproduzido) |
 | PE-019.3 | VERIFIED | `rotina basica nunca sai da cadeia mesmo depois de estourar o tempo` |  |
-| PE-020.1 | VERIFIED | Dois testes `monitor...` no AndroidProvidersTest; nenhum polling no código | API 36: 10/10 no código atual |
-| PE-020.3 | VERIFIED | Testes `monitor...`: receptor, rede, térmico, configuração e activity | API 36: 10/10 no código atual |
-| PE-021.1 | VERIFIED | Manifesto, `basicInitializationIsConsistentAndAsksNothing` | API 36: 10/10 no código atual |
+| PE-020.1 | VERIFIED | Dois testes `monitor...` no AndroidProvidersTest; nenhum polling no código | API 30: 10/10 no código atual; condicional às APIs 27 e 36 |
+| PE-020.3 | VERIFIED | Testes `monitor...`: receptor, rede, térmico, configuração e activity | API 30: 10/10 no código atual; condicional às APIs 27 e 36 |
+| PE-021.1 | VERIFIED | Manifesto, `basicInitializationIsConsistentAndAsksNothing` | API 30: 10/10 no código atual; condicional às APIs 27 e 36 |
 | PE-021.2 | VERIFIED | `revokedNetworkPermissionDoesNotBreakTheEngine`, PermissionTest | |
 | PE-021.3 | VERIFIED | `permissionsAreOnlyInspected`, busca no código | |
 | PE-022.1 | VERIFIED | ProviderContractTest, matriz por provedor no PocoEngineTest | ProviderContractTest sozinho só troca o de memória |
@@ -102,7 +102,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PG-003 | VERIFIED | SBOM comparado com os lockfiles: 203 componentes, mais cpu_features | |
 | PG-004 | VERIFIED | 12 componentes de execução, todos Apache-2.0; nenhuma licença desconhecida | |
 | PG-005 | VERIFIED | Consulta de 2026-12-23: 0 em execução, 8 em ferramentas de desenvolvimento | cpu_features é distribuída e fica fora da base Maven consultada |
-| PG-006 | **NOT_VERIFIED** | `reports/reproducible.txt` é do commit ee280bc | Core e engine mudaram depois: a prova não cobre o artefato atual (R2-7) |
+| PG-006 | **NOT_VERIFIED** | `reports/reproducible.txt` é do commit ee280bc | Pendente: repetir no commit final |
 
 ## Achados da rodada 1
 
@@ -188,3 +188,44 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | Marcador deixado por falha de `sync` | Corrigido |
 | Revisão 1, nº 4, 8, 9 e 11 sem teste completo | Agora têm teste (nº 11: o manifesto; a comparação do nome do alias, só por leitura) |
 | `PERFORMANCE_REPORT.md` inexistente | Criado |
+
+## Rodada 3 (commit 3ea4651)
+
+### Como foi conferido
+
+- Executado: `tests/orchestration` e `tests/policy` (OK) e um programa avulso, fora do repositório, com as classes já compiladas do commit atual.
+- Lido: JUnit do core (319 testes, 0 falhas, 0 pulados) e do Robolectric (231, 0, 0), mais novos que as fontes.
+- API 30 neste commit: 10/10, com `FD engine={} controle={}`. As APIs 27 e 36 ainda não tinham resultado; o arquivo da API 36 é de 5820c29, anterior a esta mudança.
+
+### O que continua aberto
+
+- **R3-1, PE-002.2 (reproduzido).** Se a leitura do Build falhar, `DeviceDetector.kt:36` devolve NOT_POCO, `isPoco` fica false e o diagnóstico emite PE-DEV-005 com `BRAND=null MODEL=null`. Um POCO é declarado como não sendo POCO. Eu deveria ter apontado isso na rodada 2. Sobram dois casos menores: `permissions.apiLevel` fica 0, e `cpu.clusters` aparece como BLOCKED mesmo quando a CPU nem foi lida. Correção: criar `MatchKind.UNKNOWN` para marca, modelo e codename vazios, tornar `PermissionMatrix.apiLevel` anulável, publicar `clusters` como UNKNOWN sem leitura, e testar.
+  Comparei o perfil inteiro com cada uma das 11 leituras falhando, uma de cada vez, e não encontrei outros valores falsos.
+- **R3-2, PE-019.2 (reproduzido, introduzido nesta mudança).** `reconcile()` (`PocoEngine.kt:287`) percorre todos os backends, inclusive a CPU_BASIC. Depois de falhas repetidas, o disjuntor dela fica DISABLED. No `initialize()` seguinte, o registro passa a ERROR e surge PE-RUN-002, mas o seletor continua a usá-la e ela responde certo. Só um novo diagnóstico corrige. Correção: excluir CPU_BASIC em `reconcile()` ou não registrar falhas dela no disjuntor, com teste.
+- **PG-006.** Pendente da nova verificação no commit final.
+- **PE-025.1.** Continua dependente dos critérios físicos bloqueados.
+
+### Itens da rodada 2
+
+| Item | Situação |
+|---|---|
+| R2-1, API 0 e recursos ausentes | Corrigido e testado; resta R3-1 |
+| R2-2, registro como fonte | Corrigido e testado |
+| R2-3, listas alteráveis | Corrigido e testado; nenhuma lista do registro aceitou alteração |
+| R2-4, cache restaurava VERIFIED | Corrigido e testado |
+| R2-5, `harmlessExit` | Corrigido e testado: PID no marcador, sem limite de registros; marcador vazio mantém o bloqueio |
+| Corrida em `withdraw()` | Corrigida, por leitura: a conferência ocorre dentro do lock e em toda publicação |
+| R2-6, rastreabilidade | Parcial, ver abaixo |
+| Controle EGL | Agora por tipo de descritor, sempre executado e gravado no `.txt`. Honesto |
+
+### Outros defeitos
+
+- **`-dirty` não distingue código de relatório.** `instrument.sh` trunca o próprio `.txt`, que é versionado, antes de chamar `git describe`. Por isso a execução atual registra `3ea4651-dirty` com o código limpo. Além disso, só `repeat_sample.sh` grava o hash do APK. Correção: calcular a versão antes de abrir a saída, ignorar `reports/` e gravar o hash também em `instrument.sh`.
+- **Snapshot misto passageiro, por leitura.** Se uma `dotI8` com falha ocorrer entre `replaceAll` e `publish`, `reconcile(old)` (`PocoEngine.kt:277`) publica o hardware antigo com as capacidades novas. A publicação seguinte corrige. Não muda parecer.
+
+### Condicionais
+
+- PE-009.1: API 27 com 10/10. PE-009.2: API 36 com 10/10.
+- PE-005.2: 10/10 nas APIs 27 e 36, com controle vazio na 27 (a 30 já cumpriu).
+- PE-002.1, PE-005.1, PE-020.1, PE-020.3 e PE-021.1: já passaram na API 30; falta confirmar que não falham nas APIs 27 e 36.
+- PE-015.1: `sample-api*.json` com três repetições neste commit.

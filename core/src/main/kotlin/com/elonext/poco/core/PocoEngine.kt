@@ -274,7 +274,8 @@ public class PocoEngine(
     public suspend fun dotI8(a: ByteArray, b: ByteArray): Outcome<Execution> {
         val result = executor.dotI8(a, b, context())
         if (result.valueOrNull()?.failures.orEmpty().isNotEmpty()) synchronized(publishLock) {
-            _snapshot.value?.let { old -> reconcile(old).takeIf { it != old }?.let(::emit) }
+            // Com uma detecção em curso o registro já é mais novo que o snapshot; a publicação dela fará o ajuste.
+            _snapshot.value?.takeIf { it.capabilities.revision == registry.current.revision }?.let { old -> reconcile(old).takeIf { it != old }?.let(::emit) }
         }
         return result
     }
@@ -284,7 +285,8 @@ public class PocoEngine(
      * nem depois de reler o perfil salvo. Chamado sempre dentro de [publishLock].
      */
     private fun reconcile(s: EngineSnapshot): EngineSnapshot {
-        val disabled = Backend.entries.filter { b ->
+        // A rotina básica continua em uso mesmo com o disjuntor aberto.
+        val disabled = (Backend.entries - Backend.CPU_BASIC).filter { b ->
             executor.breaker(b).state == CircuitBreaker.State.DISABLED && registry.current.verified(RuntimeCapabilities.id(b, Operation.DOT_I8))
         }
         if (disabled.isEmpty()) return s.copy(capabilities = registry.current)
@@ -340,7 +342,7 @@ public class PocoEngine(
             device = device, hardware = hw,
             android = AndroidAnalyzer.analyze(build, if (cpuReading.arch == CpuArch.UNKNOWN) null else cpuReading.arch == CpuArch.ARM64 || cpuReading.arch == CpuArch.X86_64),
             oem = GenericAndroidFallback().profile(build, BackgroundState()),
-            permissions = PermissionMatrix(build.sdkInt, emptyMap()), state = SystemState(),
+            permissions = PermissionMatrix(api(build), emptyMap()), state = SystemState(),
             configuration = com.elonext.poco.core.policy.AdaptiveDecision.failSafe(EngineError(ErrorCode.CONFIGURATION_INVALID, "não calculada")),
             policy = ResourcePolicy.CONSERVATIVE, capabilities = CapabilitySnapshot(),
         )
@@ -363,12 +365,14 @@ public class PocoEngine(
         assemble(cached.copy(hardware = hw, origin = SnapshotOrigin.CACHE, createdAtMs = clock.wallMs()), build, runtime, log)
     }
 
+    private fun api(build: BuildInfo): Int? = build.sdkInt.takeIf { it > 0 }
+
     private suspend fun assemble(base: EngineSnapshot, build: BuildInfo, runtime: List<Capability>, log: StepLog): EngineSnapshot {
         val background = log.step("background", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "estado desconhecido", { BackgroundState() }) { providers.background.read() }
         val oem = log.step("oem", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "Android genérico", { GenericAndroidFallback().profile(build, background) }) {
             providers.oem.select(build).profile(build, background)
         }
-        val permissions = log.step("permissions", ErrorCode.PERMISSION_DENIED, stepTimeoutMs, "nenhuma permissão", { PermissionMatrix(build.sdkInt, emptyMap()) }) { PermissionMatrix.build(build.sdkInt, providers.permissions) }
+        val permissions = log.step("permissions", ErrorCode.PERMISSION_DENIED, stepTimeoutMs, "nenhuma permissão", { PermissionMatrix(api(build), emptyMap()) }) { PermissionMatrix.build(api(build), providers.permissions) }
         val state = log.step("system-state", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "estado desconhecido", { SystemState() }) { providers.systemState.current() }
         val mapped = CapabilityMapper.map(base.device, base.hardware, base.android, oem, permissions, clock.wallMs())
         val caps = unique((if (base.origin == SnapshotOrigin.CACHE) keepCheckTime(mapped, base.capabilities) else mapped) + runtime, log)

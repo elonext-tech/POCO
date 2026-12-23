@@ -98,6 +98,7 @@ public object DiagnosticEngine {
             MatchKind.CODENAME_ONLY -> add(ErrorCode.DEVICE_UNREGISTERED, "codename ${d.codename.value} conhecido, código ${d.modelCode.value} não cadastrado")
             MatchKind.AMBIGUOUS -> add(ErrorCode.DEVICE_AMBIGUOUS, "candidatos: ${d.candidates.joinToString()}")
             MatchKind.NOT_POCO, MatchKind.SIBLING_OF_POCO -> add(ErrorCode.DEVICE_NOT_POCO, "BRAND=${d.brand.value} MODEL=${d.modelCode.value}")
+            MatchKind.NOT_READ -> add(ErrorCode.DATA_INCOMPLETE, "identidade do aparelho")
             MatchKind.EXACT -> Unit
         }
         if (RomSignal.IDENTITY_CONTRADICTION in d.romSignals) {

@@ -90,7 +90,7 @@ public object PocoEngineFactory {
         return MeasurementContext(
             environment = if (emulator) MeasurementEnvironment.EMULATOR else MeasurementEnvironment.PHYSICAL_DEVICE,
             deviceModel = Build.MODEL.orEmpty(), systemBuild = Build.VERSION.INCREMENTAL.orEmpty(),
-            engineVersion = com.elonext.poco.core.EngineInfo.VERSION, isPoco = snapshot.device.isPoco, conditions = conditions,
+            engineVersion = com.elonext.poco.core.EngineInfo.VERSION, isPoco = snapshot.device.isPoco == true, conditions = conditions,
         )
     }
 

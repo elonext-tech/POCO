@@ -53,19 +53,19 @@ public interface PermissionProvider : EngineProvider {
 }
 
 @Serializable
-public data class PermissionMatrix(val apiLevel: Int, val entries: Map<EnginePermission, PermissionStatus>) {
+public data class PermissionMatrix(val apiLevel: Int?, val entries: Map<EnginePermission, PermissionStatus>) {
     /** Uma capacidade só está liberada quando a permissão aplicável a esta versão foi concedida. */
     public fun allows(capability: String): Boolean {
-        val applicable = entries.filterKeys { it.capability == capability && it.appliesTo(apiLevel) }
+        val applicable = entries.filterKeys { it.capability == capability && apiLevel != null && it.appliesTo(apiLevel) }
         return applicable.isNotEmpty() && applicable.values.all { it == PermissionStatus.GRANTED }
     }
 
     public companion object {
-        public fun build(apiLevel: Int, provider: PermissionProvider): PermissionMatrix = PermissionMatrix(
+        public fun build(apiLevel: Int?, provider: PermissionProvider): PermissionMatrix = PermissionMatrix(
             apiLevel,
             EnginePermission.entries.associateWith {
                 when {
-                    apiLevel <= 0 -> PermissionStatus.UNKNOWN
+                    apiLevel == null -> PermissionStatus.UNKNOWN
                     it.appliesTo(apiLevel) -> provider.status(it)
                     else -> PermissionStatus.NOT_APPLICABLE
                 }

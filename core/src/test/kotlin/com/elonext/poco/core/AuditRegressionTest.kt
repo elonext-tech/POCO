@@ -29,7 +29,7 @@ class AuditRegressionTest {
     // PE-002.2
     @Test fun `leitura que falha fica desconhecida e nunca vira valor`() = runBlocking {
         val s = Rig().apply { cpuRead = { error("sim") }; storage = { error("sim") } }.engine().initialize()
-        assertEquals(FactState.UNKNOWN, s.android.process64Bit.state); assertEquals(FactState.UNKNOWN, s.hardware.storage.scopedStorage.state)
+        assertEquals(FactState.UNKNOWN, s.hardware.cpu.clusters.state); assertEquals(FactState.UNKNOWN, s.android.process64Bit.state); assertEquals(FactState.UNKNOWN, s.hardware.storage.scopedStorage.state)
         val t = Rig().apply { cpuRead = { cpu().copy(pageSize = -1) } }.engine().initialize()
         assertEquals(FactState.UNKNOWN, t.hardware.abi.pageSize.state)
         assertEquals(true, t.android.process64Bit.value); assertEquals(false, AndroidAnalyzer.analyze(Builds.f5, false).process64Bit.value)
@@ -38,6 +38,7 @@ class AuditRegressionTest {
     @Test fun `sem leitura do Build a versao fica desconhecida e nada e dado como ausente`() = runBlocking {
         val e = Rig().apply { build = { error("sim") } }.engine(); val s = e.initialize()
         assertNull(s.android.apiLevel); assertNull(s.android.supported); assertNull(s.android.preview)
+        assertEquals(MatchKind.NOT_READ, s.device.match); assertNull(s.device.isPoco); assertNull(s.permissions.apiLevel)
         assertTrue(s.capabilities.items.keys.none { it.startsWith("android.") })
         assertEquals(setOf(FactState.UNKNOWN), s.capabilities.items.values.filter { it.id.startsWith("permission.") }.map { it.state }.toSet())
         val codes = DiagnosticEngine.report(s).findings.map { it.code }
@@ -108,6 +109,15 @@ class AuditRegressionTest {
         // O perfil salvo ainda diz VERIFIED; reabrir na mesma sessão não pode ressuscitar o backend no registro.
         val again = e.initialize(); assertEquals(SnapshotOrigin.CACHE, again.origin); assertEquals(FactState.ERROR, again.capabilities.state(gpuId)); assertEquals(again.capabilities, e.capabilities.value)
         broken.set(false); assertEquals(FactState.VERIFIED, e.diagnose(true).ok().capabilities.state(gpuId)); assertTrue(Backend.GPU in e.select(Operation.DOT_I8).order)
+    }
+
+    @Test fun `rotina basica com falhas em uso continua comprovada e selecionavel`() = runBlocking {
+        val broken = AtomicBoolean(false); val clock = VirtualClock(); val basicId = RuntimeCapabilities.id(Backend.CPU_BASIC, Operation.DOT_I8)
+        val basic = FakeRuntime(Backend.CPU_BASIC) { x, y -> if (broken.get()) error("sim") else BasicCpuRuntime.dotI8(x, y) }
+        val e = Rig().apply { runtimes = listOf(basic) }.engine(clock); e.diagnose(true).ok()
+        broken.set(true); repeat(12) { assertTrue(e.dotI8(a, a) is Outcome.Failed); clock.advanceMs(60_000) }; broken.set(false)
+        val s = e.initialize(); assertEquals(FactState.VERIFIED, s.capabilities.state(basicId)); assertEquals(listOf(Backend.CPU_BASIC), e.select(Operation.DOT_I8).order)
+        assertTrue(e.dotI8(a, a) is Outcome.Ok); assertTrue(e.snapshot.value!!.degradations.none { it.error.code == ErrorCode.BACKEND_DISABLED })
     }
 
     @Test fun `backend pulado pelo disjuntor aparece na trilha com codigo proprio`() = runBlocking {

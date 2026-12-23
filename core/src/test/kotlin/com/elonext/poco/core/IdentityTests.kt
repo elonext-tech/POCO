@@ -63,7 +63,7 @@ class DeviceDetectorTest {
         )) {
             val p = detector.detect(b)
             assertEquals(MatchKind.SIBLING_OF_POCO, p.match)
-            assertFalse(p.isPoco); assertNoName(p)
+            assertEquals(false, p.isPoco); assertNoName(p)
             assertTrue("POCO F5" in p.candidates)
         }
     }
@@ -89,7 +89,7 @@ class DeviceDetectorTest {
 
     @Test fun `aparelho de outra marca nao e POCO`() {
         val p = detector.detect(BuildInfo(brand = "samsung", manufacturer = "samsung", model = "SM-S911B", device = "dm1q", sdkInt = 34))
-        assertEquals(MatchKind.NOT_POCO, p.match); assertFalse(p.isPoco); assertNoName(p)
+        assertEquals(MatchKind.NOT_POCO, p.match); assertEquals(false, p.isPoco); assertNoName(p)
     }
 
     @Test fun `sinais de ROM alternativa sao observados um a um`() {
@@ -121,7 +121,7 @@ class DeviceDetectorTest {
 
     @Test fun `BuildInfo vazio fica totalmente desconhecido`() {
         val p = detector.detect(BuildInfo())
-        assertEquals(MatchKind.NOT_POCO, p.match)
+        assertEquals(MatchKind.NOT_READ, p.match); assertNull(p.isPoco)
         listOf(p.brand, p.manufacturer, p.modelCode, p.codename, p.commercialName, p.region).forEach { assertEquals(FactState.UNKNOWN, it.state) }
     }
 

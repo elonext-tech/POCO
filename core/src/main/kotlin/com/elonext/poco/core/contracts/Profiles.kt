@@ -67,6 +67,9 @@ public enum class MatchKind {
     /** Aparelho Redmi/Xiaomi que compartilha a plataforma de um POCO. */
     SIBLING_OF_POCO,
     NOT_POCO,
+
+    /** Marca, fabricante e modelo não puderam ser lidos: não há como afirmar o que é. */
+    NOT_READ,
 }
 
 @Serializable
@@ -97,8 +100,9 @@ public data class DeviceProfile(
     val romSignals: List<RomSignal> = emptyList(),
     val homologation: Homologation,
 ) {
-    val isPoco: Boolean
-        get() = match != MatchKind.NOT_POCO && match != MatchKind.SIBLING_OF_POCO
+    /** null quando a identidade não foi lida. */
+    val isPoco: Boolean?
+        get() = if (match == MatchKind.NOT_READ) null else match != MatchKind.NOT_POCO && match != MatchKind.SIBLING_OF_POCO
 
     init {
         require(match == MatchKind.EXACT || homologation == Homologation.NOT_HOMOLOGATED) {

@@ -49,7 +49,7 @@ public object CpuAnalyzer {
             coresConfigured = Fact.ofNullable(reading.coresConfigured?.takeIf { it > 0 }, "sysconf"),
             coresOnline = Fact.ofNullable(reading.coresOnline?.takeIf { it > 0 }, "sysconf"),
             pageSize = Fact.ofNullable(reading.pageSize?.takeIf { it > 0 }, "sysconf"),
-            clusters = clusters(reading.maxFrequenciesKhz),
+            clusters = if (reading.arch == CpuArch.UNKNOWN) Fact.unknown() else clusters(reading.maxFrequenciesKhz),
             features = features,
             activeKernel = kernels?.active?.takeUnless { active -> kernels.mismatched.any { slug(it.name) == slug(active) } } ?: BASIC_KERNEL,
             contradictions = contradictions,

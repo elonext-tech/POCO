@@ -33,6 +33,7 @@ public class DeviceDetector(private val catalog: PocoCatalog) {
                 ?.let { fromCatalog(build, it, MatchKind.CODENAME_ONLY, signals) }
                 ?: ambiguous(build, sameCodename, signals)
             declaresPoco -> unregistered(build, signals)
+            listOf(build.brand, build.manufacturer, build.model).all { it.isBlank() } -> base(build, MatchKind.NOT_READ, signals)
             else -> base(build, MatchKind.NOT_POCO, signals)
         }
     }

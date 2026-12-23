@@ -264,7 +264,7 @@ class RealCatalogTest {
             if (names.size == 1) { assertEquals(codename, MatchKind.CODENAME_ONLY, p.match); assertEquals(names.single(), p.commercialName.value) }
             else { assertEquals(codename, MatchKind.AMBIGUOUS, p.match); assertNull(p.commercialName.value); assertEquals(names.toSet(), p.candidates.toSet()) }
             assertEquals(Homologation.NOT_HOMOLOGATED, p.homologation)
-            assertFalse(codename, detect("Redmi", "SIMULADO-000", codename).isPoco)
+            assertEquals(codename, false, detect("Redmi", "SIMULADO-000", codename).isPoco)
         }
     }
 
@@ -275,7 +275,7 @@ class RealCatalogTest {
         assertTrue("catálogo sem irmãos", siblings.isNotEmpty())
         for (s in siblings) {
             val p = detect(s.text("brand"), s.text("model"), s.text("codename"))
-            assertEquals(s.text("model"), MatchKind.SIBLING_OF_POCO, p.match); assertNull(p.commercialName.value); assertFalse(p.isPoco)
+            assertEquals(s.text("model"), MatchKind.SIBLING_OF_POCO, p.match); assertNull(p.commercialName.value); assertEquals(false, p.isPoco)
         }
     }
 
@@ -297,7 +297,7 @@ class RealCatalogTest {
         assertTrue(poco.size >= 20 && others.size >= 20)
         val wrong = poco.mapNotNull { (brand, name, codename, model) -> val p = detect(brand, model, codename)
             "$model/$codename: esperado $name, obtido ${p.match} ${p.commercialName.value}".takeUnless { _ -> p.match == MatchKind.EXACT && p.commercialName.value.equals(name, ignoreCase = true) } } +
-            others.mapNotNull { (brand, name, codename, model) -> val p = detect(brand, model, codename); "$model/$codename ($name) virou POCO: ${p.commercialName.value}".takeIf { p.isPoco || p.commercialName.value != null } }
+            others.mapNotNull { (brand, name, codename, model) -> val p = detect(brand, model, codename); "$model/$codename ($name) virou POCO: ${p.commercialName.value}".takeIf { p.isPoco == true || p.commercialName.value != null } }
         assertEquals(emptyList<String>(), wrong)
     }
 
