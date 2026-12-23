@@ -1,0 +1,183 @@
+{
+ "commit": "34153cf5d6f030baed273b69660101028a4de221",
+ "apkSha256": "d7a9d36587449508a1d8dad2a32dfe7a448704fd07ee54239033843d9a3bc42e",
+ "sdk": 36,
+ "rehearsal": true,
+ "plugged": true,
+ "device": null,
+ "skin": "",
+ "exit": 0,
+ "benchmark": {
+  "environment": "EMULATOR",
+  "sdk": 36,
+  "monitor": {
+   "limits": {
+    "samples": 200,
+    "medianNs": 260584,
+    "p95Ns": 6426226
+   },
+   "refresh": {
+    "samples": 200,
+    "medianNs": 60197516,
+    "p95Ns": 131607030
+   }
+  },
+  "sustained": {
+   "environment": "EMULATOR",
+   "durationMs": 45427,
+   "completed": 1,
+   "refused": 127,
+   "interrupted": 0,
+   "maxSimultaneous": 1,
+   "latency": {
+    "samples": 1,
+    "medianNs": 9039111250,
+    "p95Ns": 9039111250
+   },
+   "firstQuarterNs": 9039111250,
+   "lastQuarterNs": 9039111250,
+   "peakMemoryKb": 33464,
+   "levelsSeen": [
+    "ELEVATED",
+    "CRITICAL"
+   ],
+   "energyMwh": null,
+   "batteryCelsiusBefore": null,
+   "batteryCelsiusAfter": null,
+   "headroomPeak": null
+  },
+  "recoveryMs": null
+ },
+ "diagnostics": {
+  "level": "CRITICAL",
+  "reasons": [
+   "ANDROID_STATUS",
+   "HEADROOM",
+   "HEADROOM_FORECAST"
+  ],
+  "issues": [],
+  "backend": null,
+  "limits": {
+   "risk": "CRITICAL",
+   "memoryPercent": 25,
+   "maxConcurrency": 1,
+   "maxHeavy": 0,
+   "maxThreads": 1,
+   "timeoutPercent": 40,
+   "gpuAllowed": false,
+   "npuAllowed": false,
+   "priorities": [
+    "CRITICAL"
+   ],
+   "maxBatch": 1,
+   "contextPercent": 25,
+   "generationPercent": 25,
+   "pauseMs": 500
+  },
+  "deferred": 0,
+  "recovery": {
+   "stage": 0,
+   "stages": 0,
+   "percent": 100,
+   "remainingMs": 0
+  },
+  "trend": {
+   "headroomPerMinute": null,
+   "batteryCelsiusPerMinute": null,
+   "secondsToSevere": null,
+   "rising": false
+  },
+  "headroom": 0.90333337,
+  "headroomForecast": 0.90333337,
+  "batteryCelsius": 25.0,
+  "capabilities": {
+   "sdk": 36,
+   "status": "SUPPORTED",
+   "headroom": "SUPPORTED",
+   "headroomThresholds": "SUPPORTED",
+   "batteryTemperature": "SUPPORTED",
+   "performanceHints": "UNPROVEN",
+   "limitations": [
+    "Dicas de desempenho: ainda sem resposta válida"
+   ]
+  },
+  "history": [
+   {
+    "atMs": 1798053146695,
+    "from": "UNKNOWN",
+    "to": "NORMAL",
+    "reasons": [
+     "ANDROID_STATUS"
+    ]
+   },
+   {
+    "atMs": 1798053170835,
+    "from": "NORMAL",
+    "to": "ELEVATED",
+    "reasons": [
+     "ANDROID_STATUS"
+    ]
+   },
+   {
+    "atMs": 1798053178322,
+    "from": "ELEVATED",
+    "to": "CRITICAL",
+    "reasons": [
+     "ANDROID_STATUS"
+    ]
+   }
+  ]
+ },
+ "system": [
+  {
+   "atS": 2330.7,
+   "status": 0,
+   "batteryCelsius": 25.0
+  },
+  {
+   "atS": 2345.1,
+   "status": 0,
+   "batteryCelsius": 25.0
+  },
+  {
+   "atS": 2360.7,
+   "status": 0,
+   "batteryCelsius": 25.0
+  },
+  {
+   "atS": 2374.3,
+   "status": 0,
+   "batteryCelsius": 25.0
+  },
+  {
+   "atS": 2388.1,
+   "status": 3,
+   "batteryCelsius": 25.0
+  },
+  {
+   "atS": 2399.7,
+   "status": 4,
+   "batteryCelsius": 25.0
+  },
+  {
+   "atS": 2411.1,
+   "status": 0,
+   "batteryCelsius": 25.0
+  },
+  {
+   "atS": 2422.7,
+   "status": 0,
+   "batteryCelsius": 25.0
+  }
+ ],
+ "criteria": {
+  "TC-02.4": "NAO_MEDIDO: ensaio em emulador",
+  "TC-04.4": "NAO_MEDIDO: ensaio em emulador",
+  "TC-05.4": "NAO_MEDIDO: ensaio em emulador",
+  "TC-09.4": "NAO_MEDIDO: ensaio em emulador",
+  "TC-13.4": "NAO_MEDIDO: ensaio em emulador",
+  "TC-20.4": "NAO_MEDIDO: ensaio em emulador",
+  "TC-22.4": "NAO_MEDIDO: ensaio em emulador",
+  "TC-24.4": "NAO_MEDIDO: ensaio em emulador"
+ }
+}

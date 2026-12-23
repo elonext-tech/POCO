@@ -43,12 +43,12 @@ class ThermalHomologationTest {
             val report = controller.begin(ThermalActivity.HEAVY).use {
                 benchmark.run(seconds * 1_000, workers = 2, recoveryLimitMs = if (seconds > 60) 600_000 else 1_000) { load(values) }
             }
-            assertEquals(environment, report.environment)
-            assertTrue("nenhum bloco terminou", report.sustained.completed > 0)
-            if (virtual) assertNull(report.sustained.energyMwh)
             // Em linhas curtas: o logcat corta mensagens longas.
             Json.encodeToString(ThermalBenchmarkReport.serializer(), report).chunked(3_000).forEachIndexed { i, part -> Log.i(TAG, "BENCH $i $part") }
             controller.diagnostics.export().replace("\n", "").chunked(3_000).forEachIndexed { i, part -> Log.i(TAG, "DIAG $i $part") }
+            assertEquals(environment, report.environment)
+            assertTrue("nenhum bloco terminou", report.sustained.completed > 0)
+            if (virtual) assertNull(report.sustained.energyMwh)
         }
     }
 
