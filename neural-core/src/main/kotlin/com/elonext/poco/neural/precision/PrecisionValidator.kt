@@ -5,6 +5,7 @@ import com.elonext.poco.neural.contracts.LoadedModel
 import com.elonext.poco.neural.contracts.Tensor
 import com.elonext.poco.neural.contracts.TensorSpec
 import com.elonext.poco.neural.tensor.toFloats
+import com.elonext.poco.neural.tensor.view
 import kotlinx.serialization.Serializable
 import java.nio.ByteBuffer
 import kotlin.math.abs
@@ -40,7 +41,7 @@ public object PrecisionValidator {
         var agreed = 0
         var finite = true
         for (case in cases) {
-            inputs.zip(case.inputs) { tensor, bytes -> tensor.data.duplicate().put(bytes.duplicate()) }
+            inputs.zip(case.inputs) { tensor, bytes -> tensor.view().put(bytes.duplicate()) }
             // Um backend que não escreve a saída não pode aproveitar o resultado do caso anterior.
             outputs.forEach { t -> for (i in 0 until t.spec.bytes) t.data.put(i, 0) }
             session.run(inputs, outputs)

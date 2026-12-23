@@ -6,6 +6,8 @@ import com.elonext.poco.neural.contracts.NeuralException
 import com.elonext.poco.neural.contracts.QuantizationParams
 import com.elonext.poco.neural.contracts.Tensor
 import com.elonext.poco.neural.contracts.TensorSpec
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import kotlin.math.abs
 import kotlin.math.floor
 
@@ -15,7 +17,7 @@ private const val HALF_MAX = 65504f
 public fun Tensor.toFloats(): FloatArray {
     val target = FloatArray(spec.elements)
     when (spec.type) {
-        ElementType.FLOAT32 -> data.asFloatBuffer().get(target)
+        ElementType.FLOAT32 -> view().asFloatBuffer().get(target)
         ElementType.FLOAT16 -> for (i in target.indices) target[i] = halfToFloat(data.getShort(2 * i))
         else -> {
             val channels = Channels(spec)
@@ -36,7 +38,7 @@ public fun Tensor.writeFloats(values: FloatArray) {
     if (values.size != spec.elements) invalid("${spec.name}: ${values.size} valores, esperados ${spec.elements}")
     if (data.isReadOnly) invalid("${spec.name}: tensor somente leitura")
     when (spec.type) {
-        ElementType.FLOAT32 -> data.asFloatBuffer().put(values)
+        ElementType.FLOAT32 -> view().asFloatBuffer().put(values)
         ElementType.FLOAT16 -> for (i in values.indices) {
             val v = values[i]
             data.putShort(2 * i, floatToHalf(if (v.isInfinite()) v else v.coerceIn(-HALF_MAX, HALF_MAX)))
@@ -57,6 +59,9 @@ public fun Tensor.writeFloats(values: FloatArray) {
 }
 
 private fun invalid(detail: String): Nothing = throw NeuralException(NeuralErrorCode.INPUT_INVALID, detail)
+
+/** O buffer inteiro, sem depender da posição do original nem alterá-la. */
+internal fun Tensor.view(): ByteBuffer = data.duplicate().order(ByteOrder.LITTLE_ENDIAN).apply { clear() }
 
 /** Escala e ponto zero de cada elemento; o canal é a coordenada no eixo declarado. */
 private class Channels(spec: TensorSpec) {

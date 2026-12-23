@@ -54,7 +54,7 @@ private fun rowSums(weights: ByteArray, depth: Int, units: Int) = IntArray(units
 internal class Int8Linear(
     override val source: ByteArray, private val weights: ByteArray, bias: IntArray, private val out: ByteArray, depth: Int,
     private val inputZero: Int, private val outputZero: Int, private val multipliers: Array<Multiplier>,
-    private val low: Int, private val high: Int, private val kernel: DotKernel, private val cancel: CancelCheck,
+    private val low: Int, private val high: Int, private val roundOnce: Boolean, private val kernel: DotKernel, private val cancel: CancelCheck,
 ) : Linear(depth, bias.size) {
     private val offsets = rowSums(weights, depth, units).also { for (u in it.indices) it[u] = bias[u] - inputZero * it[u] }
 
@@ -66,12 +66,17 @@ internal class Int8Linear(
         for (u in 0 until units) {
             cancel.check()
             val sum = kernel.dot(weights, u * depth, x, offset, depth) + offsets[u]
-            out[target + u] = (multipliers[u].apply(sum) + outputZero).coerceIn(low, high).toByte()
+            val scaled = if (roundOnce) multipliers[u].applyOnce(sum) else multipliers[u].apply(sum)
+            out[target + u] = (scaled + outputZero).coerceIn(low, high).toByte()
         }
     }
 }
 
-/** Pesos inteiros com ativações float: cada lote da entrada é quantizado para 8 bits assimétricos, como no runtime oficial. */
+/**
+ * Pesos inteiros com ativações float: cada lote da entrada é quantizado para 8 bits assimétricos durante a execução, como faz o
+ * XNNPACK. Ele ignora a opção asymmetric_quantize_inputs das camadas densas, que os outros núcleos oficiais respeitam; seguir o
+ * XNNPACK mantém o mesmo resultado quando a execução volta para este motor.
+ */
 internal class HybridLinear(
     private val input: FloatArray, private val weights: ByteArray, private val scales: FloatArray, private val bias: FloatArray,
     private val out: FloatArray, depth: Int, batchSize: Int, private val bounds: Bounds, private val kernel: DotKernel, private val cancel: CancelCheck,
@@ -123,4 +128,36 @@ internal class HybridLinear(
             out[target + u] = (sum * (scale * scales[u]) + bias[u]).coerceIn(bounds.low, bounds.high)
         }
     }
+}
+
+/** Função de um valor real, sem criar objetos por elemento. */
+internal fun interface Unary {
+    fun of(x: Double): Double
+}
+
+/** Acumula, canal a canal, uma posição da convolução em profundidade. */
+internal interface Channels {
+    fun begin()
+    fun add(from: Int, weight: Int)
+    fun end(at: Int)
+}
+
+internal class FloatChannels(
+    private val x: FloatArray, private val weights: FloatArray, private val bias: FloatArray, private val out: FloatArray,
+    private val multiplier: Int, private val bounds: Bounds,
+) : Channels {
+    private val sums = FloatArray(bias.size)
+    override fun begin(): Unit = sums.fill(0f)
+    override fun add(from: Int, weight: Int) { for (o in sums.indices) sums[o] += x[from + o / multiplier] * weights[weight + o] }
+    override fun end(at: Int) { for (o in sums.indices) out[at + o] = (sums[o] + bias[o]).coerceIn(bounds.low, bounds.high) }
+}
+
+internal class Int8Channels(
+    private val x: ByteArray, private val weights: ByteArray, private val bias: IntArray, private val out: ByteArray, private val multiplier: Int,
+    private val inputZero: Int, private val outputZero: Int, private val multipliers: Array<Multiplier>, private val low: Int, private val high: Int,
+) : Channels {
+    private val sums = IntArray(bias.size)
+    override fun begin() { bias.copyInto(sums) }
+    override fun add(from: Int, weight: Int) { for (o in sums.indices) sums[o] += (x[from + o / multiplier] - inputZero) * weights[weight + o] }
+    override fun end(at: Int) { for (o in sums.indices) out[at + o] = (multipliers[o].apply(sums[o]) + outputZero).coerceIn(low, high).toByte() }
 }
