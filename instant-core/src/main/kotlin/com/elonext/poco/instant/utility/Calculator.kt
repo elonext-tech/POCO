@@ -23,8 +23,8 @@ public object Calculator {
 
     /** Método de Newton em inteiros: `BigDecimal.sqrt` só existe a partir do Android 13. */
     private fun root(value: BigDecimal): BigDecimal {
+        if (value.signum() == 0) return BigDecimal.ZERO
         val n = value.movePointRight(2 * ROOT_DIGITS).toBigInteger()
-        if (n.signum() == 0) return BigDecimal.ZERO
         var x = BigInteger.ONE.shiftLeft((n.bitLength() + 1) / 2)
         while (true) {
             val next = (x + n / x).shiftRight(1)
@@ -137,10 +137,12 @@ public object Calculator {
 
         private fun peek(token: String) = tokens.getOrNull(at) == token
         private fun take(token: String) = peek(token).also { if (it) at++ }
-        private fun check(value: BigDecimal) = value.also {
+        private fun check(value: BigDecimal): BigDecimal = value.also {
+            // O zero também acumula casas: 0,0^100 tem cem.
+            if (it.signum() == 0) return BigDecimal.ZERO
             if (it.abs() > LIMIT) throw CalculationException("Esse resultado é grande demais.")
             // Sem este piso, potências de números minúsculos criariam milhões de casas decimais.
-            if (it.signum() != 0 && it.scale().toLong() - it.precision() > MAX_ZEROS) throw CalculationException("Esse resultado é pequeno demais.")
+            if (it.scale().toLong() - it.precision() > MAX_ZEROS) throw CalculationException("Esse resultado é pequeno demais.")
         }
         private fun <T> nested(block: () -> T): T {
             if (++depth > MAX_DEPTH) throw CalculationException("Essa conta é complicada demais.")

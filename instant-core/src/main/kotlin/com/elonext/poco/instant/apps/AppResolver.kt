@@ -55,6 +55,9 @@ public class AppResolver(
         return choose(scored.filter { top - it.second < TIE }.map { it.first.app }, MatchKind.FUZZY)
     }
 
+    /** Verdadeiro se algum aplicativo instalado tem exatamente esse nome. */
+    public suspend fun hasLabel(name: String, raw: String): Boolean = setOf(plain(raw), plain(name)).let { spoken -> entries().any { it.label in spoken } }
+
     /** Outra variante de [app]: a do mesmo verbete ou a da mesma família de pacote com o rótulo estendido. */
     public suspend fun other(app: InstalledApp): AppResolution {
         val label = plain(app.label)

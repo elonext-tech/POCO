@@ -5,6 +5,7 @@ import com.elonext.poco.instant.contracts.CommandDefinition
 import com.elonext.poco.instant.contracts.CommandPack
 import com.elonext.poco.instant.contracts.ExecutorKind
 import com.elonext.poco.instant.contracts.InputSource
+import com.elonext.poco.instant.contracts.InstalledApp
 import com.elonext.poco.instant.contracts.InstantRequest
 import com.elonext.poco.instant.contracts.Parameter
 import com.elonext.poco.instant.contracts.ParameterSpec
@@ -75,6 +76,53 @@ class AuditTest {
             assertThrows(hostile, CalculationException::class.java) { Calculator.evaluate(hostile) }
         }
         runBlocking { assertEquals(InstantState.FAILED, Bench().say("calcula (((0,1^100)^100)^100)^100").state) }
+    }
+
+    @Test(timeout = 5_000)
+    fun `N1 zero com muitas casas nao prende o processador`() {
+        for (hostile in listOf("raiz de ((((0,0^100)^100)^100)^100)", "((((0,0^100)^100)^100)^100)^100", "raiz de (0,0*0,0)", "0,0^100+1-1")) {
+            assertEquals(hostile, "0", Calculator.format(Calculator.evaluate(hostile)))
+        }
+    }
+
+    @Test
+    fun `N2 negacao com pontuacao ou no meio tambem barra o sim`() = runBlocking {
+        val b = Bench()
+        b.say(message)
+        for (doubt in listOf("não, pode não", "nem pensar", "num pode", "cancela", "pode não", "ah não")) {
+            assertEquals(doubt, InstantState.NEEDS_CONFIRMATION, b.speech("pode", doubt, confidence = 0.9f).state)
+            b.clock.advance(2_000)
+        }
+        assertTrue(b.executor.done.isEmpty())
+    }
+
+    @Test
+    fun `N3 negacao nas hipoteses barra a escolha entre aplicativos`() = runBlocking {
+        val b = Bench(FakeApps(FREE_FIRE, InstalledApp("com.dts.freefiremax", "Free Fire MAX")))
+        val asked = b.say("abre ff")
+        assertEquals(2, asked.options.size)
+        b.speech(asked.options[1].lowercase(), "não abre o ${asked.options[1].lowercase()}")
+        assertTrue(b.executor.done.isEmpty())
+        b.clock.advance(2_000)
+        assertEquals(InstantState.DISPATCHED, b.speech(asked.options[1].lowercase()).state)
+    }
+
+    @Test
+    fun `N6 confirmar por codigo completa a mensagem entendida com duvida`() = runBlocking {
+        val b = Bench()
+        val doubt = b.speech(message, confidence = 0.5f)
+        assertEquals(InstantState.NEEDS_CLARIFICATION, doubt.state)
+        val ask = b.engine.confirm(doubt.confirmation!!)
+        assertEquals(InstantState.NEEDS_CONFIRMATION, ask.state)
+        assertTrue(b.executor.done.isEmpty())
+        assertEquals(InstantState.DISPATCHED, b.engine.confirm(ask.confirmation!!).state)
+    }
+
+    @Test
+    fun `N8 hipoteses demais nao executam`() = runBlocking {
+        val b = Bench()
+        b.speech("liga a lanterna", *Array(21) { "liga a lanterna" })
+        assertTrue(b.executor.done.isEmpty())
     }
 
     @Test

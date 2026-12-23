@@ -11,7 +11,7 @@ public enum class InputSource { TEXT, SPEECH }
  */
 public class InstantRequest(
     public val text: String,
-    /** Identifica a fala ou o toque de origem: a mesma origem nunca executa duas vezes. */
+    /** Identifica a fala ou o toque de origem: a mesma origem não executa duas vezes entre os últimos 256 pedidos. */
     public val id: String? = null,
     public val source: InputSource = InputSource.TEXT,
     public val alternatives: List<String> = emptyList(),
