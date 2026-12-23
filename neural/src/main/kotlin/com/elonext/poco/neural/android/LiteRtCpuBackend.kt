@@ -1,0 +1,133 @@
+package com.elonext.poco.neural.android
+
+import com.elonext.poco.core.runtime.Backend
+import com.elonext.poco.neural.contracts.Availability
+import com.elonext.poco.neural.contracts.InferenceBackend
+import com.elonext.poco.neural.contracts.InferenceSession
+import com.elonext.poco.neural.contracts.LoadedModel
+import com.elonext.poco.neural.contracts.ModelGraph
+import com.elonext.poco.neural.contracts.NeuralErrorCode
+import com.elonext.poco.neural.contracts.NeuralException
+import com.elonext.poco.neural.contracts.Placement
+import com.elonext.poco.neural.contracts.PlacementEvidence
+import com.elonext.poco.neural.contracts.SessionOptions
+import com.elonext.poco.neural.contracts.Tensor
+import org.tensorflow.lite.Interpreter
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.coroutines.cancellation.CancellationException
+
+/**
+ * CPU pelo Interpreter do LiteRT, com ou sem XNNPACK. Não usa NNAPI nem qualquer acelerador.
+ * [useXnnpack] = false existe para medir antes e depois no mesmo runtime.
+ */
+public class LiteRtCpuBackend internal constructor(
+    private val useXnnpack: Boolean,
+    private val libraries: NativeLibraries,
+    private val observer: DelegateObserver,
+) : InferenceBackend {
+    public constructor(useXnnpack: Boolean = true) : this(useXnnpack, NativeLibraries.App, DelegateLog)
+
+    override val backend: Backend = Backend.CPU_OPTIMIZED
+    override val name: String = if (useXnnpack) "litert-xnnpack" else "litert-builtin"
+
+    override fun availability(): Availability =
+        if (libraries.path(LITERT_RUNTIME) == null) Availability(false, "Runtime LiteRT ausente do pacote para esta ABI")
+        else Availability(true, "Runtime LiteRT presente no pacote", LITERT_VERSION)
+
+    override fun unsupported(graph: ModelGraph): Set<String> = externalOperators(graph)
+
+    override fun open(model: LoadedModel, options: SessionOptions): InferenceSession {
+        availability().let { if (!it.available) throw NeuralException(NeuralErrorCode.BACKEND_UNAVAILABLE, it.reason) }
+        var created: Interpreter? = null
+        val create = {
+            val settings = Interpreter.Options().setNumThreads(options.threads).setUseXNNPACK(useXnnpack).setCancellable(true)
+            created = Interpreter(model.bytes.duplicate().order(ByteOrder.nativeOrder()), settings).apply { allocateTensors() }
+        }
+        try {
+            val log = if (useXnnpack) observer.observe(create) else { create(); emptyList() }
+            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, XnnpackDelegation.parse(log)))
+        } catch (e: LinkageError) {
+            created?.close()
+            throw NeuralException(NeuralErrorCode.BACKEND_FAILED, "Runtime LiteRT não carregou: ${e.message}", e)
+        } catch (e: RuntimeException) {
+            created?.close()
+            throw e
+        }
+    }
+}
+
+/** Operadores personalizados e do TensorFlow completo não existem neste runtime. */
+internal fun externalOperators(graph: ModelGraph): Set<String> =
+    graph.operatorCodes.filterTo(sortedSetOf()) { it.startsWith("CUSTOM") || it.startsWith("Flex") || it == "DELEGATE" }
+
+/** Um Interpreter sem delegado de acelerador só executa na CPU; o que exige prova é o uso do XNNPACK. */
+internal fun cpuPlacement(useXnnpack: Boolean, delegation: XnnpackDelegation?): Placement = when {
+    !useXnnpack -> Placement(
+        Backend.CPU_OPTIMIZED, setOf(Backend.CPU_OPTIMIZED), PlacementEvidence.RUNTIME_REPORT,
+        detail = "Interpreter sem delegado: rotinas próprias do LiteRT na CPU",
+    )
+    delegation == null -> Placement(
+        Backend.CPU_OPTIMIZED, emptySet(), PlacementEvidence.NONE,
+        detail = "O runtime não confirmou a delegação ao XNNPACK",
+    )
+    else -> Placement(
+        Backend.CPU_OPTIMIZED, setOf(Backend.CPU_OPTIMIZED), PlacementEvidence.RUNTIME_REPORT,
+        detail = "XNNPACK recebeu ${delegation.delegated} de ${delegation.total} nós; os demais usam rotinas do LiteRT na CPU",
+    )
+}
+
+private class LiteRtCpuSession(private val interpreter: Interpreter, override val placement: Placement) : InferenceSession {
+    private val gate = Any()
+    private var running = false
+    private var cancelled = false
+    private var closed = false
+
+    override fun run(inputs: List<Tensor>, outputs: List<Tensor>) {
+        synchronized(gate) {
+            check(!closed) { "sessão encerrada" }
+            running = true
+        }
+        var failure: RuntimeException? = null
+        val interrupted = try {
+            interpreter.runForMultipleInputsOutputs(
+                Array<Any>(inputs.size) { inputs[it].data.view() },
+                outputs.indices.associateWith<Int, Any> { outputs[it].data.view() },
+            )
+            finish()
+        } catch (e: RuntimeException) {
+            failure = e
+            finish()
+        }
+        if (interrupted) throw CancellationException("Inferência cancelada").apply { failure?.let(::initCause) }
+        failure?.let { throw it }
+    }
+
+    /** Devolve se houve pedido de cancelamento durante a execução e deixa a sessão pronta para outra. */
+    private fun finish(): Boolean = synchronized(gate) {
+        val requested = cancelled
+        if (requested) interpreter.setCancelled(false)
+        cancelled = false
+        running = false
+        requested
+    }
+
+    /** O runtime confere o pedido entre operadores; uma partição do XNNPACK é um único operador e termina antes. */
+    override fun cancel(): Boolean = synchronized(gate) {
+        if (running && !closed) {
+            cancelled = true
+            interpreter.setCancelled(true)
+        }
+        true
+    }
+
+    override fun close(): Unit = synchronized(gate) {
+        if (!closed) {
+            closed = true
+            interpreter.close()
+        }
+    }
+}
+
+/** Cópia da visão: a posição do buffer de quem chamou nunca muda. */
+internal fun ByteBuffer.view(): ByteBuffer = duplicate().order(ByteOrder.nativeOrder()).apply { clear() }
