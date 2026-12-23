@@ -1,5 +1,5 @@
 Ambiente: EMULADOR (TCG, sem KVM), não é aparelho POCO. avd=a30 api=30 pagina=4096 abi=x86_64 build=Android/sdk_phone_x86_64/generic_x86_64:11/RSR1.210722.013.A2/10067904:userdebug/test-keys data=2026-12-23T10:46:12Z commit=face1e5 ambiente=EMULADOR_TCG apk_sha256=876cba730b62709e25ce7b9d1b986fe68ec1e3a98362e5b8235f6b8c7418e9d9
-APK da amostra: apk_sha256=3ecaaecc5c1899befe50429cedcadd409f806a3ba7d56f2bd2da9cb1485b32f8
+Amostra: commit=16a2227 apk_sha256=90e8c85c3ca6386cf50f477c38268bc7df0d52a6a66de213a1ad9afff11488eb
 
 NeuralDeviceTest: OK (10 tests); pulados: 0
 
@@ -19,5 +19,5 @@ XNNPACK por modelo (abertura em que a prova apareceu, nós delegados, erro):
   GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
 
 neural-sample cpuMinified (R8): APROVADO 6 modelos
-neural-diagnostics.json: NÃO COPIADO. cat neural-diagnostics.json saida=1 bytes=0 erro=cat: /sdcard/Android/data/com.elonext.poco.neural.diagnostic/files/neural-diagnostics.json: Permission denied inicio=
-neural-benchmark.json: NÃO COPIADO. cat neural-benchmark.json saida=1 bytes=0 erro=cat: /sdcard/Android/data/com.elonext.poco.neural.diagnostic/files/neural-benchmark.json: Permission denied inicio=
+neural-diagnostics.json: copiado, JSON válido
+neural-benchmark.json: copiado, JSON válido
