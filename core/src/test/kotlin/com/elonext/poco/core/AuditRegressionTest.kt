@@ -17,6 +17,9 @@ import com.elonext.poco.core.runtime.*
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -109,6 +112,14 @@ class AuditRegressionTest {
         // O perfil salvo ainda diz VERIFIED; reabrir na mesma sessão não pode ressuscitar o backend no registro.
         val again = e.initialize(); assertEquals(SnapshotOrigin.CACHE, again.origin); assertEquals(FactState.ERROR, again.capabilities.state(gpuId)); assertEquals(again.capabilities, e.capabilities.value)
         broken.set(false); assertEquals(FactState.VERIFIED, e.diagnose(true).ok().capabilities.state(gpuId)); assertTrue(Backend.GPU in e.select(Operation.DOT_I8).order)
+    }
+
+    @Test fun `cancelar durante a gravacao nao separa registro e snapshot`() = runBlocking {
+        val saving = java.util.concurrent.CountDownLatch(1); val release = java.util.concurrent.CountDownLatch(1)
+        val slow = object : ProfileStore { override fun load(): String? = null; override fun save(json: String) { saving.countDown(); release.await() }; override fun clear() = Unit }
+        val e = Rig(slow).engine(); val job = launch(Dispatchers.Default) { e.initialize() }
+        saving.await(); job.cancelAndJoin(); release.countDown()
+        assertNotNull(e.snapshot.value); assertEquals(e.capabilities.value, e.snapshot.value!!.capabilities)
     }
 
     @Test fun `rotina basica com falhas em uso continua comprovada e selecionavel`() = runBlocking {

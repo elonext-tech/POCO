@@ -159,8 +159,7 @@ public class PocoEngine(
             val cached = if (forceRefresh || log.degradations.isNotEmpty()) null else loadCached(key, log)
             val result = if (cached != null) refreshVolatile(cached, build, log) else detect(build, key, log)
             // Um detector que falhou agora pode funcionar na próxima abertura: perfil incompleto não é salvo.
-            if (cached == null) save(result)
-            publish(result)
+            publishAndSave(result, persist = cached == null)
         }
     }
 
@@ -210,8 +209,7 @@ public class PocoEngine(
                 )
                 val runtime = verifyRuntimes(log)
                 val result = assemble(base.copy(hardware = hw, diagnosed = true), build, runtime, log)
-                save(result)
-                Outcome.Ok(publish(result))
+                Outcome.Ok(publishAndSave(result, persist = true))
             }
         }
     }
@@ -422,6 +420,13 @@ public class PocoEngine(
     private fun publish(s: EngineSnapshot): EngineSnapshot = synchronized(publishLock) {
         // Reconfigura sempre: a preferência do usuário também pode ter mudado durante a detecção.
         emit(reconfigure(reconcile(s), pendingState ?: s.state))
+    }
+
+    /** Publica antes de gravar: cancelar durante a gravação não pode separar registro e snapshot. Devolve o que está publicado ao terminar. */
+    private suspend fun publishAndSave(s: EngineSnapshot, persist: Boolean): EngineSnapshot {
+        val published = publish(s)
+        if (persist) save(s)
+        return _snapshot.value ?: published
     }
 
     private fun emit(s: EngineSnapshot): EngineSnapshot {
