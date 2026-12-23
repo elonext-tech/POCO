@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 2, 2026-12-23T00:48:21Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 9, 2026-12-23T01:25:02Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/beautiful-cannon-i7wcnt` |
-| Commit na geração | `582a617 Initial commit` |
-| Última atividade | 2026-12-23T00:48:21Z |
+| Commit na geração | `ee280bc Corrige os 11 achados da revisão independente` |
+| Última atividade | 2026-12-23T01:25:02Z |
 | Implementação | 0.0% (0/93 obrigatórios) |
 | Homologação | 0.0% (0/93 obrigatórios) |
 
@@ -62,11 +62,19 @@ Nada aprovado ainda.
 
 ## Testes (última execução registrada)
 
-Nenhuma execução registrada.
+- core-unit: 304 ok, 0 falhas, 0 pulados (2026-12-23T01:25:02Z)
+- android-unit: 171 ok, 0 falhas, 0 pulados (2026-12-23T01:25:02Z)
+- catalog: 25 ok, 0 falhas, 0 pulados (2026-12-23T01:25:02Z)
+- orchestration: 40 ok, 0 falhas, 0 pulados (2026-12-23T01:25:02Z)
+- native-arm: 22 ok, 0 falhas, 0 pulados (2026-12-23T01:25:02Z)
+- supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T01:25:02Z)
+- reproducible-build: 2 ok, 0 falhas, 0 pulados (2026-12-23T01:25:02Z)
 
 ## Evidências
 
-Nenhuma registrada.
+- `reports/native.json` (testes native-arm)
+- `reports/reproducible.txt` (testes reproducible-build)
+- `reports/vulnerabilities.json` (testes supply-chain)
 
 ## Reproduzir
 

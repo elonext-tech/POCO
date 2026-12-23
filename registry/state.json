@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 2,
- "eventHash": "252d9e07ec67904c120f239126b65cee4fdb5edfa8260902a065a0993a9df55c",
- "updatedAt": "2026-12-23T00:48:21Z",
+ "seq": 9,
+ "eventHash": "8c59a0157533e9c520486565490f66b8e40ce453a77d726ba67ecbad58ad832f",
+ "updatedAt": "2026-12-23T01:25:02Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -155,10 +155,373 @@
  },
  "requirements": {},
  "tasks": {},
- "suites": {},
- "runs": [],
+ "suites": {
+  "core-unit": {
+   "suite": "core-unit",
+   "command": "./gradlew :core:test",
+   "environment": "host",
+   "passed": 304,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.core.AbiAnalyzerTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.AdaptiveConfigurationTest": {
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.AndroidAnalyzerTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.BoundedBenchmarkTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.CapabilityRegistryTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.CatalogTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.CpuAnalyzerTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.DeviceDetectorTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.DiagnosticEngineTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.FactTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.FutureDeviceTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.GenericFallbackTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.GpuAnalyzerTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.HyperOsAdapterTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.MemoryAnalyzerTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.MiuiAdapterTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.NeuralProfileTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.PermissionTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.PocoEngineTest": {
+     "passed": 33,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.ProviderContractTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RealCatalogModelTest": {
+     "passed": 109,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RealCatalogTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.ResourcePolicyTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RuntimeExecutorTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RuntimeSelectorTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SafeFallbackTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SchemaMigrationsTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SignedCatalogUpdateTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SnapshotCodecTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SocDetectorTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.StorageAnalyzerTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SystemStateTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.ValidationEngineTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  "android-unit": {
+   "suite": "android-unit",
+   "command": "./gradlew :engine:testDebugUnitTest",
+   "environment": "host",
+   "passed": 171,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.engine.AndroidProvidersTest": {
+     "passed": 171,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  "catalog": {
+   "suite": "catalog",
+   "command": "python3 -m unittest discover -s tests/catalog",
+   "environment": "host",
+   "passed": 25,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  "orchestration": {
+   "suite": "orchestration",
+   "command": "python3 -m unittest discover -s tests/orchestration",
+   "environment": "host",
+   "passed": 40,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  "native-arm": {
+   "suite": "native-arm",
+   "command": "bash tools/native/run_native_tests.sh reports/native.json",
+   "environment": "qemu",
+   "passed": 22,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/native.json",
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  "supply-chain": {
+   "suite": "supply-chain",
+   "command": "python3 tools/security/supply_chain.py",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/vulnerabilities.json",
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  "reproducible-build": {
+   "suite": "reproducible-build",
+   "command": "bash scripts/reproducible.sh",
+   "environment": "host",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/reproducible.txt",
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  }
+ },
+ "runs": [
+  {
+   "suite": "core-unit",
+   "command": "./gradlew :core:test",
+   "environment": "host",
+   "passed": 304,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  {
+   "suite": "android-unit",
+   "command": "./gradlew :engine:testDebugUnitTest",
+   "environment": "host",
+   "passed": 171,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  {
+   "suite": "catalog",
+   "command": "python3 -m unittest discover -s tests/catalog",
+   "environment": "host",
+   "passed": 25,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  {
+   "suite": "orchestration",
+   "command": "python3 -m unittest discover -s tests/orchestration",
+   "environment": "host",
+   "passed": 40,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": null,
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  {
+   "suite": "native-arm",
+   "command": "bash tools/native/run_native_tests.sh reports/native.json",
+   "environment": "qemu",
+   "passed": 22,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/native.json",
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  {
+   "suite": "supply-chain",
+   "command": "python3 tools/security/supply_chain.py",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/vulnerabilities.json",
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  },
+  {
+   "suite": "reproducible-build",
+   "command": "bash scripts/reproducible.sh",
+   "environment": "host",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/reproducible.txt",
+   "commit": "ee280bc",
+   "durationSeconds": null,
+   "at": "2026-12-23T01:25:02Z"
+  }
+ ],
  "issues": {},
  "audits": [],
  "note": null,
- "checksum": "6c5476bc209fbb6dd6e8a9e6c58a791c293136dcf0500a1d1c38659bc89e45f1"
+ "checksum": "910bc055725429d16b5b87e5dfe6d5a1bf01824bc64a60892a4621205b626566"
 }

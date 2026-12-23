@@ -7,6 +7,7 @@ em componente distribuído (runtime).
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import re
@@ -170,7 +171,7 @@ def main() -> int:
     (ROOT / "reports/sbom.cdx.json").write_text(json.dumps(bom, indent=1, ensure_ascii=False) + "\n")
     severe = [h for h in hits if "runtime" in items[h[0]]["scopes"]]
     (ROOT / "reports/vulnerabilities.json").write_text(json.dumps({
-        "source": OSV, "sourceSha256": digest, "advisoriesRead": total, "componentsChecked": len(items),
+        "source": OSV, "sourceSha256": digest, "checkedAt": datetime.date.today().isoformat(), "advisoriesRead": total, "componentsChecked": len(items),
         "runtime": [{"component": ":".join(k), "id": i, "summary": s} for k, i, s in severe],
         "developmentOnly": [{"component": ":".join(k), "id": i, "summary": s} for k, i, s in hits if (k, i, s) not in severe],
         "limitations": "cpu_features 0.9.0 e as ferramentas de build (AGP, Gradle, NDK) não constam da base Maven consultada.",
