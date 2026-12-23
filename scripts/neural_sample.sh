@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala o neural-sample minificado, roda a prova completa e guarda as medições. Funciona sem root, inclusive no Android 11.
+# Instala o neural-sample minificado, roda a prova completa e guarda as medições. Não precisa de root.
 # Uso: scripts/neural_sample.sh <serial> <neural-sample.apk> <pasta de saída> [espera máxima em segundos]
 set -euo pipefail
 adb=("${ANDROID_HOME:-/opt/android-sdk}/platform-tools/adb" -s "$1")
@@ -29,7 +29,9 @@ missing = {"neural-diagnostics.json", "neural-benchmark.json"} - found.keys()
 if missing: sys.exit(f"o aplicativo não entregou: {sorted(missing)}")
 for name in ("neural-diagnostics.json", "neural-benchmark.json"):
     Path(sys.argv[1], name).write_text(json.dumps(json.loads(found[name]), ensure_ascii=False, indent=1) + "\n", "utf-8")
-' "$3"
+models = {r["modelId"] for r in json.loads(found["neural-benchmark.json"])}
+approved = re.fullmatch(r"APROVADO (\d+) modelos", sys.argv[2])
+if not approved or int(approved[1]) != len(models) or not models: sys.exit(f"{sys.argv[2]}; modelos medidos: {len(models)}")
+' "$3" "$result"
 rm "$3/dumpsys.txt"   # só interessa quando a extração falha
 echo "$result"
-[[ $result == APROVADO* ]]

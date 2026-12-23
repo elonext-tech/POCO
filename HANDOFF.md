@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 76, 2026-12-23T11:13:59Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 83, 2026-12-23T11:18:29Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `878556d Integra a execução no Android 16 com páginas de 16 KB: 10 de 10 testes` |
-| Última atividade | 2026-12-23T11:13:59Z |
+| Commit na geração | `7775119 Conferência final do Neural Engine: aprovado no que não é físico` |
+| Última atividade | 2026-12-23T11:18:29Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-1) PE-015.1: definir o limite de variação, aumentar o aquecimento do aplicativo de diagnóstico e refazer a amostra. 2) POCO X8 Pro ligado por USB: python3 tools/homologation/physical.py e enviar reports/physical/. 3) Outro agente confere e registra os 7 bloqueados; depois auditoria do pilar e aprovação do proprietário.
+Concluir as repetições do neural-sample no Android 11 e 8.1; depois, homologação física do pilar 01 e do 02 em POCO das famílias C, M, X e F
 
 ## Em andamento
 
@@ -133,23 +133,22 @@ Nenhuma.
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 88.4% (84/95 obrigatórios)
-- Homologação: 73.7% (70/95 obrigatórios)
-- Tarefas em andamento: T-0001 poco-master: Contratos, orquestração, sessões, roteamento e integração do Neural Engine; T-0002 mobile-engineer: Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado; T-0003 ai-solution-architect: Modelos, formato, referência em CPU, tensores, quantização e precisão
+- Implementação: 89.5% (85/95 obrigatórios)
+- Homologação: 89.5% (85/95 obrigatórios)
+- Tarefas em andamento: T-0002 mobile-engineer: Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado
 - Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01
 
 Pendências por componente:
 
-- NE-003: TESTED 1
 - NE-004: BLOCKED 3
-- NE-005: TESTED 1, 2, 3, 4; BLOCKED 5
-- NE-006: TESTED 2; BLOCKED 4
-- NE-007: TESTED 2; BLOCKED 4
-- NE-008: TESTED 2; BLOCKED 3
-- NE-009: TESTED 1, 3; BLOCKED 4
+- NE-005: BLOCKED 5
+- NE-006: BLOCKED 4
+- NE-007: BLOCKED 4
+- NE-008: BLOCKED 3
+- NE-009: BLOCKED 4
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
-- PG: TESTED NG-001, NG-003, NG-004, NG-005; NOT_STARTED NG-007; BLOCKED NG-009, NG-010
+- PG: BLOCKED NG-009, NG-010
 
 ## Testes (última execução registrada)
 

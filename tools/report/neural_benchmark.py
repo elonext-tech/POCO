@@ -37,7 +37,7 @@ def xnnpack(rows: list[dict]) -> list[str]:
     worse = [m for m, a, b in pairs if b > a]
     note = f"Ficou mais lento com XNNPACK em {len(worse)} de {len(pairs)} modelos" + (f": {', '.join(worse)}." if worse else ".")
     out = ["", "Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):", "", "| Modelo | Sem XNNPACK (ms) | Com XNNPACK (ms) | Razão |", "|---|---|---|---|"]
-    return out + [f"| {m} | {num(a / 1e6)} | {num(b / 1e6)} | {num(a / b, 2)}x |" for m, a, b in pairs] + ["", note + " A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação."]
+    return out + [f"| {m} | {num(a / 1e6)} | {num(b / 1e6)} | {num(a / b, 2)}x |" for m, a, b in pairs] + ["", note + " A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Uma só execução, em ordem fixa, não prova ganho."]
 
 
 def main() -> int:
@@ -62,7 +62,7 @@ def main() -> int:
               "Comparação com a saída do interpretador oficial, nos casos de referência que acompanham cada modelo.", "",
               "| Modelo | Casos | Erro máximo | Erro médio | Mesma classe | Resultado |", "|---|---|---|---|---|---|"]
     lines += [f"| {k} | {r['cases']} | {r['maxAbsoluteError']:.2g} | {r['meanError']:.2g} | {num(100 * r['agreement'], 0)}% | {'aceito' if r['accepted'] else 'recusado'} |" for k, r in p.items()]
-    lines += ["", "## O que falta", "", "P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). O aplicativo `neural-sample` faz essas medições por ADB, com pacote minificado.", ""]
+    lines += ["", "## O que falta", "", "P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). Por ADB, o `neural-sample` minificado mede tempo e memória na CPU e na GPU. Ele ainda não mede consumo (a sonda existe em `AndroidProbes`, mas exige uma carga longa), não tem variante para NPU e não lê temperatura.", ""]
     text = "\n".join(lines)
     target = ROOT / "docs/neural/BENCHMARK.md"
     if "--check" in sys.argv:

@@ -252,18 +252,39 @@
      "id": "NE-003.1",
      "title": "Um modelo real executa por inteiro só com CPU, sem biblioteca nativa, GPU ou NPU",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt"
      ],
      "tests": [
       "neural-core-unit::ReferenceCpuBackendTest",
-      "neural-instrumented-api27"
+      "neural-sample-r8"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a36/homologation.txt",
+       "kind": "emulator",
+       "sha256": "cf994208f41cfee953deb37df66a30ee633c91c261020a3b7281dca891e25106",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Computador e emulador x86; em ARM, o caminho sem rotina nativa não foi medido em aparelho"
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -423,7 +444,7 @@
      "id": "NE-005.1",
      "title": "O XNNPACK executa modelos reais e há prova de que os operadores foram delegados a ele",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt",
       "neural/src/main/kotlin/com/elonext/poco/neural/android/DelegateLog.kt"
@@ -434,16 +455,43 @@
       "neural-instrumented-api36"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/instrumented/a27/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "7aeb541291ef03ce561b21d0de078ff86b0ea444a9a167291e709ebfecca16d6",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a30/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c0ee8ae1b3f236188b8b382263f934f3aae85533ecad7df4f1068938665342fa",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a36/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c5bfd5276239eb86743a62f84c692515170fb9231e274be583f7f15ed8493a1c",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Só x86_64 emulado; a prova é uma linha de log que o Android pode descartar; delegação parcial em cnn-int8, cnn-int4 e mlp-int8"
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "NE-005.2",
      "title": "O resultado com XNNPACK equivale ao da referência dentro da tolerância do modelo",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt",
       "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt"
@@ -454,16 +502,43 @@
       "neural-instrumented-api36"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/instrumented/a27/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "7aeb541291ef03ce561b21d0de078ff86b0ea444a9a167291e709ebfecca16d6",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a30/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c0ee8ae1b3f236188b8b382263f934f3aae85533ecad7df4f1068938665342fa",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a36/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c5bfd5276239eb86743a62f84c692515170fb9231e274be583f7f15ed8493a1c",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Seis modelos pequenos, 24 casos cada; rotinas ARM do XNNPACK não executadas"
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "NE-005.3",
      "title": "Existe medição antes e depois do XNNPACK, no mesmo ambiente, com o ambiente identificado",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt",
       "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt",
@@ -473,16 +548,31 @@
       "neural-sample-r8"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/instrumented/a36/neural-benchmark.json",
+       "kind": "emulator",
+       "sha256": "49c96f88479022dd4ff8a8cc325be7492ffdfcbef7f936fe5a437b53bf1397f6",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Uma execução em emulador, com ordem fixa dos motores; não prova ganho de desempenho"
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "NE-005.4",
      "title": "O pacote contém uma única cópia do runtime e do XNNPACK",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/build.gradle.kts",
       "neural-sample/build.gradle.kts"
@@ -491,9 +581,24 @@
       "neural-sample-r8"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/tests/package.txt",
+       "kind": "static",
+       "sha256": "ecf8b90bea6b5d1917f9f2be1055050e1ad5d6fb3bbd021f4af2b3af667e495f",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Vale para o APK de 16a2227"
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -555,7 +660,7 @@
      "id": "NE-006.2",
      "title": "Falha, ausência ou queda anterior do driver leva à CPU sem encerrar o aplicativo",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtGpuBackend.kt",
       "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt",
@@ -568,9 +673,42 @@
       "neural-instrumented-api36"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a27/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "7aeb541291ef03ce561b21d0de078ff86b0ea444a9a167291e709ebfecca16d6",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a30/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c0ee8ae1b3f236188b8b382263f934f3aae85533ecad7df4f1068938665342fa",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a36/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c5bfd5276239eb86743a62f84c692515170fb9231e274be583f7f15ed8493a1c",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Recusa da GPU real no emulador; queda anterior do driver testada com marcador, não com queda real"
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -661,7 +799,7 @@
      "id": "NE-007.2",
      "title": "Runtime e hardware são detectados separadamente, e a ausência de cada um é informada com o motivo",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt"
      ],
@@ -670,9 +808,30 @@
       "neural-instrumented-api30"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a30/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c0ee8ae1b3f236188b8b382263f934f3aae85533ecad7df4f1068938665342fa",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Só o caso de ausência; nenhum hardware Qualcomm"
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -761,7 +920,7 @@
      "id": "NE-008.2",
      "title": "Sem runtime disponível a limitação é registrada e a execução continua na CPU",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt"
      ],
@@ -770,9 +929,30 @@
       "neural-instrumented-api30"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a30/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c0ee8ae1b3f236188b8b382263f934f3aae85533ecad7df4f1068938665342fa",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Só o caso de ausência; nenhum hardware MediaTek"
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -799,7 +979,7 @@
      "id": "NE-009.1",
      "title": "O engine executa um modelo real no Android 8.1 (API 27) sem nenhum acelerador",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt",
       "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt"
@@ -808,9 +988,24 @@
       "neural-instrumented-api27"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/instrumented/a27/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "7aeb541291ef03ce561b21d0de078ff86b0ea444a9a167291e709ebfecca16d6",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Emulador x86_64, não aparelho antigo de 32 bits"
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -848,7 +1043,7 @@
      "id": "NE-009.3",
      "title": "O funcionamento não depende de NNAPI",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt",
       "neural/build.gradle.kts"
@@ -859,9 +1054,42 @@
       "neural-instrumented-api36"
      ],
      "result": null,
-     "commit": "878556d",
-     "evidence": [],
-     "limitations": [],
+     "commit": "7775119",
+     "evidence": [
+      {
+       "path": "reports/neural/tests/package.txt",
+       "kind": "static",
+       "sha256": "ecf8b90bea6b5d1917f9f2be1055050e1ad5d6fb3bbd021f4af2b3af667e495f",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a27/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "7aeb541291ef03ce561b21d0de078ff86b0ea444a9a167291e709ebfecca16d6",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a30/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c0ee8ae1b3f236188b8b382263f934f3aae85533ecad7df4f1068938665342fa",
+       "device": null
+      },
+      {
+       "path": "reports/neural/instrumented/a36/instrumentation.txt",
+       "kind": "emulator",
+       "sha256": "c5bfd5276239eb86743a62f84c692515170fb9231e274be583f7f15ed8493a1c",
+       "device": null
+      },
+      {
+       "path": "reports/neural/audit/auditoria-final.md",
+       "kind": "audit",
+       "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Análise do código e do pacote; o nome da NNAPI aparece nas bibliotecas, sem ligação a ela"
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -2598,7 +2826,7 @@
    "id": "NG-001",
    "title": "Existe uma única cópia de cada runtime, e modelos pesados e aceleradores ficam fora do pacote básico",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural/build.gradle.kts",
     "neural-sample/build.gradle.kts"
@@ -2607,9 +2835,24 @@
     "neural-sample-r8"
    ],
    "result": null,
-   "commit": "878556d",
-   "evidence": [],
-   "limitations": [],
+   "commit": "7775119",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/package.txt",
+     "kind": "static",
+     "sha256": "ecf8b90bea6b5d1917f9f2be1055050e1ad5d6fb3bbd021f4af2b3af667e495f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria-final.md",
+     "kind": "audit",
+     "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Só a variante cpu"
+   ],
    "needsPhysicalDevice": false
   },
   {
@@ -2646,7 +2889,7 @@
    "id": "NG-003",
    "title": "A execução instrumentada passa no Android 8.1 e em versão atual, com páginas de 4 KB e de 16 KB",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural/build.gradle.kts"
    ],
@@ -2656,16 +2899,43 @@
     "neural-instrumented-api36"
    ],
    "result": null,
-   "commit": "878556d",
-   "evidence": [],
-   "limitations": [],
+   "commit": "7775119",
+   "evidence": [
+    {
+     "path": "reports/neural/instrumented/a27/instrumentation.txt",
+     "kind": "emulator",
+     "sha256": "7aeb541291ef03ce561b21d0de078ff86b0ea444a9a167291e709ebfecca16d6",
+     "device": null
+    },
+    {
+     "path": "reports/neural/instrumented/a30/instrumentation.txt",
+     "kind": "emulator",
+     "sha256": "c0ee8ae1b3f236188b8b382263f934f3aae85533ecad7df4f1068938665342fa",
+     "device": null
+    },
+    {
+     "path": "reports/neural/instrumented/a36/instrumentation.txt",
+     "kind": "emulator",
+     "sha256": "c5bfd5276239eb86743a62f84c692515170fb9231e274be583f7f15ed8493a1c",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria-final.md",
+     "kind": "audit",
+     "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "4 KB no Android 8.1 e 11, 16 KB no 16; Android 16 com 4 KB não executado"
+   ],
    "needsPhysicalDevice": false
   },
   {
    "id": "NG-004",
    "title": "O pacote minificado com R8 executa um modelo real",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-sample/src/main/kotlin/com/elonext/poco/neural/sample/NeuralActivity.kt",
     "neural-sample/build.gradle.kts"
@@ -2674,16 +2944,31 @@
     "neural-sample-r8"
    ],
    "result": null,
-   "commit": "878556d",
-   "evidence": [],
-   "limitations": [],
+   "commit": "7775119",
+   "evidence": [
+    {
+     "path": "reports/neural/instrumented/a36/homologation.txt",
+     "kind": "emulator",
+     "sha256": "cf994208f41cfee953deb37df66a30ee633c91c261020a3b7281dca891e25106",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria-final.md",
+     "kind": "audit",
+     "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Android 16, x86_64, APK de 16a2227"
+   ],
    "needsPhysicalDevice": false
   },
   {
    "id": "NG-005",
    "title": "Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "pillars/02-neural-engine/compatibility.json",
     "docs/neural/COMPATIBILITY.md"
@@ -2692,9 +2977,24 @@
     "neural-docs"
    ],
    "result": null,
-   "commit": "878556d",
-   "evidence": [],
-   "limitations": [],
+   "commit": "7775119",
+   "evidence": [
+    {
+     "path": "docs/neural/COMPATIBILITY.md",
+     "kind": "document",
+     "sha256": "4cab736710460edd7016480c0231ca1924c3f45dc8446c841a65cbfbfeb1cfe7",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria-final.md",
+     "kind": "audit",
+     "sha256": "1c6c64395615b30fc65b87ecd56fa07944c0af08660671adcf58827029eb61c4",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Comprovado só em emulador, nenhum POCO"
+   ],
    "needsPhysicalDevice": false
   },
   {
@@ -2738,7 +3038,7 @@
    "id": "NG-007",
    "title": "Revisão independente do pilar aprovada",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "VERIFIED",
    "implementation": [],
    "tests": [],
    "result": null,

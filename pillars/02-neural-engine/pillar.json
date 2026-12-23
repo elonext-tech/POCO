@@ -14,15 +14,11 @@
  ],
  "skills": [
   "android-engineer",
-  "automated-testing",
   "mobile-performance",
   "performance-engineering",
+  "regression-testing",
   "security-audit",
-  "software-architecture",
-  "supply-chain-security",
-  "token-optimization",
-  "checkpoint-recovery",
-  "regression-testing"
+  "supply-chain-security"
  ],
  "tests": [
   "neural-core-unit",
@@ -52,6 +48,18 @@
    "at": "2026-12-23T11:13:59Z",
    "type": "docs.declared",
    "actor": "poco-master"
+  },
+  {
+   "seq": 79,
+   "at": "2026-12-23T11:18:08Z",
+   "type": "audit.recorded",
+   "actor": "quality-auditor"
+  },
+  {
+   "seq": 80,
+   "at": "2026-12-23T11:18:09Z",
+   "type": "audit.recorded",
+   "actor": "quality-auditor"
   }
  ],
  "approval": null,

@@ -51,7 +51,7 @@ Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):
 | digits-mlp-fp32 | 0,222 | 0,351 | 0,63x |
 | digits-mlp-int8 | 0,058 | 0,053 | 1,10x |
 
-Ficou mais lento com XNNPACK em 2 de 6 modelos: digits-cnn-fp16, digits-mlp-fp32. A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação.
+Ficou mais lento com XNNPACK em 2 de 6 modelos: digits-cnn-fp16, digits-mlp-fp32. A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Uma só execução, em ordem fixa, não prova ganho.
 
 ## Quantização
 
@@ -79,4 +79,4 @@ Comparação com a saída do interpretador oficial, nos casos de referência que
 
 ## O que falta
 
-P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). O aplicativo `neural-sample` faz essas medições por ADB, com pacote minificado.
+P50, P95, memória, temperatura e consumo em POCO físico (NE-022.4), ganho das rotinas ARM (NE-004.3) e do XNNPACK (NE-005.5), e execução em GPU e NPU (NE-006.4, NE-007.4, NE-008.3). Por ADB, o `neural-sample` minificado mede tempo e memória na CPU e na GPU. Ele ainda não mede consumo (a sonda existe em `AndroidProbes`, mas exige uma carga longa), não tem variante para NPU e não lê temperatura.
