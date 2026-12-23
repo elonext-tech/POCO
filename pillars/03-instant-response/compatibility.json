@@ -1,0 +1,77 @@
+{
+ "note": "Previsão pela ficha do catálogo, não medição. Os limites de cada aparelho vêm das capacidades medidas pelo POCO Engine, não da letra da família. Nenhum aparelho POCO foi testado fisicamente.",
+ "columns": [
+  "Família",
+  "Aparelhos",
+  "Android de fábrica (API)",
+  "RAM (GB)",
+  "Linguagem e utilidades",
+  "Aplicativos e telas",
+  "Lanterna",
+  "Volume",
+  "Mídia",
+  "Homologação física"
+ ],
+ "rows": [
+  [
+   "C",
+   "19",
+   "29 a 36",
+   "2 a 8",
+   "prevista",
+   "prevista, com o assistente na tela",
+   "conferida no aparelho",
+   "prevista",
+   "depende do reprodutor",
+   "pendente"
+  ],
+  [
+   "F",
+   "18",
+   "27 a 36",
+   "6 a 16",
+   "prevista",
+   "prevista, com o assistente na tela",
+   "conferida no aparelho",
+   "prevista",
+   "depende do reprodutor",
+   "pendente"
+  ],
+  [
+   "M",
+   "26",
+   "29 a 36",
+   "4 a 12",
+   "prevista",
+   "prevista, com o assistente na tela",
+   "conferida no aparelho",
+   "prevista",
+   "depende do reprodutor",
+   "pendente"
+  ],
+  [
+   "PAD",
+   "4",
+   "34 a 36",
+   "4 a 8",
+   "prevista",
+   "prevista, com o assistente na tela",
+   "conferida no aparelho",
+   "prevista",
+   "depende do reprodutor",
+   "pendente"
+  ],
+  [
+   "X",
+   "20",
+   "29 a 36",
+   "6 a 12",
+   "prevista",
+   "prevista, com o assistente na tela",
+   "conferida no aparelho",
+   "prevista",
+   "depende do reprodutor",
+   "pendente"
+  ]
+ ]
+}

@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## Pilar 03, Instant Response: desenvolvimento antecipado (2026-12-23)
+
+- Comandos simples em português executados no aparelho, sem modelo de linguagem e sem internet: `instant-core` (núcleo), `instant` (Android) e `instant-sample` (teste).
+- Normalizador, dicionário de apelidos, aproximação, catálogo de comandos em JSON e Fast Intent Engine.
+- Aplicativos, telas oficiais, lanterna, volume, mídia, temporizador, alarme, discador, buscas, contas, conversões e datas.
+- Barreiras de segurança: confirmação única para o que é sensível, recusa do que é proibido, links de uma lista fechada e nenhum texto do usuário guardado.
+- Correção: uma expressão regular aceita no computador e recusada pelo Android fechava o aplicativo no primeiro comando. Só o emulador mostrou.
+- Correção: sete achados médios da auditoria de segurança, cada um com teste (`reports/instant/audit/seguranca.md`).
+- Roteiro de homologação física em um comando: `tools/homologation/instant_physical.py`.
+- `anticipate` aceita o pilar seguinte ao último antecipado, com a autorização literal do proprietário.
+
 ## Pilar 02, Neural Engine: desenvolvimento antecipado (2026-12-23)
 
 - Novo comando `anticipate`: registra a autorização literal do proprietário e aceita trabalho no pilar 02, sem liberar gate nem aprovação.

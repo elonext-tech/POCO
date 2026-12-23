@@ -1,0 +1,1356 @@
+{
+ "schemaVersion": 1,
+ "pillar": "03",
+ "requiredDocsCount": 11,
+ "components": [
+  {
+   "id": "IR-001",
+   "title": "Instant Core",
+   "ownerCriteria": "Interface unificada para receber, interpretar e executar comandos. Entradas, resultados, estados, tempo e erros padronizados. Reutilizar contratos anteriores.",
+   "criteria": [
+    {
+     "id": "IR-001.1",
+     "title": "Uma única interface pública recebe texto ou transcrição e devolve resultado com estado, tempo por etapa e erro tipado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-001.2",
+     "title": "O fluxo completo, do texto recebido à ação despachada, é validado por teste de integração",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-001.3",
+     "title": "Nenhuma falha prevista escapa como exceção, e só o cancelamento de quem chamou é repassado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-001.4",
+     "title": "O pilar 03 usa os contratos do POCO Engine sem alterar o código dos pilares 01 e 02",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-002",
+   "title": "Fast Intent Engine",
+   "ownerCriteria": "Interpretador determinístico: padrões, árvores de busca, regras e máquinas de estado. Sem LLM. Medir a latência.",
+   "criteria": [
+    {
+     "id": "IR-002.1",
+     "title": "Os 23 comandos obrigatórios são todos interpretados corretamente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-002.2",
+     "title": "O mesmo texto sempre produz a mesma interpretação, sem modelo de linguagem, rede ou acaso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-002.3",
+     "title": "Entrada vazia, enorme ou hostil termina rápido e não executa nada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-002.4",
+     "title": "O conjunto independente de variações e transcrições atinge no mínimo 98% de acerto",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-003",
+   "title": "Language Normalizer",
+   "ownerCriteria": "Português informal: acentos, caixa, pontuação, espaços, abreviações, números falados e variações de transcrição. Preservar negações e valores.",
+   "criteria": [
+    {
+     "id": "IR-003.1",
+     "title": "Acentos, caixa, pontuação, espaços e abreviações são normalizados sem perder o trecho original",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-003.2",
+     "title": "Números falados, porcentagens, durações e horários viram valores corretos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-003.3",
+     "title": "Negações e valores sobrevivem à normalização: \"não abre o WhatsApp\" nunca vira abertura",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-004",
+   "title": "Alias Dictionary",
+   "ownerCriteria": "Dicionário extensível de apelidos, com aliases personalizados e aplicativos reais, sem inventar pacotes.",
+   "criteria": [
+    {
+     "id": "IR-004.1",
+     "title": "Zap, Whats, FF, efe efe, Insta, YT e config levam ao alvo correto",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-004.2",
+     "title": "O usuário acrescenta apelidos próprios sem recompilar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-004.3",
+     "title": "Todo nome de pacote do dicionário é real e conferido em fonte pública",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-005",
+   "title": "Fuzzy Matcher",
+   "ownerCriteria": "Pequenos erros de transcrição por distância de edição e palavras. Nunca justificar sozinho ação sensível.",
+   "criteria": [
+    {
+     "id": "IR-005.1",
+     "title": "Erros comuns de transcrição e digitação são corrigidos sem trocar uma intenção por outra",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-005.2",
+     "title": "Aproximação de texto nunca autoriza sozinha uma ação sensível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-006",
+   "title": "Command Registry",
+   "ownerCriteria": "Catálogo versionado com id, frases, parâmetros, permissões, risco, executor, compatibilidade, dependências e respostas. Extensível.",
+   "criteria": [
+    {
+     "id": "IR-006.1",
+     "title": "Cada comando registra identificador, frases, parâmetros, permissões, risco, executor, compatibilidade, dependências e respostas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-006.2",
+     "title": "Um pacote novo de comandos funciona sem reconstruir o núcleo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-006.3",
+     "title": "Catálogo inválido, duplicado ou que rebaixe o risco de um comando é recusado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-007",
+   "title": "App Resolver",
+   "ownerCriteria": "Aplicativos realmente instalados, variantes, visibilidade de pacotes, instalação, remoção e atualização. Sem acesso indiscriminado.",
+   "criteria": [
+    {
+     "id": "IR-007.1",
+     "title": "Só devolve aplicativo realmente instalado, e distingue variantes como WhatsApp Business e Free Fire MAX",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-007.2",
+     "title": "Instalação, remoção, atualização e desativação são percebidas sem reiniciar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-007.3",
+     "title": "Não usa QUERY_ALL_PACKAGES nem guarda a lista de aplicativos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-008",
+   "title": "App Launcher",
+   "ownerCriteria": "Abertura real por interfaces oficiais: instalado, ausente, desativado, múltiplas opções, primeiro plano e restrição em segundo plano. Diferenciar despachado de aberto.",
+   "criteria": [
+    {
+     "id": "IR-008.1",
+     "title": "Trata aplicativo instalado, ausente, desativado e com várias opções, cada um com resposta própria",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-008.2",
+     "title": "Despachado e efetivamente aberto são estados diferentes, e o segundo exige evidência",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-008.3",
+     "title": "Abertura barrada em segundo plano é informada, sem fingir sucesso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-008.4",
+     "title": "Abre aplicativos e jogos reais em aparelho POCO com HyperOS",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "IR-009",
+   "title": "Device Action Engine",
+   "ownerCriteria": "Lanterna, configurações, câmera, Wi-Fi, Bluetooth, alarmes, temporizadores e discador. Respeitar versões. Abrir a interface oficial quando exigida.",
+   "criteria": [
+    {
+     "id": "IR-009.1",
+     "title": "Lanterna, câmera, configurações, Wi-Fi, Bluetooth, alarme, temporizador e discador usam só interfaces oficiais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-009.2",
+     "title": "Quando o Android exige a pessoa, a tela oficial é aberta e o resultado diz isso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-009.3",
+     "title": "Recurso ausente ou versão incompatível devolve o motivo, sem travar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-009.4",
+     "title": "Lanterna, câmera, alarme e temporizador comprovados em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "IR-010",
+   "title": "Audio Control",
+   "ownerCriteria": "Aumentar, diminuir, definir, silenciar e identificar limites. Distinguir mídia, chamada e notificação. Não alterar o que é protegido.",
+   "criteria": [
+    {
+     "id": "IR-010.1",
+     "title": "Aumenta, diminui, define e silencia respeitando mínimo e máximo reais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-010.2",
+     "title": "Mídia, chamada, notificação e alarme são controlados separadamente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-010.3",
+     "title": "Volume fixo ou protegido por Não perturbe é informado e não é contornado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-010.4",
+     "title": "O volume confirmado é o valor lido do sistema depois da ação",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-011",
+   "title": "Media Control",
+   "ownerCriteria": "Reproduzir, pausar, próxima e anterior por mecanismos oficiais. Sem sessão, informar o motivo.",
+   "criteria": [
+    {
+     "id": "IR-011.1",
+     "title": "Reproduzir, pausar, próxima e anterior usam mecanismos oficiais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-011.2",
+     "title": "Sem sessão de mídia, o motivo é informado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-011.3",
+     "title": "Controle de mídia comprovado com reprodutor real em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "IR-012",
+   "title": "Quick Utilities",
+   "ownerCriteria": "Cálculos, porcentagens, conversões, datas, horários, temporizadores e diferenças entre datas. Sem LLM e sem executar código.",
+   "criteria": [
+    {
+     "id": "IR-012.1",
+     "title": "Cálculos, porcentagens, conversões, datas e diferenças entre datas dão o resultado exato",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-012.2",
+     "title": "Expressão é analisada por gramática fechada e nunca executada como código",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-012.3",
+     "title": "Divisão por zero, estouro e data inválida viram resposta clara",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-013",
+   "title": "Deep Link Engine",
+   "ownerCriteria": "Links oficialmente aceitos. Validar esquema, parâmetros e destino. Impedir execução arbitrária.",
+   "criteria": [
+    {
+     "id": "IR-013.1",
+     "title": "Só abre destinos de uma lista fechada, com parâmetros codificados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-013.2",
+     "title": "Esquemas perigosos, destino disfarçado e link de terceiros são recusados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-014",
+   "title": "Parameter Extractor",
+   "ownerCriteria": "Extrair parâmetros naturais. Validar ausência, formato e extremos.",
+   "criteria": [
+    {
+     "id": "IR-014.1",
+     "title": "Porcentagem, quantidade, horário, duração e expressão são extraídos da fala natural",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-014.2",
+     "title": "Valor ausente, malformado ou fora da faixa gera pedido de correção, nunca um palpite",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-015",
+   "title": "Context Resolver",
+   "ownerCriteria": "Referências simples ao contexto recente, temporário, limitado e seguro. Sem antecipar o Personal Memory.",
+   "criteria": [
+    {
+     "id": "IR-015.1",
+     "title": "\"Agora abre o outro\", \"aumenta mais\" e \"repete\" usam o contexto recente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-015.2",
+     "title": "O contexto expira, tem tamanho fixo, fica só em memória e pode ser apagado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-015.3",
+     "title": "Ação sensível nunca é repetida pelo contexto",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-016",
+   "title": "Confidence Engine",
+   "ownerCriteria": "Alta: executar. Intermediária: contexto ou esclarecimento. Baixa: não executar. Sensível respeita o Security Gate.",
+   "criteria": [
+    {
+     "id": "IR-016.1",
+     "title": "Alta confiança executa, intermediária pede esclarecimento e baixa não executa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-016.2",
+     "title": "A confiança nunca substitui a autorização de uma ação sensível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-017",
+   "title": "Security Gate",
+   "ownerCriteria": "Autorização por categoria. Simples sem confirmação constante. Sensível com confirmação. Lista do que nunca fazer.",
+   "criteria": [
+    {
+     "id": "IR-017.1",
+     "title": "Comandos simples autorizados executam sem confirmação repetida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-017.2",
+     "title": "Ação sensível exige confirmação única, ligada ao pedido e com prazo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-017.3",
+     "title": "Desbloqueio, senha, comando de sistema e desativação de proteção são sempre recusados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-017.4",
+     "title": "Nenhuma execução indevida no conjunto independente de casos negativos e sensíveis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-018",
+   "title": "Priority Scheduler",
+   "ownerCriteria": "Priorizar ações rápidas e atuais. Fila curta, concorrência limitada, prioridade a cancelamento. Orçamento do POCO Engine.",
+   "criteria": [
+    {
+     "id": "IR-018.1",
+     "title": "Fila curta e concorrência limitada pela política do POCO Engine",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-018.2",
+     "title": "Cancelamento e interrupção passam à frente e interrompem o que está em curso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-018.3",
+     "title": "Sem demanda não há thread, temporizador nem atividade do pilar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-019",
+   "title": "Instant Cache",
+   "ownerCriteria": "Aliases resolvidos, comandos frequentes, metadados e resultados determinísticos. Invalidar quando aplicativos mudarem. Nada sensível.",
+   "criteria": [
+    {
+     "id": "IR-019.1",
+     "title": "Interpretações e aplicativos resolvidos são reutilizados, com tamanho máximo por perfil",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-019.2",
+     "title": "Mudança de aplicativo, apelido ou catálogo invalida o que depende dela",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-019.3",
+     "title": "Comando sensível e texto livre não são guardados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-020",
+   "title": "Startup Optimizer",
+   "ownerCriteria": "Inicialização preguiçosa, estruturas leves, Baseline Profiles, sem dependência redundante e sem modelos grandes. Medir fria e quente.",
+   "criteria": [
+    {
+     "id": "IR-020.1",
+     "title": "Criar o motor não lê arquivo nem inicia thread; o catálogo carrega no primeiro uso ou no aquecimento pedido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-020.2",
+     "title": "Inicialização fria e quente medidas no emulador e identificadas como tal",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-020.3",
+     "title": "O pilar acrescenta menos de 2 MB ao pacote compilado, medido no APK com R8",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-021",
+   "title": "Duplicate Prevention",
+   "ownerCriteria": "Mesma solicitação não executa duas vezes. Identificadores e regras. Não bloquear repetição intencional.",
+   "criteria": [
+    {
+     "id": "IR-021.1",
+     "title": "O mesmo identificador de requisição executa uma única vez, inclusive em concorrência",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-021.2",
+     "title": "Repetição de transcrição em sequência imediata não executa de novo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-021.3",
+     "title": "Repetição intencional do usuário é executada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-022",
+   "title": "Response Engine",
+   "ownerCriteria": "Respostas curtas e naturais. Interface para o Voice Engine. Sem indicar sucesso antes da execução.",
+   "criteria": [
+    {
+     "id": "IR-022.1",
+     "title": "Respostas curtas em português natural para sucesso, limitação, erro e esclarecimento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-022.2",
+     "title": "A resposta só afirma sucesso depois do resultado, e \"abrindo\" difere de \"aberto\"",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-022.3",
+     "title": "Função implementada e disponível nunca é descrita como inexistente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-022.4",
+     "title": "Há interface para o Voice Engine falar a resposta",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-023",
+   "title": "Intelligent Fallback",
+   "ownerCriteria": "Local: Instant Response. Inferência: Neural Engine. Conhecimento: Knowledge Central. Sem recurso, informar.",
+   "criteria": [
+    {
+     "id": "IR-023.1",
+     "title": "Comando local nunca chega ao Neural Engine nem à Knowledge Central",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-023.2",
+     "title": "Pedido complexo vai ao especialista certo, e a ausência dele é informada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "IR-024",
+   "title": "Latency Benchmark",
+   "ownerCriteria": "Tempo por etapa, total, fria e quente, P50, P95, P99 e pico de RAM. Metas de 100 ms e 300 ms. Não misturar com voz nem com abertura de terceiros.",
+   "criteria": [
+    {
+     "id": "IR-024.1",
+     "title": "Mede normalização, reconhecimento, resolução de aplicativo, autorização, despacho, confirmação e total, com P50, P95 e P99",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-024.2",
+     "title": "Reconhecimento e despacho ficam separados do tempo de voz e do aplicativo aberto, e o ambiente é sempre identificado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-024.3",
+     "title": "No ambiente de teste, reconhecimento P95 até 100 ms e despacho P95 até 300 ms",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-024.4",
+     "title": "Em aparelho POCO, reconhecimento P95 até 100 ms e despacho P95 até 300 ms, com pico de RAM",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "IR-025",
+   "title": "Instant Diagnostics",
+   "ownerCriteria": "Comando, motor, estado, tempo por etapa, erros, recusas, compatibilidade, fallbacks e consumo. Sem transcrição por padrão. Exportável.",
+   "criteria": [
+    {
+     "id": "IR-025.1",
+     "title": "Registra comando, motor, estado, tempo por etapa, erros, recusas, compatibilidade e fallbacks em histórico limitado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-025.2",
+     "title": "Transcrição, nomes, números e textos do usuário não são guardados nem exportados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-025.3",
+     "title": "O diagnóstico é exportável em JSON e pode ser apagado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "IR-025.4",
+     "title": "Consumo do pilar medido em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "IG-001",
+   "title": "O conjunto de avaliação é independente do desenvolvimento e congelado por hash",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "IG-002",
+   "title": "SBOM, licenças e vulnerabilidades conferidos, sem dependência nova desnecessária",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "IG-003",
+   "title": "A execução instrumentada passa no Android 8.1, 11 e 16",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "IG-004",
+   "title": "O pacote minificado com R8 executa comandos reais no emulador",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "IG-005",
+   "title": "Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "IG-006",
+   "title": "Auditoria de segurança do Instant Response sem achado grave aberto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "IG-007",
+   "title": "Nenhum pilar anterior regrediu",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "IG-008",
+   "title": "Revisão independente do pilar aprovada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "audit"
+  },
+  {
+   "id": "IG-009",
+   "title": "Os documentos obrigatórios estão completos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "documents"
+  },
+  {
+   "id": "IG-010",
+   "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "IG-011",
+   "title": "Pilares 01 e 02 aprovados, com homologação física concluída",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  }
+ ]
+}

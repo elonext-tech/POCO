@@ -11,6 +11,8 @@ O estado real de cada requisito está em [PILLAR_01_ACCEPTANCE.md](PILLAR_01_ACC
 | `core/` | Kotlin puro: contratos, detecção, registro de capacidades, políticas, fallback, diagnóstico e validação |
 | `engine/` | AAR: providers Android, camada nativa C++ e catálogo embutido |
 | `catalog/poco/`, `tools/catalog/` | Catálogo POCO e o pipeline que o gera |
+| `neural-core/`, `neural/`, `neural-sample/` | Pilar 02, Neural Engine, em desenvolvimento antecipado ([documentos](pillars/02-neural-engine/README.md)) |
+| `instant-core/`, `instant/`, `instant-sample/` | Pilar 03, Instant Response, em desenvolvimento antecipado ([documentos](pillars/03-instant-response/README.md)) |
 | `sample/` | Aplicativo mínimo de diagnóstico para homologação física |
 | `benchmark/`, `macrobenchmark/` | AndroidX Benchmark (execução em aparelho) |
 | `orchestration/`, `registry/`, `pillars/`, `dashboard/` | Gestão dos 20 pilares |

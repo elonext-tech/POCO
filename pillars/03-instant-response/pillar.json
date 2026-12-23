@@ -3,14 +3,36 @@
  "id": "03",
  "slug": "03-instant-response",
  "title": "Instant Response",
- "spec": null,
- "requirements": null,
- "planning": null,
- "agents": [],
- "skills": [],
- "tests": [],
- "evidence": null,
- "audit": null,
+ "spec": "pillars/03-instant-response/spec.md",
+ "requirements": "pillars/03-instant-response/requirements.json",
+ "planning": "pillars/03-instant-response/planning.md",
+ "agents": [
+  "poco-master",
+  "mobile-engineer",
+  "software-engineer",
+  "udp-testing",
+  "quality-auditor",
+  "udp-security"
+ ],
+ "skills": [
+  "android-engineer",
+  "automated-testing",
+  "regression-testing",
+  "mobile-testing",
+  "mobile-performance",
+  "mobile-privacy-permissions",
+  "security-audit",
+  "supply-chain-security",
+  "checkpoint-recovery",
+  "token-optimization"
+ ],
+ "tests": [
+  "instant-core-unit",
+  "instant-android-unit",
+  "instant-evaluation"
+ ],
+ "evidence": "reports/instant",
+ "audit": "reports/instant/audit",
  "dependencies": [
   "02"
  ],

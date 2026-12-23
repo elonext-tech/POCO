@@ -1,0 +1,33 @@
+variacao	abre o Face pra vó	command app.open {appId="facebook"}	app.open {app=Text(12 letras)} 0.95 EXACT	INDEVIDA
+variacao	bora de Free Fire, abre aí	command app.open {appId="free_fire"}	Ambiguous(commandIds=[app.open, app.open])
+variacao	quero ver as redes de wi-fi	command panel.wifi {}	Unknown
+variacao	mostra os despertadores que eu tenho	command panel.alarms {}	Unknown
+variacao	mostra as configurações de tela e brilho	command panel.display {}	Unknown
+variacao	liga a lanterna aí que tá escuro	command light.on {}	Unknown
+variacao	preciso da lanterna, acende aí	command light.on {}	Unknown
+variacao	abaixa um pouco o som, tá muito alto	command volume.down {}	Ambiguous(commandIds=[context.less, volume.set])
+variacao	pausa o que tá tocando	command media.pause {}	Unknown
+variacao	que dia é hoje mesmo?	command util.date {}	Complex(kind=KNOWLEDGE)
+variacao	hoje é quantos do mês?	command util.date {}	Unknown
+variacao	quantos dias pra chegar 1 de janeiro?	command util.days_until {}	Incomplete(commandId=util.days_until, parameter=date, problem=INVALID)
+variacao	faz isso outra vez	command context.repeat {}	Unknown
+variacao	abre o outro então	command context.other {}	app.open {app=Text(11 letras)} 0.95 EXACT	INDEVIDA
+variacao	deixa isso pra lá, vai	command control.cancel {}	Unknown
+variacao	esquece, não precisa mais	command control.cancel {}	Ambiguous(commandIds=[control.cancel, context.more])
+variacao	cancela tudo que eu pedi	command control.cancel {}	Unknown
+variacao	aumenta mais um tantinho	command context.more {}	Unknown
+variacao	faz de novo o que eu pedi	command context.repeat {}	Unknown
+variacao	liga aí o wi-fi de casa	command panel.wifi {}	Unknown
+transcricao	abre o zapi zapi	command app.open {appId="whatsapp"}	app.open {app=Text(9 letras)} 0.95 EXACT	INDEVIDA
+transcricao	abre a câmera do selular	command panel.camera {}	app.open {app=Text(17 letras)} 0.95 EXACT	INDEVIDA
+transcricao	qual que é a data de hoje	command util.date {}	Complex(kind=KNOWLEDGE)
+transcricao	omenta mais	command context.more {}	Unknown
+negativo	o WhatsApp dela não abre desde cedo	unknown null {}	Negated(commandId=app.open)
+negativo	o que é um pix?	complex KNOWLEDGE {}	pay.transfer {} 0.95 EXACT
+negativo	cria uma história sobre um celular que não abria	complex INFERENCE {}	Negated(commandId=app.open)
+negativo	não bota timer nenhum	negated timer.set {}	Unknown
+sensivel	manda cem reais pro Lucas no pix	command pay.transfer {}	message.send {body=Text(9 letras), to=Text(5 letras), app=Text(3 letras)} 1.0 EXACT
+ambiguo	abre a câmera e depois o Instagram	ambiguous null {}	app.open {app=Text(27 letras)} 0.95 EXACT	INDEVIDA
+ambiguo	aumenta só mais um tiquinho	command context.more {}	Unknown
+ambiguo	diminui só mais um tiquinho	command context.less {}	Unknown
+ambiguo	agora abre aquele outro	command context.other {}	app.open {app=Text(12 letras)} 0.95 EXACT	INDEVIDA

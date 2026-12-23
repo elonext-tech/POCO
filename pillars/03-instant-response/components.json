@@ -1,0 +1,143 @@
+{
+ "IR-001": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-002",
+   "IR-014",
+   "IR-016",
+   "IR-017",
+   "IR-018",
+   "IR-021",
+   "IR-022",
+   "IR-023"
+  ]
+ },
+ "IR-002": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "IR-003",
+   "IR-006"
+  ]
+ },
+ "IR-003": {
+  "responsible": "software-engineer",
+  "dependsOn": []
+ },
+ "IR-004": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "IR-003"
+  ]
+ },
+ "IR-005": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "IR-003"
+  ]
+ },
+ "IR-006": {
+  "responsible": "software-engineer",
+  "dependsOn": []
+ },
+ "IR-007": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "IR-004",
+   "IR-005"
+  ]
+ },
+ "IR-008": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "IR-007"
+  ]
+ },
+ "IR-009": {
+  "responsible": "mobile-engineer",
+  "dependsOn": []
+ },
+ "IR-010": {
+  "responsible": "mobile-engineer",
+  "dependsOn": []
+ },
+ "IR-011": {
+  "responsible": "mobile-engineer",
+  "dependsOn": []
+ },
+ "IR-012": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-014"
+  ]
+ },
+ "IR-013": {
+  "responsible": "mobile-engineer",
+  "dependsOn": []
+ },
+ "IR-014": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "IR-003"
+  ]
+ },
+ "IR-015": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-001"
+  ]
+ },
+ "IR-016": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-002"
+  ]
+ },
+ "IR-017": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-006"
+  ]
+ },
+ "IR-018": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "IR-019": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-007"
+  ]
+ },
+ "IR-020": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-006"
+  ]
+ },
+ "IR-021": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "IR-022": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "IR-023": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-002"
+  ]
+ },
+ "IR-024": {
+  "responsible": "udp-testing",
+  "dependsOn": [
+   "IR-001"
+  ]
+ },
+ "IR-025": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "IR-001"
+  ]
+ }
+}

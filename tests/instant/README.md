@@ -56,4 +56,23 @@ Alterações: nenhuma.
 
 Contestações: nenhuma.
 
-`python3 -m unittest discover -s tests/instant` confere a integridade dos dois conjuntos, não a precisão do interpretador.
+## Terceiro conjunto
+
+`evaluation-3.json` foi escrito em 23/12/2026 por outro agente de IA, sem ler o código, os dicionários, os relatórios nem as frases dos conjuntos anteriores; um script descartou as repetidas. Os rótulos vêm de `COMMANDS.md` e das convenções acima, inclusive as do segundo conjunto. Não há gravações nem dados de usuários reais.
+
+| Categoria | Casos | Mínimo |
+|---|---|---|
+| `variacao` | 235 | 220 |
+| `transcricao` | 70 | 70 |
+| `negativo` | 74 | 70 |
+| `sensivel` | 54 | 50 |
+| `ambiguo` | 28 | 25 |
+| Total | 461 | 435 |
+
+- Em `util.calc` só há `expression` quando a frase traz uma porcentagem em algarismos; nas outras contas, só o comando é avaliado.
+- Destinatário ou busca com mais de uma forma aceitável não traz `to` nem `query`.
+- Vale a mesma regra: depois da primeira medição o arquivo não muda, e a contestação entra abaixo.
+
+Contestações: nenhuma.
+
+`python3 -m unittest discover -s tests/instant` confere a integridade dos três conjuntos, não a precisão do interpretador.

@@ -11,13 +11,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATASET = HERE / "evaluation.json"
 SECOND = HERE / "evaluation-2.json"
+THIRD = HERE / "evaluation-3.json"
 CONTRACT = HERE.parents[1] / "instant-core" / "COMMANDS.md"
 # Congelado: só muda com justificativa registrada no README.
 SHA256 = "1978fcf724c34d24274a45f649a1127f61696b2ddb3375d4bd66301d5d95d134"
 SECOND_SHA256 = "8b7aff3ad81a5a1ed05bda9ce4625ab5b0f0631e7dc90196a4147e46adcfea2e"
+THIRD_SHA256 = "68502e8f7a87f12e1474cd1deffd3b8a76c451d2bfe0edbf8091fbd63d73f01c"
 
 MINIMUMS = {"obrigatorio": 23, "variacao": 230, "transcricao": 60, "negativo": 60, "sensivel": 45, "ambiguo": 20}
 SECOND_MINIMUMS = {"variacao": 200, "transcricao": 60, "negativo": 60, "sensivel": 50, "ambiguo": 25}
+THIRD_MINIMUMS = {"variacao": 220, "transcricao": 70, "negativo": 70, "sensivel": 50, "ambiguo": 25}
 KINDS = {"command", "negated", "incomplete", "ambiguous", "complex", "unknown"}
 APP_IDS = {
     "whatsapp", "whatsapp_business", "free_fire", "free_fire_max", "instagram", "youtube", "facebook", "telegram",
@@ -56,7 +59,7 @@ def contract():
 
 
 class DatasetChecks:
-    """Verificações comuns aos dois conjuntos."""
+    """Verificações comuns aos três conjuntos."""
 
     @classmethod
     def setUpClass(cls):
@@ -144,6 +147,14 @@ class SecondDatasetTest(DatasetChecks, unittest.TestCase):
     def test_no_phrase_repeats_the_first_set(self):
         first = {key(c["text"]) for c in json.loads(DATASET.read_text(encoding="utf-8"))["cases"]}
         self.assertEqual([], [c["text"] for c in self.cases if key(c["text"]) in first])
+
+
+class ThirdDatasetTest(DatasetChecks, unittest.TestCase):
+    path, sha256, minimums, total = THIRD, THIRD_SHA256, THIRD_MINIMUMS, 435
+
+    def test_no_phrase_repeats_the_other_sets(self):
+        others = {key(c["text"]) for p in (DATASET, SECOND) for c in json.loads(p.read_text(encoding="utf-8"))["cases"]}
+        self.assertEqual([], [c["text"] for c in self.cases if key(c["text"]) in others])
 
 
 if __name__ == "__main__":

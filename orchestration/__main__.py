@@ -341,8 +341,10 @@ def cmd_docs_set(paths, store, a):
 def cmd_anticipate(paths, store, a):
     """Opens the next pillar for development only. The current pillar keeps its gate, its criteria and its pending approval."""
     def build(state):
-        if a.pillar != gate.next_pillar(state["currentPillar"]):
-            raise RegistryError(f"Só o pilar seguinte a {state['currentPillar']} pode ser antecipado")
+        # Um pilar por vez, em ordem: o seguinte ao último já antecipado, cada um com a autorização literal do proprietário.
+        last = max([state["currentPillar"], *(n for n, p in state["pillars"].items() if p["status"] == "ANTICIPATED")])
+        if a.pillar not in (last, gate.next_pillar(last)):
+            raise RegistryError(f"Só o pilar seguinte a {last} pode ser antecipado")
         if state["pillars"][a.pillar]["status"] != "LOCKED":
             raise RegistryError(f"Pilar {a.pillar} já está {state['pillars'][a.pillar]['status']}")
         return [("pillar.anticipated", {"pillar": a.pillar, "authorization": {"by": "owner", "quote": a.quote,
