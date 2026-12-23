@@ -1,0 +1,139 @@
+{
+ "commit": "5820c29",
+ "environment": "EMULATOR",
+ "representsPocoPerformance": false,
+ "deviceModel": "Android ATD built for x86_64",
+ "systemBuild": "13847098",
+ "apiLevel": 36,
+ "repetitions": 3,
+ "diagnosisMs": {
+  "runs": [
+   6170.0,
+   6065.6,
+   7732.9
+  ],
+  "median": 6170.0,
+  "min": 6065.6,
+  "max": 7732.9,
+  "spreadPercent": 27.0
+ },
+ "measurements": {
+  "dot-i8/CPU_BASIC": {
+   "medianNs": {
+    "runs": [
+     18289,
+     16759,
+     32392
+    ],
+    "median": 18289,
+    "min": 16759,
+    "max": 32392,
+    "spreadPercent": 85.5
+   },
+   "p95Ns": {
+    "runs": [
+     313417,
+     316053,
+     5903514
+    ],
+    "median": 316053,
+    "min": 313417,
+    "max": 5903514,
+    "spreadPercent": 1768.7
+   }
+  },
+  "dot-i8/CPU_OPTIMIZED": {
+   "medianNs": {
+    "runs": [
+     17272,
+     21207,
+     18992
+    ],
+    "median": 18992,
+    "min": 17272,
+    "max": 21207,
+    "spreadPercent": 20.7
+   },
+   "p95Ns": {
+    "runs": [
+     26779,
+     33623,
+     24631
+    ],
+    "median": 26779,
+    "min": 24631,
+    "max": 33623,
+    "spreadPercent": 33.6
+   }
+  },
+  "snapshot em memória": {
+   "medianNs": {
+    "runs": [
+     1121,
+     949,
+     1159
+    ],
+    "median": 1121,
+    "min": 949,
+    "max": 1159,
+    "spreadPercent": 18.7
+   },
+   "p95Ns": {
+    "runs": [
+     1176,
+     1056,
+     1249
+    ],
+    "median": 1176,
+    "min": 1056,
+    "max": 1249,
+    "spreadPercent": 16.4
+   }
+  },
+  "referência Kotlin": {
+   "medianNs": {
+    "runs": [
+     18265,
+     18672,
+     19516
+    ],
+    "median": 18672,
+    "min": 18265,
+    "max": 19516,
+    "spreadPercent": 6.7
+   },
+   "p95Ns": {
+    "runs": [
+     22106,
+     30036,
+     25327
+    ],
+    "median": 25327,
+    "min": 22106,
+    "max": 30036,
+    "spreadPercent": 31.3
+   }
+  }
+ },
+ "gpu": {
+  "openGlEs": "OPERATION_VERIFIED",
+  "vulkan": "OPERATION_VERIFIED"
+ },
+ "validation": [
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  }
+ ]
+}

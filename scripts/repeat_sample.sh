@@ -14,6 +14,7 @@ for n in $(seq "${4:-3}"); do
   "${adb[@]}" shell am start -W -n "$package/com.elonext.poco.sample.Homologation" > /dev/null
   for _ in $(seq 60); do
     "${adb[@]}" logcat -d -s PocoDiagnostic | grep -q "DONE full=true" && break
+    "${adb[@]}" logcat -d -s AndroidRuntime:E | grep "Process: $package" && exit 1
     sleep 1
   done
   "${adb[@]}" logcat -d -s PocoDiagnostic | sed -n 's/.*\(DONE.*\)/\1/p'

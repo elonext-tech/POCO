@@ -124,7 +124,7 @@ class DiagnosticActivity : Activity() {
             output.text = text
             withContext(Dispatchers.IO) {
                 val evidence = HomologationEvidence(PocoEngineFactory.measurementContext(snapshot), elapsed, snapshot, report, validation, measurements)
-                getExternalFilesDir(null)?.resolve("poco-homologation.json")?.writeText(Json { encodeDefaults = true }.encodeToString(evidence))
+                getExternalFilesDir(null)?.resolve("poco-homologation.json")?.writeText(FORMAT.encodeToString(evidence))
             }
             val failed = validation?.failures?.size ?: 0
             val passed = validation?.components?.count { it.result == CheckResult.PASS } ?: 0
@@ -151,6 +151,7 @@ class DiagnosticActivity : Activity() {
     private companion object {
         const val HOMOLOGATION = "com.elonext.poco.sample.Homologation"
         val LOCK = Any()
+        val FORMAT = Json { encodeDefaults = true }
 
         @Volatile var instance: PocoEngine? = null
     }
