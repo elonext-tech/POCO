@@ -12,7 +12,7 @@
      "id": "PE-001.1",
      "title": "Todos os modelos do catálogo são identificados corretamente pelos campos do Build",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
       "catalog/poco/poco-catalog.json"
@@ -23,8 +23,21 @@
       "core-unit::RealCatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -32,7 +45,7 @@
      "id": "PE-001.2",
      "title": "Nenhuma identificação é inventada: sem prova suficiente o resultado é desconhecido",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt"
@@ -42,8 +55,21 @@
       "core-unit::FactTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -51,7 +77,7 @@
      "id": "PE-001.3",
      "title": "Modelo não cadastrado é tratado sem travamento",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
       "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
@@ -61,8 +87,21 @@
       "core-unit::FutureDeviceTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -70,7 +109,7 @@
      "id": "PE-001.4",
      "title": "Funciona integralmente offline",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/AndroidManifest.xml",
       "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
@@ -81,8 +120,27 @@
       "policy"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/policy.txt",
+       "kind": "static",
+       "sha256": "7c27631aac145e77a412d10f6a123efbdc67ca8cf606e891b745c722d2422863",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -90,7 +148,7 @@
      "id": "PE-001.5",
      "title": "Nomes comerciais parecidos, variantes regionais e aparelhos rebatizados são distinguidos; ROM modificada é sinalizada sem presumir autenticidade",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
       "catalog/poco/poco-catalog.json"
@@ -100,8 +158,21 @@
       "core-unit::RealCatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -109,7 +180,7 @@
      "id": "PE-001.6",
      "title": "IMEI, número de série, MAC e identificadores pessoais nunca são coletados",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
@@ -121,8 +192,33 @@
       "core-unit::ProviderContractTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/tests/policy.txt",
+       "kind": "static",
+       "sha256": "7c27631aac145e77a412d10f6a123efbdc67ca8cf606e891b745c722d2422863",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -137,12 +233,53 @@
      "id": "PE-002.1",
      "title": "HardwareProfile versionado e consistente entre consultas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/EngineSnapshot.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::SnapshotCodecTest",
+      "core-unit::PocoEngineTest",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -150,7 +287,7 @@
      "id": "PE-002.2",
      "title": "Informação que não pode ser consultada aparece como desconhecida, nunca com valor falso",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt",
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
@@ -162,8 +299,27 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -171,7 +327,7 @@
      "id": "PE-002.3",
      "title": "Cada recurso distingue informado pelo fabricante, detectado, testado, indisponível e desconhecido",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt",
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
@@ -183,8 +339,21 @@
       "core-unit::GpuAnalyzerTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -192,12 +361,66 @@
      "id": "PE-002.4",
      "title": "Câmera e microfone nunca são abertos na identificação básica",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+      "engine/src/main/AndroidManifest.xml"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "core-unit::PocoEngineTest",
+      "policy",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/policy.txt",
+       "kind": "static",
+       "sha256": "7c27631aac145e77a412d10f6a123efbdc67ca8cf606e891b745c722d2422863",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -212,7 +435,7 @@
      "id": "PE-003.1",
      "title": "Os SoCs cadastrados são reconhecidos",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
       "catalog/poco/poco-catalog.json"
@@ -222,8 +445,21 @@
       "core-unit::RealCatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -231,7 +467,7 @@
      "id": "PE-003.2",
      "title": "SoC desconhecido recebe perfil conservador",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
       "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
@@ -241,8 +477,21 @@
       "core-unit::RealCatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -250,7 +499,7 @@
      "id": "PE-003.3",
      "title": "Nenhuma capacidade é declarada apenas pela marca do SoC",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
@@ -262,8 +511,21 @@
       "core-unit::AdaptiveConfigurationTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -278,7 +540,7 @@
      "id": "PE-004.1",
      "title": "Zero falhas por instrução inválida nos caminhos otimizados",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/cpp/kernels/dispatch.cpp",
       "engine/src/main/cpp/cpu/cpu_info.cpp",
@@ -291,8 +553,21 @@
       "native-arm"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/native.json",
+       "kind": "static",
+       "sha256": "ca2e7b647696af675c264a97a5fa5311c0e59f6a519fb353a2a6f6d026743549",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [
       "Execução em QEMU, não em ARM físico."
      ],
@@ -302,7 +577,7 @@
      "id": "PE-004.2",
      "title": "Fallback genérico funciona quando a instrução não existe",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/cpp/kernels/dispatch.cpp",
       "engine/src/main/cpp/kernels/dot_scalar.cpp",
@@ -316,8 +591,27 @@
       "core-unit::RuntimeExecutorTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/native.json",
+       "kind": "static",
+       "sha256": "ca2e7b647696af675c264a97a5fa5311c0e59f6a519fb353a2a6f6d026743549",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -325,7 +619,7 @@
      "id": "PE-004.3",
      "title": "Recursos detectados são consistentes com o que o sistema informa",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/cpp/cpu/cpu_info.cpp",
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
@@ -335,8 +629,27 @@
       "core-unit::CpuAnalyzerTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/native.json",
+       "kind": "static",
+       "sha256": "ca2e7b647696af675c264a97a5fa5311c0e59f6a519fb353a2a6f6d026743549",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -344,7 +657,7 @@
      "id": "PE-004.4",
      "title": "Testes executados em arquitetura ARM, com o ambiente usado declarado",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/cpp/cpu/cpu_info.cpp",
       "engine/src/main/cpp/kernels/dispatch.cpp"
@@ -353,8 +666,21 @@
       "native-arm"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/native.json",
+       "kind": "static",
+       "sha256": "ca2e7b647696af675c264a97a5fa5311c0e59f6a519fb353a2a6f6d026743549",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [
       "Execução em QEMU, não em ARM físico."
      ],
@@ -371,33 +697,123 @@
      "id": "PE-005.1",
      "title": "GPU detectada sem travar aparelhos incompatíveis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt",
+      "engine/src/main/cpp/probe/vulkan_probe.cpp",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::PocoEngineTest",
+      "native-arm",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/native.json",
+       "kind": "static",
+       "sha256": "ca2e7b647696af675c264a97a5fa5311c0e59f6a519fb353a2a6f6d026743549",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Um defeito desconhecido do driver ainda pode encerrar o aplicativo uma vez; depois o marcador impede a repetição. A abertura normal não aciona drivers."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "PE-005.2",
      "title": "Todos os recursos gráficos são liberados, inclusive nos caminhos de erro",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt",
+      "engine/src/main/cpp/probe/vulkan_probe.cpp"
+     ],
+     "tests": [
+      "native-arm",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/native.json",
+       "kind": "static",
+       "sha256": "ca2e7b647696af675c264a97a5fa5311c0e59f6a519fb353a2a6f6d026743549",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Após travamento do driver, 6 objetos ficam retidos uma única vez por processo."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "PE-005.3",
      "title": "Anunciado, disponível, inicialização OK, teste OK e falha de driver são estados distintos",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
@@ -408,8 +824,27 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -424,7 +859,7 @@
      "id": "PE-006.1",
      "title": "Classificação em disponível, indisponível, desconhecido e verificado",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
@@ -433,8 +868,21 @@
       "core-unit::NeuralProfileTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -442,7 +890,7 @@
      "id": "PE-006.2",
      "title": "Nenhum falso positivo: sem prova de execução não há estado verificado",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/nativelayer/NativeProviders.kt",
@@ -453,8 +901,27 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -462,7 +929,7 @@
      "id": "PE-006.3",
      "title": "Hardware presente, interface acessível e execução comprovada são três fatos separados",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/cpp/probe/neural_probe.cpp",
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt"
@@ -472,8 +939,27 @@
       "native-arm"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/native.json",
+       "kind": "static",
+       "sha256": "ca2e7b647696af675c264a97a5fa5311c0e59f6a519fb353a2a6f6d026743549",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -488,7 +974,7 @@
      "id": "PE-007.1",
      "title": "Perfis corretos para aparelhos de entrada, intermediários e avançados",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
       "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
@@ -498,8 +984,21 @@
       "core-unit::AdaptiveConfigurationTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -507,7 +1006,7 @@
      "id": "PE-007.2",
      "title": "Situação de pouca memória é detectada e muda o perfil",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
@@ -519,8 +1018,27 @@
       "core-unit::AdaptiveConfigurationTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -528,7 +1046,7 @@
      "id": "PE-007.3",
      "title": "RAM virtual não é contada como RAM física",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
@@ -538,8 +1056,27 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -554,7 +1091,7 @@
      "id": "PE-008.1",
      "title": "Espaço insuficiente é detectado antes da escrita",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
@@ -564,8 +1101,27 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -573,7 +1129,7 @@
      "id": "PE-008.2",
      "title": "Falhas de escrita são evitadas ou tratadas sem deixar arquivo parcial",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/Persistence.kt"
      ],
@@ -581,8 +1137,21 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -590,7 +1159,7 @@
      "id": "PE-008.3",
      "title": "Nenhuma permissão de armazenamento desnecessária é declarada",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/src/main/AndroidManifest.xml"
      ],
@@ -598,8 +1167,21 @@
       "policy"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/policy.txt",
+       "kind": "static",
+       "sha256": "7c27631aac145e77a412d10f6a123efbdc67ca8cf606e891b745c722d2422863",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -614,12 +1196,38 @@
      "id": "PE-009.1",
      "title": "Nenhum acesso a API incompatível na versão mínima suportada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "gradle/libs.versions.toml"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api27"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -627,20 +1235,55 @@
      "id": "PE-009.2",
      "title": "Nenhum acesso a API incompatível ou removida nas versões atuais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "gradle/libs.versions.toml"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api36",
+      "instrumented-api37"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api37.txt",
+       "kind": "emulator",
+       "sha256": "4e61100a0c40c5b469311dbe98fbb3d10bc2f8688cf6d6b8fdd6c40bb8b78226",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "API 37 executada só em emulador."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "PE-009.3",
      "title": "minSdk definido por levantamento real dos aparelhos POCO, com a fonte registrada",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "gradle/libs.versions.toml",
       "catalog/poco/poco-catalog.json"
@@ -650,8 +1293,33 @@
       "core-unit::AndroidAnalyzerTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/catalog.txt",
+       "kind": "static",
+       "sha256": "eb8fc9a644291b8934275d69bd2d9c05fd494be106488d787854b3da5b497d77",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "docs/DEVICE_COMPATIBILITY.md",
+       "kind": "document",
+       "sha256": "09e2d6d92a7b1b7c6c211264958ceb615128686f2294dca1bfbbc1fce611b11f",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [
       "API de lançamento do POCO C31 desconhecida."
      ],
@@ -687,7 +1355,7 @@
      "id": "PE-010.2",
      "title": "Limitações do HyperOS documentadas",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
      ],
@@ -695,8 +1363,27 @@
       "core-unit::HyperOsAdapterTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "docs/OEM_LIMITATIONS.md",
+       "kind": "document",
+       "sha256": "dab6921fb169a2f2fd0e6d156a9b051abea0c654d73d3f6b95e039ce857461c7",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -704,7 +1391,7 @@
      "id": "PE-010.3",
      "title": "Resultado UNKNOWN quando a versão não pode ser detectada",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
      ],
@@ -712,8 +1399,21 @@
       "core-unit::HyperOsAdapterTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -728,7 +1428,7 @@
      "id": "PE-011.1",
      "title": "Versões conhecidas da MIUI são identificadas",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
      ],
@@ -736,8 +1436,21 @@
       "core-unit::MiuiAdapterTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -745,7 +1458,7 @@
      "id": "PE-011.2",
      "title": "Comportamento seguro quando a versão da MIUI não é identificável",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
      ],
@@ -754,8 +1467,21 @@
       "core-unit::GenericFallbackTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -763,7 +1489,7 @@
      "id": "PE-011.3",
      "title": "MIUI e HyperOS implementam a interface comum OemAdapter",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
      ],
@@ -773,8 +1499,21 @@
       "core-unit::GenericFallbackTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -789,7 +1528,7 @@
      "id": "PE-012.1",
      "title": "Nenhuma biblioteca nativa incompatível com as ABIs declaradas",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/build.gradle.kts",
       "tools/native/check_elf.py",
@@ -800,8 +1539,27 @@
       "core-unit::AbiAnalyzerTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/elf.txt",
+       "kind": "static",
+       "sha256": "14206793041cb77a93aef0c57d76a832c1114a854e5ee84d35fc7de75a0b0fdc",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -809,20 +1567,54 @@
      "id": "PE-012.2",
      "title": "Bibliotecas compatíveis com páginas de memória de 4 KB e 16 KB",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/build.gradle.kts",
+      "tools/native/check_elf.py"
+     ],
+     "tests": [
+      "elf",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/elf.txt",
+       "kind": "static",
+       "sha256": "14206793041cb77a93aef0c57d76a832c1114a854e5ee84d35fc7de75a0b0fdc",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "A biblioteca x86_64 carregou em emulador de 16 KB; da arm64, só o alinhamento do ELF foi conferido."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "PE-012.3",
      "title": "Impacto de tamanho medido para cada ABI",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "engine/build.gradle.kts",
       "tools/native/check_elf.py"
@@ -831,8 +1623,21 @@
       "elf"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/elf.txt",
+       "kind": "static",
+       "sha256": "14206793041cb77a93aef0c57d76a832c1114a854e5ee84d35fc7de75a0b0fdc",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -847,7 +1652,7 @@
      "id": "PE-013.1",
      "title": "Todos os componentes consultam o registro, sem detecção duplicada",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt",
@@ -857,8 +1662,21 @@
       "core-unit::AuditRegressionTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -866,7 +1684,7 @@
      "id": "PE-013.2",
      "title": "Atualização atômica sob concorrência",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
       "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
@@ -876,8 +1694,21 @@
       "core-unit::PocoEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -885,7 +1716,7 @@
      "id": "PE-013.3",
      "title": "Snapshots entregues aos consumidores são imutáveis",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt"
@@ -895,8 +1726,21 @@
       "core-unit::CapabilityRegistryTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -904,7 +1748,7 @@
      "id": "PE-013.4",
      "title": "Esquema do registro é versionado",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/SchemaMigrations.kt",
       "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt"
@@ -914,8 +1758,21 @@
       "core-unit::CapabilityRegistryTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -930,7 +1787,7 @@
      "id": "PE-014.1",
      "title": "Cobertura integral dos modelos POCO encontrados nas fontes adotadas",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "catalog/poco/poco-catalog.json",
       "catalog/poco/coverage.json",
@@ -941,8 +1798,27 @@
       "core-unit::RealCatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/catalog.txt",
+       "kind": "static",
+       "sha256": "eb8fc9a644291b8934275d69bd2d9c05fd494be106488d787854b3da5b497d77",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -950,7 +1826,7 @@
      "id": "PE-014.2",
      "title": "Divergências entre fontes registradas",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "catalog/poco/discrepancies.json",
       "tools/catalog/build_catalog.py"
@@ -959,8 +1835,27 @@
       "catalog"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/catalog.txt",
+       "kind": "static",
+       "sha256": "eb8fc9a644291b8934275d69bd2d9c05fd494be106488d787854b3da5b497d77",
+       "device": null
+      },
+      {
+       "path": "catalog/poco/discrepancies.json",
+       "kind": "static",
+       "sha256": "a191ab8045b29ad6b58384ff488e35e2b527593f3d4591cf8684e6a8cb45d317",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -968,7 +1863,7 @@
      "id": "PE-014.3",
      "title": "Nenhum modelo fictício: toda entrada tem fonte rastreável",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "catalog/poco/poco-catalog.json",
       "tools/catalog/build_catalog.py"
@@ -978,8 +1873,27 @@
       "core-unit::RealCatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/catalog.txt",
+       "kind": "static",
+       "sha256": "eb8fc9a644291b8934275d69bd2d9c05fd494be106488d787854b3da5b497d77",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -987,7 +1901,7 @@
      "id": "PE-014.4",
      "title": "A base pode ser atualizada de forma independente do código",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/Persistence.kt",
@@ -998,8 +1912,21 @@
       "core-unit::PocoEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1014,13 +1941,22 @@
      "id": "PE-015.1",
      "title": "Resultados reproduzíveis, com variação registrada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
+      "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+      "scripts/repeat_sample.sh"
+     ],
+     "tests": [
+      "core-unit::BoundedBenchmarkTest",
+      "sample-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Repetições em emulador; variação alta, sobretudo no P95."
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -1048,7 +1984,7 @@
      "id": "PE-015.3",
      "title": "Medição em desktop ou emulador é rotulada e nunca apresentada como desempenho em POCO",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
@@ -1058,8 +1994,27 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1074,7 +2029,7 @@
      "id": "PE-016.1",
      "title": "Configuração consistente em todos os cenários testados",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
      ],
@@ -1082,8 +2037,21 @@
       "core-unit::AdaptiveConfigurationTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1091,7 +2059,7 @@
      "id": "PE-016.2",
      "title": "Aparelhos desconhecidos e de entrada recebem configuração segura",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
      ],
@@ -1100,8 +2068,21 @@
       "core-unit::FutureDeviceTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1109,7 +2090,7 @@
      "id": "PE-016.3",
      "title": "Histerese impede oscilação entre configurações",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
      ],
@@ -1117,8 +2098,21 @@
       "core-unit::AdaptiveConfigurationTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1126,7 +2120,7 @@
      "id": "PE-016.4",
      "title": "Cada decisão informa o motivo",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
      ],
@@ -1134,8 +2128,21 @@
       "core-unit::AdaptiveConfigurationTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1150,7 +2157,7 @@
      "id": "PE-017.1",
      "title": "Nenhuma política permite execução ilimitada de threads, memória ou tempo",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt"
      ],
@@ -1158,8 +2165,21 @@
       "core-unit::ResourcePolicyTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1167,7 +2187,7 @@
      "id": "PE-017.2",
      "title": "Nenhuma política permite execução incompatível com as capacidades do aparelho",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt",
       "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
@@ -1177,8 +2197,21 @@
       "core-unit::RuntimeSelectorTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1186,7 +2219,7 @@
      "id": "PE-017.3",
      "title": "Combinações extremas de entrada continuam dentro dos limites",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt"
      ],
@@ -1195,8 +2228,21 @@
       "core-unit::SystemStateTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1211,7 +2257,7 @@
      "id": "PE-018.1",
      "title": "Mesma entrada produz sempre a mesma escolha",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
      ],
@@ -1219,8 +2265,21 @@
       "core-unit::RuntimeSelectorTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1228,7 +2287,7 @@
      "id": "PE-018.2",
      "title": "Somente backend compatível é escolhido",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
      ],
@@ -1236,8 +2295,21 @@
       "core-unit::RuntimeSelectorTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1245,7 +2317,7 @@
      "id": "PE-018.3",
      "title": "Falha do backend leva ao fallback correto",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt",
       "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt"
@@ -1254,8 +2326,21 @@
       "core-unit::RuntimeExecutorTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1270,7 +2355,7 @@
      "id": "PE-019.1",
      "title": "Testes de injeção de falhas passam sem travamento",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
       "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
@@ -1280,8 +2365,21 @@
       "core-unit::SafeFallbackTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1289,7 +2387,7 @@
      "id": "PE-019.2",
      "title": "Nenhum estado inconsistente permanece depois da falha",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
       "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
@@ -1300,8 +2398,21 @@
       "core-unit::AuditRegressionTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1309,7 +2420,7 @@
      "id": "PE-019.3",
      "title": "A cadeia de fallback sempre termina em uma opção segura",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
       "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
@@ -1320,8 +2431,21 @@
       "core-unit::RuntimeExecutorTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1336,12 +2460,50 @@
      "id": "PE-020.1",
      "title": "Nenhum monitoramento contínuo em repouso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1369,12 +2531,50 @@
      "id": "PE-020.3",
      "title": "Todos os observadores são encerrados quando não há consumidor",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1389,12 +2589,52 @@
      "id": "PE-021.1",
      "title": "Inicialização completa sem permissões sensíveis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "engine/src/main/AndroidManifest.xml",
+      "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "policy",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/policy.txt",
+       "kind": "static",
+       "sha256": "7c27631aac145e77a412d10f6a123efbdc67ca8cf606e891b745c722d2422863",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api27.txt",
+       "kind": "emulator",
+       "sha256": "559a7fb1c9d2c81fba352dca098f68b09124366b4f6f4c88c341cd552fa4897e",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api30.txt",
+       "kind": "emulator",
+       "sha256": "ac07fe9f2fe5cb510026c6813643266100dc6678f6e61a10a8a2e6bb31bad6c8",
+       "device": null
+      },
+      {
+       "path": "reports/emulator/instrumented-api36.txt",
+       "kind": "emulator",
+       "sha256": "c09159a46974f45f117165ce29d7d0035e42f0440aead1e8bcd5f6e56ad3a319",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1402,7 +2642,7 @@
      "id": "PE-021.2",
      "title": "Comportamento seguro quando o usuário nega uma permissão",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
@@ -1412,8 +2652,27 @@
       "core-unit::PermissionTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1421,7 +2680,7 @@
      "id": "PE-021.3",
      "title": "Estado das permissões informado sem abrir solicitação ao usuário",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
@@ -1430,8 +2689,21 @@
       "android-unit::AndroidProvidersTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1446,7 +2718,7 @@
      "id": "PE-022.1",
      "title": "Cada provedor pode ser substituído sem mudar os consumidores",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
@@ -1456,8 +2728,21 @@
       "core-unit::PocoEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1465,7 +2750,7 @@
      "id": "PE-022.2",
      "title": "Cada provedor é testável de forma isolada",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
@@ -1475,8 +2760,27 @@
       "core-unit::PocoEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "ece276b12de88bf222163e8cc49ec6e0bdc0eed48ea0d73c30091dd3802ee6ae",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1484,7 +2788,7 @@
      "id": "PE-022.3",
      "title": "Cada provedor pode ser integrado de forma independente",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
       "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
@@ -1494,8 +2798,21 @@
       "core-unit::PocoEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1510,7 +2827,7 @@
      "id": "PE-023.1",
      "title": "Toda falha prevista tem código de diagnóstico identificável",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt",
       "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt"
@@ -1520,8 +2837,21 @@
       "core-unit::DiagnosticEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1529,7 +2859,7 @@
      "id": "PE-023.2",
      "title": "Cada diagnóstico indica uma ação",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt",
       "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt"
@@ -1538,8 +2868,21 @@
       "core-unit::DiagnosticEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1547,7 +2890,7 @@
      "id": "PE-023.3",
      "title": "O diagnóstico não expõe dados pessoais",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt",
       "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt"
@@ -1557,8 +2900,21 @@
       "core-unit::PocoEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [
       "Caminhos de cartão SD (/storage/XXXX-XXXX/) não são mascarados."
      ],
@@ -1575,7 +2931,7 @@
      "id": "PE-024.1",
      "title": "Modelo não cadastrado segue fluxo seguro",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
       "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
@@ -1584,8 +2940,21 @@
       "core-unit::FutureDeviceTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1593,7 +2962,7 @@
      "id": "PE-024.2",
      "title": "Modelo não cadastrado nunca é marcado como homologado",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
       "catalog/poco/poco-catalog.json"
@@ -1603,8 +2972,21 @@
       "core-unit::RealCatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1612,7 +2994,7 @@
      "id": "PE-024.3",
      "title": "Atualização do catálogo só é aceita com assinatura válida",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt"
      ],
@@ -1620,8 +3002,21 @@
       "core-unit::SignedCatalogUpdateTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1629,7 +3024,7 @@
      "id": "PE-024.4",
      "title": "Atualização do catálogo não executa código",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt",
       "core/src/main/kotlin/com/elonext/poco/core/catalog/Catalog.kt"
@@ -1639,8 +3034,21 @@
       "core-unit::CatalogTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1675,7 +3083,7 @@
      "id": "PE-025.2",
      "title": "Inconsistências entre componentes são detectadas",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "core/src/main/kotlin/com/elonext/poco/core/validation/ValidationEngine.kt"
      ],
@@ -1683,8 +3091,21 @@
       "core-unit::ValidationEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1692,7 +3113,7 @@
      "id": "PE-025.3",
      "title": "A validação falha quando falta evidência",
      "mandatory": true,
-     "state": "TESTED",
+     "state": "VERIFIED",
      "implementation": [
       "orchestration/rules.py",
       "orchestration/gate.py",
@@ -1703,8 +3124,27 @@
       "core-unit::ValidationEngineTest"
      ],
      "result": null,
-     "commit": "5574f4d",
-     "evidence": [],
+     "commit": "caec370",
+     "evidence": [
+      {
+       "path": "reports/tests/orchestration.txt",
+       "kind": "static",
+       "sha256": "691c2c4da04bf61f591a6e39761cba93d9ac3d82684019be7f2ff82af2b0f246",
+       "device": null
+      },
+      {
+       "path": "reports/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "a9b34b3a32de1d83a19e75b0d3e1ea1e3691ba3661dd7cbb8dc5474a7d32c0de",
+       "device": null
+      },
+      {
+       "path": "reports/audit/revisao-2.md",
+       "kind": "audit",
+       "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1758,7 +3198,7 @@
    "id": "PG-003",
    "title": "SBOM gerado e conferido",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "tools/security/supply_chain.py"
    ],
@@ -1766,8 +3206,27 @@
     "supply-chain"
    ],
    "result": null,
-   "commit": "5574f4d",
-   "evidence": [],
+   "commit": "caec370",
+   "evidence": [
+    {
+     "path": "reports/vulnerabilities.json",
+     "kind": "static",
+     "sha256": "6c0cfd9aadda3051822ca6e49a8dc80d354092e8584bdcb590f17956ab621f94",
+     "device": null
+    },
+    {
+     "path": "reports/sbom.cdx.json",
+     "kind": "static",
+     "sha256": "3b5094cf8be1734e74397ccab6aa7dbd9345358b28259cdcd49115f9586f900b",
+     "device": null
+    },
+    {
+     "path": "reports/audit/revisao-2.md",
+     "kind": "audit",
+     "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1775,7 +3234,7 @@
    "id": "PG-004",
    "title": "Licenças das dependências conferidas",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "tools/security/supply_chain.py"
    ],
@@ -1783,8 +3242,33 @@
     "supply-chain"
    ],
    "result": null,
-   "commit": "5574f4d",
-   "evidence": [],
+   "commit": "caec370",
+   "evidence": [
+    {
+     "path": "reports/vulnerabilities.json",
+     "kind": "static",
+     "sha256": "6c0cfd9aadda3051822ca6e49a8dc80d354092e8584bdcb590f17956ab621f94",
+     "device": null
+    },
+    {
+     "path": "reports/sbom.cdx.json",
+     "kind": "static",
+     "sha256": "3b5094cf8be1734e74397ccab6aa7dbd9345358b28259cdcd49115f9586f900b",
+     "device": null
+    },
+    {
+     "path": "THIRD_PARTY_LICENSES.md",
+     "kind": "document",
+     "sha256": "d5fdaf7cc0a13724015a6136fa3f0c91ce238c96fd05e46b29ec276167401c67",
+     "device": null
+    },
+    {
+     "path": "reports/audit/revisao-2.md",
+     "kind": "audit",
+     "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1792,7 +3276,7 @@
    "id": "PG-005",
    "title": "Verificação de vulnerabilidades das dependências executada",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "tools/security/supply_chain.py"
    ],
@@ -1800,8 +3284,21 @@
     "supply-chain"
    ],
    "result": null,
-   "commit": "5574f4d",
-   "evidence": [],
+   "commit": "caec370",
+   "evidence": [
+    {
+     "path": "reports/vulnerabilities.json",
+     "kind": "static",
+     "sha256": "6c0cfd9aadda3051822ca6e49a8dc80d354092e8584bdcb590f17956ab621f94",
+     "device": null
+    },
+    {
+     "path": "reports/audit/revisao-2.md",
+     "kind": "audit",
+     "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+     "device": null
+    }
+   ],
    "limitations": [
     "cpu_features fica fora da base Maven consultada; 8 avisos em ferramentas de desenvolvimento, nenhum no que é distribuído."
    ],
@@ -1811,7 +3308,7 @@
    "id": "PG-006",
    "title": "Build reproduzível: duas compilações limpas geram o mesmo artefato",
    "mandatory": true,
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "scripts/reproducible.sh"
    ],
@@ -1819,8 +3316,21 @@
     "reproducible-build"
    ],
    "result": null,
-   "commit": "5574f4d",
-   "evidence": [],
+   "commit": "caec370",
+   "evidence": [
+    {
+     "path": "reports/reproducible.txt",
+     "kind": "static",
+     "sha256": "c6ccb19c2dde439b84d6bc5a144397e5ba7b7b3b2b3a5b23bf152423e747b64f",
+     "device": null
+    },
+    {
+     "path": "reports/audit/revisao-2.md",
+     "kind": "audit",
+     "sha256": "29f3bd1353c7ea767c287da3dfa9584859bf517f6e505a8a70897936a8e16b09",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },

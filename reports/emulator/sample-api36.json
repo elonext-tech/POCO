@@ -1,126 +1,126 @@
 {
- "commit": "299f3b6",
- "apkSha256": "4b453bec41f41945e275f54735c14f90e1650fe31ce0d5b80f6e831b994a2010",
+ "commit": "056d2c9",
+ "apkSha256": "1b3a968ff5c412958564722ae30aa589fbf350fcc237ea6efce1c6e3f2211530",
  "context": {
   "environment": "EMULATOR",
-  "deviceModel": "Android ATD built for x86_64",
-  "systemBuild": "13847098",
+  "deviceModel": "sdk_gphone16k_x86_64",
+  "systemBuild": "13894323",
   "engineVersion": "0.1.0",
   "conditions": {},
   "isPoco": false
  },
  "environment": "EMULATOR",
  "representsPocoPerformance": false,
- "deviceModel": "Android ATD built for x86_64",
- "systemBuild": "13847098",
+ "deviceModel": "sdk_gphone16k_x86_64",
+ "systemBuild": "13894323",
  "apiLevel": 36,
  "repetitions": 3,
  "diagnosisMs": {
   "runs": [
-   24824.2,
-   24624.4,
-   16155.0
+   10843.6,
+   8550.3,
+   9271.5
   ],
-  "median": 24624.4,
-  "min": 16155.0,
-  "max": 24824.2,
-  "spreadPercent": 35.2
+  "median": 9271.5,
+  "min": 8550.3,
+  "max": 10843.6,
+  "spreadPercent": 24.7
  },
  "measurements": {
   "dot-i8/CPU_BASIC": {
    "medianNs": {
     "runs": [
-     294901,
-     37559,
-     35186
+     230760,
+     290451,
+     290694
     ],
-    "median": 37559,
-    "min": 35186,
-    "max": 294901,
-    "spreadPercent": 691.5
+    "median": 290451,
+    "min": 230760,
+    "max": 290694,
+    "spreadPercent": 20.6
    },
    "p95Ns": {
     "runs": [
-     12931941,
-     75855,
-     629110
+     4873044,
+     7072726,
+     5487965
     ],
-    "median": 629110,
-    "min": 75855,
-    "max": 12931941,
-    "spreadPercent": 2043.5
+    "median": 5487965,
+    "min": 4873044,
+    "max": 7072726,
+    "spreadPercent": 40.1
    }
   },
   "dot-i8/CPU_OPTIMIZED": {
    "medianNs": {
     "runs": [
-     17024,
-     35019,
-     36200
+     17209,
+     16995,
+     15071
     ],
-    "median": 35019,
-    "min": 17024,
-    "max": 36200,
-    "spreadPercent": 54.8
+    "median": 16995,
+    "min": 15071,
+    "max": 17209,
+    "spreadPercent": 12.6
    },
    "p95Ns": {
     "runs": [
-     32705,
-     62801,
-     61112
+     26420,
+     23758,
+     20218
     ],
-    "median": 61112,
-    "min": 32705,
-    "max": 62801,
-    "spreadPercent": 49.2
+    "median": 23758,
+    "min": 20218,
+    "max": 26420,
+    "spreadPercent": 26.1
    }
   },
   "snapshot em memória": {
    "medianNs": {
     "runs": [
-     2368,
-     4472,
-     5795
+     1093,
+     1062,
+     1014
     ],
-    "median": 4472,
-    "min": 2368,
-    "max": 5795,
-    "spreadPercent": 76.6
+    "median": 1062,
+    "min": 1014,
+    "max": 1093,
+    "spreadPercent": 7.4
    },
    "p95Ns": {
     "runs": [
-     3231,
-     5133,
-     6482
+     1161,
+     2275,
+     1227
     ],
-    "median": 5133,
-    "min": 3231,
-    "max": 6482,
-    "spreadPercent": 63.3
+    "median": 1227,
+    "min": 1161,
+    "max": 2275,
+    "spreadPercent": 90.8
    }
   },
   "referência Kotlin": {
    "medianNs": {
     "runs": [
-     19342,
-     35797,
-     35145
+     16938,
+     290910,
+     278429
     ],
-    "median": 35145,
-    "min": 19342,
-    "max": 35797,
-    "spreadPercent": 46.8
+    "median": 278429,
+    "min": 16938,
+    "max": 290910,
+    "spreadPercent": 98.4
    },
    "p95Ns": {
     "runs": [
-     31458,
-     58031,
-     57237
+     22540,
+     7105984,
+     4694872
     ],
-    "median": 57237,
-    "min": 31458,
-    "max": 58031,
-    "spreadPercent": 46.4
+    "median": 4694872,
+    "min": 22540,
+    "max": 7105984,
+    "spreadPercent": 150.9
    }
   }
  },
@@ -135,13 +135,13 @@
    "FAIL": 0
   },
   {
-   "PASS": 21,
-   "NOT_EVALUATED": 4,
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
    "FAIL": 0
   },
   {
-   "PASS": 21,
-   "NOT_EVALUATED": 4,
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
    "FAIL": 0
   }
  ]

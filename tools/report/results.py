@@ -21,7 +21,7 @@ def tests() -> str:
     runs = [f.read_text("utf-8").splitlines() for f in sorted((ROOT / "reports/emulator").glob("instrumented-api*.txt"))]
     # Só conta execução completa e sem falha; os ensaios `-lento` ficam como registro.
     headers = [r[0] for r in runs if any(line.startswith("OK (") for line in r) and not any(line.startswith(("FAIL", "SKIP")) for line in r)]
-    large = [h.split()[1] for h in headers if " pagina 16384 " in h]
+    large = sorted({h.split()[1] for h in headers if " pagina 16384 " in h})
     api37 = any(h.startswith("api 37 ") for h in headers)
     return "\n".join([
         "# Relatório de testes", "", NOTE, "",
@@ -63,6 +63,8 @@ def performance() -> str:
     out += [f"- {line}" for line in (ROOT / "reports/elf.txt").read_text("utf-8").splitlines() if ":" in line and not line.startswith("OK")]
     out += ["", "## Emulador: três processos novos por versão", "", "Variação = (máximo - mínimo) / mediana entre as três execuções.", ""]
     for file in sorted((ROOT / "reports/emulator").glob("sample-api*.json")):
+        if "descartada" in file.name:
+            continue  # guardada só como histórico; o motivo está em reports/audit/revisao-2.md
         d = json.loads(file.read_text("utf-8"))
         t = d["diagnosisMs"]
         out += [f"### API {d['apiLevel']} ({d['environment']}, `{file.relative_to(ROOT)}`)", "",

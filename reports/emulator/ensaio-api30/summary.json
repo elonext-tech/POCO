@@ -1,0 +1,252 @@
+{
+ "environment": "EMULATOR",
+ "context": {
+  "environment": "EMULATOR",
+  "deviceModel": "Android SDK built for x86_64",
+  "systemBuild": "10067904",
+  "engineVersion": "0.1.0",
+  "conditions": {},
+  "isPoco": false
+ },
+ "rehearsal": true,
+ "device": {
+  "catalogId": null,
+  "match": "NOT_POCO",
+  "romSignals": [
+   "TEST_KEYS",
+   "NON_USER_BUILD"
+  ],
+  "codename": "generic_x86_64"
+ },
+ "oem": {
+  "kind": "GENERIC",
+  "version": {
+   "value": null,
+   "state": "UNKNOWN",
+   "source": "",
+   "confidence": "NONE",
+   "note": "interface do fabricante não identificada"
+  },
+  "region": {
+   "value": null,
+   "state": "UNKNOWN",
+   "source": "",
+   "confidence": "NONE",
+   "note": ""
+  },
+  "restrictions": [
+   {
+    "id": "battery-optimization",
+    "active": {
+     "value": true,
+     "state": "DETECTED",
+     "source": "PowerManager.isIgnoringBatteryOptimizations",
+     "confidence": "HIGH",
+     "note": ""
+    },
+    "guidance": "Configurações > Bateria: escolha 'Sem restrições' para o aplicativo, se quiser recursos em segundo plano."
+   },
+   {
+    "id": "background-restricted",
+    "active": {
+     "value": false,
+     "state": "DETECTED",
+     "source": "ActivityManager.isBackgroundRestricted",
+     "confidence": "HIGH",
+     "note": ""
+    },
+    "guidance": "Informações do app > Bateria: permita uso em segundo plano."
+   },
+   {
+    "id": "standby-bucket-limited",
+    "active": {
+     "value": false,
+     "state": "DETECTED",
+     "source": "UsageStatsManager.getAppStandbyBucket",
+     "confidence": "HIGH",
+     "note": ""
+    },
+    "guidance": "O Android reduz tarefas de aplicativos pouco usados; o uso normal do aplicativo desfaz a restrição."
+   },
+   {
+    "id": "power-save",
+    "active": {
+     "value": false,
+     "state": "DETECTED",
+     "source": "PowerManager.isPowerSaveMode",
+     "confidence": "HIGH",
+     "note": ""
+    },
+    "guidance": "A economia de bateria está sob controle do usuário; o engine reduz o próprio consumo."
+   },
+   {
+    "id": "notifications-disabled",
+    "active": {
+     "value": false,
+     "state": "DETECTED",
+     "source": "NotificationManager.areNotificationsEnabled",
+     "confidence": "HIGH",
+     "note": ""
+    },
+    "guidance": "Notificações são necessárias para serviços visíveis; peça somente quando o recurso for ligado."
+   }
+  ],
+  "limitations": [
+   "Depois de 'Forçar parada', nada roda até o usuário abrir o aplicativo novamente."
+  ]
+ },
+ "apiLevel": 30,
+ "abis": "x86_64,x86",
+ "pageSize": 4096,
+ "commit": "728e2b99c70e1bc947db0eb4e661ab76490aa6c8",
+ "apkSha256": {
+  "engineTest": "0c9f5b0ba0157ef48b4d9a19b1587169d8df2c6e20c33da7735ff862ca4b6c20",
+  "sample": "1b3a968ff5c412958564722ae30aa589fbf350fcc237ea6efce1c6e3f2211530"
+ },
+ "degraded": [
+  "memory",
+  "storage"
+ ],
+ "instrumented": true,
+ "diagnosis": true,
+ "validationFailures": 0,
+ "gpu": {
+  "openGlEs": "OPERATION_VERIFIED",
+  "vulkan": "DRIVER_FAILURE"
+ },
+ "neural": {
+  "announced": {
+   "value": null,
+   "state": "UNKNOWN",
+   "source": "",
+   "confidence": "NONE",
+   "note": ""
+  },
+  "backends": [
+   {
+    "id": "nnapi-sample_all",
+    "kind": "REFERENCE_CPU",
+    "access": "DETECTED",
+    "verifiedOperations": [],
+    "failure": null,
+    "detail": "NNAPI versão JUST_AN_EXAMPLE, nível 30"
+   },
+   {
+    "id": "nnapi-sample_float_fast",
+    "kind": "REFERENCE_CPU",
+    "access": "DETECTED",
+    "verifiedOperations": [],
+    "failure": null,
+    "detail": "NNAPI versão JUST_AN_EXAMPLE, nível 30"
+   },
+   {
+    "id": "nnapi-sample_float_slow",
+    "kind": "REFERENCE_CPU",
+    "access": "DETECTED",
+    "verifiedOperations": [],
+    "failure": null,
+    "detail": "NNAPI versão JUST_AN_EXAMPLE, nível 30"
+   },
+   {
+    "id": "nnapi-sample_minimal",
+    "kind": "REFERENCE_CPU",
+    "access": "DETECTED",
+    "verifiedOperations": [],
+    "failure": null,
+    "detail": "NNAPI versão JUST_AN_EXAMPLE, nível 30"
+   },
+   {
+    "id": "nnapi-sample_quant",
+    "kind": "REFERENCE_CPU",
+    "access": "DETECTED",
+    "verifiedOperations": [],
+    "failure": null,
+    "detail": "NNAPI versão JUST_AN_EXAMPLE, nível 30"
+   },
+   {
+    "id": "nnapi-reference",
+    "kind": "REFERENCE_CPU",
+    "access": "DETECTED",
+    "verifiedOperations": [],
+    "failure": null,
+    "detail": "NNAPI versão 10067904, nível 10000"
+   }
+  ],
+  "discoveryCompleted": true
+ },
+ "basicMs": {
+  "runs": [
+   5425.68,
+   9332.81,
+   6199.94,
+   6632.76,
+   6552.1,
+   7058.95,
+   6747.6,
+   7897.2,
+   7855.56,
+   10497.74,
+   7430.64,
+   7473.64,
+   7364.92,
+   9115.44,
+   8019.17,
+   6916.33,
+   8953.13,
+   9741.79,
+   6986.49,
+   8488.6
+  ],
+  "median": 7452.14,
+  "p95": 9741.79,
+  "max": 10497.74
+ },
+ "cacheMs": {
+  "runs": [
+   5830.91,
+   4787.02,
+   7190.72,
+   5020.08,
+   7875.6,
+   5358.79,
+   4964.58,
+   6454.26,
+   5085.13,
+   5213.08,
+   6226.28,
+   6438.97,
+   6545.68,
+   6979.98,
+   8422.17,
+   7329.8,
+   8762.3,
+   8048.82,
+   7533.08,
+   7437.75
+  ],
+  "median": 6499.97,
+  "p95": 8422.17,
+  "max": 8762.3
+ },
+ "monitor": {
+  "valid": true,
+  "seconds": 302,
+  "cpuSeconds": 0.02,
+  "cpuPercentOfOneCore": 0.007,
+  "estimatedMah": 8.9e-07,
+  "background": {
+   "seconds": 60,
+   "cpuSeconds": 0.01,
+   "cpuPercentOfOneCore": 0.017
+  },
+  "note": "Tela acesa e aplicativo em primeiro plano conferidos a cada 10 s; cabo USB ligado; mAh é estimativa do próprio Android e inclui o desenho da tela."
+ },
+ "criteria": {
+  "PE-010.1": "NOT_PHYSICAL",
+  "PE-015.2": "NOT_PHYSICAL",
+  "PG-001": "NOT_PHYSICAL",
+  "PG-002": "NOT_PHYSICAL",
+  "PE-020.2": "NOT_PHYSICAL",
+  "PG-009": "NOT_PHYSICAL"
+ }
+}
