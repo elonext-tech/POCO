@@ -7,7 +7,7 @@ import java.io.IOException
 import java.math.BigDecimal
 
 /**
- * Prova da delegação ao XNNPACK. O LiteRT não oferece API pública para isso, mas escreve no log quantos nós
+ * Segunda fonte da prova da delegação ao XNNPACK, para quando o plano de execução não decide. O LiteRT escreve no log quantos nós
  * entregou a cada delegado. Lê-se somente o log deste processo (não exige permissão), desta thread e no
  * intervalo de [observe]: só o que rodou ali pode ter escrito a linha. Sem ela não há prova.
  */
@@ -44,8 +44,8 @@ internal object DelegateLog : DelegateObserver {
     private fun search(thread: Int, interval: LongRange, stop: () -> Boolean): XnnpackDelegation? {
         // A escrita é assíncrona e o Android ainda pode descartar linhas sob carga; nesse caso não há prova.
         repeat(ATTEMPTS) { attempt ->
-            if (stop()) return null
             if (attempt > 0) Thread.sleep(50)
+            if (stop()) return null
             XnnpackDelegation.parse(messages(read(command(interval.first.takeIf { attempt < ATTEMPTS - 1 }), stop), Process.myPid(), thread, interval))?.let { return it }
         }
         return null

@@ -311,6 +311,7 @@ public class NeuralEngine(
                     execution.attempts += Attempt(facts.backend, facts.engine, error)
                     // Carregar devagar não é defeito do motor; não conseguir carregar é, uma vez por carregamento.
                     if (unprepared?.defect == true) registry.failure(facts.engine, error, countsForBreaker = true) else breaker.release()
+                    if (error.code == NeuralErrorCode.MEMORY_EXHAUSTED) trim()
                     continue
                 }
             }

@@ -12,7 +12,10 @@ import java.util.concurrent.atomic.AtomicBoolean
  * O custo é limitado: uma só thread, um carregamento por vez e um por motor. Em troca, um motor cuja
  * biblioteca trava adia o preparo dos outros; a CPU de referência não tem biblioteca e continua atendendo.
  */
-internal class RuntimePreparer(private val clock: EngineClock) : AutoCloseable {
+internal class RuntimePreparer(
+    private val clock: EngineClock,
+    private val start: (Runnable) -> Thread = { Thread(it, "poco-neural-runtime").apply { isDaemon = true; start() } },
+) : AutoCloseable {
     sealed interface Outcome {
         data object Ready : Outcome
         /** Continua carregando; quem chamou segue por outro motor. */
@@ -47,7 +50,11 @@ internal class RuntimePreparer(private val clock: EngineClock) : AutoCloseable {
     suspend fun prepare(name: String, waitMs: Long, block: () -> Unit): Outcome {
         val task = synchronized(this) {
             if (closed) return Outcome.Loading
-            tasks.getOrPut(name) { Task(block, clock.monotonicNs()).also { queue += name to it; startWorker() } }
+            tasks[name] ?: Task(block, clock.monotonicNs()).also {
+                // Sem memória para a thread, nada fica na fila e quem pediu segue por outro motor.
+                try { startWorker(name to it) } catch (e: OutOfMemoryError) { return Outcome.Failed(e) }
+                tasks[name] = it
+            }
         }
         if (task.result.isCompleted) return task.result.await()
         val left = waitMs - (clock.monotonicNs() - task.startedNs) / 1_000_000
@@ -55,9 +62,10 @@ internal class RuntimePreparer(private val clock: EngineClock) : AutoCloseable {
         return withTimeoutOrNull(left) { task.result.await() } ?: Outcome.Loading
     }
 
-    private fun startWorker() {
+    private fun startWorker(entry: Pair<String, Task>) {
+        queue += entry
         if (worker != null) return
-        worker = Thread(::work, "poco-neural-runtime").apply { isDaemon = true; start() }
+        try { worker = start(::work) } catch (e: OutOfMemoryError) { queue -= entry; throw e }
     }
 
     private fun work() {

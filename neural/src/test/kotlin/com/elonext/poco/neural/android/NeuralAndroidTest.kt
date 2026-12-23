@@ -212,6 +212,20 @@ class NeuralAndroidTest {
         assertEquals(9, calls); assertEquals(1, found)
     }
 
+    @Test fun onlyAShorterPlanProvesDelegation() {
+        assertNull(ReducedPlan.of(9, 9)); assertNull(ReducedPlan.of(1, 1)); assertNull(ReducedPlan.of(9, 10)); assertNull(ReducedPlan.of(9, 0))
+        val placement = cpuPlacement(true, null, ReducedPlan.of(9, 2))
+        assertEquals(PlacementEvidence.RUNTIME_REPORT, placement.evidence); assertTrue("2 nós para 9" in placement.detail)
+        assertEquals(PlacementEvidence.NONE, cpuPlacement(true, null, ReducedPlan.of(9, 9)).evidence)
+    }
+
+    @Test fun logSearchHasATotalCeilingPerSession() {
+        var now = 0L; var calls = 0
+        val slow = PendingProof({ stop -> calls++; while (!stop()) now += 5_000_000; null }, ProofBudget(500_000_000) { now }) {}
+        repeat(300) { run -> val until = now + 200_000_000; assertNull("$run", slow.find { now >= until }) }
+        assertEquals(500_000_000L, now); assertEquals(3, calls)
+    }
+
     @Test fun lateProofReenablesTheSearchOnOpening() {
         val silence = LogSilence()
         repeat(LogSilence.MAX_SILENT) { assertTrue(silence.shouldSearch()); silence.missed() }

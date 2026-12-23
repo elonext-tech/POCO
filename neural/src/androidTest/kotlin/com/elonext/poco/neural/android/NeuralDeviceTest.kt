@@ -36,6 +36,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
+import org.tensorflow.lite.executionPlanLength
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean
@@ -174,6 +175,15 @@ class NeuralDeviceTest {
         }
         report("prova obtida em $proven de 10 aberturas: $nodes")
         assertEquals("a mesma abertura tem de dar sempre a mesma delegação", 1, nodes.size)
+    }
+
+    /** Confere a premissa da prova pelo plano: sem delegado ele tem um nó por operador, e só o XNNPACK o encurta. */
+    @Test fun executionPlanShrinksOnlyWithXnnpack() = models().forEach { case ->
+        fun plan(xnnpack: Boolean) = Interpreter(case.model.bytes.view(), Interpreter.Options().setUseXNNPACK(xnnpack)).use { it.allocateTensors(); it.executionPlanLength() }
+        val operators = case.model.graph.operators.size
+        val without = plan(false); val with = plan(true)
+        report("${case.model.manifest.id}: $operators operadores; plano sem XNNPACK $without, com XNNPACK $with")
+        assertEquals(operators, without); assertTrue(with <= operators)
     }
 
     @Test fun builtinKernelsRunEveryRealModelWithoutDelegate() {

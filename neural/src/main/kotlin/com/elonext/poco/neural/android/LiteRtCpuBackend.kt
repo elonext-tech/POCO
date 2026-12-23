@@ -14,6 +14,7 @@ import com.elonext.poco.neural.contracts.SessionOptions
 import com.elonext.poco.neural.contracts.Tensor
 import org.tensorflow.lite.Interpreter
 import org.tensorflow.lite.TensorFlowLite
+import org.tensorflow.lite.executionPlanLength
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicInteger
@@ -56,22 +57,33 @@ public class LiteRtCpuBackend internal constructor(
         try {
             var delegation: XnnpackDelegation? = null
             var search: DelegationSearch? = null
+            var plan: ReducedPlan? = null
+            val budget = ProofBudget()
+            val stop = budget.limit(options.stopProof)
+            fun reduced() = created?.let { ReducedPlan.of(model.graph.operators.size, it.executionPlanLength()) }
             if (useXnnpack && silence.shouldSearch()) {
-                // O sistema pode ter descartado a linha: abre-se de novo uma única vez, e a prova é sempre da sessão entregue.
-                search = observer.start(create)
-                delegation = search.find(options.stopProof)
-                if (delegation == null && !options.stopProof()) {
-                    search = observer.start(create)
-                    delegation = search.find(options.stopProof)
+                val first = observer.start(create)
+                search = first
+                // O estado do Interpreter não se perde sob carga; o log só é lido quando ele não decide.
+                plan = reduced()
+                if (plan == null) {
+                    // O sistema pode ter descartado a linha: abre-se de novo uma única vez, e a prova é sempre da sessão entregue.
+                    delegation = budget.spend { first.find(stop) }
+                    if (delegation == null && !stop()) {
+                        val second = observer.start(create)
+                        search = second
+                        delegation = budget.spend { second.find(stop) }
+                    }
+                    if (delegation != null) silence.found()
+                    // Interrompida pelo prazo do pedido, a busca não diz nada sobre o log. Nos dois casos ela continua depois da
+                    // execução, dentro do mesmo teto: sob carga a linha pode chegar ao log mais tarde.
+                    else if (!options.stopProof()) silence.missed()
                 }
-                if (delegation != null) silence.found()
-                // Interrompida pelo prazo, a busca não diz nada sobre o log. Nos dois casos ela continua depois da execução:
-                // sob carga a linha pode chegar ao log mais tarde.
-                else if (!options.stopProof()) silence.missed()
             } else {
                 create()
+                if (useXnnpack) plan = reduced()
             }
-            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, delegation), search.takeIf { delegation == null }?.let { PendingProof(it, silence::found) })
+            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, delegation, plan), search.takeIf { delegation == null && plan == null }?.let { PendingProof(it, budget, silence::found) })
         } catch (e: LinkageError) {
             created?.close()
             throw NeuralException(NeuralErrorCode.BACKEND_FAILED, "Runtime LiteRT não carregou: ${e.message}", e)
@@ -99,8 +111,36 @@ internal class LogSilence {
     }
 }
 
+/**
+ * Plano menor que o grafo: um delegado substituiu nós. O Interpreter é aberto só com a opção do XNNPACK, sem NNAPI nem outro
+ * delegado, então foi ele. Plano igual não prova o contrário: um nó trocado por outro mantém o tamanho.
+ */
+internal data class ReducedPlan(val operators: Int, val planned: Int) {
+    internal companion object {
+        fun of(operators: Int, planned: Int): ReducedPlan? = if (planned in 1 until operators) ReducedPlan(operators, planned) else null
+    }
+}
+
+/** Teto do tempo gasto lendo o log em uma sessão, somadas a abertura e todas as execuções. */
+internal class ProofBudget(private val totalNs: Long = 500_000_000, private val now: () -> Long = System::nanoTime) {
+    private var spent = 0L
+    private var since: Long? = null
+
+    val exhausted: Boolean get() = spent + (since?.let { now() - it } ?: 0) >= totalNs
+
+    fun limit(stop: () -> Boolean): () -> Boolean = { exhausted || stop() }
+
+    fun <T> spend(block: () -> T): T {
+        val start = now()
+        since = start
+        try { return block() } finally { since = null; spent += now() - start }
+    }
+}
+
 /** Busca da prova ainda sem resposta. Com o log lento ou desativado, insistir a cada inferência custaria tempo e bateria. */
-internal class PendingProof(private var search: DelegationSearch?, private val onFound: () -> Unit) {
+internal class PendingProof(private var search: DelegationSearch?, private val budget: ProofBudget, private val onFound: () -> Unit) {
+    constructor(search: DelegationSearch?, onFound: () -> Unit) : this(search, ProofBudget(), onFound)
+
     private var runs = 0
     private var next = 1
 
@@ -109,9 +149,9 @@ internal class PendingProof(private var search: DelegationSearch?, private val o
         val current = search ?: return null
         if (++runs < next) return null
         next *= 2
-        val found = current.find(stop)
+        val found = budget.spend { current.find(budget.limit(stop)) }
         if (found != null) onFound()
-        if (found != null || next > LAST_RUN) search = null
+        if (found != null || next > LAST_RUN || budget.exhausted) search = null
         return found
     }
 
@@ -123,10 +163,14 @@ internal fun externalOperators(graph: ModelGraph): Set<String> =
     graph.operatorCodes.filterTo(sortedSetOf()) { it.startsWith("CUSTOM") || it.startsWith("Flex") || it == "DELEGATE" }
 
 /** Um Interpreter sem delegado de acelerador só executa na CPU; o que exige prova é o uso do XNNPACK. */
-internal fun cpuPlacement(useXnnpack: Boolean, delegation: XnnpackDelegation?): Placement = when {
+internal fun cpuPlacement(useXnnpack: Boolean, delegation: XnnpackDelegation?, plan: ReducedPlan? = null): Placement = when {
     !useXnnpack -> Placement(
         Backend.CPU_OPTIMIZED, setOf(Backend.CPU_OPTIMIZED), PlacementEvidence.RUNTIME_REPORT,
         detail = "Interpreter sem delegado: rotinas próprias do LiteRT na CPU",
+    )
+    plan != null -> Placement(
+        Backend.CPU_OPTIMIZED, setOf(Backend.CPU_OPTIMIZED), PlacementEvidence.RUNTIME_REPORT,
+        detail = "XNNPACK assumiu nós do modelo: plano de execução de ${plan.planned} nós para ${plan.operators} operadores",
     )
     delegation == null -> Placement(
         Backend.CPU_OPTIMIZED, emptySet(), PlacementEvidence.NONE,

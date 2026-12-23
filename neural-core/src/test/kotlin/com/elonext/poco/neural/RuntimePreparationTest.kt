@@ -1,5 +1,6 @@
 package com.elonext.poco.neural
 
+import com.elonext.poco.core.contracts.EngineClock
 import com.elonext.poco.core.policy.Admission
 import com.elonext.poco.core.policy.WorkPriority
 import com.elonext.poco.core.policy.WorkRequest
@@ -17,6 +18,7 @@ import com.elonext.poco.neural.contracts.NeuralResult
 import com.elonext.poco.neural.contracts.Placement
 import com.elonext.poco.neural.contracts.PlacementEvidence
 import com.elonext.poco.neural.contracts.SessionOptions
+import com.elonext.poco.neural.scheduling.RuntimePreparer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -219,5 +221,42 @@ class RuntimePreparationTest {
         val r = answer.await(); taken.close()
         assertTrue("$r", r is NeuralResult.Success); assertEquals("basica", r.engine())
         assertEquals(NeuralErrorCode.ADMISSION_REFUSED, (r as NeuralResult.Success).report.attempts.first().error?.code)
+    }
+
+    @Test(timeout = 20_000) fun `sem memoria para a thread de carga a falha volta e a proxima tentativa carrega uma vez`() = runBlocking<Unit> {
+        var starts = 0; val loads = AtomicInteger()
+        val preparer = RuntimePreparer(EngineClock.System) { work -> if (++starts == 1) throw OutOfMemoryError("sem thread") else Thread(work).apply { start() } }
+        assertTrue(preparer.prepare("nativa", 1_000) { loads.incrementAndGet() } is RuntimePreparer.Outcome.Failed)
+        assertEquals(0, preparer.pending); assertFalse(preparer.isReady("nativa"))
+        assertEquals(RuntimePreparer.Outcome.Ready, preparer.prepare("nativa", 5_000) { loads.incrementAndGet() })
+        await("fila vazia") { preparer.pending == 0 }; delay(50)
+        assertEquals(1, loads.get()); preparer.close()
+    }
+
+    @Test(timeout = 20_000) fun `falta de memoria na carga solta as sessoes ociosas antes da referencia`() = runBlocking<Unit> {
+        host.change(policy())
+        val other = loaded("digits-mlp-int8"); val lib = native { throw UnsatisfiedLinkError("sem .so") }; val e = engine(lib)
+        assertEquals("basica", e.run(request(other)).engine()); assertEquals(1, e.diagnostics().sessions.open)
+        lib.load = { throw OutOfMemoryError() }
+        assertEquals("basica", e.run(request(model)).engine())
+        assertEquals("a sessao ociosa ficou aberta", 1, e.diagnostics().sessions.open)
+    }
+
+    @Test(timeout = 20_000) fun `cancelado com trabalho nativo em curso a vaga so volta quando ele para e uma vez`() = runBlocking<Unit>(Dispatchers.Default) {
+        val free = gate(); val hooked = Hooked(Backend.CPU_OPTIMIZED, "nativa"); val opening = AtomicInteger()
+        val stuck = object : InferenceBackend by hooked {
+            override fun open(model: LoadedModel, options: SessionOptions): InferenceSession {
+                opening.incrementAndGet(); free.await(15, TimeUnit.SECONDS)
+                return hooked.open(model, options)
+            }
+        }
+        val e = engine(stuck); val job = launch { e.run(request(model)) }
+        await("abrindo") { opening.get() == 1 }
+        job.cancelAndJoin(); delay(200)
+        assertFalse("vaga devolvida com o trabalho em curso", seatFree())
+        free.countDown(); await("vaga devolvida") { seatFree() }
+        // Uma devolução em dobro abriria uma segunda vaga.
+        val only = host.admit(WorkRequest("a", WorkPriority.CRITICAL, 0)) as Admission.Granted
+        assertFalse(seatFree()); only.close(); assertTrue(seatFree())
     }
 }
