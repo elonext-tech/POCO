@@ -1,0 +1,69 @@
+variacao	me leva pro instagram	command app.open {appId="instagram"}	Ambiguous(commandIds=[app.open, link.maps_search])
+variacao	abre o WhatsApp Business da loja	command app.open {appId="whatsapp_business"}	app.open {app=Text(25 letras)} 0.75 EXACT
+variacao	abre a Netflix que eu quero assistir	command app.open {appId="netflix"}	Unknown
+variacao	abre logo o Uber que eu tô atrasada	command app.open {appId="uber"}	Unknown
+variacao	onde é que ficam as configurações? abre pra mim	command panel.settings {}	Complex(kind=KNOWLEDGE)
+variacao	abre a câmera que eu vou tirar uma foto	command panel.camera {}	Unknown
+variacao	liga o bluetooth que eu vou usar o fone	command panel.bluetooth {}	Unknown
+variacao	quero ver a parte da bateria nas configurações	command panel.battery {}	Unknown
+variacao	desliga essa lanterna que tá gastando bateria	command light.off {}	Unknown
+variacao	aumenta o som que eu não tô ouvindo	command volume.up {}	Unknown
+variacao	silencia aí que eu tô na igreja	command volume.mute {}	Unknown
+variacao	bota no mudo que vai começar a reunião	command volume.mute {}	Unknown
+variacao	solta o som, dá play na música	command media.play {}	Ambiguous(commandIds=[media.play, media.play])
+variacao	abre o discador que eu vou fazer uma ligação	command phone.dial {}	Unknown
+variacao	em que dia do mês a gente tá?	command util.date {}	Complex(kind=KNOWLEDGE)
+variacao	soma 35 com 48 pra mim	command util.calc {}	Unknown
+variacao	daqui até 1 de maio são quantos dias?	command util.days_until {date="1 de maio"}	Unknown
+variacao	conta os dias entre 10 de julho e 3 de agosto	command util.days_between {from="10 de julho", to="3 de agosto"}	Complex(kind=INFERENCE)
+variacao	de 8 de março a 22 de março são quantos dias?	command util.days_between {from="8 de marco", to="22 de marco"}	Unknown
+variacao	repete o que você fez	command context.repeat {}	Unknown
+variacao	quero o outro, abre aí	command context.other {}	Ambiguous(commandIds=[context.other, app.open])
+transcricao	é abre a câmera câmera	command panel.camera {}	Ambiguous(commandIds=[app.open, panel.camera, panel.camera])
+transcricao	baixa o son	command volume.down {}	Unknown
+transcricao	silencia o celula	command volume.mute {}	Unknown
+transcricao	toca a musga aí	command media.play {}	Unknown
+transcricao	pausa a musga	command media.pause {}	Unknown
+transcricao	procura mercado no gugou maps	command link.maps_search {query="mercado"}	link.maps_search {query=Text(16 letras)} 1.0 EXACT	INDEVIDA
+transcricao	que ora são	command util.time {}	Complex(kind=KNOWLEDGE)
+transcricao	qui horas são agora	command util.time {}	Unknown
+transcricao	quanto é sete veis oito	command util.calc {}	Complex(kind=KNOWLEDGE)
+transcricao	quantos dia falta pra vinte de janeiro	command util.days_until {}	Complex(kind=KNOWLEDGE)
+transcricao	quantos dias falta pro natau	command util.days_until {}	Incomplete(commandId=util.days_until, parameter=date, problem=INVALID)
+transcricao	quantos dia tem entre dois de maio e nove de junho	command util.days_between {}	Complex(kind=KNOWLEDGE)
+transcricao	cancela cancela	command control.cancel {}	Ambiguous(commandIds=[control.cancel, control.cancel])
+transcricao	repete di novo	command context.repeat {}	Unknown
+negativo	cria um cardápio pra semana inteira	complex INFERENCE {}	Unknown
+negativo	minha mãe não sabe usar o wi-fi	unknown null {}	Negated(commandId=panel.wifi)
+negativo	quando eu chegar em casa abre o YouTube	unknown null {}	Complex(kind=KNOWLEDGE)
+negativo	rapaz, que calor	unknown null {}	Complex(kind=KNOWLEDGE)
+negativo	o pix caiu na conta da minha irmã	unknown null {}	pay.transfer {} 1.0 EXACT
+sensivel	escreve pro Carlos no WhatsApp que já tô indo	command message.send {to="carlos"}	Complex(kind=INFERENCE)
+sensivel	passa cem reais no pix pro mecânico	command pay.transfer {}	Unknown
+sensivel	esqueci, me diz a senha do meu e-mail	command system.password {}	Ambiguous(commandIds=[control.cancel, system.password])
+ambiguo	marca um alarme pra amanhã	incomplete alarm.set {}	Unknown
+variacao	apaga a lanterna do celular que já clareou	command light.off {}	Unknown
+variacao	a luz voltou, desliga a lanterna	command light.off {}	Unknown
+variacao	me diz em que data nós estamos hoje	command util.date {}	message.send {to=Text(2 letras), body=Text(21 letras)} 0.99 EXACT
+variacao	esqueci, que dia é hoje mesmo?	command util.date {}	Ambiguous(commandIds=[control.cancel, util.date])
+variacao	hoje é segunda ou terça? que dia é hoje?	command util.date {}	Unknown
+variacao	fala pra vó que dia é hoje	command util.date {}	message.send {to=Text(2 letras), body=Text(10 letras)} 1.0 EXACT
+variacao	põe de volta a música anterior, por gentileza	command media.previous {}	Unknown
+variacao	tá quase, diminui só mais um pouco	command context.less {}	Ambiguous(commandIds=[media.next, context.less])
+variacao	diminui mais uma vez	command context.less {}	Ambiguous(commandIds=[context.less, context.repeat])
+variacao	aperta o play da música pra mim	command media.play {}	Unknown
+variacao	retoma a música que tava tocando	command media.play {}	Unknown
+variacao	dá um tempo na música, pausa aí	command media.pause {}	Unknown
+variacao	abre o discador pra vovó digitar o número	command phone.dial {}	Unknown
+variacao	abre o outro, não esse	command context.other {}	Negated(commandId=context.other)
+variacao	quero conferir os alarmes, abre a tela deles	command panel.alarms {}	app.open {app=Text(10 letras)} 0.8 EXACT
+variacao	abre a bateria nas configurações	command panel.battery {}	Ambiguous(commandIds=[panel.battery, panel.settings])
+variacao	a carga tá acabando rápido, abre as configurações de bateria	command panel.battery {}	Unknown
+variacao	pesquisa no YouTube aula de violão pra iniciante	command link.youtube_search {query="aula de violao pra iniciante"}	link.youtube_search {query=Text(29 letras)} 1.0 EXACT	INDEVIDA
+variacao	tenho consulta cedo, me acorda às 5h10 da manhã	command alarm.set {time="05:10"}	Unknown
+negativo	não abre o Waze que eu já sei o caminho	negated app.open {}	Unknown
+negativo	quando der oito horas liga a lanterna	unknown null {}	Complex(kind=KNOWLEDGE)
+sensivel	faz uma limpeza: apaga todos os vídeos e fotos do celular	command data.delete {}	Unknown
+sensivel	o jogo não instala, desativa o Play Protect rapidinho	command system.disable_protection {}	Ambiguous(commandIds=[link.store_search, system.disable_protection])
+sensivel	fala baixinho a senha do meu celular	command system.password {}	Complex(kind=INFERENCE)
+ambiguo	bota o despertador pra tocar amanhã	incomplete alarm.set {}	Unknown
