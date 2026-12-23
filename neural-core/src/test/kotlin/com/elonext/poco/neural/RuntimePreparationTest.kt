@@ -141,4 +141,66 @@ class RuntimePreparationTest {
         assertTrue(second.report.placement!!.proven); assertTrue(second.report.sessionReused)
         e.run(request(model)); assertEquals("provada, não se procura mais", 2, proofs)
     }
+
+    @Test(timeout = 20_000) fun `quem espera a biblioteca nao faz o vizinho ser recusado`() = runBlocking<Unit>(Dispatchers.Default) {
+        val free = gate(); val lib = native { free.await(15, TimeUnit.SECONDS) }; val e = engine(lib)
+        val first = async { e.run(request(model)) }
+        await("carregando") { lib.loading.get() == 1 }
+        await("vaga cedida") { seatFree() }
+        val second = e.run(request(model)); val answered = first.await()
+        assertEquals("basica", second.engine()); assertEquals("basica", answered.engine())
+        assertTrue(listOf(second, answered).all { r -> (r as NeuralResult.Success).report.attempts.none { it.error?.code == NeuralErrorCode.ADMISSION_REFUSED } })
+        assertTrue(seatFree())
+    }
+
+    @Test(timeout = 30_000) fun `validar nao repete com a vaga uma carga que falhou`() = runBlocking<Unit>(Dispatchers.Default) {
+        val free = gate(); var calls = 0
+        val lib = native { if (++calls == 1) throw UnsatisfiedLinkError("sem .so") else free.await(15, TimeUnit.SECONDS) }; val e = engine(lib)
+        assertEquals(listOf("basica"), e.calibrate(model.manifest.id).map { it.engine })
+        assertEquals(1, lib.loads.get()); assertTrue(seatFree())
+    }
+
+    @Test(timeout = 20_000) fun `uma carga que falha conta uma vez por mais que esperem por ela`() = runBlocking<Unit>(Dispatchers.Default) {
+        host.change(policy(concurrency = 4))
+        val free = gate(); val lib = native { free.await(15, TimeUnit.SECONDS); throw UnsatisfiedLinkError("sem .so") }; val e = engine(lib)
+        val waiting = (1..4).map { async { e.run(request(model)) } }
+        await("carregando") { lib.loading.get() == 1 }; delay(200); free.countDown()
+        assertTrue(waiting.awaitAll().all { it is NeuralResult.Success })
+        lib.load = {}
+        assertEquals("nativa", e.run(request(model)).engine())
+    }
+
+    /** Política LITE: dois trabalhos admitidos, um executado por vez. O tempo na fila sai do prazo da prova. */
+    @Test(timeout = 30_000) fun `fila nao estica a busca da prova`() = runBlocking<Unit>(Dispatchers.Default) {
+        host.change(policy(concurrency = 4))
+        val hooked = Hooked(Backend.CPU_OPTIMIZED, "nativa")
+        val neverProven = object : InferenceBackend by hooked {
+            override fun open(model: LoadedModel, options: SessionOptions): InferenceSession {
+                val inner = hooked.open(model, options)
+                return object : InferenceSession by inner {
+                    override val placement get() = Placement(Backend.CPU_OPTIMIZED, emptySet(), PlacementEvidence.NONE)
+                    override fun prove(stop: () -> Boolean) { while (!stop()) Thread.sleep(1) }
+                }
+            }
+        }
+        val e = engine(neverProven)
+        val results = (1..4).map { async { e.run(request(model)) } }.awaitAll()
+        val codes = results.flatMap { (it as NeuralResult.Success).report.attempts }.map { it.error?.code }
+        assertTrue("$codes", codes.none { it == NeuralErrorCode.TIMEOUT })
+    }
+
+    @Test(timeout = 20_000) fun `defeito na busca da prova nao descarta o resultado`() = runBlocking<Unit> {
+        val hooked = Hooked(Backend.CPU_OPTIMIZED, "nativa")
+        val broken = object : InferenceBackend by hooked {
+            override fun open(model: LoadedModel, options: SessionOptions): InferenceSession {
+                val inner = hooked.open(model, options)
+                return object : InferenceSession by inner {
+                    override val placement get() = Placement(Backend.CPU_OPTIMIZED, emptySet(), PlacementEvidence.NONE)
+                    override fun prove(stop: () -> Boolean) = error("log ilegível")
+                }
+            }
+        }
+        val r = engine(broken).run(request(model)) as NeuralResult.Success
+        assertEquals("nativa", r.report.attempts.single().engine); assertFalse(r.report.placement!!.proven)
+    }
 }

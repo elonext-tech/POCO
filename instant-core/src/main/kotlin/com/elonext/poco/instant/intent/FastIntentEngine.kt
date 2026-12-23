@@ -336,7 +336,7 @@ public class FastIntentEngine(
 
         /** "a lanterna tá ligada à toa, apaga": o verbo sozinho age sobre o objeto da frase anterior. */
         private fun pointed(from: Int, next: Int, to: Int, depth: Int): Interpretation? {
-            if (to - next != 1 || !graph.isVerb(tokens[next].text)) return null
+            if (to - next != 1 || !graph.isVerb(tokens[next].text) || (from until next).any { tokens[it].text in POSTPONING || tokens[it].text in CONDITIONS }) return null
             val thing = (from until next).firstOrNull { tokens[it].text !in Fillers.ALL } ?: return null
             if (!graph.knows(tokens[thing].text) || graph.isVerb(tokens[thing].text)) return null
             val heard = Reading(NormalizedText(text.original, listOf(tokens[next], tokens[thing])), effort).resolve(0, 2, depth + 1)
@@ -361,6 +361,7 @@ public class FastIntentEngine(
             val first = (from until to).firstOrNull { tokens[it].text !in Fillers.ALL } ?: return true
             // "abre o zap, sobe a foto": outro pedido, que não foi entendido.
             if (imperative && graph.isVerb(tokens[first].text) && !tokens[first].text.endsWith("r") && tokens[first].text !in GOING) return false
+            if (imperative && (from until to).any { tokens[it].text in GOING && redirects(it, to) }) return false
             return when (val heard = resolve(from, to, depth + 1)) {
                 null, is Interpretation.Complex -> true
                 is Interpretation.Negated -> tokens.subList(from, to).zipWithNext().any { (a, b) -> a.text in NEGATIONS && b.text in COMPLAINTS }
@@ -368,8 +369,23 @@ public class FastIntentEngine(
             }
         }
 
-        /** "que o sol tá se pondo": aqui o "se" não é condição. */
-        private fun reflexive(at: Int, to: Int) = tokens[at].text == "se" && at > 0 && tokens[at - 1].text.let { it == "esta" || it == "estao" || it == "vai" } && at + 1 < to && (tokens[at + 1].text.endsWith("ndo") || tokens[at + 1].text.endsWith("r"))
+        /** "que o sol tá se pondo" não é condição; "tá, se escurecer" e "só vai se chover" são. */
+        private fun reflexive(at: Int, to: Int): Boolean {
+            if (tokens[at].text != "se" || tokens[at].breakBefore || at == 0 || at + 1 >= to) return false
+            val next = tokens[at + 1].text
+            return when (tokens[at - 1].text) { "esta", "estao" -> next.endsWith("ndo"); "vai", "vao" -> next in REFLEXIVES; else -> false }
+        }
+
+        /** "liga a lanterna, faz isso depois", "abre o zap, está cancelado": adia, desfaz ou pede outra coisa. */
+        private fun redirects(at: Int, to: Int): Boolean {
+            val next = tokens.getOrNull(at + 1)?.takeIf { at + 1 < to }?.text
+            return (at until to).any { tokens[it].text in POSTPONING } || when (tokens[at].text) {
+                "faz" -> next in DETERMINERS || next in POINTING
+                "tem" -> next == "que"
+                "da" -> next == "fim"
+                else -> false
+            }
+        }
 
         /** "tira a lanterna, desliga ela": o pronome repete o objeto do primeiro pedido. */
         private fun echoed(left: Candidate, from: Int, cut: Int, next: Int, to: Int, depth: Int): Interpretation? {
@@ -485,7 +501,7 @@ public class FastIntentEngine(
         val AUXILIARIES = setOf("precisa", "quero", "queria", "pode", "vai", "va", "me", "te", "se", "e", "era", "tem", "da", "deixa", "to", "estou", "esta")
         val NEGATIONS = setOf("nao", "nunca", "nem", "jamais", "nenhum", "nenhuma")
         /** Desistência ou correção falada. */
-        val RETRACTIONS = listOf("nada disso", "alias", "melhor nao", "deixa quieto", "quer dizer", "ou melhor", "pensando bem").map { it.split(' ') }
+        val RETRACTIONS = listOf("nada disso", "alias", "melhor nao", "deixa quieto", "quer dizer", "ou melhor", "pensando bem", "digo", "corrigindo", "nao por enquanto").map { it.split(' ') }
         val TELLERS = setOf("eu", "ja", "ontem", "quando")
         val ASK_FIRST = setOf(ExecutorKind.ALARM, ExecutorKind.TIMER, ExecutorKind.DIAL, ExecutorKind.LINK)
         val WITH_PURPOSE = setOf(ExecutorKind.TIMER, ExecutorKind.ALARM, ExecutorKind.DIAL, ExecutorKind.PANEL, ExecutorKind.LIGHT, ExecutorKind.MEDIA, ExecutorKind.APP)
@@ -497,6 +513,8 @@ public class FastIntentEngine(
         val FIRST_PERSON = setOf("eu", "vou", "quero", "preciso", "to", "estou", "nos", "gente", "tenho", "ja")
         /** Formas do catálogo que também abrem um relato: "tem gente dormindo", "está escuro". */
         val GOING = setOf("vai", "ir", "ver", "tem", "ha", "esta", "sao", "da", "vao", "faz")
+        val REFLEXIVES = setOf("por", "deitar", "sentar", "arrumar", "vestir", "trocar", "mudar", "casar", "atrasar", "preparar")
+        val POSTPONING = setOf("depois", "amanha", "esperar", "cancelado", "cancelada")
         val NEEDING = setOf("preciso", "precisava", "precisando", "precisamos")
         val PRONOUNS = setOf("ela", "ele", "elas", "eles")
         val POINTING = setOf("esse", "essa", "este", "esta", "isso", "aquele", "aquela", "o", "a", "e")
