@@ -30,4 +30,4 @@ org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.12.0=compileClasspath
 org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0=compileClasspath
 org.jetbrains:annotations:13.0=kotlinBuildToolsApiClasspath,kotlinCompilerPluginClasspathMain
 org.jetbrains:annotations:23.0.0=compileClasspath
-empty=kotlinScriptDefExtensions
+empty=annotationProcessor,kotlinScriptDefExtensions

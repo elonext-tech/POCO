@@ -68,6 +68,22 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/androidx.annotation/annotation@1.9.1",
+   "group": "androidx.annotation",
+   "name": "annotation",
+   "version": "1.9.1",
+   "purl": "pkg:maven/androidx.annotation/annotation@1.9.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/androidx.annotation/annotation-experimental@1.4.1",
    "group": "androidx.annotation",
    "name": "annotation-experimental",
@@ -116,6 +132,22 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/androidx.annotation/annotation-jvm@1.9.1",
+   "group": "androidx.annotation",
+   "name": "annotation-jvm",
+   "version": "1.9.1",
+   "purl": "pkg:maven/androidx.annotation/annotation-jvm@1.9.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/androidx.arch.core/core-common@2.1.0",
    "group": "androidx.arch.core",
    "name": "core-common",
@@ -132,11 +164,43 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/androidx.arch.core/core-common@2.2.0",
+   "group": "androidx.arch.core",
+   "name": "core-common",
+   "version": "2.2.0",
+   "purl": "pkg:maven/androidx.arch.core/core-common@2.2.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/androidx.arch.core/core-runtime@2.1.0",
    "group": "androidx.arch.core",
    "name": "core-runtime",
    "version": "2.1.0",
    "purl": "pkg:maven/androidx.arch.core/core-runtime@2.1.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.arch.core/core-runtime@2.2.0",
+   "group": "androidx.arch.core",
+   "name": "core-runtime",
+   "version": "2.2.0",
+   "purl": "pkg:maven/androidx.arch.core/core-runtime@2.2.0",
    "scope": "excluded",
    "licenses": [
     {
@@ -308,6 +372,38 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/androidx.core/core-viewtree@1.0.0",
+   "group": "androidx.core",
+   "name": "core-viewtree",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.core/core-viewtree@1.0.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-common@2.10.0",
+   "group": "androidx.lifecycle",
+   "name": "lifecycle-common",
+   "version": "2.10.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-common@2.10.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-common@2.3.1",
    "group": "androidx.lifecycle",
    "name": "lifecycle-common",
@@ -324,11 +420,75 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-common-jvm@2.10.0",
+   "group": "androidx.lifecycle",
+   "name": "lifecycle-common-jvm",
+   "version": "2.10.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-common-jvm@2.10.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.10.0",
+   "group": "androidx.lifecycle",
+   "name": "lifecycle-runtime",
+   "version": "2.10.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.10.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.3.1",
    "group": "androidx.lifecycle",
    "name": "lifecycle-runtime",
    "version": "2.3.1",
    "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.3.1",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime-android@2.10.0",
+   "group": "androidx.lifecycle",
+   "name": "lifecycle-runtime-android",
+   "version": "2.10.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-android@2.10.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.profileinstaller/profileinstaller@1.4.0",
+   "group": "androidx.profileinstaller",
+   "name": "profileinstaller",
+   "version": "1.4.0",
+   "purl": "pkg:maven/androidx.profileinstaller/profileinstaller@1.4.0",
    "scope": "excluded",
    "licenses": [
     {
@@ -1124,6 +1284,54 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/com.google.ai.edge.litert/litert@2.5.0",
+   "group": "com.google.ai.edge.litert",
+   "name": "litert",
+   "version": "2.5.0",
+   "purl": "pkg:maven/com.google.ai.edge.litert/litert@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.ai.edge.litert/litert-api@2.5.0",
+   "group": "com.google.ai.edge.litert",
+   "name": "litert-api",
+   "version": "2.5.0",
+   "purl": "pkg:maven/com.google.ai.edge.litert/litert-api@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.ai.edge.litert/litert-gpu@2.5.0",
+   "group": "com.google.ai.edge.litert",
+   "name": "litert-gpu",
+   "version": "2.5.0",
+   "purl": "pkg:maven/com.google.ai.edge.litert/litert-gpu@2.5.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/com.google.auto.value/auto-value-annotations@1.11.1",
    "group": "com.google.auto.value",
    "name": "auto-value-annotations",
@@ -1188,6 +1396,22 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.41.0",
+   "group": "com.google.errorprone",
+   "name": "error_prone_annotations",
+   "version": "2.41.0",
+   "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.41.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
    "group": "com.google.errorprone",
    "name": "error_prone_annotations",
@@ -1241,6 +1465,22 @@
    "name": "guava",
    "version": "33.4.0-jre",
    "purl": "pkg:maven/com.google.guava/guava@33.4.0-jre",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.guava/guava@33.5.0-android",
+   "group": "com.google.guava",
+   "name": "guava",
+   "version": "33.5.0-android",
+   "purl": "pkg:maven/com.google.guava/guava@33.5.0-android",
    "scope": "excluded",
    "licenses": [
     {
@@ -2697,6 +2937,22 @@
    "name": "kotlinx-coroutines-core-jvm",
    "version": "1.9.0",
    "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0",
+   "scope": "excluded",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-guava@1.11.0",
+   "group": "org.jetbrains.kotlinx",
+   "name": "kotlinx-coroutines-guava",
+   "version": "1.11.0",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-guava@1.11.0",
    "scope": "excluded",
    "licenses": [
     {

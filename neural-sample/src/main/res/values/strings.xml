@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">POCO Neural Diagnóstico</string>
+    <string name="measure">Medir os motores</string>
+    <string name="consent_title">Medir os motores de IA?</string>
+    <string name="consent_text">Serão executados testes curtos de CPU, GPU e NPU com modelos de exemplo. Câmera e microfone não são usados e nada é enviado pela internet.</string>
+    <string name="run">Executar</string>
+    <string name="cancel">Cancelar</string>
+</resources>

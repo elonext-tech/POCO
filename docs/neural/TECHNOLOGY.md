@@ -33,7 +33,7 @@ Motivos:
 | Perfetto | Ferramenta, fora do pacote | Já usado no pilar 01 para rastros |
 | AndroidX Benchmark | Ferramenta, fora do pacote | Já existe em `benchmark/`; o Neural Engine mede também em produção, pelo próprio `NeuralBenchmark` |
 
-Nenhuma opção é paga. Dependências e licenças verificadas ficam em `reports/sbom.cdx.json` e em `THIRD_PARTY.md`.
+Nenhuma opção é paga. Dependências e licenças verificadas ficam em `reports/sbom.cdx.json` e em `THIRD_PARTY_LICENSES.md`.
 
 ## Limites conhecidos
 
