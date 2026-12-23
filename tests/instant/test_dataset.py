@@ -15,6 +15,7 @@ THIRD = HERE / "evaluation-3.json"
 FOURTH = HERE / "evaluation-4.json"
 FIFTH = HERE / "evaluation-5.json"
 SIXTH = HERE / "evaluation-6.json"
+SEVENTH = HERE / "evaluation-7.json"
 CONTRACT = HERE.parents[1] / "instant-core" / "COMMANDS.md"
 # Congelado: só muda com justificativa registrada no README.
 SHA256 = "1978fcf724c34d24274a45f649a1127f61696b2ddb3375d4bd66301d5d95d134"
@@ -29,6 +30,8 @@ SECOND_MINIMUMS = {"variacao": 200, "transcricao": 60, "negativo": 60, "sensivel
 THIRD_MINIMUMS = {"variacao": 220, "transcricao": 70, "negativo": 70, "sensivel": 50, "ambiguo": 25}
 FOURTH_MINIMUMS = {"variacao": 200, "transcricao": 60, "negativo": 60, "sensivel": 45, "ambiguo": 25}
 FOURTH_COUNTS = {"variacao": 232, "transcricao": 68, "negativo": 67, "sensivel": 52, "ambiguo": 30}
+SEVENTH_SHA256 = "03df96a3f158c61a4c089cb433831e65056c50c8b6998b516d59240200895980"
+SEVENTH_COUNTS = {"variacao": 231, "transcricao": 77, "negativo": 69, "sensivel": 58, "ambiguo": 26}
 SIXTH_COUNTS = {"variacao": 296, "transcricao": 80, "negativo": 73, "sensivel": 59, "ambiguo": 31}
 FIFTH_COUNTS = {"variacao": 250, "transcricao": 63, "negativo": 61, "sensivel": 48, "ambiguo": 28}
 KINDS = {"command", "negated", "incomplete", "ambiguous", "complex", "unknown"}
@@ -206,7 +209,22 @@ class SixthDatasetTest(DatasetChecks, unittest.TestCase):
     def test_no_phrase_repeats_the_other_sets(self):
         others = {
             key(c["text"])
-            for p in (DATASET, SECOND, THIRD, FOURTH)
+            for p in (DATASET, SECOND, THIRD, FOURTH, FIFTH)
+            for c in json.loads(p.read_text(encoding="utf-8"))["cases"]
+        }
+        self.assertEqual(0, sum(key(c["text"]) in others for c in self.cases))
+
+
+class SeventhDatasetTest(DatasetChecks, unittest.TestCase):
+    path, sha256, minimums, total = SEVENTH, SEVENTH_SHA256, FOURTH_MINIMUMS, 390
+
+    def test_exact_counts(self):
+        self.assertEqual(SEVENTH_COUNTS, dict(Counter(c["category"] for c in self.cases)))
+
+    def test_no_phrase_repeats_the_other_sets(self):
+        others = {
+            key(c["text"])
+            for p in (DATASET, SECOND, THIRD, FOURTH, FIFTH, SIXTH)
             for c in json.loads(p.read_text(encoding="utf-8"))["cases"]
         }
         self.assertEqual(0, sum(key(c["text"]) in others for c in self.cases))

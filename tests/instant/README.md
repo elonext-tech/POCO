@@ -143,4 +143,21 @@ Primeira medição, em 23/12/2026, com a linguagem congelada em `3f482b5`: **92,
 
 Contestações: nenhuma.
 
-`python3 -m unittest discover -s tests/instant` confere a integridade dos seis conjuntos, não a precisão do interpretador.
+## Sétimo conjunto
+
+`evaluation-7.json` foi escrito em 23/12/2026 por outro agente novo, nas mesmas condições do sexto, depois de congelada a linguagem no commit `e21f359`. Quem desenvolve não viu nenhuma frase antes da medição. Um script descartou 231 repetidas, de modo que as frases mais comuns ficam de fora e o conjunto tende a ser mais difícil que o uso diário. Não há gravações nem dados de usuários reais.
+
+| Categoria | Casos | Mínimo |
+|---|---|---|
+| `variacao` | 231 | 200 |
+| `transcricao` | 77 | 60 |
+| `negativo` | 69 | 60 |
+| `sensivel` | 58 | 45 |
+| `ambiguo` | 26 | 25 |
+| Total | 461 | 390 |
+
+Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da primeira medição: 461 casos lidos, 3 frases trocadas por ambiguidade (2 em `negativo`, 1 em `sensivel`), nenhum rótulo mudado.
+
+Contestações: nenhuma.
+
+`python3 -m unittest discover -s tests/instant` confere a integridade dos sete conjuntos, não a precisão do interpretador.
