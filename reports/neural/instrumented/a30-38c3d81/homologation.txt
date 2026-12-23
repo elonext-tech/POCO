@@ -1,0 +1,4 @@
+avd=a30 api=30 memtotal_kb=2541832 kB pagina=4096 data=2026-12-23T16:10:14Z commit=38c3d81 ambiente=EMULADOR_TCG apk_sha256=fb1915e01fc1037699120d6144622cc7d8e3e0270d091f537a1026ba0bdf090a
+rodada 1, cache de arquivos apagado antes
+APROVADO 6 modelos
+saida=0

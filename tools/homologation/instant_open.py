@@ -2,10 +2,11 @@
 """Mede, com repetição, o despacho de comandos que abrem outra tela. O benchmark do aplicativo não os inclui, porque eles o tiram da frente.
 
 Uso: python3 tools/homologation/instant_open.py --serial SERIAL --out pasta [--rounds 20] ["Abre a câmera" ...]
-O pacote de teste já precisa estar instalado. Emulador fica identificado no resultado e nunca vale como aparelho físico.
+Na repetição o reconhecimento sai do cache e some da conta; o tempo dele vem do benchmark. O pacote de teste já precisa estar instalado. Emulador fica identificado no resultado e nunca vale como aparelho físico.
 """
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -23,18 +24,24 @@ def main():
     p.add_argument("--out", required=True)
     p.add_argument("--rounds", type=int, default=20)
     p.add_argument("--warmup", type=int, default=3)
+    p.add_argument("--recover", action="store_true", help="refaz a conta com os resultados que ainda estão no log")
     p.add_argument("phrases", nargs="*", default=["Abre a câmera", "Abre configurações"])
     a = p.parse_args()
     adb, number, rows = Device(a.serial), 5000, []
-    adb.shell(f"am force-stop {PACKAGE}")
-    adb.shell("logcat -c", check=False)
+    if a.recover:
+        log = dict(re.findall(r"RESULT (\d+) (\{.*\})", adb.shell("logcat -d -s PocoInstantSample:I")))
+        speak_ = lambda _, n, __: json.loads(log[str(n)])  # noqa: E731
+    else:
+        speak_ = speak
+        adb.shell(f"am force-stop {PACKAGE}")
+        adb.shell("logcat -c", check=False)
     for turn in range(a.warmup + a.rounds):
         for text in a.phrases:
             number += 1
-            result = speak(adb, number, text)
+            result = speak_(adb, number, text)
             if turn >= a.warmup:
                 rows.append({"text": text, **result})
-            time.sleep(1)
+            time.sleep(0 if a.recover else 1)
     # Todas as amostras entram; falha não é descartada.
     def summary(some):
         good = [r for r in some if r["state"] in ("DONE", "DISPATCHED")]
@@ -44,7 +51,7 @@ def main():
     total = summary(rows)
     out = {"commit": git("rev-parse", "HEAD"), "sdk": int(adb.prop("ro.build.version.sdk")), "environment": "EMULATOR" if a.serial.startswith("emulator-") else "DEVICE",
            "warmup": a.warmup, "all": total, "byPhrase": {t: summary([r for r in rows if r["text"] == t]) for t in a.phrases}, "rows": rows}
-    out["met"] = not total["failures"] and total["RECOGNITION"]["p95Us"] <= RECOGNITION_US and total["DISPATCH"]["p95Us"] <= DISPATCH_US
+    out["met"] = not total["failures"] and total.get("RECOGNITION", {"p95Us": 0})["p95Us"] <= RECOGNITION_US and total["DISPATCH"]["p95Us"] <= DISPATCH_US
     Path(a.out).mkdir(parents=True, exist_ok=True)
     (Path(a.out) / "abertura.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(json.dumps({k: out[k] for k in ("sdk", "all", "byPhrase", "met")}, ensure_ascii=False))

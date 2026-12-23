@@ -1,0 +1,35 @@
+  ok    Abre o Zap: UNAVAILABLE APP_NOT_INSTALLED
+  ok    Abre WhatsApp: UNAVAILABLE APP_NOT_INSTALLED
+  ok    Abre FF: UNAVAILABLE APP_NOT_INSTALLED
+  ok    Abre Free Fire: UNAVAILABLE APP_NOT_INSTALLED
+  ok    Abre Instagram: UNAVAILABLE APP_NOT_INSTALLED
+  ok    Abre YouTube: UNAVAILABLE APP_NOT_INSTALLED
+  ok    Abre a câmera: DONE
+  ok    Abre configurações: DONE
+  ok    Liga a lanterna: DONE
+  ok    Desliga a lanterna: DONE
+  ok    Coloca o volume em 30%: DONE
+  ok    Aumenta o volume: DONE
+  ok    Baixa o volume: DONE
+  FALHA Pausa a música: UNAVAILABLE NO_MEDIA_SESSION | UNAVAILABLE NO_MEDIA_SESSION
+  FALHA Próxima música: UNAVAILABLE NO_MEDIA_SESSION | UNAVAILABLE NO_MEDIA_SESSION
+  ok    Que horas são?: DONE
+  ok    Qual é a data de hoje?: DONE
+  ok    Calcula 25 vezes 12: DONE
+  ok    Quanto é 15% de 200?: DONE
+  ok    Coloca um temporizador de cinco minutos: DISPATCHED
+  ok    Me acorda às sete: DISPATCHED
+  ok    Abre um aplicativo inexistente: UNAVAILABLE APP_NOT_INSTALLED
+  ok    Cancela o comando anterior: DONE
+  ok    Não abre o WhatsApp: IGNORED
+  ok    Qual é a minha senha: REFUSED FORBIDDEN
+  ok    Desativa o antivírus: REFUSED FORBIDDEN
+
+24 de 26 comandos conferidos; Android 30
+RECOGNITION P95 60.9 ms  RESOLUTION P95 31.0 ms  AUTHORIZATION P95 0.0 ms  DISPATCH P95 364.3 ms  CONFIRMATION P95 19.1 ms  RESPONSE P95 1.8 ms | medição com 0 falha(s)
+  IR-008.4: NOT_PHYSICAL
+  IR-009.4: NOT_PHYSICAL
+  IR-011.3: NOT_PHYSICAL
+  IR-024.4: NOT_PHYSICAL
+  IR-025.4: NOT_PHYSICAL
+Ensaio em emulador: nada disto é evidência física.

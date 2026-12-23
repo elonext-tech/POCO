@@ -1,0 +1,10 @@
+{
+ "version": "0.1.0-dev",
+ "catalogVersion": 1,
+ "profile": "ULTRA_LITE",
+ "unsupported": {},
+ "handled": 0,
+ "byState": {},
+ "busyMs": 0,
+ "events": []
+}

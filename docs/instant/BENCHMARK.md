@@ -26,6 +26,26 @@ Fonte: `reports/instant/instrumented/a27-38c3d81/summary.json`. Pacote minificad
 - Metas (reconhecimento P95 até 100 ms, despacho P95 até 300 ms) neste ambiente: atendidas. Medições com falha: 0.
 - Comandos reais conferidos na tela do Android: 22 de 26.
 
+## Android API 30: emulador sem aceleração de hardware
+
+Fonte: `reports/instant/instrumented/a30-38c3d81/summary.json`. Pacote minificado, SHA-256 `ad1871c1016113ca`.
+
+| Etapa (ms) | Amostras | P50 | P95 | P99 | Máximo |
+|---|---|---|---|---|---|
+| Normalização | 280 | 0,934 | 13,129 | 30,864 | 53,489 |
+| Reconhecimento | 280 | 19,271 | 60,852 | 109,716 | 129,441 |
+| Resolução do aplicativo | 40 | 2,022 | 31,044 | 63,098 | 63,098 |
+| Autorização | 280 | 0,009 | 0,024 | 0,063 | 20,673 |
+| Despacho, até o Android aceitar | 240 | 46,754 | 364,288 | 466,365 | 1284,317 |
+| Espera pela prova do efeito | 120 | 4,534 | 19,106 | 77,753 | 105,800 |
+| Resposta | 120 | 0,636 | 1,843 | 3,468 | 19,857 |
+| Total do pedido | 280 | 70,229 | 376,248 | 499,416 | 1326,908 |
+
+- Primeiro pedido, com leitura do catálogo: 743,9 ms. Motor novo com as classes já carregadas: 561,3 ms.
+- Pico de memória do processo de teste inteiro: 176 MB.
+- Metas (reconhecimento P95 até 100 ms, despacho P95 até 300 ms) neste ambiente: não atendidas. Medições com falha: 0.
+- Comandos reais conferidos na tela do Android: 24 de 26.
+
 ## Tamanho
 
 O mesmo aplicativo de teste, minificado com R8, tem 505 KB com o pilar e 379 KB sem ele.

@@ -1,0 +1,558 @@
+{
+ "commit": "095a6d4b146f3da40fa71f813af553727c600c61",
+ "sdk": 30,
+ "environment": "EMULATOR",
+ "warmup": 3,
+ "all": {
+  "samples": 40,
+  "failures": 0,
+  "DISPATCH": {
+   "p50Us": 747662,
+   "p95Us": 1045078,
+   "maxUs": 1836614
+  }
+ },
+ "byPhrase": {
+  "Abre a câmera": {
+   "samples": 20,
+   "failures": 0,
+   "DISPATCH": {
+    "p50Us": 674477,
+    "p95Us": 880419,
+    "maxUs": 980898
+   }
+  },
+  "Abre configurações": {
+   "samples": 20,
+   "failures": 0,
+   "DISPATCH": {
+    "p50Us": 855100,
+    "p95Us": 1491184,
+    "maxUs": 1836614
+   }
+  }
+ },
+ "rows": [
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 13,
+    "DISPATCH": 717457,
+    "CONFIRMATION": 756,
+    "RESPONSE": 305
+   },
+   "totalUs": 719735
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 82,
+    "DISPATCH": 855100,
+    "CONFIRMATION": 13680,
+    "RESPONSE": 293
+   },
+   "totalUs": 871515
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 13,
+    "DISPATCH": 749724,
+    "CONFIRMATION": 743,
+    "RESPONSE": 1665
+   },
+   "totalUs": 753222
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 29,
+    "DISPATCH": 864717,
+    "CONFIRMATION": 1601,
+    "RESPONSE": 370
+   },
+   "totalUs": 868808
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 29,
+    "DISPATCH": 746045,
+    "CONFIRMATION": 1409,
+    "RESPONSE": 302
+   },
+   "totalUs": 749985
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 154,
+    "DISPATCH": 1045078,
+    "CONFIRMATION": 24339,
+    "RESPONSE": 3014
+   },
+   "totalUs": 1080418
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 674477,
+    "CONFIRMATION": 1246,
+    "RESPONSE": 274
+   },
+   "totalUs": 677242
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 1491184,
+    "CONFIRMATION": 1000,
+    "RESPONSE": 402
+   },
+   "totalUs": 1493848
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 24,
+    "DISPATCH": 636185,
+    "CONFIRMATION": 774,
+    "RESPONSE": 3814
+   },
+   "totalUs": 645161
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 829507,
+    "CONFIRMATION": 848,
+    "RESPONSE": 260
+   },
+   "totalUs": 831795
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 494931,
+    "CONFIRMATION": 794,
+    "RESPONSE": 310
+   },
+   "totalUs": 497485
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 11,
+    "DISPATCH": 513274,
+    "CONFIRMATION": 907,
+    "RESPONSE": 290
+   },
+   "totalUs": 515837
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 78,
+    "DISPATCH": 630009,
+    "CONFIRMATION": 2332,
+    "RESPONSE": 2016
+   },
+   "totalUs": 652673
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 9,
+    "DISPATCH": 747662,
+    "CONFIRMATION": 1432,
+    "RESPONSE": 281
+   },
+   "totalUs": 750611
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 11,
+    "DISPATCH": 546999,
+    "CONFIRMATION": 787,
+    "RESPONSE": 271
+   },
+   "totalUs": 549665
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 1014287,
+    "CONFIRMATION": 757,
+    "RESPONSE": 282
+   },
+   "totalUs": 1016878
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 154,
+    "DISPATCH": 880419,
+    "CONFIRMATION": 5985,
+    "RESPONSE": 3264
+   },
+   "totalUs": 908367
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 13,
+    "DISPATCH": 887502,
+    "CONFIRMATION": 1401,
+    "RESPONSE": 328
+   },
+   "totalUs": 890433
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 13,
+    "DISPATCH": 980898,
+    "CONFIRMATION": 733,
+    "RESPONSE": 317
+   },
+   "totalUs": 984058
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 15,
+    "DISPATCH": 867794,
+    "CONFIRMATION": 1493,
+    "RESPONSE": 360
+   },
+   "totalUs": 871067
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 16,
+    "DISPATCH": 815079,
+    "CONFIRMATION": 13051,
+    "RESPONSE": 288
+   },
+   "totalUs": 837203
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 14,
+    "DISPATCH": 775370,
+    "CONFIRMATION": 776,
+    "RESPONSE": 3038
+   },
+   "totalUs": 788684
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 14,
+    "DISPATCH": 587595,
+    "CONFIRMATION": 701,
+    "RESPONSE": 275
+   },
+   "totalUs": 589839
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 115,
+    "DISPATCH": 930550,
+    "CONFIRMATION": 1663,
+    "RESPONSE": 477
+   },
+   "totalUs": 936131
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 14,
+    "DISPATCH": 221116,
+    "CONFIRMATION": 81009,
+    "RESPONSE": 347
+   },
+   "totalUs": 303541
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 15,
+    "DISPATCH": 380267,
+    "CONFIRMATION": 57509,
+    "RESPONSE": 300
+   },
+   "totalUs": 439375
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 50,
+    "DISPATCH": 749165,
+    "CONFIRMATION": 940,
+    "RESPONSE": 2318
+   },
+   "totalUs": 757005
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 16,
+    "DISPATCH": 806698,
+    "CONFIRMATION": 1371,
+    "RESPONSE": 291
+   },
+   "totalUs": 809761
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 12,
+    "DISPATCH": 709603,
+    "CONFIRMATION": 953,
+    "RESPONSE": 327
+   },
+   "totalUs": 716392
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 15,
+    "DISPATCH": 691484,
+    "CONFIRMATION": 1109,
+    "RESPONSE": 289
+   },
+   "totalUs": 702019
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 13,
+    "DISPATCH": 646107,
+    "CONFIRMATION": 758,
+    "RESPONSE": 1336
+   },
+   "totalUs": 649943
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 230,
+    "DISPATCH": 1836614,
+    "CONFIRMATION": 182779,
+    "RESPONSE": 20341
+   },
+   "totalUs": 2047577
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 11,
+    "DISPATCH": 570243,
+    "CONFIRMATION": 1546,
+    "RESPONSE": 256
+   },
+   "totalUs": 574212
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 567794,
+    "CONFIRMATION": 1390,
+    "RESPONSE": 3699
+   },
+   "totalUs": 574021
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 11,
+    "DISPATCH": 559470,
+    "CONFIRMATION": 759,
+    "RESPONSE": 244
+   },
+   "totalUs": 564102
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 901019,
+    "CONFIRMATION": 737,
+    "RESPONSE": 258
+   },
+   "totalUs": 905128
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 11,
+    "DISPATCH": 768778,
+    "CONFIRMATION": 763,
+    "RESPONSE": 249
+   },
+   "totalUs": 791471
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 12,
+    "DISPATCH": 937910,
+    "CONFIRMATION": 787,
+    "RESPONSE": 255
+   },
+   "totalUs": 941636
+  },
+  {
+   "text": "Abre a câmera",
+   "state": "DONE",
+   "command": "panel.camera",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 12,
+    "DISPATCH": 699671,
+    "CONFIRMATION": 798,
+    "RESPONSE": 276
+   },
+   "totalUs": 701915
+  },
+  {
+   "text": "Abre configurações",
+   "state": "DONE",
+   "command": "panel.settings",
+   "error": null,
+   "stagesUs": {
+    "AUTHORIZATION": 10,
+    "DISPATCH": 616846,
+    "CONFIRMATION": 1405,
+    "RESPONSE": 1337
+   },
+   "totalUs": 621314
+  }
+ ],
+ "met": false
+}
