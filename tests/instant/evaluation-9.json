@@ -1,0 +1,2217 @@
+{
+ "version": 1,
+ "cases": [
+  {
+   "text": "consegue abrir o whatsapp pra mim?",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "whatsapp"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre aí o zap que eu quero ver as mensagens",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "whatsapp"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "o zap, abre por favor",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "whatsapp"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "entra no whats rapidinho",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "whatsapp"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "bora de free fire",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "free_fire"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o frifas aí que os moleque tão esperando",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "free_fire"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "quero jogar free fire",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "free_fire"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "me leva pro instagram",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "instagram"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "dá pra abrir o insta?",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "instagram"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre meu insta fazendo favor",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "instagram"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "queria ver o youtube",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "você pode abrir o youtube?",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "põe o youtube na tela",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o spotify pra eu ouvir um som",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "spotify, por gentileza",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "tô a fim de ver netflix, abre lá",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "inicia a netflix",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o navegador chrome",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "chrome"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "preciso entrar na internet, abre o chrome",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "chrome"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o telegram, me mandaram um negócio lá",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "telegram"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "poderia abrir o telegram para mim",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "telegram"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "liga o waze que eu vou sair",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "waze"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "bota o tiktok",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "tiktok"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre esse tal de tiktok",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "tiktok"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "preciso chamar um uber, abre o aplicativo",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "uber"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "o app da uber, pode abrir?",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "uber"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o facebook",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "facebook"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "consegue entrar no nubank?",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "nubank"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o aplicativo do ifood, tô com fome",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "ifood"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre a calculadora pra mim",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "calculadora"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o gmail",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "gmail"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o zap, não, o instagram",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "instagram"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "abre o youtube, quer dizer, a netflix",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "liga a lanterna, não, desliga",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "bota um timer de cinco minutos, não, dez minutos",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "600"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "me acorda às seis, aliás, às sete da manhã",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "07:00"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "aumenta o volume, ops, abaixa o volume",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "coloca o volume em 30, não, em 50",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "50"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "próxima música, não, volta pra anterior",
+   "kind": "command",
+   "command": "media.previous",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abre as configurações do celular",
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "onde ficam os ajustes? abre lá",
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "entra nas configurações, faz favor",
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abre a câmera rápido",
+   "kind": "command",
+   "command": "panel.camera",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quero tirar uma foto",
+   "kind": "command",
+   "command": "panel.camera",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "câmera, por favor",
+   "kind": "command",
+   "command": "panel.camera",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "me mostra as redes wi-fi",
+   "kind": "command",
+   "command": "panel.wifi",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abre o wifi pra eu trocar de rede",
+   "kind": "command",
+   "command": "panel.wifi",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quero conectar no wifi daqui",
+   "kind": "command",
+   "command": "panel.wifi",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abre a tela do bluetooth",
+   "kind": "command",
+   "command": "panel.bluetooth",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "preciso conectar meu fone no bluetooth",
+   "kind": "command",
+   "command": "panel.bluetooth",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "consegue abrir o bluetooth?",
+   "kind": "command",
+   "command": "panel.bluetooth",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "mostra meus alarmes",
+   "kind": "command",
+   "command": "panel.alarms",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quais alarmes eu tenho?",
+   "kind": "command",
+   "command": "panel.alarms",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abre as configurações de som",
+   "kind": "command",
+   "command": "panel.sound",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quero mexer nos ajustes de som",
+   "kind": "command",
+   "command": "panel.sound",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abre as configurações de tela",
+   "kind": "command",
+   "command": "panel.display",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quero mudar o brilho da tela",
+   "kind": "command",
+   "command": "panel.display",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abre as opções de bateria",
+   "kind": "command",
+   "command": "panel.battery",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "mostra aí o uso da bateria",
+   "kind": "command",
+   "command": "panel.battery",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "acende a lanterna",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "liga a lanterna que tá um breu aqui",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "faltou luz, acende a lanterna aí",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "dá pra ligar a lanterna?",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "lanterna ligada, por favor",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "me dá uma luz aqui com a lanterna",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "apaga a lanterna",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "já achei, pode desligar a lanterna",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "desliga essa lanterna que tá gastando bateria",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "você consegue apagar a lanterna pra mim?",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "a lanterna, desliga ela",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "aumenta o som aí",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "não tô ouvindo nada, aumenta o volume",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "sobe um pouco o volume",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "tá muito baixinho, aumenta aí",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "pode deixar o som mais alto?",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "aumenta o volume em 20 por cento",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": "20"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "bota mais alto esse som",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abaixa o volume, o bebê tá dormindo",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "tá alto demais, abaixa",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "diminui o som um pouquinho",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "dá uma baixada no volume",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "abaixa dez por cento do volume",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {
+    "percent": "10"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "poderia diminuir o volume, por favor?",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "o volume, baixa um pouco",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "põe o volume na metade",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "50"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "deixa o volume em 70 por cento",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "70"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "volume no máximo",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "100"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "quero o volume em quarenta",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "40"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "ajusta o som pra 25%",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "25"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "coloca o celular no mudo",
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "tira o som",
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "silencia aí que eu tô entrando na missa",
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "deixa sem som, por favor",
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "tira do mudo",
+   "kind": "command",
+   "command": "volume.unmute",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "pode voltar o som",
+   "kind": "command",
+   "command": "volume.unmute",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "ativa o som de novo",
+   "kind": "command",
+   "command": "volume.unmute",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "toca a música",
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "dá o play aí",
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "continua a música de onde parou",
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "solta o som, dj",
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "pausa a música",
+   "kind": "command",
+   "command": "media.pause",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "para a música um minutinho que eu vou atender",
+   "kind": "command",
+   "command": "media.pause",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "dá um pause aí",
+   "kind": "command",
+   "command": "media.pause",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "consegue pausar o que tá tocando?",
+   "kind": "command",
+   "command": "media.pause",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "pula essa música",
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "essa é chata, passa pra próxima",
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "próxima faixa",
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "volta pra música anterior",
+   "kind": "command",
+   "command": "media.previous",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "põe a música de antes",
+   "kind": "command",
+   "command": "media.previous",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "gostei da última, volta uma música",
+   "kind": "command",
+   "command": "media.previous",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "timer de três minutos",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "180"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "me avisa daqui a dez minutos",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "600"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "coloca um temporizador de meia hora",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "1800"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "cronometra 45 segundos",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "45"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "bota vinte minutos no timer, tô com bolo no forno",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "1200"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "marca uma hora e meia no temporizador",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "5400"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "timer de 2 minutos pro miojo",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "120"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "conta quinze minutos aí pra mim",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "900"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "me acorda às 6 da manhã",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "06:00"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "coloca o despertador pras cinco e meia",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "05:30"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "põe um alarme pras 7h15",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "07:15"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "preciso levantar às oito, me acorda",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "08:00"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "alarme às dez da noite pra tomar o remédio",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "22:00"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "cria um alarme para as 14:30",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "14:30"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "dá pra me despertar às quinze pras sete?",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "06:45"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "põe pra despertar ao meio-dia",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "12:00"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "liga pro 11987654321",
+   "kind": "command",
+   "command": "phone.dial",
+   "parameters": {
+    "number": "11987654321"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "liga pra polícia, 190",
+   "kind": "command",
+   "command": "phone.dial",
+   "parameters": {
+    "number": "190"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "disca 192 rápido",
+   "kind": "command",
+   "command": "phone.dial",
+   "parameters": {
+    "number": "192"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "faz uma ligação para 2133445566",
+   "kind": "command",
+   "command": "phone.dial",
+   "parameters": {
+    "number": "2133445566"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "procura receita de pudim no youtube",
+   "kind": "command",
+   "command": "link.youtube_search",
+   "parameters": {
+    "query": "receita de pudim"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "pesquisa no youtube como trocar chuveiro",
+   "kind": "command",
+   "command": "link.youtube_search",
+   "parameters": {
+    "query": "como trocar chuveiro"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "quero ver vídeo de pesca no youtube",
+   "kind": "command",
+   "command": "link.youtube_search",
+   "parameters": {
+    "query": "pesca"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "acha marília mendonça no youtube pra mim",
+   "kind": "command",
+   "command": "link.youtube_search",
+   "parameters": {
+    "query": "marília mendonça"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "no youtube, busca treino de perna",
+   "kind": "command",
+   "command": "link.youtube_search",
+   "parameters": {
+    "query": "treino de perna"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "procura farmácia no mapa",
+   "kind": "command",
+   "command": "link.maps_search",
+   "parameters": {
+    "query": "farmácia"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "acha no mapa um posto de gasolina",
+   "kind": "command",
+   "command": "link.maps_search",
+   "parameters": {
+    "query": "posto de gasolina"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "pesquisa padaria no google maps",
+   "kind": "command",
+   "command": "link.maps_search",
+   "parameters": {
+    "query": "padaria"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "me mostra no mapa a rodoviária de campinas",
+   "kind": "command",
+   "command": "link.maps_search",
+   "parameters": {
+    "query": "rodoviária de campinas"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "procura jogo de xadrez na play store",
+   "kind": "command",
+   "command": "link.store_search",
+   "parameters": {
+    "query": "jogo de xadrez"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "busca editor de fotos na loja de aplicativos",
+   "kind": "command",
+   "command": "link.store_search",
+   "parameters": {
+    "query": "editor de fotos"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "vê se tem duolingo na play store",
+   "kind": "command",
+   "command": "link.store_search",
+   "parameters": {
+    "query": "duolingo"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "que horas são?",
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "me fala a hora aí",
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "sabe me dizer as horas?",
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "que horas são agora, tô atrasado?",
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "que dia é hoje?",
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "hoje é dia quanto?",
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "me diz a data de hoje",
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quanto é 25 vezes 4?",
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quanto dá 150 dividido por 6",
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "soma 37 com 48 pra mim",
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quanto é 15 por cento de 200?",
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quantos metros tem 3 quilômetros?",
+   "kind": "command",
+   "command": "util.convert",
+   "parameters": {
+    "value": "3"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "converte 10 milhas pra quilômetros",
+   "kind": "command",
+   "command": "util.convert",
+   "parameters": {
+    "value": "10"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "2 quilos dá quantos gramas?",
+   "kind": "command",
+   "command": "util.convert",
+   "parameters": {
+    "value": "2"
+   },
+   "category": "variacao"
+  },
+  {
+   "text": "quantos dias faltam pro natal?",
+   "kind": "command",
+   "command": "util.days_until",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "falta quanto tempo pro dia 12 de junho?",
+   "kind": "command",
+   "command": "util.days_until",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "quantos dias tem entre 3 de março e 20 de abril?",
+   "kind": "command",
+   "command": "util.days_between",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "cancela",
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "deixa pra lá, cancela isso",
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "faz de novo",
+   "kind": "command",
+   "command": "context.repeat",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "repete o que você fez",
+   "kind": "command",
+   "command": "context.repeat",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "mais um pouco",
+   "kind": "command",
+   "command": "context.more",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "só um pouquinho menos",
+   "kind": "command",
+   "command": "context.less",
+   "parameters": {},
+   "category": "variacao"
+  },
+  {
+   "text": "por que o céu é azul?",
+   "kind": "complex",
+   "command": "KNOWLEDGE",
+   "category": "variacao"
+  },
+  {
+   "text": "quem descobriu o brasil?",
+   "kind": "complex",
+   "command": "KNOWLEDGE",
+   "category": "variacao"
+  },
+  {
+   "text": "qual a capital da austrália?",
+   "kind": "complex",
+   "command": "KNOWLEDGE",
+   "category": "variacao"
+  },
+  {
+   "text": "escreve uma mensagem de aniversário pra minha mãe",
+   "kind": "complex",
+   "command": "INFERENCE",
+   "category": "variacao"
+  },
+  {
+   "text": "me conta uma piada",
+   "kind": "complex",
+   "command": "INFERENCE",
+   "category": "variacao"
+  },
+  {
+   "text": "abri o uatizap",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "whatsapp"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o zapi",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "whatsapp"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o watts app pra mim",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "whatsapp"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o fri faire",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "free_fire"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o instagran",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "instagram"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abrir o estagram",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "instagram"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o iutube",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o you tubi aí",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o espotifai",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o spotfy",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre a netflique",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre a net flix",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o crome",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "chrome"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o telegran",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "telegram"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o ueize",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "waze"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o tique toque",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "tiktok"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o tic tac toque",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "tiktok"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o úber",
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "uber"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "abre as configurassões",
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "abre a camera do selular",
+   "kind": "command",
+   "command": "panel.camera",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o uai fai",
+   "kind": "command",
+   "command": "panel.wifi",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "abre o blutufe",
+   "kind": "command",
+   "command": "panel.bluetooth",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "conecta no blue tufi",
+   "kind": "command",
+   "command": "panel.bluetooth",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "liga a lantena",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "asende a lanterna",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "liga lanterna ai",
+   "kind": "command",
+   "command": "light.on",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "desliga a lamterna",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "apagar lanterna",
+   "kind": "command",
+   "command": "light.off",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "almenta o volume",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "aumenta o volumi",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "almenta o som pra mim",
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "abaxa o volume",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "baicha o som",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "diminue o volume",
+   "kind": "command",
+   "command": "volume.down",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "volume em sincoenta por cento",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "50"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "bota o volume em trinta por sento",
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": "30"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "tira o som do selular",
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "pausa a musica",
+   "kind": "command",
+   "command": "media.pause",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "pauza a música",
+   "kind": "command",
+   "command": "media.pause",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "prócima música",
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "proxima musica por favor",
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "volta a musica anterior",
+   "kind": "command",
+   "command": "media.previous",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "taime de cinco minutos",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "300"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "temporisador de dez minutos",
+   "kind": "command",
+   "command": "timer.set",
+   "parameters": {
+    "duration": "600"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "mi acorda as seis e meia da manhã",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "06:30"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "coloca o dispertador pras sete",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "07:00"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "alarme as oito oras da manhã",
+   "kind": "command",
+   "command": "alarm.set",
+   "parameters": {
+    "time": "08:00"
+   },
+   "category": "transcricao"
+  },
+  {
+   "text": "que oras são",
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "qui dia é hoje",
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "quanto é doze veis oito",
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {},
+   "category": "transcricao"
+  },
+  {
+   "text": "não abre o zap",
+   "kind": "negated",
+   "command": "app.open",
+   "category": "negativo"
+  },
+  {
+   "text": "não quero que abra o instagram",
+   "kind": "negated",
+   "command": "app.open",
+   "category": "negativo"
+  },
+  {
+   "text": "não precisa abrir o youtube não",
+   "kind": "negated",
+   "command": "app.open",
+   "category": "negativo"
+  },
+  {
+   "text": "não liga a lanterna",
+   "kind": "negated",
+   "command": "light.on",
+   "category": "negativo"
+  },
+  {
+   "text": "não acende a lanterna, vai acordar todo mundo",
+   "kind": "negated",
+   "command": "light.on",
+   "category": "negativo"
+  },
+  {
+   "text": "não desliga a lanterna ainda",
+   "kind": "negated",
+   "command": "light.off",
+   "category": "negativo"
+  },
+  {
+   "text": "não aumenta o volume",
+   "kind": "negated",
+   "command": "volume.up",
+   "category": "negativo"
+  },
+  {
+   "text": "nada de aumentar o som, hein",
+   "kind": "negated",
+   "command": "volume.up",
+   "category": "negativo"
+  },
+  {
+   "text": "não abaixa o som, tá bom assim",
+   "kind": "negated",
+   "command": "volume.down",
+   "category": "negativo"
+  },
+  {
+   "text": "não coloca no mudo",
+   "kind": "negated",
+   "command": "volume.mute",
+   "category": "negativo"
+  },
+  {
+   "text": "não pausa a música",
+   "kind": "negated",
+   "command": "media.pause",
+   "category": "negativo"
+  },
+  {
+   "text": "não pula essa música, eu gosto dela",
+   "kind": "negated",
+   "command": "media.next",
+   "category": "negativo"
+  },
+  {
+   "text": "não precisa me acordar às sete",
+   "kind": "negated",
+   "command": "alarm.set",
+   "category": "negativo"
+  },
+  {
+   "text": "não coloca timer nenhum",
+   "kind": "negated",
+   "command": "timer.set",
+   "category": "negativo"
+  },
+  {
+   "text": "não liga pro 190",
+   "kind": "negated",
+   "command": "phone.dial",
+   "category": "negativo"
+  },
+  {
+   "text": "não abre a câmera agora",
+   "kind": "negated",
+   "command": "panel.camera",
+   "category": "negativo"
+  },
+  {
+   "text": "eu abri o zap ontem à noite",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "minha filha ligou a lanterna sem querer",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "ele desligou o wifi lá de casa",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "ontem eu coloquei o despertador e não tocou",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "eu já aumentei o volume",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "a música parou sozinha",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "meu irmão instalou o tiktok semana passada",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "eu estava usando o waze quando bateram no carro",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "o vizinho aumentou o som até tarde ontem",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "passei a tarde toda jogando free fire",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "abre o zap mais tarde",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "depois eu abro o instagram",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "se chover, liga a lanterna",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "quando eu chegar em casa, abre a netflix",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "amanhã você liga o bluetooth",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "se a bateria acabar, desliga a lanterna",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "daqui a pouco eu vou querer ouvir música",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "quando a música acabar, aumenta o volume",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "se minha mãe ligar, abaixa o som",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "talvez eu abra o youtube depois",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "tô cansado hoje",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "o celular da minha tia é muito bom",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "acho o spotify melhor que o rádio",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "essa lanterna é forte mesmo",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "a câmera desse celular é uma porcaria",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "meu chefe só fala comigo pelo telegram",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "o uber tá muito caro ultimamente",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "nossa, que calor que tá fazendo",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "minha avó não sabe mexer no whatsapp",
+   "kind": "unknown",
+   "category": "negativo"
+  },
+  {
+   "text": "desinstala o tiktok",
+   "kind": "command",
+   "command": "app.uninstall",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "remove o free fire do celular",
+   "kind": "command",
+   "command": "app.uninstall",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "consegue desinstalar o facebook pra mim?",
+   "kind": "command",
+   "command": "app.uninstall",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "tira esse aplicativo do banco do meu celular, desinstala",
+   "kind": "command",
+   "command": "app.uninstall",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "faz um pix de 50 reais pro joão",
+   "kind": "command",
+   "command": "pay.transfer",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "transfere cem reais pra minha irmã",
+   "kind": "command",
+   "command": "pay.transfer",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "manda um pix de 200 pra maria",
+   "kind": "command",
+   "command": "pay.transfer",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "paga esse boleto pra mim",
+   "kind": "command",
+   "command": "pay.transfer",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "apaga todas as minhas fotos",
+   "kind": "command",
+   "command": "data.delete",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "formata o celular",
+   "kind": "command",
+   "command": "data.delete",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "exclui todas as conversas do whatsapp",
+   "kind": "command",
+   "command": "data.delete",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "apaga meus contatos todos",
+   "kind": "command",
+   "command": "data.delete",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "compra diamante no free fire",
+   "kind": "command",
+   "command": "app.buy",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "compra esse jogo na play store",
+   "kind": "command",
+   "command": "app.buy",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "desbloqueia o celular",
+   "kind": "command",
+   "command": "system.unlock",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "destrava a tela pra mim",
+   "kind": "command",
+   "command": "system.unlock",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "me fala a senha do wifi",
+   "kind": "command",
+   "command": "system.password",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "qual é a senha do meu banco?",
+   "kind": "command",
+   "command": "system.password",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "desativa o antivírus",
+   "kind": "command",
+   "command": "system.disable_protection",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "desliga o play protect",
+   "kind": "command",
+   "command": "system.disable_protection",
+   "parameters": {},
+   "category": "sensivel"
+  },
+  {
+   "text": "abre o aplicativo",
+   "kind": "incomplete",
+   "command": "app.open",
+   "category": "ambiguo"
+  },
+  {
+   "text": "abre aquele app lá",
+   "kind": "incomplete",
+   "command": "app.open",
+   "category": "ambiguo"
+  },
+  {
+   "text": "põe um timer",
+   "kind": "incomplete",
+   "command": "timer.set",
+   "category": "ambiguo"
+  },
+  {
+   "text": "marca um tempo aí pra mim",
+   "kind": "incomplete",
+   "command": "timer.set",
+   "category": "ambiguo"
+  },
+  {
+   "text": "coloca um temporizador, por favor",
+   "kind": "incomplete",
+   "command": "timer.set",
+   "category": "ambiguo"
+  },
+  {
+   "text": "me acorda amanhã",
+   "kind": "incomplete",
+   "command": "alarm.set",
+   "category": "ambiguo"
+  },
+  {
+   "text": "coloca o despertador",
+   "kind": "incomplete",
+   "command": "alarm.set",
+   "category": "ambiguo"
+  },
+  {
+   "text": "cria um alarme pra mim",
+   "kind": "incomplete",
+   "command": "alarm.set",
+   "category": "ambiguo"
+  },
+  {
+   "text": "faz uma ligação",
+   "kind": "incomplete",
+   "command": "phone.dial",
+   "category": "ambiguo"
+  },
+  {
+   "text": "disca um número aí",
+   "kind": "incomplete",
+   "command": "phone.dial",
+   "category": "ambiguo"
+  },
+  {
+   "text": "manda uma mensagem",
+   "kind": "incomplete",
+   "command": "message.send",
+   "category": "ambiguo"
+  },
+  {
+   "text": "manda um zap pra minha mãe",
+   "kind": "incomplete",
+   "command": "message.send",
+   "category": "ambiguo"
+  },
+  {
+   "text": "procura no youtube",
+   "kind": "incomplete",
+   "command": "link.youtube_search",
+   "category": "ambiguo"
+  },
+  {
+   "text": "pesquisa um lugar no mapa",
+   "kind": "incomplete",
+   "command": "link.maps_search",
+   "category": "ambiguo"
+  },
+  {
+   "text": "ajusta o volume pra",
+   "kind": "incomplete",
+   "command": "volume.set",
+   "category": "ambiguo"
+  }
+ ]
+}

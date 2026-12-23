@@ -43,6 +43,9 @@ public class FastIntentEngine(
         if (retraction(normalized.tokens) != null && !(catalog is Interpretation.Command && registry[catalog.commandId]?.risk != RiskLevel.SIMPLE)) amended(normalized, catalog)?.let { return it }
         val heard = structured(normalized, catalog)
         if (heard == null || heard is Interpretation.Command && withdrawn(normalized.tokens, heard)) return Interpretation.Unknown
+        // "pesquisa um lugar no mapa": lugar, coisa e alguém não são valores; falta dizer qual.
+        if (heard is Interpretation.Command && !registry.isExternal(heard.commandId)) heard.parameters.entries.firstOrNull { (_, value) -> value is Parameter.Text && value.value.trim().lowercase() in INDEFINITE }
+            ?.let { return Interpretation.Incomplete(heard.commandId, it.key, ParameterProblem.MISSING) }
         // "instala o tiktok não tá caro", sem a vírgula: o "não" pode ser recusa ou parte da busca. Pergunta antes.
         val doubtful = heard is Interpretation.Command && registry[heard.commandId]?.executor == ExecutorKind.LINK && normalized.tokens.any { it.text in NEGATIONS }
         return if (doubtful) heard.copy(confidence = minOf(heard.confidence, 0.8f)) else heard
@@ -56,7 +59,9 @@ public class FastIntentEngine(
         val command = catalog as? Interpretation.Command
         if (command != null && (command.commandId == "context.more" || command.commandId == "context.less")) return loudness(text.tokens, command)
         val guess = command?.commandId == "app.open" && command.confidence <= 0.85f && (command.parameters["app"] as? Parameter.Text)?.let { names.find(it.value).none { app -> app.exact } } == true
-        val open = catalog == null || guess || catalog is Interpretation.Complex && catalog.kind == ComplexKind.KNOWLEDGE || catalog is Interpretation.Incomplete && (catalog.commandId == "app.open" || catalog.commandId == "phone.dial")
+        // "o volume, baixa um pouco": o ajuste solto ficou ambíguo porque o objeto veio antes dele.
+        val loose = catalog is Interpretation.Ambiguous && text.tokens.any { it.breakBefore } && catalog.commandIds.any { it == "context.more" || it == "context.less" }
+        val open = loose || catalog == null || guess || catalog is Interpretation.Complex && catalog.kind == ComplexKind.KNOWLEDGE || catalog is Interpretation.Incomplete && (catalog.commandId == "app.open" || catalog.commandId == "phone.dial")
         if (!open || text.tokens.any { graph.isGuarded(it.text) && it.text !in SHARED }) return catalog
         val framed = frames.read(text)
         // Sobre um nome desconhecido, a leitura do catálogo já basta: quem procura o aplicativo é o aparelho.
@@ -103,6 +108,10 @@ public class FastIntentEngine(
         val again = hear(right)
         if (again is Interpretation.Command && !(again.commandId == "app.open" && again.confidence <= 0.85f) && graph.isVerb(right.first().text)) return if (registry[again.commandId]?.risk == RiskLevel.SIMPLE) lower(again, 0.05f) else again
         if (right.any { it.text in NEGATIONS }) return null
+        // "liga a lanterna, não, desliga": só a ação mudou, o objeto continua o mesmo.
+        val other = right.all { graph.isVerb(it.text) }
+        if (other) return left.indices.firstOrNull { graph.isVerb(left[it].text) }?.let { hear(right + left.drop(it + 1)) as? Interpretation.Command }
+            ?.takeIf { it.commandId != first.commandId && it.commandId != "app.open" && registry[it.commandId]?.risk == RiskLevel.SIMPLE }?.let { it.copy(confidence = minOf(it.confidence, 0.7f)) }
         for (keep in left.size - 1 downTo 1) {
             val whole = hear(left.subList(0, keep) + right) as? Interpretation.Command ?: continue
             val known = whole.commandId != "app.open" || whole.confidence > 0.85f
@@ -568,8 +577,9 @@ public class FastIntentEngine(
         val NEGATIONS = setOf("nao", "nunca", "nem", "jamais", "nenhum", "nenhuma")
         /** Desistência ou correção falada. */
         val RETRACTIONS = listOf("nada disso", "alias", "melhor nao", "deixa quieto", "quer dizer", "ou melhor", "pensando bem", "digo", "corrigindo", "nao por enquanto").map { it.split(' ') }
-        val CORRECTIONS = listOf("alias", "digo", "quer dizer", "ou melhor", "corrigindo", "nao pera", "nao perai", "nao espera", "pera nao", "perai nao", "me enganei", "errei", "desculpa").map { it.split(' ') }
+        val CORRECTIONS = listOf("alias", "digo", "quer dizer", "ou melhor", "corrigindo", "ops", "nao pera", "nao perai", "nao espera", "pera nao", "perai nao", "me enganei", "errei", "desculpa").map { it.split(' ') }
         val LATER = setOf("amanha", "depois", "ontem")
+        val INDEFINITE = listOf("lugar", "endereço", "coisa", "negócio", "vídeo", "aplicativo", "app", "jogo", "pessoa").flatMap { listOf(it, "um $it", "uma $it", "algum $it", "alguma $it") }.toSet() + setOf("algo", "alguém")
         val LOUDNESS = setOf("alto", "alta", "baixo", "baixa", "baixinho", "altao")
         val DEGREES = setOf("muito", "meio", "bem", "tao")
         /** Palavras de comando protegido que também são comuns em pedidos simples. */

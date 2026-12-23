@@ -71,7 +71,7 @@ internal class FrameReader(private val registry: CommandRegistry, private val na
         val first = clauses.dropLast(1).flatten()
         val verbs = last.filter { word -> acts(word.text).isNotEmpty() }
         if (verbs.size != 1 || last.any { it !in verbs && it.text !in Fillers.ALL && it.text !in TALK && it.text !in POLITE }) return null
-        val thing = first.filter { word -> Thing.entries.any { word.text in it.words } }.ifEmpty { return null }
+        val thing = app(first)?.let { first.slice(it) } ?: first.filter { word -> Thing.entries.any { word.text in it.words } }.ifEmpty { return null }
         return frame(original, verbs + thing)?.let { Heard(it.command, false) }
     }
 
@@ -90,7 +90,12 @@ internal class FrameReader(private val registry: CommandRegistry, private val na
 
     private fun acts(word: String): Set<Act> = Act.entries.filterTo(HashSet()) { it.form.matches(word) }
 
-    private fun frame(original: String, clause: List<Token>): Heard? {
+    private fun frame(original: String, whole: List<Token>): Heard? {
+        // "abre o spotify pra eu ouvir um som": depois do aplicativo, a finalidade não é o objeto.
+        val purpose = app(whole)?.let { named -> (named.last + 1 until whole.size - 1).firstOrNull { whole[it].text == "para" && (whole[it + 1].text in DOER || whole[it + 1].text.length > 3 && whole[it + 1].text.endsWith("r")) } }
+            // "abre o X pra eu ouvir um som": vale também quando o nome não está no dicionário.
+            ?: (2 until whole.size - 2).firstOrNull { whole[it].text == "para" && whole[it + 1].text in DOER && whole[it + 2].text.endsWith("r") && Act.OPEN in acts(whole[0].text) }
+        val clause = if (purpose == null) whole else whole.subList(0, purpose)
         val words = clause.map { it.text }
         if (words.any { word -> word !in PRESENT && word.length > 3 && PAST.any(word::endsWith) }) return null
         val doing = LinkedHashSet<Act>()
@@ -215,6 +220,7 @@ internal class FrameReader(private val registry: CommandRegistry, private val na
         /** Acima do corte de certeza do motor só quando cada palavra foi reconhecida. */
         const val SURE = 0.87f
         const val ASK = 0.7f
+        val DOER = setOf("eu", "mim", "nos", "gente", "a")
         const val STORE = "play store"
         val ECHO = setOf("ele", "ela", "eles", "elas")
         val ARTICLES = setOf("o", "a", "os", "as", "um", "uma", "uns", "umas", "aplicativo", "app", "jogo", "de")

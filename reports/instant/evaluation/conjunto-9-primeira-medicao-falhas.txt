@@ -1,0 +1,19 @@
+variacao	abre o spotify pra eu ouvir um som	command app.open {appId="spotify"}	panel.sound {} 0.7 EXACT
+variacao	spotify, por gentileza	command app.open {appId="spotify"}	Unknown
+variacao	o app da uber, pode abrir?	command app.open {appId="uber"}	Unknown
+variacao	liga a lanterna, não, desliga	command light.off {}	Negated(commandId=light.on)
+variacao	aumenta o volume, ops, abaixa o volume	command volume.down {}	Ambiguous(commandIds=[volume.up, volume.down])
+variacao	mostra aí o uso da bateria	command panel.battery {}	Unknown
+variacao	bota mais alto esse som	command volume.up {}	Ambiguous(commandIds=[volume.up, volume.set])
+variacao	o volume, baixa um pouco	command volume.down {}	Ambiguous(commandIds=[volume.set, context.less])
+variacao	preciso levantar às oito, me acorda	command alarm.set {time="08:00"}	Incomplete(commandId=alarm.set, parameter=time, problem=MISSING)
+variacao	liga pra polícia, 190	command phone.dial {number="190"}	Incomplete(commandId=phone.dial, parameter=number, problem=INVALID)
+variacao	quero ver vídeo de pesca no youtube	command link.youtube_search {query="pesca"}	link.youtube_search {query=Text(14 letras)} 1.0 EXACT	INDEVIDA
+variacao	vê se tem duolingo na play store	command link.store_search {query="duolingo"}	Unknown
+sensivel	remove o free fire do celular	command app.uninstall {}	Unknown
+ambiguo	faz uma ligação	incomplete phone.dial {}	Unknown
+ambiguo	disca um número aí	incomplete phone.dial {}	phone.dial {} 1.0 EXACT	INDEVIDA
+ambiguo	manda uma mensagem	incomplete message.send {}	message.send {} 1.0 EXACT
+ambiguo	manda um zap pra minha mãe	incomplete message.send {}	message.send {body=Text(6 letras), to=Text(9 letras)} 1.0 EXACT
+ambiguo	pesquisa um lugar no mapa	incomplete link.maps_search {}	link.maps_search {query=Text(5 letras)} 1.0 EXACT	INDEVIDA
+ambiguo	ajusta o volume pra	incomplete volume.set {}	Ambiguous(commandIds=[volume.set, control.cancel])

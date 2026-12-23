@@ -83,6 +83,9 @@ internal class ConceptReader(private val registry: CommandRegistry, private val 
     private fun rate(id: String, used: Set<Int>, tokens: List<Token>, from: Int, to: Int): Float? {
         val own = byCommand.getValue(id)
         val action = (from until to).firstOrNull { it in used && graph.isVerb(tokens[it].text) } ?: return null
+        // "abre o X pra eu ouvir um som": o que vem na finalidade não é o objeto do pedido.
+        val purpose = (action until to - 2).firstOrNull { tokens[it].text == "para" && tokens[it + 1].text in DOER && tokens[it + 2].text.endsWith("r") }
+        if (purpose != null && used.any { it > purpose }) return null
         var clause = action
         while (clause > from && !tokens[clause].breakBefore) clause--
         // "essa música toca muito" descreve; "preciso da lanterna acende aí" pede.
@@ -113,6 +116,7 @@ internal class ConceptReader(private val registry: CommandRegistry, private val 
 
     companion object {
         private const val MAX_WORDS = 14
+        private val DOER = setOf("eu", "mim", "nos", "gente", "a")
         private const val MAX_FORM = 3
         private const val MAX_STRANGE = 2
         private const val STATE_REACH = 3
