@@ -206,6 +206,12 @@ class NeuralEngineTest {
         e.trim(); assertEquals(0, e.tensors.pooledBytes)
     }
 
+    @Test fun `referencia reprovada na validacao continua atendendo e avisa`() = runBlocking<Unit> {
+        val e = engine(Shadow(Backend.CPU_BASIC, "referencia", bias = 60f)); assertFalse("fora da tolerância" in ok(e.run(request())).report.routing)
+        assertFalse(e.calibrate(id).single().precision.accepted)
+        assertTrue("fora da tolerância" in ok(e.run(request())).report.routing)
+    }
+
     @Test fun `execucao parcial aparece como hibrida e a volta para a CPU como recuperacao`() = runBlocking<Unit> {
         val parts = com.elonext.poco.neural.contracts.Placement(Backend.GPU, emptySet(), com.elonext.poco.neural.contracts.PlacementEvidence.NONE, cpuShare = true)
         assertTrue(parts.hybrid); assertFalse(parts.asRequested); assertFalse(parts.proven)

@@ -299,7 +299,10 @@ public class NeuralEngine(
                 val made = scheduler.submit(request.priority, limit) { token -> seat.work { started = true; infer(facts, model, request.inputs, converts, budget.threads, token) } }
                 registry.success(facts.engine, model.manifest, model.graph.operatorCodes, made.ns)
                 execution.attempts += Attempt(facts.backend, facts.engine, null)
-                return NeuralResult.Success(made.outputs, execution.report(made.placement, made.ns, made.reused))
+                val report = execution.report(made.placement, made.ns, made.reused)
+                // A referência nunca é desativada, mas quem recebe o resultado precisa saber que ela foi mal na validação.
+                val doubtful = basic && facts.accepted == false
+                return NeuralResult.Success(made.outputs, if (doubtful) report.copy(routing = "${report.routing}; $REFERENCE_WARNING") else report)
             } catch (e: CancellationException) {
                 breaker.release()
                 throw e
@@ -494,6 +497,7 @@ public class NeuralEngine(
         val REQUEST_FAULTS = setOf(NeuralErrorCode.QUEUE_FULL, NeuralErrorCode.ENGINE_CLOSED, NeuralErrorCode.MODEL_OVER_BUDGET, NeuralErrorCode.INPUT_INVALID)
         val ENGINE_DEFECTS = setOf(NeuralErrorCode.BACKEND_FAILED, NeuralErrorCode.BACKEND_UNAVAILABLE, NeuralErrorCode.OPERATOR_UNSUPPORTED)
         const val STOP_POLL_MS = 5L
+        const val REFERENCE_WARNING = "CPU de referência fora da tolerância na validação deste aparelho"
         val CALIBRATION = MeasurementContext(MeasurementEnvironment.UNKNOWN, "", "", NeuralInfo.VERSION)
 
         fun floatSpec(spec: TensorSpec) = spec.copy(type = ElementType.FLOAT32, quantization = null)

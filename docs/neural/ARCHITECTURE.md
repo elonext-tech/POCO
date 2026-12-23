@@ -50,7 +50,7 @@ sequenceDiagram
   A->>E: run(pedido)
   E->>P: política e estado térmico atuais
   E->>E: orçamento, menor modelo suficiente, ordem dos motores
-  E->>P: admit(memória, prioridade, custoso?)
+  E->>P: admit(memória, prioridade, custoso?), um por motor
   E->>S: entra na fila com prazo
   S->>B: abre ou reutiliza a sessão
   B-->>S: saída ou falha
@@ -66,7 +66,9 @@ sequenceDiagram
 
 - **Aceleração exige medição.** GPU e NPU só entram na rota depois de `calibrate()`, se a precisão passar na tolerância do modelo e a mediana for menor que a da CPU naquele aparelho.
 - **O backend efetivo é declarado com prova.** `Placement.effective` fica vazio quando o runtime não confirma onde o modelo executou.
-- **A CPU de referência é sempre a última e nunca é suspensa.**
+- **A CPU de referência é sempre a última e nunca é desativada.** Se uma medição a colocar fora da tolerância, o resultado traz o aviso. Um acelerador mais lento que ela não entra na rota.
+- **A vaga acompanha o trabalho.** Cada motor pede a própria vaga ao POCO Engine, e ela só volta quando o trabalho para de fato. Um motor que ignora o cancelamento continua contando no limite: com limite de uma operação, os pedidos seguintes são recusados ou terminam por prazo até ele parar.
+- **Reprovar exige medir.** Prazo esgotado, fila, memória ou encerramento durante a calibração não reprovam um motor.
 - **A política do pilar 01 é um teto.** O perfil do Neural Engine, o Battery Intelligence e o Thermal Control só podem restringir mais.
 - **O perfil C, M, X ou F vem das capacidades medidas**, não do nome do aparelho. Aparelho desconhecido recebe o perfil mais conservador.
 - **Nada fica em segundo plano.** Threads e sessões ociosas são encerradas; nenhum agente do repositório executa no telefone.

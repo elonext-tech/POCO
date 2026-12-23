@@ -28,12 +28,13 @@ when (val r = neural.run(InferenceRequest(inputs, task = "digit-classification")
 - **Modelo específico:** use `modelId`; as entradas precisam ter o tipo e a quantização exatos do modelo.
 - **Aceleradores:** chame `neural.calibrate(modelId)` uma vez, com o consentimento da pessoa, porque isso toca nos drivers. O resultado fica salvo até o sistema ou o engine mudar.
 - **Memória:** chame `neural.trim()` em `onTrimMemory` e `neural.close()` ao terminar.
-- **Política:** quando `poco.policy` mudar, chame `neural.refresh()` para que a fila use o limite novo na hora.
+- **Política:** quando `poco.policy` mudar, chame `neural.refresh()` para que a fila use o limite novo na hora e as sessões ociosas que não cabem mais sejam fechadas.
+- **Medições:** use `neural.measure(modelId, motor, NeuralBenchmark(...))`, que passa pela admissão do POCO Engine.
 - **Prazos:** o tempo limite vem da política do POCO Engine; `timeoutMs` só pode reduzi-lo.
 
 ## Modelos fora do APK
 
-`NeuralEngineFactory.installable(context, chavePublica, embutidos)` devolve o cofre e o repositório combinado. O cofre aceita um catálogo assinado (ECDSA P-256 com SHA-256) e modelos cujo SHA-256 e tamanho batem com ele. Versão anterior à instalada é recusada. O download em si não faz parte deste pilar: o aplicativo entrega um `InputStream`.
+`NeuralEngineFactory.installable(context, chavePublica, embutidos)` devolve o cofre e o repositório combinado. O cofre aceita um catálogo assinado (ECDSA P-256 com SHA-256) e modelos cujo SHA-256 e tamanho batem com ele. Versão anterior à instalada é recusada. A instalação lenta de um modelo não bloqueia o uso dos outros. O download em si não faz parte deste pilar: o aplicativo entrega um `InputStream`.
 
 A chave **privada** nunca entra no repositório nem no aplicativo.
 

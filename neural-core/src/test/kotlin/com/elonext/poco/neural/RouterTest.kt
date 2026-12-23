@@ -34,13 +34,12 @@ class RouterTest {
         assertEquals(listOf("gpu", "cpu", "basic"), order(basic, gpu(5), cpu(10)))
     }
 
-    @Test fun `CPU de referencia e a ultima, nao se suspende e so sai quando medida fora da tolerancia`() {
-        val fast = basic.copy(medianNs = 1, suspended = true)
+    @Test fun `CPU de referencia e sempre a ultima e nunca some`() {
+        val fast = basic.copy(medianNs = 1, suspended = true, accepted = false)
         assertEquals(listOf("cpu", "basic"), order(fast, cpu(10)))
         assertEquals(listOf("basic"), Router.order(listOf(fast, cpu().copy(unavailable = "sem .so")), budget).order.map { it.engine })
-        assertEquals(listOf("cpu"), order(fast.copy(accepted = false), cpu(10)))
-        // Um acelerador mais lento que a referência fica depois dela.
-        assertEquals(listOf("basic", "gpu"), order(fast, gpu(5))); assertEquals(listOf("cpu", "basic", "gpu"), order(fast, gpu(50), cpu(10)))
+        // Um acelerador mais lento que a referência não entra na rota.
+        assertEquals(listOf("basic"), order(fast, gpu(5))); assertEquals(listOf("cpu", "basic"), order(fast, gpu(50), cpu(10)))
         assertEquals(listOf("gpu", "basic"), order(basic.copy(medianNs = 90), gpu(5))); assertEquals(listOf("gpu", "cpu", "basic"), order(fast, gpu(5), cpu(10)))
     }
 

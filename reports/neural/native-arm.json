@@ -1,0 +1,275 @@
+{
+  "commit": "a66079d",
+  "passed": true,
+  "results": [
+    {
+      "name": "build",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "",
+      "values": {}
+    },
+    {
+      "name": "cortex-a53",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0x9e01 hwcap=0x9e01 active=1 verified=0x9601 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0x9e01",
+        "hwcap": "0x9e01",
+        "active": "1",
+        "verified": "0x9601",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "cortex-a55",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0x9e27 hwcap=0x9e27 active=2 verified=0x9627 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0x9e27",
+        "hwcap": "0x9e27",
+        "active": "2",
+        "verified": "0x9627",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "cortex-a72",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0x9e01 hwcap=0x9e01 active=1 verified=0x9601 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0x9e01",
+        "hwcap": "0x9e01",
+        "active": "1",
+        "verified": "0x9601",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "cortex-a76",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0x9e27 hwcap=0x9e27 active=2 verified=0x9627 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0x9e27",
+        "hwcap": "0x9e27",
+        "active": "2",
+        "verified": "0x9627",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "neoverse-n1",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0x9e27 hwcap=0x9e27 active=2 verified=0x9627 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0x9e27",
+        "hwcap": "0x9e27",
+        "active": "2",
+        "verified": "0x9627",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "neoverse-v1",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0xfe6f hwcap=0xfe6f active=2 verified=0x962f mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0xfe6f",
+        "hwcap": "0xfe6f",
+        "active": "2",
+        "verified": "0x962f",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "a64fx",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0x9e63 hwcap=0x9e63 active=1 verified=0x9623 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0x9e63",
+        "hwcap": "0x9e63",
+        "active": "1",
+        "verified": "0x9623",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "max",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "arch=2 library=0xffff hwcap=0xffff active=2 verified=0x963f mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "2",
+        "library": "0xffff",
+        "hwcap": "0xffff",
+        "active": "2",
+        "verified": "0x963f",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "ungated-dotprod:cortex-a53",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "rc=132 (esperado 132) qemu: uncaught target signal 4 (Illegal instruction) - core dumped",
+      "values": {}
+    },
+    {
+      "name": "ungated-dotprod:cortex-a76",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "rc=0 (esperado 0) ungated dotprod=576",
+      "values": {}
+    },
+    {
+      "name": "baseline-leak",
+      "abi": "arm64-v8a",
+      "status": "PASS",
+      "detail": "21 objetos, 0 instruções opcionais (9 controlos positivos)",
+      "values": {}
+    },
+    {
+      "name": "build",
+      "abi": "armeabi-v7a",
+      "status": "PASS",
+      "detail": "",
+      "values": {}
+    },
+    {
+      "name": "cortex-a7",
+      "abi": "armeabi-v7a",
+      "status": "PASS",
+      "detail": "arch=1 library=0x1 hwcap=0x1 active=1 verified=0x1 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "1",
+        "library": "0x1",
+        "hwcap": "0x1",
+        "active": "1",
+        "verified": "0x1",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "cortex-a15",
+      "abi": "armeabi-v7a",
+      "status": "PASS",
+      "detail": "arch=1 library=0x1 hwcap=0x1 active=1 verified=0x1 mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "1",
+        "library": "0x1",
+        "hwcap": "0x1",
+        "active": "1",
+        "verified": "0x1",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "max",
+      "abi": "armeabi-v7a",
+      "status": "PASS",
+      "detail": "arch=1 library=0x9e1f hwcap=0x9e1f active=2 verified=0x961f mismatched=0x0 checks=69 failures=0",
+      "values": {
+        "arch": "1",
+        "library": "0x9e1f",
+        "hwcap": "0x9e1f",
+        "active": "2",
+        "verified": "0x961f",
+        "mismatched": "0x0",
+        "checks": "69",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "ungated-dotprod:cortex-a15",
+      "abi": "armeabi-v7a",
+      "status": "PASS",
+      "detail": "rc=132 (esperado 132) qemu: uncaught target signal 4 (Illegal instruction) - core dumped",
+      "values": {}
+    },
+    {
+      "name": "ungated-dotprod:max",
+      "abi": "armeabi-v7a",
+      "status": "PASS",
+      "detail": "rc=0 (esperado 0) ungated dotprod=576",
+      "values": {}
+    },
+    {
+      "name": "baseline-leak",
+      "abi": "armeabi-v7a",
+      "status": "PASS",
+      "detail": "21 objetos, 0 instruções opcionais (8 controlos positivos)",
+      "values": {}
+    },
+    {
+      "name": "asan-ubsan",
+      "abi": "host-x86_64",
+      "status": "PASS",
+      "detail": "arch=4 library=0x0 hwcap=0x0 active=0 verified=0x0 mismatched=0x0 checks=67 failures=0",
+      "values": {
+        "arch": "4",
+        "library": "0x0",
+        "hwcap": "0x0",
+        "active": "0",
+        "verified": "0x0",
+        "mismatched": "0x0",
+        "checks": "67",
+        "failures": "0"
+      }
+    },
+    {
+      "name": "nnapi-mock",
+      "abi": "host-x86_64",
+      "status": "PASS",
+      "detail": "nnapi mock failures=0",
+      "values": {}
+    },
+    {
+      "name": "vulkan-mock",
+      "abi": "host-x86_64",
+      "status": "PASS",
+      "detail": "vulkan mock cases=28 failures=0",
+      "values": {}
+    },
+    {
+      "name": "vulkan-probe",
+      "abi": "host-x86_64",
+      "status": "PASS",
+      "detail": "stage=AVAILABLE version=1.3.275 detail=loader_ok  ||  stage=OPERATION_VERIFIED version=1.3.275 device=llvmpipe (LLVM 20.1.2, 256 bits) vendorID=65541 deviceID=0 driverVersion=104865800 apiVersion=1.4.318 type=cpu ext=VK_KHR_16bit_storage,VK_KHR_8bit_storage,VK_KHR_shader_float16_int8,VK_KHR_shader_integer_dot_product,VK_KHR_timeline_semaphore,VK_KHR_external_memory,VK_KHR_external_memory_fd,VK_KHR_storage_buffer_storage_class,VK_KHR_synchronization2,VK_KHR_buffer_device_address,VK_EXT_subgroup_size_control,VK_ANDROID_external_memory_android_hardware_buffer maxComputeWorkGroupInvocations=1024 maxComputeSharedMemorySize=32768 maxStorageBufferRange=134217728 formats=R8G8B8A8_UNORM,R16G16B16A16_SFLOAT detail=fill_buffer_ok",
+      "values": {}
+    }
+  ]
+}
