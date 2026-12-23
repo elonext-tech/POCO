@@ -37,12 +37,78 @@ public class FastIntentEngine(
         val normalized = denials(LanguageNormalizer.normalize(text))
         if (normalized.overlong || normalized.tokens.isEmpty()) return Interpretation.Unknown
         val effort = Effort()
-        val heard = Reading(normalized, effort).resolve(0, normalized.tokens.size, 0) ?: glued(normalized, effort)
+        val catalog = Reading(normalized, effort).resolve(0, normalized.tokens.size, 0) ?: glued(normalized, effort)
         // Esgotar o orçamento de busca nunca vira palpite.
-        if (heard == null || effort.exhausted || heard is Interpretation.Command && withdrawn(normalized.tokens, heard)) return Interpretation.Unknown
+        if (effort.exhausted) return Interpretation.Unknown
+        if (retraction(normalized.tokens) != null && !(catalog is Interpretation.Command && registry[catalog.commandId]?.risk != RiskLevel.SIMPLE)) amended(normalized, catalog)?.let { return it }
+        val heard = structured(normalized, catalog)
+        if (heard == null || heard is Interpretation.Command && withdrawn(normalized.tokens, heard)) return Interpretation.Unknown
         // "instala o tiktok não tá caro", sem a vírgula: o "não" pode ser recusa ou parte da busca. Pergunta antes.
         val doubtful = heard is Interpretation.Command && registry[heard.commandId]?.executor == ExecutorKind.LINK && normalized.tokens.any { it.text in NEGATIONS }
         return if (doubtful) heard.copy(confidence = minOf(heard.confidence, 0.8f)) else heard
+    }
+
+    /**
+     * O catálogo tem a palavra final sobre o que reconheceu por inteiro. A estrutura entra quando ele não entendeu, quando tomou por
+     * nome de aplicativo um trecho que não conhece ou quando só ouviu "mais"/"menos" em uma frase que fala do som.
+     */
+    private fun structured(text: NormalizedText, catalog: Interpretation?): Interpretation? {
+        val command = catalog as? Interpretation.Command
+        if (command != null && (command.commandId == "context.more" || command.commandId == "context.less")) return loudness(text.tokens, command)
+        val guess = command?.commandId == "app.open" && command.confidence <= 0.85f && (command.parameters["app"] as? Parameter.Text)?.let { names.find(it.value).none { app -> app.exact } } == true
+        val open = catalog == null || guess || catalog is Interpretation.Complex && catalog.kind == ComplexKind.KNOWLEDGE || catalog is Interpretation.Incomplete && (catalog.commandId == "app.open" || catalog.commandId == "phone.dial")
+        if (!open || text.tokens.any { graph.isGuarded(it.text) && it.text !in SHARED }) return catalog
+        val framed = frames.read(text)
+        // Sobre um nome desconhecido, a leitura do catálogo já basta: quem procura o aplicativo é o aparelho.
+        if (guess && framed is Interpretation.Command && framed.commandId == "app.open" && names.find((framed.parameters["app"] as Parameter.Text).value).none { it.exact }) return catalog.takeUnless { deferred(text.tokens) }
+        return framed ?: catalog.takeUnless { guess && deferred(text.tokens) }
+    }
+
+    private val frames by lazy {
+        FrameReader(registry, names) { original, tokens -> Reading(NormalizedText(original, tokens), Effort()).resolve(0, tokens.size, MAX_DEPTH) }
+    }
+
+    /** "abre o zap mais tarde", "abre o zap amanhã": pedido para outra hora não é nome de aplicativo. */
+    private fun deferred(tokens: List<Token>): Boolean = tokens.indices.any { i ->
+        tokens[i].text in LATER || tokens[i].text == "mais" && tokens.getOrNull(i + 1)?.text in setOf("tarde", "logo")
+    }
+
+    /** "tá muito baixo, aumenta": alto e baixo falam do som; sem isso, "aumenta" repete o último ajuste. */
+    private fun loudness(tokens: List<Token>, command: Interpretation.Command): Interpretation {
+        val state = tokens.indices.any { i -> i > 0 && tokens[i].text in LOUDNESS && (tokens[i - 1].text == "esta" || tokens[i - 1].text in DEGREES) }
+        val id = if (command.commandId == "context.more") "volume.up" else "volume.down"
+        return if (state && registry[id] != null) Interpretation.Command(id, emptyMap(), 0.87f, MatchKind.EXACT) else command
+    }
+
+    /** Posição e tamanho da última marca de correção falada: "digo", "aliás" ou um "não" entre pausas. */
+    private fun retraction(tokens: List<Token>): IntRange? {
+        for (i in tokens.size - 2 downTo 1) {
+            CORRECTIONS.firstOrNull { words -> i + words.size < tokens.size && words.indices.all { tokens[i + it].text == words[it] } }?.let { return i until i + it.size }
+            if (tokens[i].text == "nao" && tokens[i].breakBefore && tokens[i + 1].breakBefore) return i..i
+        }
+        return null
+    }
+
+    /**
+     * "abre o zap, não, abre o insta", "me acorda às sete, aliás às oito": vale o que veio depois. Se só o objeto ou o valor foi
+     * trocado, o começo do primeiro pedido completa a frase e o motor pergunta antes. O pedido retirado nunca é executado.
+     */
+    private fun amended(text: NormalizedText, catalog: Interpretation?): Interpretation? {
+        val mark = retraction(text.tokens) ?: return null
+        val left = text.tokens.subList(0, mark.first)
+        val right = text.tokens.subList(mark.last + 1, text.tokens.size)
+        fun hear(tokens: List<Token>) = Effort().let { effort -> Reading(NormalizedText(text.original, tokens), effort).resolve(0, tokens.size, 0).takeUnless { effort.exhausted } }
+        val first = hear(left) as? Interpretation.Command ?: return null
+        if (registry[first.commandId]?.risk != RiskLevel.SIMPLE || registry[first.commandId]?.executor in setOf(ExecutorKind.LINK, ExecutorKind.CONTROL)) return null
+        val again = hear(right)
+        if (again is Interpretation.Command && !(again.commandId == "app.open" && again.confidence <= 0.85f) && graph.isVerb(right.first().text)) return if (registry[again.commandId]?.risk == RiskLevel.SIMPLE) lower(again, 0.05f) else again
+        if (right.any { it.text in NEGATIONS }) return null
+        for (keep in left.size - 1 downTo 1) {
+            val whole = hear(left.subList(0, keep) + right) as? Interpretation.Command ?: continue
+            val known = whole.commandId != "app.open" || whole.confidence > 0.85f
+            if (known && registry[whole.commandId]?.risk == RiskLevel.SIMPLE && (whole.commandId != first.commandId || whole.parameters != first.parameters)) return whole.copy(confidence = minOf(whole.confidence, 0.7f))
+        }
+        return null
     }
 
     /** "me acorda às sete, aliás às oito", "abre o zap, nada disso", "eu abri o zap": o pedido foi retirado, corrigido ou já aconteceu. */
@@ -502,6 +568,12 @@ public class FastIntentEngine(
         val NEGATIONS = setOf("nao", "nunca", "nem", "jamais", "nenhum", "nenhuma")
         /** Desistência ou correção falada. */
         val RETRACTIONS = listOf("nada disso", "alias", "melhor nao", "deixa quieto", "quer dizer", "ou melhor", "pensando bem", "digo", "corrigindo", "nao por enquanto").map { it.split(' ') }
+        val CORRECTIONS = listOf("alias", "digo", "quer dizer", "ou melhor", "corrigindo", "nao pera", "nao perai", "nao espera", "pera nao", "perai nao", "me enganei", "errei", "desculpa").map { it.split(' ') }
+        val LATER = setOf("amanha", "depois", "ontem")
+        val LOUDNESS = setOf("alto", "alta", "baixo", "baixa", "baixinho", "altao")
+        val DEGREES = setOf("muito", "meio", "bem", "tao")
+        /** Palavras de comando protegido que também são comuns em pedidos simples. */
+        val SHARED = setOf("celular", "telefone", "aparelho", "poco", "tela", "tira", "tirar", "apaga", "apagar", "desliga", "desligar", "desativa", "desativar", "remove", "abre", "abrir", "abra", "usar", "usa", "roda", "manda", "foto", "fotos", "video", "videos", "dados", "de", "do", "da", "o", "a", "para", "no", "na", "em", "que", "jogo", "aplicativo", "app", "conta", "um", "uma", "meu", "minha")
         val TELLERS = setOf("eu", "ja", "ontem", "quando")
         val ASK_FIRST = setOf(ExecutorKind.ALARM, ExecutorKind.TIMER, ExecutorKind.DIAL, ExecutorKind.LINK)
         val WITH_PURPOSE = setOf(ExecutorKind.TIMER, ExecutorKind.ALARM, ExecutorKind.DIAL, ExecutorKind.PANEL, ExecutorKind.LIGHT, ExecutorKind.MEDIA, ExecutorKind.APP)

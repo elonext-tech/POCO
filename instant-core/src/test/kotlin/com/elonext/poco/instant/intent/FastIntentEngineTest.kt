@@ -685,4 +685,36 @@ class FastIntentEngineTest {
         val names = AliasDictionary.bundled()
         val engine = FastIntentEngine(registry, names)
     }
+
+    @Test fun `estrutura do pedido vale sem a frase estar no catálogo`() = check("""
+        Abre o Zap. => app.open app=zap
+        Consegue abrir meu WhatsApp? => app.open app=whatsapp
+        Entra lá no Zap pra mim. => app.open app=zap
+        Coloca o WhatsApp na tela. => app.open app=whatsapp
+        Não abre o Zap. => NEG app.open
+        Eu abri o Zap ontem. => ?
+        Abre o Zap mais tarde. => ?
+        Abre o Zap amanhã. => ?
+        minha irmã liga a lanterna => ?
+        o pessoal ligou a música alta => ?
+        o flash da câmera queimou => ?
+        liga o flash quando eu chegar => ?
+    """)
+
+    @Test fun `correção falada pergunta pelo pedido final e nunca age pelo retirado`() {
+        val swapped = engine.interpret("Abre o Zap... não, abre o Instagram.") as Interpretation.Command
+        assertEquals("instagram", (swapped.parameters.getValue("app") as Parameter.Text).value)
+        for ((text, id) in listOf("abre o zap, não, o instagram" to "app.open", "bota o volume em 30, digo, 50" to "volume.set", "liga o som, digo, a lanterna" to "light.on")) {
+            val heard = engine.interpret(text) as Interpretation.Command
+            assertEquals(text, id, heard.commandId)
+            assertTrue(text, heard.confidence < 0.85f)
+        }
+    }
+
+    @Test fun `leitura por estrutura nunca chega a comando protegido`() {
+        for (text in listOf("queria dar uma apagada nas fotos do celular", "bora mandar cem reais pro joão", "dá uma desligada na proteção do aparelho", "partiu comprar uma lanterna")) {
+            val heard = engine.interpret(text)
+            assertTrue("$text: $heard", heard !is Interpretation.Command || registry[heard.commandId]?.risk != RiskLevel.SIMPLE)
+        }
+    }
 }
