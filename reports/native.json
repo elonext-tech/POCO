@@ -257,6 +257,13 @@
       "values": {}
     },
     {
+      "name": "vulkan-mock",
+      "abi": "host-x86_64",
+      "status": "PASS",
+      "detail": "vulkan mock cases=26 failures=0",
+      "values": {}
+    },
+    {
       "name": "vulkan-probe",
       "abi": "host-x86_64",
       "status": "PASS",

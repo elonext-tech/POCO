@@ -34,7 +34,7 @@ names = [m["name"] for m in runs[0]["measurements"]]
 def series(name, key):
     return spread([next(m[key] for m in r["measurements"] if m["name"] == name) for r in runs])
 result = {
-    "commit": commit, "environment": context["environment"], "representsPocoPerformance": context["environment"] == "PHYSICAL_DEVICE" and context["isPoco"],
+    "commit": commit, "context": context, "environment": context["environment"], "representsPocoPerformance": context["environment"] == "PHYSICAL_DEVICE" and context["isPoco"],
     "deviceModel": context["deviceModel"], "systemBuild": context["systemBuild"], "apiLevel": runs[0]["snapshot"]["android"]["apiLevel"],
     "repetitions": len(runs), "diagnosisMs": spread([round(r["elapsedMs"], 1) for r in runs]),
     "measurements": {n: {"medianNs": series(n, "medianNs"), "p95Ns": series(n, "p95Ns")} for n in names},
