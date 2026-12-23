@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 52,
- "eventHash": "f410c1de1c1f486b1f86559fe454745c8480d3aa17f574d356ae30e6b22f11bc",
- "updatedAt": "2026-12-23T09:33:31Z",
+ "seq": 60,
+ "eventHash": "49567dc9895e87b8d43d4e07d43276940f05380254c8c935a76823c40f7f78b8",
+ "updatedAt": "2026-12-23T10:33:20Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -3817,6 +3817,1568 @@
    "verifiedBy": "quality-auditor",
    "seq": 46,
    "updatedAt": "2026-12-23T04:48:09Z"
+  },
+  "NE-001.1": {
+   "id": "NE-001.1",
+   "component": "NE-001",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-001.2": {
+   "id": "NE-001.2",
+   "component": "NE-001",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Errors.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-001.3": {
+   "id": "NE-001.3",
+   "component": "NE-001",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
+    "models/catalog.json"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-001.4": {
+   "id": "NE-001.4",
+   "component": "NE-001",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-002.1": {
+   "id": "NE-002.1",
+   "component": "NE-002",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt"
+   ],
+   "tests": [
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-002.2": {
+   "id": "NE-002.2",
+   "component": "NE-002",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+   ],
+   "tests": [
+    "neural-core-unit::BudgetTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-002.3": {
+   "id": "NE-002.3",
+   "component": "NE-002",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+   ],
+   "tests": [
+    "neural-core-unit::BudgetTest",
+    "neural-core-unit::NeuralEngineTest",
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-003.3": {
+   "id": "NE-003.3",
+   "component": "NE-003",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::RouterTest",
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-006.1": {
+   "id": "NE-006.1",
+   "component": "NE-006",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtGpuBackend.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::RouterTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-006.3": {
+   "id": "NE-006.3",
+   "component": "NE-006",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+   ],
+   "tests": [
+    "neural-core-unit::RouterTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-010.1": {
+   "id": "NE-010.1",
+   "component": "NE-010",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-010.2": {
+   "id": "NE-010.2",
+   "component": "NE-010",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-010.3": {
+   "id": "NE-010.3",
+   "component": "NE-010",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralBenchmarkTest",
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-012.1": {
+   "id": "NE-012.1",
+   "component": "NE-012",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-012.2": {
+   "id": "NE-012.2",
+   "component": "NE-012",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SecureModelStoreTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-012.3": {
+   "id": "NE-012.3",
+   "component": "NE-012",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SessionManagerTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-014.3": {
+   "id": "NE-014.3",
+   "component": "NE-014",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+   ],
+   "tests": [
+    "neural-core-unit::RouterTest",
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-015.1": {
+   "id": "NE-015.1",
+   "component": "NE-015",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::RouterTest",
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-015.2": {
+   "id": "NE-015.2",
+   "component": "NE-015",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+   ],
+   "tests": [
+    "neural-core-unit::RouterTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-015.3": {
+   "id": "NE-015.3",
+   "component": "NE-015",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+   ],
+   "tests": [
+    "neural-core-unit::RouterTest",
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-016.1": {
+   "id": "NE-016.1",
+   "component": "NE-016",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest",
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-016.2": {
+   "id": "NE-016.2",
+   "component": "NE-016",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-016.3": {
+   "id": "NE-016.3",
+   "component": "NE-016",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt",
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
+   ],
+   "tests": [
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-017.1": {
+   "id": "NE-017.1",
+   "component": "NE-017",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SessionManagerTest",
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-017.2": {
+   "id": "NE-017.2",
+   "component": "NE-017",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SessionManagerTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-017.3": {
+   "id": "NE-017.3",
+   "component": "NE-017",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SessionManagerTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-018.1": {
+   "id": "NE-018.1",
+   "component": "NE-018",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SchedulerTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-018.2": {
+   "id": "NE-018.2",
+   "component": "NE-018",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SchedulerTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-018.3": {
+   "id": "NE-018.3",
+   "component": "NE-018",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SchedulerTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-019.1": {
+   "id": "NE-019.1",
+   "component": "NE-019",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SchedulerTest",
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditStoreTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-019.2": {
+   "id": "NE-019.2",
+   "component": "NE-019",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SchedulerTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-019.3": {
+   "id": "NE-019.3",
+   "component": "NE-019",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SchedulerTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-020.1": {
+   "id": "NE-020.1",
+   "component": "NE-020",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-020.2": {
+   "id": "NE-020.2",
+   "component": "NE-020",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-020.3": {
+   "id": "NE-020.3",
+   "component": "NE-020",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-021.3": {
+   "id": "NE-021.3",
+   "component": "NE-021",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-022.1": {
+   "id": "NE-022.1",
+   "component": "NE-022",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralBenchmarkTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-022.2": {
+   "id": "NE-022.2",
+   "component": "NE-022",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralBenchmarkTest",
+    "neural-core-unit::HostReport"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-022.3": {
+   "id": "NE-022.3",
+   "component": "NE-022",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralBenchmarkTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-023.1": {
+   "id": "NE-023.1",
+   "component": "NE-023",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::BudgetTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-023.2": {
+   "id": "NE-023.2",
+   "component": "NE-023",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+   ],
+   "tests": [
+    "neural-core-unit::BudgetTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-023.3": {
+   "id": "NE-023.3",
+   "component": "NE-023",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+   ],
+   "tests": [
+    "neural-core-unit::BudgetTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-024.1": {
+   "id": "NE-024.1",
+   "component": "NE-024",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SecureModelStoreTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-024.2": {
+   "id": "NE-024.2",
+   "component": "NE-024",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SecureModelStoreTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-024.3": {
+   "id": "NE-024.3",
+   "component": "NE-024",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SecureModelStoreTest",
+    "neural-core-unit::AuditStoreTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-024.4": {
+   "id": "NE-024.4",
+   "component": "NE-024",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+   ],
+   "tests": [
+    "neural-core-unit::SecureModelStoreTest",
+    "neural-core-unit::AuditStoreTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-025.1": {
+   "id": "NE-025.1",
+   "component": "NE-025",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-025.2": {
+   "id": "NE-025.2",
+   "component": "NE-025",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+   ],
+   "tests": [
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-025.3": {
+   "id": "NE-025.3",
+   "component": "NE-025",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt"
+   ],
+   "tests": [
+    "neural-core-unit::NeuralEngineTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NG-002": {
+   "id": "NG-002",
+   "component": "PG",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "neural-supply-chain"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": null,
+   "seq": 58,
+   "updatedAt": "2026-12-23T10:33:18Z"
+  },
+  "NE-004.1": {
+   "id": "NE-004.1",
+   "component": "NE-004",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/NativeDotKernel.kt"
+   ],
+   "tests": [
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 59,
+   "updatedAt": "2026-12-23T10:33:19Z"
+  },
+  "NE-004.2": {
+   "id": "NE-004.2",
+   "component": "NE-004",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/NativeDotKernel.kt"
+   ],
+   "tests": [
+    "neural-native-arm"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 59,
+   "updatedAt": "2026-12-23T10:33:19Z"
+  },
+  "NE-007.1": {
+   "id": "NE-007.1",
+   "component": "NE-007",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
+    "neural/build.gradle.kts"
+   ],
+   "tests": [
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 59,
+   "updatedAt": "2026-12-23T10:33:19Z"
+  },
+  "NE-007.3": {
+   "id": "NE-007.3",
+   "component": "NE-007",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
+   ],
+   "tests": [
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 59,
+   "updatedAt": "2026-12-23T10:33:19Z"
+  },
+  "NE-008.1": {
+   "id": "NE-008.1",
+   "component": "NE-008",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
+    "neural/build.gradle.kts"
+   ],
+   "tests": [
+    "neural-android-unit::NeuralAndroidTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 59,
+   "updatedAt": "2026-12-23T10:33:19Z"
+  },
+  "NE-003.2": {
+   "id": "NE-003.2",
+   "component": "NE-003",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt"
+   ],
+   "tests": [
+    "neural-core-unit::ReferenceCpuBackendTest",
+    "neural-core-unit::AuditNumericTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-011.1": {
+   "id": "NE-011.1",
+   "component": "NE-011",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt"
+   ],
+   "tests": [
+    "neural-core-unit::TensorTest",
+    "neural-core-unit::TensorSpecTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-011.2": {
+   "id": "NE-011.2",
+   "component": "NE-011",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorConversions.kt"
+   ],
+   "tests": [
+    "neural-core-unit::TensorTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-011.3": {
+   "id": "NE-011.3",
+   "component": "NE-011",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::TensorTest",
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditConcurrencyTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-011.4": {
+   "id": "NE-011.4",
+   "component": "NE-011",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+   ],
+   "tests": [
+    "neural-core-unit::TensorTest",
+    "neural-core-unit::NeuralEngineTest",
+    "neural-core-unit::AuditFuzzTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-013.1": {
+   "id": "NE-013.1",
+   "component": "NE-013",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ModelValidator.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/model/TfliteParser.kt"
+   ],
+   "tests": [
+    "neural-core-unit::ModelFilesTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-013.2": {
+   "id": "NE-013.2",
+   "component": "NE-013",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/model/TfliteParser.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ModelValidator.kt"
+   ],
+   "tests": [
+    "neural-core-unit::ModelFilesTest",
+    "neural-core-unit::AuditFuzzTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-013.3": {
+   "id": "NE-013.3",
+   "component": "NE-013",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+   ],
+   "tests": [
+    "neural-core-unit::ModelFilesTest",
+    "neural-core-unit::RouterTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-014.1": {
+   "id": "NE-014.1",
+   "component": "NE-014",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "models/catalog.json",
+    "tools/models/build_models.py",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/quantization/QuantizationAnalyzer.kt"
+   ],
+   "tests": [
+    "neural-core-unit::ReferenceCpuBackendTest",
+    "neural-core-unit::HostReport"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-014.2": {
+   "id": "NE-014.2",
+   "component": "NE-014",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "models/catalog.json",
+    "tools/models/build_models.py",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/quantization/QuantizationAnalyzer.kt"
+   ],
+   "tests": [
+    "neural-core-unit::ModelFilesTest",
+    "neural-core-unit::HostReport"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-021.1": {
+   "id": "NE-021.1",
+   "component": "NE-021",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "models/catalog.json",
+    "tools/models/build_models.py",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ReferenceSets.kt"
+   ],
+   "tests": [
+    "neural-core-unit::ReferenceCpuBackendTest",
+    "neural-core-unit::ModelFilesTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
+  },
+  "NE-021.2": {
+   "id": "NE-021.2",
+   "component": "NE-021",
+   "pillar": "02",
+   "state": "TESTED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt"
+   ],
+   "tests": [
+    "neural-core-unit::TensorTest"
+   ],
+   "result": null,
+   "commit": "e9d9195",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "ai-solution-architect"
+   ],
+   "verifiedBy": null,
+   "seq": 60,
+   "updatedAt": "2026-12-23T10:33:20Z"
   }
  },
  "tasks": {
@@ -4388,6 +5950,183 @@
    "commit": "056d2c9",
    "durationSeconds": null,
    "at": "2026-12-23T04:45:25Z"
+  },
+  "neural-core-unit": {
+   "suite": "neural-core-unit",
+   "command": "./gradlew :neural-core:test",
+   "environment": "host",
+   "passed": 137,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.neural.BudgetTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.HostReport": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.ModelFilesTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.NeuralBenchmarkTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.NeuralEngineTest": {
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.ReferenceCpuBackendTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.RouterTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.SchedulerTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.SecureModelStoreTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.SessionManagerTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.TensorSpecTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.TensorTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditConcurrencyTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditEngineRound2Test": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditFuzzTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditNumericTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditStoreRound2Test": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditStoreTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": "reports/neural/tests/core-unit.txt",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:16Z"
+  },
+  "neural-android-unit": {
+   "suite": "neural-android-unit",
+   "command": "./gradlew :neural:testDebugUnitTest",
+   "environment": "host",
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.neural.android.AuditCompiledBackendTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.android.FileCalibrationStoreTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.android.NeuralAndroidTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": "reports/neural/tests/android-unit.txt",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:16Z"
+  },
+  "neural-lint": {
+   "suite": "neural-lint",
+   "command": "./gradlew :neural:lintRelease",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/neural/tests/lint.txt",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:17Z"
+  },
+  "neural-native-arm": {
+   "suite": "neural-native-arm",
+   "command": "bash tools/native/run_native_tests.sh reports/neural/native-arm.json",
+   "environment": "qemu",
+   "passed": 19,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/neural/native-arm.json",
+   "commit": "a66079d",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:17Z"
+  },
+  "neural-supply-chain": {
+   "suite": "neural-supply-chain",
+   "command": "python3 tools/security/supply_chain.py --neural",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/neural/vulnerabilities.json",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:18Z"
   }
  },
  "runs": [
@@ -4884,6 +6623,71 @@
    "commit": "056d2c9",
    "durationSeconds": null,
    "at": "2026-12-23T04:45:25Z"
+  },
+  {
+   "suite": "neural-core-unit",
+   "command": "./gradlew :neural-core:test",
+   "environment": "host",
+   "passed": 137,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/neural/tests/core-unit.txt",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:16Z"
+  },
+  {
+   "suite": "neural-android-unit",
+   "command": "./gradlew :neural:testDebugUnitTest",
+   "environment": "host",
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/neural/tests/android-unit.txt",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:16Z"
+  },
+  {
+   "suite": "neural-lint",
+   "command": "./gradlew :neural:lintRelease",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/tests/lint.txt",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:17Z"
+  },
+  {
+   "suite": "neural-native-arm",
+   "command": "bash tools/native/run_native_tests.sh reports/neural/native-arm.json",
+   "environment": "qemu",
+   "passed": 19,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/native-arm.json",
+   "commit": "a66079d",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:17Z"
+  },
+  {
+   "suite": "neural-supply-chain",
+   "command": "python3 tools/security/supply_chain.py --neural",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/vulnerabilities.json",
+   "commit": "e9d9195",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:33:18Z"
   }
  ],
  "issues": {
@@ -4902,5 +6706,5 @@
  },
  "audits": [],
  "note": "1) PE-015.1: definir o limite de variação, aumentar o aquecimento do aplicativo de diagnóstico e refazer a amostra. 2) POCO X8 Pro ligado por USB: python3 tools/homologation/physical.py e enviar reports/physical/. 3) Outro agente confere e registra os 7 bloqueados; depois auditoria do pilar e aprovação do proprietário.",
- "checksum": "3080cf0d645ab8d9d0b2aea48852adcb300d8a712955f65d4f84b9469eeee617"
+ "checksum": "081e72c000b7264a6edfad616defd7ed5b818aaa670b3ad64913c1934a7bfd89"
 }

@@ -1,4 +1,4 @@
-commit d87df31 erros 0 chamadas de API acima da mínima (NewApi, InlinedApi) 6
+commit d87df31 erros 0 NewApi 0 InlinedApi 6 (constantes embutidas na compilação, todas no módulo engine do pilar 01)
 minSdk 27; ./gradlew :neural:lintRelease, com as dependências do módulo
 warning ChromeOsAbiSupport 2
 warning InlinedApi 6

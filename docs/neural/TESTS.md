@@ -1,0 +1,53 @@
+# Relatório de testes do Neural Engine
+
+Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte rodou em aparelho POCO físico.** Teste pulado não conta como aprovado.
+
+| Suíte | Ambiente | Aprovados | Falhas | Pulados | Commit | Evidência |
+|---|---|---|---|---|---|---|
+| neural-android-unit | computador | 21 | 0 | 0 | `e9d9195` | `reports/neural/tests/android-unit.txt` |
+| neural-core-unit | computador | 137 | 0 | 0 | `e9d9195` | `reports/neural/tests/core-unit.txt` |
+| neural-lint | computador | 1 | 0 | 0 | `e9d9195` | `reports/neural/tests/lint.txt` |
+| neural-native-arm | ARM emulado (QEMU) | 19 | 0 | 0 | `a66079d` | `reports/neural/native-arm.json` |
+| neural-supply-chain | computador | 1 | 0 | 0 | `e9d9195` | `reports/neural/vulnerabilities.json` |
+
+## Por classe
+
+### neural-android-unit
+
+| Classe | Aprovados | Falhas | Pulados |
+|---|---|---|---|
+| AuditCompiledBackendTest | 2 | 0 | 0 |
+| FileCalibrationStoreTest | 3 | 0 | 0 |
+| NeuralAndroidTest | 16 | 0 | 0 |
+
+### neural-core-unit
+
+| Classe | Aprovados | Falhas | Pulados |
+|---|---|---|---|
+| BudgetTest | 5 | 0 | 0 |
+| HostReport | 1 | 0 | 0 |
+| ModelFilesTest | 8 | 0 | 0 |
+| NeuralBenchmarkTest | 4 | 0 | 0 |
+| NeuralEngineTest | 20 | 0 | 0 |
+| ReferenceCpuBackendTest | 11 | 0 | 0 |
+| RouterTest | 9 | 0 | 0 |
+| SchedulerTest | 9 | 0 | 0 |
+| SecureModelStoreTest | 7 | 0 | 0 |
+| SessionManagerTest | 6 | 0 | 0 |
+| TensorSpecTest | 1 | 0 | 0 |
+| TensorTest | 9 | 0 | 0 |
+| AuditConcurrencyTest | 16 | 0 | 0 |
+| AuditEngineRound2Test | 9 | 0 | 0 |
+| AuditFuzzTest | 5 | 0 | 0 |
+| AuditNumericTest | 1 | 0 | 0 |
+| AuditStoreRound2Test | 7 | 0 | 0 |
+| AuditStoreTest | 9 | 0 | 0 |
+
+## Como repetir
+
+```bash
+./gradlew :neural-core:test :neural:testDebugUnitTest :neural:lintRelease
+./gradlew :neural-sample:assembleCpuMinified -Ppoco.emulator=true   # pacote minificado para o emulador
+```
+
+Os testes `Audit*` foram escritos pela auditoria independente. Os achados e a situação de cada um estão em `reports/neural/audit/auditoria.md`.

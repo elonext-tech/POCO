@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 52, 2026-12-23T09:33:31Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 60, 2026-12-23T10:33:20Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `eb46c77 Guia de integração, segurança, compatibilidade prevista e matriz gerada do registro` |
-| Última atividade | 2026-12-23T09:33:31Z |
+| Commit na geração | `e9d9195 Evidências de testes em computador do pilar 02` |
+| Última atividade | 2026-12-23T10:33:20Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -133,39 +133,39 @@ Nenhuma.
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 0.0% (0/95 obrigatórios)
+- Implementação: 70.5% (67/95 obrigatórios)
 - Homologação: 0.0% (0/95 obrigatórios)
 - Tarefas em andamento: T-0001 poco-master: Contratos, orquestração, sessões, roteamento e integração do Neural Engine; T-0002 mobile-engineer: Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado; T-0003 ai-solution-architect: Modelos, formato, referência em CPU, tensores, quantização e precisão
 - Bloqueios abertos: nenhum
 
 Pendências por componente:
 
-- NE-001: NOT_STARTED 1, 2, 3, 4
-- NE-002: NOT_STARTED 1, 2, 3
-- NE-003: NOT_STARTED 1, 2, 3
-- NE-004: NOT_STARTED 1, 2, 3
+- NE-001: TESTED 1, 2, 3, 4
+- NE-002: TESTED 1, 2, 3
+- NE-003: NOT_STARTED 1; TESTED 2, 3
+- NE-004: TESTED 1, 2; NOT_STARTED 3
 - NE-005: NOT_STARTED 1, 2, 3, 4, 5
-- NE-006: NOT_STARTED 1, 2, 3, 4
-- NE-007: NOT_STARTED 1, 2, 3, 4
-- NE-008: NOT_STARTED 1, 2, 3
+- NE-006: TESTED 1, 3; NOT_STARTED 2, 4
+- NE-007: TESTED 1, 3; NOT_STARTED 2, 4
+- NE-008: TESTED 1; NOT_STARTED 2, 3
 - NE-009: NOT_STARTED 1, 2, 3, 4
-- NE-010: NOT_STARTED 1, 2, 3
-- NE-011: NOT_STARTED 1, 2, 3, 4
-- NE-012: NOT_STARTED 1, 2, 3
-- NE-013: NOT_STARTED 1, 2, 3
-- NE-014: NOT_STARTED 1, 2, 3
-- NE-015: NOT_STARTED 1, 2, 3
-- NE-016: NOT_STARTED 1, 2, 3, 4
-- NE-017: NOT_STARTED 1, 2, 3
-- NE-018: NOT_STARTED 1, 2, 3
-- NE-019: NOT_STARTED 1, 2, 3
-- NE-020: NOT_STARTED 1, 2, 3
-- NE-021: NOT_STARTED 1, 2, 3
-- NE-022: NOT_STARTED 1, 2, 3, 4
-- NE-023: NOT_STARTED 1, 2, 3
-- NE-024: NOT_STARTED 1, 2, 3, 4
-- NE-025: NOT_STARTED 1, 2, 3
-- PG: NOT_STARTED NG-001, NG-002, NG-003, NG-004, NG-005, NG-006, NG-007, NG-008, NG-009, NG-010
+- NE-010: TESTED 1, 2, 3
+- NE-011: TESTED 1, 2, 3, 4
+- NE-012: TESTED 1, 2, 3
+- NE-013: TESTED 1, 2, 3
+- NE-014: TESTED 1, 2, 3
+- NE-015: TESTED 1, 2, 3
+- NE-016: TESTED 1, 2, 3; NOT_STARTED 4
+- NE-017: TESTED 1, 2, 3
+- NE-018: TESTED 1, 2, 3
+- NE-019: TESTED 1, 2, 3
+- NE-020: TESTED 1, 2, 3
+- NE-021: TESTED 1, 2, 3
+- NE-022: TESTED 1, 2, 3; NOT_STARTED 4
+- NE-023: TESTED 1, 2, 3
+- NE-024: TESTED 1, 2, 3, 4
+- NE-025: TESTED 1, 2, 3
+- PG: NOT_STARTED NG-001, NG-003, NG-004, NG-005, NG-006, NG-007, NG-008, NG-009, NG-010; TESTED NG-002
 
 ## Testes (última execução registrada)
 
@@ -189,6 +189,11 @@ Pendências por componente:
 - sample-api36: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api37: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api36-atd: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
+- neural-core-unit: 137 ok, 0 falhas, 0 pulados (2026-12-23T10:33:16Z)
+- neural-android-unit: 21 ok, 0 falhas, 0 pulados (2026-12-23T10:33:16Z)
+- neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
+- neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
+- neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:33:18Z)
 
 ## Evidências
 
@@ -215,6 +220,11 @@ Pendências por componente:
 - `reports/emulator/sample-api37.json` (testes sample-api37)
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
+- `reports/neural/native-arm.json` (testes neural-native-arm)
+- `reports/neural/tests/android-unit.txt` (testes neural-android-unit)
+- `reports/neural/tests/core-unit.txt` (testes neural-core-unit)
+- `reports/neural/tests/lint.txt` (testes neural-lint)
+- `reports/neural/vulnerabilities.json` (testes neural-supply-chain)
 - `reports/reproducible.txt` (static)
 - `reports/reproducible.txt` (testes reproducible-build)
 - `reports/sbom.cdx.json` (static)

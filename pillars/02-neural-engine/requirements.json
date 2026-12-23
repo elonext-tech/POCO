@@ -12,11 +12,15 @@
      "id": "NE-001.1",
      "title": "Toda inferência passa por uma única interface pública, com entradas, saídas e estado padronizados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -25,11 +29,17 @@
      "id": "NE-001.2",
      "title": "Falhas previstas voltam como erro tipado com código estável; nenhuma exceção escapa para o chamador",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Errors.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -38,11 +48,17 @@
      "id": "NE-001.3",
      "title": "Uma inferência completa, do modelo verificado ao resultado, é comprovada em teste de integração com modelo real",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
+      "models/catalog.json"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -51,11 +67,17 @@
      "id": "NE-001.4",
      "title": "Toda execução passa pela admissão de recursos do POCO Engine; pedido recusado não executa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -71,11 +93,15 @@
      "id": "NE-002.1",
      "title": "O retrato de hardware vem do POCO Engine e cobre arquitetura, CPU, GPU, RAM, Android, drivers e aceleradores",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt"
+     ],
+     "tests": [
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -84,11 +110,16 @@
      "id": "NE-002.2",
      "title": "O nome comercial, o modelo e o codename não influenciam nenhuma decisão do Neural Engine",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+     ],
+     "tests": [
+      "neural-core-unit::BudgetTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -97,11 +128,18 @@
      "id": "NE-002.3",
      "title": "Informação ausente permanece desconhecida e leva à escolha conservadora",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+     ],
+     "tests": [
+      "neural-core-unit::BudgetTest",
+      "neural-core-unit::NeuralEngineTest",
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -130,11 +168,17 @@
      "id": "NE-003.2",
      "title": "A saída da CPU de referência coincide com a do runtime oficial dentro da tolerância declarada de cada modelo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt"
+     ],
+     "tests": [
+      "neural-core-unit::ReferenceCpuBackendTest",
+      "neural-core-unit::AuditNumericTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -143,11 +187,17 @@
      "id": "NE-003.3",
      "title": "A CPU de referência é sempre a última opção e nunca é desativada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::RouterTest",
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -163,11 +213,15 @@
      "id": "NE-004.1",
      "title": "A rotina escolhida exige que o recurso esteja comprovado pelo POCO Engine; sem prova usa a rotina básica",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/NativeDotKernel.kt"
+     ],
+     "tests": [
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -176,11 +230,15 @@
      "id": "NE-004.2",
      "title": "Rotinas NEON, DOTPROD e I8MM produzem resultado idêntico ao da rotina básica em código ARM executado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/NativeDotKernel.kt"
+     ],
+     "tests": [
+      "neural-native-arm"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -281,11 +339,18 @@
      "id": "NE-006.1",
      "title": "A GPU só é ativada para um modelo depois de validação numérica bem-sucedida neste aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtGpuBackend.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::RouterTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -307,11 +372,16 @@
      "id": "NE-006.3",
      "title": "A GPU só passa à frente da CPU quando a medição deste aparelho mostra que ela é mais rápida",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+     ],
+     "tests": [
+      "neural-core-unit::RouterTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -340,11 +410,16 @@
      "id": "NE-007.1",
      "title": "A integração usa somente o mecanismo oficial publicado, em módulo opcional",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
+      "neural/build.gradle.kts"
+     ],
+     "tests": [
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -366,11 +441,16 @@
      "id": "NE-007.3",
      "title": "Nenhum resultado declara uso da NPU Qualcomm sem a comprovação devolvida pelo runtime",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
+     ],
+     "tests": [
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -399,11 +479,16 @@
      "id": "NE-008.1",
      "title": "A integração usa somente o mecanismo oficial publicado, em módulo opcional e sem API privada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
+      "neural/build.gradle.kts"
+     ],
+     "tests": [
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -504,11 +589,15 @@
      "id": "NE-010.1",
      "title": "O registro informa disponibilidade, versão, operações, prioridade, estado, consumo, compatibilidade e falhas recentes de cada backend",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -517,11 +606,15 @@
      "id": "NE-010.2",
      "title": "Um backend novo entra sem alteração no código do engine",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -530,11 +623,17 @@
      "id": "NE-010.3",
      "title": "Consumo sem medição aparece como desconhecido, nunca como estimativa apresentada como medida",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralBenchmarkTest",
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -550,11 +649,16 @@
      "id": "NE-011.1",
      "title": "Dimensões, tipos, tamanhos e limites são validados antes de qualquer execução",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt"
+     ],
+     "tests": [
+      "neural-core-unit::TensorTest",
+      "neural-core-unit::TensorSpecTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -563,11 +667,15 @@
      "id": "NE-011.2",
      "title": "Conversões entre tipos seguem a quantização declarada e têm erro máximo testado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorConversions.kt"
+     ],
+     "tests": [
+      "neural-core-unit::TensorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -576,11 +684,18 @@
      "id": "NE-011.3",
      "title": "Buffers são reutilizados e liberados; sob pressão de memória as reservas são devolvidas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::TensorTest",
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -589,11 +704,18 @@
      "id": "NE-011.4",
      "title": "Entradas inválidas são recusadas com erro tipado, sem corrupção nem queda",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::TensorTest",
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditFuzzTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -609,11 +731,16 @@
      "id": "NE-012.1",
      "title": "Nenhum modelo é carregado na inicialização; o carregamento ocorre na primeira utilização",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -622,11 +749,15 @@
      "id": "NE-012.2",
      "title": "Modelos podem ser lidos de fora do APK, do armazenamento privado do aplicativo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SecureModelStoreTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -635,11 +766,17 @@
      "id": "NE-012.3",
      "title": "Descarregar durante o uso não invalida a execução em curso e libera a memória ao final",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SessionManagerTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -655,11 +792,16 @@
      "id": "NE-013.1",
      "title": "Formato, versão, dimensões, operações e compatibilidade são verificados antes de abrir o modelo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ModelValidator.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/model/TfliteParser.kt"
+     ],
+     "tests": [
+      "neural-core-unit::ModelFilesTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -668,11 +810,17 @@
      "id": "NE-013.2",
      "title": "Modelos corrompidos, truncados ou adulterados são recusados sem queda, inclusive sob mutação aleatória",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/model/TfliteParser.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ModelValidator.kt"
+     ],
+     "tests": [
+      "neural-core-unit::ModelFilesTest",
+      "neural-core-unit::AuditFuzzTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -681,11 +829,17 @@
      "id": "NE-013.3",
      "title": "Operação não suportada por um backend é informada pelo nome e leva a outro backend",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+     ],
+     "tests": [
+      "neural-core-unit::ModelFilesTest",
+      "neural-core-unit::RouterTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -701,11 +855,19 @@
      "id": "NE-014.1",
      "title": "Modelos reais em INT8, INT4 e FP16 executam e são comparados ao FLOAT32 de origem",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "models/catalog.json",
+      "tools/models/build_models.py",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/quantization/QuantizationAnalyzer.kt"
+     ],
+     "tests": [
+      "neural-core-unit::ReferenceCpuBackendTest",
+      "neural-core-unit::HostReport"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -714,11 +876,18 @@
      "id": "NE-014.2",
      "title": "Redução de tamanho e impacto na qualidade são medidos e registrados para cada variante",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "models/catalog.json",
+      "tools/models/build_models.py",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/quantization/QuantizationAnalyzer.kt"
+     ],
+     "tests": [
+      "neural-core-unit::ModelFilesTest",
+      "neural-core-unit::HostReport"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -727,11 +896,16 @@
      "id": "NE-014.3",
      "title": "Uma variante que excede a perda aceita é recusada, e a precisão usada consta do resultado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+     ],
+     "tests": [
+      "neural-core-unit::RouterTest",
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -747,11 +921,18 @@
      "id": "NE-015.1",
      "title": "A decisão considera tarefa, compatibilidade, memória, estado térmico, consumo e latência medida, e informa o motivo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::RouterTest",
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -760,11 +941,15 @@
      "id": "NE-015.2",
      "title": "Entre variantes que atendem à tarefa, a menor suficiente é escolhida",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
+     ],
+     "tests": [
+      "neural-core-unit::RouterTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -773,11 +958,17 @@
      "id": "NE-015.3",
      "title": "Medições parciais ou de outro ambiente não alteram a ordem",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+     ],
+     "tests": [
+      "neural-core-unit::RouterTest",
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -793,11 +984,16 @@
      "id": "NE-016.1",
      "title": "O resultado separa o hardware solicitado do efetivo e cita a fonte da prova",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest",
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -806,11 +1002,17 @@
      "id": "NE-016.2",
      "title": "Execução híbrida e volta para a CPU são identificadas como tais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -819,11 +1021,16 @@
      "id": "NE-016.3",
      "title": "Sem prova por operação o resultado declara que ela não está disponível, sem supor",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt",
+      "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
+     ],
+     "tests": [
+      "neural-android-unit::NeuralAndroidTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -852,11 +1059,18 @@
      "id": "NE-017.1",
      "title": "Pedidos simultâneos ao mesmo modelo causam uma única carga",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SessionManagerTest",
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -865,11 +1079,17 @@
      "id": "NE-017.2",
      "title": "Sessões são reutilizadas e liberadas por inatividade e por pressão de memória",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SessionManagerTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -878,11 +1098,16 @@
      "id": "NE-017.3",
      "title": "Uso repetido e simultâneo não deixa sessões abertas nem mistura resultados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SessionManagerTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -898,11 +1123,17 @@
      "id": "NE-018.1",
      "title": "A concorrência nunca passa do limite configurado nem do limite do POCO Engine",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SchedulerTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -911,11 +1142,15 @@
      "id": "NE-018.2",
      "title": "Pedidos de prioridade maior saem da fila antes dos de prioridade menor",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SchedulerTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -924,11 +1159,15 @@
      "id": "NE-018.3",
      "title": "A fila tem tamanho máximo e recusa o excedente com erro tipado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SchedulerTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -944,11 +1183,18 @@
      "id": "NE-019.1",
      "title": "Tempo limite configurável encerra a espera e devolve erro tipado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SchedulerTest",
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditStoreTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -957,11 +1203,18 @@
      "id": "NE-019.2",
      "title": "O cancelamento pelo chamador interrompe a inferência ou descarta a sessão afetada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SchedulerTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -970,11 +1223,16 @@
      "id": "NE-019.3",
      "title": "Depois de tempo esgotado ou cancelamento, a execução seguinte funciona e nenhuma thread fica órfã",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SchedulerTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -990,11 +1248,16 @@
      "id": "NE-020.1",
      "title": "Falha em um backend leva ao próximo compatível até a CPU de referência",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1003,11 +1266,16 @@
      "id": "NE-020.2",
      "title": "Cada backend é tentado no máximo uma vez por pedido, e falhas repetidas o suspendem",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1016,11 +1284,15 @@
      "id": "NE-020.3",
      "title": "O resultado informa todas as tentativas e seus motivos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1036,11 +1308,18 @@
      "id": "NE-021.1",
      "title": "Cada modelo declara a tolerância e traz conjunto de referência gerado pelo runtime oficial",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "models/catalog.json",
+      "tools/models/build_models.py",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ReferenceSets.kt"
+     ],
+     "tests": [
+      "neural-core-unit::ReferenceCpuBackendTest",
+      "neural-core-unit::ModelFilesTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1049,11 +1328,15 @@
      "id": "NE-021.2",
      "title": "Erro absoluto, erro médio e concordância são calculados contra a referência",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt"
+     ],
+     "tests": [
+      "neural-core-unit::TensorTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1062,11 +1345,17 @@
      "id": "NE-021.3",
      "title": "Backend com resultado fora da tolerância, NaN ou infinito é recusado para o modelo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1082,11 +1371,15 @@
      "id": "NE-022.1",
      "title": "Mede latência inicial, após aquecimento, P50, P95, carga, inferências por segundo, pico de RAM, estabilidade e liberação",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralBenchmarkTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1095,11 +1388,16 @@
      "id": "NE-022.2",
      "title": "Todo resultado traz o ambiente, e computador, emulador e aparelho físico nunca são misturados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralBenchmarkTest",
+      "neural-core-unit::HostReport"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1108,11 +1406,15 @@
      "id": "NE-022.3",
      "title": "O que o ambiente não permite medir, inclusive consumo, aparece como indisponível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralBenchmarkTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1141,11 +1443,17 @@
      "id": "NE-023.1",
      "title": "O orçamento nunca excede a política do POCO Engine e acompanha suas mudanças",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::BudgetTest",
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1154,11 +1462,15 @@
      "id": "NE-023.2",
      "title": "Os contratos de temperatura, memória e bateria só podem restringir o orçamento, e nenhum outro pilar é implementado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+     ],
+     "tests": [
+      "neural-core-unit::BudgetTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1167,11 +1479,15 @@
      "id": "NE-023.3",
      "title": "Os perfis C, M, X e F são definidos por capacidades reais, não pelo nome da linha",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
+     ],
+     "tests": [
+      "neural-core-unit::BudgetTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1187,11 +1503,16 @@
      "id": "NE-024.1",
      "title": "SHA-256 e tamanho são conferidos antes de cada carga, e a divergência recusa o modelo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SecureModelStoreTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1200,11 +1521,16 @@
      "id": "NE-024.2",
      "title": "Procedência, versão e licença são obrigatórias, e o catálogo de modelos é autenticado por assinatura",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SecureModelStoreTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1213,11 +1539,17 @@
      "id": "NE-024.3",
      "title": "Conteúdo executável, caminho fora do diretório e retorno a versão anterior são recusados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SecureModelStoreTest",
+      "neural-core-unit::AuditStoreTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1226,11 +1558,16 @@
      "id": "NE-024.4",
      "title": "Os modelos ficam no armazenamento privado, com gravação atômica e sem segredos no repositório",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
+     ],
+     "tests": [
+      "neural-core-unit::SecureModelStoreTest",
+      "neural-core-unit::AuditStoreTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1246,11 +1583,16 @@
      "id": "NE-025.1",
      "title": "O diagnóstico reúne hardware, engine escolhido, hardware efetivo, latência, memória, falhas, recuperações e versões dos modelos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1259,11 +1601,17 @@
      "id": "NE-025.2",
      "title": "Entradas, saídas, gravações, conversas e dados pessoais não são registrados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
+     ],
+     "tests": [
+      "neural-core-unit::AuditConcurrencyTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1272,11 +1620,15 @@
      "id": "NE-025.3",
      "title": "O histórico tem tamanho máximo e pode ser apagado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt"
+     ],
+     "tests": [
+      "neural-core-unit::NeuralEngineTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "e9d9195",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1302,11 +1654,15 @@
    "id": "NG-002",
    "title": "SBOM, licenças e vulnerabilidades das dependências conferidos",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "neural-supply-chain"
+   ],
    "result": null,
-   "commit": null,
+   "commit": "e9d9195",
    "evidence": [],
    "limitations": [],
    "needsPhysicalDevice": false
