@@ -38,6 +38,7 @@ public class NativeDotKernel private constructor(private val runtime: RuntimePro
             val native = runtimes.firstOrNull { it.backend == Backend.CPU_OPTIMIZED && it.supports(Operation.DOT_I8) }
             return when {
                 native == null -> KernelChoice(BasicDotKernel, "Biblioteca nativa do POCO Engine indisponível")
+                activeKernel == BasicDotKernel.name -> KernelChoice(BasicDotKernel, "O processador não oferece rotina ARM comprovada; a básica dispensa o JNI")
                 !capabilities.verified(capability) -> KernelChoice(BasicDotKernel, "$capability não comprovada (${capabilities.state(capability)})")
                 else -> KernelChoice(NativeDotKernel(native, activeKernel), "$capability comprovada pelo diagnóstico; rotina $activeKernel")
             }
