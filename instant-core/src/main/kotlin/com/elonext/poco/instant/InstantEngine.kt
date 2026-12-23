@@ -53,6 +53,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.text.Normalizer
 import java.util.EnumMap
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicInteger
@@ -110,6 +111,12 @@ public class InstantEngine(
         inline fun <T> time(stage: Stage, block: () -> T): T {
             val from = clock.monotonicNs()
             try { return block() } finally { stages[stage] = (stages[stage] ?: 0) + clock.monotonicNs() - from }
+        }
+
+        fun waited(ns: Long) {
+            if (ns <= 0) return
+            stages[Stage.DISPATCH] = (stages[Stage.DISPATCH] ?: 0) - ns
+            stages[Stage.CONFIRMATION] = (stages[Stage.CONFIRMATION] ?: 0) + ns
         }
 
         fun result(
@@ -258,7 +265,8 @@ public class InstantEngine(
         trace.match = heard.match
         val certainty = if (clarified) Certainty.HIGH else confidence.classify(heard, definition.risk, transcription).let {
             // O interpretador não conhece os aplicativos da pessoa: um nome igual ao de um instalado tira a dúvida dele, não a da voz.
-            if (it == Certainty.MEDIUM && definition.executor == ExecutorKind.APP && kit.resolver.hasLabel(text(heard, "app"), raw(heard, "app"))) {
+            // Aplicativo do dicionário com dúvida tem outro motivo, por exemplo "o WhatsApp da loja": essa continua.
+            if (it == Certainty.MEDIUM && definition.executor == ExecutorKind.APP && kit.names.find(text(heard, "app")).none { app -> app.exact } && kit.resolver.hasLabel(text(heard, "app"), raw(heard, "app"))) {
                 confidence.classify(heard.copy(confidence = 1f), definition.risk, transcription)
             } else it
         }
@@ -355,6 +363,7 @@ public class InstantEngine(
     }
 
     private fun acted(definition: CommandDefinition, heard: Interpretation.Command, action: Action, done: ActionResult, trace: Trace): InstantResult {
+        trace.waited(done.confirmationNs)
         val state = when (done.state) {
             ActionState.CONFIRMED -> InstantState.DONE
             ActionState.DISPATCHED -> InstantState.DISPATCHED
@@ -364,7 +373,7 @@ public class InstantEngine(
             ActionState.FAILED -> InstantState.FAILED
         }
         val response = trace.time(Stage.RESPONSE) { ResponseEngine.acted(definition, action, heard.parameters, done) }
-        return trace.result(state, response, definition.id, error = done.reason?.let { InstantError(InstantErrorCode.ACTION, it) })
+        return trace.result(state, response, definition.id, error = done.reason?.let { InstantError(if (it == ActionReason.TIMEOUT) InstantErrorCode.TIMEOUT else InstantErrorCode.ACTION, it) })
     }
 
     private fun calculate(definition: CommandDefinition, heard: Interpretation.Command, trace: Trace): InstantResult = try {
@@ -461,7 +470,7 @@ public class InstantEngine(
 
     /** Uma negação ou desistência em qualquer ponto de qualquer hipótese. As respostas curtas não passam pelo interpretador. */
     private fun denied(request: InstantRequest): Boolean = request.source == InputSource.SPEECH &&
-        (request.alternatives.size > MAX_ALTERNATIVES || request.alternatives.any { heard -> WORD.findAll(heard.lowercase()).any { it.value in DENIALS } })
+        (request.alternatives.size > MAX_ALTERNATIVES || request.alternatives.any { heard -> WORD.findAll(Normalizer.normalize(heard, Normalizer.Form.NFC).lowercase()).any { it.value in DENIALS } })
 
     private fun reply(text: String): Boolean? = when (text.trim().trimEnd('.', '!').lowercase()) {
         "sim", "confirmo", "confirma", "pode", "pode sim", "isso", "isso mesmo", "ok", "claro" -> true

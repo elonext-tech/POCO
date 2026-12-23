@@ -6,6 +6,7 @@ import com.elonext.poco.core.contracts.EngineClock
 import com.elonext.poco.instant.InstantEngine
 import com.elonext.poco.instant.InstantState
 import com.elonext.poco.instant.Stage
+import com.elonext.poco.instant.contracts.ActionReason
 import com.elonext.poco.instant.contracts.InstantRequest
 import com.elonext.poco.instant.language.LanguageNormalizer
 import kotlinx.serialization.Serializable
@@ -17,12 +18,12 @@ public data class StageLatency(val samples: Int, val p50Us: Double, val p95Us: D
 public data class InstantMeasurement(
     val context: MeasurementContext,
     val iterations: Int,
-    /** Motor novo, primeiro pedido, com a leitura do catálogo. O processo já estava aberto. */
+    /** Motor novo, primeiro pedido, com a leitura do catálogo. É partida fria se nada do motor rodou antes neste processo. */
     val coldStartUs: Double,
     /** Motor novo com as classes já carregadas; mediana. */
     val warmStartUs: Double,
     val normalization: StageLatency,
-    /** Etapas medidas dentro do motor: vão até o Android aceitar a ação, sem voz e sem o tempo do aplicativo aberto. */
+    /** Etapas medidas dentro do motor. DISPATCH termina quando o Android aceita a ação; a espera pela prova fica em CONFIRMATION. Sem voz. */
     val stages: Map<Stage, StageLatency>,
     val total: StageLatency,
     /** Pico de memória residente do processo inteiro, em KB; null onde o sistema não informa. */
@@ -39,7 +40,8 @@ public class InstantBenchmark(
     private val clock: EngineClock = EngineClock.System,
     private val peakResidentKb: () -> Long? = { null },
 ) {
-    public suspend fun run(commands: List<String>, rounds: Int = 50): InstantMeasurement {
+    /** [lookups] são pedidos de aplicativos ausentes: percorrem o catálogo inteiro, medem a resolução e não abrem nada. */
+    public suspend fun run(commands: List<String>, rounds: Int = 50, lookups: List<String> = emptyList()): InstantMeasurement {
         require(commands.isNotEmpty() && rounds in 1..1_000) { "Medição vazia ou longa demais" }
         val cold = start(commands.first())
         val warm = List(WARM_STARTS) { start(commands.first()) }.sorted()
@@ -49,7 +51,7 @@ public class InstantBenchmark(
         var failures = 0
         create().use { engine ->
             repeat(rounds + WARMUP) { round ->
-                for (text in commands) {
+                for (text in commands + lookups) {
                     val from = clock.monotonicNs()
                     LanguageNormalizer.normalize(text)
                     val normalized = clock.monotonicNs() - from
@@ -60,12 +62,12 @@ public class InstantBenchmark(
                     normalization += normalized
                     totals += result.totalNs
                     result.stagesNs.forEach { (stage, ns) -> stages.getValue(stage) += ns }
-                    if (result.state !in DONE) failures++
+                    if (if (text in lookups) result.error?.reason != ActionReason.APP_NOT_INSTALLED else result.state !in DONE) failures++
                 }
             }
         }
         return InstantMeasurement(
-            context, rounds * commands.size, cold / 1e3, warm[warm.size / 2] / 1e3, latency(normalization),
+            context, rounds * (commands.size + lookups.size), cold / 1e3, warm[warm.size / 2] / 1e3, latency(normalization),
             stages.filterValues { it.isNotEmpty() }.mapValues { latency(it.value) }, latency(totals), peakResidentKb(), failures,
         )
     }

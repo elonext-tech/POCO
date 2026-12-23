@@ -182,7 +182,7 @@ class InstantEngineTest {
     fun `executor travado termina por prazo`() = runBlocking {
         val b = Bench(executor = FakeExecutor(before = { awaitCancellation() }), config = InstantConfig(actionTimeoutMs = 50))
         val result = b.say("abre o zap")
-        assertEquals(InstantState.FAILED to ActionReason.TIMEOUT, result.state to result.error?.reason)
+        assertEquals(InstantState.FAILED to InstantError(InstantErrorCode.TIMEOUT, ActionReason.TIMEOUT), result.state to result.error)
     }
 
     @Test

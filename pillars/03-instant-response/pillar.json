@@ -36,7 +36,20 @@
  "dependencies": [
   "02"
  ],
- "history": [],
+ "history": [
+  {
+   "seq": 109,
+   "at": "2026-12-23T13:38:41Z",
+   "type": "pillar.anticipated",
+   "actor": "owner"
+  },
+  {
+   "seq": 110,
+   "at": "2026-12-23T13:38:43Z",
+   "type": "criteria.locked",
+   "actor": "cli"
+  }
+ ],
  "approval": null,
- "status": "LOCKED"
+ "status": "ANTICIPATED"
 }

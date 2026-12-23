@@ -65,6 +65,11 @@ public data class ActionResult(
         require(reason != null || state == ActionState.CONFIRMED || state == ActionState.DISPATCHED) { "$state exige motivo" }
     }
     val done: Boolean get() = state == ActionState.CONFIRMED || state == ActionState.DISPATCHED
+
+    /** Parte da execução gasta esperando a prova do efeito, depois que o Android já tinha aceitado o pedido. */
+    public var confirmationNs: Long = 0
+        private set
+    public fun provenAfter(ns: Long): ActionResult = copy().also { it.confirmationNs = ns }
 }
 
 @Serializable

@@ -7,7 +7,7 @@ Agentes são papéis de trabalho na construção do código. Nenhum deles roda n
 | Coordenação | poco-master | Contratos, núcleo, integração, amostra, roteiro físico, registro e documentos | Não |
 | A: Android | mobile-engineer | Resolver, abertura de aplicativos, lanterna, volume, mídia, links e telas | Não |
 | B: linguagem | software-engineer | Normalizador, dicionário, aproximação, catálogo e Fast Intent Engine | Não |
-| C: avaliação | udp-testing, dois agentes distintos | Conjuntos de frases, escritos sem ver a implementação | Não |
+| C: avaliação | udp-testing, quatro agentes distintos | Cinco conjuntos de frases, escritos sem ver a implementação; do terceiro em diante, revisados por outro deles antes da medição | Não |
 | Auditoria de segurança | udp-security | Tentativa de furar as barreiras, só leitura | Sim |
 | Auditoria do pilar | quality-auditor | Conferência dos critérios e das evidências, só leitura | Sim |
 

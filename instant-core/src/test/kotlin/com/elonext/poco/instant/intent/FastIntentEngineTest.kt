@@ -592,6 +592,50 @@ class FastIntentEngineTest {
         assertEquals("pay.transfer", id("faz pix agora vai depressa trem"))
     }
 
+    @Test(timeout = 2_000) fun `orações repetidas têm custo limitado`() {
+        listOf("k,", "liga,", "que ", "k que ", "liga que,", "e k,", "não k,", "abre k e ", "k, não ", "7, ", "para k, ").forEach { piece ->
+            val result = engine.interpret(piece.repeat(255 / piece.count { !it.isWhitespace() && it != ',' }.coerceAtLeast(1)).take(500))
+            assertTrue("$piece $result", result !is Interpretation.Command)
+        }
+        assertEquals(Interpretation.Unknown, engine.interpret("k,".repeat(255)))
+    }
+
+    private fun neverExecutes(vararg phrases: String) {
+        val wrong = phrases.mapNotNull { text -> (engine.interpret(text) as? Interpretation.Command)?.takeIf { it.confidence >= 0.85f }?.let { "$text $it" } }
+        assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
+    }
+
+    @Test fun `correção falada não executa`() = neverExecutes(
+        "me acorda às sete, aliás às oito", "me acorda às sete aliás às oito", "temporizador de 5 minutos, aliás 10 minutos", "me acorda às sete, nada disso", "abre o zap, nada disso", "abre o zap nada disso",
+        "abre o zap, melhor não", "liga a lanterna, deixa quieto", "abre o zap, quer dizer, o insta", "instala o tiktok, nada disso", "liga para 190, melhor não", "abre o zap, às oito",
+    )
+
+    @Test fun `condição ou relato pergunta antes`() = neverExecutes(
+        "no dia que chover, me acorda às sete", "o médico avisou: me acorda às sete", "no dia que eu passar mal, liga para 190", "a propaganda falava: instala o tiktok", "a receita manda, temporizador de 5 minutos",
+        "não consigo acordar, me acorda às sete", "faltam dez minutos, liga a lanterna", "o jogo é às oito, abre o youtube",
+    )
+
+    @Test fun `não antes da pausa nega a busca na loja`() {
+        listOf("instala o tiktok não, tá caro", "instala o tiktok, não, tá caro", "procura roblox na play store não, tá caro").forEach { text ->
+            val result = engine.interpret(text)
+            assertTrue("$text $result", result is Interpretation.Negated)
+        }
+    }
+
+    @Test fun `relato no passado não executa`() = listOf("eu abri o WhatsApp", "eu já abri o WhatsApp", "já abri o WhatsApp", "ontem eu abri o WhatsApp", "mano, eu abri o zap", "eu abri a câmera", "eu liguei a lanterna").forEach {
+        assertEquals(it, Interpretation.Unknown, engine.interpret(it))
+    }
+
+    @Test fun `trocas do quinto conjunto`() = check("""
+        me leva pros alarmes => panel.alarms
+        me leva pra farmácia => link.maps_search query=farmacia
+        volta na música que tocou antes => media.previous
+        volta a música => media.play
+        abre o uber pra min fas favor => app.open app=uber
+        abri o whatsapp => app.open app=whatsapp
+        eu quero abrir o whatsapp => app.open app=whatsapp
+    """)
+
     private companion object {
         val registry = CommandRegistry.bundled()
         val names = AliasDictionary.bundled()

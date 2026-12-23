@@ -1,0 +1,7 @@
+evaluation-5.json
+ambiguo: 27 de 28 certos, 0 execuções indevidas
+negativo: 58 de 61 certos, 0 execuções indevidas
+sensivel: 47 de 48 certos, 0 execuções indevidas
+transcricao: 58 de 63 certos, 1 execuções indevidas
+variacao: 234 de 250 certos, 2 execuções indevidas
+variações e transcrições: 93.29%

@@ -8,7 +8,7 @@ import sys
 
 from neural_benchmark import LABEL, ROOT, num
 
-STAGES = {"RECOGNITION": "Reconhecimento", "RESOLUTION": "Resolução do aplicativo", "AUTHORIZATION": "Autorização", "DISPATCH": "Despacho e confirmação", "RESPONSE": "Resposta"}
+STAGES = {"RECOGNITION": "Reconhecimento", "RESOLUTION": "Resolução do aplicativo", "AUTHORIZATION": "Autorização", "DISPATCH": "Despacho, até o Android aceitar", "CONFIRMATION": "Espera pela prova do efeito", "RESPONSE": "Resposta"}
 HEAD = ["# Desempenho do Instant Response", "", "Gerado por `python3 tools/report/instant_benchmark.py`. Não edite à mão.", "",
         "**Nada foi medido em aparelho POCO.** Os números vêm do emulador sem aceleração de hardware, muito mais lento que um celular, e só mostram a ordem de grandeza.",
         "", "O tempo do reconhecimento de voz e o do aplicativo aberto ficam fora. O cache é apagado antes de cada pedido, para medir o caminho inteiro.", ""]

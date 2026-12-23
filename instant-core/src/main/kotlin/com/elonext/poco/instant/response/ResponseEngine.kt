@@ -6,8 +6,10 @@ import com.elonext.poco.instant.contracts.ActionResult
 import com.elonext.poco.instant.contracts.ActionState
 import com.elonext.poco.instant.contracts.CommandDefinition
 import com.elonext.poco.instant.contracts.ComplexKind
+import com.elonext.poco.instant.contracts.MediaCommand
 import com.elonext.poco.instant.contracts.Parameter
 import com.elonext.poco.instant.contracts.ParameterProblem
+import com.elonext.poco.instant.contracts.SystemPanel
 
 /** Implementado pelo Voice Engine (pilar 07). Sem ele, a resposta fica só no texto. */
 public fun interface SpeechOutput { public fun speak(text: String) }
@@ -96,8 +98,12 @@ public object ResponseEngine {
         ActionReason.AT_LIMIT -> "O volume já está no limite."
         ActionReason.POLICY_PROTECTED -> "O modo Não perturbe protege esse volume."
         ActionReason.PERMISSION_MISSING -> "Falta uma permissão do Android para isso."
-        ActionReason.NO_MEDIA_SESSION -> "Não há nada tocando agora."
-        ActionReason.OPENED_SYSTEM_SCREEN -> "Abri a tela do Android para você concluir."
+        ActionReason.NO_MEDIA_SESSION -> if ((action as? Action.Media)?.command == MediaCommand.PLAY) "Nenhum som começou. Abra o aplicativo de música." else "Não há nada tocando agora."
+        ActionReason.OPENED_SYSTEM_SCREEN -> when ((action as? Action.OpenPanel)?.panel) {
+            SystemPanel.WIFI -> "Abri a tela do Wi-Fi. O Android só deixa você ligar ou desligar."
+            SystemPanel.BLUETOOTH -> "Abri a tela do Bluetooth. O Android só deixa você ligar ou desligar."
+            else -> "Abri a tela do Android para você concluir."
+        }
         ActionReason.UNSUPPORTED_VERSION -> "Esta versão do Android não permite isso."
         ActionReason.SYSTEM_ERROR -> SYSTEM_FAILED
         ActionReason.TIMEOUT -> TIMEOUT

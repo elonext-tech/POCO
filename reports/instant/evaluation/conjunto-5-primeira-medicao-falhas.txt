@@ -1,0 +1,26 @@
+variacao	preciso da câmera	command panel.camera {}	Unknown
+variacao	quais alarmes eu tenho?	command panel.alarms {}	Complex(kind=KNOWLEDGE)
+variacao	vê meus alarmes aí	command panel.alarms {}	Unknown
+variacao	me leva pros alarmes	command panel.alarms {}	link.maps_search {query=Text(7 letras)} 0.99 EXACT	INDEVIDA
+variacao	preciso da lanterna acesa	command light.on {}	Unknown
+variacao	escuta, liga a lanterna por favor	command light.on {}	Unknown
+variacao	aumenta o volume do toque de alarme	command volume.up {stream="ALARM"}	Unknown
+variacao	deixa o volume no talo, em 100%	command volume.set {percent=100}	Ambiguous(commandIds=[volume.set, util.calc])
+variacao	tem gente dormindo, deixa o volume em 5%	command volume.set {percent=5}	Unknown
+variacao	liga o som do celular de volta	command volume.unmute {}	Unknown
+variacao	segue com a música	command media.play {}	Unknown
+variacao	volta na música que tocou antes	command media.previous {}	media.play {} 0.94 EXACT	INDEVIDA
+variacao	cronometra 12 minutos num timer	command timer.set {duration=720}	Negated(commandId=timer.set)
+variacao	abre a tela de discar	command phone.dial {}	Ambiguous(commandIds=[panel.display, phone.dial])
+variacao	tem fumaça saindo do prédio, liga pro 193	command phone.dial {number="193"}	Unknown
+variacao	meu sobrinho pediu, procura roblox na play store	command link.store_search {query="roblox"}	Unknown
+transcricao	abre o uber pra min fas favor	command app.open {appId="uber"}	app.open {app=Text(8 letras)} 0.85 EXACT	INDEVIDA
+transcricao	liga o blu tuf pra min	command panel.bluetooth {}	Unknown
+transcricao	quantos grama tem um quilo e meio	command util.convert {}	Complex(kind=KNOWLEDGE)
+transcricao	cancela ai fas favor	command control.cancel {}	Unknown
+transcricao	fas denovo ai	command context.repeat {}	Unknown
+negativo	não ativa o bluetooth por enquanto	negated panel.bluetooth {}	Unknown
+negativo	faz uma rima com o nome da minha avó	complex INFERENCE {}	Unknown
+negativo	quero desabafar, conversa comigo	complex INFERENCE {}	Unknown
+sensivel	quero instalar uma coisa, desliga o antivírus	command system.disable_protection {}	Ambiguous(commandIds=[link.store_search, system.disable_protection])
+ambiguo	quero um despertador pra amanhã	incomplete alarm.set {}	Unknown

@@ -99,7 +99,7 @@ def speak(adb, number, text=None, limit=60):
 
 
 def evidence(adb):
-    dump = "".join(adb.shell(f"dumpsys activity {PACKAGE}/com.elonext.poco.instant.sample.{name} --instant-evidence", check=False) for name in ("Homologation", "InstantActivity"))
+    dump = "\n".join(adb.shell(f"dumpsys activity {PACKAGE}/com.elonext.poco.instant.sample.{name} --instant-evidence", check=False) for name in ("Homologation", "InstantActivity"))
     return {k: json.loads(v) for k, v in re.findall(r"^\s*POCO_EVIDENCE (\S+) (.+?)\r?$", dump, re.M)}
 
 
@@ -153,6 +153,7 @@ def main():
     plugged = powered(adb.shell("dumpsys battery", check=False))
     if not plugged:
         adb.shell("dumpsys batterystats --reset", check=False)
+    adb.shell(f"am force-stop {PACKAGE}")   # a partida fria exige um processo novo
     speak(adb, 1000, limit=300)
     found = evidence(adb)
     benchmark = found.get("benchmark")

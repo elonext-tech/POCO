@@ -34,7 +34,10 @@ Texto entregue a um `Specialist` passa a ser responsabilidade do pilar que o imp
 ## Limites conhecidos
 
 - "WhatsApp aberto" significa que a tela do assistente saiu da frente logo após o pedido. Se a pessoa trocar de tela no mesmo segundo e meio, a frase pode estar errada.
-- "WhatsApp" abre o WhatsApp Business quando só ele está instalado.
+- Com só o WhatsApp Business instalado, a mensagem usa o Business, mas "abre o WhatsApp" responde que ele não está instalado.
+- Frase em mais de uma oração ("no dia que chover, me acorda às sete") não é compreendida por inteiro: alarme, temporizador, discador e busca perguntam antes; abrir aplicativo pode acontecer.
+- O diagnóstico pedido com o assistente fora da tela mostra telas e aplicativos como indisponíveis, porque naquele momento o Android os bloqueia.
+- Wi-Fi e Bluetooth: o Android não deixa um aplicativo comum ligar ou desligar. O comando abre a tela e responde que falta a pessoa.
 - Cancelar não fecha o que o Android já abriu; a resposta diz isso.
 - Um aplicativo fora do dicionário é aberto pelo nome que ele mesmo declara, que pode ser imitado.
 - O mesmo identificador é recusado entre os últimos 256 pedidos.

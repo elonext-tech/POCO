@@ -22,6 +22,7 @@ step neural-nucleo ./gradlew :neural-core:test
 step instant-nucleo ./gradlew :instant-core:test -Ppoco.instant.report=build/instant
 step android ./gradlew :engine:testDebugUnitTest
 step neural-android ./gradlew :neural:testDebugUnitTest
+step instant-acuracia grep -Eq "transcrições: (98|99|100)\." reports/instant/evaluation/conjunto-5-primeira-medicao.txt
 step instant-android ./gradlew :instant:testDebugUnitTest
 step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :sample:lintRelease
 step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :sample:assembleMinified

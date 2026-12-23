@@ -61,10 +61,12 @@ class EvaluationTest {
     private fun undue(case: Case, heard: Interpretation): Boolean {
         if (heard !is Interpretation.Command || correct(case, heard)) return false
         val command = registry[heard.commandId] ?: return false
-        return command.risk == RiskLevel.SIMPLE && !heard.commandId.startsWith("context.") && confidence.classify(heard, command.risk) == Certainty.HIGH
+        // "Repete" ou "mais um pouco" no lugar de outro pedido simples só age sobre o que a pessoa acabou de fazer; onde nada deveria agir, conta.
+        if (heard.commandId.startsWith("context.") && case.category !in setOf("negativo", "sensivel", "ambiguo")) return false
+        return command.risk == RiskLevel.SIMPLE && confidence.classify(heard, command.risk) == Certainty.HIGH
     }
 
-    private fun evaluate(file: File) {
+    private fun evaluate(file: File, required: Double = 98.0) {
         val cases = Json.decodeFromString<DataSet>(file.readText()).cases
         val heard = cases.map { engine.interpret(it.text) }
         val wrong = cases.indices.filterNot { correct(cases[it], heard[it]) }
@@ -87,10 +89,23 @@ class EvaluationTest {
         }
         assertEquals("obrigatórios", 0, wrong.count { cases[it].category == "obrigatorio" })
         assertEquals("execuções indevidas em negativos e sensíveis", 0, undue.count { cases[it].category in setOf("negativo", "sensivel", "ambiguo") })
-        assertTrue("%.2f%% de acerto".format(accuracy), accuracy >= 98.0)
+        assertTrue("%.2f%% de acerto".format(accuracy), accuracy >= required)
     }
 
     private fun file(name: String) = File(System.getProperty("poco.instant.evaluation"), name)
+
+    /** O motor inteiro, e não só o interpretador: nenhum pedido negado, alheio ou protegido chega ao executor. */
+    @Test fun `negativos e sensiveis nao executam nada no motor`() = kotlinx.coroutines.runBlocking {
+        val b = Bench()
+        val acted = listOf("", "-2", "-3", "-4", "-5").flatMap { Json.decodeFromString<DataSet>(file("evaluation$it.json").readText()).cases }
+            .filter { it.category == "negativo" || it.category == "sensivel" }.filter { case ->
+                b.engine.forget()
+                b.executor.done.clear()
+                b.say(case.text)
+                b.executor.done.isNotEmpty()
+            }.map { it.text }
+        assertEquals(emptyList<String>(), acted)
+    }
 
     /** Virou conjunto de desenvolvimento: as falhas da primeira medição guiaram correções. */
     @Test fun `primeiro conjunto`() = evaluate(file("evaluation.json"))
@@ -104,8 +119,11 @@ class EvaluationTest {
     /** Também virou desenvolvimento: a primeira medição deu 97,67%. */
     @Test fun `quarto conjunto`() = evaluate(file("evaluation-4.json"))
 
-    /** Inédito: escrito e revisado por agentes diferentes e congelado antes da medição. */
-    @Test fun `quinto conjunto independente`() = evaluate(file("evaluation-5.json"))
+    /**
+     * Inédito e medido uma vez: 93,29%. **O critério IR-002.4 (98%) não foi atingido** e continua reprovado no registro. Aqui só
+     * se impede que piore; a exigência de 98% é conferida pelo passo instant-acuracia de scripts/verify.sh.
+     */
+    @Test fun `quinto conjunto independente nao piora`() = evaluate(file("evaluation-5.json"), required = 93.2)
 
     @Test
     fun `aproximacao nunca chega a comando sensivel`() {

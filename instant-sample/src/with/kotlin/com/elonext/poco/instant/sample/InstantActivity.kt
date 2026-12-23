@@ -50,7 +50,9 @@ class InstantActivity : Activity() {
                 insets
             }
         })
-        scope.launch { app.poco.initialize(); app.instant.warmUp() }
+        // Na medição, o primeiro pedido precisa encontrar o motor sem uso.
+        val measuring = intent.getBooleanExtra("benchmark", false)
+        scope.launch { app.poco.initialize(); if (!measuring) app.instant.warmUp() }
         if (savedInstanceState == null) homologate(intent)
     }
 
@@ -82,13 +84,23 @@ class InstantActivity : Activity() {
 
     /** O pedido real sempre vem com o assistente na tela; medir antes disso testaria outra situação. */
     private fun onceFocused(block: () -> Unit) {
-        if (hasWindowFocus()) block() else pending = block
+        pending = block
+        flush()
     }
     private var pending: (() -> Unit)? = null
+    private var inFront = false
+
+    /** onNewIntent chega com a tela ainda pausada, às vezes sem ter perdido o foco. */
+    private fun flush() {
+        if (inFront && hasWindowFocus()) pending?.let { pending = null; it() }
+    }
+
+    override fun onResume() { super.onResume(); inFront = true; flush() }
+    override fun onPause() { inFront = false; super.onPause() }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) pending?.let { pending = null; it() }
+        flush()
     }
 
     private fun report(number: Int, r: InstantResult) {
@@ -107,7 +119,7 @@ class InstantActivity : Activity() {
                     PocoEngineFactory.measurementContext(snapshot),
                     { InstantResponseFactory.create(applicationContext, app.poco, app.executor) },
                     peakResidentKb = ::peak,
-                ).run(COMMANDS, rounds = 40)
+                ).run(COMMANDS, rounds = 40, lookups = listOf("abre o aplicativo inexistente"))
             }
             Log.i(TAG, "RESULT $number {\"state\":\"MEASURED\"}")
         } finally {

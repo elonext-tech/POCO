@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 108,
- "eventHash": "3e608b3419dcb83309bddeb5a29a7cbc67aa9041577e6f781dc02ed687669c2e",
- "updatedAt": "2026-12-23T13:34:21Z",
+ "seq": 119,
+ "eventHash": "664b630d556dc694e1ca9d9d4edf78c88a1ba43f197407eef10ed61dcf0513a7",
+ "updatedAt": "2026-12-23T13:39:01Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -101,11 +101,24 @@
    ]
   },
   "03": {
-   "status": "LOCKED",
+   "status": "ANTICIPATED",
    "approval": null,
-   "criteriaSha256": null,
+   "criteriaSha256": "6c41fa1f52c11daa7c54501f5371548dac88c3a8be4f3e1ed2dd403737d625f4",
    "requiredDocs": [],
-   "history": []
+   "history": [
+    {
+     "seq": 109,
+     "at": "2026-12-23T13:38:41Z",
+     "type": "pillar.anticipated",
+     "actor": "owner"
+    },
+    {
+     "seq": 110,
+     "at": "2026-12-23T13:38:43Z",
+     "type": "criteria.locked",
+     "actor": "cli"
+    }
+   ]
   },
   "04": {
    "status": "LOCKED",
@@ -7293,6 +7306,222 @@
     "tokensOut": null,
     "actionsMinutes": null
    }
+  },
+  "T-0004": {
+   "id": "T-0004",
+   "title": "Linguagem em português, dicionário, catálogo de comandos e Fast Intent Engine",
+   "pillar": "03",
+   "component": "IR-002",
+   "requirement": null,
+   "agent": "software-engineer",
+   "role": "executor",
+   "skills": [
+    "automated-testing"
+   ],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "CANCELLED",
+   "createdAt": "2026-12-23T13:38:44Z",
+   "startedAt": "2026-12-23T13:38:44Z",
+   "finishedAt": "2026-12-23T13:38:55Z",
+   "durationSeconds": 11,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": "5133242",
+   "approval": "PENDING",
+   "result": "Aberta com skills que não foram carregadas; refeita sem elas",
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0005": {
+   "id": "T-0005",
+   "title": "Executores Android, aplicativo de teste e testes instrumentados",
+   "pillar": "03",
+   "component": "IR-008",
+   "requirement": null,
+   "agent": "mobile-engineer",
+   "role": "executor",
+   "skills": [
+    "android-engineer"
+   ],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "CANCELLED",
+   "createdAt": "2026-12-23T13:38:45Z",
+   "startedAt": "2026-12-23T13:38:45Z",
+   "finishedAt": "2026-12-23T13:38:57Z",
+   "durationSeconds": 12,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": "5133242",
+   "approval": "PENDING",
+   "result": "Aberta com skills que não foram carregadas; refeita sem elas",
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0006": {
+   "id": "T-0006",
+   "title": "Núcleo, decisão, segurança, memória, integração, documentos e homologação",
+   "pillar": "03",
+   "component": "IR-001",
+   "requirement": null,
+   "agent": "poco-master",
+   "role": "executor",
+   "skills": [
+    "regression-testing"
+   ],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "CANCELLED",
+   "createdAt": "2026-12-23T13:38:46Z",
+   "startedAt": "2026-12-23T13:38:46Z",
+   "finishedAt": "2026-12-23T13:38:58Z",
+   "durationSeconds": 12,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": "5133242",
+   "approval": "PENDING",
+   "result": "Aberta com skills que não foram carregadas; refeita sem elas",
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0007": {
+   "id": "T-0007",
+   "title": "Linguagem em português: dicionário, catálogo e Fast Intent Engine",
+   "pillar": "03",
+   "component": "IR-002",
+   "requirement": null,
+   "agent": "software-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T13:38:59Z",
+   "startedAt": "2026-12-23T13:38:59Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0008": {
+   "id": "T-0008",
+   "title": "Executores Android, amostra e testes no aparelho",
+   "pillar": "03",
+   "component": "IR-008",
+   "requirement": null,
+   "agent": "mobile-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T13:39:00Z",
+   "startedAt": "2026-12-23T13:39:00Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0009": {
+   "id": "T-0009",
+   "title": "Núcleo, decisão, segurança, memória, integração e homologação",
+   "pillar": "03",
+   "component": "IR-001",
+   "requirement": null,
+   "agent": "poco-master",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T13:39:01Z",
+   "startedAt": "2026-12-23T13:39:01Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
   }
  },
  "suites": {
@@ -8934,5 +9163,5 @@
   }
  ],
  "note": "Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. O pilar 03 segue na branch claude/pilar-03-instant-response",
- "checksum": "a5fc82983ef922cb7033816ffa9cd0cde0037897b384dbdbef2c4268c56ddbe1"
+ "checksum": "7531ce9733aaa9cb2a61fd81bdb50b9fc722319b7857c77c1cd66466e8fe2663"
 }

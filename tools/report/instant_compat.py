@@ -30,7 +30,7 @@ def main() -> int:
     data = json.dumps({"note": NOTE, "columns": COLUMNS, "rows": rows}, ensure_ascii=False, indent=1) + "\n"
     target = ROOT / "pillars/03-instant-response/compatibility.json"
     if "--check" in sys.argv[1:]:
-        return 0 if text == built and target.exists() and target.read_text("utf-8") == data else 1
+        return 0 if "@@" not in text and text == built and target.exists() and target.read_text("utf-8") == data else 1
     path.write_text(built, "utf-8")
     target.write_text(data, "utf-8")
     return 0

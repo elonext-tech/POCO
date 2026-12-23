@@ -113,8 +113,13 @@ class AndroidActionExecutorTest {
 
     @Test fun `telas relogio e discador usam os pedidos publicos`() {
         screen()
-        run(Action.OpenPanel(SystemPanel.WIFI))
-        assertEquals(Settings.ACTION_WIFI_SETTINGS, started()!!.action)
+        for ((panel, intent) in mapOf(SystemPanel.WIFI to Settings.ACTION_WIFI_SETTINGS, SystemPanel.BLUETOOTH to Settings.ACTION_BLUETOOTH_SETTINGS)) {
+            val opened = run(Action.OpenPanel(panel))
+            assertEquals("abrir a tela não liga nem desliga", ActionState.NEEDS_USER to ActionReason.OPENED_SYSTEM_SCREEN, opened.state to opened.reason)
+            assertEquals(intent, started()!!.action)
+        }
+        assertEquals(ActionState.DISPATCHED, run(Action.OpenPanel(SystemPanel.CAMERA)).state)
+        assertEquals(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA, started()!!.action)
         assertEquals(ActionResult(ActionState.DISPATCHED), run(Action.Timer(300)))
         started()!!.let {
             assertEquals(AlarmClock.ACTION_SET_TIMER, it.action)
@@ -179,6 +184,18 @@ class AndroidActionExecutorTest {
         assertEquals(ActionResult(ActionState.UNAVAILABLE, ActionReason.AT_LIMIT, observed = 0), media(VolumeChange.Points(-10)))
     }
 
+    @Test fun `cada fluxo muda sozinho`() {
+        val streams = mapOf(AudioStream.MEDIA to AudioManager.STREAM_MUSIC, AudioStream.CALL to AudioManager.STREAM_VOICE_CALL,
+            AudioStream.NOTIFICATION to AudioManager.STREAM_NOTIFICATION, AudioStream.ALARM to AudioManager.STREAM_ALARM)
+        streams.values.forEach { audio.setStreamVolume(it, 1, 0) }
+        for ((stream, id) in streams) {
+            val others = streams.values.filter { it != id }.associateWith(audio::getStreamVolume)
+            assertEquals(stream.name, ActionState.CONFIRMED, run(Action.Volume(stream, VolumeChange.Percent(100))).state)
+            assertEquals(stream.name, audio.getStreamMaxVolume(id), audio.getStreamVolume(id))
+            assertEquals(stream.name, others, others.keys.associateWith(audio::getStreamVolume))
+        }
+    }
+
     @Test fun `silenciar e reativar`() {
         media(VolumeChange.Percent(50))
         assertEquals(ActionState.CONFIRMED, media(VolumeChange.Mute).state)
@@ -228,10 +245,10 @@ class AndroidActionExecutorTest {
     }
 
     @Test fun `midia sem nada tocando`() {
-        listOf(MediaCommand.PAUSE, MediaCommand.NEXT, MediaCommand.PREVIOUS).forEach {
-            assertEquals(ActionResult(ActionState.UNAVAILABLE, ActionReason.NO_MEDIA_SESSION), run(Action.Media(it)))
+        MediaCommand.entries.forEach {
+            run(Action.Media(it)).let { r -> assertEquals(it.name, ActionState.UNAVAILABLE to ActionReason.NO_MEDIA_SESSION, r.state to r.reason) }
         }
-        assertTrue(shadowOf(audio).dispatchedMediaKeyEvents.isEmpty())
+        assertEquals("só tocar envia a tecla", setOf(KeyEvent.KEYCODE_MEDIA_PLAY), shadowOf(audio).dispatchedMediaKeyEvents.map { it.keyCode }.toSet())
     }
 
     @Test fun `midia tocando recebe a tecla e so confirma o silencio real`() {

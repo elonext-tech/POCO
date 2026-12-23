@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 108, 2026-12-23T13:34:21Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 119, 2026-12-23T13:39:01Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `892e7ed Registra a auditoria e o ensaio das ferramentas físicas do pilar 02; 85 de 95 critérios` |
-| Última atividade | 2026-12-23T13:34:21Z |
+| Branch | `claude/pilar-03-instant-response` |
+| Commit na geração | `5133242 Pilar 03: conjunto 5 escrito e revisado por agentes diferentes, congelado antes da medição` |
+| Última atividade | 2026-12-23T13:39:01Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -149,6 +149,44 @@ Pendências por componente:
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
 - PG: INVALIDADO NG-005; BLOCKED NG-009, NG-010
+
+## Pilar 03 Instant Response: desenvolvimento antecipado
+
+O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
+
+- Implementação: 0.0% (0/90 obrigatórios)
+- Homologação: 0.0% (0/90 obrigatórios)
+- Tarefas em andamento: T-0007 software-engineer: Linguagem em português: dicionário, catálogo e Fast Intent Engine; T-0008 mobile-engineer: Executores Android, amostra e testes no aparelho; T-0009 poco-master: Núcleo, decisão, segurança, memória, integração e homologação
+- Bloqueios abertos: nenhum
+
+Pendências por componente:
+
+- IR-001: NOT_STARTED 1, 2, 3, 4
+- IR-002: NOT_STARTED 1, 2, 3, 4
+- IR-003: NOT_STARTED 1, 2, 3
+- IR-004: NOT_STARTED 1, 2, 3
+- IR-005: NOT_STARTED 1, 2
+- IR-006: NOT_STARTED 1, 2, 3
+- IR-007: NOT_STARTED 1, 2, 3
+- IR-008: NOT_STARTED 1, 2, 3, 4
+- IR-009: NOT_STARTED 1, 2, 3, 4
+- IR-010: NOT_STARTED 1, 2, 3, 4
+- IR-011: NOT_STARTED 1, 2, 3
+- IR-012: NOT_STARTED 1, 2, 3
+- IR-013: NOT_STARTED 1, 2
+- IR-014: NOT_STARTED 1, 2
+- IR-015: NOT_STARTED 1, 2, 3
+- IR-016: NOT_STARTED 1, 2
+- IR-017: NOT_STARTED 1, 2, 3, 4
+- IR-018: NOT_STARTED 1, 2, 3
+- IR-019: NOT_STARTED 1, 2, 3
+- IR-020: NOT_STARTED 1, 2, 3
+- IR-021: NOT_STARTED 1, 2, 3
+- IR-022: NOT_STARTED 1, 2, 3, 4
+- IR-023: NOT_STARTED 1, 2
+- IR-024: NOT_STARTED 1, 2, 3, 4
+- IR-025: NOT_STARTED 1, 2, 3, 4
+- PG: NOT_STARTED IG-001, IG-002, IG-003, IG-004, IG-005, IG-006, IG-007, IG-008, IG-009, IG-010, IG-011
 
 ## Testes (última execução registrada)
 

@@ -18,7 +18,16 @@ public enum class InstantState {
 }
 
 @Serializable
-public enum class Stage { RECOGNITION, RESOLUTION, AUTHORIZATION, DISPATCH, RESPONSE }
+public enum class Stage {
+    RECOGNITION, RESOLUTION, AUTHORIZATION,
+
+    /** Até o Android aceitar o pedido. */
+    DISPATCH,
+
+    /** Espera pela prova do efeito: a tela que saiu da frente, a lanterna acesa, o som que parou. */
+    CONFIRMATION,
+    RESPONSE,
+}
 
 /** Quem atendeu o pedido. */
 @Serializable

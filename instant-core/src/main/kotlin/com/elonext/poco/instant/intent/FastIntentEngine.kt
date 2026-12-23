@@ -35,7 +35,25 @@ public class FastIntentEngine(
     override fun interpret(text: String): Interpretation {
         val normalized = denials(LanguageNormalizer.normalize(text))
         if (normalized.overlong || normalized.tokens.isEmpty()) return Interpretation.Unknown
-        return Reading(normalized).resolve(0, normalized.tokens.size, 0) ?: glued(normalized) ?: Interpretation.Unknown
+        val effort = Effort()
+        val heard = Reading(normalized, effort).resolve(0, normalized.tokens.size, 0) ?: glued(normalized, effort)
+        // Esgotar o orçamento de busca nunca vira palpite.
+        if (heard == null || effort.exhausted || heard is Interpretation.Command && withdrawn(normalized.tokens, heard)) return Interpretation.Unknown
+        // "instala o tiktok não tá caro", sem a vírgula: o "não" pode ser recusa ou parte da busca. Pergunta antes.
+        val doubtful = heard is Interpretation.Command && registry[heard.commandId]?.executor == ExecutorKind.LINK && normalized.tokens.any { it.text in NEGATIONS }
+        return if (doubtful) heard.copy(confidence = minOf(heard.confidence, 0.8f)) else heard
+    }
+
+    /** "me acorda às sete, aliás às oito", "abre o zap, nada disso", "eu abri o zap": o pedido foi retirado, corrigido ou já aconteceu. */
+    private fun withdrawn(tokens: List<Token>, command: Interpretation.Command): Boolean {
+        val definition = registry[command.commandId]
+        if (definition?.executor == ExecutorKind.CONTROL || definition?.risk != RiskLevel.SIMPLE) return false
+        // "pesquisa nada disso": sem pausa, faz parte do texto procurado.
+        val quoted = definition.executor == ExecutorKind.LINK
+        return tokens.indices.any { i ->
+            (!quoted || tokens[i].breakBefore) && RETRACTIONS.any { words -> i + words.size <= tokens.size && words.indices.all { tokens[i + it].text == words[it] } } ||
+                tokens[i].text == "abri" && (i > 0 && tokens[i - 1].text in TELLERS || i > 1 && tokens[i - 2].text == "eu")
+        }
     }
 
     /**
@@ -55,7 +73,7 @@ public class FastIntentEngine(
     }
 
     /** "ligaalanterna", "abreozap": a transcrição juntou as palavras. Só vale para comando simples, com certeza menor. */
-    private fun glued(text: NormalizedText): Interpretation? {
+    private fun glued(text: NormalizedText, effort: Effort): Interpretation? {
         val at = text.tokens.indexOfFirst { it.text.length in GLUED && it.end - it.start == it.text.length && !graph.knows(it.text) }
         if (at < 0 || text.tokens.size > MAX_GLUED_WORDS) return null
         val token = text.tokens[at]
@@ -63,7 +81,7 @@ public class FastIntentEngine(
         val spaced = text.original.substring(0, token.start) + pieces.joinToString(" ") + text.original.substring(token.end)
         val normalized = denials(LanguageNormalizer.normalize(spaced))
         if (normalized.tokens.any { it.text in NEGATIONS || graph.isGuarded(it.text) && names.find(it.text).none { app -> app.exact } }) return null
-        val command = Reading(normalized).resolve(0, normalized.tokens.size, 0) as? Interpretation.Command ?: return null
+        val command = Reading(normalized, effort).resolve(0, normalized.tokens.size, 0) as? Interpretation.Command ?: return null
         if (registry[command.commandId]?.risk != RiskLevel.SIMPLE) return null
         return lower(command, 0.1f).copy(match = MatchKind.FUZZY)
     }
@@ -81,27 +99,29 @@ public class FastIntentEngine(
         return best[word.length]?.takeIf { it.size > 1 }
     }
 
-    private inner class Reading(private val text: NormalizedText) {
+    private inner class Reading(private val text: NormalizedText, private val effort: Effort) {
         private val tokens = text.tokens
-        private val matcher = PhraseMatcher(registry, graph, names, text)
+        private val matcher = PhraseMatcher(registry, graph, names, text, effort)
 
         /** null quando nada foi reconhecido e a frase também não é pergunta nem pedido de criação. */
         fun resolve(from: Int, to: Int, depth: Int): Interpretation? {
-            if (from >= to || depth > MAX_DEPTH) return null
+            if (from >= to || depth > MAX_DEPTH || !effort.spend(to - from)) return null
             val negation = (from until to).firstOrNull { tokens[it].text in NEGATIONS } ?: -1
             // "não, abre o zap" corrige o que veio antes; sem a pausa escrita, continua sendo negação.
             if (negation == from && from + 1 < to && tokens[from + 1].breakBefore) {
                 val rest = resolve(from + 1, to, depth + 1)
                 return if (rest is Interpretation.Command) lower(rest, 0.05f) else rest
             }
-            // "eu abri o zap" conta o que passou; "abri o zap" é a transcrição de "abre".
-            if (from + 1 < to && tokens[from].text == "eu" && tokens[from + 1].text == "abri") return null
             if (negation > from) denied(from, negation, to)?.let { return it }
             var whole = matcher.match(from, to, exactOnly = true)
             if (whole.isEmpty() || whole.first().unknownApp || whole.first().problem != null) {
                 // Dois pedidos ligados por "e" ou pausa aparecem antes de qualquer correção de escrita.
                 if (negation < 0) split(from, to, depth, loose = false)?.let { return it }
                 whole = matcher.match(from, to)
+            }
+            // "instala o tiktok não, tá caro": com pausa depois, o "não" nega; não é parte do nome procurado.
+            if (negation > from && whole.firstOrNull()?.command?.executor == ExecutorKind.LINK && (negation until to - 1).any { tokens[it].text in NEGATIONS && tokens[it + 1].breakBefore }) {
+                return Interpretation.Negated(whole.first().command.id)
             }
             asked(from, to, whole, depth)?.let { return it }
             // "não precisa mais" é frase do catálogo; em qualquer outra, o "não" nega.
@@ -127,8 +147,7 @@ public class FastIntentEngine(
             if (negation >= 0 && whole.none { freeText(it) }) negated(from, to, negation, depth)?.let { return it }
             if (whole.firstOrNull()?.unknownApp == true) belonging(from, to)?.let { return it }
             if (whole.isNotEmpty()) return if (negation >= 0 && whole.none { freeText(it) }) null else outcome(whole)
-            // Esgotar o orçamento de busca nunca vira palpite.
-            return if (matcher.exhausted) null else complex(from, to)
+            return complex(from, to)
         }
 
         /** "é" não liga dois pedidos; sem acento não dá para saber, e vale como "e". */
@@ -173,7 +192,7 @@ public class FastIntentEngine(
         /** "abre a câmera e depois o zap": o segundo objeto usa o mesmo verbo. */
         private fun carried(left: Candidate, from: Int, next: Int, to: Int, depth: Int): List<String>? {
             if (left.unknownApp || left.command.risk != RiskLevel.SIMPLE || !graph.isVerb(tokens[from].text)) return null
-            val again = Reading(NormalizedText(text.original, listOf(tokens[from]) + tokens.subList(next, to)))
+            val again = Reading(NormalizedText(text.original, listOf(tokens[from]) + tokens.subList(next, to)), effort)
             val right = again.resolve(0, to - next + 1, depth + 1) as? Interpretation.Command ?: return null
             val app = (right.parameters["app"] as? Parameter.Text)?.value
             return if (app != null && names.find(app).none { it.exact }) null else listOf(right.commandId)
@@ -189,8 +208,9 @@ public class FastIntentEngine(
                 val request = resolve(pause, to, depth + 1)
                 if (request is Interpretation.Command) {
                     if (registry[request.commandId]?.risk != RiskLevel.SIMPLE) return lower(request, 0.05f)
+                    val careful = explained(request, from, pause)
                     val refused = suffix(at + 1, pause)
-                    return if (refused == null || tokens[at + 1].text in COMPLAINTS) lower(request, 0.05f) else Interpretation.Ambiguous(listOf(refused, request.commandId))
+                    return if (refused == null || tokens[at + 1].text in COMPLAINTS) careful else Interpretation.Ambiguous(listOf(refused, request.commandId))
                 }
             }
             // "o zap dela não abre", "minha mãe não sabe usar o wi-fi": o "não" tem outro sujeito, é relato.
@@ -222,7 +242,7 @@ public class FastIntentEngine(
                 val clean = (cut + 1 until to).none { tokens[it].text[0] in '0'..'9' || tokens[it].text in NEGATIONS || connects(it) }
                 val stop = (resolve(cut, to, depth + 1) as? Interpretation.Command)?.commandId
                 val other = listOfNotNull(stop, command(resolve(cut + 1, to, depth + 1))).any { it != top.command.id }
-                if (clean && !other) return explained(outcome(left), cut + 1, to)
+                if (clean && !other) return explained(outcome(left), cut + 1, to, purpose = true)
             }
             return null
         }
@@ -271,7 +291,7 @@ public class FastIntentEngine(
             val free = matcher.match(from, to, exactOnly = true).any { freeText(it) }
             // "aumenta, não tô ouvindo": depois da pausa o "não" pode ser a explicação.
             if (tokens[at].breakBefore && !free) return null
-            val plain = Reading(NormalizedText(text.original, tokens.subList(from, to).filter { it.text !in NEGATIONS }))
+            val plain = Reading(NormalizedText(text.original, tokens.subList(from, to).filter { it.text !in NEGATIONS }), effort)
             val id = plain.matcher.match(0, plain.tokens.size).firstOrNull()?.command?.id
             return if (id != null || free) Interpretation.Negated(id) else null
         }
@@ -301,13 +321,15 @@ public class FastIntentEngine(
 
         private fun settled(heard: Interpretation?) = heard is Interpretation.Command || heard is Interpretation.Negated || (heard is Interpretation.Incomplete && heard.commandId != "app.open")
 
-        private fun explained(heard: Interpretation?, from: Int, to: Int): Interpretation? {
+        private fun explained(heard: Interpretation?, from: Int, to: Int, purpose: Boolean = false): Interpretation? {
             if (heard !is Interpretation.Command) return heard
-            // Número ou palavra protegida na explicação pode mudar o pedido: pergunta antes.
-            val executor = registry[heard.commandId]?.executor
-            val unclear = (from until to).any { matcher.sensitive(tokens[it].text) || executor == ExecutorKind.VOLUME && tokens[it].text[0] in '0'..'9' }
+            // Número, hora ou palavra protegida na outra oração pode mudar o pedido; ligação, alarme e loja no meio de um relato
+            // podem ser condição ou citação. Pergunta antes.
+            val unclear = !purpose && registry[heard.commandId]?.executor in ASK_FIRST || (from until to).any { matcher.sensitive(tokens[it].text) || quantity(tokens[it].text) }
             return if (unclear) heard.copy(confidence = minOf(heard.confidence, 0.8f)) else lower(heard, 0.05f)
         }
+
+        private fun quantity(word: String) = word[0] in '0'..'9' || word == "meia" || word != "um" && word != "uma" && word != "e" && word in SpokenNumbers.spoken
 
         private fun explains(from: Int, to: Int, request: Interpretation?, depth: Int, imperative: Boolean): Boolean {
             if ((from until to).any { tokens[it].text in CONDITIONS }) return false
@@ -422,6 +444,10 @@ public class FastIntentEngine(
         val SLURRED = setOf("num", "nun")
         val AUXILIARIES = setOf("precisa", "quero", "queria", "pode", "vai", "va", "me", "te", "se", "e", "era", "tem", "da", "deixa", "to", "estou", "esta")
         val NEGATIONS = setOf("nao", "nunca", "nem", "jamais", "nenhum", "nenhuma")
+        /** Desistência ou correção falada. */
+        val RETRACTIONS = listOf("nada disso", "alias", "melhor nao", "deixa quieto", "quer dizer", "ou melhor", "pensando bem").map { it.split(' ') }
+        val TELLERS = setOf("eu", "ja", "ontem", "quando")
+        val ASK_FIRST = setOf(ExecutorKind.ALARM, ExecutorKind.TIMER, ExecutorKind.DIAL, ExecutorKind.LINK)
         val WITH_PURPOSE = setOf(ExecutorKind.TIMER, ExecutorKind.ALARM, ExecutorKind.DIAL, ExecutorKind.PANEL, ExecutorKind.LIGHT, ExecutorKind.MEDIA, ExecutorKind.APP)
         val QUOTING = setOf("que", "dizendo", "falando", "avisando", "escrito", "texto")
         val AVOIDING = setOf("evita", "evite", "evitar", "sem")

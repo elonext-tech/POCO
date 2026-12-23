@@ -32,8 +32,8 @@ internal class MediaControl(context: Context, private val listener: ComponentNam
             MediaCommand.PREVIOUS -> controls.skipToPrevious()
         }
         return when (command) {
-            MediaCommand.PLAY -> result(eventually(EFFECT_MS) { isPlaying(controller) })
-            MediaCommand.PAUSE -> result(eventually(EFFECT_MS) { !isPlaying(controller) })
+            MediaCommand.PLAY -> proven { isPlaying(controller) }.orSilent()
+            MediaCommand.PAUSE -> proven { !isPlaying(controller) }
             else -> result(confirmed = false)
         }
     }
@@ -51,8 +51,8 @@ internal class MediaControl(context: Context, private val listener: ComponentNam
         audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, code))
         return when (command) {
             // Se já havia som, ele não prova que foi este pedido que o iniciou.
-            MediaCommand.PLAY -> result(!before && eventually(EFFECT_MS) { audio.isMusicActive })
-            MediaCommand.PAUSE -> result(eventually(EFFECT_MS) { !audio.isMusicActive })
+            MediaCommand.PLAY -> if (before) result(confirmed = false) else proven { audio.isMusicActive }.orSilent()
+            MediaCommand.PAUSE -> proven { !audio.isMusicActive }
             else -> result(confirmed = false)
         }
     }
@@ -64,6 +64,14 @@ internal class MediaControl(context: Context, private val listener: ComponentNam
     }
 
     private fun isPlaying(controller: MediaController) = controller.playbackState?.state == PlaybackState.STATE_PLAYING
+
+    private suspend fun proven(effect: () -> Boolean): ActionResult {
+        val accepted = System.nanoTime()
+        return result(eventually(EFFECT_MS, effect)).provenAfter(System.nanoTime() - accepted)
+    }
+
+    /** Pediu para tocar e nada soou: sem reprodutor ou sem música na fila. */
+    private fun ActionResult.orSilent() = if (state == ActionState.CONFIRMED) this else refuse(ActionReason.NO_MEDIA_SESSION, "nothing started").provenAfter(confirmationNs)
 
     private fun result(confirmed: Boolean) = ActionResult(if (confirmed) ActionState.CONFIRMED else ActionState.DISPATCHED)
 

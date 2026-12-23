@@ -36,12 +36,23 @@ internal class Candidate(
     }
 }
 
+/** Trabalho permitido em um pedido, somado em todas as leituras da frase. */
+internal class Effort(private var left: Int = LIMIT) {
+    val exhausted: Boolean get() = left <= 0
+
+    /** false quando acabou. */
+    fun spend(amount: Int = 1): Boolean { left -= amount; return left > 0 }
+
+    private companion object {
+        const val LIMIT = 60_000
+    }
+}
+
 /** Percorre o grafo sobre um trecho da frase. Descartável: uma instância por consulta. */
-internal class PhraseMatcher(private val registry: CommandRegistry, private val graph: PhraseGraph, private val names: AppNames, private val text: NormalizedText) {
+internal class PhraseMatcher(private val registry: CommandRegistry, private val graph: PhraseGraph, private val names: AppNames, private val text: NormalizedText, private val effort: Effort) {
     private val tokens = text.tokens
     private val fixes = arrayOfNulls<PhraseGraph.Close>(tokens.size)
     private var fixed = false
-    private var budget = BUDGET
     private var end = 0
     private var fuzzy = false
     private val found = ArrayList<Candidate>(4)
@@ -53,8 +64,6 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
 
     /** A mesma busca de nome se repete em várias leituras da frase. */
     fun find(name: String): List<AppMatch> = apps.getOrPut(name) { names.find(name) }
-
-    val exhausted: Boolean get() = budget <= 0
 
     /** Melhores leituras de [from] até [to]; mais de uma quando comandos diferentes empatam. */
     fun match(from: Int, to: Int, exactOnly: Boolean = false): List<Candidate> {
@@ -96,14 +105,14 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
             fixed = true
             for (i in tokens.indices) {
                 val word = tokens[i].text
-                if (word.length > 3 && !graph.knows(word) && word !in REAL_WORDS && PAST.none(word::endsWith)) fixes[i] = graph.closest(word)
+                if (word.length > 3 && !graph.knows(word) && word !in REAL_WORDS && PAST.none(word::endsWith) && !(word.length > 4 && word.endsWith("ei"))) fixes[i] = graph.closest(word)
             }
         }
         return fixes.any { it != null }
     }
 
     private fun walk(node: PhraseGraph.Node, at: Int, literals: Int, skipped: Int, cost: Int, corrected: Int, loss: Float, values: Int, closed: Boolean) {
-        if (--budget <= 0) return
+        if (!effort.spend()) return
         node.values?.forEach { if (it.fixed != null && values < MAX_VALUES) {
             capturedEdges[values] = it
             captured[values] = Parameter.Percent(it.fixed)
@@ -220,7 +229,6 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
     }
 
     private companion object {
-        const val BUDGET = 40_000
         const val MAX_VALUES = 4
         const val MAX_APP_WORDS = 7
         const val MAX_UNKNOWN_WORDS = 4

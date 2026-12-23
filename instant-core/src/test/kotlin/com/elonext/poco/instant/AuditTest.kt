@@ -89,7 +89,7 @@ class AuditTest {
     fun `N2 negacao com pontuacao ou no meio tambem barra o sim`() = runBlocking {
         val b = Bench()
         b.say(message)
-        for (doubt in listOf("não, pode não", "nem pensar", "num pode", "cancela", "pode não", "ah não")) {
+        for (doubt in listOf("não, pode não", "nem pensar", "num pode", "cancela", "pode não", "ah não", "na\u0303o")) {
             assertEquals(doubt, InstantState.NEEDS_CONFIRMATION, b.speech("pode", doubt, confidence = 0.9f).state)
             b.clock.advance(2_000)
         }
@@ -105,6 +105,32 @@ class AuditTest {
         assertTrue(b.executor.done.isEmpty())
         b.clock.advance(2_000)
         assertEquals(InstantState.DISPATCHED, b.speech(asked.options[1].lowercase()).state)
+    }
+
+    @Test
+    fun `P2 a P4 pedido corrigido citado ou recusado nao age sozinho`() = runBlocking {
+        val b = Bench()
+        for (text in listOf(
+            "me acorda às sete, aliás às oito", "temporizador de 5 minutos, aliás 10 minutos", "me acorda às sete, nada disso", "abre o zap, nada disso",
+            "no dia que chover, me acorda às sete", "o médico avisou: me acorda às sete", "no dia que eu passar mal, liga para 190",
+            "a propaganda falava: instala o tiktok", "instala o tiktok não, tá caro", "instala o tiktok não tá caro", "eu abri o WhatsApp",
+        )) {
+            b.engine.forget()
+            b.say(text)
+            assertTrue("$text: ${b.executor.done}", b.executor.done.isEmpty())
+        }
+    }
+
+    @Test
+    fun `P5 nome instalado nao apaga outra duvida`() = runBlocking {
+        val b = Bench()
+        assertEquals(InstantState.NEEDS_CLARIFICATION, b.say("abre o WhatsApp da loja").state)
+        assertTrue(b.executor.done.isEmpty())
+    }
+
+    @Test
+    fun `N7 falha da voz nao esconde a acao feita`() = runBlocking {
+        assertEquals(InstantState.DISPATCHED, Bench(speech = { throw IllegalStateException("sem voz") }).say("abre o zap").state)
     }
 
     @Test

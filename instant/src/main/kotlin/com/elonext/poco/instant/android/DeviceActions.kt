@@ -38,8 +38,9 @@ internal class DeviceActions(private val context: Context, private val screens: 
             }
             cameras.registerTorchCallback(callback, Handler(Looper.getMainLooper()))
             cameras.setTorchMode(id, on)
-            if (withTimeoutOrNull(TORCH_MS) { reached.await() } != null) ActionResult(ActionState.CONFIRMED)
-            else ActionResult(ActionState.DISPATCHED, detail = "torch state not reported")
+            val accepted = System.nanoTime()
+            val lit = withTimeoutOrNull(TORCH_MS) { reached.await() } != null
+            (if (lit) ActionResult(ActionState.CONFIRMED) else ActionResult(ActionState.DISPATCHED, detail = "torch state not reported")).provenAfter(System.nanoTime() - accepted)
         } catch (e: CameraAccessException) {
             when (e.reason) {
                 CameraAccessException.CAMERA_IN_USE, CameraAccessException.MAX_CAMERAS_IN_USE -> refuse(ActionReason.HARDWARE_BUSY)
@@ -74,10 +75,12 @@ internal class DeviceActions(private val context: Context, private val screens: 
             ),
         )
         // A tela de uso da bateria é opcional no Android; a de economia existe em quase todos.
-        return if (panel == SystemPanel.BATTERY && result.reason == ActionReason.NO_HANDLER) {
-            screens.start(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
-        } else {
-            result
+        return when {
+            panel == SystemPanel.BATTERY && result.reason == ActionReason.NO_HANDLER -> screens.start(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
+            // Aplicativo comum não liga nem desliga estes dois: abrir a tela não conclui o pedido.
+            result.done && (panel == SystemPanel.WIFI || panel == SystemPanel.BLUETOOTH) ->
+                ActionResult(ActionState.NEEDS_USER, ActionReason.OPENED_SYSTEM_SCREEN).provenAfter(result.confirmationNs)
+            else -> result
         }
     }
 

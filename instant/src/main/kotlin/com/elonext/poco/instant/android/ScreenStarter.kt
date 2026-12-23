@@ -65,10 +65,11 @@ internal class ScreenStarter(private val application: Application, private val f
         val activity = foreground.activity
         val pauses = foreground.pauses.value
         dispatch(intent).let { if (!it.done || activity == null) return it }
+        val accepted = System.nanoTime()
         val paused = withTimeoutOrNull(CONFIRMATION_MS) { foreground.pauses.first { it != pauses } } != null
         // Perder só o foco não prova nada: a cortina de notificações também o tira.
         val left = paused && foreground.activity == null
-        return ActionResult(if (left) ActionState.CONFIRMED else ActionState.DISPATCHED)
+        return ActionResult(if (left) ActionState.CONFIRMED else ActionState.DISPATCHED).provenAfter(System.nanoTime() - accepted)
     }
 
     /** Sem confirmação possível, por exemplo quando a tela que abre não prova que o pedido foi atendido. */

@@ -8,6 +8,7 @@ public object LanguageNormalizer {
     private const val MAX_SCANNED = 4 * MAX_LENGTH
 
     private val WORDS = mapOf(
+        "fas" to "faz",
         "vc" to "voce", "vcs" to "voce", "ce" to "voce", "oce" to "voce", "tu" to "voce", "pra" to "para", "pro" to "para", "pras" to "para", "pros" to "para", "p" to "para",
         "prum" to "para", "pruma" to "para", "q" to "que", "oq" to "que", "tb" to "tambem", "tbm" to "tambem", "hj" to "hoje", "qto" to "quanto", "qnt" to "quanto", "qnto" to "quanto",
         "qts" to "quantos", "qtos" to "quantos", "msg" to "mensagem", "msgs" to "mensagens", "mensage" to "mensagem", "config" to "configuracoes", "configs" to "configuracoes",
@@ -258,7 +259,7 @@ public object LanguageNormalizer {
         var from = 0
         var to = tokens.size
         while (true) {
-            val used = LEADING.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size }?.size
+            val used = LEADING.firstOrNull { startsAt(tokens, from, to, it) && to - from > it.size && !told(tokens, from + it.size - 1) }?.size
                 ?: invitation(tokens, from, to) ?: break
             from += used
         }
@@ -285,6 +286,10 @@ public object LanguageNormalizer {
         }
         return out
     }
+
+    /** "eu abri o zap", "já abri o zap": o relato perde o sentido sem a primeira palavra. */
+    private fun told(tokens: List<Token>, at: Int): Boolean = (tokens[at].text == "eu" || tokens[at].text == "ja") &&
+        (at + 1..minOf(at + 2, tokens.size - 1)).any { tokens[it].text == "abri" || tokens[it].text.length > 4 && tokens[it].text.endsWith("ei") }
 
     private val INVITING = setOf("bora", "vamos", "vai")
     private val ASKING = sequences("me diz", "me diga", "me fala", "me fale", "me informa", "me responde", "sabe me dizer", "sabe dizer", "sabe", "saber", "diz", "me ve", "ve", "confere", "descobre", "quero saber", "queria saber", "gostaria de saber", "me lembra", "lembra", "me dizer", "dizer", "me falar", "me informar")

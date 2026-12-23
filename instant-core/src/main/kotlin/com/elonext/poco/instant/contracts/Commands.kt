@@ -27,7 +27,7 @@ public data class CommandDefinition(
     /** Valores fixos do executor, por exemplo `{"panel": "WIFI"}`. */
     val arguments: Map<String, String> = emptyMap(),
     val minSdk: Int = 27,
-    /** Recursos do aparelho exigidos, por exemplo `android.hardware.camera.flash`. */
+    /** Recursos do aparelho usados, para consulta. Quem confere é o executor, na hora: a lista não bloqueia nada. */
     val dependencies: List<String> = emptyList(),
     /** Modelos de resposta: `dispatched`, `confirmed` e `confirm`; `{nome}` recebe o parâmetro. */
     val responses: Map<String, String> = emptyMap(),
