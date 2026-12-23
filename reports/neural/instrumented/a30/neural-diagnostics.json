@@ -1,0 +1,3156 @@
+{
+ "engineVersion": "0.1.0",
+ "environment": "30/10067904/2.5.0/0.1.0",
+ "hardware": {
+  "arch": "X86_64",
+  "cores": 1,
+  "cpuFeatures": [],
+  "gpuFamily": "SOFTWARE",
+  "gpuDriver": "OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)",
+  "openGlEs": "OPERATION_VERIFIED",
+  "vulkan": "DRIVER_FAILURE",
+  "socVendor": null,
+  "neuralStatus": "UNAVAILABLE",
+  "physicalMemoryMb": 2986,
+  "androidApi": 30,
+  "pageSize": 4096,
+  "verifiedOperations": [
+   "runtime.cpu-basic.dot-i8",
+   "runtime.cpu-optimized.dot-i8"
+  ]
+ },
+ "budget": {
+  "profile": "C",
+  "memoryMb": 64,
+  "concurrency": 1,
+  "threads": 1,
+  "timeoutMs": 5000,
+  "backends": [
+   "CPU_OPTIMIZED",
+   "CPU_BASIC"
+  ],
+  "restrictions": [
+   "Perfil C: somente CPU"
+  ]
+ },
+ "backends": [
+  {
+   "engine": "litert-xnnpack",
+   "backend": "CPU_OPTIMIZED",
+   "availability": {
+    "available": true,
+    "reason": "Runtime LiteRT presente no pacote",
+    "version": "2.5.0"
+   },
+   "state": "CLOSED",
+   "priority": 0,
+   "provenOperators": [
+    "CONV_2D",
+    "DEPTHWISE_CONV_2D",
+    "DEQUANTIZE",
+    "FULLY_CONNECTED",
+    "MAX_POOL_2D",
+    "RESHAPE",
+    "SOFTMAX"
+   ],
+   "compatibleModels": [
+    "digits-cnn-fp16",
+    "digits-cnn-fp32",
+    "digits-cnn-int4",
+    "digits-cnn-int8",
+    "digits-mlp-fp32",
+    "digits-mlp-int8"
+   ],
+   "rejectedModels": [],
+   "successes": 144,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-gpu",
+   "backend": "GPU",
+   "availability": {
+    "available": false,
+    "reason": "Módulo opcional litert-gpu ausente do pacote",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 1,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-npu-qualcomm",
+   "backend": "NPU_QUALCOMM",
+   "availability": {
+    "available": false,
+    "reason": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 2,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-npu-mediatek",
+   "backend": "NPU_MEDIATEK",
+   "availability": {
+    "available": false,
+    "reason": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+    "version": null
+   },
+   "state": "CLOSED",
+   "priority": 3,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "referencia-kotlin",
+   "backend": "CPU_BASIC",
+   "availability": {
+    "available": true,
+    "reason": "Kotlin puro, sem dependência do aparelho",
+    "version": "1.0.0"
+   },
+   "state": "CLOSED",
+   "priority": 4,
+   "provenOperators": [],
+   "compatibleModels": [
+    "digits-cnn-fp16",
+    "digits-cnn-fp32",
+    "digits-cnn-int4",
+    "digits-cnn-int8",
+    "digits-mlp-fp32",
+    "digits-mlp-int8"
+   ],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  },
+  {
+   "engine": "litert-builtin",
+   "backend": "CPU_OPTIMIZED",
+   "availability": {
+    "available": true,
+    "reason": "Runtime LiteRT presente no pacote",
+    "version": "2.5.0"
+   },
+   "state": "CLOSED",
+   "priority": 5,
+   "provenOperators": [],
+   "compatibleModels": [],
+   "rejectedModels": [],
+   "successes": 0,
+   "failures": 0,
+   "recentFailures": [],
+   "measuredEnergyMwhPer1000": {}
+  }
+ ],
+ "scheduler": {
+  "running": 0,
+  "queued": 0,
+  "threads": 2,
+  "unresponsive": 0
+ },
+ "sessions": {
+  "open": 5,
+  "busy": 0,
+  "memoryMb": 5,
+  "opened": 12,
+  "reused": 144,
+  "closed": 7
+ },
+ "models": {
+  "digits-cnn-fp32": "1.0.0",
+  "digits-cnn-fp16": "1.0.0",
+  "digits-cnn-int8": "1.0.0",
+  "digits-cnn-int4": "1.0.0",
+  "digits-mlp-fp32": "1.0.0",
+  "digits-mlp-int8": "1.0.0"
+ },
+ "loadedModels": [
+  "digits-cnn-int4",
+  "digits-mlp-fp32",
+  "digits-mlp-int8"
+ ],
+ "executions": 144,
+ "failures": 0,
+ "recoveries": 0,
+ "effective": {
+  "CPU_OPTIMIZED": 144
+ },
+ "unproven": 0,
+ "hybrid": 0,
+ "residentMemoryKb": 157536,
+ "recent": [
+  {
+   "atMs": 1798024921495,
+   "report": {
+    "modelId": "digits-cnn-int4",
+    "modelVersion": "1.0.0",
+    "precision": "INT4",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 6 de 9 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 11484182,
+    "totalNs": 87573633,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024921672,
+   "report": {
+    "modelId": "digits-cnn-int4",
+    "modelVersion": "1.0.0",
+    "precision": "INT4",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 6 de 9 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 9321139,
+    "totalNs": 171462046,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024921946,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 2788841,
+    "totalNs": 254613820,
+    "sessionReused": false
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024921996,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 721362,
+    "totalNs": 46519217,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922040,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 690371,
+    "totalNs": 40888556,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922081,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 712378,
+    "totalNs": 38162227,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922126,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 809864,
+    "totalNs": 41806273,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922176,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 765078,
+    "totalNs": 44599492,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922231,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 737387,
+    "totalNs": 46905991,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922273,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 754886,
+    "totalNs": 38420629,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922327,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 717589,
+    "totalNs": 50648189,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922371,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 721180,
+    "totalNs": 39897400,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922425,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 2221442,
+    "totalNs": 50474521,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922468,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 1538189,
+    "totalNs": 39195612,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922514,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 806098,
+    "totalNs": 42606939,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922559,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 2441889,
+    "totalNs": 40697415,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922635,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 662245,
+    "totalNs": 72492791,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922723,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 803118,
+    "totalNs": 84457388,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024922843,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 857618,
+    "totalNs": 113660849,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024923027,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 857785,
+    "totalNs": 177802956,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024923150,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 667672,
+    "totalNs": 110832319,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024923303,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 1584135,
+    "totalNs": 136685403,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024923459,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 1154221,
+    "totalNs": 147509968,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024923516,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 789264,
+    "totalNs": 51798007,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024923595,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 847041,
+    "totalNs": 71405224,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024923672,
+   "report": {
+    "modelId": "digits-mlp-fp32",
+    "modelVersion": "1.0.0",
+    "precision": "FLOAT32",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 4 de 4 nós",
+     "cpuShare": false
+    },
+    "inferenceNs": 770586,
+    "totalNs": 71881372,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924389,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 780594,
+    "totalNs": 685078635,
+    "sessionReused": false
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924540,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 437338,
+    "totalNs": 146558750,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924609,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 685567,
+    "totalNs": 62732268,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924657,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 492838,
+    "totalNs": 45127558,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924724,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 596522,
+    "totalNs": 63673796,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924781,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 1196771,
+    "totalNs": 52455356,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924827,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 1163945,
+    "totalNs": 43081489,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924874,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 415349,
+    "totalNs": 44389852,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924926,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 431819,
+    "totalNs": 46794279,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024924972,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 516416,
+    "totalNs": 42775010,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925043,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 595761,
+    "totalNs": 68928113,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925116,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 430883,
+    "totalNs": 67324922,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925171,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 413958,
+    "totalNs": 52053518,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925210,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 401983,
+    "totalNs": 36241014,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925269,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 465765,
+    "totalNs": 54944392,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925316,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 749838,
+    "totalNs": 44333664,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925369,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 1380706,
+    "totalNs": 48990366,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925414,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 500819,
+    "totalNs": 42167674,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925462,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 559868,
+    "totalNs": 45471774,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925528,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 611168,
+    "totalNs": 61488497,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925587,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 520823,
+    "totalNs": 54461363,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925641,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 589418,
+    "totalNs": 51605540,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925706,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 453895,
+    "totalNs": 62662664,
+    "sessionReused": true
+   },
+   "error": null
+  },
+  {
+   "atMs": 1798024925754,
+   "report": {
+    "modelId": "digits-mlp-int8",
+    "modelVersion": "1.0.0",
+    "precision": "INT8",
+    "routing": "modelo pedido pelo chamador",
+    "attempts": [
+     {
+      "backend": "CPU_OPTIMIZED",
+      "engine": "litert-xnnpack",
+      "error": null
+     }
+    ],
+    "skipped": [
+     {
+      "backend": "GPU",
+      "engine": "litert-gpu",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Módulo opcional litert-gpu ausente do pacote",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_QUALCOMM",
+      "engine": "litert-npu-qualcomm",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (com.qualcomm.qti:qnn-runtime, litert-npu-runtime-qualcomm)",
+       "type": ""
+      }
+     },
+     {
+      "backend": "NPU_MEDIATEK",
+      "engine": "litert-npu-mediatek",
+      "error": {
+       "code": "BACKEND_UNAVAILABLE",
+       "cause": "Hardware: antes do Android 12 o LiteRT não confirma o fabricante do processador. Runtime: módulo opcional ausente do pacote (litert-npu-runtime-mediatek)",
+       "type": ""
+      }
+     }
+    ],
+    "placement": {
+     "requested": "CPU_OPTIMIZED",
+     "effective": [
+      "CPU_OPTIMIZED"
+     ],
+     "evidence": "RUNTIME_REPORT",
+     "operators": null,
+     "detail": "XNNPACK recebeu 3 de 4 nós; os demais usam rotinas do LiteRT na CPU",
+     "cpuShare": false
+    },
+    "inferenceNs": 437006,
+    "totalNs": 45067858,
+    "sessionReused": true
+   },
+   "error": null
+  }
+ ]
+}

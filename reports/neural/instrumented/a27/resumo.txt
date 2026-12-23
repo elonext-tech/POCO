@@ -19,5 +19,5 @@ XNNPACK por modelo (abertura em que a prova apareceu, nós delegados, erro):
   GPU recusou: NE-BCK-002: litert-gpu: Failed to compile model
 
 neural-sample cpuMinified (R8): APROVADO 6 modelos
-neural-diagnostics.json: NÃO COPIADO. o aplicativo não entregou: ['neural-benchmark.json', 'neural-diagnostics.json']
-neural-benchmark.json: NÃO COPIADO. o aplicativo não entregou: ['neural-benchmark.json', 'neural-diagnostics.json']
+neural-diagnostics.json: copiado, JSON válido
+neural-benchmark.json: copiado, JSON válido
