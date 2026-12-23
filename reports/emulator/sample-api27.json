@@ -1,0 +1,148 @@
+{
+ "commit": "056d2c9",
+ "apkSha256": "1b3a968ff5c412958564722ae30aa589fbf350fcc237ea6efce1c6e3f2211530",
+ "context": {
+  "environment": "EMULATOR",
+  "deviceModel": "Android SDK built for x86_64",
+  "systemBuild": "4931629",
+  "engineVersion": "0.1.0",
+  "conditions": {},
+  "isPoco": false
+ },
+ "environment": "EMULATOR",
+ "representsPocoPerformance": false,
+ "deviceModel": "Android SDK built for x86_64",
+ "systemBuild": "4931629",
+ "apiLevel": 27,
+ "repetitions": 3,
+ "diagnosisMs": {
+  "runs": [
+   6356.8,
+   5406.3,
+   5427.8
+  ],
+  "median": 5427.8,
+  "min": 5406.3,
+  "max": 6356.8,
+  "spreadPercent": 17.5
+ },
+ "measurements": {
+  "dot-i8/CPU_BASIC": {
+   "medianNs": {
+    "runs": [
+     1172605,
+     639027,
+     637220
+    ],
+    "median": 639027,
+    "min": 637220,
+    "max": 1172605,
+    "spreadPercent": 83.8
+   },
+   "p95Ns": {
+    "runs": [
+     16944283,
+     6741575,
+     5111776
+    ],
+    "median": 6741575,
+    "min": 5111776,
+    "max": 16944283,
+    "spreadPercent": 175.5
+   }
+  },
+  "dot-i8/CPU_OPTIMIZED": {
+   "medianNs": {
+    "runs": [
+     53946,
+     30412,
+     34127
+    ],
+    "median": 34127,
+    "min": 30412,
+    "max": 53946,
+    "spreadPercent": 69.0
+   },
+   "p95Ns": {
+    "runs": [
+     98877,
+     52482,
+     52283
+    ],
+    "median": 52482,
+    "min": 52283,
+    "max": 98877,
+    "spreadPercent": 88.8
+   }
+  },
+  "snapshot em memória": {
+   "medianNs": {
+    "runs": [
+     15031,
+     10466,
+     9354
+    ],
+    "median": 10466,
+    "min": 9354,
+    "max": 15031,
+    "spreadPercent": 54.2
+   },
+   "p95Ns": {
+    "runs": [
+     23053,
+     18296,
+     15333
+    ],
+    "median": 18296,
+    "min": 15333,
+    "max": 23053,
+    "spreadPercent": 42.2
+   }
+  },
+  "referência Kotlin": {
+   "medianNs": {
+    "runs": [
+     665213,
+     625310,
+     625816
+    ],
+    "median": 625816,
+    "min": 625310,
+    "max": 665213,
+    "spreadPercent": 6.4
+   },
+   "p95Ns": {
+    "runs": [
+     8538184,
+     6325246,
+     5126905
+    ],
+    "median": 6325246,
+    "min": 5126905,
+    "max": 8538184,
+    "spreadPercent": 53.9
+   }
+  }
+ },
+ "gpu": {
+  "openGlEs": "OPERATION_VERIFIED",
+  "vulkan": "UNAVAILABLE"
+ },
+ "validation": [
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  }
+ ]
+}
