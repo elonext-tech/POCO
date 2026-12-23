@@ -146,7 +146,9 @@ class RuntimePreparationTest {
         val free = gate(); val lib = native { free.await(15, TimeUnit.SECONDS) }; val e = engine(lib)
         val first = async { e.run(request(model)) }
         await("carregando") { lib.loading.get() == 1 }
-        await("vaga cedida") { seatFree() }
+        // Bem antes da metade do prazo, quando o primeiro desistiria da biblioteca e soltaria a vaga de qualquer jeito.
+        delay(300)
+        assertTrue("vaga cedida", seatFree()); assertFalse(first.isCompleted)
         val second = e.run(request(model)); val answered = first.await()
         assertEquals("basica", second.engine()); assertEquals("basica", answered.engine())
         assertTrue(listOf(second, answered).all { r -> (r as NeuralResult.Success).report.attempts.none { it.error?.code == NeuralErrorCode.ADMISSION_REFUSED } })
@@ -202,5 +204,20 @@ class RuntimePreparationTest {
         }
         val r = engine(broken).run(request(model)) as NeuralResult.Success
         assertEquals("nativa", r.report.attempts.single().engine); assertFalse(r.report.placement!!.proven)
+    }
+
+    @Test(timeout = 20_000) fun `acelerador que perde a vaga enquanto carrega deixa tempo para a referencia`() = runBlocking<Unit>(Dispatchers.Default) {
+        host.change(policy(concurrency = 2, heavy = 1, timeoutMs = 2_000))
+        fun strong(lib: Native) = NeuralEngine(NeuralPlatform(host, { STRONG }), bundled(), listOf(lib, Hooked(Backend.CPU_BASIC, "basica")), NeuralConfig(cancelGraceMs = 50), "teste").also { engines += it }
+        val measured = strong(Native(Hooked(Backend.GPU, "gpu")) {}).calibrate(model.manifest.id)
+        val free = gate(); val gpu = Native(Hooked(Backend.GPU, "gpu")) { free.await(15, TimeUnit.SECONDS) }; val e = strong(gpu)
+        measured.forEach { e.registry.record(it.copy(medianNs = if (it.engine == "gpu") 1 else 1_000_000)) }
+        val answer = async { e.run(request(model)) }
+        await("carregando") { gpu.loading.get() == 1 }; delay(100)
+        val taken = host.admit(WorkRequest("outro", WorkPriority.USER_VISIBLE, 0, heavy = true)) as Admission.Granted
+        free.countDown()
+        val r = answer.await(); taken.close()
+        assertTrue("$r", r is NeuralResult.Success); assertEquals("basica", r.engine())
+        assertEquals(NeuralErrorCode.ADMISSION_REFUSED, (r as NeuralResult.Success).report.attempts.first().error?.code)
     }
 }

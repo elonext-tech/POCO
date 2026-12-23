@@ -184,8 +184,8 @@ public class NeuralEngine(
         private var lent = false
         val current: Seat get() = checkNotNull(seat)
 
-        /** Devolve o motivo da recusa, ou null quando há vaga. */
-        suspend fun take(heavy: Boolean): String? {
+        /** Devolve o motivo da recusa, ou null quando há vaga. Quem cedeu a sua espera outra só até [untilNs], para sobrar tempo ao próximo motor. */
+        suspend fun take(heavy: Boolean, untilNs: Long = deadline): String? {
             var stuck: Seat? = null
             seat?.let {
                 if (!it.working && (it.heavy || !heavy)) return null
@@ -194,7 +194,7 @@ public class NeuralEngine(
             }
             while (true) {
                 // Lido antes da tentativa: se parou, a vaga já voltou e a recusa é definitiva.
-                val waiting = (lent || stuck?.working == true) && clock.monotonicNs() < deadline
+                val waiting = clock.monotonicNs().let { it < deadline && (stuck?.working == true || lent && it < untilNs) }
                 when (val admission = admit(manifest, priority, heavy)) {
                     is Admission.Granted -> { seat = Seat(admission, heavy); lent = false; return null }
                     is Admission.Refused -> if (!waiting) return admission.reason
@@ -282,15 +282,16 @@ public class NeuralEngine(
     ): NeuralResult {
         var last: NeuralError? = null
         for ((index, facts) in route.order.withIndex()) {
-            val refused = seats.take(facts.backend.accelerator)
+            // Um motor travado não pode consumir o prazo inteiro enquanto houver outro para tentar.
+            fun share() = ((deadline - clock.monotonicNs()) / 1_000_000).let { if (index < route.order.lastIndex && it > 0) (it / 2).coerceAtLeast(1) else it }
+            val untilNs = clock.monotonicNs() + share() * 1_000_000
+            val refused = seats.take(facts.backend.accelerator, untilNs)
             if (refused != null) {
                 val error = NeuralError(NeuralErrorCode.ADMISSION_REFUSED, refused)
                 execution.attempts += Attempt(facts.backend, facts.engine, error)
                 last = last ?: error
                 continue
             }
-            // Um motor travado não pode consumir o prazo inteiro enquanto houver outro para tentar.
-            fun share() = ((deadline - clock.monotonicNs()) / 1_000_000).let { if (index < route.order.lastIndex && it > 0) (it / 2).coerceAtLeast(1) else it }
             if (share() <= 0) { last = NeuralError(NeuralErrorCode.TIMEOUT, "prazo do pedido esgotado"); break }
             val basic = facts.backend == Backend.CPU_BASIC
             val breaker = registry.breaker(facts.engine)
@@ -302,7 +303,7 @@ public class NeuralEngine(
                 seats.lend()
                 val (unprepared, again) = try {
                     val outcome = prepare(facts.engine, share())
-                    outcome to if (outcome == null) seats.take(facts.backend.accelerator) else null
+                    outcome to if (outcome == null) seats.take(facts.backend.accelerator, untilNs) else null
                 } catch (e: CancellationException) { breaker.release(); throw e }
                 val error = unprepared?.error ?: again?.let { NeuralError(NeuralErrorCode.ADMISSION_REFUSED, it) }
                 if (error != null) {

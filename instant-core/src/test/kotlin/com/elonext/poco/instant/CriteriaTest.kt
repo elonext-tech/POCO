@@ -48,6 +48,21 @@ class CriteriaTest {
     }
 
     @Test
+    fun `IR-006_1 todo comando registra os campos e a pergunta de duvida`() {
+        val commands = com.elonext.poco.instant.registry.CommandRegistry.bundled().commands
+        assertEquals(commands.size, commands.map { it.id }.toSet().size)
+        for (c in commands) {
+            assertTrue(c.id, c.id.isNotBlank() && c.phrases.isNotEmpty() && c.minSdk >= 27 && c.responses.isNotEmpty() && c.responses.values.none { it.isBlank() })
+            val slots = c.responses.values.flatMap { Regex("""\{(\w+)\}""").findAll(it).map { m -> m.groupValues[1] } } - "observed"
+            assertTrue("${c.id} $slots", c.parameters.map { it.name }.containsAll(slots))
+            // Sem isto, a dúvida mostrava o identificador: Quis dizer "on"?
+            if (c.executor != ExecutorKind.NONE) assertTrue(c.id, c.responses["ask"].orEmpty().endsWith("?"))
+        }
+        val light = commands.single { it.id == "light.on" }
+        assertEquals("Quer que eu ligue a lanterna?", com.elonext.poco.instant.response.ResponseEngine.didYouMean(light, emptyMap()))
+    }
+
+    @Test
     fun `IR-009_2 ligar wifi e bluetooth informa que falta a pessoa`() = runBlocking {
         val b = Bench(executor = FakeExecutor(answer = { ActionResult(ActionState.NEEDS_USER, ActionReason.OPENED_SYSTEM_SCREEN) }))
         for (text in listOf("desliga o bluetooth", "liga o wi-fi")) {

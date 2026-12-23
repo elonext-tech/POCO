@@ -122,7 +122,7 @@
    ],
    "executor": "APP",
    "parameters": [{"name": "app", "type": "TEXT"}],
-   "responses": {"dispatched": "Abrindo o {app}.", "confirmed": "{app} aberto."}
+   "responses": {"ask": "Quer que eu abra o {app}?", "dispatched": "Abrindo o {app}.", "confirmed": "{app} aberto."}
   },
   {
    "id": "panel.settings",
@@ -138,7 +138,7 @@
    ],
    "executor": "PANEL",
    "arguments": {"panel": "SETTINGS"},
-   "responses": {"dispatched": "Abrindo as configurações.", "confirmed": "As configurações na tela."}
+   "responses": {"ask": "Quer que eu abra as configurações?", "dispatched": "Abrindo as configurações.", "confirmed": "As configurações na tela."}
   },
   {
    "id": "panel.camera",
@@ -174,7 +174,7 @@
    "executor": "PANEL",
    "arguments": {"panel": "CAMERA"},
    "dependencies": ["android.hardware.camera.any"],
-   "responses": {"dispatched": "Abrindo a câmera.", "confirmed": "A câmera na tela."}
+   "responses": {"ask": "Quer que eu abra a câmera?", "dispatched": "Abrindo a câmera.", "confirmed": "A câmera na tela."}
   },
   {
    "id": "panel.wifi",
@@ -207,7 +207,7 @@
    "executor": "PANEL",
    "arguments": {"panel": "WIFI"},
    "dependencies": ["android.hardware.wifi"],
-   "responses": {"dispatched": "Abrindo o Wi-Fi.", "confirmed": "O Wi-Fi na tela."}
+   "responses": {"ask": "Quer que eu abra a tela do Wi-Fi?", "dispatched": "Abrindo o Wi-Fi.", "confirmed": "O Wi-Fi na tela."}
   },
   {
    "id": "panel.bluetooth",
@@ -244,7 +244,7 @@
    "executor": "PANEL",
    "arguments": {"panel": "BLUETOOTH"},
    "dependencies": ["android.hardware.bluetooth"],
-   "responses": {"dispatched": "Abrindo o Bluetooth.", "confirmed": "O Bluetooth na tela."}
+   "responses": {"ask": "Quer que eu abra a tela do Bluetooth?", "dispatched": "Abrindo o Bluetooth.", "confirmed": "O Bluetooth na tela."}
   },
   {
    "id": "panel.alarms",
@@ -297,7 +297,7 @@
    ],
    "executor": "PANEL",
    "arguments": {"panel": "ALARMS"},
-   "responses": {"dispatched": "Abrindo os alarmes.", "confirmed": "Os alarmes na tela."}
+   "responses": {"ask": "Quer que eu mostre os alarmes?", "dispatched": "Abrindo os alarmes.", "confirmed": "Os alarmes na tela."}
   },
   {
    "id": "panel.sound",
@@ -314,7 +314,7 @@
    ],
    "executor": "PANEL",
    "arguments": {"panel": "SOUND"},
-   "responses": {"dispatched": "Abrindo o som.", "confirmed": "O som na tela."}
+   "responses": {"ask": "Quer que eu abra as configurações de som?", "dispatched": "Abrindo o som.", "confirmed": "O som na tela."}
   },
   {
    "id": "panel.display",
@@ -368,7 +368,7 @@
    ],
    "executor": "PANEL",
    "arguments": {"panel": "DISPLAY"},
-   "responses": {"dispatched": "Abrindo as configurações de tela.", "confirmed": "As configurações de tela abertas."}
+   "responses": {"ask": "Quer que eu abra as configurações de tela?", "dispatched": "Abrindo as configurações de tela.", "confirmed": "As configurações de tela abertas."}
   },
   {
    "id": "panel.battery",
@@ -407,7 +407,7 @@
    ],
    "executor": "PANEL",
    "arguments": {"panel": "BATTERY"},
-   "responses": {"dispatched": "Abrindo a bateria.", "confirmed": "A bateria na tela."}
+   "responses": {"ask": "Quer que eu abra as configurações de bateria?", "dispatched": "Abrindo a bateria.", "confirmed": "A bateria na tela."}
   },
   {
    "id": "light.on",
@@ -431,7 +431,7 @@
    "executor": "LIGHT",
    "arguments": {"on": "true"},
    "dependencies": ["android.hardware.camera.flash"],
-   "responses": {"dispatched": "Ligando a lanterna.", "confirmed": "Lanterna ligada."}
+   "responses": {"ask": "Quer que eu ligue a lanterna?", "dispatched": "Ligando a lanterna.", "confirmed": "Lanterna ligada."}
   },
   {
    "id": "light.off",
@@ -451,7 +451,7 @@
    "executor": "LIGHT",
    "arguments": {"on": "false"},
    "dependencies": ["android.hardware.camera.flash"],
-   "responses": {"dispatched": "Desligando a lanterna.", "confirmed": "Lanterna desligada."}
+   "responses": {"ask": "Quer que eu desligue a lanterna?", "dispatched": "Desligando a lanterna.", "confirmed": "Lanterna desligada."}
   },
   {
    "id": "volume.up",
@@ -481,7 +481,7 @@
    "executor": "VOLUME",
    "arguments": {"change": "up"},
    "parameters": [{"name": "levels", "type": "NUMBER", "required": false, "min": 1, "max": 15}, {"name": "percent", "type": "PERCENT", "required": false, "min": 1, "max": 100}, {"name": "stream", "type": "STREAM", "required": false}],
-   "responses": {"dispatched": "Aumentando o volume.", "confirmed": "Volume em {observed}%."}
+   "responses": {"ask": "Quer que eu aumente o volume?", "dispatched": "Aumentando o volume.", "confirmed": "Volume em {observed}%."}
   },
   {
    "id": "volume.down",
@@ -511,7 +511,7 @@
    "executor": "VOLUME",
    "arguments": {"change": "down"},
    "parameters": [{"name": "levels", "type": "NUMBER", "required": false, "min": 1, "max": 15}, {"name": "percent", "type": "PERCENT", "required": false, "min": 1, "max": 100}, {"name": "stream", "type": "STREAM", "required": false}],
-   "responses": {"dispatched": "Diminuindo o volume.", "confirmed": "Volume em {observed}%."}
+   "responses": {"ask": "Quer que eu abaixe o volume?", "dispatched": "Diminuindo o volume.", "confirmed": "Volume em {observed}%."}
   },
   {
    "id": "volume.set",
@@ -558,7 +558,7 @@
    "executor": "VOLUME",
    "arguments": {"change": "set"},
    "parameters": [{"name": "percent", "type": "PERCENT", "min": 0, "max": 100}, {"name": "stream", "type": "STREAM", "required": false}],
-   "responses": {"dispatched": "Ajustando o volume.", "confirmed": "Volume em {observed}%."}
+   "responses": {"ask": "Quer que eu deixe o volume em {percent}%?", "dispatched": "Ajustando o volume.", "confirmed": "Volume em {observed}%."}
   },
   {
    "id": "volume.mute",
@@ -586,7 +586,7 @@
    "executor": "VOLUME",
    "arguments": {"change": "mute"},
    "parameters": [{"name": "stream", "type": "STREAM", "required": false}],
-   "responses": {"dispatched": "Silenciando.", "confirmed": "Som silenciado."}
+   "responses": {"ask": "Quer que eu silencie o som?", "dispatched": "Silenciando.", "confirmed": "Som silenciado."}
   },
   {
    "id": "volume.unmute",
@@ -620,7 +620,7 @@
    "executor": "VOLUME",
    "arguments": {"change": "unmute"},
    "parameters": [{"name": "stream", "type": "STREAM", "required": false}],
-   "responses": {"dispatched": "Voltando o som.", "confirmed": "Som ativado, volume em {observed}%."}
+   "responses": {"ask": "Quer que eu volte o som?", "dispatched": "Voltando o som.", "confirmed": "Som ativado, volume em {observed}%."}
   },
   {
    "id": "media.play",
@@ -664,7 +664,7 @@
    ],
    "executor": "MEDIA",
    "arguments": {"command": "PLAY"},
-   "responses": {"dispatched": "Mandei tocar.", "confirmed": "Tocando."}
+   "responses": {"ask": "Quer que eu toque a música?", "dispatched": "Mandei tocar.", "confirmed": "Tocando."}
   },
   {
    "id": "media.pause",
@@ -693,7 +693,7 @@
    ],
    "executor": "MEDIA",
    "arguments": {"command": "PAUSE"},
-   "responses": {"dispatched": "Pausando.", "confirmed": "Pausado."}
+   "responses": {"ask": "Quer que eu pause a música?", "dispatched": "Pausando.", "confirmed": "Pausado."}
   },
   {
    "id": "media.next",
@@ -731,7 +731,7 @@
    ],
    "executor": "MEDIA",
    "arguments": {"command": "NEXT"},
-   "responses": {"dispatched": "Indo para a próxima.", "confirmed": "Próxima música."}
+   "responses": {"ask": "Quer a próxima música?", "dispatched": "Indo para a próxima.", "confirmed": "Próxima música."}
   },
   {
    "id": "media.previous",
@@ -782,7 +782,7 @@
    ],
    "executor": "MEDIA",
    "arguments": {"command": "PREVIOUS"},
-   "responses": {"dispatched": "Voltando para a anterior.", "confirmed": "Música anterior."}
+   "responses": {"ask": "Quer a música anterior?", "dispatched": "Voltando para a anterior.", "confirmed": "Música anterior."}
   },
   {
    "id": "timer.set",
@@ -821,7 +821,7 @@
    "executor": "TIMER",
    "parameters": [{"name": "duration", "type": "DURATION", "min": 1, "max": 86400}],
    "permissions": ["com.android.alarm.permission.SET_ALARM"],
-   "responses": {"dispatched": "Pedi ao relógio um temporizador de {duration}.", "confirmed": "Temporizador de {duration} iniciado."}
+   "responses": {"ask": "Quer um temporizador de {duration}?", "dispatched": "Pedi ao relógio um temporizador de {duration}.", "confirmed": "Temporizador de {duration} iniciado."}
   },
   {
    "id": "alarm.set",
@@ -858,7 +858,7 @@
    "executor": "ALARM",
    "parameters": [{"name": "time", "type": "CLOCK"}],
    "permissions": ["com.android.alarm.permission.SET_ALARM"],
-   "responses": {"dispatched": "Pedi ao relógio um alarme para {time}.", "confirmed": "Alarme para {time} criado."}
+   "responses": {"ask": "Quer um alarme para {time}?", "dispatched": "Pedi ao relógio um alarme para {time}.", "confirmed": "Alarme para {time} criado."}
   },
   {
    "id": "phone.dial",
@@ -905,7 +905,7 @@
    "executor": "DIAL",
    "parameters": [{"name": "number", "type": "TEXT", "required": false}],
    "dependencies": ["android.hardware.telephony"],
-   "responses": {"dispatched": "Abrindo o discador. Você confirma a ligação."}
+   "responses": {"ask": "Quer que eu abra o discador com o número {number}?", "dispatched": "Abrindo o discador. Você confirma a ligação."}
   },
   {
    "id": "link.youtube_search",
@@ -931,7 +931,7 @@
    "executor": "LINK",
    "arguments": {"target": "youtube_search"},
    "parameters": [{"name": "query", "type": "TEXT"}],
-   "responses": {"dispatched": "Procurando {query} no YouTube."}
+   "responses": {"ask": "Quer que eu procure {query} no YouTube?", "dispatched": "Procurando {query} no YouTube."}
   },
   {
    "id": "link.maps_search",
@@ -993,7 +993,7 @@
    "executor": "LINK",
    "arguments": {"target": "maps_search"},
    "parameters": [{"name": "query", "type": "TEXT"}],
-   "responses": {"dispatched": "Procurando {query} no mapa."}
+   "responses": {"ask": "Quer que eu procure {query} no mapa?", "dispatched": "Procurando {query} no mapa."}
   },
   {
    "id": "link.store_search",
@@ -1026,7 +1026,7 @@
    "executor": "LINK",
    "arguments": {"target": "store_search"},
    "parameters": [{"name": "query", "type": "TEXT"}],
-   "responses": {"dispatched": "Procurando {query} na loja."}
+   "responses": {"ask": "Quer que eu procure {query} na loja?", "dispatched": "Procurando {query} na loja."}
   },
   {
    "id": "message.send",
@@ -1100,10 +1100,11 @@
    "executor": "MESSAGE",
    "parameters": [{"name": "app", "type": "TEXT", "required": false}, {"name": "to", "type": "TEXT", "required": false}, {"name": "body", "type": "TEXT", "required": false}],
    "risk": "SENSITIVE",
-   "responses": {"confirm": "Posso preparar a mensagem? Você confere e envia.", "dispatched": "Abri a mensagem para você conferir e enviar."}
+   "responses": {"ask": "Quer que eu prepare a mensagem?", "confirm": "Posso preparar a mensagem? Você confere e envia.", "dispatched": "Abri a mensagem para você conferir e enviar."}
   },
   {
    "id": "util.time",
+   "responses": {"ask": "Quer saber as horas?"},
    "phrases": [
     "que horas esta marcando",
     "que horas marca",
@@ -1145,6 +1146,7 @@
   },
   {
    "id": "util.date",
+   "responses": {"ask": "Quer saber a data?"},
    "phrases": [
     "<informar> data hoje",
     "<informar> dia hoje",
@@ -1224,6 +1226,7 @@
   },
   {
    "id": "util.calc",
+   "responses": {"ask": "Quer que eu faça a conta {expression}?"},
    "phrases": [
     "<calcular> {expression}",
     "calcula",
@@ -1245,6 +1248,7 @@
   },
   {
    "id": "util.convert",
+   "responses": {"ask": "Quer converter {value} {from} em {to}?"},
    "phrases": [
     "<quantos> {to} <equivaler> {value} {from}",
     "<quantos> {to} {value} {from}",
@@ -1262,6 +1266,7 @@
   },
   {
    "id": "util.days_until",
+   "responses": {"ask": "Quer saber quantos dias faltam para {date}?"},
    "phrases": [
     "<quanto_tempo> <faltar> <ate_data> {date} em dias",
     "<quanto_tempo> <faltar> <ate_data> {date}",
@@ -1287,6 +1292,7 @@
   },
   {
    "id": "util.days_between",
+   "responses": {"ask": "Quer saber quantos dias há de {from} até {to}?"},
    "phrases": [
     "de {from} ate {to} <haver> quantos dias",
     "de {from} a {to} <haver> quantos dias",
@@ -1372,7 +1378,7 @@
    ],
    "executor": "CONTROL",
    "arguments": {"op": "cancel"},
-   "responses": {"dispatched": "Cancelado.", "confirmed": "Cancelado."}
+   "responses": {"ask": "Quer que eu cancele?", "dispatched": "Cancelado.", "confirmed": "Cancelado."}
   },
   {
    "id": "context.repeat",
@@ -1394,7 +1400,7 @@
    ],
    "executor": "CONTROL",
    "arguments": {"op": "repeat"},
-   "responses": {"dispatched": "Repetindo.", "confirmed": "Repetindo."}
+   "responses": {"ask": "Quer que eu repita o último pedido?", "dispatched": "Repetindo.", "confirmed": "Repetindo."}
   },
   {
    "id": "context.more",
@@ -1413,7 +1419,7 @@
    ],
    "executor": "CONTROL",
    "arguments": {"op": "more"},
-   "responses": {"dispatched": "Mais um pouco.", "confirmed": "Mais um pouco."}
+   "responses": {"ask": "Quer mais um pouco?", "dispatched": "Mais um pouco.", "confirmed": "Mais um pouco."}
   },
   {
    "id": "context.less",
@@ -1429,7 +1435,7 @@
    ],
    "executor": "CONTROL",
    "arguments": {"op": "less"},
-   "responses": {"dispatched": "Um pouco menos.", "confirmed": "Um pouco menos."}
+   "responses": {"ask": "Quer um pouco menos?", "dispatched": "Um pouco menos.", "confirmed": "Um pouco menos."}
   },
   {
    "id": "context.other",
@@ -1445,7 +1451,7 @@
    ],
    "executor": "CONTROL",
    "arguments": {"op": "other"},
-   "responses": {"dispatched": "Abrindo o outro.", "confirmed": "Abrindo o outro."}
+   "responses": {"ask": "Quer que eu abra o outro?", "dispatched": "Abrindo o outro.", "confirmed": "Abrindo o outro."}
   },
   {
    "id": "pay.transfer",

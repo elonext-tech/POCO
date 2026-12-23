@@ -35,7 +35,8 @@ Texto entregue a um `Specialist` passa a ser responsabilidade do pilar que o imp
 
 - "WhatsApp aberto" significa que a tela do assistente saiu da frente logo após o pedido. Se a pessoa trocar de tela no mesmo segundo e meio, a frase pode estar errada.
 - Com só o WhatsApp Business instalado, a mensagem usa o Business, mas "abre o WhatsApp" responde que ele não está instalado.
-- Frase em mais de uma oração ("no dia que chover, me acorda às sete") não é compreendida por inteiro: alarme, temporizador, discador e busca perguntam antes. Aplicativo, tela, lanterna, volume e mídia ainda podem agir: "o médico avisou: aumenta o volume" aumenta. Risco de baixo dano, pendente de aceite do proprietário.
+- Frase em mais de uma oração ("no dia que chover, me acorda às sete") não é compreendida por inteiro: alarme, temporizador, discador e busca perguntam antes. Aplicativo, tela, lanterna, volume e mídia ainda podem agir: "o médico avisou: aumenta o volume" aumenta. Correções fora da lista ("abre o zap, ops, o insta") e adiamentos incomuns ("liga a lanterna, faz mais tarde") ainda executam a primeira parte. Frases curtas como "a música continua" e "precisava da câmera" também agem. Risco de baixo dano, pendente de aceite do proprietário.
+- Um pedido de voz com 20 hipóteses hostis de centenas de vírgulas levou cerca de 1,5 s em um computador e não pode ser cancelado no meio. Um reconhecedor real não produz isso; não foi medido em celular.
 - O diagnóstico pedido com o assistente fora da tela mostra telas e aplicativos como indisponíveis, porque naquele momento o Android os bloqueia.
 - Wi-Fi e Bluetooth: o Android não deixa um aplicativo comum ligar ou desligar. O comando abre a tela e responde que falta a pessoa.
 - Cancelar não fecha o que o Android já abriu; a resposta diz isso.
