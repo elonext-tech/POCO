@@ -180,6 +180,90 @@ class FastIntentEngineTest {
         não gostei dessa música, passa => media.next
     """)
 
+    @Test fun `estilos de fala diferentes levam ao mesmo comando`() = check("""
+        meu filho, abre o zap pra vó => app.open app=zap
+        faça o favor de aumentar o som => volume.up
+        o senhor pode me dizer que horas são => util.time
+        queria que você apagasse a lanterna => light.off
+        gostaria que você colocasse o volume em 40 por cento => volume.set percent=40
+        se não for incômodo, poderia abrir o WhatsApp? => app.open app=whatsapp
+        teria a bondade de desligar a lanterna, por favor? => light.off
+        com licença, pode pausar a música? muito obrigado => media.pause
+        bah tchê, liga a lanterna aí => light.on
+        tchê, baixa esse volume guri => volume.down
+        oxente, abre esse zap logo => app.open app=zap
+        eita, aumenta o som visse => volume.up
+        apaga essa luz, macho => light.off
+        mi acorda as seis i meia => alarm.set time=6:30
+        me acorda amanhã cedo às 5 => alarm.set time=5:00
+        almenta o som => volume.up
+        disliga a lanterna => light.off
+        me avisa daqui 15 minutos => timer.set duration=900s
+        volume total => volume.set percent=100
+        me leva no hospital => link.maps_search query=hospital
+        qual o dobro de 35 => util.calc expression=dobro de 35
+        daqui a quantos dias é natal => util.days_until date=natal
+        natal é daqui a quantos dias => util.days_until date=natal
+        hoje é qual dia => util.date
+        manda no zap pra Carla que tô indo => message.send app=zap to=carla body=to indo
+        manda 50 pila pro Zé no pix => pay.transfer
+        aumenta só mais um cadinho => context.more
+        cancela o que eu mandei => control.cancel
+        faz novamente o que eu falei => context.repeat
+        abre o insta e depois o tiktok => AMB app.open,app.open
+        liga a lanterna e o wifi => AMB light.on,panel.wifi
+    """)
+
+    @Test fun `partes do comando em qualquer ordem com conversa em volta`() {
+        check("""
+            acende a lanterna que aqui tá um breu => light.on
+            tô precisando da lanterna, liga aí => light.on
+            desliga o bluetooth do carro => panel.bluetooth
+            baixa o som que tá muito alto => volume.down
+            minha mãe liga a lanterna toda noite => ?
+            a lanterna do vizinho liga sozinha => ?
+            se chover aumenta o volume => ?
+            o João disse aumenta o volume => ?
+            ele falou pra abrir o zap => ?
+            liguei a lanterna ontem => ?
+            a senha da lanterna, liga aí => system.password
+            essa música toca muito => ?
+            o volume sobe muito aqui => ?
+            aumenta o volume às 7 => ?
+            liga a lanterna quando anoitecer => ?
+            liga a lanterna às 8 da noite => ?
+            abre o zap amanhã => ?
+            desliga a música daqui a 10 minutos => ?
+        """)
+        listOf("liga a lanterna do capacete", "liga a luz da sala", "liga a lanterna do carro", "tira a música da playlist", "desliga o som da tv").forEach {
+            val doubtful = engine.interpret(it) as Interpretation.Command
+            assertTrue("$it $doubtful", doubtful.confidence < 0.85f)
+        }
+    }
+
+    @Test fun `parar de fazer é negação`() = check("""
+        para de aumentar o volume => NEG volume.up
+        deixa de abrir o zap => NEG app.open
+        evita ligar a lanterna => NEG light.on
+        sem abrir o zap => NEG app.open
+        para de tocar => media.pause
+        não bota alarme nenhum => NEG alarm.set
+        o telegram dela não abre faz dias => ?
+        inventa um conto sobre um rádio que não ligava => INFERENCE
+        o que é um pix => KNOWLEDGE
+    """)
+
+    @Test fun `aplicativo desconhecido nunca tem certeza alta demais`() {
+        fun confidence(text: String) = (engine.interpret(text) as Interpretation.Command).confidence
+        assertTrue(confidence("abre o xyz") <= 0.85f)
+        assertTrue(confidence("abre o portão da garagem") < 0.85f)
+        check("""
+            abre aquele outro => context.other
+            agora abre a outra então => context.other
+            abre o xyz e o abc => ?
+        """)
+    }
+
     @Test fun `palavras trocadas por outras de mesmo som`() = check("""
         temporizador de sincuenta segundos => timer.set duration=50s
         volume em trinta por sento => volume.set percent=30

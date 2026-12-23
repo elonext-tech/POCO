@@ -130,6 +130,8 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
             problems[values] = read.problem ?: outOfRange(edge, read.value)
             walk(edge.next, read.end, literals, skipped, cost, corrected, loss, values + 1, closed)
         }
+        // "aumenta o volume às 7": hora marcada, não quantidade.
+        if (at > 0 && tokens[at - 1].text == "as" && (edge.spec.type == ParameterType.NUMBER || edge.spec.type == ParameterType.PERCENT)) return
         val read = when (edge.spec.type) {
             ParameterType.TEXT -> {
                 if (at > 0 && tokens[at].text in OPEN_ENDS && edge.command.executor == ExecutorKind.APP) return
@@ -203,7 +205,7 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
         val app = (present["app"] as? Parameter.Text)?.value
         val unknownApp = command.executor == ExecutorKind.APP && app != null && find(app).isEmpty()
         // "abri o zap ontem", "abre o que eu falei": relato ou referência, não nome de aplicativo.
-        if (unknownApp && app.split(' ').any { it in NARRATIVE }) return
+        if (unknownApp && app.split(' ').let { words -> words.size > MAX_UNKNOWN_WORDS || words.any { it in NARRATIVE } }) return
         // Verbo corrigido e aplicativo desconhecido seriam dois palpites seguidos.
         if (unknownApp && corrected > 0) return
         found += Candidate(command, present, problem, literals, skipped, cost, corrected, loss, unknownApp)
@@ -213,12 +215,13 @@ internal class PhraseMatcher(private val registry: CommandRegistry, private val 
         const val BUDGET = 40_000
         const val MAX_VALUES = 4
         const val MAX_APP_WORDS = 7
+        const val MAX_UNKNOWN_WORDS = 4
         const val MAX_KNOWN_WORDS = 4
         const val MAX_TEXT_WORDS = 40
         const val MAX_FUZZY_WORDS = 14
         /** Meios de mensagem que não são aplicativos do dicionário. */
         val CHANNELS = setOf("sms", "torpedo", "email")
-        val NARRATIVE = setOf("ontem", "anteontem", "que", "eu", "ele", "ela", "eles", "porque")
+        val NARRATIVE = setOf("ontem", "anteontem", "que", "eu", "ele", "ela", "eles", "porque", "outro", "outra", "aquele", "aquela", "e", "ou", "mas", "depois", "entao", "nao", "amanha", "daqui", "quando", "se")
         val OPEN_ENDS = setOf("para", "e", "mais")
         val PAST = listOf("ou", "iu", "ava", "avam", "aram", "iram", "eram", "ando", "endo", "indo")
 

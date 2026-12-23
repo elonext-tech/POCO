@@ -75,6 +75,8 @@ public object FuzzyMatcher : Similarity {
                 'h', ' ' -> { i++; continue }
                 else -> c
             }
+            // "omenta", "almenta": au e al antes de consoante viram o na fala rápida.
+            if (sound == 'a' && i + 2 < word.length && (next == 'u' || next == 'l' && word[i + 2] !in "aeiouhl ")) { i += 2; if (out.isEmpty() || out.last() != 'o') out.append('o'); continue }
             i += used
             if (out.isEmpty() || out.last() != sound || sound in '0'..'9') out.append(sound)
         }

@@ -6,7 +6,7 @@ internal object Fillers {
 
     val ALL = ARTICLES + setOf(
         "em", "no", "na", "nos", "nas", "ja", "logo", "agora", "aqui", "la", "so", "bem", "meu", "minha", "meus", "minhas", "seu", "sua", "esse", "essa", "este", "esta", "me",
-        "celular", "telefone", "aparelho", "poco", "rapido", "rapidinho", "pouco", "pouquinho", "bocado", "favor", "tambem", "voce", "eu", "ao", "1", "novo", "depressa", "hoje", "pode", "poderia", "quero", "ainda",
+        "celular", "telefone", "aparelho", "poco", "rapido", "rapidinho", "pouco", "pouquinho", "bocado", "bocadinho", "tiquinho", "tantinho", "tiquin", "tantin", "tico", "cedo", "cadinho", "pouquim", "mesmo", "aquele", "aquela", "vai", "favor", "tambem", "voce", "eu", "ao", "1", "novo", "depressa", "hoje", "pode", "poderia", "quero", "ainda",
     )
 }
 

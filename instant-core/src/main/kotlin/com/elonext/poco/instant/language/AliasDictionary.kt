@@ -42,6 +42,9 @@ public class AliasDictionary(public val apps: List<KnownApp>, private val custom
         personal[key]?.let { return listOf(AppMatch(it, exact = true)) }
         exact[key]?.let { found -> return found.map { AppMatch(it, exact = true) } }
         if (key.isEmpty()) return emptyList()
+        // "zapi zapi": o nome dito duas vezes.
+        val half = name.length / 2
+        if (name.length % 2 == 1 && name[half] == ' ' && name.regionMatches(0, name, half + 1, half)) return find(name.substring(0, half))
         val sound = FuzzyMatcher.phonetic(key)
         val best = HashMap<KnownApp, Float>()
         for (entry in entries) {
