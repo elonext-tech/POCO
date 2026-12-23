@@ -66,6 +66,9 @@ public interface CapabilityRegistry : EngineProvider {
 
     /** Publica todas as mudanças em uma única revisão; leitores nunca veem estado parcial. */
     public fun publish(capabilities: Collection<Capability>): CapabilitySnapshot
+
+    /** Como [publish], mas o que não estiver em [capabilities] deixa de existir. Usado a cada nova detecção. */
+    public fun replaceAll(capabilities: Collection<Capability>): CapabilitySnapshot
     public fun restore(snapshot: CapabilitySnapshot)
 }
 
@@ -74,9 +77,19 @@ public class InMemoryCapabilityRegistry : CapabilityRegistry {
     override val snapshots: StateFlow<CapabilitySnapshot> = state.asStateFlow()
 
     override fun publish(capabilities: Collection<Capability>): CapabilitySnapshot {
-        val changes = capabilities.associateBy { it.id }
-        require(changes.size == capabilities.size) { "Capacidades duplicadas na mesma publicação" }
+        val changes = index(capabilities)
         return state.updateAndGet { CapabilitySnapshot(revision = it.revision + 1, items = it.items + changes) }
+    }
+
+    override fun replaceAll(capabilities: Collection<Capability>): CapabilitySnapshot {
+        val items = index(capabilities)
+        return state.updateAndGet { CapabilitySnapshot(revision = it.revision + 1, items = items) }
+    }
+
+    private fun index(capabilities: Collection<Capability>): Map<String, Capability> {
+        val items = capabilities.associateBy { it.id }
+        require(items.size == capabilities.size) { "Capacidades duplicadas na mesma publicação" }
+        return items
     }
 
     override fun restore(snapshot: CapabilitySnapshot) {

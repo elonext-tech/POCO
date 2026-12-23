@@ -72,8 +72,13 @@ internal class SystemMonitor(private val context: Context) : SystemStateProvider
         else @Suppress("UnspecifiedRegisterReceiverFlag") context.registerReceiver(receiver, filter)
 
         val thermalListener = if (Build.VERSION.SDK_INT >= 29) {
-            PowerManager.OnThermalStatusChangedListener { s -> update { it.copy(thermal = thermal(s)) } }
-                .also { power.addThermalStatusListener(context.mainExecutor, it) }
+            val listener = PowerManager.OnThermalStatusChangedListener { s -> update { it.copy(thermal = thermal(s)) } }
+            try {
+                power.addThermalStatusListener(context.mainExecutor, listener)
+                listener
+            } catch (_: RuntimeException) { // serviço térmico ausente ou recusado: segue sem eventos
+                null
+            }
         } else null
 
         val network = context.getSystemService(ConnectivityManager::class.java)

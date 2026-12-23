@@ -82,7 +82,7 @@ public class PocoCatalog internal constructor(public val document: CatalogDocume
     private val bySiblingModel: Map<String, List<CatalogDevice>> =
         document.devices.flatMap { d -> d.siblings.map { normalize(it.model) to d } }.groupBy({ it.first }, { it.second })
     private val socById = document.socs.associateBy { it.id }
-    private val socByCode = document.socs.flatMap { s -> s.codes.map { it.lowercase() to s } }.toMap()
+    private val socsByCode = document.socs.flatMap { s -> s.codes.map { it.lowercase() to s } }.groupBy({ it.first }, { it.second })
 
     public fun byModelCode(model: String): List<CatalogDevice> = byModel[normalize(model)].orEmpty().distinct()
     public fun byCodename(codename: String): List<CatalogDevice> = byCodename[codename.trim().lowercase()].orEmpty()
@@ -90,10 +90,13 @@ public class PocoCatalog internal constructor(public val document: CatalogDocume
     public fun device(id: String): CatalogDevice? = document.devices.firstOrNull { it.id == id }
     public fun soc(id: String?): CatalogSoc? = id?.let(socById::get)
 
-    /** Procura o código exato e, em seguida, o código base sem sufixo comercial (SM8550-AB, MT6833V/ZA). */
-    public fun socByCode(code: String): CatalogSoc? {
+    /**
+     * Procura o código exato e, em seguida, o código base sem sufixo comercial (SM8550-AB, MT6833V/ZA).
+     * Um código pode nomear mais de um produto (MT6899 é Dimensity 8400 e 8500); todos são devolvidos.
+     */
+    public fun socsByCode(code: String): List<CatalogSoc> {
         val normalized = code.trim().lowercase()
-        return socByCode[normalized] ?: BASE_CODE.find(normalized)?.let { socByCode[it.value] }
+        return socsByCode[normalized] ?: BASE_CODE.find(normalized)?.let { socsByCode[it.value] }.orEmpty()
     }
 
     public companion object {
@@ -149,12 +152,13 @@ public object CatalogParser {
         if (doc.devices.map { it.id }.toSet().size != doc.devices.size) return "aparelhos repetidos"
         for (s in doc.socs) {
             if (s.sources.isEmpty() || !sources.containsAll(s.sources)) return "SoC ${s.id} sem fonte"
-            if (s.codes.isEmpty() || badText(s.name) || badText(s.family)) return "SoC ${s.id} inválido"
+            if (s.codes.isEmpty() || (s.codes + listOfNotNull(s.name, s.family, s.generation, s.isa, s.gpu, s.npu)).any(::badText)) return "SoC ${s.id} inválido"
         }
         for (d in doc.devices) {
             if (d.sources.isEmpty() || !sources.containsAll(d.sources)) return "aparelho ${d.id} sem fonte"
-            if (d.models.isEmpty() || badText(d.name) || badText(d.codename)) return "aparelho ${d.id} inválido"
-            if (d.models.any { badText(it.code) }) return "aparelho ${d.id} com código inválido"
+            if (d.models.isEmpty() || listOfNotNull(d.id, d.name, d.codename, d.launchOs).any(::badText)) return "aparelho ${d.id} inválido"
+            if (d.models.any { badText(it.code) || badText(it.region) || badText(it.brand) }) return "aparelho ${d.id} com modelo inválido"
+            if (d.siblings.any { s -> listOf(s.brand, s.name, s.codename, s.model).any(::badText) }) return "aparelho ${d.id} com irmão inválido"
             if (d.soc != null && (d.soc !in socs || d.socConfidence == null)) return "aparelho ${d.id} aponta SoC inexistente"
             if (d.ramGb != null && d.ramGb.any { it !in 1..64 }) return "aparelho ${d.id} com RAM inválida"
         }

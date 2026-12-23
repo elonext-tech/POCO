@@ -20,13 +20,13 @@ public class DeviceDetector(private val catalog: PocoCatalog) {
 
     public fun detect(build: BuildInfo): DeviceProfile {
         val signals = romSignals(build)
-        val exact = resolveExact(build)
+        val siblings = catalog.bySiblingModel(build.model)
+        val exact = resolveExact(build)?.takeUnless { soldAsSibling(build, it) }
         val sameCodename = catalog.byCodename(build.device)
         val declaresPoco = declaresPoco(build)
         return when {
             exact != null -> fromCatalog(build, exact, MatchKind.EXACT, signals)
-            catalog.bySiblingModel(build.model).isNotEmpty() ->
-                sibling(build, catalog.bySiblingModel(build.model), signals)
+            siblings.isNotEmpty() -> sibling(build, siblings, signals)
             sameCodename.isNotEmpty() && !declaresPoco -> sibling(build, sameCodename, signals)
             sameCodename.size == 1 -> fromCatalog(build, sameCodename.single(), MatchKind.CODENAME_ONLY, signals)
             sameCodename.size > 1 -> fromName(build, sameCodename)
@@ -41,6 +41,15 @@ public class DeviceDetector(private val catalog: PocoCatalog) {
     private fun resolveExact(build: BuildInfo): CatalogDevice? {
         val matches = catalog.byModelCode(build.model)
         return matches.singleOrNull() ?: matches.singleOrNull { it.codename.equals(build.device, ignoreCase = true) }
+    }
+
+    /** Um mesmo código pode ser vendido como POCO e como Redmi ou Xiaomi; nesse caso a marca do sistema decide. */
+    private fun soldAsSibling(build: BuildInfo, device: CatalogDevice): Boolean {
+        val brand = build.brand.trim()
+        val model = PocoCatalog.normalize(build.model)
+        val pocoBrands = device.models.filter { PocoCatalog.normalize(it.code) == model }.map { it.brand }
+        return pocoBrands.none { it.equals(brand, ignoreCase = true) } &&
+            device.siblings.any { PocoCatalog.normalize(it.model) == model && it.brand.equals(brand, ignoreCase = true) }
     }
 
     /** ROMs alternativas costumam gravar o nome comercial em MODEL. */

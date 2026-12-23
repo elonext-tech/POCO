@@ -433,7 +433,7 @@
   },
   "mi-ka-649318": {
    "kind": "OFFICIAL_DOC",
-   "url": "https://www.mi.com/global/support/faq/details/KA-649318/",
+   "url": "https://www.mi.com/ph/support/faq/details/KA-649318/",
    "retrievedAt": "2026-12-23",
    "sha256": null,
    "accessedVia": "WEB_SEARCH_SNIPPET"
@@ -574,13 +574,6 @@
   "mi-poco-pad": {
    "kind": "MANUFACTURER",
    "url": "https://www.mi.com/global/product/poco-pad/specs/",
-   "retrievedAt": "2026-12-23",
-   "sha256": null,
-   "accessedVia": "WEB_SEARCH_SNIPPET"
-  },
-  "mi-poco-pad-m1": {
-   "kind": "MANUFACTURER",
-   "url": "https://www.mi.com/global/product/poco-pad-m1/specs/",
    "retrievedAt": "2026-12-23",
    "sha256": null,
    "accessedVia": "WEB_SEARCH_SNIPPET"
@@ -798,6 +791,13 @@
   "poco-poco-m8-5g": {
    "kind": "MANUFACTURER",
    "url": "https://www.po.co/global/product/poco-m8-5g/specs/",
+   "retrievedAt": "2026-12-23",
+   "sha256": null,
+   "accessedVia": "WEB_SEARCH_SNIPPET"
+  },
+  "poco-poco-pad-m1": {
+   "kind": "MANUFACTURER",
+   "url": "https://www.po.co/global/product/poco-pad-m1/specs/",
    "retrievedAt": "2026-12-23",
    "sha256": null,
    "accessedVia": "WEB_SEARCH_SNIPPET"
@@ -1621,23 +1621,23 @@
    "sha256": null,
    "accessedVia": "DIRECT_DOWNLOAD"
   },
-  "wiki-garnet": {
+  "wiki-garnet_variant4": {
    "kind": "COMMUNITY",
-   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/garnet.yml",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/garnet_variant4.yml",
    "retrievedAt": "2026-12-23",
    "sha256": null,
    "accessedVia": "DIRECT_DOWNLOAD"
   },
-  "wiki-marble": {
+  "wiki-marble_variant1": {
    "kind": "COMMUNITY",
-   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/marble.yml",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/marble_variant1.yml",
    "retrievedAt": "2026-12-23",
    "sha256": null,
    "accessedVia": "DIRECT_DOWNLOAD"
   },
-  "wiki-mondrian": {
+  "wiki-mondrian_variant1": {
    "kind": "COMMUNITY",
-   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/mondrian.yml",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/mondrian_variant1.yml",
    "retrievedAt": "2026-12-23",
    "sha256": null,
    "accessedVia": "DIRECT_DOWNLOAD"
@@ -1649,9 +1649,9 @@
    "sha256": null,
    "accessedVia": "DIRECT_DOWNLOAD"
   },
-  "wiki-vermeer": {
+  "wiki-vermeer_variant1": {
    "kind": "COMMUNITY",
-   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/vermeer.yml",
+   "url": "https://github.com/LineageOS/lineage_wiki/blob/60ac8efe0cf4a922097c4bc901f2bdc2c02bf226/_data/devices/vermeer_variant1.yml",
    "retrievedAt": "2026-12-23",
    "sha256": null,
    "accessedVia": "DIRECT_DOWNLOAD"
@@ -3059,7 +3059,7 @@
      "value": "Adreno 725",
      "confidence": "MEDIUM",
      "sources": [
-      "wiki-marble"
+      "wiki-marble_variant1"
      ],
      "evidence": "GPU Adreno 725"
     },
@@ -3245,7 +3245,7 @@
      "value": "Adreno 710",
      "confidence": "MEDIUM",
      "sources": [
-      "wiki-garnet"
+      "wiki-garnet_variant4"
      ],
      "evidence": "GPU Adreno 710"
     },
@@ -3488,7 +3488,7 @@
      "value": "Adreno 740",
      "confidence": "MEDIUM",
      "sources": [
-      "wiki-vermeer"
+      "wiki-vermeer_variant1"
      ],
      "evidence": "GPU Adreno 740"
     },
@@ -3570,7 +3570,7 @@
      "value": "Adreno 730",
      "confidence": "MEDIUM",
      "sources": [
-      "wiki-mondrian"
+      "wiki-mondrian_variant1"
      ],
      "evidence": "GPU Adreno 730"
     },
@@ -5204,7 +5204,7 @@
     ],
     "confidence": "HIGH",
     "sources": [
-     "mi-poco-pad-m1"
+     "poco-poco-pad-m1"
     ],
     "evidence": "variantes físicas: 8 GB"
    },
@@ -7804,14 +7804,14 @@
     "value": "POCO F5 Pro",
     "confidence": "MEDIUM",
     "sources": [
-     "wiki-mondrian"
+     "wiki-mondrian_variant1"
     ],
     "evidence": "par codename e nome publicado pela fonte"
    },
    "models": [
     {
      "code": "23013PC75G",
-     "source": "wiki-mondrian"
+     "source": "wiki-mondrian_variant1"
     }
    ]
   },

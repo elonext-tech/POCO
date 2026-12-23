@@ -1,0 +1,356 @@
+[
+  {
+    "kind": "ABI_CONFLICT",
+    "subject": "angelicain",
+    "detail": "Uma árvore gerada do recovery de fábrica usa arm; três árvores de recovery usam arm64.",
+    "decision": "ABI fica nula."
+  },
+  {
+    "kind": "ABI_CONFLICT",
+    "subject": "blue",
+    "detail": "Duas árvores usam arm, uma delas gerada do recovery de fábrica; uma usa arm64.",
+    "decision": "ABI fica nula."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "bengal",
+    "detail": "Plataforma usada por Snapdragon 662, Snapdragon 685, Snapdragon 6s 4G Gen 2.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "canoe",
+    "detail": "Plataforma usada por Snapdragon 8 Elite Gen 5, Snapdragon 8 Elite Gen 5 V Series.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "kona",
+    "detail": "Plataforma usada por Snapdragon 865, Snapdragon 870.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "mt6765",
+    "detail": "Plataforma usada por Helio G35, Helio G36.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "mt6768",
+    "detail": "Plataforma usada por Helio G80, Helio G81-Ultra, Helio G85, Helio G91-Ultra.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "mt6789",
+    "detail": "Plataforma usada por Helio G99, Helio G99-Ultra.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "mt6833",
+    "detail": "Plataforma usada por Dimensity 700, Dimensity 810.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "mt6899",
+    "detail": "Plataforma usada por Dimensity 8400-Ultra, Dimensity 8500-Ultra.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "parrot",
+    "detail": "Plataforma usada por Snapdragon 4 Gen 2, Snapdragon 4 Gen 4, Snapdragon 6 Gen 3, Snapdragon 6s Gen 4, Snapdragon 7s Gen 2.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "pineapple",
+    "detail": "Plataforma usada por Snapdragon 8 Gen 3, Snapdragon 8s Gen 3.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "sm6150",
+    "detail": "Plataforma usada por Snapdragon 730G, Snapdragon 732G.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "sun",
+    "detail": "Plataforma usada por Snapdragon 8 Elite, Snapdragon 8s Gen 4.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_PLATFORM",
+    "subject": "taro",
+    "detail": "Plataforma usada por Snapdragon 7+ Gen 2, Snapdragon 8 Gen 1, Snapdragon 8+ Gen 1.",
+    "decision": "Não identifica o chip sozinha; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "MT6765",
+    "detail": "Código usado por Helio G35, Helio G36.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "MT6768",
+    "detail": "Código usado por Helio G80, Helio G81-Ultra, Helio G85, Helio G91-Ultra.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "MT6789",
+    "detail": "Código usado por Helio G99, Helio G99-Ultra.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "MT6833",
+    "detail": "Código usado por Dimensity 700, Dimensity 810.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "MT6899",
+    "detail": "Código usado por Dimensity 8400-Ultra, Dimensity 8500-Ultra.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "MT8781V/NA",
+    "detail": "Código usado por Helio G99, Helio G99-Ultra.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "SM4450",
+    "detail": "Código usado por Snapdragon 4 Gen 2, Snapdragon 4 Gen 4.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "SM6225",
+    "detail": "Código usado por Snapdragon 685, Snapdragon 6s 4G Gen 2.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "SM6375",
+    "detail": "Código usado por Snapdragon 695, Snapdragon 6s Gen 3.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "SM7150",
+    "detail": "Código usado por Snapdragon 730G, Snapdragon 732G.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "SM8250",
+    "detail": "Código usado por Snapdragon 865, Snapdragon 870.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "AMBIGUOUS_SOC_CODE",
+    "subject": "SM8850",
+    "detail": "Código usado por Snapdragon 8 Elite Gen 5, Snapdragon 8 Elite Gen 5 V Series.",
+    "decision": "Não identifica o chip sozinho; decide o SoC da ficha do aparelho."
+  },
+  {
+    "kind": "DUPLICATE_MODEL_BRAND",
+    "subject": "2207117BPG",
+    "detail": "POCO M5s (rosemary) aparece no Google Play com as marcas POCO e Xiaomi.",
+    "decision": "Um único registro, com a marca POCO."
+  },
+  {
+    "kind": "IDENTITY_CONFLICT",
+    "subject": "angelicain, camellian",
+    "detail": "MobileModels usa codenames diferentes para POCO C3 e POCO M3 Pro 5G.",
+    "decision": "Vale o Google Play."
+  },
+  {
+    "kind": "IDENTITY_CONFLICT",
+    "subject": "snow, frost, mist, moon",
+    "detail": "Buscas por codename também acham árvores de aparelhos de outra plataforma.",
+    "decision": "Só entram árvores cuja plataforma coincide com o SoC da ficha."
+  },
+  {
+    "kind": "IDENTITY_CONFLICT",
+    "subject": "stone",
+    "detail": "Google Play associa stone ao POCO M5 (Helio G99); no GitHub, xiaomi_stone é outro aparelho, com SM6375.",
+    "decision": "Vale o Google Play. Nenhum fato técnico veio dessas árvores, e a ABI fica nula."
+  },
+  {
+    "kind": "LAUNCH_CONFLICT",
+    "subject": "angelicain (POCO C31)",
+    "detail": "GSMArena: Android 10; Beebom: Android 11.",
+    "decision": "launchApi e launchOs ficam nulos."
+  },
+  {
+    "kind": "LAUNCH_CONFLICT",
+    "subject": "creek",
+    "detail": "GSMArena: Android 15; árvores comunitárias declaram API 33.",
+    "decision": "Mantida API 35, confiança MEDIUM."
+  },
+  {
+    "kind": "LAUNCH_CONFLICT",
+    "subject": "lake",
+    "detail": "GSMArena: Android 14; árvores divididas entre API 32 e 34.",
+    "decision": "Mantida API 34, confiança MEDIUM."
+  },
+  {
+    "kind": "LAUNCH_CONFLICT",
+    "subject": "munch",
+    "detail": "Notebookcheck: Android 12; árvores divididas entre API 30 e 31.",
+    "decision": "Mantida API 31, confiança MEDIUM."
+  },
+  {
+    "kind": "LAUNCH_CONFLICT",
+    "subject": "rosemary",
+    "detail": "Página oficial: Android 12; árvores comunitárias declaram API 30, herdada do Redmi Note 10S.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "blue",
+    "detail": "Página oficial: 3/4 GB; GSMArena: 3/4/6 GB; Gizmochina: 4/6 GB.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "brussels",
+    "detail": "91mobiles: 8 GB; outra listagem cita até 12 GB.",
+    "decision": "Mantido 8 GB, confiança MEDIUM."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "dizi",
+    "detail": "Página oficial: 8 GB; FAQ oficial cita 6/8 GB.",
+    "decision": "Vale a página de especificações."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "earth",
+    "detail": "GSMArena: 4/6 GB; wiki do LineageOS: 3/4/6 GB.",
+    "decision": "Mantido 4/6 GB, confiança MEDIUM."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "flute",
+    "detail": "Página oficial: 8 GB; FAQ oficial cita 6/8/12 GB.",
+    "decision": "Vale a página de especificações."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "frost",
+    "detail": "Página oficial: 3/4 GB; GSMArena cita também 2 GB.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "gale, gust",
+    "detail": "FAQ oficial: 6/8 GB; wiki do LineageOS: 4/6/8 GB.",
+    "decision": "Vale a oficial. Não consta fonte oficial específica da Índia."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "kunzite",
+    "detail": "Página oficial: 8 GB; FAQ oficial cita 6/8/16 GB.",
+    "decision": "Vale a página de especificações."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "lmi",
+    "detail": "Página oficial: 6/8 GB; wiki do LineageOS: 6/8/12 GB.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "moonstone",
+    "detail": "Página oficial: 6/8 GB; FAQ oficial cita 4/6/8 GB.",
+    "decision": "Vale a página de especificações."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "munch",
+    "detail": "Página oficial: 6/8 GB; GSMArena e wiki do LineageOS citam 12 GB.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "redwood, redwoodin",
+    "detail": "FAQs oficiais discordam entre idiomas: 4/6/8 GB em inglês, 6/8/12 GB em alemão, francês, italiano e espanhol.",
+    "decision": "RAM fica nula."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "rosemary",
+    "detail": "Página oficial: 4/6 GB; wiki do LineageOS: 4/6/8 GB.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "shiva",
+    "detail": "Fonte principal: 6 GB; outra listagem cita 4 GB.",
+    "decision": "Mantido 6 GB, confiança MEDIUM."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "surya",
+    "detail": "Página oficial: 6 GB; wiki do LineageOS: 6/8 GB.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "RAM_CONFLICT",
+    "subject": "water",
+    "detail": "FAQ oficial: 2/3/4 GB; GSMArena: 4/6 GB.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "SHARED_MODEL_CODE",
+    "subject": "23049PCD8I",
+    "detail": "O mesmo código aparece como POCO F5 (marble, marca POCO); POCO F5 (marblein, marca Redmi).",
+    "decision": "Todos os registros são mantidos; marca e codename desempatam."
+  },
+  {
+    "kind": "SHARED_MODEL_CODE",
+    "subject": "2511FPC34I",
+    "detail": "O mesmo código aparece como POCO X8 Pro (klee, marca POCO); REDMI Turbo 5 (klee, marca Redmi).",
+    "decision": "Todos os registros são mantidos; marca e codename desempatam."
+  },
+  {
+    "kind": "SOC_CONFLICT",
+    "subject": "frost",
+    "detail": "Página oficial: Mali-G52; GSMArena: Mali-G57.",
+    "decision": "Vale a oficial."
+  },
+  {
+    "kind": "SOC_CONFLICT",
+    "subject": "klee",
+    "detail": "O POCO X8 Pro usa Dimensity 8500-Ultra, não 8400-Ultra; o código MT6899 serve aos dois.",
+    "decision": "Vale a página oficial do aparelho."
+  },
+  {
+    "kind": "SOC_CONFLICT",
+    "subject": "serenity, arctic",
+    "detail": "Páginas usam o nome T7250; uma FAQ regional informa UMS9230E.",
+    "decision": "Os dois códigos apontam para o mesmo SoC."
+  },
+  {
+    "kind": "SOC_CONFLICT",
+    "subject": "somalia",
+    "detail": "91mobiles: UNISOC T8300; um título da GSMArena cita Dimensity 6300.",
+    "decision": "Mantido T8300, confiança MEDIUM."
+  },
+  {
+    "kind": "SOC_CONFLICT",
+    "subject": "warm",
+    "detail": "Fontes citam Adreno 611 e Adreno 613 para o Snapdragon 4s Gen 2.",
+    "decision": "GPU fica nula."
+  }
+]

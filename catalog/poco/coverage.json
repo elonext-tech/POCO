@@ -1,0 +1,222 @@
+{
+  "catalogVersion": "2026.12.23.1",
+  "googlePlay": {
+    "pocoRows": 104,
+    "pocoRowsCovered": 104,
+    "pocoRowsMissing": [],
+    "siblingRows": 140,
+    "pocoCodenames": 79
+  },
+  "devices": {
+    "total": 87,
+    "fromGooglePlay": 82,
+    "supplementary": [
+      "darwin",
+      "frost",
+      "mondrian",
+      "moonstone",
+      "ruan"
+    ],
+    "byFamily": {
+      "C": 19,
+      "F": 18,
+      "M": 26,
+      "PAD": 4,
+      "X": 20
+    },
+    "physicallyHomologated": 0
+  },
+  "models": {
+    "total": 109,
+    "byRegion": {
+      "EUROPE": 2,
+      "GLOBAL": 51,
+      "INDIA": 45,
+      "LATAM": 2,
+      "UNKNOWN": 9
+    }
+  },
+  "fields": {
+    "abis": {
+      "filled": 72,
+      "null": 15,
+      "official": 0,
+      "community": 72,
+      "missing": [
+        "angelicain-c3",
+        "angelicain-c31",
+        "aresin",
+        "bhima",
+        "blue",
+        "camellian",
+        "darwin",
+        "guitar",
+        "leedsa",
+        "marblein",
+        "redwoodin",
+        "somalia",
+        "songyuan",
+        "stone",
+        "thunder"
+      ]
+    },
+    "launchApi": {
+      "filled": 86,
+      "null": 1,
+      "official": 53,
+      "community": 33,
+      "missing": [
+        "angelicain-c31"
+      ]
+    },
+    "launchOs": {
+      "filled": 84,
+      "null": 3,
+      "official": 58,
+      "community": 26,
+      "missing": [
+        "angelicain-c31",
+        "blue",
+        "karna"
+      ]
+    },
+    "ramGb": {
+      "filled": 85,
+      "null": 2,
+      "official": 64,
+      "community": 21,
+      "missing": [
+        "redwood",
+        "redwoodin"
+      ]
+    },
+    "soc": {
+      "filled": 87,
+      "null": 0,
+      "official": 68,
+      "community": 19,
+      "missing": []
+    }
+  },
+  "socs": {
+    "total": 58,
+    "byConfidence": {
+      "HIGH": 29,
+      "MEDIUM": 29
+    },
+    "withoutGpu": [
+      "dimensity-6300",
+      "snapdragon-4-gen-5",
+      "snapdragon-4s-gen-2",
+      "snapdragon-6-gen-3",
+      "snapdragon-6-gen-5",
+      "snapdragon-685",
+      "snapdragon-6s-gen-3",
+      "snapdragon-6s-gen-4",
+      "snapdragon-7-gen-4",
+      "snapdragon-8-elite-gen-5-v",
+      "snapdragon-8-gen-1",
+      "snapdragon-8-gen-3",
+      "unisoc-t8300"
+    ],
+    "withoutIsa": [
+      "dimensity-1200",
+      "dimensity-6300",
+      "dimensity-700",
+      "dimensity-7025-ultra",
+      "dimensity-7300-ultra",
+      "dimensity-810",
+      "dimensity-8100",
+      "helio-a22",
+      "helio-g35",
+      "helio-g80",
+      "helio-g85",
+      "helio-g91-ultra",
+      "helio-g95",
+      "helio-g96",
+      "helio-g99",
+      "helio-g99-ultra",
+      "jlq-jr510",
+      "snapdragon-4-gen-2",
+      "snapdragon-4-gen-4",
+      "snapdragon-4-gen-5",
+      "snapdragon-4s-gen-2",
+      "snapdragon-6-gen-3",
+      "snapdragon-6-gen-5",
+      "snapdragon-662",
+      "snapdragon-685",
+      "snapdragon-695",
+      "snapdragon-6s-4g-gen-2",
+      "snapdragon-6s-gen-3",
+      "snapdragon-6s-gen-4",
+      "snapdragon-7-gen-4",
+      "snapdragon-7-plus-gen-2",
+      "snapdragon-720g",
+      "snapdragon-730g",
+      "snapdragon-732g",
+      "snapdragon-778g",
+      "snapdragon-7s-gen-2",
+      "snapdragon-7s-gen-4",
+      "snapdragon-8-elite",
+      "snapdragon-8-elite-gen-5",
+      "snapdragon-8-elite-gen-5-v",
+      "snapdragon-8-gen-1",
+      "snapdragon-8-gen-2",
+      "snapdragon-8-gen-3",
+      "snapdragon-8-plus-gen-1",
+      "snapdragon-845",
+      "snapdragon-860",
+      "snapdragon-865",
+      "snapdragon-870",
+      "snapdragon-8s-gen-3",
+      "snapdragon-8s-gen-4",
+      "unisoc-t7250",
+      "unisoc-t8300"
+    ]
+  },
+  "sources": {
+    "COMMUNITY": 109,
+    "GOOGLE_PLAY": 1,
+    "MANUFACTURER": 57,
+    "OFFICIAL_DOC": 69
+  },
+  "gaps": [
+    {
+      "subject": "POCO X3 GT (chopin)",
+      "detail": "Fora da lista do Google Play; sem código de modelo confirmado."
+    },
+    {
+      "subject": "POCO M4 Pro 5G Índia (evergo)",
+      "detail": "Fora da lista do Google Play."
+    },
+    {
+      "subject": "POCO M6 5G (air)",
+      "detail": "Fora da lista do Google Play."
+    },
+    {
+      "subject": "POCO X6 Neo (gold)",
+      "detail": "Fora da lista do Google Play."
+    },
+    {
+      "subject": "POCO M8s 5G (spring)",
+      "detail": "Fora da lista do Google Play."
+    },
+    {
+      "subject": "POCO C75 Índia (pond)",
+      "detail": "Fora da lista do Google Play."
+    },
+    {
+      "subject": "POCO Pad X1 (uke)",
+      "detail": "Fora da lista do Google Play."
+    },
+    {
+      "subject": "Códigos alternativos: M1805E10A (F1), M2004J11G (F2 Pro), M2003J6CI (M2 Pro), M1912G7BI (X2)",
+      "detail": "Só constam do MobileModels, cuja licença é CC BY-NC-SA 4.0; usado apenas para conferência."
+    },
+    {
+      "subject": "220333QPI (POCO C40)",
+      "detail": "Só consta do MobileModels; sem segunda fonte."
+    }
+  ],
+  "catalogBytes": 98428
+}

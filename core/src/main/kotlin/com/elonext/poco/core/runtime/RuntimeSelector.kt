@@ -83,10 +83,12 @@ public object RuntimeSelector {
             reason == null
         }
         val preference = context.policy.backendPreference
+        fun rank(b: Backend) = preference.indexOf(b).takeIf { it >= 0 } ?: Int.MAX_VALUE
         // Medições só ordenam quando existem para todos os candidatos; dado parcial não vira vantagem.
         val measured = candidates.size > 1 && candidates.all { it in context.measuredMedianNs }
-        val order = if (measured) candidates.sortedWith(compareBy({ context.measuredMedianNs.getValue(it) }, { preference.indexOf(it) }))
-        else candidates.sortedBy { preference.indexOf(it) }
+        val speed = compareBy<Backend>({ if (measured) context.measuredMedianNs.getValue(it) else 0 }, ::rank)
+        // Processamento fora do aparelho é sempre a última opção, mesmo que seja mais rápido.
+        val order = candidates.sortedWith(compareBy<Backend> { it == Backend.EXTERNAL }.then(speed))
         val reason = when {
             order.isEmpty() -> "Nenhum backend compatível"
             measured -> "Menor mediana medida neste aparelho"

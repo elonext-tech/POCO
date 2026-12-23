@@ -16,18 +16,21 @@ public class SocDetector(private val catalog: PocoCatalog) {
     public fun detect(build: BuildInfo, device: CatalogDevice?): SocProfile {
         val declared = catalog.soc(device?.soc)
         val observed = observedCodes(build)
-        val matched = observed.firstNotNullOfOrNull { (code, source, confidence) ->
-            catalog.socByCode(code)?.let { Match(it, code, source, confidence) }
+        // SOC_MODEL é específico: quando existe, a plataforma genérica (ex.: "taro") não pode substituí-lo.
+        val sources = observed.filter { it.second == SOC_MODEL }.ifEmpty { observed }
+        val matched = sources.firstNotNullOfOrNull { (code, source, confidence) ->
+            catalog.socsByCode(code).takeIf { it.isNotEmpty() }?.let { Match(it, code, source, confidence) }
         }
+        val note = "catálogo indica ${declared?.name}, sistema informa ${(matched?.code ?: build.socModel)}"
         return when {
             matched != null -> {
-                val conflict = declared != null && declared.id != matched.soc.id
-                val note = "catálogo indica ${declared?.name}, sistema informa ${matched.code}"
-                profile(matched.soc, Fact.detected(matched.code, matched.source, matched.confidence), minOf(matched.confidence, matched.soc.confidence))
-                    .copy(contradiction = note.takeIf { conflict })
+                // Código compartilhado por vários produtos: só a ficha do aparelho pode desempatar.
+                val soc = matched.socs.firstOrNull { it.id == declared?.id } ?: matched.socs.singleOrNull()
+                val result = if (soc == null) sharedCode(matched)
+                else profile(soc, Fact.detected(matched.code, matched.source, matched.confidence), minOf(matched.confidence, soc.confidence))
+                result.copy(contradiction = note.takeIf { declared != null && soc?.id != declared.id })
             }
-            // O sistema informou um SoC específico fora do catálogo: ele prevalece sobre a ficha do aparelho.
-            build.socModel.usable() != null -> unknownSoc(build, observed)
+            build.socModel.usable() != null -> unknownSoc(build, observed).copy(contradiction = note.takeIf { declared != null })
             declared != null -> {
                 val confidence = minOf(device?.socConfidence ?: Confidence.LOW, declared.confidence)
                 profile(declared, Fact.reported(declared.codes.first(), "catálogo ${catalog.version}", confidence), confidence)
@@ -36,10 +39,10 @@ public class SocDetector(private val catalog: PocoCatalog) {
         }
     }
 
-    private class Match(val soc: CatalogSoc, val code: String, val source: String, val confidence: Confidence)
+    private class Match(val socs: List<CatalogSoc>, val code: String, val source: String, val confidence: Confidence)
 
     private fun observedCodes(b: BuildInfo): List<Triple<String, String, Confidence>> = listOf(
-        Triple(b.socModel, "Build.SOC_MODEL", Confidence.HIGH),
+        Triple(b.socModel, SOC_MODEL, Confidence.HIGH),
         Triple(b.properties[PublicProperty.MEDIATEK_PLATFORM], PublicProperty.MEDIATEK_PLATFORM, Confidence.HIGH),
         Triple(b.properties[PublicProperty.BOARD_PLATFORM], PublicProperty.BOARD_PLATFORM, Confidence.MEDIUM),
         Triple(b.hardware, "Build.HARDWARE", Confidence.LOW),
@@ -62,9 +65,20 @@ public class SocDetector(private val catalog: PocoCatalog) {
         )
     }
 
+    /** Vários produtos usam o código: informa só o que todos têm em comum. */
+    private fun sharedCode(m: Match): SocProfile {
+        val why = "código ${m.code} usado por ${m.socs.joinToString { it.name }}"
+        fun <T> common(pick: (CatalogSoc) -> T?): Fact<T> =
+            m.socs.map(pick).distinct().singleOrNull()?.let { Fact.reported(it, "catálogo ${catalog.version}", Confidence.MEDIUM) } ?: Fact.unknown(why)
+        return SocProfile(
+            vendor = common { it.vendor }, family = common { it.family }, name = Fact.unknown(why),
+            code = Fact.detected(m.code, m.source, m.confidence), generation = common { it.generation }, isa = common { it.isa },
+        )
+    }
+
     /** Perfil conservador: repete o código lido e nada mais. A marca não implica capacidade alguma. */
     private fun unknownSoc(b: BuildInfo, observed: List<Triple<String, String, Confidence>>): SocProfile {
-        val code = observed.firstOrNull { CHIP_CODE.matches(it.first) } ?: observed.firstOrNull { it.second == "Build.SOC_MODEL" }
+        val code = observed.firstOrNull { CHIP_CODE.matches(it.first) } ?: observed.firstOrNull { it.second == SOC_MODEL }
         val vendor = when {
             b.socManufacturer.usable()?.let { Regex("qualcomm|^qti", RegexOption.IGNORE_CASE).containsMatchIn(it) } == true -> SocVendor.QUALCOMM
             b.socManufacturer.usable()?.contains("mediatek", ignoreCase = true) == true -> SocVendor.MEDIATEK
@@ -84,6 +98,7 @@ public class SocDetector(private val catalog: PocoCatalog) {
     private fun String?.usable() = this?.trim()?.takeUnless { it.isEmpty() || it.equals("unknown", ignoreCase = true) }
 
     private companion object {
+        const val SOC_MODEL = "Build.SOC_MODEL"
         val CHIP_CODE = Regex("^(sm|sdm|qcs|mt|cq)\\d{3,4}.*", RegexOption.IGNORE_CASE)
     }
 }

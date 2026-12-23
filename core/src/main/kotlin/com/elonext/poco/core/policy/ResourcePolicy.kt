@@ -75,7 +75,7 @@ public object ResourcePolicyEngine {
         val availableMb = (state.availableMemoryBytes ?: hw.memory.availableBytes.value)?.div(MB)
         val cores = hw.cpu.coresOnline.value ?: hw.cpu.coresConfigured.value
         if (physicalMb == null || availableMb == null || cores == null) {
-            return ResourcePolicy.CONSERVATIVE
+            return conservative(state)
         }
         val limits = table.getValue(decision.profile)
         val thresholdMb = (hw.memory.lowThresholdBytes.value ?: 0) / MB
@@ -84,8 +84,6 @@ public object ResourcePolicyEngine {
         val budget = minOf(physicalMb * limits.memoryPercent / 100, headroom, limits.memoryCapMb.toLong()).coerceAtLeast(16).toInt()
         val concurrency = minOf(limits.concurrency, (cores - 1).coerceAtLeast(1))
         val active = activeConditions(state)
-        val suspend = setOf(PolicyCondition.THERMAL_CRITICAL, PolicyCondition.MEMORY_CRITICAL)
-        val degrade = setOf(PolicyCondition.THERMAL_SEVERE, PolicyCondition.MEMORY_LOW, PolicyCondition.POWER_SAVE, PolicyCondition.BATTERY_LOW)
         return ResourcePolicy(
             profile = decision.profile,
             memoryBudgetMb = budget,
@@ -93,7 +91,7 @@ public object ResourcePolicyEngine {
             maxHeavyOperations = if (active.any { it in suspend || it in degrade }) 0 else minOf(limits.heavy, concurrency),
             operationTimeoutMs = limits.timeoutMs,
             backendPreference = preference(decision.profile, active),
-            allowedPriorities = priorities(active, suspend, degrade),
+            allowedPriorities = priorities(active),
             suspendWhen = suspend,
             degradeWhen = degrade,
             restrictions = active.map { "Condição ativa: $it" },
@@ -119,13 +117,25 @@ public object ResourcePolicyEngine {
         else -> listOf(Backend.NPU_QUALCOMM, Backend.NPU_MEDIATEK, Backend.CPU_OPTIMIZED, Backend.GPU, Backend.CPU_BASIC)
     }
 
-    private fun priorities(active: Set<PolicyCondition>, suspend: Set<PolicyCondition>, degrade: Set<PolicyCondition>): Set<WorkPriority> = when {
+    /** Sem dados de hardware os limites são mínimos, mas o estado do sistema continua valendo. */
+    private fun conservative(state: SystemState): ResourcePolicy {
+        val active = activeConditions(state)
+        val base = ResourcePolicy.CONSERVATIVE
+        return base.copy(
+            allowedPriorities = base.allowedPriorities intersect priorities(active),
+            restrictions = base.restrictions + active.map { "Condição ativa: $it" },
+        )
+    }
+
+    private fun priorities(active: Set<PolicyCondition>): Set<WorkPriority> = when {
         active.any { it in suspend } -> setOf(WorkPriority.CRITICAL)
         active.any { it in degrade } -> setOf(WorkPriority.CRITICAL, WorkPriority.USER_VISIBLE)
         PolicyCondition.APP_IN_BACKGROUND in active -> setOf(WorkPriority.CRITICAL, WorkPriority.USER_VISIBLE, WorkPriority.BACKGROUND)
         else -> WorkPriority.entries.toSet()
     }
 
+    private val suspend = setOf(PolicyCondition.THERMAL_CRITICAL, PolicyCondition.MEMORY_CRITICAL)
+    private val degrade = setOf(PolicyCondition.THERMAL_SEVERE, PolicyCondition.MEMORY_LOW, PolicyCondition.POWER_SAVE, PolicyCondition.BATTERY_LOW)
     private const val MB = 1024L * 1024
 }
 

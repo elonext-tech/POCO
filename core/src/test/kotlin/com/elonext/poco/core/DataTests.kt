@@ -253,13 +253,12 @@ class RealCatalogTest {
         }
     }
 
+    /** Há código real compartilhado (2511FPC34I: POCO X8 Pro e REDMI Turbo 5); nele a marca tem de desempatar. */
     @Test fun `todo irmao cadastrado nao e POCO e nao recebe nome POCO`() = with(RealCatalog) {
         assumeTrue(present)
         val siblings = devices.flatMap { it["siblings"]?.jsonArray.orEmpty() }.map { it.jsonObject }
         assertTrue("catálogo sem irmãos", siblings.isNotEmpty())
-        val poco = devices.flatMap { d -> d.getValue("models").jsonArray.map { it.jsonObject.text("code").uppercase() } }.toSet()
         for (s in siblings) {
-            assertFalse("${s.text("model")} é POCO e irmão ao mesmo tempo", s.text("model").uppercase() in poco)
             val p = detect(s.text("brand"), s.text("model"), s.text("codename"))
             assertEquals(s.text("model"), MatchKind.SIBLING_OF_POCO, p.match); assertNull(p.commercialName.value); assertFalse(p.isPoco)
         }

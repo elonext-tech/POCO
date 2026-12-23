@@ -114,7 +114,14 @@ internal class AndroidStorageProvider(private val context: Context) : StoragePro
         )
     }
 
-    private fun <T> attempt(block: () -> T): T? = try { block() } catch (_: IOException) { null }
+    /** O serviço de armazenamento pode falhar por E/S, política ou volume ausente; o dado fica desconhecido. */
+    private fun <T> attempt(block: () -> T): T? = try {
+        block()
+    } catch (_: IOException) {
+        null
+    } catch (_: RuntimeException) {
+        null
+    }
 
     /** Grava, relê e apaga um arquivo próprio de 4 bytes no cache privado. */
     private fun canWrite(): Boolean {

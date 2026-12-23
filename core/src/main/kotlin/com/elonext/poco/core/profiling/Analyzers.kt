@@ -51,10 +51,12 @@ public object CpuAnalyzer {
             pageSize = Fact.ofNullable(reading.pageSize?.takeIf { it > 0 }, "sysconf"),
             clusters = clusters(reading.maxFrequenciesKhz),
             features = features,
-            activeKernel = kernels?.active ?: BASIC_KERNEL,
+            activeKernel = kernels?.active?.takeUnless { active -> kernels.mismatched.any { slug(it.name) == slug(active) } } ?: BASIC_KERNEL,
             contradictions = contradictions,
         )
     }
+
+    private fun slug(name: String) = name.lowercase().filter(Char::isLetterOrDigit)
 
     private fun clusters(frequencies: List<Long>?): Fact<List<CpuCluster>> {
         if (frequencies.isNullOrEmpty()) return Fact.blocked("sysfs", "topologia não exposta ao aplicativo")
@@ -105,10 +107,12 @@ public object MemoryAnalyzer {
 
     public fun analyze(r: MemoryReading): MemoryProfile {
         val total = r.totalBytes?.takeIf { it > 0 }
+        val advertised = r.advertisedBytes?.takeIf { it > 0 }?.let(::commercial)
+        val estimated = total?.let(::estimateNominal)
         val nominal: Fact<Int> = when {
-            r.advertisedBytes != null && r.advertisedBytes > 0 ->
-                Fact.detected(((r.advertisedBytes + GIB / 2) / GIB).toInt().coerceAtLeast(1), "MemoryInfo.advertisedMem")
-            total != null -> estimateNominal(total)
+            // O Android pode arredondar para potência de dois quando o fabricante não informa; a RAM visível confere.
+            advertised != null && (estimated == null || estimated == advertised) -> Fact.detected(advertised, "MemoryInfo.advertisedMem")
+            total != null -> estimated
                 ?.let { Fact.detected(it, "estimativa por MemoryInfo.totalMem", Confidence.LOW, "kernel reserva parte da RAM") }
                 ?: Fact.unknown()
             else -> Fact.unknown()
@@ -127,6 +131,10 @@ public object MemoryAnalyzer {
             tier = tier(total, r.lowRamDevice),
         )
     }
+
+    /** Capacidade comercial mais próxima, em GB decimais ou GiB (fabricantes usam os dois). */
+    private fun commercial(bytes: Long): Int =
+        COMMERCIAL_GB.minBy { gb -> minOf(kotlin.math.abs(bytes - gb * GIB), kotlin.math.abs(bytes - gb * 1_000_000_000L)) }
 
     /** Menor capacidade comercial que comporta a memória visível; o kernel nunca mostra mais do que existe. */
     internal fun estimateNominal(total: Long): Int? = COMMERCIAL_GB.firstOrNull { it * GIB >= total }

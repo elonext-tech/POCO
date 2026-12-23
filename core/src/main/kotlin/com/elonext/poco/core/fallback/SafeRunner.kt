@@ -10,6 +10,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 
@@ -59,7 +60,8 @@ public class CircuitBreaker(
 
     @Synchronized
     public fun failure() {
-        if (state == State.DISABLED) return
+        // Falhas de chamadas que já estavam em curso quando o circuito abriu pertencem à mesma ocorrência.
+        if (state == State.DISABLED || state == State.OPEN) return
         val wasProbe = probing
         probing = false
         failures++
@@ -111,7 +113,15 @@ public class SafeRunner(
     private suspend fun <T> attempt(code: ErrorCode, timeoutMs: Long, block: () -> T): Outcome<T> {
         // Escopo próprio: um bloco preso não segura o escopo do chamador.
         val scope = CoroutineScope(SupervisorJob() + dispatcher)
-        val job = scope.async { capture(code, block) }
+        val job = scope.async {
+            try {
+                capture(code, block)
+            } catch (e: CancellationException) {
+                // Lançada pelo próprio provider: é falha dele. O cancelamento do chamador se propaga pelo await.
+                ensureActive()
+                Outcome.Failed(EngineError.of(code, e))
+            }
+        }
         try {
             return withTimeoutOrNull(timeoutMs) { job.await() }
                 ?: Outcome.Failed(EngineError(ErrorCode.TIMEOUT, "${code.component.id} acima de $timeoutMs ms"))
@@ -130,7 +140,7 @@ public class SafeRunner(
             Outcome.Failed(EngineError.of(ErrorCode.MEMORY_EXHAUSTED, e))
         } catch (e: LinkageError) { // inclui UnsatisfiedLinkError e NoSuchMethodError
             Outcome.Failed(EngineError.of(if (e is UnsatisfiedLinkError) ErrorCode.NATIVE_LIBRARY_UNAVAILABLE else ErrorCode.ANDROID_API_MISSING, e))
-        } catch (e: Exception) {
+        } catch (e: Throwable) { // inclui StackOverflowError de um provider
             Outcome.Failed(EngineError.of(if (e is SecurityException) ErrorCode.PERMISSION_DENIED else code, e))
         }
     }

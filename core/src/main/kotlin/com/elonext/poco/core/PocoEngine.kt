@@ -1,5 +1,6 @@
 package com.elonext.poco.core
 
+import com.elonext.poco.core.adapters.GenericAndroidFallback
 import com.elonext.poco.core.adapters.OemAdapters
 import com.elonext.poco.core.capabilities.Capability
 import com.elonext.poco.core.capabilities.CapabilityCategory
@@ -126,7 +127,10 @@ public class PocoEngine(
     private val executor = RuntimeExecutor(providers.runtimes, runner, clock)
     private val _snapshot = MutableStateFlow<EngineSnapshot?>(null)
     private val _policy = MutableStateFlow(ResourcePolicy.CONSERVATIVE)
+    /** Protege a publicação: um evento do sistema nunca sobrescreve um diagnóstico que acabou de sair. */
+    private val publishLock = Any()
     private var preference = UserPreference()
+    private var pendingState: SystemState? = null
 
     @Volatile private var activeCatalog: PocoCatalog = PocoCatalog.EMPTY
 
@@ -139,19 +143,23 @@ public class PocoEngine(
     public suspend fun initialize(forceRefresh: Boolean = false): EngineSnapshot = withContext(dispatcher) {
         mutex.withLock {
             val log = StepLog()
-            val catalogResult = if (activeCatalog === PocoCatalog.EMPTY) {
-                log.step("catalog", ErrorCode.CATALOG_CORRUPTED, stepTimeoutMs, "sem catálogo", { Outcome.Ok(PocoCatalog.EMPTY) }) { CatalogParser.load(providers.catalog) }
-            } else Outcome.Ok(activeCatalog)
-            catalogResult.errorOrNull()?.let { log.degrade("catalog", it, "sem catálogo") }
-            activeCatalog = catalogResult.valueOrNull() ?: PocoCatalog.EMPTY
+            synchronized(publishLock) { pendingState = null }
+            loadEmbeddedCatalog(log)
             val build = log.step("build", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "campos vazios", { BuildInfo() }) { providers.device.read() }
             val key = EngineSnapshot.cacheKey(build, activeCatalog.version)
             val cached = if (forceRefresh || log.degradations.isNotEmpty()) null else loadCached(key, log)
             val result = if (cached != null) refreshVolatile(cached, build, log) else detect(build, key, log)
-            publish(result)
+            // Um detector que falhou agora pode funcionar na próxima abertura: perfil incompleto não é salvo.
             if (cached == null) save(result)
-            result
+            publish(result)
         }
+    }
+
+    private suspend fun loadEmbeddedCatalog(log: StepLog) {
+        if (activeCatalog !== PocoCatalog.EMPTY) return
+        val result = log.step("catalog", ErrorCode.CATALOG_CORRUPTED, stepTimeoutMs, "sem catálogo", { Outcome.Ok(PocoCatalog.EMPTY) }) { CatalogParser.load(providers.catalog) }
+        result.errorOrNull()?.let { log.degrade("catalog", it, "sem catálogo") }
+        activeCatalog = result.valueOrNull() ?: PocoCatalog.EMPTY
     }
 
     /** Diagnóstico autorizado. Requer consentimento explícito porque aciona drivers. */
@@ -160,6 +168,7 @@ public class PocoEngine(
         val base = initialize(forceRefresh = true)
         return withContext(dispatcher) {
             mutex.withLock {
+                synchronized(publishLock) { pendingState = null }
                 val log = StepLog(base.degradations, base.timingsMs)
                 val build = log.step("build", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "campos vazios", { BuildInfo() }) { providers.device.read() }
                 val kernels = log.optional("cpu-kernels", ErrorCode.CPU_KERNEL_MISMATCH, diagnosticTimeoutMs, "rotina básica") { providers.cpu.verifyKernels() }
@@ -178,38 +187,46 @@ public class PocoEngine(
                 )
                 val runtime = verifyRuntimes(log)
                 val result = assemble(base.copy(hardware = hw, diagnosed = true), build, runtime, log)
-                publish(result)
                 save(result)
-                Outcome.Ok(result)
+                Outcome.Ok(publish(result))
             }
         }
     }
 
     /** Reavalia configuração e política para um novo estado do sistema, sem repetir a detecção. */
     public fun onSystemState(state: SystemState) {
-        val current = _snapshot.value ?: return
-        val decision = configurator.evaluate(current.hardware, state, preference)
-        val policy = ResourcePolicyEngine.derive(decision, current.hardware, state)
-        governor.update(policy)
-        _policy.value = policy
-        _snapshot.value = current.copy(state = state, configuration = decision, policy = policy)
+        synchronized(publishLock) {
+            pendingState = state
+            _snapshot.value?.let { emit(reconfigure(it, state)) }
+        }
     }
 
     public fun setPreference(value: UserPreference) {
-        preference = value
-        _snapshot.value?.let { onSystemState(it.state) }
+        synchronized(publishLock) {
+            preference = value
+            _snapshot.value?.let { emit(reconfigure(it, it.state)) }
+        }
+    }
+
+    private fun reconfigure(base: EngineSnapshot, state: SystemState): EngineSnapshot {
+        val decision = configurator.evaluate(base.hardware, state, preference)
+        return base.copy(state = state, configuration = decision, policy = ResourcePolicyEngine.derive(decision, base.hardware, state))
     }
 
     public fun validate(): ValidationReport? = _snapshot.value?.let { ValidationEngine.validate(it, activeCatalog) }
 
     /** Troca o catálogo somente após verificação completa; o perfil salvo é invalidado pela nova versão. */
     public suspend fun installCatalog(update: SignedCatalogUpdate, verifier: CatalogUpdateVerifier): Outcome<EngineSnapshot> {
-        when (val r = verifier.verify(update, activeCatalog)) {
-            is Outcome.Ok -> mutex.withLock { activeCatalog = r.value }
-            is Outcome.Degraded -> mutex.withLock { activeCatalog = r.value }
-            is Outcome.Failed -> return r
+        val rejected = withContext(dispatcher) {
+            mutex.withLock {
+                // A versão embutida precisa estar carregada para que uma mais antiga seja recusada.
+                loadEmbeddedCatalog(StepLog())
+                val result = verifier.verify(update, activeCatalog)
+                result.valueOrNull()?.let { activeCatalog = it }
+                result as? Outcome.Failed
+            }
         }
-        return Outcome.Ok(initialize())
+        return rejected ?: Outcome.Ok(initialize())
     }
 
     override fun select(operation: Operation): Selection = executor.select(operation, context())
@@ -259,7 +276,7 @@ public class PocoEngine(
             catalogVersion = activeCatalog.version, createdAtMs = clock.wallMs(), cacheKey = key,
             device = device, hardware = hw,
             android = AndroidAnalyzer.analyze(build, cpuReading.arch == CpuArch.ARM64 || cpuReading.arch == CpuArch.X86_64),
-            oem = providers.oem.select(build).profile(build, BackgroundState()),
+            oem = GenericAndroidFallback().profile(build, BackgroundState()),
             permissions = PermissionMatrix(build.sdkInt, emptyMap()), state = SystemState(),
             configuration = com.elonext.poco.core.policy.AdaptiveDecision.failSafe(EngineError(ErrorCode.CONFIGURATION_INVALID, "não calculada")),
             policy = ResourcePolicy.CONSERVATIVE, capabilities = CapabilitySnapshot(),
@@ -279,22 +296,32 @@ public class PocoEngine(
         }
         val runtime = cached.capabilities.byCategory(CapabilityCategory.RUNTIME)
         // Degradações persistentes (ex.: driver com falha) continuam visíveis.
-        cached.degradations.forEach { log.degrade(it.component, it.error, it.fallback) }
+        cached.degradations.filter { it.component !in VOLATILE_STEPS }.forEach { log.degrade(it.component, it.error, it.fallback) }
         assemble(cached.copy(hardware = hw, origin = SnapshotOrigin.CACHE, createdAtMs = clock.wallMs()), build, runtime, log)
     }
 
     private suspend fun assemble(base: EngineSnapshot, build: BuildInfo, runtime: List<Capability>, log: StepLog): EngineSnapshot {
         val background = log.step("background", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "estado desconhecido", { BackgroundState() }) { providers.background.read() }
-        val oem = providers.oem.select(build).profile(build, background)
+        val oem = log.step("oem", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "Android genérico", { GenericAndroidFallback().profile(build, background) }) {
+            providers.oem.select(build).profile(build, background)
+        }
         val permissions = log.step("permissions", ErrorCode.PERMISSION_DENIED, stepTimeoutMs, "nenhuma permissão", { PermissionMatrix(build.sdkInt, emptyMap()) }) { PermissionMatrix.build(build.sdkInt, providers.permissions) }
         val state = log.step("system-state", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "estado desconhecido", { SystemState() }) { providers.systemState.current() }
-        val decision = configurator.evaluate(base.hardware, state, preference)
-        val policy = ResourcePolicyEngine.derive(decision, base.hardware, state)
-        val caps = CapabilityMapper.map(base.device, base.hardware, base.android, oem, permissions, clock.wallMs()) + runtime
-        return base.copy(
-            oem = oem, permissions = permissions, state = state, configuration = decision, policy = policy,
-            capabilities = registry.publish(caps), degradations = log.degradations, timingsMs = log.timings,
+        val caps = unique(CapabilityMapper.map(base.device, base.hardware, base.android, oem, permissions, clock.wallMs()) + runtime, log)
+        val configured = synchronized(publishLock) { reconfigure(base, state) }
+        return configured.copy(
+            oem = oem, permissions = permissions, capabilities = registry.replaceAll(caps),
+            degradations = log.degradations, timingsMs = log.timings,
         )
+    }
+
+    /** Dois itens com o mesmo identificador: fica o de menor confiança, e a repetição é registrada. */
+    private fun unique(capabilities: List<Capability>, log: StepLog): List<Capability> {
+        val groups = capabilities.groupBy { it.id }
+        groups.filterValues { it.size > 1 }.keys.takeIf { it.isNotEmpty() }?.let {
+            log.degrade("capabilities", EngineError(ErrorCode.DATA_INCOMPLETE, "identificadores repetidos: ${it.joinToString()}"), "menor confiança")
+        }
+        return groups.values.map { same -> same.minBy { it.confidence } }
     }
 
     /** Comprova a operação de diagnóstico em cada backend, comparando com a rotina de referência. */
@@ -316,10 +343,16 @@ public class PocoEngine(
         }
     }
 
-    private fun publish(s: EngineSnapshot) {
+    /** Publica o resultado; um estado do sistema recebido durante a detecção é mais novo e prevalece. */
+    private fun publish(s: EngineSnapshot): EngineSnapshot = synchronized(publishLock) {
+        emit(pendingState?.let { reconfigure(s, it) } ?: s)
+    }
+
+    private fun emit(s: EngineSnapshot): EngineSnapshot {
         governor.update(s.policy)
         _policy.value = s.policy
         _snapshot.value = s
+        return s
     }
 
     private suspend fun loadCached(key: String, log: StepLog): EngineSnapshot? {
@@ -331,6 +364,7 @@ public class PocoEngine(
     }
 
     private suspend fun save(s: EngineSnapshot) {
+        if (s.degradations.any { it.component in DETECTION_STEPS }) return
         // Sem cache o engine continua correto; apenas detecta de novo na próxima abertura.
         runner.run(ErrorCode.CACHE_INVALID, stepTimeoutMs) { providers.store.save(SnapshotCodec.encode(s)) }
     }
@@ -361,6 +395,11 @@ public class PocoEngine(
     }
 
     private companion object {
+        /** Etapas cujo resultado fica no perfil salvo; falha em qualquer uma impede salvar. */
+        val DETECTION_STEPS = setOf("catalog", "build", "cpu", "gpu", "memory", "storage", "display", "peripherals", "abi")
+
+        /** Etapas relidas a cada abertura; a falha antiga não acompanha o perfil salvo. */
+        val VOLATILE_STEPS = setOf("memory", "storage", "background", "oem", "permissions", "system-state", "cache-read")
         val UNKNOWN_CPU = CpuReading(CpuArch.UNKNOWN, nativeAvailable = false)
         val UNKNOWN_GPU = GpuReading(GraphicsApi("OpenGL ES", GraphicsStage.UNKNOWN), GraphicsApi("Vulkan", GraphicsStage.UNKNOWN))
         val UNKNOWN_STORAGE = StorageReading(null, null, null, null, null, null, null, scopedStorage = true)

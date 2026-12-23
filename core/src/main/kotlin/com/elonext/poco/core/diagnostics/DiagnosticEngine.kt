@@ -64,7 +64,8 @@ public object Redactor {
         Regex("\\b\\d{14,16}\\b") to "[imei]",
         Regex("\\b(?:\\d{1,3}\\.){3}\\d{1,3}\\b") to "[ip]",
         Regex("(/storage/emulated/\\d+|/sdcard|/data/(?:user(?:_de)?/\\d+|data)|content://|file://)\\S*") to "[caminho]",
-        Regex("\\+?\\d{2}[ -]?\\(?\\d{2}\\)?[ -]?9?\\d{4}[ -]\\d{4}\\b") to "[telefone]",
+        Regex("\\+\\d[\\d ()-]{8,18}\\d\\b") to "[telefone]",
+        Regex("(?<!\\w)(?:\\d{2}[ -]?)?\\(?\\d{2}\\)?[ -]?9?\\d{4}[ -]\\d{4}\\b") to "[telefone]",
     )
 
     public fun clean(text: String): String = rules.fold(text) { acc, (pattern, mask) -> pattern.replace(acc, mask) }
@@ -130,14 +131,16 @@ public object DiagnosticEngine {
 
     private fun summary(s: EngineSnapshot): Map<String, String> {
         fun v(x: Any?) = x?.toString() ?: "desconhecido"
+        val system = "Sistema" to "Android ${v(s.android.release.value)} API ${s.android.apiLevel}, ${s.oem.kind} ${v(s.oem.version.value)}"
+        // A versão da MIUI (14.0.5.0) tem o formato de um endereço IP e não passa pela máscara.
         return linkedMapOf(
             "Aparelho" to "${v(s.device.commercialName.value)} (${s.device.match}, ${s.device.homologation})",
             "SoC" to "${v(s.hardware.soc.name.value)} [${v(s.hardware.soc.code.value)}]",
             "GPU" to "${v(s.hardware.gpu.renderer.value)} (GLES ${s.hardware.gpu.openGlEs.stage}, Vulkan ${s.hardware.gpu.vulkan.stage})",
             "NPU" to "${s.hardware.neural.status} (anunciada: ${v(s.hardware.neural.announced.value)})",
             "RAM física" to v(s.hardware.memory.physicalBytes.value?.let { "${it / (1024 * 1024)} MB" }),
-            "Sistema" to "Android ${v(s.android.release.value)} API ${s.android.apiLevel}, ${s.oem.kind} ${v(s.oem.version.value)}",
+            system,
             "Perfil" to "${s.configuration.profile} (limitado por ${s.configuration.limitedBy.joinToString { it.input.name }})",
-        ).mapValues { Redactor.clean(it.value) }
+        ).mapValues { if (it.key == system.first) it.value else Redactor.clean(it.value) }
     }
 }
