@@ -4,11 +4,13 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 
 | Suíte | Ambiente | Aprovados | Falhas | Pulados | Commit | Evidência |
 |---|---|---|---|---|---|---|
-| neural-android-unit | computador | 21 | 0 | 0 | `e9d9195` | `reports/neural/tests/android-unit.txt` |
+| neural-android-unit | computador | 23 | 0 | 0 | `3cd743f` | `reports/neural/tests/android-unit.txt` |
 | neural-core-unit | computador | 137 | 0 | 0 | `e9d9195` | `reports/neural/tests/core-unit.txt` |
-| neural-lint | computador | 1 | 0 | 0 | `e9d9195` | `reports/neural/tests/lint.txt` |
+| neural-lint | computador | 1 | 0 | 0 | `3cd743f` | `reports/neural/tests/lint.txt` |
 | neural-native-arm | ARM emulado (QEMU) | 19 | 0 | 0 | `a66079d` | `reports/neural/native-arm.json` |
 | neural-supply-chain | computador | 1 | 0 | 0 | `e9d9195` | `reports/neural/vulnerabilities.json` |
+
+`neural-native-arm` conta só as 19 verificações em ARM; o arquivo traz mais 4, feitas no próprio computador (x86_64).
 
 ## Por classe
 
@@ -16,7 +18,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 
 | Classe | Aprovados | Falhas | Pulados |
 |---|---|---|---|
-| AuditCompiledBackendTest | 2 | 0 | 0 |
+| AuditCompiledBackendTest | 4 | 0 | 0 |
 | FileCalibrationStoreTest | 3 | 0 | 0 |
 | NeuralAndroidTest | 16 | 0 | 0 |
 

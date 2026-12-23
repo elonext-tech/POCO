@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 60, 2026-12-23T10:33:20Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 67, 2026-12-23T10:41:51Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `e9d9195 Evidências de testes em computador do pilar 02` |
-| Última atividade | 2026-12-23T10:33:20Z |
+| Commit na geração | `3cd743f Refaz as evidências do módulo Android no código auditado` |
+| Última atividade | 2026-12-23T10:41:51Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -133,39 +133,23 @@ Nenhuma.
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 70.5% (67/95 obrigatórios)
-- Homologação: 0.0% (0/95 obrigatórios)
+- Implementação: 72.6% (69/95 obrigatórios)
+- Homologação: 72.6% (69/95 obrigatórios)
 - Tarefas em andamento: T-0001 poco-master: Contratos, orquestração, sessões, roteamento e integração do Neural Engine; T-0002 mobile-engineer: Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado; T-0003 ai-solution-architect: Modelos, formato, referência em CPU, tensores, quantização e precisão
-- Bloqueios abertos: nenhum
+- Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01
 
 Pendências por componente:
 
-- NE-001: TESTED 1, 2, 3, 4
-- NE-002: TESTED 1, 2, 3
-- NE-003: NOT_STARTED 1; TESTED 2, 3
-- NE-004: TESTED 1, 2; NOT_STARTED 3
-- NE-005: NOT_STARTED 1, 2, 3, 4, 5
-- NE-006: TESTED 1, 3; NOT_STARTED 2, 4
-- NE-007: TESTED 1, 3; NOT_STARTED 2, 4
-- NE-008: TESTED 1; NOT_STARTED 2, 3
-- NE-009: NOT_STARTED 1, 2, 3, 4
-- NE-010: TESTED 1, 2, 3
-- NE-011: TESTED 1, 2, 3, 4
-- NE-012: TESTED 1, 2, 3
-- NE-013: TESTED 1, 2, 3
-- NE-014: TESTED 1, 2, 3
-- NE-015: TESTED 1, 2, 3
-- NE-016: TESTED 1, 2, 3; NOT_STARTED 4
-- NE-017: TESTED 1, 2, 3
-- NE-018: TESTED 1, 2, 3
-- NE-019: TESTED 1, 2, 3
-- NE-020: TESTED 1, 2, 3
-- NE-021: TESTED 1, 2, 3
-- NE-022: TESTED 1, 2, 3; NOT_STARTED 4
-- NE-023: TESTED 1, 2, 3
-- NE-024: TESTED 1, 2, 3, 4
-- NE-025: TESTED 1, 2, 3
-- PG: NOT_STARTED NG-001, NG-003, NG-004, NG-005, NG-006, NG-007, NG-008, NG-009, NG-010; TESTED NG-002
+- NE-003: NOT_STARTED 1
+- NE-004: BLOCKED 3
+- NE-005: NOT_STARTED 1, 2, 3, 4; BLOCKED 5
+- NE-006: NOT_STARTED 2; BLOCKED 4
+- NE-007: NOT_STARTED 2; BLOCKED 4
+- NE-008: NOT_STARTED 2; BLOCKED 3
+- NE-009: NOT_STARTED 1, 3; BLOCKED 4
+- NE-016: BLOCKED 4
+- NE-022: BLOCKED 4
+- PG: NOT_STARTED NG-001, NG-003, NG-004, NG-005, NG-007, NG-008; BLOCKED NG-009, NG-010
 
 ## Testes (última execução registrada)
 
@@ -190,8 +174,8 @@ Pendências por componente:
 - sample-api37: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - sample-api36-atd: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 - neural-core-unit: 137 ok, 0 falhas, 0 pulados (2026-12-23T10:33:16Z)
-- neural-android-unit: 21 ok, 0 falhas, 0 pulados (2026-12-23T10:33:16Z)
-- neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
+- neural-android-unit: 23 ok, 0 falhas, 0 pulados (2026-12-23T10:41:40Z)
+- neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:41:40Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:33:18Z)
 

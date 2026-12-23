@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 60,
- "eventHash": "49567dc9895e87b8d43d4e07d43276940f05380254c8c935a76823c40f7f78b8",
- "updatedAt": "2026-12-23T10:33:20Z",
+ "seq": 67,
+ "eventHash": "44870f81feb43030318ae5ebdd6f89853b29d5b53859b82968bc059b7c0500f4",
+ "updatedAt": "2026-12-23T10:41:51Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -3822,7 +3822,7 @@
    "id": "NE-001.1",
    "component": "NE-001",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
    ],
@@ -3830,21 +3830,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-001.2": {
    "id": "NE-001.2",
    "component": "NE-001",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Errors.kt"
@@ -3854,21 +3867,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-001.3": {
    "id": "NE-001.3",
    "component": "NE-001",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
@@ -3878,21 +3904,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-001.4": {
    "id": "NE-001.4",
    "component": "NE-001",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
@@ -3902,21 +3941,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-002.1": {
    "id": "NE-002.1",
    "component": "NE-002",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt"
    ],
@@ -3924,21 +3976,34 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-002.2": {
    "id": "NE-002.2",
    "component": "NE-002",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
@@ -3947,21 +4012,34 @@
     "neural-core-unit::BudgetTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-002.3": {
    "id": "NE-002.3",
    "component": "NE-002",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/hardware/NeuralHardware.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
@@ -3972,21 +4050,40 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-003.3": {
    "id": "NE-003.3",
    "component": "NE-003",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -3996,21 +4093,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-006.1": {
    "id": "NE-006.1",
    "component": "NE-006",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
@@ -4021,21 +4131,36 @@
     "neural-core-unit::RouterTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
-   "limitations": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Confirmado como regra do engine, com motores simulados; execução em GPU depende de aparelho físico"
+   ],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-006.3": {
    "id": "NE-006.3",
    "component": "NE-006",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
    ],
@@ -4044,21 +4169,36 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
-   "limitations": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Confirmado como regra do engine, com motores simulados; execução em GPU depende de aparelho físico"
+   ],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-010.1": {
    "id": "NE-010.1",
    "component": "NE-010",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
    ],
@@ -4066,21 +4206,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-010.2": {
    "id": "NE-010.2",
    "component": "NE-010",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
    ],
@@ -4088,21 +4241,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-010.3": {
    "id": "NE-010.3",
    "component": "NE-010",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
@@ -4112,21 +4278,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-012.1": {
    "id": "NE-012.1",
    "component": "NE-012",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -4135,21 +4314,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-012.2": {
    "id": "NE-012.2",
    "component": "NE-012",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
    ],
@@ -4157,21 +4349,34 @@
     "neural-core-unit::SecureModelStoreTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-012.3": {
    "id": "NE-012.3",
    "component": "NE-012",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
@@ -4181,21 +4386,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-014.3": {
    "id": "NE-014.3",
    "component": "NE-014",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
    ],
@@ -4204,21 +4422,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-015.1": {
    "id": "NE-015.1",
    "component": "NE-015",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -4229,21 +4460,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-015.2": {
    "id": "NE-015.2",
    "component": "NE-015",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
    ],
@@ -4251,21 +4495,34 @@
     "neural-core-unit::RouterTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-015.3": {
    "id": "NE-015.3",
    "component": "NE-015",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
@@ -4275,21 +4532,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-016.1": {
    "id": "NE-016.1",
    "component": "NE-016",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt"
    ],
@@ -4298,21 +4568,40 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-016.2": {
    "id": "NE-016.2",
    "component": "NE-016",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
@@ -4322,21 +4611,36 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
-   "limitations": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "Confirmado como regra do engine, com motores simulados; execução em GPU depende de aparelho físico"
+   ],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-016.3": {
    "id": "NE-016.3",
    "component": "NE-016",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/contracts/Backends.kt",
     "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
@@ -4345,21 +4649,34 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-017.1": {
    "id": "NE-017.1",
    "component": "NE-017",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
@@ -4370,21 +4687,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-017.2": {
    "id": "NE-017.2",
    "component": "NE-017",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelLoader.kt"
@@ -4394,21 +4724,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-017.3": {
    "id": "NE-017.3",
    "component": "NE-017",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt"
    ],
@@ -4417,21 +4760,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-018.1": {
    "id": "NE-018.1",
    "component": "NE-018",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -4441,21 +4797,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-018.2": {
    "id": "NE-018.2",
    "component": "NE-018",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
    ],
@@ -4463,21 +4832,34 @@
     "neural-core-unit::SchedulerTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-018.3": {
    "id": "NE-018.3",
    "component": "NE-018",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
    ],
@@ -4485,21 +4867,34 @@
     "neural-core-unit::SchedulerTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-019.1": {
    "id": "NE-019.1",
    "component": "NE-019",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -4510,21 +4905,34 @@
     "neural-core-unit::AuditStoreTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-019.2": {
    "id": "NE-019.2",
    "component": "NE-019",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/session/SessionManager.kt",
@@ -4535,21 +4943,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-019.3": {
    "id": "NE-019.3",
    "component": "NE-019",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/scheduling/InferenceScheduler.kt"
    ],
@@ -4558,21 +4979,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-020.1": {
    "id": "NE-020.1",
    "component": "NE-020",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
    ],
@@ -4581,21 +5015,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-020.2": {
    "id": "NE-020.2",
    "component": "NE-020",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt"
@@ -4604,21 +5051,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-020.3": {
    "id": "NE-020.3",
    "component": "NE-020",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
    ],
@@ -4626,21 +5086,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-021.3": {
    "id": "NE-021.3",
    "component": "NE-021",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -4650,21 +5123,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-022.1": {
    "id": "NE-022.1",
    "component": "NE-022",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
    ],
@@ -4672,21 +5158,34 @@
     "neural-core-unit::NeuralBenchmarkTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-022.2": {
    "id": "NE-022.2",
    "component": "NE-022",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
    ],
@@ -4695,21 +5194,34 @@
     "neural-core-unit::HostReport"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-022.3": {
    "id": "NE-022.3",
    "component": "NE-022",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt"
    ],
@@ -4717,21 +5229,34 @@
     "neural-core-unit::NeuralBenchmarkTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-023.1": {
    "id": "NE-023.1",
    "component": "NE-023",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -4741,21 +5266,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-023.2": {
    "id": "NE-023.2",
    "component": "NE-023",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
    ],
@@ -4763,21 +5301,34 @@
     "neural-core-unit::BudgetTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-023.3": {
    "id": "NE-023.3",
    "component": "NE-023",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/budget/NeuralBudget.kt"
    ],
@@ -4785,21 +5336,34 @@
     "neural-core-unit::BudgetTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-024.1": {
    "id": "NE-024.1",
    "component": "NE-024",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
@@ -4808,21 +5372,34 @@
     "neural-core-unit::SecureModelStoreTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-024.2": {
    "id": "NE-024.2",
    "component": "NE-024",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
@@ -4831,21 +5408,34 @@
     "neural-core-unit::SecureModelStoreTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-024.3": {
    "id": "NE-024.3",
    "component": "NE-024",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/ModelRepository.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
@@ -4855,21 +5445,34 @@
     "neural-core-unit::AuditStoreTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-024.4": {
    "id": "NE-024.4",
    "component": "NE-024",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt"
    ],
@@ -4878,21 +5481,34 @@
     "neural-core-unit::AuditStoreTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-025.1": {
    "id": "NE-025.1",
    "component": "NE-025",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -4901,21 +5517,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-025.2": {
    "id": "NE-025.2",
    "component": "NE-025",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
@@ -4925,21 +5554,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-025.3": {
    "id": "NE-025.3",
    "component": "NE-025",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/diagnostics/NeuralDiagnostics.kt"
    ],
@@ -4947,21 +5589,34 @@
     "neural-core-unit::NeuralEngineTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NG-002": {
    "id": "NG-002",
    "component": "PG",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "tools/security/supply_chain.py"
    ],
@@ -4969,21 +5624,34 @@
     "neural-supply-chain"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/vulnerabilities.json",
+     "kind": "static",
+     "sha256": "5161c0865b8c6107f221598706284e995ea5b5f69d2957716bc790f52d985e40",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 58,
-   "updatedAt": "2026-12-23T10:33:18Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-004.1": {
    "id": "NE-004.1",
    "component": "NE-004",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural/src/main/kotlin/com/elonext/poco/neural/android/NativeDotKernel.kt"
    ],
@@ -4991,21 +5659,34 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "mobile-engineer"
    ],
-   "verifiedBy": null,
-   "seq": 59,
-   "updatedAt": "2026-12-23T10:33:19Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-004.2": {
    "id": "NE-004.2",
    "component": "NE-004",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural/src/main/kotlin/com/elonext/poco/neural/android/NativeDotKernel.kt"
    ],
@@ -5013,21 +5694,36 @@
     "neural-native-arm"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
-   "limitations": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/native-arm.json",
+     "kind": "unit",
+     "sha256": "daa8b903ffb0053f3460326862f60fed058cef875f5a347017c23564c528cca1",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "ARM emulado em QEMU; a ponte NativeDotKernel não rodou em ARM"
+   ],
    "implementedBy": [
     "mobile-engineer"
    ],
-   "verifiedBy": null,
-   "seq": 59,
-   "updatedAt": "2026-12-23T10:33:19Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-007.1": {
    "id": "NE-007.1",
    "component": "NE-007",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
     "neural/build.gradle.kts"
@@ -5036,21 +5732,34 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "mobile-engineer"
    ],
-   "verifiedBy": null,
-   "seq": 59,
-   "updatedAt": "2026-12-23T10:33:19Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-007.3": {
    "id": "NE-007.3",
    "component": "NE-007",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
     "neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt"
@@ -5059,21 +5768,34 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "mobile-engineer"
    ],
-   "verifiedBy": null,
-   "seq": 59,
-   "updatedAt": "2026-12-23T10:33:19Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-008.1": {
    "id": "NE-008.1",
    "component": "NE-008",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt",
     "neural/build.gradle.kts"
@@ -5082,21 +5804,34 @@
     "neural-android-unit::NeuralAndroidTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "af5e4a72599c83cb248a8b7df6534172f9589c338afce05273b4218a5f032e6f",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "mobile-engineer"
    ],
-   "verifiedBy": null,
-   "seq": 59,
-   "updatedAt": "2026-12-23T10:33:19Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-003.2": {
    "id": "NE-003.2",
    "component": "NE-003",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt"
@@ -5106,21 +5841,34 @@
     "neural-core-unit::AuditNumericTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-011.1": {
    "id": "NE-011.1",
    "component": "NE-011",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt"
    ],
@@ -5129,21 +5877,34 @@
     "neural-core-unit::TensorSpecTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-011.2": {
    "id": "NE-011.2",
    "component": "NE-011",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorConversions.kt"
    ],
@@ -5151,21 +5912,34 @@
     "neural-core-unit::TensorTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-011.3": {
    "id": "NE-011.3",
    "component": "NE-011",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -5176,21 +5950,34 @@
     "neural-core-unit::AuditConcurrencyTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-011.4": {
    "id": "NE-011.4",
    "component": "NE-011",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/tensor/TensorManager.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt"
@@ -5201,21 +5988,34 @@
     "neural-core-unit::AuditFuzzTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-013.1": {
    "id": "NE-013.1",
    "component": "NE-013",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ModelValidator.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/model/TfliteParser.kt"
@@ -5224,21 +6024,34 @@
     "neural-core-unit::ModelFilesTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-013.2": {
    "id": "NE-013.2",
    "component": "NE-013",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/model/TfliteParser.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/model/ModelValidator.kt"
@@ -5248,21 +6061,34 @@
     "neural-core-unit::AuditFuzzTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-013.3": {
    "id": "NE-013.3",
    "component": "NE-013",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/backend/BackendRegistry.kt",
     "neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt"
@@ -5272,21 +6098,34 @@
     "neural-core-unit::RouterTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-014.1": {
    "id": "NE-014.1",
    "component": "NE-014",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "models/catalog.json",
     "tools/models/build_models.py",
@@ -5298,21 +6137,34 @@
     "neural-core-unit::HostReport"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-014.2": {
    "id": "NE-014.2",
    "component": "NE-014",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "models/catalog.json",
     "tools/models/build_models.py",
@@ -5323,21 +6175,34 @@
     "neural-core-unit::HostReport"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-021.1": {
    "id": "NE-021.1",
    "component": "NE-021",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "models/catalog.json",
     "tools/models/build_models.py",
@@ -5348,21 +6213,34 @@
     "neural-core-unit::ModelFilesTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
-   "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
   },
   "NE-021.2": {
    "id": "NE-021.2",
    "component": "NE-021",
    "pillar": "02",
-   "state": "TESTED",
+   "state": "VERIFIED",
    "implementation": [
     "neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt"
    ],
@@ -5370,15 +6248,266 @@
     "neural-core-unit::TensorTest"
    ],
    "result": null,
-   "commit": "e9d9195",
-   "evidence": [],
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
    "limitations": [],
    "implementedBy": [
     "ai-solution-architect"
    ],
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
+  },
+  "NE-009.2": {
+   "id": "NE-009.2",
+   "component": "NE-009",
+   "pillar": "02",
+   "state": "VERIFIED",
+   "implementation": [
+    "neural/build.gradle.kts",
+    "neural/src/main/kotlin/com/elonext/poco/neural/android/NeuralEngineFactory.kt"
+   ],
+   "tests": [
+    "neural-lint"
+   ],
+   "result": null,
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/lint.txt",
+     "kind": "static",
+     "sha256": "cd4dda35e5a4cf4c2c17dadd8bcdfc78cf4dce99d78f979fb6ba35e3d15df7ee",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
+  },
+  "NG-006": {
+   "id": "NG-006",
+   "component": "PG",
+   "pillar": "02",
+   "state": "VERIFIED",
+   "implementation": [
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt",
+    "neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt",
+    "docs/neural/SECURITY.md"
+   ],
+   "tests": [
+    "neural-core-unit::AuditStoreTest",
+    "neural-core-unit::AuditStoreRound2Test",
+    "neural-core-unit::AuditFuzzTest",
+    "neural-core-unit::AuditConcurrencyTest",
+    "neural-core-unit::AuditEngineRound2Test",
+    "neural-core-unit::AuditNumericTest"
+   ],
+   "result": null,
+   "commit": "3cd743f",
+   "evidence": [
+    {
+     "path": "reports/neural/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "ff8e717ba442f2d7c4c7e9c12aa3a7d9ebf34e30521b328963d60c2234f774ae",
+     "device": null
+    },
+    {
+     "path": "reports/neural/audit/auditoria.md",
+     "kind": "audit",
+     "sha256": "e028407074792c61c58b065cc76e708d9294d5d26a5d68b4b4ab43c069987de1",
+     "device": null
+    }
+   ],
+   "limitations": [],
+   "implementedBy": [
+    "poco-master"
+   ],
+   "verifiedBy": "quality-auditor",
+   "seq": 65,
+   "updatedAt": "2026-12-23T10:41:42Z"
+  },
+  "NE-004.3": {
+   "id": "NE-004.3",
+   "component": "NE-004",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
    "verifiedBy": null,
-   "seq": 60,
-   "updatedAt": "2026-12-23T10:33:20Z"
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NE-005.5": {
+   "id": "NE-005.5",
+   "component": "NE-005",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NE-006.4": {
+   "id": "NE-006.4",
+   "component": "NE-006",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NE-007.4": {
+   "id": "NE-007.4",
+   "component": "NE-007",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NE-008.3": {
+   "id": "NE-008.3",
+   "component": "NE-008",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NE-009.4": {
+   "id": "NE-009.4",
+   "component": "NE-009",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NE-016.4": {
+   "id": "NE-016.4",
+   "component": "NE-016",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NE-022.4": {
+   "id": "NE-022.4",
+   "component": "NE-022",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige medição ou execução em aparelho POCO físico; nenhum está conectado",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NG-009": {
+   "id": "NG-009",
+   "component": "PG",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Exige um aparelho físico de cada família C, M, X e F",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
+  },
+  "NG-010": {
+   "id": "NG-010",
+   "component": "PG",
+   "pillar": "02",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "O pilar 01 aguarda homologação física e aprovação do proprietário",
+   "commit": "3cd743f",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 66,
+   "updatedAt": "2026-12-23T10:41:50Z"
   }
  },
  "tasks": {
@@ -6060,12 +7189,12 @@
    "suite": "neural-android-unit",
    "command": "./gradlew :neural:testDebugUnitTest",
    "environment": "host",
-   "passed": 21,
+   "passed": 23,
    "failed": 0,
    "skipped": 0,
    "cases": {
     "com.elonext.poco.neural.android.AuditCompiledBackendTest": {
-     "passed": 2,
+     "passed": 4,
      "failed": 0,
      "skipped": 0
     },
@@ -6082,9 +7211,9 @@
    },
    "source": "junit",
    "evidence": "reports/neural/tests/android-unit.txt",
-   "commit": "e9d9195",
+   "commit": "3cd743f",
    "durationSeconds": null,
-   "at": "2026-12-23T10:33:16Z"
+   "at": "2026-12-23T10:41:40Z"
   },
   "neural-lint": {
    "suite": "neural-lint",
@@ -6096,9 +7225,9 @@
    "cases": {},
    "source": "manual",
    "evidence": "reports/neural/tests/lint.txt",
-   "commit": "e9d9195",
+   "commit": "3cd743f",
    "durationSeconds": null,
-   "at": "2026-12-23T10:33:17Z"
+   "at": "2026-12-23T10:41:40Z"
   },
   "neural-native-arm": {
    "suite": "neural-native-arm",
@@ -6688,6 +7817,32 @@
    "commit": "e9d9195",
    "durationSeconds": null,
    "at": "2026-12-23T10:33:18Z"
+  },
+  {
+   "suite": "neural-android-unit",
+   "command": "./gradlew :neural:testDebugUnitTest",
+   "environment": "host",
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/neural/tests/android-unit.txt",
+   "commit": "3cd743f",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:41:40Z"
+  },
+  {
+   "suite": "neural-lint",
+   "command": "./gradlew :neural:lintRelease",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/neural/tests/lint.txt",
+   "commit": "3cd743f",
+   "durationSeconds": null,
+   "at": "2026-12-23T10:41:40Z"
   }
  ],
  "issues": {
@@ -6702,9 +7857,21 @@
    "openedAt": "2026-12-23T01:58:42Z",
    "resolvedAt": null,
    "resolution": null
+  },
+  "B-0002": {
+   "id": "B-0002",
+   "kind": "blocker",
+   "title": "Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01",
+   "pillar": "02",
+   "component": null,
+   "mandatory": true,
+   "status": "OPEN",
+   "openedAt": "2026-12-23T10:41:51Z",
+   "resolvedAt": null,
+   "resolution": null
   }
  },
  "audits": [],
  "note": "1) PE-015.1: definir o limite de variação, aumentar o aquecimento do aplicativo de diagnóstico e refazer a amostra. 2) POCO X8 Pro ligado por USB: python3 tools/homologation/physical.py e enviar reports/physical/. 3) Outro agente confere e registra os 7 bloqueados; depois auditoria do pilar e aprovação do proprietário.",
- "checksum": "081e72c000b7264a6edfad616defd7ed5b818aaa670b3ad64913c1934a7bfd89"
+ "checksum": "2877a27df7e4b2a76403cc1c0fc38e3c24affca4493e76c9cdc579b1aea41c9e"
 }
