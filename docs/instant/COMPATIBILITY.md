@@ -34,6 +34,8 @@ Só em emulador x86_64 sem aceleração de hardware, no código `38c3d81`. **Nad
 |---|---|---|---|
 | Android 8.1 (API 27) | 9 de 9 | 22 de 26 | lanterna (sem flash) e mídia (sem reprodutor): recusadas com motivo |
 | Android 11 (API 30) | 9 de 9 | 24 de 26 | mídia (sem reprodutor): recusada com motivo |
-@@API36@@
+| Android 16 (API 36), página de 4 KB | 9 de 9 | não repetido neste código | ensaio com o pacote minificado; abrir as Configurações (a imagem não tem a tela, e o teste conferiu a resposta `NO_HANDLER`) |
+
+O Android 16 emulado só ficou de pé com `ro.hw_timeout_multiplier=20`, que alonga prazos do próprio Android.
 
 WhatsApp, Free Fire e os outros aplicativos não estão instalados nos emuladores: ali só foi comprovada a resposta correta de "não instalado". A abertura real depende de aparelho.

@@ -31,7 +31,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | NE-023 Resource Budget | poco-master | 002 | 3/3 | 3/3 | Validado |
 | NE-024 Secure Model Manager | poco-master | nenhum | 4/4 | 4/4 | Validado |
 | NE-025 Neural Diagnostics | poco-master | 002, 010, 016 | 3/3 | 3/3 | Validado |
-| PG Portões do pilar |  | nenhum | 8/10 | 7/10 | Bloqueado |
+| PG Portões do pilar |  | nenhum | 7/10 | 7/10 | Bloqueado |
 
 ## NE-001 Neural Core
 
@@ -251,9 +251,9 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | NG-002 SBOM, licenças e vulnerabilidades das dependências conferidos | Validado | `tools/security/supply_chain.py` | `neural-supply-chain` | `reports/neural/vulnerabilities.json`<br>`reports/neural/audit/ferramentas-fisicas.md` |
 | NG-003 A execução instrumentada passa no Android 8.1 e em versão atual, com páginas de 4 KB e de 16 KB | Validado | `neural/build.gradle.kts` | `neural-instrumented-api27`<br>`neural-instrumented-api30`<br>`neural-instrumented-api36` | `reports/neural/instrumented/a27/instrumentation.txt`<br>`reports/neural/instrumented/a30/instrumentation.txt`<br>`reports/neural/instrumented/a36/instrumentation.txt`<br>`reports/neural/audit/auditoria-final.md` |
 | NG-004 O pacote minificado com R8 executa um modelo real | Validado | `neural-sample/src/main/kotlin/com/elonext/poco/neural/sample/NeuralActivity.kt`<br>`neural-sample/build.gradle.kts` | `neural-sample-r8` | `reports/neural/instrumented/a36/homologation.txt`<br>`reports/neural/audit/auditoria-final.md` |
-| NG-005 Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto | Validado | `pillars/02-neural-engine/compatibility.json`<br>`docs/neural/COMPATIBILITY.md` | `neural-docs` | `docs/neural/COMPATIBILITY.md`<br>`reports/neural/audit/auditoria-final.md` |
+| NG-005 Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto | Validado | `pillars/02-neural-engine/compatibility.json`<br>`docs/neural/COMPATIBILITY.md` | `neural-docs` | `docs/neural/COMPATIBILITY.md`<br>`reports/instant/audit/pilar-4-encerramento.md` |
 | NG-006 Auditoria de segurança do Neural Engine sem achado grave aberto | Validado | `neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt`<br>`docs/neural/SECURITY.md` | `neural-core-unit::AuditStoreTest`<br>`neural-core-unit::AuditStoreRound2Test`<br>`neural-core-unit::AuditFuzzTest`<br>`neural-core-unit::AuditConcurrencyTest`<br>`neural-core-unit::AuditEngineRound2Test`<br>`neural-core-unit::AuditNumericTest` | `reports/neural/tests/core-unit.txt`<br>`reports/neural/audit/auditoria.md` |
-| NG-007 Revisão independente do pilar aprovada | Validado | nenhum | nenhum | nenhum |
+| NG-007 Revisão independente do pilar aprovada | Não iniciado | nenhum | nenhum | nenhum |
 | NG-008 Os documentos obrigatórios estão completos | Validado | nenhum | nenhum | nenhum |
 | NG-009 Homologação física em ao menos um aparelho de cada família C, M, X e F | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |
 | NG-010 Pilar 01 aprovado, com homologação física concluída | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |

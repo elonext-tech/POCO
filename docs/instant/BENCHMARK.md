@@ -46,6 +46,14 @@ Fonte: `reports/instant/instrumented/a30-38c3d81/summary.json`. Pacote minificad
 - Metas (reconhecimento P95 até 100 ms, despacho P95 até 300 ms) neste ambiente: não atendidas. Medições com falha: 0.
 - Comandos reais conferidos na tela do Android: 24 de 26.
 
+## Abertura repetida de telas, no emulador
+
+Câmera e configurações, abertas alternadamente com `tools/homologation/instant_open.py`. A tabela acima não inclui a abertura de telas.
+
+| Android | Amostras | Falhas | P50 (ms) | P95 (ms) | Máximo (ms) | Até 300 ms |
+|---|---|---|---|---|---|---|
+| API 30 | 40 | 0 | 748 | 1045 | 1837 | não |
+
 ## Tamanho
 
 O mesmo aplicativo de teste, minificado com R8, tem 505 KB com o pilar e 379 KB sem ele.

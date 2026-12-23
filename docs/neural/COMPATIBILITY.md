@@ -35,9 +35,11 @@ Só em emulador x86_64 sem aceleração de hardware, com os mesmos seis modelos 
 | Android 11 (API 30) | 4 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
 | Android 16 (API 36) | 16 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
 
-A tabela resume o pilar inteiro; a API 36 com página de 16 KB é de `16a2227` e não foi repetida depois da correção do BUG-0001. Com o código atual (`38c3d81`), o pacote minificado executou os 6 modelos com o cache de arquivos apagado e 2,5 GB de memória: 3 de 3 rodadas na API 27, 3 de 3 na API 30 e 1 de 1 na API 36 com página de 4 KB. Os testes instrumentados passaram em 10 de 10 nas APIs 27 e 30@@NI36@@.
+A tabela resume o pilar inteiro; a API 36 com página de 16 KB é de `16a2227` e não foi repetida depois da correção do BUG-0001. Com o código atual (`38c3d81`), o pacote minificado executou os 6 modelos com o cache de arquivos apagado e 2,5 GB de memória: 3 de 3 rodadas na API 27, 3 de 3 na API 30 e 1 de 1 na API 36 com página de 4 KB. Os testes instrumentados passaram em 10 de 10 nas APIs 27, 30 e 36 (4 KB, com `ro.hw_timeout_multiplier=20`).
 
-**BUG-0001:** antes, a primeira abertura da biblioteca do LiteRT podia passar do prazo do pedido e segurar a única vaga. Na API 36 o código antigo (`b6db695`) reprovou 2 modelos na mesma condição em que o corrigido aprovou os 6 (`reports/neural/instrumented/a36d-38c3d81/LEIA.md`, com os limites da prova).
+**Defeito ainda aberto (BUG-0001):** com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT podia passar do prazo do pedido e segurar a única vaga (`reports/neural/instrumented/a36-807f116/LEIA.md`). A correção tem testes de computador que falham quando a preparação da biblioteca é desligada, e passou nas rodadas frias acima. Falta repetir na API 36 vezes suficientes, com o LiteRT liberado pelo orçamento, para encerrar.
+
+**Prova do XNNPACK:** na rodada da API 36 com `38c3d81` os 6 modelos responderam certo pelo LiteRT, mas o motor não obteve a prova de que o XNNPACK recebeu os nós, e por isso não a declara. Na terceira rodada da API 30 isso ocorreu em 74 de 144 execuções. Nos testes instrumentados da mesma API 36 a prova apareceu em 10 de 10 aberturas, então a falta não é fixa. A causa não foi determinada.
 
 **Qualcomm:** o runtime QNN não está no projeto, porque a licença é proprietária e só o proprietário pode aceitá-la. Sem ele, a NPU Qualcomm é informada como indisponível e a inferência segue na CPU.
 

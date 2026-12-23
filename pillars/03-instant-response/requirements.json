@@ -12,12 +12,38 @@
      "id": "IR-001.1",
      "title": "Uma única interface pública recebe texto ou transcrição e devolve resultado com estado, tempo por etapa e erro tipado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantResult.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/InstantResponseFactory.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest",
+      "instant-core-unit::AuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -25,12 +51,37 @@
      "id": "IR-001.2",
      "title": "O fluxo completo, do texto recebido à ação despachada, é validado por teste de integração",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantResult.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/InstantResponseFactory.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -38,12 +89,38 @@
      "id": "IR-001.3",
      "title": "Nenhuma falha prevista escapa como exceção, e só o cancelamento de quem chamou é repassado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantResult.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/InstantResponseFactory.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest",
+      "instant-core-unit::AuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -51,12 +128,39 @@
      "id": "IR-001.4",
      "title": "O pilar 03 usa os contratos do POCO Engine sem alterar o código dos pilares 01 e 02",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantResult.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/InstantResponseFactory.kt"
+     ],
+     "tests": [
+      "instant-regression-core",
+      "instant-regression-engine",
+      "instant-regression-neural"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -71,12 +175,39 @@
      "id": "IR-002.1",
      "title": "Os 23 comandos obrigatórios são todos interpretados corretamente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/FastIntentEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseGraph.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseMatcher.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ConceptReader.kt"
+     ],
+     "tests": [
+      "instant-core-unit::FastIntentEngineTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -84,12 +215,38 @@
      "id": "IR-002.2",
      "title": "O mesmo texto sempre produz a mesma interpretação, sem modelo de linguagem, rede ou acaso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/FastIntentEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseGraph.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseMatcher.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ConceptReader.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -97,12 +254,39 @@
      "id": "IR-002.3",
      "title": "Entrada vazia, enorme ou hostil termina rápido e não executa nada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/FastIntentEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseGraph.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseMatcher.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ConceptReader.kt"
+     ],
+     "tests": [
+      "instant-core-unit::FastIntentEngineTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -110,12 +294,36 @@
      "id": "IR-002.4",
      "title": "O conjunto independente de variações e transcrições atinge no mínimo 98% de acerto",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
+     "state": "FAILED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/FastIntentEngine.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseGraph.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseMatcher.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ConceptReader.kt"
+     ],
      "tests": [],
-     "result": null,
-     "commit": null,
-     "evidence": [],
+     "result": "Medido uma vez em cada conjunto inédito, com a linguagem congelada: 93,29% (conjunto 5), 92,02% (6) e 95,13% (7), abaixo de 98%",
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/evaluation/conjunto-5-primeira-medicao.txt",
+       "kind": "unit",
+       "sha256": "e94566eb8c6828226b76068ab1e2041d7b8afb15bc9aad033892d2917693ed1a",
+       "device": null
+      },
+      {
+       "path": "reports/instant/evaluation/conjunto-6-primeira-medicao.txt",
+       "kind": "unit",
+       "sha256": "dd6f66f33c956dfa1e9a109ac558600acf7f1377f76f99ee4aa46c0ce0a74987",
+       "device": null
+      },
+      {
+       "path": "reports/instant/evaluation/conjunto-7-primeira-medicao.txt",
+       "kind": "unit",
+       "sha256": "729fb5aa9a0ae27de7726c616fbde2bdd0609f921abaf0837104e1b8e381f368",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -130,12 +338,36 @@
      "id": "IR-003.1",
      "title": "Acentos, caixa, pontuação, espaços e abreviações são normalizados sem perder o trecho original",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/LanguageNormalizer.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/SpokenNumbers.kt"
+     ],
+     "tests": [
+      "instant-core-unit::LanguageNormalizerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -143,12 +375,37 @@
      "id": "IR-003.2",
      "title": "Números falados, porcentagens, durações e horários viram valores corretos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/LanguageNormalizer.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/SpokenNumbers.kt"
+     ],
+     "tests": [
+      "instant-core-unit::LanguageNormalizerTest",
+      "instant-core-unit::FastIntentEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -156,12 +413,37 @@
      "id": "IR-003.3",
      "title": "Negações e valores sobrevivem à normalização: \"não abre o WhatsApp\" nunca vira abertura",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/LanguageNormalizer.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/SpokenNumbers.kt"
+     ],
+     "tests": [
+      "instant-core-unit::LanguageNormalizerTest",
+      "instant-core-unit::FastIntentEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -176,12 +458,37 @@
      "id": "IR-004.1",
      "title": "Zap, Whats, FF, efe efe, Insta, YT e config levam ao alvo correto",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/AliasDictionary.kt",
+      "instant-core/src/main/resources/instant/aliases.json"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest",
+      "instant-core-unit::NamesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -189,12 +496,37 @@
      "id": "IR-004.2",
      "title": "O usuário acrescenta apelidos próprios sem recompilar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/AliasDictionary.kt",
+      "instant-core/src/main/resources/instant/aliases.json"
+     ],
+     "tests": [
+      "instant-core-unit::NamesTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -202,12 +534,42 @@
      "id": "IR-004.3",
      "title": "Todo nome de pacote do dicionário é real e conferido em fonte pública",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/AliasDictionary.kt",
+      "instant-core/src/main/resources/instant/aliases.json"
+     ],
+     "tests": [
+      "instant-core-unit::NamesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/packages.md",
+       "kind": "document",
+       "sha256": "e834afd264b31bbc43cc37083bcee27d1973c0c4f3579f503d285c87acbe390b",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -222,12 +584,37 @@
      "id": "IR-005.1",
      "title": "Erros comuns de transcrição e digitação são corrigidos sem trocar uma intenção por outra",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/FuzzyMatcher.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseMatcher.kt"
+     ],
+     "tests": [
+      "instant-core-unit::FastIntentEngineTest",
+      "instant-core-unit::NamesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -235,12 +622,37 @@
      "id": "IR-005.2",
      "title": "Aproximação de texto nunca autoriza sozinha uma ação sensível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/language/FuzzyMatcher.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/PhraseMatcher.kt"
+     ],
+     "tests": [
+      "instant-core-unit::EvaluationTest",
+      "instant-core-unit::DecisionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -255,12 +667,37 @@
      "id": "IR-006.1",
      "title": "Cada comando registra identificador, frases, parâmetros, permissões, risco, executor, compatibilidade, dependências e respostas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/registry/CommandRegistry.kt",
+      "instant-core/src/main/resources/instant/commands.json"
+     ],
+     "tests": [
+      "instant-core-unit::CommandRegistryTest",
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -268,12 +705,37 @@
      "id": "IR-006.2",
      "title": "Um pacote novo de comandos funciona sem reconstruir o núcleo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/registry/CommandRegistry.kt",
+      "instant-core/src/main/resources/instant/commands.json"
+     ],
+     "tests": [
+      "instant-core-unit::CommandRegistryTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -281,12 +743,37 @@
      "id": "IR-006.3",
      "title": "Catálogo inválido, duplicado ou que rebaixe o risco de um comando é recusado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/registry/CommandRegistry.kt",
+      "instant-core/src/main/resources/instant/commands.json"
+     ],
+     "tests": [
+      "instant-core-unit::CommandRegistryTest",
+      "instant-core-unit::AuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -301,12 +788,37 @@
      "id": "IR-007.1",
      "title": "Só devolve aplicativo realmente instalado, e distingue variantes como WhatsApp Business e Free Fire MAX",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/apps/AppResolver.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AndroidAppCatalog.kt"
+     ],
+     "tests": [
+      "instant-core-unit::AppResolverTest",
+      "instant-android-unit::AndroidAppCatalogTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -314,12 +826,37 @@
      "id": "IR-007.2",
      "title": "Instalação, remoção, atualização e desativação são percebidas sem reiniciar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/apps/AppResolver.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AndroidAppCatalog.kt"
+     ],
+     "tests": [
+      "instant-core-unit::AppResolverTest",
+      "instant-android-unit::AndroidAppCatalogTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -327,12 +864,37 @@
      "id": "IR-007.3",
      "title": "Não usa QUERY_ALL_PACKAGES nem guarda a lista de aplicativos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/apps/AppResolver.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AndroidAppCatalog.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidAppCatalogTest",
+      "instant-policy"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -347,12 +909,37 @@
      "id": "IR-008.1",
      "title": "Trata aplicativo instalado, ausente, desativado e com várias opções, cada um com resposta própria",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AppLauncher.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/ScreenStarter.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest",
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -360,12 +947,36 @@
      "id": "IR-008.2",
      "title": "Despachado e efetivamente aberto são estados diferentes, e o segundo exige evidência",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AppLauncher.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/ScreenStarter.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -373,12 +984,36 @@
      "id": "IR-008.3",
      "title": "Abertura barrada em segundo plano é informada, sem fingir sucesso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AppLauncher.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/ScreenStarter.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -386,11 +1021,15 @@
      "id": "IR-008.4",
      "title": "Abre aplicativos e jogos reais em aparelho POCO com HyperOS",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AppLauncher.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/ScreenStarter.kt",
+      "tools/homologation/instant_physical.py"
+     ],
      "tests": [],
-     "result": null,
-     "commit": null,
+     "result": "Exige aparelho POCO físico; o roteiro está pronto em tools/homologation/instant_physical.py",
+     "commit": "2d76563",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": true
@@ -406,12 +1045,37 @@
      "id": "IR-009.1",
      "title": "Lanterna, câmera, configurações, Wi-Fi, Bluetooth, alarme, temporizador e discador usam só interfaces oficiais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/DeviceActions.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AndroidActionExecutor.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest",
+      "instant-policy"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -419,12 +1083,37 @@
      "id": "IR-009.2",
      "title": "Quando o Android exige a pessoa, a tela oficial é aberta e o resultado diz isso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/DeviceActions.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AndroidActionExecutor.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest",
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -432,12 +1121,37 @@
      "id": "IR-009.3",
      "title": "Recurso ausente ou versão incompatível devolve o motivo, sem travar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/DeviceActions.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AndroidActionExecutor.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest",
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -445,11 +1159,15 @@
      "id": "IR-009.4",
      "title": "Lanterna, câmera, alarme e temporizador comprovados em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/DeviceActions.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AndroidActionExecutor.kt",
+      "tools/homologation/instant_physical.py"
+     ],
      "tests": [],
-     "result": null,
-     "commit": null,
+     "result": "Exige aparelho POCO físico; o roteiro está pronto em tools/homologation/instant_physical.py",
+     "commit": "2d76563",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": true
@@ -465,12 +1183,35 @@
      "id": "IR-010.1",
      "title": "Aumenta, diminui, define e silencia respeitando mínimo e máximo reais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AudioControl.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -478,12 +1219,35 @@
      "id": "IR-010.2",
      "title": "Mídia, chamada, notificação e alarme são controlados separadamente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AudioControl.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -491,12 +1255,35 @@
      "id": "IR-010.3",
      "title": "Volume fixo ou protegido por Não perturbe é informado e não é contornado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AudioControl.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -504,12 +1291,35 @@
      "id": "IR-010.4",
      "title": "O volume confirmado é o valor lido do sistema depois da ação",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/AudioControl.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -524,12 +1334,35 @@
      "id": "IR-011.1",
      "title": "Reproduzir, pausar, próxima e anterior usam mecanismos oficiais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/MediaControl.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -537,12 +1370,36 @@
      "id": "IR-011.2",
      "title": "Sem sessão de mídia, o motivo é informado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/MediaControl.kt"
+     ],
+     "tests": [
+      "instant-android-unit::AndroidActionExecutorTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -550,11 +1407,14 @@
      "id": "IR-011.3",
      "title": "Controle de mídia comprovado com reprodutor real em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/MediaControl.kt",
+      "tools/homologation/instant_physical.py"
+     ],
      "tests": [],
-     "result": null,
-     "commit": null,
+     "result": "Exige aparelho POCO físico; o roteiro está pronto em tools/homologation/instant_physical.py",
+     "commit": "2d76563",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": true
@@ -570,12 +1430,38 @@
      "id": "IR-012.1",
      "title": "Cálculos, porcentagens, conversões, datas e diferenças entre datas dão o resultado exato",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Calculator.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/QuickUtilities.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Units.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Dates.kt"
+     ],
+     "tests": [
+      "instant-core-unit::QuickUtilitiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -583,12 +1469,39 @@
      "id": "IR-012.2",
      "title": "Expressão é analisada por gramática fechada e nunca executada como código",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Calculator.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/QuickUtilities.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Units.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Dates.kt"
+     ],
+     "tests": [
+      "instant-core-unit::QuickUtilitiesTest",
+      "instant-core-unit::AuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -596,12 +1509,38 @@
      "id": "IR-012.3",
      "title": "Divisão por zero, estouro e data inválida viram resposta clara",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Calculator.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/QuickUtilities.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Units.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/utility/Dates.kt"
+     ],
+     "tests": [
+      "instant-core-unit::QuickUtilitiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -616,12 +1555,36 @@
      "id": "IR-013.1",
      "title": "Só abre destinos de uma lista fechada, com parâmetros codificados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/deeplink/DeepLinks.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/LinkOpener.kt"
+     ],
+     "tests": [
+      "instant-core-unit::DeepLinksTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -629,12 +1592,36 @@
      "id": "IR-013.2",
      "title": "Esquemas perigosos, destino disfarçado e link de terceiros são recusados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/deeplink/DeepLinks.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/LinkOpener.kt"
+     ],
+     "tests": [
+      "instant-core-unit::DeepLinksTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -649,12 +1636,36 @@
      "id": "IR-014.1",
      "title": "Porcentagem, quantidade, horário, duração e expressão são extraídos da fala natural",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ValueParser.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/TextRules.kt"
+     ],
+     "tests": [
+      "instant-core-unit::FastIntentEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -662,12 +1673,36 @@
      "id": "IR-014.2",
      "title": "Valor ausente, malformado ou fora da faixa gera pedido de correção, nunca um palpite",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/ValueParser.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/intent/TextRules.kt"
+     ],
+     "tests": [
+      "instant-core-unit::FastIntentEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -682,12 +1717,35 @@
      "id": "IR-015.1",
      "title": "\"Agora abre o outro\", \"aumenta mais\" e \"repete\" usam o contexto recente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/memory/ContextMemory.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -695,12 +1753,36 @@
      "id": "IR-015.2",
      "title": "O contexto expira, tem tamanho fixo, fica só em memória e pode ser apagado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/memory/ContextMemory.kt"
+     ],
+     "tests": [
+      "instant-core-unit::MemoryTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -708,12 +1790,36 @@
      "id": "IR-015.3",
      "title": "Ação sensível nunca é repetida pelo contexto",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/memory/ContextMemory.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest",
+      "instant-core-unit::AuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -728,12 +1834,36 @@
      "id": "IR-016.1",
      "title": "Alta confiança executa, intermediária pede esclarecimento e baixa não executa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/decision/ConfidenceEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::DecisionTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -741,12 +1871,35 @@
      "id": "IR-016.2",
      "title": "A confiança nunca substitui a autorização de uma ação sensível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/decision/ConfidenceEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::DecisionTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -761,12 +1914,36 @@
      "id": "IR-017.1",
      "title": "Comandos simples autorizados executam sem confirmação repetida",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/decision/SecurityGate.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -774,12 +1951,37 @@
      "id": "IR-017.2",
      "title": "Ação sensível exige confirmação única, ligada ao pedido e com prazo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/decision/SecurityGate.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest",
+      "instant-core-unit::AuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -787,12 +1989,37 @@
      "id": "IR-017.3",
      "title": "Desbloqueio, senha, comando de sistema e desativação de proteção são sempre recusados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/decision/SecurityGate.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::DecisionTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -800,12 +2027,36 @@
      "id": "IR-017.4",
      "title": "Nenhuma execução indevida no conjunto independente de casos negativos e sensíveis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/decision/SecurityGate.kt",
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::EvaluationTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -820,12 +2071,35 @@
      "id": "IR-018.1",
      "title": "Fila curta e concorrência limitada pela política do POCO Engine",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/runtime/PriorityScheduler.kt"
+     ],
+     "tests": [
+      "instant-core-unit::PrioritySchedulerTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -833,12 +2107,36 @@
      "id": "IR-018.2",
      "title": "Cancelamento e interrupção passam à frente e interrompem o que está em curso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/runtime/PriorityScheduler.kt"
+     ],
+     "tests": [
+      "instant-core-unit::PrioritySchedulerTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -846,12 +2144,35 @@
      "id": "IR-018.3",
      "title": "Sem demanda não há thread, temporizador nem atividade do pilar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/runtime/PriorityScheduler.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -866,12 +2187,36 @@
      "id": "IR-019.1",
      "title": "Interpretações e aplicativos resolvidos são reutilizados, com tamanho máximo por perfil",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/memory/InstantCache.kt"
+     ],
+     "tests": [
+      "instant-core-unit::MemoryTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -879,12 +2224,35 @@
      "id": "IR-019.2",
      "title": "Mudança de aplicativo, apelido ou catálogo invalida o que depende dela",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/memory/InstantCache.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -892,12 +2260,36 @@
      "id": "IR-019.3",
      "title": "Comando sensível e texto livre não são guardados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/memory/InstantCache.kt"
+     ],
+     "tests": [
+      "instant-core-unit::MemoryTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -912,12 +2304,36 @@
      "id": "IR-020.1",
      "title": "Criar o motor não lê arquivo nem inicia thread; o catálogo carrega no primeiro uso ou no aquecimento pedido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/InstantResponseFactory.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -925,12 +2341,48 @@
      "id": "IR-020.2",
      "title": "Inicialização fria e quente medidas no emulador e identificadas como tal",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/InstantResponseFactory.kt"
+     ],
+     "tests": [
+      "instant-sample-r8"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/instrumented/a27-38c3d81/summary.json",
+       "kind": "emulator",
+       "sha256": "511ec20c1c421a04a94f806e8a87e2a5dd5ae0b0476b932963cb1bb7402e7665",
+       "device": null
+      },
+      {
+       "path": "reports/instant/instrumented/a30-38c3d81/summary.json",
+       "kind": "emulator",
+       "sha256": "03a5ec508e6e165b73e51661153c66941b676d2abeb75e3ee415b421c9e534f7",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -938,12 +2390,42 @@
      "id": "IR-020.3",
      "title": "O pilar acrescenta menos de 2 MB ao pacote compilado, medido no APK com R8",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt",
+      "instant/src/main/kotlin/com/elonext/poco/instant/android/InstantResponseFactory.kt"
+     ],
+     "tests": [
+      "instant-sample-r8"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/size.json",
+       "kind": "static",
+       "sha256": "11d1701ce44b33757df134885c19b8ad40b186cc81eeddeaacb3d628ba77ce75",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -958,12 +2440,35 @@
      "id": "IR-021.1",
      "title": "O mesmo identificador de requisição executa uma única vez, inclusive em concorrência",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/runtime/DuplicateGuard.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -971,12 +2476,35 @@
      "id": "IR-021.2",
      "title": "Repetição de transcrição em sequência imediata não executa de novo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/runtime/DuplicateGuard.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -984,12 +2512,35 @@
      "id": "IR-021.3",
      "title": "Repetição intencional do usuário é executada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/runtime/DuplicateGuard.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1004,12 +2555,36 @@
      "id": "IR-022.1",
      "title": "Respostas curtas em português natural para sucesso, limitação, erro e esclarecimento",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/response/ResponseEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest",
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1017,12 +2592,35 @@
      "id": "IR-022.2",
      "title": "A resposta só afirma sucesso depois do resultado, e \"abrindo\" difere de \"aberto\"",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/response/ResponseEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1030,12 +2628,35 @@
      "id": "IR-022.3",
      "title": "Função implementada e disponível nunca é descrita como inexistente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/response/ResponseEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1043,12 +2664,35 @@
      "id": "IR-022.4",
      "title": "Há interface para o Voice Engine falar a resposta",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/response/ResponseEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1063,12 +2707,35 @@
      "id": "IR-023.1",
      "title": "Comando local nunca chega ao Neural Engine nem à Knowledge Central",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1076,12 +2743,35 @@
      "id": "IR-023.2",
      "title": "Pedido complexo vai ao especialista certo, e a ausência dele é informada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1096,12 +2786,35 @@
      "id": "IR-024.1",
      "title": "Mede normalização, reconhecimento, resolução de aplicativo, autorização, despacho, confirmação e total, com P50, P95 e P99",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/benchmark/InstantBenchmark.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1109,12 +2822,35 @@
      "id": "IR-024.2",
      "title": "Reconhecimento e despacho ficam separados do tempo de voz e do aplicativo aberto, e o ambiente é sempre identificado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/benchmark/InstantBenchmark.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1122,12 +2858,33 @@
      "id": "IR-024.3",
      "title": "No ambiente de teste, reconhecimento P95 até 100 ms e despacho P95 até 300 ms",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
+     "state": "FAILED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/benchmark/InstantBenchmark.kt"
+     ],
      "tests": [],
-     "result": null,
-     "commit": null,
-     "evidence": [],
+     "result": "Reconhecimento dentro da meta (P95 31,7 ms na API 27 e 60,9 ms na API 30). Despacho fora: P95 de 364 ms na API 30 e de 1.045 ms ao abrir telas, para um limite de 300 ms. Causa provável: startActivity no emulador sem aceleração, não isolada; falta medir em aparelho",
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/instrumented/a27-38c3d81/summary.json",
+       "kind": "emulator",
+       "sha256": "511ec20c1c421a04a94f806e8a87e2a5dd5ae0b0476b932963cb1bb7402e7665",
+       "device": null
+      },
+      {
+       "path": "reports/instant/instrumented/a30-38c3d81/summary.json",
+       "kind": "emulator",
+       "sha256": "03a5ec508e6e165b73e51661153c66941b676d2abeb75e3ee415b421c9e534f7",
+       "device": null
+      },
+      {
+       "path": "reports/instant/instrumented/a30-38c3d81/abertura.json",
+       "kind": "emulator",
+       "sha256": "2517743b7ead861e999a3e1355ae68952ced4dcfd3104fe53af0a5b40e1efcec",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1135,11 +2892,14 @@
      "id": "IR-024.4",
      "title": "Em aparelho POCO, reconhecimento P95 até 100 ms e despacho P95 até 300 ms, com pico de RAM",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/benchmark/InstantBenchmark.kt",
+      "tools/homologation/instant_physical.py"
+     ],
      "tests": [],
-     "result": null,
-     "commit": null,
+     "result": "Exige aparelho POCO físico; o roteiro está pronto em tools/homologation/instant_physical.py",
+     "commit": "2d76563",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": true
@@ -1155,12 +2915,36 @@
      "id": "IR-025.1",
      "title": "Registra comando, motor, estado, tempo por etapa, erros, recusas, compatibilidade e fallbacks em histórico limitado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/diagnostics/InstantDiagnostics.kt"
+     ],
+     "tests": [
+      "instant-core-unit::CriteriaTest",
+      "instant-core-unit::InstantEngineTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1168,12 +2952,36 @@
      "id": "IR-025.2",
      "title": "Transcrição, nomes, números e textos do usuário não são guardados nem exportados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/diagnostics/InstantDiagnostics.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest",
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1181,12 +2989,36 @@
      "id": "IR-025.3",
      "title": "O diagnóstico é exportável em JSON e pode ser apagado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "VERIFIED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/diagnostics/InstantDiagnostics.kt"
+     ],
+     "tests": [
+      "instant-core-unit::InstantEngineTest",
+      "instant-core-unit::CriteriaTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "2d76563",
+     "evidence": [
+      {
+       "path": "reports/instant/audit/pilar-3.md",
+       "kind": "audit",
+       "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+       "device": null
+      },
+      {
+       "path": "reports/instant/audit/pilar-4.md",
+       "kind": "audit",
+       "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+       "device": null
+      },
+      {
+       "path": "reports/instant/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "2e7fd5e333fc5ee49146c8cf4291d0b078008aaa790ac270df8b9f8cfd781d15",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1194,11 +3026,14 @@
      "id": "IR-025.4",
      "title": "Consumo do pilar medido em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "instant-core/src/main/kotlin/com/elonext/poco/instant/diagnostics/InstantDiagnostics.kt",
+      "tools/homologation/instant_physical.py"
+     ],
      "tests": [],
-     "result": null,
-     "commit": null,
+     "result": "Exige aparelho POCO físico; o roteiro está pronto em tools/homologation/instant_physical.py",
+     "commit": "2d76563",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": true
@@ -1211,12 +3046,29 @@
    "id": "IG-001",
    "title": "O conjunto de avaliação é independente do desenvolvimento e congelado por hash",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "tests/instant/test_dataset.py"
+   ],
+   "tests": [
+    "instant-dataset"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "2d76563",
+   "evidence": [
+    {
+     "path": "reports/instant/audit/pilar-3.md",
+     "kind": "audit",
+     "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-4.md",
+     "kind": "audit",
+     "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1224,12 +3076,35 @@
    "id": "IG-002",
    "title": "SBOM, licenças e vulnerabilidades conferidos, sem dependência nova desnecessária",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "reports/instant/sbom.cdx.json"
+   ],
+   "tests": [
+    "instant-supply-chain"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "2d76563",
+   "evidence": [
+    {
+     "path": "reports/instant/vulnerabilities.json",
+     "kind": "static",
+     "sha256": "91405e6cd84231595c7a159f4499066985fbf055e393e530002ad9adbc6e3436",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-3.md",
+     "kind": "audit",
+     "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-4.md",
+     "kind": "audit",
+     "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1237,12 +3112,43 @@
    "id": "IG-003",
    "title": "A execução instrumentada passa no Android 8.1, 11 e 16",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "instant/build.gradle.kts"
+   ],
+   "tests": [
+    "instant-instrumented-api27",
+    "instant-instrumented-api30",
+    "instant-instrumented-api36"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "2d76563",
+   "evidence": [
+    {
+     "path": "reports/instant/instrumented/a27-38c3d81/instrumentation.txt",
+     "kind": "emulator",
+     "sha256": "f53feb879ac3f4ff5ebff8a85e092819d818976b23fdc4296d0d2af322bd5784",
+     "device": null
+    },
+    {
+     "path": "reports/instant/instrumented/a30-38c3d81/instrumentation.txt",
+     "kind": "emulator",
+     "sha256": "82c8608ec52ca7d88dccc25bb442f2aa283312ed921902d6f0a18bdbcac68ee4",
+     "device": null
+    },
+    {
+     "path": "reports/instant/instrumented/a36d-38c3d81/instrumentation.txt",
+     "kind": "emulator",
+     "sha256": "1534aac41968bf96f4cc90582c39ee31fef0dd37db3c90072eb4bd958cc68a23",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-4.md",
+     "kind": "audit",
+     "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1250,12 +3156,41 @@
    "id": "IG-004",
    "title": "O pacote minificado com R8 executa comandos reais no emulador",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "instant-sample/build.gradle.kts"
+   ],
+   "tests": [
+    "instant-sample-r8"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "2d76563",
+   "evidence": [
+    {
+     "path": "reports/instant/instrumented/a27-38c3d81/summary.json",
+     "kind": "emulator",
+     "sha256": "511ec20c1c421a04a94f806e8a87e2a5dd5ae0b0476b932963cb1bb7402e7665",
+     "device": null
+    },
+    {
+     "path": "reports/instant/instrumented/a30-38c3d81/summary.json",
+     "kind": "emulator",
+     "sha256": "03a5ec508e6e165b73e51661153c66941b676d2abeb75e3ee415b421c9e534f7",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-3.md",
+     "kind": "audit",
+     "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-4.md",
+     "kind": "audit",
+     "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1263,12 +3198,30 @@
    "id": "IG-005",
    "title": "Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "pillars/03-instant-response/compatibility.json",
+    "docs/instant/COMPATIBILITY.md"
+   ],
+   "tests": [
+    "instant-docs"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "2d76563",
+   "evidence": [
+    {
+     "path": "docs/instant/COMPATIBILITY.md",
+     "kind": "document",
+     "sha256": "b74d965702482a2d235a7b60fabc380fcc3f1f8f92e807574fed868cddec6ce6",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-4.md",
+     "kind": "audit",
+     "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1276,12 +3229,36 @@
    "id": "IG-006",
    "title": "Auditoria de segurança do Instant Response sem achado grave aberto",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+   ],
+   "tests": [
+    "instant-policy",
+    "instant-core-unit::AuditTest"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "2d76563",
+   "evidence": [
+    {
+     "path": "docs/instant/SECURITY.md",
+     "kind": "document",
+     "sha256": "0e1a1b1cd555445aa304936e505b32f393bf9d088459dbb74d091bce64a6dea6",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-3.md",
+     "kind": "audit",
+     "sha256": "b5648ec8af132ac0b004eb9df3e9d7f4784cb585f64820f99ff4087ec839b103",
+     "device": null
+    },
+    {
+     "path": "reports/instant/audit/pilar-4.md",
+     "kind": "audit",
+     "sha256": "3edf3719ad29231bb48ba9e3d60987bbdea36b383e6cddc42ca8154e7c0f1710",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1289,13 +3266,28 @@
    "id": "IG-007",
    "title": "Nenhum pilar anterior regrediu",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "VERIFIED",
+   "implementation": [
+    "instant-core/src/main/kotlin/com/elonext/poco/instant/InstantEngine.kt"
+   ],
+   "tests": [
+    "instant-regression-core",
+    "instant-regression-engine",
+    "instant-regression-neural"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
-   "limitations": [],
+   "commit": "2d76563",
+   "evidence": [
+    {
+     "path": "reports/instant/audit/pilar-4-encerramento.md",
+     "kind": "audit",
+     "sha256": "bdf68c5bfde237cca8906c453dc0639e8ca41ff498a85b7991f09491d69cbbff",
+     "device": null
+    }
+   ],
+   "limitations": [
+    "BUG-0002 aberto: prova do XNNPACK ausente sob carga, sem causa determinada"
+   ],
    "needsPhysicalDevice": false
   },
   {
@@ -1316,7 +3308,7 @@
    "id": "IG-009",
    "title": "Os documentos obrigatórios estão completos",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "VERIFIED",
    "implementation": [],
    "tests": [],
    "result": null,
@@ -1330,11 +3322,11 @@
    "id": "IG-010",
    "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": null,
-   "commit": null,
+   "result": "Nenhum aparelho POCO disponível; exige um de cada família C, M, X e F",
+   "commit": "2d76563",
    "evidence": [],
    "limitations": [],
    "needsPhysicalDevice": true
@@ -1343,11 +3335,11 @@
    "id": "IG-011",
    "title": "Pilares 01 e 02 aprovados, com homologação física concluída",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "BLOCKED",
    "implementation": [],
    "tests": [],
-   "result": null,
-   "commit": null,
+   "result": "Pilares 01 e 02 dependem da homologação física e da aprovação do proprietário",
+   "commit": "2d76563",
    "evidence": [],
    "limitations": [],
    "needsPhysicalDevice": true

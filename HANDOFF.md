@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 132, 2026-12-23T15:42:02Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 169, 2026-12-23T17:30:48Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-03-instant-response` |
-| Commit na geração | `c3a5e81 Segunda conferência do auditor, regressão sem cache e medida de abertura de telas` |
-| Última atividade | 2026-12-23T15:42:02Z |
+| Commit na geração | `2d76563 BUG-0001: comparação do código antigo com o corrigido no Android 16 emulado` |
+| Última atividade | 2026-12-23T17:30:48Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Ligar um POCO e rodar tools/homologation/physical.py (pilar 01, X8 Pro) e tools/homologation/neural_physical.py (pilar 02, um aparelho de cada família C, M, X e F). O proprietário decide se aceita a licença do runtime QNN da Qualcomm. O pilar 03 segue na branch claude/pilar-03-instant-response
+Pilar 02: rodar 3 rodadas frias na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh) para encerrar o BUG-0001. Pilar 03: ampliar a linguagem pelos erros dos conjuntos 5 a 7 e medir uma vez em conjunto inédito (IR-002.4); medir o despacho de telas em aparelho (IR-024.3). Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. O proprietário decide sobre a licença do runtime QNN e os riscos residuais de docs/instant/SECURITY.md.
 
 ## Em andamento
 
@@ -134,9 +134,9 @@ Nenhuma.
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
 - Implementação: 88.4% (84/95 obrigatórios)
-- Homologação: 87.4% (83/95 obrigatórios)
+- Homologação: 88.4% (84/95 obrigatórios)
 - Tarefas em andamento: nenhuma
-- Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01; BUG-0001 Com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT pode vencer o prazo do pedido e segurar a única vaga
+- Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01; BUG-0001 Com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT pode vencer o prazo do pedido e segurar a única vaga; BUG-0002 N2: sob carga, o motor não obtém a prova de delegação ao XNNPACK (API 36 em 144 de 144 execuções, API 30 em 74 de 144 na 3ª rodada); o resultado dos modelos não muda
 
 Pendências por componente:
 
@@ -148,45 +148,26 @@ Pendências por componente:
 - NE-009: BLOCKED 4
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
-- PG: INVALIDADO NG-005; NOT_STARTED NG-007; BLOCKED NG-009, NG-010
+- PG: NOT_STARTED NG-007; BLOCKED NG-009, NG-010
 
 ## Pilar 03 Instant Response: desenvolvimento antecipado
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 0.0% (0/90 obrigatórios)
-- Homologação: 0.0% (0/90 obrigatórios)
-- Tarefas em andamento: T-0007 software-engineer: Linguagem em português: dicionário, catálogo e Fast Intent Engine; T-0008 mobile-engineer: Executores Android, amostra e testes no aparelho; T-0009 poco-master: Núcleo, decisão, segurança, memória, integração e homologação
-- Bloqueios abertos: nenhum
+- Implementação: 88.9% (80/90 obrigatórios)
+- Homologação: 88.9% (80/90 obrigatórios)
+- Tarefas em andamento: T-0007 software-engineer: Linguagem em português: dicionário, catálogo e Fast Intent Engine; T-0009 poco-master: Núcleo, decisão, segurança, memória, integração e homologação
+- Bloqueios abertos: B-0003 IR-002.4: acurácia de 93,29%, 92,02% e 95,13% em três conjuntos inéditos, abaixo de 98%; falta ampliar a linguagem e medir uma vez em conjunto novo; B-0004 IR-024.3: despacho P95 de 364 ms na API 30 e de 1.045 ms ao abrir telas, acima de 300 ms no emulador; causa não isolada; B-0005 Homologação física do Instant Response depende de aparelhos POCO das famílias C, M, X e F e da aprovação dos pilares 01 e 02
 
 Pendências por componente:
 
-- IR-001: NOT_STARTED 1, 2, 3, 4
-- IR-002: NOT_STARTED 1, 2, 3, 4
-- IR-003: NOT_STARTED 1, 2, 3
-- IR-004: NOT_STARTED 1, 2, 3
-- IR-005: NOT_STARTED 1, 2
-- IR-006: NOT_STARTED 1, 2, 3
-- IR-007: NOT_STARTED 1, 2, 3
-- IR-008: NOT_STARTED 1, 2, 3, 4
-- IR-009: NOT_STARTED 1, 2, 3, 4
-- IR-010: NOT_STARTED 1, 2, 3, 4
-- IR-011: NOT_STARTED 1, 2, 3
-- IR-012: NOT_STARTED 1, 2, 3
-- IR-013: NOT_STARTED 1, 2
-- IR-014: NOT_STARTED 1, 2
-- IR-015: NOT_STARTED 1, 2, 3
-- IR-016: NOT_STARTED 1, 2
-- IR-017: NOT_STARTED 1, 2, 3, 4
-- IR-018: NOT_STARTED 1, 2, 3
-- IR-019: NOT_STARTED 1, 2, 3
-- IR-020: NOT_STARTED 1, 2, 3
-- IR-021: NOT_STARTED 1, 2, 3
-- IR-022: NOT_STARTED 1, 2, 3, 4
-- IR-023: NOT_STARTED 1, 2
-- IR-024: NOT_STARTED 1, 2, 3, 4
-- IR-025: NOT_STARTED 1, 2, 3, 4
-- PG: NOT_STARTED IG-001, IG-002, IG-003, IG-004, IG-005, IG-006, IG-007, IG-008, IG-009, IG-010, IG-011
+- IR-002: FAILED 4
+- IR-008: BLOCKED 4
+- IR-009: BLOCKED 4
+- IR-011: BLOCKED 3
+- IR-024: FAILED 3; BLOCKED 4
+- IR-025: BLOCKED 4
+- PG: NOT_STARTED IG-008; BLOCKED IG-010, IG-011
 
 ## Testes (última execução registrada)
 
@@ -215,11 +196,11 @@ Pendências por componente:
 - neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T15:42:01Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T12:25:57Z)
-- neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T13:34:16Z)
-- neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T12:38:43Z)
-- neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T13:34:17Z)
-- neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T13:34:18Z)
-- neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
+- neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T17:21:12Z)
+- neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T17:21:15Z)
+- neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T17:28:58Z)
+- neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T17:21:18Z)
+- neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T17:30:22Z)
 - neural-homologation-tools: 27 ok, 0 falhas, 0 pulados (2026-12-23T12:38:41Z)
 - neural-rehearsal-api30: 2 ok, 0 falhas, 0 pulados (2026-12-23T12:38:42Z)
 - instant-core-unit: 146 ok, 0 falhas, 0 pulados (2026-12-23T15:41:48Z)
@@ -232,6 +213,13 @@ Pendências por componente:
 - instant-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-23T15:41:57Z)
 - instant-regression-engine: 231 ok, 0 falhas, 0 pulados (2026-12-23T15:41:58Z)
 - instant-regression-neural: 181 ok, 0 falhas, 0 pulados (2026-12-23T15:42:02Z)
+- instant-instrumented-api27: 9 ok, 0 falhas, 0 pulados (2026-12-23T17:21:11Z)
+- instant-instrumented-api30: 9 ok, 0 falhas, 0 pulados (2026-12-23T17:21:13Z)
+- neural-cold-cache-r8: 7 ok, 0 falhas, 0 pulados (2026-12-23T17:21:17Z)
+- instant-instrumented-api36: 9 ok, 0 falhas, 0 pulados (2026-12-23T17:25:19Z)
+- instant-sample-r8: 2 ok, 0 falhas, 0 pulados (2026-12-23T17:25:21Z)
+- instant-rehearsal: 46 ok, 6 falhas, 0 pulados (2026-12-23T17:25:22Z)
+- instant-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T17:27:30Z)
 
 ## Evidências
 
@@ -239,6 +227,7 @@ Pendências por componente:
 - `catalog/poco/discrepancies.json` (static)
 - `docs/DEVICE_COMPATIBILITY.md` (document)
 - `docs/OEM_LIMITATIONS.md` (document)
+- `docs/instant/COMPATIBILITY.md` (testes instant-docs)
 - `docs/neural/COMPATIBILITY.md` (testes neural-docs)
 - `reports/audit/revisao-2.md` (audit)
 - `reports/elf.txt` (static)
@@ -257,6 +246,11 @@ Pendências por componente:
 - `reports/emulator/sample-api36-atd.json` (testes sample-api36-atd)
 - `reports/emulator/sample-api36.json` (testes sample-api36)
 - `reports/emulator/sample-api37.json` (testes sample-api37)
+- `reports/instant/instrumented/a27-38c3d81/instrumentation.txt` (testes instant-instrumented-api27)
+- `reports/instant/instrumented/a27-38c3d81/summary.json` (testes instant-rehearsal)
+- `reports/instant/instrumented/a30-38c3d81/instrumentation.txt` (testes instant-instrumented-api30)
+- `reports/instant/instrumented/a30-38c3d81/summary.json` (testes instant-sample-r8)
+- `reports/instant/instrumented/a36d-38c3d81/instrumentation.txt` (testes instant-instrumented-api36)
 - `reports/instant/tests/android-unit.txt` (testes instant-android-unit)
 - `reports/instant/tests/core-regression.txt` (testes instant-regression-core)
 - `reports/instant/tests/core-unit.txt` (testes instant-core-unit)
@@ -269,10 +263,11 @@ Pendências por componente:
 - `reports/instant/vulnerabilities.json` (testes instant-supply-chain)
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
-- `reports/neural/instrumented/a27-807f116/instrumentation.txt` (testes neural-instrumented-api27)
-- `reports/neural/instrumented/a30-8637655/instrumentation.txt` (testes neural-instrumented-api30)
-- `reports/neural/instrumented/a36-807f116/instrumentation.txt` (testes neural-instrumented-api36)
-- `reports/neural/instrumented/a36-807f116/logcat-homologation.txt` (testes neural-sample-r8)
+- `reports/neural/instrumented/a27-38c3d81/instrumentation.txt` (testes neural-instrumented-api27)
+- `reports/neural/instrumented/a30-38c3d81/instrumentation.txt` (testes neural-instrumented-api30)
+- `reports/neural/instrumented/a36d-38c3d81/LEIA.md` (testes neural-cold-cache-r8)
+- `reports/neural/instrumented/a36d-38c3d81/frio-1/rodada-1/logcat-homologation.txt` (testes neural-sample-r8)
+- `reports/neural/instrumented/a36d-38c3d81/instrumentation.txt` (testes neural-instrumented-api36)
 - `reports/neural/native-arm.json` (testes neural-native-arm)
 - `reports/neural/rehearsal/api30.json` (testes neural-rehearsal-api30)
 - `reports/neural/tests/android-unit-3.txt` (testes neural-android-unit)
