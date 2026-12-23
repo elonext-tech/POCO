@@ -3,18 +3,44 @@
  "id": "05",
  "slug": "05-smart-ram",
  "title": "Smart RAM",
- "spec": null,
- "requirements": null,
- "planning": null,
- "agents": [],
- "skills": [],
- "tests": [],
- "evidence": null,
- "audit": null,
+ "spec": "pillars/05-smart-ram/spec.md",
+ "requirements": "pillars/05-smart-ram/requirements.json",
+ "planning": "pillars/05-smart-ram/planning.md",
+ "agents": [
+  "poco-master",
+  "mobile-engineer",
+  "software-engineer",
+  "udp-testing",
+  "quality-auditor"
+ ],
+ "skills": [
+  "android-engineer",
+  "mobile-performance",
+  "mobile-testing"
+ ],
+ "tests": [
+  "memory-core-unit",
+  "memory-android-unit"
+ ],
+ "evidence": "reports/memory",
+ "audit": "reports/memory/audit",
  "dependencies": [
   "04"
  ],
- "history": [],
+ "history": [
+  {
+   "seq": 234,
+   "at": "2026-12-23T20:06:21Z",
+   "type": "pillar.anticipated",
+   "actor": "owner"
+  },
+  {
+   "seq": 235,
+   "at": "2026-12-23T20:06:43Z",
+   "type": "criteria.locked",
+   "actor": "cli"
+  }
+ ],
  "approval": null,
- "status": "LOCKED"
+ "status": "ANTICIPATED"
 }

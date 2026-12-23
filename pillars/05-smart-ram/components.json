@@ -1,0 +1,176 @@
+{
+ "SR-01": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "SR-02": {
+  "responsible": "mobile-engineer",
+  "dependsOn": []
+ },
+ "SR-03": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "SR-02"
+  ]
+ },
+ "SR-04": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "SR-02",
+   "SR-03"
+  ]
+ },
+ "SR-05": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "SR-02"
+  ]
+ },
+ "SR-06": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-04",
+   "SR-05",
+   "SR-07"
+  ]
+ },
+ "SR-07": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-02"
+  ]
+ },
+ "SR-08": {
+  "responsible": "software-engineer",
+  "dependsOn": []
+ },
+ "SR-09": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-08",
+   "SR-18"
+  ]
+ },
+ "SR-10": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-09"
+  ]
+ },
+ "SR-11": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-08"
+  ]
+ },
+ "SR-12": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-08"
+  ]
+ },
+ "SR-13": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-18"
+  ]
+ },
+ "SR-14": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-18"
+  ]
+ },
+ "SR-15": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-18"
+  ]
+ },
+ "SR-16": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "SR-18"
+  ]
+ },
+ "SR-17": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-18"
+  ]
+ },
+ "SR-18": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-06"
+  ]
+ },
+ "SR-19": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-18"
+  ]
+ },
+ "SR-20": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-18"
+  ]
+ },
+ "SR-21": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-06",
+   "SR-17"
+  ]
+ },
+ "SR-22": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-10",
+   "SR-16",
+   "SR-18"
+  ]
+ },
+ "SR-23": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "SR-09"
+  ]
+ },
+ "SR-24": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "SR-01"
+  ]
+ },
+ "SR-25": {
+  "responsible": "udp-testing",
+  "dependsOn": [
+   "SR-01",
+   "SR-02",
+   "SR-03",
+   "SR-04",
+   "SR-05",
+   "SR-06",
+   "SR-07",
+   "SR-08",
+   "SR-09",
+   "SR-10",
+   "SR-11",
+   "SR-12",
+   "SR-13",
+   "SR-14",
+   "SR-15",
+   "SR-16",
+   "SR-17",
+   "SR-18",
+   "SR-19",
+   "SR-20",
+   "SR-21",
+   "SR-22",
+   "SR-23",
+   "SR-24"
+  ]
+ }
+}

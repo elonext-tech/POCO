@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 233,
- "eventHash": "419b1ebbce0cf314a1f97a1a6dc8dd1e13cfc45bbfa17552ee62f58ca73d0d07",
- "updatedAt": "2026-12-23T19:35:27Z",
+ "seq": 235,
+ "eventHash": "5c78ea0e806f12a699e76f6f68550e2c9b8da9fa7bc98c5b866b501e2ec5fbae",
+ "updatedAt": "2026-12-23T20:06:43Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -210,11 +210,24 @@
    ]
   },
   "05": {
-   "status": "LOCKED",
+   "status": "ANTICIPATED",
    "approval": null,
-   "criteriaSha256": null,
+   "criteriaSha256": "eb6631c42c8ee2383d026741543bebcd96041d67687629d897fa57f384a6b5da",
    "requiredDocs": [],
-   "history": []
+   "history": [
+    {
+     "seq": 234,
+     "at": "2026-12-23T20:06:21Z",
+     "type": "pillar.anticipated",
+     "actor": "owner"
+    },
+    {
+     "seq": 235,
+     "at": "2026-12-23T20:06:43Z",
+     "type": "criteria.locked",
+     "actor": "cli"
+    }
+   ]
   },
   "06": {
    "status": "LOCKED",
@@ -19241,5 +19254,5 @@
   }
  ],
  "note": "Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Não iniciar o Pilar 05 sem pedido do proprietário. Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "8cb6ed01fd8fbd4506c5144f94004bdd55e231143ba3e52488c3b34a7148679d"
+ "checksum": "16d3e5b1b6d9867334b31033eef65e0d241a9fb3b7370b888e29b36aaaaf336b"
 }

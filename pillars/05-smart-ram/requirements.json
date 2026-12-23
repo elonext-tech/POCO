@@ -1,0 +1,1616 @@
+{
+ "schemaVersion": 1,
+ "pillar": "05",
+ "requiredDocsCount": 12,
+ "components": [
+  {
+   "id": "SR-01",
+   "title": "Smart RAM Core",
+   "ownerCriteria": "Núcleo central independente do Android: estado global, contratos tipados, orçamento, coordenação dos consumidores e decisões determinísticas.",
+   "criteria": [
+    {
+     "id": "SR-01.1",
+     "title": "O núcleo compila e roda sem nenhuma classe do Android e só depende de contratos dos pilares anteriores",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-01.2",
+     "title": "Um único controlador recebe sinais, decide o nível e publica um retrato imutável do estado da memória",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-01.3",
+     "title": "A mesma sequência de leituras, sinais e tempos produz sempre as mesmas decisões",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-01.4",
+     "title": "O controlador inicia, para e fecha sem deixar trabalho, ouvinte ou reserva ativos, e pode ser iniciado de novo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-02",
+   "title": "Physical Memory Detection",
+   "ownerCriteria": "Detectar a memória física e diferenciar RAM reportada, disponível, heap Java, nativa, compartilhada, swap e memória virtual.",
+   "criteria": [
+    {
+     "id": "SR-02.1",
+     "title": "RAM física, disponível, heap Java, nativa, compartilhada e swap são campos separados, cada um com origem própria",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-02.2",
+     "title": "Swap e expansão virtual nunca entram na RAM física nem aumentam o orçamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-02.3",
+     "title": "Valor que o sistema não informa fica ausente, nunca zero nem estimado como medido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-02.4",
+     "title": "Os valores detectados foram conferidos com o dumpsys em aparelhos POCO reais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-03",
+   "title": "Real-Time Memory Monitor",
+   "ownerCriteria": "Monitorar memória disponível, PSS, RSS, heap gerenciado, heap nativo e baixa memória com amostragem controlada.",
+   "criteria": [
+    {
+     "id": "SR-03.1",
+     "title": "Em repouso e com nível normal não há leitura periódica agendada; o Android avisa por evento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-03.2",
+     "title": "PSS e RSS só são lidos quando pedidos, em intervalo mínimo próprio, por custarem mais que a leitura rápida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-03.3",
+     "title": "O ouvinte é registrado uma vez e removido ao parar, fechar ou falhar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-03.4",
+     "title": "O custo do monitor foi medido em aparelho real, em repouso e em uso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-04",
+   "title": "Memory Pressure Intelligence",
+   "ownerCriteria": "Classificar a pressão em desconhecida, normal, moderada, elevada e crítica, com callbacks por versão e tratamento de dados antigos, ausentes e inconsistentes.",
+   "criteria": [
+    {
+     "id": "SR-04.1",
+     "title": "Os cinco níveis existem, e o maior risco entre os sinais confiáveis prevalece",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-04.2",
+     "title": "Cada aviso do Android é traduzido conforme a versão; interface oculta não é tratada como falta de memória",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-04.3",
+     "title": "Leitura vencida, ausente ou impossível não conta, e sem leitura confiável o nível é desconhecido, nunca normal",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-04.4",
+     "title": "O aumento vale na hora, e a redução desce um nível por vez depois de estabilidade; perder a leitura não reduz nível alto",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-05",
+   "title": "Adaptive RAM Profiles",
+   "ownerCriteria": "Perfis para aparelhos de entrada, intermediários e avançados, sem usar a RAM total como única condição para liberar modelos.",
+   "criteria": [
+    {
+     "id": "SR-05.1",
+     "title": "O perfil vem da RAM física, do limite de pouca memória, da classe de heap e da marca de aparelho de pouca RAM",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-05.2",
+     "title": "Informação ausente leva ao perfil mais conservador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-05.3",
+     "title": "RAM total alta não libera modelo quando a memória disponível ou o nível não permitem",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-05.4",
+     "title": "Os perfis foram calibrados com medições em aparelhos das famílias C, M, X e F",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-06",
+   "title": "Dynamic Memory Budget",
+   "ownerCriteria": "Calcular o limite por tarefa com memória disponível, limites do processo, reservas, necessidades do sistema, pico previsto, temperatura e simultaneidade.",
+   "criteria": [
+    {
+     "id": "SR-06.1",
+     "title": "O orçamento considera disponível, reserva do sistema, reservas ativas, pico previsto, heap do processo e tarefas simultâneas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-06.2",
+     "title": "O orçamento nunca aumenta quando a pressão aumenta, em todos os perfis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-06.3",
+     "title": "O resultado nunca supera a política do POCO Engine, o orçamento do Neural Engine nem o limite térmico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-06.4",
+     "title": "Uma redução dos pilares 01 ou 04 vale para o próximo pedido, sem nova leitura de memória",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-07",
+   "title": "System Memory Reserve",
+   "ownerCriteria": "Preservar memória para o Android e outros aplicativos, com margens adaptativas fundamentadas em medições.",
+   "criteria": [
+    {
+     "id": "SR-07.1",
+     "title": "A reserva nunca é menor que o limite de pouca memória informado pelo Android",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-07.2",
+     "title": "A margem cresce com as quedas de memória disponível já observadas no aparelho e tem teto declarado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-07.3",
+     "title": "Com jogo, câmera ou outro aplicativo em uso a reserva aumenta, nunca diminui",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-07.4",
+     "title": "A reserva evitou o encerramento de outros aplicativos em aparelho real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-08",
+   "title": "Model Registry",
+   "ownerCriteria": "Cadastro central dos modelos: identificador, versão, formato, tamanho, memória estimada, pico medido, backend, dependências, estado e hash.",
+   "criteria": [
+    {
+     "id": "SR-08.1",
+     "title": "Cada modelo informa identificador, versão, formato, tamanho, memória estimada, pico medido, backends, dependências, estado e hash",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-08.2",
+     "title": "Valor não medido fica ausente e nunca é preenchido por estimativa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-08.3",
+     "title": "Id repetido, hash malformado, dependência ausente ou circular são recusados com motivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-08.4",
+     "title": "O cadastro é criado a partir dos manifestos do pilar 02 sem ler nenhum modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-09",
+   "title": "Intelligent Model Loader",
+   "ownerCriteria": "Carregar só quando necessário, com ciclo de vida completo, sem carga duplicada nem corrida.",
+   "criteria": [
+    {
+     "id": "SR-09.1",
+     "title": "O ciclo UNLOADED, QUEUED, LOADING, READY, IN_USE, EVICTING, FAILED e CANCELLED só admite transições declaradas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-09.2",
+     "title": "Pedidos simultâneos do mesmo modelo resultam em uma única carga compartilhada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-09.3",
+     "title": "Falha ou cancelamento em qualquer etapa devolve a reserva e fecha o que foi aberto",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-09.4",
+     "title": "A reserva do pico é feita antes de abrir o modelo e reduzida ao valor estável depois",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-10",
+   "title": "Automatic Model Unloader",
+   "ownerCriteria": "Liberar modelos ociosos por pressão, prioridade, inatividade, demanda prevista e custo de recarregamento.",
+   "criteria": [
+    {
+     "id": "SR-10.1",
+     "title": "Modelo com referência ativa nunca é descarregado, nem em nível crítico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-10.2",
+     "title": "A escolha considera pressão, prioridade, inatividade, demanda prevista e custo de recarga, de forma determinística",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-10.3",
+     "title": "O prazo de inatividade cai quando a pressão sobe",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-10.4",
+     "title": "O descarregamento fecha o recurso e devolve a reserva exatamente uma vez",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-11",
+   "title": "Memory-Mapped Models",
+   "ownerCriteria": "Usar mmap quando formato e backend permitirem, sem copiar arquivos completos para o heap, medindo o impacto real.",
+   "criteria": [
+    {
+     "id": "SR-11.1",
+     "title": "O modelo mapeado é servido ao pilar 02 como buffer somente leitura, sem cópia completa para o heap nem para memória direta",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-11.2",
+     "title": "A integridade é conferida antes do uso, e arquivo alterado, truncado ou fora do diretório é recusado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-11.3",
+     "title": "Quando o mapeamento não é possível, vale o carregamento atual do pilar 02, e o motivo fica registrado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-11.4",
+     "title": "Page faults, memória residente e latência do mapeamento foram medidos em aparelho real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-12",
+   "title": "Model Quantization Controller",
+   "ownerCriteria": "Selecionar variantes quantizadas compatíveis, por qualidade, memória, latência e backend, sem converter no aparelho.",
+   "criteria": [
+    {
+     "id": "SR-12.1",
+     "title": "A variante escolhida cabe no orçamento e é suportada pelo backend disponível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-12.2",
+     "title": "Variante sem qualidade medida ou com perda acima do limite declarado nunca é escolhida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-12.3",
+     "title": "Latência só pesa quando foi medida; ausência de medição é informada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-12.4",
+     "title": "Nenhum código converte ou gera modelos no aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-13",
+   "title": "KV Cache Manager",
+   "ownerCriteria": "Gerenciar o cache de inferência: contexto, capacidade, descarte, reutilização, isolamento entre sessões e quantização comprovada.",
+   "criteria": [
+    {
+     "id": "SR-13.1",
+     "title": "Contexto e capacidade têm limite em tokens e em bytes, reservado no coordenador único",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-13.2",
+     "title": "Uma sessão nunca lê nem reutiliza o cache de outra, e o conteúdo é apagado ao devolver",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-13.3",
+     "title": "A reutilização só ocorre para prefixo idêntico do mesmo modelo, versão e configuração",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-13.4",
+     "title": "Quantização do cache só é aceita quando o motor a comprova; o cache nunca é gravado como memória do usuário",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-14",
+   "title": "Tensor Memory Optimizer",
+   "ownerCriteria": "Reduzir alocações e cópias, reutilizando buffers só com tamanho, tipo, alinhamento e vida útil compatíveis.",
+   "criteria": [
+    {
+     "id": "SR-14.1",
+     "title": "Um buffer só é reutilizado quando tamanho, tipo e alinhamento são compatíveis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-14.2",
+     "title": "Buffer emprestado nunca é entregue a outro pedido, e devolvê-lo duas vezes é recusado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-14.3",
+     "title": "Dados de um pedido não aparecem no seguinte",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-14.4",
+     "title": "Os buffers parados têm limite em bytes e são soltos sob pressão",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-15",
+   "title": "Native Memory Manager",
+   "ownerCriteria": "Gerenciar recursos C++, JNI e buffers nativos, com liberação em cancelamento, exceção, falha, encerramento e trocas.",
+   "criteria": [
+    {
+     "id": "SR-15.1",
+     "title": "O recurso nativo é liberado exatamente uma vez em sucesso, exceção, cancelamento, falha de início e encerramento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-15.2",
+     "title": "Uso depois do fechamento é recusado, e fechar durante o uso espera o último uso terminar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-15.3",
+     "title": "Trocar de modelo ou de backend libera o recurso anterior e a sua reserva",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-15.4",
+     "title": "Recurso esquecido aparece no diagnóstico com dono e tamanho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-16",
+   "title": "Smart Cache Engine",
+   "ownerCriteria": "Cache com limite em bytes, LRU ponderado por custo, prioridade e último acesso, protegendo entradas em uso.",
+   "criteria": [
+    {
+     "id": "SR-16.1",
+     "title": "O total nunca passa do limite em bytes, e entrada maior que o limite é recusada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-16.2",
+     "title": "O descarte pondera custo, prioridade e último acesso, de forma determinística",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-16.3",
+     "title": "Entrada em uso não é descartada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-16.4",
+     "title": "A redução do limite vale na hora para as entradas livres e, para as em uso, na devolução",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-17",
+   "title": "Priority Memory Scheduler",
+   "ownerCriteria": "Classificar tarefas de comandos locais a segundo plano, sem que tarefas pesadas bloqueiem comandos simples.",
+   "criteria": [
+    {
+     "id": "SR-17.1",
+     "title": "As seis classes de tarefa têm ordem declarada, e a espera respeita prioridade e chegada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-17.2",
+     "title": "Um comando local leve é atendido em todos os níveis, inclusive com a memória toda reservada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-17.3",
+     "title": "Uma tarefa que não cabe não impede para sempre as que cabem, e tem prazo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-17.4",
+     "title": "O comando rápido do pilar 03 funciona sob pressão crítica sem carregar modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-18",
+   "title": "Global Allocation Coordinator",
+   "ownerCriteria": "Reservas centralizadas em um coordenador, com aquisição e liberação atômicas, filas limitadas, cancelamento e prazos.",
+   "criteria": [
+    {
+     "id": "SR-18.1",
+     "title": "Reservas concorrentes nunca ultrapassam o limite vigente e nenhuma é contada duas vezes",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-18.2",
+     "title": "A fila tem tamanho máximo e recusa o excedente com motivo; prazo vencido e cancelamento saem da fila",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-18.3",
+     "title": "Toda reserva é devolvida uma única vez em sucesso, erro e cancelamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-18.4",
+     "title": "Milhares de pedidos concorrentes terminam sem impasse e com zero bytes reservados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-19",
+   "title": "Voice Memory Protection",
+   "ownerCriteria": "Contrato de memória para os futuros motores de voz, sem modelos redundantes e sem antecipar o pilar 07.",
+   "criteria": [
+    {
+     "id": "SR-19.1",
+     "title": "O contrato separa o essencial de ativação e reconhecimento do que é descartável",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-19.2",
+     "title": "Dois modelos de voz com a mesma função não ficam reservados ao mesmo tempo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-19.3",
+     "title": "O essencial de voz é mantido sob pressão elevada enquanto houver escuta, e solto ao encerrar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-19.4",
+     "title": "Nenhum motor, modelo, permissão ou captura de voz foi incluído",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-20",
+   "title": "Vision Memory Protection",
+   "ownerCriteria": "Política de memória para câmera e visão: quadros, resolução, buffers, tensores, ciclo de vida e liberação.",
+   "criteria": [
+    {
+     "id": "SR-20.1",
+     "title": "Quadros em memória e resolução têm limite por nível, calculado em bytes antes de reservar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-20.2",
+     "title": "Quadro novo sem vaga é recusado, sem fila crescente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-20.3",
+     "title": "Fechar a câmera devolve quadros, buffers e tensores, inclusive com erro no meio",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-20.4",
+     "title": "Nenhum código de câmera, permissão ou motor de visão foi incluído",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-21",
+   "title": "Game Compatibility Mode",
+   "ownerCriteria": "Proteger a experiência em jogos reduzindo a própria IA e preservando comandos leves, sem técnica invasiva.",
+   "criteria": [
+    {
+     "id": "SR-21.1",
+     "title": "Em modo de jogo a IA pesada é suspensa e os caches e modelos ociosos são reduzidos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-21.2",
+     "title": "Comandos locais leves continuam atendidos em modo de jogo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-21.3",
+     "title": "A entrada no modo vem do aplicativo ou do estado do próprio processo, sem permissão, injeção, acessibilidade ou lista de aplicativos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-21.4",
+     "title": "A memória e a fluidez de um jogo foram medidas com e sem o modo em aparelho real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-22",
+   "title": "Emergency RAM Recovery",
+   "ownerCriteria": "Recuperar memória em sete passos ordenados, sem encerrar outros aplicativos, root ou coletas forçadas.",
+   "criteria": [
+    {
+     "id": "SR-22.1",
+     "title": "Em nível crítico a ordem é bloquear, cancelar, soltar caches, descarregar ociosos e reduzir o orçamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-22.2",
+     "title": "Só tarefas não prioritárias são canceladas, uma vez cada, e os dados persistentes do usuário não são tocados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-22.3",
+     "title": "A recuperação é gradual, e nova pressão durante ela volta a restringir na hora",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-22.4",
+     "title": "Não há encerramento de outros aplicativos, root, coleta forçada nem limpador no código",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "SR-23",
+   "title": "Lifecycle & Process Recovery",
+   "ownerCriteria": "Recuperar após encerramento, reinício do processo, falha de backend e mudança de estado, com estado mínimo.",
+   "criteria": [
+    {
+     "id": "SR-23.1",
+     "title": "Só o estado mínimo é gravado, de forma atômica, sem texto, imagem ou dado pessoal",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-23.2",
+     "title": "Depois de reiniciar, o estado volta sem carregar nenhum modelo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-23.3",
+     "title": "Estado corrompido, antigo ou de outra versão é descartado sem falhar o início",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-23.4",
+     "title": "A recuperação foi conferida após encerramento real pelo HyperOS",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-24",
+   "title": "Memory Benchmark & Diagnostics",
+   "ownerCriteria": "Medir PSS, heaps, carga, latência fria e quente, descarregamento, pressão, vazamentos e ciclos, identificando o ambiente.",
+   "criteria": [
+    {
+     "id": "SR-24.1",
+     "title": "A ferramenta mede pico de PSS, heaps, tempo de carga, latência fria e quente, memória após descarga e ciclos repetidos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-24.2",
+     "title": "Ciclos repetidos de carga e descarga não deixam reserva nem crescimento contínuo de memória",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-24.3",
+     "title": "O custo do próprio Smart RAM e o efeito no Instant Response foram medidos e publicados, rotulados por ambiente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-24.4",
+     "title": "PSS, latência e ciclos foram medidos em aparelho real com o roteiro físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "SR-25",
+   "title": "Independent RAM Validation",
+   "ownerCriteria": "Revisão independente de vazamentos, corridas, limites, cancelamentos, recursos nativos, estados, integração e dependências.",
+   "criteria": [
+    {
+     "id": "SR-25.1",
+     "title": "Quem revisou não implementou, e cada componente tem veredito próprio",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-25.2",
+     "title": "Os cenários obrigatórios têm teste escrito fora da implementação",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-25.3",
+     "title": "Corridas, falhas injetadas e cancelamentos foram exercitados de forma repetida e determinística",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "SR-25.4",
+     "title": "Os achados graves e médios da revisão foram corrigidos e conferidos de novo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "SG-001",
+   "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "SG-002",
+   "title": "A execução instrumentada passa no Android 8.1, 11 e 16 emulados",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "SG-003",
+   "title": "Nenhuma permissão nova, dependência paga ou vulnerabilidade conhecida",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "SG-004",
+   "title": "O custo do Smart RAM está medido e documentado",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "SG-005",
+   "title": "Nenhum pilar anterior regrediu",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "SG-006",
+   "title": "Auditoria de segurança do Smart RAM sem achado grave aberto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "SG-007",
+   "title": "Revisão independente do pilar aprovada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "audit"
+  },
+  {
+   "id": "SG-008",
+   "title": "Os documentos obrigatórios estão completos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "documents"
+  },
+  {
+   "id": "SG-009",
+   "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "SG-010",
+   "title": "Pilares 01 a 04 aprovados, com homologação física concluída",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  }
+ ]
+}

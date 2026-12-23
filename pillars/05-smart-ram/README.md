@@ -1,5 +1,6 @@
 # Pilar 05: Smart RAM
 
-Status: LOCKED. Depende da aprovação do pilar 04.
+Antecipado pelo proprietário em 23/12/2026, só para desenvolvimento. Decide quanta memória a IA pode usar agora e devolve o que não precisa.
 
-A especificação ainda não foi fornecida pelo proprietário. Nenhum conteúdo deve ser criado aqui antes da liberação pelo gate; os campos de `pillar.json` estão reservados.
+- `memory-core`: decisão, sem Android. `memory`: leitura das APIs do Android.
+- Especificação: `spec.md`. Critérios: `requirements.json`. Documentos: `docs/memory/`.

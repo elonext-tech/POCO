@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 233, 2026-12-23T19:35:27Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 235, 2026-12-23T20:06:43Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `claude/pilar-04-thermal-control` |
-| Commit na geração | `53f6b30 Pilar 04: execução no Android 11 emulado e conferência do TG-002` |
-| Última atividade | 2026-12-23T19:35:27Z |
+| Branch | `claude/pilar-05-smart-ram` |
+| Commit na geração | `9bd6ace Pilar 04: 90 critérios executáveis verificados, 10 aguardando aparelho físico` |
+| Última atividade | 2026-12-23T20:06:43Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -191,6 +191,44 @@ Pendências por componente:
 - TC-22: BLOCKED 4
 - TC-24: BLOCKED 4
 - PG: BLOCKED TG-009, TG-010
+
+## Pilar 05 Smart RAM: desenvolvimento antecipado
+
+O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
+
+- Implementação: 0.0% (0/110 obrigatórios)
+- Homologação: 0.0% (0/110 obrigatórios)
+- Tarefas em andamento: nenhuma
+- Bloqueios abertos: nenhum
+
+Pendências por componente:
+
+- SR-01: NOT_STARTED 1, 2, 3, 4
+- SR-02: NOT_STARTED 1, 2, 3, 4
+- SR-03: NOT_STARTED 1, 2, 3, 4
+- SR-04: NOT_STARTED 1, 2, 3, 4
+- SR-05: NOT_STARTED 1, 2, 3, 4
+- SR-06: NOT_STARTED 1, 2, 3, 4
+- SR-07: NOT_STARTED 1, 2, 3, 4
+- SR-08: NOT_STARTED 1, 2, 3, 4
+- SR-09: NOT_STARTED 1, 2, 3, 4
+- SR-10: NOT_STARTED 1, 2, 3, 4
+- SR-11: NOT_STARTED 1, 2, 3, 4
+- SR-12: NOT_STARTED 1, 2, 3, 4
+- SR-13: NOT_STARTED 1, 2, 3, 4
+- SR-14: NOT_STARTED 1, 2, 3, 4
+- SR-15: NOT_STARTED 1, 2, 3, 4
+- SR-16: NOT_STARTED 1, 2, 3, 4
+- SR-17: NOT_STARTED 1, 2, 3, 4
+- SR-18: NOT_STARTED 1, 2, 3, 4
+- SR-19: NOT_STARTED 1, 2, 3, 4
+- SR-20: NOT_STARTED 1, 2, 3, 4
+- SR-21: NOT_STARTED 1, 2, 3, 4
+- SR-22: NOT_STARTED 1, 2, 3, 4
+- SR-23: NOT_STARTED 1, 2, 3, 4
+- SR-24: NOT_STARTED 1, 2, 3, 4
+- SR-25: NOT_STARTED 1, 2, 3, 4
+- PG: NOT_STARTED SG-001, SG-002, SG-003, SG-004, SG-005, SG-006, SG-007, SG-008, SG-009, SG-010
 
 ## Testes (última execução registrada)
 
