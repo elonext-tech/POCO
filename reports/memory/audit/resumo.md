@@ -60,7 +60,7 @@ O udp-testing escreveu os cenários 1 a 22 na pasta `scenario/`, a partir dos co
 | 20 | Aplicativo em segundo plano | `PressureScenariosTest` | 3 | udp-testing |
 | 21 | Comandos rápidos sob pressão | `PressureScenariosTest` | 1 | udp-testing |
 | 22 | Ciclos repetidos de carga e descarga | `ModelScenariosTest`, `ResourceScenariosTest` | 2 | udp-testing |
-| 23 | Compatibilidade Android | `reports/memory/instrumented/api{27,36}/` (API 30 pendente) e `AndroidMemoryPlatformTest` | 10 por versão | poco-master e mobile-engineer; conferido pelo auditor |
+| 23 | Compatibilidade Android | `reports/memory/instrumented/api{27,36}/` (API 30 reprovada e pendente) e `AndroidMemoryPlatformTest` | 10 por versão | poco-master e mobile-engineer; conferido pelo auditor |
 | 24 | Regressão dos pilares anteriores | `reports/memory/tests/regressao.txt` | suítes dos pilares 01 a 04 | testes já existentes, sem alteração |
 | 25 | Auditoria de segurança | `auditoria-1` a `auditoria-3-neural-e-seguranca.md` | três rodadas | quality-auditor |
 
@@ -90,3 +90,5 @@ O udp-testing escreveu os cenários 1 a 22 na pasta `scenario/`, a partir dos co
 Cada um tem teste em `memory-core/src/test/kotlin/com/elonext/poco/memory/audit/`. Quatro testes escritos pelos auditores foram ajustados depois de entregues; os auditores leram cada mudança e a consideraram legítima. O último, na rodada 4, usava o mesmo modelo onde o caso exigia dois (`auditoria-6-controle.md`).
 
 Os achados baixos abertos estão em `docs/memory/SECURITY.md`.
+
+Os relatórios originais citam BUG-0016; ele foi substituído por BUG-0017 só para corrigir o título. A falha da API 30 continua aberta. Os achados e a correção do parecer sobre as suítes estão em `auditoria-10-api30.md`.

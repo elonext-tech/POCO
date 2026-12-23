@@ -31,7 +31,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | SR-23 Lifecycle & Process Recovery | mobile-engineer | 09 | 3/4 | 3/4 | Bloqueado |
 | SR-24 Memory Benchmark & Diagnostics | poco-master | 01 | 3/4 | 3/4 | Bloqueado |
 | SR-25 Independent RAM Validation | udp-testing | 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 | 4/4 | 4/4 | Validado |
-| PG Portões do pilar |  | nenhum | 7/10 | 7/10 | Bloqueado |
+| PG Portões do pilar |  | nenhum | 6/10 | 6/10 | Bloqueado |
 
 ## SR-01 Smart RAM Core
 
@@ -262,8 +262,8 @@ Implementação e homologação são contagens separadas. Um critério que exige
 
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
-| SG-001 Todas as suítes do pilar passam sem falha nem teste pulado | Validado | `memory-core/build.gradle.kts`<br>`memory/build.gradle.kts` | `memory-core-unit`<br>`memory-android-unit`<br>`memory-policy`<br>`memory-homologation-script` | `reports/memory/tests/core-unit.txt`<br>`reports/memory/tests/android-unit.txt`<br>`reports/memory/tests/python.txt`<br>`reports/memory/audit/auditoria-8-provas.md`<br>`reports/memory/audit/auditoria-9-fechamento.md` |
-| SG-002 A execução instrumentada passa no Android 8.1, 11 e 16 emulados | Bloqueado | `memory/build.gradle.kts` | `memory-instrumented-api27`<br>`memory-instrumented-api36` | `reports/memory/instrumented/api27/instrumentacao.txt`<br>`reports/memory/instrumented/api36/instrumentacao.txt` |
+| SG-001 Todas as suítes do pilar passam sem falha nem teste pulado | Bloqueado | `memory-core/build.gradle.kts`<br>`memory/build.gradle.kts` | `memory-core-unit`<br>`memory-android-unit`<br>`memory-policy`<br>`memory-homologation-script`<br>`memory-instrumented-api27`<br>`memory-instrumented-api30`<br>`memory-instrumented-api36` | `reports/memory/tests/core-unit.txt`<br>`reports/memory/tests/android-unit.txt`<br>`reports/memory/tests/python.txt` |
+| SG-002 A execução instrumentada passa no Android 8.1, 11 e 16 emulados | Bloqueado | `memory/build.gradle.kts` | `memory-instrumented-api27`<br>`memory-instrumented-api30`<br>`memory-instrumented-api36` | `reports/memory/instrumented/api27/instrumentacao.txt`<br>`reports/memory/instrumented/api36/instrumentacao.txt` |
 | SG-003 Nenhuma permissão nova, dependência paga ou vulnerabilidade conhecida | Validado | `memory/build.gradle.kts`<br>`memory-core/build.gradle.kts` | `memory-policy` | `reports/memory/vulnerabilities.json`<br>`reports/memory/sbom.cdx.json`<br>`reports/memory/audit/auditoria-3-neural-e-seguranca.md` |
 | SG-004 O custo do Smart RAM está medido e documentado | Validado | `memory-core/src/main/kotlin/com/elonext/poco/memory/benchmark/MemoryBenchmark.kt`<br>`docs/memory/BENCHMARK.md` | `memory-core-unit::PillarIntegrationTest` | `reports/memory/benchmark/host.json`<br>`docs/memory/BENCHMARK.md`<br>`reports/memory/audit/auditoria-8-provas.md` |
 | SG-005 Nenhum pilar anterior regrediu | Validado | `memory-core/src/main/kotlin/com/elonext/poco/memory/MemoryHost.kt` | `memory-regression-core`<br>`memory-regression-engine`<br>`memory-regression-neural-core`<br>`memory-regression-neural`<br>`memory-regression-instant-core`<br>`memory-regression-instant`<br>`memory-regression-thermal-core`<br>`memory-regression-thermal` | `reports/memory/tests/regressao.txt`<br>`reports/memory/audit/auditoria-8-provas.md` |

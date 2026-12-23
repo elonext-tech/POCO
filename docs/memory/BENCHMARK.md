@@ -44,7 +44,7 @@ Em emulação completa por software, com disputa de CPU. Os tempos servem só pa
 
 A reavaliação completa levou 42 ms (API 27) e 95 ms (API 36) de mediana, dominada por chamadas ao sistema num emulador lento. Por isso, chame `start()`, `refresh()` e `measure()` fora da thread principal.
 
-No Android 11 (API 30) emulado, o sistema não terminou de iniciar neste ambiente; a execução ficou pendente.
+No Android 11 (API 30) emulado não há medição válida: a única execução teve 5 testes aprovados e 3 falhas, e o sistema do emulador caiu antes do fim (`reports/memory/instrumented/api30/tentativa-reprovada.txt`).
 
 ## Leitura da memória
 

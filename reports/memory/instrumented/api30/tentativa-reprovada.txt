@@ -1,0 +1,188 @@
+TENTATIVA REPROVADA: 5 aprovados, 3 falhas, 1 interrompido pela queda (contado como falha) e 1 que não começou (contado como pulado). commit 0243ea1 ambiente emulador API 30 APK sha256 0dfd765540ed707f29bde09cc2cced975f5151110bc858acb685c0a3cd763873
+O sistema do emulador já havia reiniciado antes da instalação e caiu durante o nono teste.
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.elonext.poco.memory.android.MemoryDeviceTest:
+INSTRUMENTATION_STATUS: test=processReadingIsReal
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=processReadingIsReal
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=listenerRegistersAndIsRemoved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=listenerRegistersAndIsRemoved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=exitHistoryAnswersWhereItExists
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=exitHistoryAnswersWhereItExists
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=systemReadingMatchesTheActivityManager
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=systemReadingMatchesTheActivityManager
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=storeSurvivesANewInstance
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryDeviceTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.io.IOException: Failed to create directory for /data/user/0/com.elonext.poco.memory.android.test/cache/memory-device-test/poco-memory-state.json.new
+	at android.util.AtomicFile.startWrite(AtomicFile.java:127)
+	at android.util.AtomicFile.startWrite(AtomicFile.java:106)
+	at com.elonext.poco.memory.android.FileStateStore.save(FileStateStore.kt:38)
+	at com.elonext.poco.memory.android.MemoryDeviceTest.storeSurvivesANewInstance(MemoryDeviceTest.kt:72)
+
+INSTRUMENTATION_STATUS: stream=
+Error in storeSurvivesANewInstance(com.elonext.poco.memory.android.MemoryDeviceTest):
+java.io.IOException: Failed to create directory for /data/user/0/com.elonext.poco.memory.android.test/cache/memory-device-test/poco-memory-state.json.new
+	at android.util.AtomicFile.startWrite(AtomicFile.java:127)
+	at android.util.AtomicFile.startWrite(AtomicFile.java:106)
+	at com.elonext.poco.memory.android.FileStateStore.save(FileStateStore.kt:38)
+	at com.elonext.poco.memory.android.MemoryDeviceTest.storeSurvivesANewInstance(MemoryDeviceTest.kt:72)
+
+INSTRUMENTATION_STATUS: test=storeSurvivesANewInstance
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.elonext.poco.memory.android.NeuralMemoryDeviceTest:
+INSTRUMENTATION_STATUS: test=poolReusesAndNeverLeaksEvenWhenAlignmentIsUnsupported
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=poolReusesAndNeverLeaksEvenWhenAlignmentIsUnsupported
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=modelIsMappedAndVerifiedFromPrivateStorage
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.NeuralMemoryDeviceTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.io.FileNotFoundException: /data/user/0/com.elonext.poco.memory.android.test/no_backup/mapped-test/m.tflite: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:492)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:236)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:186)
+	at kotlin.io.FilesKt__FileReadWriteKt.writeBytes(FileReadWrite.kt:118)
+	at com.elonext.poco.memory.android.NeuralMemoryDeviceTest.modelIsMappedAndVerifiedFromPrivateStorage(NeuralMemoryDeviceTest.kt:47)
+	... 32 trimmed
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7542)
+	at libcore.io.IoBridge.open(IoBridge.java:478)
+	... 37 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in modelIsMappedAndVerifiedFromPrivateStorage(com.elonext.poco.memory.android.NeuralMemoryDeviceTest):
+java.io.FileNotFoundException: /data/user/0/com.elonext.poco.memory.android.test/no_backup/mapped-test/m.tflite: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:492)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:236)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:186)
+	at kotlin.io.FilesKt__FileReadWriteKt.writeBytes(FileReadWrite.kt:118)
+	at com.elonext.poco.memory.android.NeuralMemoryDeviceTest.modelIsMappedAndVerifiedFromPrivateStorage(NeuralMemoryDeviceTest.kt:47)
+	... 32 trimmed
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:254)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:166)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7542)
+	at libcore.io.IoBridge.open(IoBridge.java:478)
+	... 37 more
+
+INSTRUMENTATION_STATUS: test=modelIsMappedAndVerifiedFromPrivateStorage
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+com.elonext.poco.memory.android.MemoryHomologationTest:
+INSTRUMENTATION_STATUS: test=nivelRealECicloDeVida
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<true> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.elonext.poco.memory.android.MemoryHomologationTest.nivelRealECicloDeVida(MemoryHomologationTest.kt:107)
+
+INSTRUMENTATION_STATUS: stream=
+Error in nivelRealECicloDeVida(com.elonext.poco.memory.android.MemoryHomologationTest):
+java.lang.AssertionError: expected:<true> but was:<null>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.elonext.poco.memory.android.MemoryHomologationTest.nivelRealECicloDeVida(MemoryHomologationTest.kt:107)
+
+INSTRUMENTATION_STATUS: test=nivelRealECicloDeVida
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.elonext.poco.memory.android.MemoryHomologationTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=10
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=custoDoSmartRamMedidoNoAparelho
+INSTRUMENTATION_STATUS_CODE: 1
+onError: commandError=false message=INSTRUMENTATION_ABORTED: System has crashed.
+INSTRUMENTATION_ABORTED: System has crashed.
+

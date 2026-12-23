@@ -3963,7 +3963,8 @@
       }
      ],
      "limitations": [
-      "A sugestão de modelos recentes ganha data nova a cada início (achado baixo aberto)."
+      "A sugestão de modelos recentes ganha data nova a cada início (achado baixo aberto).",
+      "Recuperação sem confirmação na API 30 (BUG-0017)."
      ],
      "needsPhysicalDevice": false
     },
@@ -4285,7 +4286,7 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "a9a67eda89a42853849d5c6791bc548403e2819c1f4ccc1a42a6c40d5dbcbae2",
+       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
        "device": null
       }
      ],
@@ -4325,7 +4326,7 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "a9a67eda89a42853849d5c6791bc548403e2819c1f4ccc1a42a6c40d5dbcbae2",
+       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
        "device": null
       }
      ],
@@ -4365,7 +4366,7 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "a9a67eda89a42853849d5c6791bc548403e2819c1f4ccc1a42a6c40d5dbcbae2",
+       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
        "device": null
       }
      ],
@@ -4407,7 +4408,7 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "a9a67eda89a42853849d5c6791bc548403e2819c1f4ccc1a42a6c40d5dbcbae2",
+       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
        "device": null
       }
      ],
@@ -4422,7 +4423,7 @@
    "id": "SG-001",
    "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
    "mandatory": true,
-   "state": "VERIFIED",
+   "state": "BLOCKED",
    "implementation": [
     "memory-core/build.gradle.kts",
     "memory/build.gradle.kts"
@@ -4431,7 +4432,10 @@
     "memory-core-unit",
     "memory-android-unit",
     "memory-policy",
-    "memory-homologation-script"
+    "memory-homologation-script",
+    "memory-instrumented-api27",
+    "memory-instrumented-api30",
+    "memory-instrumented-api36"
    ],
    "result": null,
    "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
@@ -4453,21 +4457,11 @@
      "kind": "unit",
      "sha256": "00a105766a43b405c2cfebd3c7ff2988bc26145fcfbb453e346c72fedaa9dd8a",
      "device": null
-    },
-    {
-     "path": "reports/memory/audit/auditoria-8-provas.md",
-     "kind": "audit",
-     "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
-     "device": null
-    },
-    {
-     "path": "reports/memory/audit/auditoria-9-fechamento.md",
-     "kind": "audit",
-     "sha256": "cf3ea9f45fbe779534d31f5457ea6ab7f9d8e07549d42196710cb250b1fe619f",
-     "device": null
     }
    ],
-   "limitations": [],
+   "limitations": [
+    "Suítes no computador e APIs 27 e 36 sem falha nem pulado. A suíte da API 30 foi reprovada (BUG-0017, B-0009)."
+   ],
    "needsPhysicalDevice": false
   },
   {
@@ -4480,6 +4474,7 @@
    ],
    "tests": [
     "memory-instrumented-api27",
+    "memory-instrumented-api30",
     "memory-instrumented-api36"
    ],
    "result": null,
@@ -4499,7 +4494,7 @@
     }
    ],
    "limitations": [
-    "API 27 e 36 passaram 10 de 10 no código final. No Android 11, o sistema do emulador reiniciou em duas inicializações, antes de rodar os testes. Repetir com máquina ociosa."
+    "API 27 e 36: 10 de 10 no código final. API 30 emulada: 3 testes falharam. Em 2, não foi possível criar ou abrir arquivo na pasta privada; no terceiro, o estado salvo não voltou, sem motivo no log. O nono teste, interrompido pela queda do sistema do emulador, conta como falha, e o décimo, que não começou, como pulado. Causa não provada."
    ],
    "needsPhysicalDevice": false
   },
@@ -4566,7 +4561,7 @@
     {
      "path": "docs/memory/BENCHMARK.md",
      "kind": "document",
-     "sha256": "c28365b9da7a7d109319519cba48b81ee3044e1ad4164869a2aad37e8d3fde65",
+     "sha256": "a82d73ee320c659c32e5629cdfdb6b8c88c0908b2b18117999b9e873bb9cb5e1",
      "device": null
     },
     {
