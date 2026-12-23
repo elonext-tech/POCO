@@ -139,7 +139,7 @@ class EvaluationTest {
 
     /**
      * Conjunto final reservado, medido uma vez com a linguagem congelada em 6a20b40: 94,55%. **IR-002.4 continua não atingido.**
-     * Depois virou desenvolvimento. "disca um número aí" espera pergunta aqui, e pedidos iguais esperam o discador vazio nos conjuntos
+     * Depois virou desenvolvimento. "disca um número aí" espera pergunta aqui, e pedidos parecidos esperam o discador vazio nos conjuntos
      * anteriores: o rótulo ficou como foi escrito e o caso conta como erro.
      */
     @Test fun `nono conjunto nao piora`() = evaluate(file("evaluation-9.json"), required = 95.9, disputed = setOf("disca um número aí"))

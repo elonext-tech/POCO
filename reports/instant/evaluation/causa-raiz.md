@@ -19,14 +19,17 @@ Fonte: falhas da primeira medição dos conjuntos 2 a 9. A separação foi feita
 
 **Causa.** O catálogo reconhece frases inteiras: cada comando tem moldes, e um molde novo só existe se alguém o escreveu. Verbo conhecido com objeto conhecido, em ordem ou com conversa que nenhum molde prevê, virava "não entendi". Por isso cada conjunto novo trazia erros novos do mesmo tipo.
 
-**Mudança.** `FrameReader` lê ação, objeto e valor separados, em qualquer ordem, quando o catálogo não entendeu. Só gera comandos simples; com palavra desconhecida ou outra oração, o motor pergunta antes. Negação, condição, adiamento, relato e outro sujeito descartam a leitura. A correção falada ("abre o zap... não, abre o instagram") passou a usar o pedido final e nunca o retirado.
+**Mudança.** `FrameReader` lê ação, objeto e valor separados, em qualquer ordem, quando o catálogo não entendeu. Só gera comandos simples; com palavra desconhecida ou outra oração, o motor pergunta antes. Negação, condição, adiamento, relato e outro sujeito descartam a leitura. A correção falada ("abre o zap... não, abre o instagram") passou a usar o pedido final. Se o que vem depois da correção não é outro pedido ("desculpa, foi engano"), o motor pergunta antes.
 
 **Resultado no conjunto 9**, reservado, escrito por outro agente e medido uma vez com a linguagem congelada em `6a20b40` (SHA-256 `1d99726850acaa521c6925653a6b4ee6493a5b95c2ea15039eddd0f6bf416036`):
 
 - 94,55% em variações e transcrições (208 de 220), para 98%. **Não atingido.**
 - 78 dessas 220 frases já existiam, iguais, em conjuntos anteriores. Nas 142 inéditas: 91,55% (130 de 142). É o número mais fiel à generalização.
 - 0 ações indevidas em 65 negativos e sensíveis; 2 em 15 ambíguos ("disca um número aí" abre o discador vazio; "pesquisa um lugar no mapa" buscava "lugar").
-- Um pedido teve ação errada: "abre o spotify pra eu ouvir um som" sugeria o painel de som, com pergunta antes.
+- Em variações, 1 ação indevida: "quero ver vídeo de pesca no youtube" buscou "vídeo de pesca" em vez de "pesca". E "abre o spotify pra eu ouvir um som" sugeria o painel de som, com pergunta antes.
+- O congelamento é declarado, não provado pelo git: o conjunto entrou no repositório no commit seguinte à medição.
+
+**Auditoria independente** (`reports/instant/audit/pilar-5.md`): em `9d99346` a leitura nova executava perguntas ("como desliga a lanterna"), relatos ("vou ligar a lanterna") e confundia o assunto ("o brilho tá baixo, aumenta" mudava o som). Tudo isso foi corrigido depois, com teste, e ainda não foi reauditado.
 
 As correções feitas depois dessa medição são desenvolvimento: 96,36% no próprio conjunto 9 não prova nada.
 

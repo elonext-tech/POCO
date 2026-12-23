@@ -44,6 +44,8 @@ internal class FrameReader(private val registry: CommandRegistry, private val na
         // "sobe ele": o pronome depois do verbo repete o objeto já dito.
         val tokens = text.tokens.filterIndexed { i, token -> !(token.text in ECHO && i > 0 && acts(text.tokens[i - 1].text).isNotEmpty()) }
         if (tokens.size > MAX_WORDS || tokens.any { it.text in STOP } || tokens.zipWithNext().any { (a, b) -> a.text == "mais" && b.text == "tarde" || a.text == "assim" && b.text == "que" }) return null
+        // "como desliga a lanterna" pergunta; "tem como desligar a lanterna" pede.
+        if (tokens.indices.any { tokens[it].text == "como" && tokens.getOrNull(it - 1)?.text != "tem" }) return null
         val clauses = ArrayList<List<Token>>()
         var start = 0
         for (i in 1..tokens.size) {
@@ -106,6 +108,8 @@ internal class FrameReader(private val registry: CommandRegistry, private val na
             if (!noun) acts(word).let { if (it.isNotEmpty()) { doing += it; spots += i } }
         }
         val wanting = words.indices.filter { words[it] in WANTING }
+        // "vou ligar a lanterna", "tô ouvindo música": quem fala conta o que faz, não pede.
+        if (wanting.isEmpty() && words.any { it in TELLING }) return null
         val first = (spots + wanting).minOrNull()
         // "minha irmã liga a lanterna": sujeito antes do verbo é relato.
         if (first != null && words.subList(0, first).any { it !in Fillers.ALL && it !in TALK && it !in POLITE && Thing.entries.none { thing -> it in thing.words } }) return null
@@ -228,6 +232,7 @@ internal class FrameReader(private val registry: CommandRegistry, private val na
         val REASONS = setOf("que", "porque", "pois")
         val ASKING = setOf("tem", "quero", "queria", "preciso", "sera", "gostaria", "o", "acho")
         val NAMING = setOf("o", "a", "um", "uma", "do", "da", "no", "na", "meu", "minha", "de")
+        val TELLING = setOf("vou", "estou", "to", "estava", "tava")
         val WANTING = setOf("quero", "queria", "querendo", "fim", "preciso", "precisando", "precisava", "gostaria", "bora", "partiu", "vamos")
         val POLITE = setOf("consegue", "conseguiria", "consigo", "pode", "poderia", "podia", "tem", "como", "sera", "que", "da", "para", "pra", "deixa", "dar", "mim", "me", "olhada", "uma", "estou", "esta", "to", "faz", "fazer", "faca", "fazendo", "favor", "gentileza", "bondade", "por", "ei", "oi", "ola", "opa", "escuta", "olha", "amigo", "amiga", "mano", "cara", "assistente", "voce", "te", "peco", "vai", "vou", "ir", "eu", "e", "ai", "entao", "obrigado", "obrigada", "valeu", "ta", "bom", "so", "ver")
         val TALK = setOf("com", "mais", "menos", "muito", "demais", "alto", "alta", "baixo", "baixa", "tela", "parte", "rede", "redes", "modo", "volta", "ali", "de", "urgente", "gente", "nos", "ligado", "ligada", "ativo", "agorinha", "vez", "toda", "todo", "logo", "ne", "sim", "isso")

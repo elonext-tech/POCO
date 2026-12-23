@@ -717,4 +717,18 @@ class FastIntentEngineTest {
             assertTrue("$text: $heard", heard !is Interpretation.Command || registry[heard.commandId]?.risk != RiskLevel.SIMPLE)
         }
     }
+
+    @Test fun `pergunta relato e assunto alheio não viram ação`() = neverExecutes(
+        "como desliga a lanterna", "como faz pra ligar a lanterna", "como aumentar o volume", "como abre a câmera", "vou ligar a lanterna", "tô ouvindo música",
+        "liga a lanterna, desculpa, foi engano", "abre o youtube, não, tô brincando", "chegando em casa, abre o spotify", "saindo do trabalho, liga a lanterna",
+    )
+
+    @Test fun `alto e baixo só falam do som quando não há outro assunto`() = check("""
+        o brilho tá muito baixo, aumenta => context.more
+        a letra tá muito baixa, aumenta => context.more
+        o preço tá muito alto, diminui => context.less
+        tá muito baixo, aumenta => volume.up
+        tá muito alto, diminui => volume.down
+        tem como ligar a lanterna => light.on
+    """)
 }

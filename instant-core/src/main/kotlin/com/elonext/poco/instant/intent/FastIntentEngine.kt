@@ -48,6 +48,11 @@ public class FastIntentEngine(
             ?.let { return Interpretation.Incomplete(heard.commandId, it.key, ParameterProblem.MISSING) }
         // "instala o tiktok não tá caro", sem a vírgula: o "não" pode ser recusa ou parte da busca. Pergunta antes.
         val doubtful = heard is Interpretation.Command && registry[heard.commandId]?.executor == ExecutorKind.LINK && normalized.tokens.any { it.text in NEGATIONS }
+        // "chegando em casa, abre o spotify": o gerúndio na frente diz quando fazer.
+        val moment = heard is Interpretation.Command && normalized.tokens.first().text.let { it.length > 5 && GERUND.any(it::endsWith) } && normalized.tokens.any { it.breakBefore }
+        // "liga a lanterna, desculpa, foi engano": houve correção e o que veio depois não é outro pedido.
+        val corrected = heard is Interpretation.Command && registry[heard.commandId]?.risk == RiskLevel.SIMPLE && registry[heard.commandId]?.executor !in setOf(ExecutorKind.CONTROL, ExecutorKind.LINK) && retraction(normalized.tokens) != null
+        if (moment || corrected) return heard.copy(confidence = minOf(heard.confidence, 0.7f))
         return if (doubtful) heard.copy(confidence = minOf(heard.confidence, 0.8f)) else heard
     }
 
@@ -61,6 +66,8 @@ public class FastIntentEngine(
         val guess = command?.commandId == "app.open" && command.confidence <= 0.85f && (command.parameters["app"] as? Parameter.Text)?.let { names.find(it.value).none { app -> app.exact } } == true
         // "o volume, baixa um pouco": o ajuste solto ficou ambíguo porque o objeto veio antes dele.
         val loose = catalog is Interpretation.Ambiguous && text.tokens.any { it.breakBefore } && catalog.commandIds.any { it == "context.more" || it == "context.less" }
+        val asking = text.tokens.none { it.breakBefore } && text.tokens.any { it.text in setOf("como", "porque", "qual", "quem") }
+        if (asking && catalog is Interpretation.Complex) return catalog
         val open = loose || catalog == null || guess || catalog is Interpretation.Complex && catalog.kind == ComplexKind.KNOWLEDGE || catalog is Interpretation.Incomplete && (catalog.commandId == "app.open" || catalog.commandId == "phone.dial")
         if (!open || text.tokens.any { graph.isGuarded(it.text) && it.text !in SHARED }) return catalog
         val framed = frames.read(text)
@@ -81,6 +88,9 @@ public class FastIntentEngine(
     /** "tá muito baixo, aumenta": alto e baixo falam do som; sem isso, "aumenta" repete o último ajuste. */
     private fun loudness(tokens: List<Token>, command: Interpretation.Command): Interpretation {
         val state = tokens.indices.any { i -> i > 0 && tokens[i].text in LOUDNESS && (tokens[i - 1].text == "esta" || tokens[i - 1].text in DEGREES) }
+        // "o brilho tá muito baixo, aumenta": o assunto é outro, então não é o som.
+        val sound = tokens.all { it.text in Fillers.ALL || it.text in LOUDNESS || it.text in DEGREES || it.text in SPOKEN_OF_SOUND || graph.isVerb(it.text) }
+        if (!sound) return command
         val id = if (command.commandId == "context.more") "volume.up" else "volume.down"
         return if (state && registry[id] != null) Interpretation.Command(id, emptyMap(), 0.87f, MatchKind.EXACT) else command
     }
@@ -579,7 +589,9 @@ public class FastIntentEngine(
         val RETRACTIONS = listOf("nada disso", "alias", "melhor nao", "deixa quieto", "quer dizer", "ou melhor", "pensando bem", "digo", "corrigindo", "nao por enquanto").map { it.split(' ') }
         val CORRECTIONS = listOf("alias", "digo", "quer dizer", "ou melhor", "corrigindo", "ops", "nao pera", "nao perai", "nao espera", "pera nao", "perai nao", "me enganei", "errei", "desculpa").map { it.split(' ') }
         val LATER = setOf("amanha", "depois", "ontem")
+        val SPOKEN_OF_SOUND = setOf("esta", "que", "demais", "mais", "menos", "e", "som", "volume", "audio", "barulho", "ficou")
         val INDEFINITE = listOf("lugar", "endereço", "coisa", "negócio", "vídeo", "aplicativo", "app", "jogo", "pessoa").flatMap { listOf(it, "um $it", "uma $it", "algum $it", "alguma $it") }.toSet() + setOf("algo", "alguém")
+        val GERUND = listOf("ando", "endo", "indo")
         val LOUDNESS = setOf("alto", "alta", "baixo", "baixa", "baixinho", "altao")
         val DEGREES = setOf("muito", "meio", "bem", "tao")
         /** Palavras de comando protegido que também são comuns em pedidos simples. */
