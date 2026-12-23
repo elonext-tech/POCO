@@ -29,6 +29,8 @@ dependencies {
 }
 
 tasks.test {
+    systemProperty("poco.models.dir", rootProject.file("models").absolutePath)
+    inputs.dir(rootProject.file("models"))
     providers.gradleProperty("poco.memory.report").orNull?.let { systemProperty("poco.memory.report", rootProject.file(it).absolutePath) }
     testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }

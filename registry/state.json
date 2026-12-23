@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 235,
- "eventHash": "5c78ea0e806f12a699e76f6f68550e2c9b8da9fa7bc98c5b866b501e2ec5fbae",
- "updatedAt": "2026-12-23T20:06:43Z",
+ "seq": 239,
+ "eventHash": "b546bfeff658e4a18381426aa6f8538d9d51e0c84a709b56462a16ce35ad281a",
+ "updatedAt": "2026-12-23T20:14:15Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -15921,6 +15921,146 @@
     "tokensOut": null,
     "actionsMinutes": null
    }
+  },
+  "T-0014": {
+   "id": "T-0014",
+   "title": "Núcleo Smart RAM: coordenador, orçamento, controlador, integração",
+   "pillar": "05",
+   "component": "SR-01",
+   "requirement": null,
+   "agent": "poco-master",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T20:14:08Z",
+   "startedAt": "2026-12-23T20:14:08Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0015": {
+   "id": "T-0015",
+   "title": "Android: leitura, avisos, encerramentos, memória nativa",
+   "pillar": "05",
+   "component": "SR-02",
+   "requirement": null,
+   "agent": "mobile-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T20:14:10Z",
+   "startedAt": "2026-12-23T20:14:10Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0016": {
+   "id": "T-0016",
+   "title": "Memória neural: ciclo, pool, KV, contexto, caches",
+   "pillar": "05",
+   "component": "SR-08",
+   "requirement": null,
+   "agent": "software-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T20:14:13Z",
+   "startedAt": "2026-12-23T20:14:13Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0017": {
+   "id": "T-0017",
+   "title": "Cenários, compatibilidade e homologação",
+   "pillar": "05",
+   "component": "SR-25",
+   "requirement": null,
+   "agent": "udp-testing",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-23T20:14:15Z",
+   "startedAt": "2026-12-23T20:14:15Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
   }
  },
  "suites": {
@@ -19254,5 +19394,5 @@
   }
  ],
  "note": "Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Não iniciar o Pilar 05 sem pedido do proprietário. Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "16d3e5b1b6d9867334b31033eef65e0d241a9fb3b7370b888e29b36aaaaf336b"
+ "checksum": "58aae8686452d98af44f0dc670ddee286b56cd80de076838fde92148c304979f"
 }

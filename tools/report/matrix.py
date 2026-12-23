@@ -14,7 +14,7 @@ STATES = {"NOT_STARTED": "Não iniciado", "IN_PROGRESS": "Em implementação", "
           "VERIFIED": "Validado", "BLOCKED": "Bloqueado", "FAILED": "Bloqueado"}
 
 
-OUTPUT = {"02": "docs/neural/MATRIX.md", "03": "docs/instant/MATRIX.md", "04": "docs/thermal/MATRIX.md"}
+OUTPUT = {"02": "docs/neural/MATRIX.md", "03": "docs/instant/MATRIX.md", "04": "docs/thermal/MATRIX.md", "05": "docs/memory/MATRIX.md"}
 
 
 def main() -> int:

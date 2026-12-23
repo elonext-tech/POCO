@@ -29,6 +29,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar
 ./gradlew :neural-core:test :neural:testDebugUnitTest :neural:assembleRelease   # pilar 02
 ./gradlew :instant-core:test :instant:testDebugUnitTest :instant:assembleRelease   # pilar 03
 ./gradlew :thermal-core:test :thermal:testDebugUnitTest :thermal:assembleRelease   # pilar 04
+./gradlew :memory-core:test :memory:testDebugUnitTest :memory:assembleRelease   # pilar 05
 python3 -m unittest discover -s tests/orchestration
 bash scripts/verify.sh
 python3 -m orchestration --help        # todos os comandos

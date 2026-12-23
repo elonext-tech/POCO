@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 235, 2026-12-23T20:06:43Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 239, 2026-12-23T20:14:15Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-05-smart-ram` |
-| Commit na geração | `9bd6ace Pilar 04: 90 critérios executáveis verificados, 10 aguardando aparelho físico` |
-| Última atividade | 2026-12-23T20:06:43Z |
+| Commit na geração | `cc41c8a Pilar 05: 100 critérios travados antes da implementação e contratos do Smart RAM` |
+| Última atividade | 2026-12-23T20:14:15Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -198,7 +198,7 @@ O proprietário autorizou antecipar o desenvolvimento. A aprovação continua de
 
 - Implementação: 0.0% (0/110 obrigatórios)
 - Homologação: 0.0% (0/110 obrigatórios)
-- Tarefas em andamento: nenhuma
+- Tarefas em andamento: T-0014 poco-master: Núcleo Smart RAM: coordenador, orçamento, controlador, integração; T-0015 mobile-engineer: Android: leitura, avisos, encerramentos, memória nativa; T-0016 software-engineer: Memória neural: ciclo, pool, KV, contexto, caches; T-0017 udp-testing: Cenários, compatibilidade e homologação
 - Bloqueios abertos: nenhum
 
 Pendências por componente:

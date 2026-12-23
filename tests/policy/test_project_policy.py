@@ -37,6 +37,31 @@ class ThermalManifestTest(unittest.TestCase):
             self.assertEqual([], [e.tag for e in root.iter() if e.tag.startswith("uses-") or e.tag in ("activity", "activity-alias", "service", "receiver", "provider")])
 
 
+class MemoryPolicyTest(unittest.TestCase):
+    """O pilar 05 administra só a memória do próprio processo."""
+
+    def test_module_declares_no_permission_and_no_component(self):
+        file = ROOT / "memory/src/main/AndroidManifest.xml"
+        if file.exists():
+            self.assertEqual([], [e.tag for e in ET.parse(file).getroot().iter() if e.tag.startswith("uses-") or e.tag in ("activity", "activity-alias", "service", "receiver", "provider")])
+
+    def test_code_never_kills_apps_forces_collection_or_reaches_future_pillars(self):
+        forbidden = {
+            "encerrar aplicativo": r"killBackgroundProcesses|forceStopPackage|Process\.killProcess|clearApplicationUserData|exitProcess",
+            "coleta forçada": r"System\.gc\(|Runtime\.getRuntime\(\)\.gc|runFinalization|trimMemory\(",
+            "root ou shell": r"ProcessBuilder|\.exec\(|\bsu\b\s|drop_caches|oom_score_adj|setprop",
+            "outros aplicativos": r"getRunningAppProcesses|getInstalledPackages|UsageStats|AccessibilityService|QUERY_ALL_PACKAGES|/proc/\d",
+            "voz ou câmera": r"android\.hardware|android\.media|AudioRecord|SpeechRecognizer|RECORD_AUDIO|CameraManager|androidx\.camera",
+            "conversão de modelo": r"TFLiteConverter|convertModel|quantizeModel",
+            "rede ou reflexão": r"java\.net\.|Class\.forName|DexClassLoader|setAccessible",
+        }
+        files = [f for m in ("memory-core", "memory") for f in (ROOT / m / "src/main").rglob("*.kt")]
+        self.assertGreater(len(files), 10)
+        found = [f"{f.name}: {why}" for f in files for code in [re.sub(r"//.*|/\*.*?\*/", "", f.read_text("utf-8"))]
+                 for why, pattern in forbidden.items() if re.search(pattern, code)]
+        self.assertEqual([], found)
+
+
 class InstantManifestTest(unittest.TestCase):
     """O pilar 03 não ganha permissão, componente nem visibilidade além do que a documentação declara."""
 

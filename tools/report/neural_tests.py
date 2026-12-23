@@ -1,4 +1,4 @@
-"""Gera docs/{neural,instant,thermal}/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
+"""Gera docs/{neural,instant,thermal,memory}/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
 import json, sys
 from pathlib import Path
 
@@ -22,9 +22,24 @@ THERMAL = ("Thermal Control", "thermal-", "docs/thermal/TESTS.md", [], [
     "python3 tools/homologation/thermal_physical.py --rehearsal --seconds 30", "```", "",
     "Os vinte cenários obrigatórios ficam em `thermal-core/src/test/.../thermal/scenario/` e foram escritos sem acesso à implementação.", ""])
 
+MEMORY = ("Smart RAM", "memory-", "docs/memory/TESTS.md", [], [
+    "```bash", "./gradlew :memory-core:test :memory:testDebugUnitTest :memory:lintRelease -Ppoco.memory.report=build/memory",
+    "./gradlew :memory:connectedDebugAndroidTest -Ppoco.emulator=true   # emulador ligado",
+    "python3 tools/homologation/memory_physical.py --rehearsal --cycles 20", "```", "",
+    "Os cenários obrigatórios ficam em `memory-core/src/test/.../memory/scenario/` e foram escritos sem acesso à implementação.", "",
+    "## Homologação física", "",
+    "`python3 tools/homologation/memory_physical.py --cycles 200` com o aparelho POCO ligado por ADB, uma vez por família (C, M, X e F). Ele cobre a leitura (SR-02.4) e registra custo e ciclos. O resto é manual, com o resultado salvo em `reports/memory/physical/<aparelho>/`:", "",
+    "- SR-03.4: custo do monitor pelo Perfetto, 10 min em repouso e 10 min em uso.",
+    "- SR-05.4: comparar o perfil escolhido com a memória livre real em cada família.",
+    "- SR-07.4: `dumpsys activity exit-info` dos aplicativos abertos antes e depois da carga.",
+    "- SR-11.4: `dumpsys meminfo` e page faults de `/proc/<pid>/stat` com o modelo mapeado.",
+    "- SR-21.4: `dumpsys gfxinfo` de um jogo com e sem o modo jogo, 10 min cada.",
+    "- SR-23.4: abrir aplicativos até o sistema encerrar o processo, reabrir e conferir o motivo e a sugestão.",
+    "- SR-24.4: PSS e latência do comando rápido em cem ciclos, com `dumpsys meminfo` como leitura independente.", ""])
+
 
 def main() -> int:
-    return max([write(*pillar) for pillar in (NEURAL, INSTANT, THERMAL)])
+    return max([write(*pillar) for pillar in (NEURAL, INSTANT, THERMAL, MEMORY)])
 
 
 def write(title, prefix, output, notes, repeat) -> int:
