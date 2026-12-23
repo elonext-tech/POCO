@@ -1,5 +1,93 @@
 # Auditoria independente do Neural Engine
 
+Duas rodadas. A segunda, mais recente, vem primeiro; a primeira foi mantida sem alteração abaixo.
+
+# Segunda rodada
+
+**Parecer: aprovação condicionada.** Os achados altos e médios da primeira rodada foram corrigidos, com a ressalva do A3 descrita em R2. Não há achado crítico nem alto aberto. A aprovação final depende de corrigir os médios R1 a R3 e de arquivar as evidências do emulador.
+
+- Código: diferença de `eb46c77` a `0c89391` em `neural-core`, `neural` e `neural-sample`, mais releitura completa do engine, da fila, das sessões, do roteador, do registro e do cofre.
+- Ambiente: JVM em computador, Robolectric e inspeção do APK `neural-sample` minificado, sem executá-lo. Nada aqui descreve o desempenho de um POCO.
+
+## Testes
+
+- **Primeira rodada:** os 33 testes passam, sem alteração.
+- **Segunda rodada:** 13 testes novos em `AuditEngineRound2Test` e `AuditStoreRound2Test`; 4 passam e 9 falham, um para cada linha da tabela de achados, com exceção de R2, que tem dois, e de R8, só por leitura.
+- **Repetição:** as suítes de fila, sessões, engine e cofre rodaram mais 6 vezes, com 9 falhas em cada uma.
+- **Demais testes:** todos os outros de `neural-core` e `neural` passam.
+
+## Achados novos
+
+| Id | Severidade | Onde | Falha | Teste |
+|---|---|---|---|---|
+| R1 | média | `SecureModelStore.kt`, `installCatalog` | Dois catálogos seguidos, antes dos arquivos, atualizando modelos diferentes: `catalog.previous` é trocado pelo intermediário e o primeiro modelo some, com o arquivo apagado | `dois catalogos seguidos...` |
+| R2 | média | `SecureModelStore.kt`, `installCatalog` | `catalog.floor` é gravado antes do catálogo. Se a gravação falhar no meio, ou se `catalog.signed` se danificar, a mesma versão é recusada. Só uma versão ainda mais nova resolve | `instalacao interrompida...`, `catalogo danificado...` |
+| R3 | média | `BackendRegistry.kt`, `facts` e `record` | As latências antigas valem mais que a calibração nova. Um acelerador que ficou lento sai da rota, deixa de ser medido e não volta nem recalibrando, até o processo reiniciar | `calibracao nova substitui...` |
+| R4 | baixa | `NeuralEngine.kt`, `measure`; `BackendRegistry.kt`, `recordEnergy` | O consumo é guardado por motor, não por modelo: o de um modelo pequeno decide a rota de um grande | `consumo medido em um modelo...` |
+| R5 | baixa | `NeuralEngine.kt`, `measure` | Motor inexistente lança `NoSuchElementException` e falha de ligação lança `NoSuchMethodError`, em vez de `NeuralException` | `measure so lanca erro tipado` |
+| R6 | baixa | `SecureModelStore.kt`, `remove` | Remover um modelo apaga o arquivo de outro com o mesmo conteúdo | `remover um modelo...` |
+| R7 | baixa | `NeuralEngine.kt`, `calibrate` | Sem vaga custosa, a calibração devolve lista vazia sem motivo e nem a CPU é validada | `calibrar sem vaga custosa...` |
+| R8 | baixa | `Router.kt`, `order` | Em economia de bateria, a ordem por consumo pode pôr à frente um acelerador mais lento que a CPU, o que contraria o texto de NE-006.3. Corrigir ou registrar a exceção no critério | só leitura |
+| R9 | baixa | `BackendRegistry.kt`, `withoutText` | Um `modelId` sem espaços terminado em `Error` passa pelo filtro e fica no diagnóstico | `nome recebido do chamador...` |
+
+## Mudanças contestadas
+
+| Mudança | Conclusão |
+|---|---|
+| Vagas (`Seat`, `Seats`) | Correta. Com trabalho preso, cancelamento e prazos curtos, o limite de 2 não foi ultrapassado e todas as vagas voltaram |
+| Trabalho preso ocupa a vaga | Aceita. Com limite 1, um motor que nunca para deixa o engine sem responder até o processo reiniciar; está documentado, exceto a necessidade de reiniciar |
+| Cofre por SHA-256 | Correta quanto a trava e atomicidade de cada arquivo; faltam R1, R2 e R6 |
+| Calibração só reprova por defeito ou medição | Correta |
+| Referência sempre por último, com aviso | Correta em `0c89391` |
+| Acelerador mais lento que a referência sai da rota | Correta, com R3 e R8 |
+| `NeuralEngine.measure` | Passa pela admissão; faltam R4 e R5 |
+| Buffers de conversão reutilizados | Correta: nenhum buffer em uso no fim do estresse |
+| `cpuShare` e contagem de híbridas | Aceita. O runtime não distingue "parte" de "todo" o modelo na CPU, e o texto do `detail` diz isso |
+| `withoutText()` | Correta, exceto R9 |
+
+## Testes alterados por quem corrigiu
+
+Nenhum foi enfraquecido.
+
+- **SchedulerTest:** verifica a regra nova, com vagas e threads exatas; no encerramento, o código esperado ficou mais preciso.
+- **RouterTest:** em `0c89391` voltou a exigir que a referência nunca saia da rota.
+- **SecureModelStoreTest:** os modelos passaram a ter conteúdos diferentes, o que deixou sem teste o caso de conteúdo igual (R6).
+- **SessionManagerTest:** mudou só a forma de passar um argumento.
+
+A falha intermitente da primeira rodada em `SchedulerTest`, "fila cheia recusa...", é do próprio teste, pela leitura. Ele espera `running + queued`, então envia o terceiro pedido antes de a thread retirar o primeiro da fila. Falta esperar `running == 1` depois do primeiro envio.
+
+## Itens aceitos sem correção
+
+- **Temporário no cache após queda:** de acordo. Contém só o modelo, e o limite está documentado.
+- **Abertura lenta de acelerador (B4):** de acordo, porque a CPU atende. Falta documentar que uma abertura acima de metade do prazo se repete a cada processo e mantém o acelerador fora de uso.
+
+## Critérios em `0c89391`
+
+Mudaram em relação à primeira rodada:
+
+| Critério | Situação | Evidência ou o que falta |
+|---|---|---|
+| 001.4, 018.1, 023.1 | atendido | Vagas por motor; testes de limite e de estresse |
+| 002.1 | atendido | `NeuralAndroidTest`, com o retrato real do POCO Engine em Robolectric |
+| 004.2 | atendido | `reports/neural/native-arm.json`: rotinas em ARM emulado. A ponte `NativeDotKernel` não foi executada em ARM |
+| 005.4, NG-001 | atendido | APK minificado com uma `libLiteRt.so` por ABI e sem biblioteca de acelerador |
+| 009.2 | atendido | Lint de `neural`, incluindo dependências: 0 erros, nenhum `NewApi` |
+| 011.3, 012.3, 017.1, 017.2, 019.1, 019.2, 020.1 | atendido | Testes da primeira rodada e os novos de estresse |
+| 016.2, 021.3, 024.3 | atendido | `NeuralEngineTest`, `NeuralAndroidTest`, `AuditStoreTest` |
+| NG-006 | atendido | Nenhum achado crítico ou alto aberto |
+| 001.2 | parcial | R5 |
+| 006.3 | parcial | R8 |
+| 015.1 | parcial | R3 e R4 |
+| 024.4 | parcial | R1 e R2. Era atendido na primeira rodada |
+| 025.2 | parcial | R9 |
+| NG-007 | parcial | Correção de R1 a R3 |
+| NG-008 | não verificado | A lista dos 14 documentos não foi localizada nesta auditoria |
+| 005.1, 005.2, 005.3, 009.1, NG-003, NG-004, NG-005 | depende do emulador | Arquivar a execução. O APK minificado foi montado, mas não executado aqui |
+
+**Total de 95:** 71 atendidos, 7 parciais ou não verificados, 7 dependentes do emulador e 10 dependentes de aparelho POCO físico (os mesmos da primeira rodada). NE-003.3 continua atendido.
+
+# Primeira rodada
+
 **Parecer: reprovado nesta rodada.** Nenhum achado crítico. Seis achados altos abertos, todos reproduzidos por teste.
 
 - Código lido: todo o `src/main` de `neural-core` e `neural` no commit `78f9aaa`.
