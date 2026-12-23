@@ -1,4 +1,4 @@
-api 36 abi x86_64 modelo Android ATD built for x86_64 commit 5820c29
+api 36 abi x86_64 pagina 16384 modelo sdk_gphone16k_x86_64 commit 056d2c9 apk 0c9f5b0ba0157ef48b4d9a19b1587169d8df2c6e20c33da7735ff862ca4b6c20
 PASS nativeLibraryLoadsAndAgreesWithReference
 PASS corruptedCacheIsDiscarded
 PASS concurrentInitializationIsSafe
@@ -10,3 +10,4 @@ PASS fullDiagnosisVerifiesOnlyWhatRan
 PASS gpuDiagnosisReleasesResources
 PASS systemMonitorEmitsAndStops
 OK (10 tests)
+FD engine={/dev/goldfish_pipe_dprctd=35} controle={/dev/goldfish_pipe_dprctd=35}

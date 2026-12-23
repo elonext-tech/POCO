@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 32, 2026-12-23T03:05:27Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 45, 2026-12-23T04:45:25Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/beautiful-cannon-i7wcnt` |
-| Commit na geração | `5574f4d Procedimento físico lê o UID do Android 16 e evidências dos testes no commit atual` |
-| Última atividade | 2026-12-23T03:05:27Z |
-| Implementação | 79.6% (74/93 obrigatórios) |
+| Commit na geração | `0ac1b39 Evidências de emulador das APIs 27, 30 e 37 no commit do código, com as tentativas que falharam por lentidão` |
+| Última atividade | 2026-12-23T04:45:25Z |
+| Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 1.1% (1/93 obrigatórios) |
 
 ## Próxima ação
 
-Implementar PE-002.1: HardwareProfile versionado e consistente entre consultas
+Verificar com outro agente PE-001.1: Todos os modelos do catálogo são identificados corretamente pelos campos do Build
 
 ## Em andamento
 
@@ -41,26 +41,26 @@ Nenhuma.
 ## Pendências por componente
 
 - PE-001: TESTED 1, 2, 3, 4, 5, 6
-- PE-002: NOT_STARTED 1, 4; TESTED 2, 3
+- PE-002: TESTED 1, 2, 3, 4
 - PE-003: TESTED 1, 2, 3
 - PE-004: TESTED 1, 2, 3, 4
-- PE-005: NOT_STARTED 1, 2; TESTED 3
+- PE-005: TESTED 1, 2, 3
 - PE-006: TESTED 1, 2, 3
 - PE-007: TESTED 1, 2, 3
 - PE-008: TESTED 1, 2, 3
-- PE-009: NOT_STARTED 1, 2; TESTED 3
+- PE-009: TESTED 1, 2, 3
 - PE-010: BLOCKED 1; TESTED 2, 3
 - PE-011: TESTED 1, 2, 3
-- PE-012: TESTED 1, 3; NOT_STARTED 2
+- PE-012: TESTED 1, 2, 3
 - PE-013: TESTED 1, 2, 3, 4
 - PE-014: TESTED 1, 2, 3, 4
-- PE-015: NOT_STARTED 1; BLOCKED 2; TESTED 3
+- PE-015: TESTED 1, 3; BLOCKED 2
 - PE-016: TESTED 1, 2, 3, 4
 - PE-017: TESTED 1, 2, 3
 - PE-018: TESTED 1, 2, 3
 - PE-019: TESTED 1, 2, 3
-- PE-020: NOT_STARTED 1, 3; BLOCKED 2
-- PE-021: NOT_STARTED 1; TESTED 2, 3
+- PE-020: TESTED 1, 3; BLOCKED 2
+- PE-021: TESTED 1, 2, 3
 - PE-022: TESTED 1, 2, 3
 - PE-023: TESTED 1, 2, 3
 - PE-024: TESTED 1, 2, 3, 4
@@ -79,10 +79,30 @@ Nenhuma.
 - policy: 4 ok, 0 falhas, 0 pulados (2026-12-23T03:05:27Z)
 - homologation: 8 ok, 0 falhas, 0 pulados (2026-12-23T03:05:27Z)
 - elf: 2 ok, 0 falhas, 0 pulados (2026-12-23T03:05:27Z)
+- instrumented-api37: 10 ok, 0 falhas, 0 pulados (2026-12-23T04:45:24Z)
+- instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T04:45:23Z)
+- instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T04:45:23Z)
+- instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T04:45:23Z)
+- instrumented-api36-atd: 10 ok, 0 falhas, 0 pulados (2026-12-23T04:45:24Z)
+- sample-api27: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:24Z)
+- sample-api30: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:24Z)
+- sample-api36: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
+- sample-api37: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
+- sample-api36-atd: 3 ok, 0 falhas, 0 pulados (2026-12-23T04:45:25Z)
 
 ## Evidências
 
 - `reports/elf.txt` (testes elf)
+- `reports/emulator/instrumented-api27.txt` (testes instrumented-api27)
+- `reports/emulator/instrumented-api30.txt` (testes instrumented-api30)
+- `reports/emulator/instrumented-api36-atd.txt` (testes instrumented-api36-atd)
+- `reports/emulator/instrumented-api36.txt` (testes instrumented-api36)
+- `reports/emulator/instrumented-api37.txt` (testes instrumented-api37)
+- `reports/emulator/sample-api27.json` (testes sample-api27)
+- `reports/emulator/sample-api30.json` (testes sample-api30)
+- `reports/emulator/sample-api36-atd.json` (testes sample-api36-atd)
+- `reports/emulator/sample-api36.json` (testes sample-api36)
+- `reports/emulator/sample-api37.json` (testes sample-api37)
 - `reports/native.json` (testes native-arm)
 - `reports/reproducible.txt` (testes reproducible-build)
 - `reports/tests/android-unit.txt` (testes android-unit)

@@ -137,11 +137,21 @@
      "id": "PE-002.1",
      "title": "HardwareProfile versionado e consistente entre consultas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/EngineSnapshot.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::SnapshotCodecTest",
+      "core-unit::PocoEngineTest",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -192,11 +202,22 @@
      "id": "PE-002.4",
      "title": "Câmera e microfone nunca são abertos na identificação básica",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+      "engine/src/main/AndroidManifest.xml"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "core-unit::PocoEngineTest",
+      "policy",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -371,26 +392,48 @@
      "id": "PE-005.1",
      "title": "GPU detectada sem travar aparelhos incompatíveis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt",
+      "engine/src/main/cpp/probe/vulkan_probe.cpp",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "core-unit::PocoEngineTest",
+      "native-arm",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Um defeito desconhecido do driver ainda pode encerrar o aplicativo uma vez; depois o marcador impede a repetição. A abertura normal não aciona drivers."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "PE-005.2",
      "title": "Todos os recursos gráficos são liberados, inclusive nos caminhos de erro",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt",
+      "engine/src/main/cpp/probe/vulkan_probe.cpp"
+     ],
+     "tests": [
+      "native-arm",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Após travamento do driver, 6 objetos ficam retidos uma única vez por processo."
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -614,11 +657,18 @@
      "id": "PE-009.1",
      "title": "Nenhum acesso a API incompatível na versão mínima suportada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "gradle/libs.versions.toml"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api27"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -627,13 +677,23 @@
      "id": "PE-009.2",
      "title": "Nenhum acesso a API incompatível ou removida nas versões atuais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+      "gradle/libs.versions.toml"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api36",
+      "instrumented-api37"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "API 37 executada só em emulador."
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -809,13 +869,22 @@
      "id": "PE-012.2",
      "title": "Bibliotecas compatíveis com páginas de memória de 4 KB e 16 KB",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/build.gradle.kts",
+      "tools/native/check_elf.py"
+     ],
+     "tests": [
+      "elf",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "A biblioteca x86_64 carregou em emulador de 16 KB; da arm64, só o alinhamento do ELF foi conferido."
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -1014,13 +1083,22 @@
      "id": "PE-015.1",
      "title": "Resultados reproduzíveis, com variação registrada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
+      "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+      "scripts/repeat_sample.sh"
+     ],
+     "tests": [
+      "core-unit::BoundedBenchmarkTest",
+      "sample-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Repetições em emulador; variação alta, sobretudo no P95."
+     ],
      "needsPhysicalDevice": false
     },
     {
@@ -1336,11 +1414,18 @@
      "id": "PE-020.1",
      "title": "Nenhum monitoramento contínuo em repouso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1369,11 +1454,18 @@
      "id": "PE-020.3",
      "title": "Todos os observadores são encerrados quando não há consumidor",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt"
+     ],
+     "tests": [
+      "android-unit::AndroidProvidersTest",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false
@@ -1389,11 +1481,20 @@
      "id": "PE-021.1",
      "title": "Inicialização completa sem permissões sensíveis",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "engine/src/main/AndroidManifest.xml",
+      "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
+      "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+     ],
+     "tests": [
+      "policy",
+      "instrumented-api27",
+      "instrumented-api30",
+      "instrumented-api36"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "0ac1b39",
      "evidence": [],
      "limitations": [],
      "needsPhysicalDevice": false

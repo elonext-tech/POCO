@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 32,
- "eventHash": "9923f343a8a0f570744a0f171bac788b2695671e9b7d17719ff8c0ef791e6897",
- "updatedAt": "2026-12-23T03:05:27Z",
+ "seq": 45,
+ "eventHash": "b2aea9e3714bff36912bc9342d563fe0e30c9c07968b7074cafa9d40036bfee8",
+ "updatedAt": "2026-12-23T04:45:25Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -2096,6 +2096,305 @@
    "verifiedBy": null,
    "seq": 32,
    "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-002.1": {
+   "id": "PE-002.1",
+   "component": "PE-002",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/EngineSnapshot.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::SnapshotCodecTest",
+    "core-unit::PocoEngineTest",
+    "instrumented-api27",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-002.4": {
+   "id": "PE-002.4",
+   "component": "PE-002",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+    "engine/src/main/AndroidManifest.xml"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "core-unit::PocoEngineTest",
+    "policy",
+    "instrumented-api27",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-005.1": {
+   "id": "PE-005.1",
+   "component": "PE-005",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt",
+    "engine/src/main/cpp/probe/vulkan_probe.cpp",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest",
+    "native-arm",
+    "instrumented-api27",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [
+    "Um defeito desconhecido do driver ainda pode encerrar o aplicativo uma vez; depois o marcador impede a repetição. A abertura normal não aciona drivers."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-005.2": {
+   "id": "PE-005.2",
+   "component": "PE-005",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt",
+    "engine/src/main/cpp/probe/vulkan_probe.cpp"
+   ],
+   "tests": [
+    "native-arm",
+    "instrumented-api27",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [
+    "Após travamento do driver, 6 objetos ficam retidos uma única vez por processo."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-009.1": {
+   "id": "PE-009.1",
+   "component": "PE-009",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "gradle/libs.versions.toml"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "instrumented-api27"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-009.2": {
+   "id": "PE-009.2",
+   "component": "PE-009",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "gradle/libs.versions.toml"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "instrumented-api36",
+    "instrumented-api37"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [
+    "API 37 executada só em emulador."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-012.2": {
+   "id": "PE-012.2",
+   "component": "PE-012",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/build.gradle.kts",
+    "tools/native/check_elf.py"
+   ],
+   "tests": [
+    "elf",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [
+    "A biblioteca x86_64 carregou em emulador de 16 KB; da arm64, só o alinhamento do ELF foi conferido."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-015.1": {
+   "id": "PE-015.1",
+   "component": "PE-015",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "scripts/repeat_sample.sh"
+   ],
+   "tests": [
+    "core-unit::BoundedBenchmarkTest",
+    "sample-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [
+    "Repetições em emulador; variação alta, sobretudo no P95."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-020.1": {
+   "id": "PE-020.1",
+   "component": "PE-020",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "instrumented-api27",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-020.3": {
+   "id": "PE-020.3",
+   "component": "PE-020",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "instrumented-api27",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
+  },
+  "PE-021.1": {
+   "id": "PE-021.1",
+   "component": "PE-021",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/AndroidManifest.xml",
+    "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "policy",
+    "instrumented-api27",
+    "instrumented-api30",
+    "instrumented-api36"
+   ],
+   "result": null,
+   "commit": "0ac1b39",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 45,
+   "updatedAt": "2026-12-23T04:45:25Z"
   }
  },
  "tasks": {},
@@ -2416,6 +2715,146 @@
    "commit": "056d2c9",
    "durationSeconds": null,
    "at": "2026-12-23T03:05:27Z"
+  },
+  "instrumented-api37": {
+   "suite": "instrumented-api37",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api37.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  "instrumented-api36": {
+   "suite": "instrumented-api36",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api36.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:23Z"
+  },
+  "instrumented-api27": {
+   "suite": "instrumented-api27",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api27.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:23Z"
+  },
+  "instrumented-api30": {
+   "suite": "instrumented-api30",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api30.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:23Z"
+  },
+  "instrumented-api36-atd": {
+   "suite": "instrumented-api36-atd",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api36-atd.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  "sample-api27": {
+   "suite": "sample-api27",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api27.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  "sample-api30": {
+   "suite": "sample-api30",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api30.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  "sample-api36": {
+   "suite": "sample-api36",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api36.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:25Z"
+  },
+  "sample-api37": {
+   "suite": "sample-api37",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api37.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:25Z"
+  },
+  "sample-api36-atd": {
+   "suite": "sample-api36-atd",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api36-atd.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:25Z"
   }
  },
  "runs": [
@@ -2756,6 +3195,162 @@
    "commit": "056d2c9",
    "durationSeconds": null,
    "at": "2026-12-23T03:05:27Z"
+  },
+  {
+   "suite": "instrumented-api37",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 9,
+   "failed": 1,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api37-lento.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:22Z"
+  },
+  {
+   "suite": "instrumented-api36",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 7,
+   "failed": 3,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api36-16kb-lento.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:23Z"
+  },
+  {
+   "suite": "instrumented-api27",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api27.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:23Z"
+  },
+  {
+   "suite": "instrumented-api30",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api30.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:23Z"
+  },
+  {
+   "suite": "instrumented-api36",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api36.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:23Z"
+  },
+  {
+   "suite": "instrumented-api37",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api37.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  {
+   "suite": "instrumented-api36-atd",
+   "command": "scripts/instrument.sh",
+   "environment": "emulator",
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/instrumented-api36-atd.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  {
+   "suite": "sample-api27",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api27.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  {
+   "suite": "sample-api30",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api30.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:24Z"
+  },
+  {
+   "suite": "sample-api36",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api36.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:25Z"
+  },
+  {
+   "suite": "sample-api37",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api37.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:25Z"
+  },
+  {
+   "suite": "sample-api36-atd",
+   "command": "scripts/repeat_sample.sh (3 repetições)",
+   "environment": "emulator",
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/emulator/sample-api36-atd.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T04:45:25Z"
   }
  ],
  "issues": {
@@ -2774,5 +3369,5 @@
  },
  "audits": [],
  "note": null,
- "checksum": "61336f6fb6987dadf30cab29a0e60c1661c0198658c7429c282d20dad11e6d66"
+ "checksum": "e29fcc5006730bfe777ac792c3adea058fcfc69b7b0d72da7e6525ae9afdc9bd"
 }

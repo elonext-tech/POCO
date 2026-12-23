@@ -1,0 +1,176 @@
+{
+ "commit": "056d2c9",
+ "apkSha256": "1b3a968ff5c412958564722ae30aa589fbf350fcc237ea6efce1c6e3f2211530",
+ "context": {
+  "environment": "EMULATOR",
+  "deviceModel": "Android SDK built for x86_64",
+  "systemBuild": "10067904",
+  "engineVersion": "0.1.0",
+  "conditions": {},
+  "isPoco": false
+ },
+ "environment": "EMULATOR",
+ "representsPocoPerformance": false,
+ "deviceModel": "Android SDK built for x86_64",
+ "systemBuild": "10067904",
+ "apiLevel": 30,
+ "repetitions": 5,
+ "diagnosisMs": {
+  "runs": [
+   8343.1,
+   6343.2,
+   6605.8,
+   7687.2,
+   6585.9
+  ],
+  "median": 6605.8,
+  "min": 6343.2,
+  "max": 8343.1,
+  "spreadPercent": 30.3
+ },
+ "measurements": {
+  "dot-i8/CPU_BASIC": {
+   "medianNs": {
+    "runs": [
+     34918,
+     32694,
+     35238,
+     27650,
+     31748
+    ],
+    "median": 32694,
+    "min": 27650,
+    "max": 35238,
+    "spreadPercent": 23.2
+   },
+   "p95Ns": {
+    "runs": [
+     75629,
+     53740,
+     62379,
+     61950,
+     46780
+    ],
+    "median": 61950,
+    "min": 46780,
+    "max": 75629,
+    "spreadPercent": 46.6
+   }
+  },
+  "dot-i8/CPU_OPTIMIZED": {
+   "medianNs": {
+    "runs": [
+     18396,
+     16906,
+     18561,
+     16113,
+     18107
+    ],
+    "median": 18107,
+    "min": 16113,
+    "max": 18561,
+    "spreadPercent": 13.5
+   },
+   "p95Ns": {
+    "runs": [
+     37849,
+     36410,
+     29899,
+     22020,
+     36209
+    ],
+    "median": 36209,
+    "min": 22020,
+    "max": 37849,
+    "spreadPercent": 43.7
+   }
+  },
+  "snapshot em memória": {
+   "medianNs": {
+    "runs": [
+     1491,
+     1572,
+     1479,
+     2319,
+     1471
+    ],
+    "median": 1491,
+    "min": 1471,
+    "max": 2319,
+    "spreadPercent": 56.9
+   },
+   "p95Ns": {
+    "runs": [
+     1591,
+     3913,
+     1674,
+     3145,
+     1770
+    ],
+    "median": 1770,
+    "min": 1591,
+    "max": 3913,
+    "spreadPercent": 131.2
+   }
+  },
+  "referência Kotlin": {
+   "medianNs": {
+    "runs": [
+     17812,
+     15999,
+     19475,
+     14662,
+     16496
+    ],
+    "median": 16496,
+    "min": 14662,
+    "max": 19475,
+    "spreadPercent": 29.2
+   },
+   "p95Ns": {
+    "runs": [
+     40285,
+     21239,
+     24583,
+     28660,
+     21887
+    ],
+    "median": 24583,
+    "min": 21239,
+    "max": 40285,
+    "spreadPercent": 77.5
+   }
+  }
+ },
+ "gpu": {
+  "openGlEs": "OPERATION_VERIFIED",
+  "vulkan": "DRIVER_FAILURE"
+ },
+ "validation": [
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
+  }
+ ]
+}
