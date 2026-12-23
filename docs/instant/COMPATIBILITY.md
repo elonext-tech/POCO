@@ -28,4 +28,12 @@ Previsão pela ficha do catálogo, não medição. Os limites de cada aparelho v
 
 ## Comprovado
 
-@@COMPROVADO@@
+Só em emulador x86_64 sem aceleração de hardware, no código `38c3d81`. **Nada foi comprovado em aparelho POCO.** Evidência em `reports/instant/instrumented/`.
+
+| Ambiente | Testes instrumentados | Ensaio com o pacote minificado | O que não pôde ser comprovado |
+|---|---|---|---|
+| Android 8.1 (API 27) | 9 de 9 | 22 de 26 | lanterna (sem flash) e mídia (sem reprodutor): recusadas com motivo |
+| Android 11 (API 30) | 9 de 9 | 24 de 26 | mídia (sem reprodutor): recusada com motivo |
+@@API36@@
+
+WhatsApp, Free Fire e os outros aplicativos não estão instalados nos emuladores: ali só foi comprovada a resposta correta de "não instalado". A abertura real depende de aparelho.

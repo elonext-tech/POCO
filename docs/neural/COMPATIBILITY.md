@@ -35,7 +35,9 @@ Só em emulador x86_64 sem aceleração de hardware, com os mesmos seis modelos 
 | Android 11 (API 30) | 4 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
 | Android 16 (API 36) | 16 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
 
-Com o código final do pilar (`807f116`), os testes instrumentados foram repetidos nas APIs 27 e 36, com 10 de 10 em cada uma, e o pacote minificado executou os 6 modelos nas duas. A API 30 tem os testes instrumentados repetidos em `8637655`; o pacote minificado dela é de `ebf71cc`. A repetição da API 36 usou páginas de 4 KB; a de 16 KB é a da tabela. **Defeito aberto:** com menos de 3 GB de memória, a primeira abertura da biblioteca do LiteRT pode passar do prazo do pedido e bloquear os outros motores até terminar. No emulador do Android 16 o pacote minificado foi reprovado três vezes por isso e só passou com a biblioteca já em cache (`reports/neural/instrumented/a36-807f116/LEIA.md`).
+A tabela resume o pilar inteiro; a API 36 com página de 16 KB é de `16a2227` e não foi repetida depois da correção do BUG-0001. Com o código atual (`38c3d81`), o pacote minificado executou os 6 modelos com o cache de arquivos apagado e 2,5 GB de memória: 3 de 3 rodadas na API 27, 3 de 3 na API 30 e 1 de 1 na API 36 com página de 4 KB. Os testes instrumentados passaram em 10 de 10 nas APIs 27 e 30@@NI36@@.
+
+**BUG-0001:** antes, a primeira abertura da biblioteca do LiteRT podia passar do prazo do pedido e segurar a única vaga. Na API 36 o código antigo (`b6db695`) reprovou 2 modelos na mesma condição em que o corrigido aprovou os 6 (`reports/neural/instrumented/a36d-38c3d81/LEIA.md`, com os limites da prova).
 
 **Qualcomm:** o runtime QNN não está no projeto, porque a licença é proprietária e só o proprietário pode aceitá-la. Sem ele, a NPU Qualcomm é informada como indisponível e a inferência segue na CPU.
 

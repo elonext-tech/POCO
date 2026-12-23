@@ -1,0 +1,56 @@
+--------- beginning of main
+12-23 17:12:39.788  6071  6171 I PocoNeural: open 2141655911966
+12-23 17:12:40.816  6071  6171 I tflite  : Initialized TensorFlow Lite runtime.
+12-23 17:12:41.252  6071  6171 I tflite  : Created TensorFlow Lite XNNPACK delegate for CPU.
+12-23 17:12:41.366  6071  6171 I tflite  : Replacing 9 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 17:12:42.037  6071  6171 I PocoNeural: opened 2141655911966
+12-23 17:13:08.113  6071  6253 I PocoNeural: open 2169990219114
+12-23 17:13:08.142  6071  6253 I tflite  : Replacing 21 out of 21 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 17:13:08.198  6071  6253 I PocoNeural: opened 2169990219114
+12-23 17:13:35.444  6071  6253 I PocoNeural: open 2197312021059
+12-23 17:13:35.549  6071  6253 I tflite  : Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 17:13:35.605  6071  6253 I PocoNeural: opened 2197312021059
+12-23 17:13:53.722  6071  6253 I PocoNeural: open 2215599145705
+12-23 17:13:53.811  6071  6253 I tflite  : Replacing 6 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 6 partitions for subgraph 0 (main).
+12-23 17:13:53.846  6071  6253 I PocoNeural: opened 2215599145705
+12-23 17:14:24.639  6071  6171 I PocoNeural: open 2246507748471
+12-23 17:14:24.699  6071  6171 I tflite  : Replacing 4 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main).
+12-23 17:14:24.770  6071  6171 I PocoNeural: opened 2246507748471
+12-23 17:14:29.121  6071  6253 I PocoNeural: open 2250998400373
+12-23 17:14:29.182  6071  6253 I tflite  : Replacing 3 out of 4 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0 (main).
+12-23 17:14:29.210  6071  6253 I PocoNeural: opened 2250998400373
+12-23 17:14:40.342  6071  6071 I PocoNeuralSample: ERRO digits-cnn-fp32 NeuralError(code=TIMEOUT, cause=acima de 442 ms, type=)
+12-23 17:14:40.350  6071  6071 I PocoNeuralSample: OK digits-cnn-fp16 24 casos motor=referencia-kotlin efetivo=[CPU_BASIC]
+12-23 17:14:40.352  6071  6071 I PocoNeuralSample: OK digits-cnn-int8 24 casos motor=referencia-kotlin efetivo=[CPU_BASIC]
+12-23 17:14:40.353  6071  6071 I PocoNeuralSample: OK digits-cnn-int4 24 casos motor=referencia-kotlin efetivo=[CPU_BASIC]
+12-23 17:14:40.354  6071  6071 I PocoNeuralSample: OK digits-mlp-fp32 24 casos motor=referencia-kotlin efetivo=[CPU_BASIC]
+12-23 17:14:40.363  6071  6071 I PocoNeuralSample: ERRO digits-mlp-int8 NeuralError(code=TIMEOUT, cause=prazo do pedido esgotado, type=)
+12-23 17:14:40.368  6071  6071 I PocoNeuralSample: CALIBRADO digits-cnn-int8 referencia-kotlin aceito=true mediana=12240083 Dentro da tolerância
+12-23 17:14:40.369  6071  6071 I PocoNeuralSample: CALIBRADO digits-cnn-int4 referencia-kotlin aceito=true mediana=55346968 Dentro da tolerância
+12-23 17:14:40.369  6071  6071 I PocoNeuralSample: CALIBRADO digits-mlp-fp32 referencia-kotlin aceito=true mediana=470914 Dentro da tolerância
+12-23 17:14:40.369  6071  6071 I PocoNeuralSample: CALIBRADO digits-mlp-int8 referencia-kotlin aceito=true mediana=108847 Dentro da tolerância
+12-23 17:14:40.369  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp32 litert-xnnpack mediana=47273163 p95=104101514 carga=5885008093 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.370  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp32 referencia-kotlin mediana=89615060 p95=161632480 carga=21926585 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.370  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp32 litert-builtin mediana=71494107 p95=130364339 carga=32872176 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.370  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp32 referencia-basica mediana=102067190 p95=176050237 carga=4973386 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.370  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp16 litert-xnnpack mediana=80947292 p95=156036795 carga=3625910841 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.370  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp16 referencia-kotlin mediana=132320583 p95=251819775 carga=42261714 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.389  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp16 litert-builtin mediana=81901921 p95=134521181 carga=94130433 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.390  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-fp16 referencia-basica mediana=106438377 p95=196656190 carga=28000270 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.396  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int8 litert-xnnpack mediana=1279687 p95=17947709 carga=5972056985 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.396  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int8 referencia-kotlin mediana=21379901 p95=60597143 carga=53617414 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.397  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int8 litert-builtin mediana=18190173 p95=48103676 carga=23625893 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.397  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int8 referencia-basica mediana=19541684 p95=61529331 carga=19946288 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.397  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int4 litert-xnnpack mediana=57098751 p95=131662534 carga=6722364317 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.397  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int4 referencia-kotlin mediana=50809538 p95=102693205 carga=263638155 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.398  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int4 litert-builtin mediana=37147012 p95=85132250 carga=219874273 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.398  6071  6071 I PocoNeuralSample: MEDIDO digits-cnn-int4 referencia-basica mediana=42574068 p95=95856112 carga=32706585 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.398  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-fp32 litert-xnnpack mediana=522464 p95=7467966 carga=2909365626 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.398  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-fp32 referencia-kotlin mediana=519419 p95=7713214 carga=1854788 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.398  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-fp32 litert-builtin mediana=455627 p95=6398359 carga=17274683 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.406  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-fp32 referencia-basica mediana=459331 p95=9224843 carga=1656180 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.415  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-int8 litert-xnnpack mediana=62530 p95=349271 carga=4225809325 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.429  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-int8 referencia-kotlin mediana=127702 p95=6363581 carga=14513946 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.429  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-int8 litert-builtin mediana=95120 p95=11039605 carga=177060017 efetivo=[CPU_OPTIMIZED] EMULATOR
+12-23 17:14:40.430  6071  6071 I PocoNeuralSample: MEDIDO digits-mlp-int8 referencia-basica mediana=111868 p95=6359208 carga=21958475 efetivo=[CPU_BASIC] EMULATOR
+12-23 17:14:40.430  6071  6071 I PocoNeuralSample: REPROVADO 2

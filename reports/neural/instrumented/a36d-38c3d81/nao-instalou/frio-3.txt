@@ -1,0 +1,26 @@
+avd=a36d api=36 memtotal_kb=2532536 kB pagina=4096 data=2026-12-23T16:35:57Z ambiente=EMULADOR_TCG apk_sha256=fb1915e01fc1037699120d6144622cc7d8e3e0270d091f537a1026ba0bdf090a
+adb: failed to install /tmp/claude-0/s/417590030290/scratchpad/apk-a36/m.apk: 
+Exception occurred while executing 'install':
+java.lang.NullPointerException: Attempt to invoke virtual method 'void android.content.pm.PackageManagerInternal.freeStorage(java.lang.String, long, int)' on a null object reference
+	at com.android.server.StorageManagerService.allocateBytes(StorageManagerService.java:4305)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2381)
+	at android.os.storage.StorageManager.allocateBytes(StorageManager.java:2459)
+	at com.android.server.pm.PackageInstallerSession.doWriteInternal(PackageInstallerSession.java:2042)
+	at com.android.server.pm.PackageInstallerSession.write(PackageInstallerSession.java:1944)
+	at android.content.pm.PackageInstaller$Session.write(PackageInstaller.java:1630)
+	at com.android.server.pm.PackageManagerShellCommand.doWriteSplit(PackageManagerShellCommand.java:4236)
+	at com.android.server.pm.PackageManagerShellCommand.doWriteSplits(PackageManagerShellCommand.java:4185)
+	at com.android.server.pm.PackageManagerShellCommand.doRunInstall(PackageManagerShellCommand.java:1636)
+	at com.android.server.pm.PackageManagerShellCommand.runInstall(PackageManagerShellCommand.java:1562)
+	at com.android.server.pm.PackageManagerShellCommand.onCommand(PackageManagerShellCommand.java:246)
+	at com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)
+	at android.os.ShellCommand.exec(ShellCommand.java:38)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onShellCommand(PackageManagerService.java:6684)
+	at android.os.Binder.shellCommand(Binder.java:1151)
+	at android.os.Binder.onTransact(Binder.java:953)
+	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:4729)
+	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:6668)
+	at android.os.Binder.execTransactInternal(Binder.java:1426)
+	at android.os.Binder.execTransact(Binder.java:1365)
+
+saida=1

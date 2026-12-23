@@ -1,0 +1,4 @@
+avd=a36d api=36 memtotal_kb=2532068 kB pagina=4096 data=2026-12-23T17:06:02Z ambiente=EMULADOR_TCG apk_sha256=f4109c600c12e216738d3f9977d41617871199d7dbcfa51b55ca8fe3062476e7
+cache apagado logo antes de abrir
+REPROVADO 2; modelos medidos: 6
+saida=1

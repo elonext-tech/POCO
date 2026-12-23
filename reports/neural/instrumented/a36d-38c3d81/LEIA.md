@@ -1,0 +1,16 @@
+# BUG-0001 no Android 16 (API 36, 2,5 GB, página de 4 KB), emulador
+
+Mesmo emulador ligado, um APK depois do outro. O cache de arquivos foi apagado depois da instalação e logo antes de abrir o app, que é a condição do defeito.
+
+| Código | Horário (UTC) | Resultado |
+|---|---|---|
+| antigo, `b6db695` | 17:06 a 17:14 | **REPROVADO 2**: `digits-cnn-fp32` com TIMEOUT acima de 442 ms, `digits-mlp-int8` com prazo do pedido esgotado; os outros quatro só saíram pela referência em Kotlin |
+| corrigido, `38c3d81` | 17:16 a 17:19 | **APROVADO 6 modelos**, todos pelo LiteRT com XNNPACK |
+
+O antigo está em `../a36d-b6db695/frio-1`, o corrigido em `frio-1`.
+
+## Limites desta prova
+
+- Uma rodada de cada código, a do antigo primeiro. A carga do sistema pode ter ajudado a segunda. Nas APIs 27 e 30 o código corrigido passou em 3 de 3 rodadas com cache frio.
+- O Android 16 emulado reiniciava a cada 3 minutos, porque o vigia do próprio sistema vencia sem aceleração de hardware. Para ele ficar de pé foram usados 3 núcleos e `ro.hw_timeout_multiplier=20`, que alonga prazos do Android. Os prazos do Neural Engine não usam essa propriedade, e o código antigo falhou com ela ligada.
+- As tentativas anteriores a isso não chegaram a instalar o app (`nao-instalou/`). Não são resultado do Neural Engine, nem a favor nem contra. Entre elas está a imagem com página de 16 KB, que **não foi repetida** com o código corrigido.
