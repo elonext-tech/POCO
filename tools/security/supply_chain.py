@@ -37,9 +37,9 @@ NATIVE = {
 }
 
 
-def fetch(url: str) -> bytes | None:
+def fetch(url: str, cached: bool = True) -> bytes | None:
     path = CACHE / hashlib.sha256(url.encode()).hexdigest()
-    if path.exists():
+    if cached and path.exists():
         return path.read_bytes()
     try:
         with urllib.request.urlopen(url, timeout=120) as r:
@@ -125,7 +125,7 @@ def affected(version: str, entry: dict) -> bool:
 
 def vulnerabilities(items: dict):
     archive = CACHE / "osv-maven.zip"
-    data = fetch(OSV)
+    data = fetch(OSV, cached=False)  # avisos novos saem todos os dias
     archive.write_bytes(data)
     by_package = {}
     for key in items:

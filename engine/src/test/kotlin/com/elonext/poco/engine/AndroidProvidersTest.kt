@@ -25,7 +25,13 @@ import com.elonext.poco.engine.platform.AndroidHardwareProvider
 import com.elonext.poco.engine.platform.AndroidMemoryProvider
 import com.elonext.poco.engine.platform.AndroidPermissionProvider
 import com.elonext.poco.engine.platform.AndroidStorageProvider
+import com.elonext.poco.core.catalog.SignedCatalogUpdate
+import com.elonext.poco.core.contracts.NeuralKind
+import com.elonext.poco.engine.nativelayer.parseNnapiDevice
+import com.elonext.poco.engine.platform.FileCatalogUpdateStore
 import com.elonext.poco.engine.platform.FileCrashSentinel
+import com.elonext.poco.engine.platform.GraphicsProvider
+import com.elonext.poco.engine.platform.ThermalEvents
 import com.elonext.poco.engine.platform.FileProfileStore
 import com.elonext.poco.engine.platform.SystemMonitor
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -37,6 +43,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -162,6 +169,55 @@ class AndroidProvidersTest {
         shadowOf(android.os.Looper.getMainLooper()).idle()
         assertEquals("receptores", receivers, shadowOf(app).registeredReceivers.size)
         assertEquals("rede", callbacks, network.networkCallbacks.size)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test fun monitorRemovesThermalConfigurationAndActivityListeners() = runTest(UnconfinedTestDispatcher()) {
+        val open = mutableListOf<Any>()
+        val app = object : Application() {
+            init { attachBaseContext(context) }
+            override fun getApplicationContext(): Context = this
+            override fun registerComponentCallbacks(callback: android.content.ComponentCallbacks) { open += callback }
+            override fun unregisterComponentCallbacks(callback: android.content.ComponentCallbacks) { open -= callback }
+            override fun registerActivityLifecycleCallbacks(callback: ActivityLifecycleCallbacks) { open += callback }
+            override fun unregisterActivityLifecycleCallbacks(callback: ActivityLifecycleCallbacks) { open -= callback }
+        }
+        val thermal = object : ThermalEvents {
+            override fun add(power: PowerManager, executor: java.util.concurrent.Executor, listener: PowerManager.OnThermalStatusChangedListener) { open += listener }
+            override fun remove(power: PowerManager, listener: PowerManager.OnThermalStatusChangedListener) { open -= listener }
+        }
+        val job = SystemMonitor(app, thermal).states().launchIn(this)
+        assertEquals(if (Build.VERSION.SDK_INT >= 29) 3 else 2, open.size)
+        job.cancel()
+        assertEquals(emptyList<Any>(), open)
+    }
+
+    @Test fun onlyRealAcceleratorsCountAsNpu() {
+        fun kind(line: String) = parseNnapiDevice(line)?.kind
+        assertEquals(NeuralKind.QUALCOMM, kind("qti-dsp|4|1.3|30"))
+        assertEquals(NeuralKind.MEDIATEK, kind("mtk-neuron_shim|4|1.3|30"))
+        assertEquals(NeuralKind.OTHER, kind("edgetpu|4|1|30"))
+        assertEquals(NeuralKind.REFERENCE_CPU, kind("nnapi-reference|2|1|30"))
+        for (l in listOf("qti-default|4|1|30", "qti-gpu|4|1|30", "mtk-gpu_shim|3|1|30", "qti-dsp|0|1|30", "qti-dsp|1|1|30", "qti-dsp", "", "|4|1|30")) assertNull(l, parseNnapiDevice(l))
+    }
+
+    @Test fun signedUpdateFileRoundTripsAndRejectsTruncation() {
+        val store = FileCatalogUpdateStore(folder.root)
+        assertNull(store.load())
+        store.save(SignedCatalogUpdate(byteArrayOf(9, 8, 7), ByteArray(70) { it.toByte() }))
+        val r = store.load()!!
+        assertEquals(listOf<Byte>(9, 8, 7), r.payload.toList()); assertEquals(70, r.signature.size)
+        File(folder.root, "poco-catalog-update.bin").writeBytes(byteArrayOf(70, 1, 2))
+        assertThrows(IOException::class.java) { store.load() }
+    }
+
+    @Test fun unwritableMarkerIsNotADriverFailure() {
+        val sentinel = object : com.elonext.poco.core.contracts.CrashSentinel {
+            override fun crashedBefore(key: String) = false
+            override fun <T> guard(key: String, block: () -> T): T = throw IOException("sem espaço")
+        }
+        val r = GraphicsProvider(context, sentinel).diagnose()
+        assertTrue(listOf(r.openGlEs, r.vulkan).none { it.stage == com.elonext.poco.core.contracts.GraphicsStage.DRIVER_FAILURE })
     }
 
     @Test fun thermalStatusMapsEveryPlatformValue() {

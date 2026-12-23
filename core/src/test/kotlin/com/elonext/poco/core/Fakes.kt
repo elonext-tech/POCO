@@ -7,6 +7,9 @@ import com.elonext.poco.core.catalog.CatalogDocument
 import com.elonext.poco.core.catalog.CatalogModel
 import com.elonext.poco.core.catalog.CatalogParser
 import com.elonext.poco.core.catalog.CatalogSoc
+import com.elonext.poco.core.catalog.CatalogUpdateStore
+import com.elonext.poco.core.catalog.CatalogUpdateVerifier
+import com.elonext.poco.core.catalog.SignedCatalogUpdate
 import com.elonext.poco.core.catalog.CatalogSourceRef
 import com.elonext.poco.core.catalog.PocoCatalog
 import com.elonext.poco.core.catalog.SourceKind
@@ -168,6 +171,11 @@ class MemoryStore(@Volatile var text: String? = null) : ProfileStore {
     override fun clear() { clears.incrementAndGet(); text = null }
 }
 
+class MemoryUpdates(@Volatile var saved: SignedCatalogUpdate? = null) : CatalogUpdateStore {
+    override fun load() = saved
+    override fun save(update: SignedCatalogUpdate) { saved = update }
+}
+
 /** Bancada: cada provider é uma lambda trocável e toda chamada é contada. */
 class Rig(val store: ProfileStore = MemoryStore()) {
     val calls = ConcurrentHashMap<String, AtomicInteger>()
@@ -191,6 +199,8 @@ class Rig(val store: ProfileStore = MemoryStore()) {
     @Volatile var permission: (EnginePermission) -> PermissionStatus = { PermissionStatus.GRANTED }
     @Volatile var catalogBytes: () -> ByteArray = { SimCatalog.text.toByteArray() }
     @Volatile var checksum: () -> String = { CatalogParser.sha256(SimCatalog.text.toByteArray()) }
+    var updates: CatalogUpdateStore? = null
+    var verifier: CatalogUpdateVerifier? = null
     var runtimes: List<RuntimeProvider> = listOf(BasicCpuRuntime, FakeRuntime(Backend.CPU_OPTIMIZED), FakeRuntime(Backend.GPU))
 
     fun providers(): EngineProviders = EngineProviders(
@@ -226,11 +236,11 @@ class Rig(val store: ProfileStore = MemoryStore()) {
             override fun readCatalog() = hit("catalog") { catalogBytes() }
             override fun readChecksum() = checksum()
         },
-        store = store, runtimes = runtimes,
+        store = store, runtimes = runtimes, catalogUpdates = updates,
     )
 
     fun engine(clock: EngineClock = VirtualClock(), stepMs: Long = 2_000, diagMs: Long = 2_000) =
-        PocoEngine(providers(), clock = clock, stepTimeoutMs = stepMs, diagnosticTimeoutMs = diagMs, catalogTimeoutMs = maxOf(stepMs, 400))
+        PocoEngine(providers(), clock = clock, stepTimeoutMs = stepMs, diagnosticTimeoutMs = diagMs, catalogTimeoutMs = maxOf(stepMs, 400), catalogVerifier = verifier)
 }
 
 fun <T> Outcome<T>.ok(): T = valueOrNull() ?: throw AssertionError("falhou: ${errorOrNull()}")

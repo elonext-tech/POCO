@@ -8,6 +8,7 @@ from .store import RegistryError, canonical, file_sha, sha
 
 STATES = ("NOT_STARTED", "IN_PROGRESS", "IMPLEMENTED", "TESTED", "VERIFIED", "BLOCKED", "FAILED")
 IMPLEMENTED = ("IMPLEMENTED", "TESTED", "VERIFIED")
+SOURCES = ("core/src/main", "engine/src/main", "catalog/poco")
 DYNAMIC = ("state", "implementation", "tests", "result", "commit", "evidence", "limitations")
 KINDS = ("physical", "unit", "instrumented", "emulator", "static", "document", "audit")
 
@@ -102,6 +103,8 @@ def problems(paths: Paths, state: dict, criterion: dict, record: dict, level: st
     if not record["evidence"]:
         out.append("nenhuma evidência")
     out += [f"evidência inexistente: {e['path']}" for e in record["evidence"] if not _file_ok(paths, e["path"])]
+    out += [f"evidência alterada depois do registro: {e['path']}" for e in record["evidence"]
+            if _file_ok(paths, e["path"]) and file_sha(paths.inside(e["path"])) != e["sha256"]]
     if criterion["needsPhysicalDevice"] and not any(e["kind"] == "physical" for e in record["evidence"]):
         out.append("exige evidência de aparelho físico (kind=physical)")
     if not record["verifiedBy"]:
@@ -128,7 +131,13 @@ def executors(state: dict, pillar: str, scope: str | None = None) -> set[str]:
     return out
 
 
-def pillar_audit(state: dict, pillar: str) -> tuple[dict | None, str | None]:
+def source_sha(paths: Paths) -> str:
+    """Fingerprint of the delivered sources; an audit only covers the code it saw."""
+    files = sorted(f for d in SOURCES for f in (paths.root / d).rglob("*") if f.is_file())
+    return sha("\n".join(f"{f.relative_to(paths.root).as_posix()} {file_sha(f)}" for f in files))
+
+
+def pillar_audit(paths: Paths, state: dict, pillar: str) -> tuple[dict | None, str | None]:
     """Latest pillar-wide audit and why it does not count, if it does not."""
     found = [a for a in state["audits"] if a["pillar"] == pillar and a["scope"] == "pillar"]
     if not found:
@@ -142,6 +151,8 @@ def pillar_audit(state: dict, pillar: str) -> tuple[dict | None, str | None]:
                    if r["pillar"] == pillar and r["component"] != "PG"), default=0)
     if changed > audit["seq"]:
         return audit, "requisitos mudaram depois da auditoria: é preciso auditar de novo"
+    if audit.get("sourceSha256") != source_sha(paths):
+        return audit, "o código mudou depois da auditoria: é preciso auditar de novo"
     return audit, None
 
 
@@ -167,7 +178,7 @@ def view(paths: Paths, state: dict, pillar: str) -> list[dict]:
         record = dict(blank(c["id"], c["component"], pillar), **state["requirements"].get(c["id"], {}))
         if c.get("derivedFrom"):
             missing = (docs_problems(paths, state, document, pillar) if c["derivedFrom"] == "documents"
-                       else [p for p in [pillar_audit(state, pillar)[1]] if p])
+                       else [p for p in [pillar_audit(paths, state, pillar)[1]] if p])
             record["state"] = "NOT_STARTED" if missing else "VERIFIED"
         elif record["state"] in IMPLEMENTED:
             missing = problems(paths, state, c, record, record["state"])
@@ -250,6 +261,18 @@ def apply_requirement(paths: Paths, state: dict, criterion: dict, change: dict, 
     return record
 
 
+def environments(data) -> set[str]:
+    """Every measurement environment declared anywhere in an evidence file."""
+    if isinstance(data, list):
+        return set().union(*map(environments, data)) if data else set()
+    if not isinstance(data, dict):
+        return set()
+    own = {str(v) for k, v in data.items() if k == "environment"}
+    if data.get("isEmulator"):
+        own.add("EMULATOR")
+    return own.union(*map(environments, data.values()))
+
+
 def evidence(paths: Paths, item: dict) -> dict:
     kind, relative = item["kind"], paths.relative(item["path"])
     if kind not in KINDS:
@@ -265,6 +288,11 @@ def evidence(paths: Paths, item: dict) -> dict:
                 data = json.loads(paths.inside(relative).read_text("utf-8"))
             except ValueError as error:
                 raise RegistryError(f"Evidência physical com JSON inválido: {relative}") from error
-            if isinstance(data, dict) and data.get("isEmulator"):
-                raise RegistryError(f"{relative} foi gerado em emulador e não é evidência physical")
+            found = environments(data)
+            if found - {"PHYSICAL_DEVICE"}:
+                raise RegistryError(f"{relative} foi gerado em emulador ou host e não é evidência physical")
+            if not found:
+                raise RegistryError(f"{relative} não declara environment=PHYSICAL_DEVICE")
+        else:
+            raise RegistryError("Evidência physical deve ser o JSON gerado pelo aplicativo de diagnóstico")
     return {"path": relative, "kind": kind, "sha256": file_sha(paths.inside(relative)), "device": device}

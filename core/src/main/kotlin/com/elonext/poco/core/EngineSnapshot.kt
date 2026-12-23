@@ -52,7 +52,7 @@ public data class EngineSnapshot(
         public const val SCHEMA_VERSION: Int = 1
 
         public fun cacheKey(build: BuildInfo, catalogVersion: String): String =
-            listOf(EngineInfo.VERSION, catalogVersion, build.model, build.device, build.incremental, build.sdkInt.toString(), build.abis.joinToString("+"))
+            listOf(EngineInfo.VERSION, catalogVersion, build.model, build.device, build.incremental, build.sdkInt.toString(), build.abis.joinToString("+"), build.hostRevision)
                 .joinToString("|")
     }
 }

@@ -26,6 +26,8 @@ public data class BuildInfo(
     val abis: List<String> = emptyList(),
     /** Propriedades públicas de leitura livre (ver [PublicProperty]). */
     val properties: Map<String, String> = emptyMap(),
+    /** Muda quando o aplicativo é atualizado ou passa a rodar em outra arquitetura; não identifica a unidade. */
+    val hostRevision: String = "",
 )
 
 /** Lista fechada de propriedades consultadas; nenhuma identifica a pessoa ou a unidade. */

@@ -29,8 +29,8 @@ def make_root(root: Path) -> None:
         item.update(state="NOT_STARTED", implementation=[], tests=[], result=None, commit=None, evidence=[], limitations=[])
     path.write_text(dump(document), "utf-8")
     for name, text in {"src/A.kt": "class A", "reports/unit.txt": "ok", "reports/audit.md": "laudo",
-                       "reports/device.json": '{"model": "teste", "isEmulator": false}',
-                       "reports/emulator.json": '{"isEmulator": true}'}.items():
+                       "reports/device.json": '{"context": {"environment": "PHYSICAL_DEVICE"}}',
+                       "reports/emulator.json": '[{"context": {"environment": "EMULATOR"}}]'}.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
         (root / name).write_text(text, "utf-8")
 

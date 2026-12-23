@@ -1,6 +1,7 @@
 package com.elonext.poco.core.catalog
 
 import com.elonext.poco.core.contracts.EngineError
+import com.elonext.poco.core.contracts.EngineProvider
 import com.elonext.poco.core.contracts.ErrorCode
 import com.elonext.poco.core.contracts.Outcome
 import java.security.GeneralSecurityException
@@ -9,6 +10,12 @@ import java.security.Signature
 
 /** Pacote de atualização: somente dados. O transporte pertence ao pilar 19 (Smart Updates). */
 public class SignedCatalogUpdate(public val payload: ByteArray, public val signature: ByteArray)
+
+/** Guarda a última atualização aceita. O conteúdo é autenticado de novo a cada leitura. */
+public interface CatalogUpdateStore : EngineProvider {
+    public fun load(): SignedCatalogUpdate?
+    public fun save(update: SignedCatalogUpdate)
+}
 
 /**
  * Aceita uma atualização apenas quando a assinatura ECDSA P-256/SHA-256 confere com a chave
@@ -30,13 +37,15 @@ public class CatalogUpdateVerifier(private val trustedKey: PublicKey) {
         if (!authentic) return rejected("assinatura não confere")
         val parsed = CatalogParser.parse(update.payload)
         val candidate = parsed.valueOrNull() ?: return parsed
-        if (compareVersions(candidate.version, installed.version) <= 0) return rejected("versão não é mais nova")
+        if (compareVersions(candidate.version, installed.version) <= 0) return rejected(NOT_NEWER)
         return parsed
     }
 
     private fun rejected(why: String) = Outcome.Failed(EngineError(ErrorCode.CATALOG_SIGNATURE_REJECTED, why))
 
     internal companion object {
+        const val NOT_NEWER = "versão não é mais nova"
+
         fun compareVersions(a: String, b: String): Int {
             val x = a.split('.').map { it.toIntOrNull() ?: -1 }
             val y = b.split('.').map { it.toIntOrNull() ?: -1 }

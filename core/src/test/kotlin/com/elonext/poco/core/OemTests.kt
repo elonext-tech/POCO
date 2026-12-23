@@ -20,6 +20,13 @@ class HyperOsAdapterTest {
         assertEquals("2.0", profile(bare.copy(properties = mapOf(PublicProperty.HYPEROS_NAME to "OS2.0"))).version.value)
     }
 
+    @Test fun `V816 no incremental e HyperOS mesmo sem nenhuma propriedade`() {
+        val p = profile(bare.copy(incremental = "V816.0.5.0.UNCMIXM", properties = emptyMap()))
+        assertEquals(OemKind.HYPEROS, p.kind); assertNull(p.version.value)
+        assertEquals(OemKind.MIUI, profile(bare.copy(incremental = "V14.0.5.0.TLUMIXM", properties = emptyMap())).kind)
+        assertEquals(OemKind.GENERIC, profile(bare.copy(manufacturer = "Outra", brand = "Outra", incremental = "V816.0.5.0", properties = emptyMap())).kind)
+    }
+
     @Test fun `V816 e HyperOS mesmo sem propriedades novas e sem versao inventada`() {
         val p = profile(bare.copy(incremental = "V816.0.5.0.UNCMIXM", properties = mapOf(PublicProperty.MIUI_NAME to "V816")))
         assertEquals(OemKind.HYPEROS, p.kind); assertEquals("GLOBAL", p.region.value)

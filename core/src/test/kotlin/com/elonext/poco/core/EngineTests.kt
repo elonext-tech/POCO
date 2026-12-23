@@ -298,6 +298,45 @@ class PocoEngineTest {
         assertEquals("POCO F5", rig.engine(stepMs = 100).initialize().device.commercialName.value)
     }
 
+    @Test fun `aplicativo atualizado ou processo de outra largura refaz a deteccao`() = runBlocking {
+        val store = MemoryStore(); Rig(store).apply { build = { Builds.f5.copy(hostRevision = "1/32") } }.engine().initialize()
+        assertEquals(SnapshotOrigin.CACHE, Rig(store).apply { build = { Builds.f5.copy(hostRevision = "1/32") } }.engine().initialize().origin)
+        for (r in listOf("1/64", "2/32")) assertEquals(r, SnapshotOrigin.FRESH, Rig(MemoryStore(store.text)).apply { build = { Builds.f5.copy(hostRevision = r) } }.engine().initialize().origin)
+    }
+
+    @Test fun `preferencia alterada durante a deteccao vale no resultado publicado`() = runBlocking {
+        lateinit var e: PocoEngine
+        val store = object : ProfileStore { override fun load(): String? = null; override fun save(json: String) { e.setPreference(UserPreference(PerformanceProfile.LITE)) }; override fun clear() = Unit }
+        e = Rig(store).engine(); val s = e.initialize()
+        assertTrue("${s.configuration.profile}", s.configuration.profile <= PerformanceProfile.LITE); assertEquals(s.policy, e.policy.value)
+    }
+
+    @Test fun `catalogo assinado sobrevive ao reinicio e nao permite voltar a versao anterior`() = runBlocking {
+        val v = CatalogUpdateVerifier(pair.public); val disk = MemoryUpdates()
+        fun start() = Rig().apply { updates = disk; verifier = v }.engine()
+        assertTrue(start().installCatalog(update("2026.03.01.1"), v) is Outcome.Ok)
+        val again = start(); assertEquals("2026.03.01.1", again.initialize().catalogVersion)
+        assertTrue(start().installCatalog(update("2026.02.01.1"), v) is Outcome.Failed)
+        assertEquals("2026.03.01.1", start().initialize().catalogVersion)
+        // Arquivo adulterado no disco: volta ao embutido e registra a causa.
+        val good = disk.saved!!; disk.saved = SignedCatalogUpdate(good.payload.copyOf().also { it[50] = (it[50] + 1).toByte() }, good.signature)
+        val s = start().initialize(); assertEquals(SimCatalog.document.catalogVersion, s.catalogVersion); assertTrue(s.degradations.any { it.component == "catalog-update" })
+    }
+
+    @Test fun `falha que nao e do driver nao vira falha de driver`() = runBlocking {
+        val s = Rig().apply { gpuDiagnose = { throw UnsatisfiedLinkError("sim") } }.engine().diagnose(true).ok()
+        assertEquals(GraphicsStage.ANNOUNCED, s.hardware.gpu.vulkan.stage)
+        val t = Rig().apply { gpuDiagnose = { error("driver") }; gpuAnnounced = { announcedGpu.copy(vulkan = GraphicsApi("Vulkan", GraphicsStage.UNAVAILABLE)) } }.engine().diagnose(true).ok()
+        assertEquals(GraphicsStage.DRIVER_FAILURE, t.hardware.gpu.openGlEs.stage); assertEquals(GraphicsStage.UNAVAILABLE, t.hardware.gpu.vulkan.stage)
+    }
+
+    @Test fun `dado vindo do cache mantem a data da verificacao real`() = runBlocking {
+        val store = MemoryStore(); val clock = VirtualClock(); val first = Rig(store).engine(clock).diagnose(true).ok()
+        clock.advanceMs(3_600_000); val s = Rig(store).engine(clock).initialize(); assertEquals(SnapshotOrigin.CACHE, s.origin)
+        assertEquals(first.capabilities["gpu.vulkan"]!!.lastCheckedMs, s.capabilities["gpu.vulkan"]!!.lastCheckedMs)
+        assertTrue(s.capabilities["memory.physical"]!!.lastCheckedMs > first.capabilities["memory.physical"]!!.lastCheckedMs)
+    }
+
     @Test fun `redator nao mascara numeros tecnicos`() {
         for (ok in listOf("7825604608 B", "sha 6dd2ce1f", "0x9e1f", "API 36", "2511FPC34G", "OS2.0.1.0.VMRMIXM", "-128 a 127")) assertEquals(ok, Redactor.clean(ok))
     }

@@ -69,6 +69,12 @@ internal object OemCommon {
 /** ro.miui.ui.version.name = V816 (ou superior) identifica o HyperOS mesmo sem as propriedades novas. */
 internal fun miuiCode(build: BuildInfo): Int? =
     build.properties[PublicProperty.MIUI_NAME]?.trim()?.removePrefix("V")?.removePrefix("v")?.toIntOrNull()
+        // Sem propriedades (biblioteca nativa ausente), o incremental "V816.0.5.0..." ainda denuncia o HyperOS 1.
+        ?: build.incremental.takeIf { isXiaomiGroup(build) }?.let { INCREMENTAL_CODE.find(it)?.groupValues?.get(1)?.toIntOrNull() }
+
+private val INCREMENTAL_CODE = Regex("^V(\\d{3,})\\.", RegexOption.IGNORE_CASE)
+
+private fun isXiaomiGroup(b: BuildInfo) = b.manufacturer.trim().lowercase() in setOf("xiaomi", "poco", "redmi")
 
 public class HyperOsAdapter : OemAdapter {
     override val kind: OemKind = OemKind.HYPEROS
@@ -129,8 +135,6 @@ public class MiuiAdapter : OemAdapter {
             ),
         )
     }
-
-    private fun isXiaomiGroup(b: BuildInfo) = b.manufacturer.trim().lowercase() in setOf("xiaomi", "poco", "redmi")
 
     private companion object {
         val VERSION = Regex("^V(\\d+(?:\\.\\d+)+)", RegexOption.IGNORE_CASE)

@@ -9,6 +9,7 @@ import com.elonext.poco.core.capabilities.CapabilityRegistry
 import com.elonext.poco.core.capabilities.CapabilitySnapshot
 import com.elonext.poco.core.capabilities.InMemoryCapabilityRegistry
 import com.elonext.poco.core.catalog.CatalogParser
+import com.elonext.poco.core.catalog.CatalogUpdateStore
 import com.elonext.poco.core.catalog.CatalogUpdateVerifier
 import com.elonext.poco.core.catalog.PocoCatalog
 import com.elonext.poco.core.catalog.SignedCatalogUpdate
@@ -27,6 +28,7 @@ import com.elonext.poco.core.contracts.EngineError
 import com.elonext.poco.core.contracts.ErrorCode
 import com.elonext.poco.core.contracts.Fact
 import com.elonext.poco.core.contracts.FactState
+import com.elonext.poco.core.contracts.GpuProfile
 import com.elonext.poco.core.contracts.GpuProvider
 import com.elonext.poco.core.contracts.GpuReading
 import com.elonext.poco.core.contracts.GraphicsApi
@@ -106,6 +108,7 @@ public class EngineProviders(
     public val store: ProfileStore,
     public val runtimes: List<RuntimeProvider> = listOf(BasicCpuRuntime),
     public val oem: OemAdapters = OemAdapters(),
+    public val catalogUpdates: CatalogUpdateStore? = null,
 )
 
 /**
@@ -121,6 +124,8 @@ public class PocoEngine(
     private val diagnosticTimeoutMs: Long = 10_000,
     /** Sem catálogo não há identificação; um início frio lento não pode descartá-lo cedo demais. */
     private val catalogTimeoutMs: Long = 10_000,
+    /** Autentica a atualização guardada a cada abertura. Sem ele, só o catálogo embutido é carregado. */
+    private val catalogVerifier: CatalogUpdateVerifier? = null,
 ) : NeuralEngineHost, AgentOrchestratorHost {
     private val mutex = Mutex()
     private val runner = SafeRunner(dispatcher)
@@ -161,7 +166,19 @@ public class PocoEngine(
         if (activeCatalog !== PocoCatalog.EMPTY) return
         val result = log.step("catalog", ErrorCode.CATALOG_CORRUPTED, catalogTimeoutMs, "sem catálogo", { Outcome.Ok(PocoCatalog.EMPTY) }) { CatalogParser.load(providers.catalog) }
         result.errorOrNull()?.let { log.degrade("catalog", it, "sem catálogo") }
-        activeCatalog = result.valueOrNull() ?: PocoCatalog.EMPTY
+        val embedded = result.valueOrNull() ?: PocoCatalog.EMPTY
+        activeCatalog = storedCatalog(embedded, log) ?: embedded
+    }
+
+    /** Atualização instalada antes: a assinatura e a versão são conferidas de novo contra a embutida. */
+    private suspend fun storedCatalog(embedded: PocoCatalog, log: StepLog): PocoCatalog? {
+        val store = providers.catalogUpdates ?: return null
+        val verifier = catalogVerifier ?: return null
+        val update = log.optional("catalog-update", ErrorCode.CATALOG_CORRUPTED, catalogTimeoutMs, "catálogo embutido") { StoredUpdate(store.load()) }?.update ?: return null
+        val result = verifier.verify(update, embedded)
+        // Versão igual ou anterior à embutida é normal depois de atualizar o aplicativo.
+        result.errorOrNull()?.takeIf { it.cause != CatalogUpdateVerifier.NOT_NEWER }?.let { log.degrade("catalog-update", it, "catálogo embutido") }
+        return result.valueOrNull()
     }
 
     /** Diagnóstico autorizado. Requer consentimento explícito porque aciona drivers. */
@@ -182,9 +199,7 @@ public class PocoEngine(
                 }
                 val hw = base.hardware.copy(
                     cpu = CpuAnalyzer.analyze(reading, kernels),
-                    gpu = gpu?.let { GpuAnalyzer.analyze(it, base.hardware.soc) } ?: base.hardware.gpu.let {
-                        it.copy(openGlEs = it.openGlEs.copy(stage = GraphicsStage.DRIVER_FAILURE), vulkan = it.vulkan.copy(stage = GraphicsStage.DRIVER_FAILURE))
-                    },
+                    gpu = gpu?.let { GpuAnalyzer.analyze(it, base.hardware.soc) } ?: undiagnosed(base.hardware.gpu, log),
                     neural = NeuralProfile(base.hardware.soc.announcedNpu, verified.orEmpty(), discoveryCompleted = verified != null),
                 )
                 val runtime = verifyRuntimes(log)
@@ -193,6 +208,14 @@ public class PocoEngine(
                 Outcome.Ok(publish(result))
             }
         }
+    }
+
+    /** O diagnóstico não terminou: travamento ou erro do driver contam como falha; uma API ausente continua ausente. */
+    private fun undiagnosed(gpu: GpuProfile, log: StepLog): GpuProfile {
+        val cause = log.degradations.lastOrNull { it.component == "gpu-diagnosis" }?.error?.code
+        if (cause != ErrorCode.TIMEOUT && cause != ErrorCode.GPU_DRIVER_FAILURE) return gpu
+        fun failed(api: GraphicsApi) = if (api.stage == GraphicsStage.UNAVAILABLE) api else api.copy(stage = GraphicsStage.DRIVER_FAILURE)
+        return gpu.copy(openGlEs = failed(gpu.openGlEs), vulkan = failed(gpu.vulkan))
     }
 
     /** Reavalia configuração e política para um novo estado do sistema, sem repetir a detecção. */
@@ -224,7 +247,10 @@ public class PocoEngine(
                 // A versão embutida precisa estar carregada para que uma mais antiga seja recusada.
                 loadEmbeddedCatalog(StepLog())
                 val result = verifier.verify(update, activeCatalog)
-                result.valueOrNull()?.let { activeCatalog = it }
+                result.valueOrNull()?.let {
+                    activeCatalog = it
+                    runner.run(ErrorCode.CATALOG_CORRUPTED, stepTimeoutMs) { providers.catalogUpdates?.save(update) }
+                }
                 result as? Outcome.Failed
             }
         }
@@ -309,12 +335,18 @@ public class PocoEngine(
         }
         val permissions = log.step("permissions", ErrorCode.PERMISSION_DENIED, stepTimeoutMs, "nenhuma permissão", { PermissionMatrix(build.sdkInt, emptyMap()) }) { PermissionMatrix.build(build.sdkInt, providers.permissions) }
         val state = log.step("system-state", ErrorCode.INITIALIZATION_FAILED, stepTimeoutMs, "estado desconhecido", { SystemState() }) { providers.systemState.current() }
-        val caps = unique(CapabilityMapper.map(base.device, base.hardware, base.android, oem, permissions, clock.wallMs()) + runtime, log)
+        val mapped = CapabilityMapper.map(base.device, base.hardware, base.android, oem, permissions, clock.wallMs())
+        val caps = unique((if (base.origin == SnapshotOrigin.CACHE) keepCheckTime(mapped, base.capabilities) else mapped) + runtime, log)
         val configured = synchronized(publishLock) { reconfigure(base, state) }
         return configured.copy(
             oem = oem, permissions = permissions, capabilities = registry.replaceAll(caps),
             degradations = log.degradations, timingsMs = log.timings,
         )
+    }
+
+    /** O que veio do cache não foi verificado de novo: mantém a data da última verificação real. */
+    private fun keepCheckTime(mapped: List<Capability>, cached: CapabilitySnapshot): List<Capability> = mapped.map { c ->
+        if (c.category in REREAD) c else cached.items[c.id]?.let { c.copy(lastCheckedMs = it.lastCheckedMs) } ?: c
     }
 
     /** Dois itens com o mesmo identificador: fica o de menor confiança, e a repetição é registrada. */
@@ -347,7 +379,8 @@ public class PocoEngine(
 
     /** Publica o resultado; um estado do sistema recebido durante a detecção é mais novo e prevalece. */
     private fun publish(s: EngineSnapshot): EngineSnapshot = synchronized(publishLock) {
-        emit(pendingState?.let { reconfigure(s, it) } ?: s)
+        // Reconfigura sempre: a preferência do usuário também pode ter mudado durante a detecção.
+        emit(reconfigure(s, pendingState ?: s.state))
     }
 
     private fun emit(s: EngineSnapshot): EngineSnapshot {
@@ -372,6 +405,7 @@ public class PocoEngine(
     }
 
     private class Discovery(val backends: List<NeuralBackend>?)
+    private class StoredUpdate(val update: SignedCatalogUpdate?)
 
     private inner class StepLog(initial: List<Degradation> = emptyList(), times: Map<String, Double> = emptyMap()) {
         private val _degradations = initial.toMutableList()
@@ -402,6 +436,7 @@ public class PocoEngine(
 
         /** Etapas relidas a cada abertura; a falha antiga não acompanha o perfil salvo. */
         val VOLATILE_STEPS = setOf("memory", "storage", "background", "oem", "permissions", "system-state", "cache-read")
+        val REREAD = setOf(CapabilityCategory.MEMORY, CapabilityCategory.STORAGE, CapabilityCategory.PERMISSION, CapabilityCategory.SYSTEM)
         val UNKNOWN_CPU = CpuReading(CpuArch.UNKNOWN, nativeAvailable = false)
         val UNKNOWN_GPU = GpuReading(GraphicsApi("OpenGL ES", GraphicsStage.UNKNOWN), GraphicsApi("Vulkan", GraphicsStage.UNKNOWN))
         val UNKNOWN_STORAGE = StorageReading(null, null, null, null, null, null, null, scopedStorage = true)

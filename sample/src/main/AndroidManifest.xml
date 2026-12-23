@@ -14,5 +14,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity-alias
+            android:name=".Homologation"
+            android:exported="true"
+            android:permission="android.permission.DUMP"
+            android:targetActivity=".DiagnosticActivity" />
     </application>
 </manifest>

@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="10" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-23T01:17:05" hostname="localhost">
+  <testsuite name="com.elonext.poco.engine.EngineDeviceTest" tests="10" failures="0" errors="0" skipped="0" time="27.881" timestamp="2026-12-23T01:17:05" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5556" />
+    </properties>
+    <testcase name="nativeLibraryLoadsAndAgreesWithReference" classname="com.elonext.poco.engine.EngineDeviceTest" time="0.086" />
+    <testcase name="corruptedCacheIsDiscarded" classname="com.elonext.poco.engine.EngineDeviceTest" time="4.757" />
+    <testcase name="concurrentInitializationIsSafe" classname="com.elonext.poco.engine.EngineDeviceTest" time="9.965" />
+    <testcase name="secondStartUsesCacheAndSnapshotRoundTrips" classname="com.elonext.poco.engine.EngineDeviceTest" time="2.837" />
+    <testcase name="basicInitializationIsConsistentAndAsksNothing" classname="com.elonext.poco.engine.EngineDeviceTest" time="1.327" />
+    <testcase name="diagnosisRequiresAuthorization" classname="com.elonext.poco.engine.EngineDeviceTest" time="0.032" />
+    <testcase name="nativeRejectsDifferentLengths" classname="com.elonext.poco.engine.EngineDeviceTest" time="0.022" />
+    <testcase name="fullDiagnosisVerifiesOnlyWhatRan" classname="com.elonext.poco.engine.EngineDeviceTest" time="1.904" />
+    <testcase name="gpuDiagnosisReleasesResources" classname="com.elonext.poco.engine.EngineDeviceTest" time="1.342" />
+    <testcase name="systemMonitorEmitsAndStops" classname="com.elonext.poco.engine.EngineDeviceTest" time="5.609" />
+  </testsuite>
+</testsuites>

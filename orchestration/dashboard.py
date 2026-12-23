@@ -54,7 +54,7 @@ def collect(paths: Paths, state: dict) -> dict:
             if mine:
                 components.append({"id": comp["id"], "title": comp["title"], "ownerCriteria": comp["ownerCriteria"],
                                    "state": rules.rollup(mine), "summary": rules.summarize(mine), "criteria": mine})
-        audit, reason = rules.pillar_audit(state, number)
+        audit, reason = rules.pillar_audit(paths, state, number)
         pillars.append({"id": number, "title": pillar_title(number), "status": info["status"],
                         "dependencies": meta["dependencies"], "agents": meta["agents"], "skills": meta["skills"],
                         "summary": totals[-1], "components": components, "approval": info["approval"],

@@ -29,7 +29,7 @@ def missing_items(paths: Paths, state: dict, pillar: str, with_owner: bool = Tru
             out.append(f"[testes] última execução de {suite} tem {run['failed']} falha(s)")
         if run and run["skipped"]:
             out.append(f"[testes] última execução de {suite} tem {run['skipped']} pulado(s)")
-    reason = rules.pillar_audit(state, pillar)[1]
+    reason = rules.pillar_audit(paths, state, pillar)[1]
     if reason:
         out.append(f"[auditoria] {reason}")
     out += [f"[documentação] {d}" for d in rules.docs_problems(paths, state, document, pillar)]
@@ -44,7 +44,7 @@ def missing_items(paths: Paths, state: dict, pillar: str, with_owner: bool = Tru
         if not approval:
             out.append("[proprietário] aprovação do proprietário não registrada")
         else:
-            audit = rules.pillar_audit(state, pillar)[0]
+            audit = rules.pillar_audit(paths, state, pillar)[0]
             if audit and audit["seq"] > approval["seq"]:
                 out.append("[proprietário] aprovação anterior à última auditoria")
     return out

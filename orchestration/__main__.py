@@ -290,7 +290,8 @@ def cmd_audit_record(paths, store, a):
             raise RegistryError(f"{a.scope} está {task['state']}; só tarefa concluída é auditada")
         proof = rules.evidence(paths, {"kind": "audit", "path": a.evidence})
         return [("audit.recorded", {"pillar": a.pillar, "scope": a.scope, "auditor": a.auditor, "verdict": a.verdict,
-                                    "findings": a.findings, "evidence": proof, "commit": head(paths), "at": now()})]
+                                    "findings": a.findings, "evidence": proof, "commit": head(paths),
+                                    "sourceSha256": rules.source_sha(paths), "at": now()})]
     return store.mutate(build, a.auditor)
 
 

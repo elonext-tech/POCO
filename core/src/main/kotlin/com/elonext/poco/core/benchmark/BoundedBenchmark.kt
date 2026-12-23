@@ -15,6 +15,8 @@ public data class MeasurementContext(
     val systemBuild: String,
     val engineVersion: String,
     val conditions: Map<String, String> = emptyMap(),
+    /** O aparelho medido foi identificado como POCO. */
+    val isPoco: Boolean = false,
 )
 
 @Serializable
@@ -30,7 +32,7 @@ public data class Measurement(
     val truncated: Boolean,
     val context: MeasurementContext,
 ) {
-    val representsPhysicalPoco: Boolean get() = context.environment == MeasurementEnvironment.PHYSICAL_DEVICE
+    val representsPhysicalPoco: Boolean get() = context.environment == MeasurementEnvironment.PHYSICAL_DEVICE && context.isPoco
 }
 
 public interface BenchmarkProvider : EngineProvider {

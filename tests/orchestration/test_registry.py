@@ -85,6 +85,7 @@ class Requirements(RegistryCase):
         self.refused(*verify, "emulator:reports/unit.txt", says="aparelho físico")
         self.refused(*verify, "physical:reports/device.json", says="exige o aparelho")
         self.refused(*verify, "physical:reports/emulator.json", "--device", "x", says="emulador")
+        self.refused(*verify, "physical:reports/unit.txt", "--device", "x", says="JSON gerado")
         self.ok(*verify, "physical:reports/device.json", "--device", "aparelho de teste")
 
     def test_blocked_needs_a_reason_and_derived_gates_are_not_writable(self):

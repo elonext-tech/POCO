@@ -96,23 +96,7 @@ internal class NativeNeuralProvider(private val sentinel: CrashSentinel) : Neura
             NeuralBackend(library, kind, FactState.DETECTED, detail = "biblioteca pública do fabricante carregável")
         }
         if (nnapi == null && vendors.isEmpty()) return null
-        return nnapi.orEmpty().mapNotNull(::parse) + vendors
-    }
-
-    private fun parse(line: String): NeuralBackend? {
-        val parts = line.split('|')
-        val name = parts.firstOrNull()?.takeIf { it.isNotBlank() } ?: return null
-        val type = parts.getOrNull(1)?.toIntOrNull()
-        val lower = name.lowercase()
-        val kind = when {
-            type == NNAPI_TYPE_CPU || lower.startsWith("nnapi-reference") -> NeuralKind.REFERENCE_CPU
-            type == NNAPI_TYPE_GPU -> return null // GPU pertence ao detector gráfico
-            lower.startsWith("qti-") || "hexagon" in lower -> NeuralKind.QUALCOMM
-            lower.startsWith("mtk") || "neuron" in lower -> NeuralKind.MEDIATEK
-            type == NNAPI_TYPE_ACCELERATOR -> NeuralKind.OTHER
-            else -> return null // tipo desconhecido não é prova de acelerador
-        }
-        return NeuralBackend(name, kind, FactState.DETECTED, detail = "NNAPI versão ${parts.getOrNull(2).orEmpty()}, nível ${parts.getOrNull(3).orEmpty()}")
+        return nnapi.orEmpty().mapNotNull(::parseNnapiDevice) + vendors
     }
 
     override fun verify(backends: List<NeuralBackend>): List<NeuralBackend> = backends.map { b ->
@@ -125,13 +109,32 @@ internal class NativeNeuralProvider(private val sentinel: CrashSentinel) : Neura
 
     private companion object {
         const val KEY = "npu"
-        const val NNAPI_TYPE_CPU = 2
-        const val NNAPI_TYPE_GPU = 3
-        const val NNAPI_TYPE_ACCELERATOR = 4
         val VENDOR_LIBRARIES = mapOf(
             "libcdsprpc.so" to NeuralKind.QUALCOMM,
             "libneuronusdk_adapter.mtk.so" to NeuralKind.MEDIATEK,
             "libneuron_adapter_mgvi.so" to NeuralKind.MEDIATEK,
         )
     }
+}
+
+private const val NNAPI_TYPE_CPU = 2
+private const val NNAPI_TYPE_ACCELERATOR = 4
+
+/**
+ * Só o tipo ACCELERATOR conta como NPU. Tipo desconhecido, GPU e despachantes genéricos (qti-default, mtk-gpu)
+ * podem executar em outro lugar, então uma operação correta neles não comprovaria uma NPU.
+ */
+internal fun parseNnapiDevice(line: String): NeuralBackend? {
+    val parts = line.split('|')
+    val name = parts.first().takeIf { it.isNotBlank() } ?: return null
+    val type = parts.getOrNull(1)?.toIntOrNull()
+    val lower = name.lowercase()
+    val kind = when {
+        type == NNAPI_TYPE_CPU || lower.startsWith("nnapi-reference") -> NeuralKind.REFERENCE_CPU
+        type != NNAPI_TYPE_ACCELERATOR || "gpu" in lower || "default" in lower -> return null
+        lower.startsWith("qti-") || "hexagon" in lower -> NeuralKind.QUALCOMM
+        lower.startsWith("mtk") || "neuron" in lower -> NeuralKind.MEDIATEK
+        else -> NeuralKind.OTHER
+    }
+    return NeuralBackend(name, kind, FactState.DETECTED, detail = "NNAPI versão ${parts.getOrNull(2).orEmpty()}, nível ${parts.getOrNull(3).orEmpty()}")
 }

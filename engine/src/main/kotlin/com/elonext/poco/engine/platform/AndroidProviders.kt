@@ -48,6 +48,7 @@ import java.util.zip.ZipFile
 
 /** Lê somente campos públicos de Build. Build.getSerial() e identificadores pessoais nunca são usados. */
 internal class AndroidDeviceProvider(
+    private val hostRevision: () -> String = { "" },
     private val property: (String) -> String? = { if (NativeBridge.available) NativeBridge.nProperty(it) else null },
 ) : DeviceProvider {
     override fun read(): BuildInfo = BuildInfo(
@@ -59,6 +60,7 @@ internal class AndroidDeviceProvider(
         tags = Build.TAGS.orEmpty(), type = Build.TYPE.orEmpty(), incremental = Build.VERSION.INCREMENTAL.orEmpty(),
         display = Build.DISPLAY.orEmpty(), fingerprint = Build.FINGERPRINT.orEmpty(), release = Build.VERSION.RELEASE.orEmpty(),
         sdkInt = Build.VERSION.SDK_INT, previewSdk = Build.VERSION.PREVIEW_SDK_INT, abis = Build.SUPPORTED_ABIS.orEmpty().toList(),
+        hostRevision = hostRevision(),
         properties = PublicProperty.ALL.mapNotNull { name -> property(name)?.trim()?.takeIf { it.isNotEmpty() }?.let { name to it } }.toMap(),
     )
 }

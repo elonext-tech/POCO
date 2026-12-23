@@ -18,6 +18,7 @@ import com.elonext.poco.core.contracts.GpuReading
 import com.elonext.poco.core.contracts.GraphicsApi
 import com.elonext.poco.core.contracts.GraphicsStage
 import com.elonext.poco.engine.nativelayer.NativeBridge
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
@@ -31,7 +32,8 @@ internal class GraphicsProvider(private val context: Context, private val sentin
     }
 
     private fun vulkanAnnounced(): GraphicsApi {
-        val features = context.packageManager.systemAvailableFeatures
+        // Alguns sistemas devolvem null apesar da anotação da plataforma.
+        val features: Array<out FeatureInfo> = (context.packageManager.systemAvailableFeatures as Array<FeatureInfo>?).orEmpty()
         val version = features.version(PackageManager.FEATURE_VULKAN_HARDWARE_VERSION)
             ?: return GraphicsApi(VULKAN, GraphicsStage.UNAVAILABLE, detail = "PackageManager não anuncia Vulkan")
         val level = features.version(PackageManager.FEATURE_VULKAN_HARDWARE_LEVEL)
@@ -43,7 +45,7 @@ internal class GraphicsProvider(private val context: Context, private val sentin
         )
     }
 
-    private fun Array<FeatureInfo>.version(name: String): Int? = firstOrNull { it.name == name }?.version
+    private fun Array<out FeatureInfo>.version(name: String): Int? = firstOrNull { it.name == name }?.version
 
     override fun diagnose(): GpuReading {
         val base = announced()
@@ -65,6 +67,9 @@ internal class GraphicsProvider(private val context: Context, private val sentin
             sentinel.guard("gpu-$key", block)
         } catch (e: RuntimeException) {
             ProbeResult(GraphicsApi(name, GraphicsStage.DRIVER_FAILURE, announced.version, detail = e.toString().take(160)))
+        } catch (_: IOException) {
+            // O marcador de queda não pôde ser gravado: nada foi executado, e isso não é falha do driver.
+            ProbeResult(announced.copy(detail = "teste não executado: marcador de proteção indisponível"))
         } catch (e: LinkageError) {
             ProbeResult(announced.copy(detail = "biblioteca nativa indisponível"))
         }

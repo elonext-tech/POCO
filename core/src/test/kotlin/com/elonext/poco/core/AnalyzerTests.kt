@@ -257,7 +257,7 @@ class BoundedBenchmarkTest {
 
     @Test fun `medicao fora de aparelho fisico nunca representa um POCO`() {
         for (e in MeasurementEnvironment.entries)
-            assertEquals(e == MeasurementEnvironment.PHYSICAL_DEVICE, BoundedBenchmark(ctx.copy(environment = e), VirtualClock(), 0, 5, 10).measure("x") {}.representsPhysicalPoco)
+            for (poco in listOf(true, false)) assertEquals(poco && e == MeasurementEnvironment.PHYSICAL_DEVICE, BoundedBenchmark(ctx.copy(environment = e, isPoco = poco), VirtualClock(), 0, 5, 10).measure("x") {}.representsPhysicalPoco)
     }
 
     @Test fun `limites invalidos sao recusados`() {

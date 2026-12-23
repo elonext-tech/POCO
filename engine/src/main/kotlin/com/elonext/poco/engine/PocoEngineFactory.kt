@@ -2,10 +2,13 @@ package com.elonext.poco.engine
 
 import android.content.Context
 import android.os.Build
+import android.os.Process
 import com.elonext.poco.core.EngineProviders
+import com.elonext.poco.core.EngineSnapshot
 import com.elonext.poco.core.PocoEngine
 import com.elonext.poco.core.benchmark.MeasurementContext
 import com.elonext.poco.core.benchmark.MeasurementEnvironment
+import com.elonext.poco.core.catalog.CatalogUpdateVerifier
 import com.elonext.poco.core.runtime.BasicCpuRuntime
 import com.elonext.poco.engine.nativelayer.NativeCpuProvider
 import com.elonext.poco.engine.nativelayer.NativeCpuRuntime
@@ -18,14 +21,18 @@ import com.elonext.poco.engine.platform.AndroidPermissionProvider
 import com.elonext.poco.engine.platform.AndroidStorageProvider
 import com.elonext.poco.engine.platform.ApkAbiProvider
 import com.elonext.poco.engine.platform.AssetCatalogSource
+import com.elonext.poco.engine.platform.FileCatalogUpdateStore
 import com.elonext.poco.engine.platform.FileCrashSentinel
 import com.elonext.poco.engine.platform.FileProfileStore
 import com.elonext.poco.engine.platform.GraphicsProvider
 import com.elonext.poco.engine.platform.SystemMonitor
+import java.security.PublicKey
 
 /** Ponto de entrada do AAR. Mantenha uma única instância por processo. */
 public object PocoEngineFactory {
-    public fun create(context: Context): PocoEngine = PocoEngine(providers(context))
+    /** @param catalogKey chave pública que autentica atualizações do catálogo; sem ela só o catálogo embutido é usado. */
+    public fun create(context: Context, catalogKey: PublicKey? = null): PocoEngine =
+        PocoEngine(providers(context), catalogVerifier = catalogKey?.let(::CatalogUpdateVerifier))
 
     /** Providers padrão do Android; use para substituir apenas um deles em testes ou integrações. */
     public fun providers(context: Context): EngineProviders {
@@ -33,7 +40,7 @@ public object PocoEngineFactory {
         val directory = app.noBackupFilesDir
         val sentinel = FileCrashSentinel(directory, Build.VERSION.INCREMENTAL.orEmpty())
         return EngineProviders(
-            device = AndroidDeviceProvider(),
+            device = AndroidDeviceProvider({ hostRevision(app) }),
             cpu = NativeCpuProvider(),
             gpu = GraphicsProvider(app, sentinel),
             neural = NativeNeuralProvider(sentinel),
@@ -47,18 +54,23 @@ public object PocoEngineFactory {
             catalog = AssetCatalogSource(app),
             store = FileProfileStore(directory),
             runtimes = listOf(BasicCpuRuntime, NativeCpuRuntime()),
+            catalogUpdates = FileCatalogUpdateStore(directory),
         )
     }
 
-    /** Contexto de medição; um emulador nunca é descrito como aparelho físico. */
-    public fun measurementContext(conditions: Map<String, String> = emptyMap()): MeasurementContext {
+    /** Data de instalação do pacote e largura do processo: ambas mudam o que o engine enxerga. */
+    private fun hostRevision(context: Context): String =
+        "${context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime}/${if (Process.is64Bit()) 64 else 32}"
+
+    /** Contexto de medição; um emulador nunca é descrito como aparelho físico, nem outro aparelho como POCO. */
+    public fun measurementContext(snapshot: EngineSnapshot, conditions: Map<String, String> = emptyMap()): MeasurementContext {
         val emulator = listOf(Build.HARDWARE, Build.PRODUCT, Build.FINGERPRINT).any { value ->
             EMULATOR_MARKERS.any { value.orEmpty().contains(it, ignoreCase = true) }
         }
         return MeasurementContext(
             environment = if (emulator) MeasurementEnvironment.EMULATOR else MeasurementEnvironment.PHYSICAL_DEVICE,
             deviceModel = Build.MODEL.orEmpty(), systemBuild = Build.VERSION.INCREMENTAL.orEmpty(),
-            engineVersion = com.elonext.poco.core.EngineInfo.VERSION, conditions = conditions,
+            engineVersion = com.elonext.poco.core.EngineInfo.VERSION, isPoco = snapshot.device.isPoco, conditions = conditions,
         )
     }
 

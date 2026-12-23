@@ -1,5 +1,6 @@
 package com.elonext.poco.engine.platform
 
+import android.annotation.TargetApi
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.Application
@@ -16,6 +17,7 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import java.util.concurrent.Executor
 import com.elonext.poco.core.contracts.Connectivity
 import com.elonext.poco.core.contracts.MemoryPressure
 import com.elonext.poco.core.contracts.SystemState
@@ -32,7 +34,10 @@ import kotlinx.coroutines.flow.distinctUntilChanged
  * Monitor orientado a eventos: sem laço de consulta, wakelock ou serviço. Os ouvintes existem somente
  * enquanto alguém coleta [states] e são removidos em awaitClose.
  */
-internal class SystemMonitor(private val context: Context) : SystemStateProvider {
+internal class SystemMonitor(
+    private val context: Context,
+    private val thermalEvents: ThermalEvents = ThermalEvents.Platform,
+) : SystemStateProvider {
     private val application = context.applicationContext as? Application
 
     override fun current(): SystemState {
@@ -74,7 +79,7 @@ internal class SystemMonitor(private val context: Context) : SystemStateProvider
         val thermalListener = if (Build.VERSION.SDK_INT >= 29) {
             val listener = PowerManager.OnThermalStatusChangedListener { s -> update { it.copy(thermal = thermal(s)) } }
             try {
-                power.addThermalStatusListener(context.mainExecutor, listener)
+                thermalEvents.add(power, context.mainExecutor, listener)
                 listener
             } catch (_: RuntimeException) { // serviço térmico ausente ou recusado: segue sem eventos
                 null
@@ -114,7 +119,7 @@ internal class SystemMonitor(private val context: Context) : SystemStateProvider
 
         awaitClose {
             context.unregisterReceiver(receiver)
-            if (Build.VERSION.SDK_INT >= 29 && thermalListener != null) power.removeThermalStatusListener(thermalListener)
+            if (Build.VERSION.SDK_INT >= 29 && thermalListener != null) thermalEvents.remove(power, thermalListener)
             if (networkRegistered) network.unregisterNetworkCallback(networkCallback)
             context.unregisterComponentCallbacks(components)
             application?.unregisterActivityLifecycleCallbacks(activities)
@@ -171,5 +176,18 @@ internal class SystemMonitor(private val context: Context) : SystemStateProvider
             PowerManager.THERMAL_STATUS_SHUTDOWN -> ThermalState.SHUTDOWN
             else -> ThermalState.UNKNOWN
         }
+    }
+}
+
+/** Registro do ouvinte térmico, separado para que a remoção possa ser testada. */
+internal interface ThermalEvents {
+    @TargetApi(29) fun add(power: PowerManager, executor: Executor, listener: PowerManager.OnThermalStatusChangedListener)
+    @TargetApi(29) fun remove(power: PowerManager, listener: PowerManager.OnThermalStatusChangedListener)
+
+    object Platform : ThermalEvents {
+        @TargetApi(29) override fun add(power: PowerManager, executor: Executor, listener: PowerManager.OnThermalStatusChangedListener) =
+            power.addThermalStatusListener(executor, listener)
+        @TargetApi(29) override fun remove(power: PowerManager, listener: PowerManager.OnThermalStatusChangedListener) =
+            power.removeThermalStatusListener(listener)
     }
 }

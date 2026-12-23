@@ -14,10 +14,13 @@ import com.elonext.poco.core.EngineSnapshot
 import com.elonext.poco.core.PocoEngine
 import com.elonext.poco.core.benchmark.BoundedBenchmark
 import com.elonext.poco.core.benchmark.Measurement
+import com.elonext.poco.core.benchmark.MeasurementContext
 import com.elonext.poco.core.diagnostics.DiagnosticEngine
+import com.elonext.poco.core.diagnostics.DiagnosticReport
 import com.elonext.poco.core.runtime.BasicCpuRuntime
 import com.elonext.poco.core.runtime.RuntimeProvider
 import com.elonext.poco.core.validation.CheckResult
+import com.elonext.poco.core.validation.ValidationReport
 import com.elonext.poco.engine.PocoEngineFactory
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -27,7 +30,19 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+
+/** Arquivo único de evidência: o ambiente da medição acompanha todos os dados. */
+@Serializable
+class HomologationEvidence(
+    val context: MeasurementContext,
+    val elapsedMs: Double,
+    val snapshot: EngineSnapshot,
+    val report: DiagnosticReport,
+    val validation: ValidationReport?,
+    val measurements: List<Measurement>,
+)
 
 /** Tela mínima para homologação física. Não é a interface do ELONEXT. */
 class DiagnosticActivity : Activity() {
@@ -56,8 +71,9 @@ class DiagnosticActivity : Activity() {
             }
         }
         setContentView(column)
-        // Homologação por ADB: am start -n .../.DiagnosticActivity --ez diagnose true
-        if (intent.getBooleanExtra(EXTRA_DIAGNOSE, false)) run(true) else run(false)
+        // Homologação por ADB: am start -n com.elonext.poco.diagnostic/com.elonext.poco.sample.Homologation
+        // Esse atalho exige a permissão DUMP, que só o shell tem; os demais passam pelo consentimento na tela.
+        run(full = savedInstanceState == null && intent.component?.className == HOMOLOGATION)
     }
 
     override fun onStart() {
@@ -107,9 +123,8 @@ class DiagnosticActivity : Activity() {
             }
             output.text = text
             withContext(Dispatchers.IO) {
-                getExternalFilesDir(null)?.resolve("poco-report.json")?.writeText(report.toJson())
-                getExternalFilesDir(null)?.resolve("poco-validation.json")?.writeText(Json.encodeToString(validation))
-                getExternalFilesDir(null)?.resolve("poco-measurements.json")?.writeText(Json.encodeToString(measurements))
+                val evidence = HomologationEvidence(PocoEngineFactory.measurementContext(snapshot), elapsed, snapshot, report, validation, measurements)
+                getExternalFilesDir(null)?.resolve("poco-homologation.json")?.writeText(Json { encodeDefaults = true }.encodeToString(evidence))
             }
             val failed = validation?.failures?.size ?: 0
             val passed = validation?.components?.count { it.result == CheckResult.PASS } ?: 0
@@ -119,7 +134,7 @@ class DiagnosticActivity : Activity() {
 
     /** Medição curta e sob demanda do perfil em cache e da operação de diagnóstico. */
     private fun measure(snapshot: EngineSnapshot): List<Measurement> {
-        val bench = BoundedBenchmark(PocoEngineFactory.measurementContext(mapOf("bateria" to "${snapshot.state.batteryPercent}", "térmico" to "${snapshot.state.thermal}")))
+        val bench = BoundedBenchmark(PocoEngineFactory.measurementContext(snapshot, mapOf("bateria" to "${snapshot.state.batteryPercent}", "térmico" to "${snapshot.state.thermal}")))
         val a = ByteArray(4096) { it.toByte() }
         val b = ByteArray(4096) { (it * 3).toByte() }
         val runtimes: List<RuntimeProvider> = PocoEngineFactory.providers(applicationContext).runtimes
@@ -134,7 +149,7 @@ class DiagnosticActivity : Activity() {
     }
 
     private companion object {
-        const val EXTRA_DIAGNOSE = "diagnose"
+        const val HOMOLOGATION = "com.elonext.poco.sample.Homologation"
         val LOCK = Any()
 
         @Volatile var instance: PocoEngine? = null

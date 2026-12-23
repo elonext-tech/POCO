@@ -1,6 +1,8 @@
 package com.elonext.poco.engine.platform
 
 import android.util.AtomicFile
+import com.elonext.poco.core.catalog.CatalogUpdateStore
+import com.elonext.poco.core.catalog.SignedCatalogUpdate
 import com.elonext.poco.core.contracts.CrashSentinel
 import com.elonext.poco.core.contracts.ProfileStore
 import java.io.File
@@ -18,17 +20,42 @@ internal class FileProfileStore(directory: File) : ProfileStore {
     }
 
     override fun save(json: String) {
-        val out = file.startWrite()
-        try {
-            out.write(json.encodeToByteArray())
-            file.finishWrite(out)
-        } catch (e: IOException) {
-            file.failWrite(out)
-            throw e
-        }
+        file.replace(json.encodeToByteArray())
     }
 
     override fun clear(): Unit = file.delete()
+}
+
+private fun AtomicFile.replace(bytes: ByteArray) {
+    val out = startWrite()
+    try {
+        out.write(bytes)
+        finishWrite(out)
+    } catch (e: IOException) {
+        failWrite(out)
+        throw e
+    }
+}
+
+/** Atualização do catálogo em diretório privado: tamanho da assinatura, assinatura e conteúdo. */
+internal class FileCatalogUpdateStore(directory: File) : CatalogUpdateStore {
+    private val file = AtomicFile(File(directory, "poco-catalog-update.bin"))
+
+    override fun load(): SignedCatalogUpdate? {
+        val bytes = try {
+            file.openRead().use { it.readBytes() }
+        } catch (_: FileNotFoundException) {
+            return null
+        }
+        val size = if (bytes.isEmpty()) 0 else bytes[0].toInt() and 0xff
+        if (size == 0 || bytes.size <= size + 1) throw IOException("atualização guardada incompleta")
+        return SignedCatalogUpdate(bytes.copyOfRange(size + 1, bytes.size), bytes.copyOfRange(1, size + 1))
+    }
+
+    override fun save(update: SignedCatalogUpdate) {
+        require(update.signature.size in 1..255) { "assinatura de ${update.signature.size} bytes" }
+        file.replace(byteArrayOf(update.signature.size.toByte()) + update.signature + update.payload)
+    }
 }
 
 /**
