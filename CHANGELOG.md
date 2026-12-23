@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## Pilar 02, Neural Engine: desenvolvimento antecipado (2026-12-23)
+
+- Novo comando `anticipate`: registra a autorização literal do proprietário e aceita trabalho no pilar 02, sem liberar gate nem aprovação.
+- `neural-core`: contratos, roteador, registro de backends, orçamento por capacidade (perfis C, M, X e F), agendador com prioridade e cancelamento, sessões, cofre de modelos assinado, fallback, diagnóstico e benchmark.
+- CPU de referência em Kotlin e leitor TFLite próprios, sem biblioteca nativa.
+- `neural`: LiteRT 2.5.0 com XNNPACK na CPU; GPU, Qualcomm e MediaTek por módulos oficiais opcionais.
+- Seis modelos reais de dígitos em FP32, FP16, INT8 e INT4, com gabarito do interpretador oficial.
+- `neural-sample`: pacote minificado que prova a execução e servirá à homologação física.
+- Guava do LiteRT forçado para 33.8.0 por causa do aviso GHSA-xxph-c9ww-hj94.
+- Painel: responsável, dependências, tempo, compatibilidade e os seis estados pedidos pelo proprietário.
+
 ## 0.1.0 (em desenvolvimento)
 
 - POCO Engine: detecção, registro de capacidades, configuração adaptativa, política de recursos, seleção de runtime, fallback, diagnóstico e validação.

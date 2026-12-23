@@ -195,7 +195,7 @@
       p.compatibility.rows ? section("Compatibilidade de hardware", h("p", { class: "mute small" }, p.compatibility.note),
         table(p.compatibility.columns.map((c) => [c]), p.compatibility.rows, "Nenhum registro.")) : null,
       section("O que falta para liberar o próximo pilar", list(gate, "Todas as condições foram cumpridas.")),
-      section("Testes, última execução", suites(D.suites)),
+      section("Testes, última execução", suites(D.suites.filter((s) => p.components.some((c) => c.criteria.some((r) => r.tests.some((x) => x.split("::")[0] === s.suite)))))),
       section("Evidências", table([["Arquivo"], ["Tipo"], ["Aparelho"], ["Requisitos"]],
         [...evidence.values()].map((e) => [h("code", {}, e.path), e.kind, e.device || "não se aplica", e.ids.join(", ")]), "Nenhuma evidência registrada.")),
       h("div", { class: "columns" },
