@@ -1,8 +1,8 @@
 # Auditoria de critérios do pilar 01 (POCO Engine)
 
-Data: 2026-12-23. Código auditado na rodada 4: commit e0d23dd. Auditor independente, que não escreveu este código.
+Data: 2026-12-23. Código auditado na rodada 5: commit 299f3b6. Auditor independente, que não escreveu este código.
 
-**Resultado atual: 85 critérios avaliados, 83 VERIFIED e 2 NOT_VERIFIED** (PE-025.1 e PG-006). Rodada 1 (ee280bc): 74 e 11. Rodada 2 (7e5c9c3): 79 e 6. Rodada 3 (3ea4651): 81 e 4. Fora do escopo: os físicos bloqueados (PE-010.1, PE-015.2, PE-020.2, PG-001, PG-002, PG-009) e PG-007 e PG-008.
+**Resultado atual: 85 critérios avaliados, 82 VERIFIED e 3 NOT_VERIFIED** (PE-009.2, PE-025.1 e PG-006). Rodada 1 (ee280bc): 74 e 11. Rodada 2 (7e5c9c3): 79 e 6. Rodada 3 (3ea4651): 81 e 4. Rodada 4 (e0d23dd): 83 e 2. Fora do escopo: os físicos bloqueados (PE-010.1, PE-015.2, PE-020.2, PG-001, PG-002, PG-009) e PG-007 e PG-008.
 
 A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são o registro da rodada 1; as linhas de código citadas ali são de ee280bc.
 
@@ -24,7 +24,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-001.4 | VERIFIED | Manifesto do AAR sem INTERNET, nenhuma API de rede no código, PocoEngineTest | |
 | PE-001.5 | VERIFIED | DeviceDetectorTest, RealCatalogTest | |
 | PE-001.6 | VERIFIED | `buildFieldsAreReadWithoutPersonalIdentifiers`, ProviderContractTest, busca no código | |
-| PE-002.1 | VERIFIED | SnapshotCodecTest, PocoEngineTest (cache), `secondStartUsesCacheAndSnapshotRoundTrips` | Condicional às novas execuções nas APIs 27, 30 e 36 |
+| PE-002.1 | VERIFIED | SnapshotCodecTest, PocoEngineTest (cache), `secondStartUsesCacheAndSnapshotRoundTrips` | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
 | PE-002.2 | VERIFIED | `leitura que falha fica desconhecida...`, `sem leitura do Build a versao fica desconhecida...`, `BuildInfo vazio fica totalmente desconhecido`; perfil inteiro comparado com 11 leituras falhando |  |
 | PE-002.3 | VERIFIED | FactTest, CapabilityRegistryTest, GpuAnalyzerTest | |
 | PE-002.4 | VERIFIED | Busca no código, `inicializacao nunca aciona drivers`, `peripheralsNeverOpen...` | O teste instrumentado só confere estados |
@@ -35,8 +35,8 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-004.2 | VERIFIED | test_main.cpp, RuntimeExecutorTest | |
 | PE-004.3 | VERIFIED | test_main.cpp (biblioteca igual ao HWCAP), CpuAnalyzerTest | |
 | PE-004.4 | VERIFIED | `reports/native.json`: ABI e modelo de CPU declarados | |
-| PE-005.1 | VERIFIED | PocoEngineTest, EngineDeviceTest | Condicional às novas execuções nas APIs 27, 30 e 36 |
-| PE-005.2 | VERIFIED | `vulkan-mock`: 26 casos com falha por etapa e contagem de vivos; `gpuDiagnosisReleasesResources` | Condicional às novas execuções nas APIs 27, 30 e 36. Após travamento, 6 objetos ficam com o driver uma única vez por processo. Erros do EGL conferidos só por leitura |
+| PE-005.1 | VERIFIED | PocoEngineTest, EngineDeviceTest | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
+| PE-005.2 | VERIFIED | `vulkan-mock`: 26 casos com falha por etapa e contagem de vivos; `gpuDiagnosisReleasesResources` | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1). Após travamento, 6 objetos ficam com o driver uma única vez por processo. Erros do EGL conferidos só por leitura |
 | PE-005.3 | VERIFIED | GpuAnalyzerTest, `unwritableMarkerIsNotADriverFailure` | AVAILABLE e INITIALIZED existem no enum, sem asserção própria; ambos viram DETECTED |
 | PE-006.1 | VERIFIED | NeuralProfileTest | |
 | PE-006.2 | VERIFIED | NeuralProfileTest, `onlyRealAcceleratorsCountAsNpu` | |
@@ -47,8 +47,8 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-008.1 | VERIFIED | StorageAnalyzerTest | `admit` é contrato para os módulos; as gravações do próprio motor não o chamam |
 | PE-008.2 | VERIFIED | `interruptedWriteKeepsThePreviousProfile`, `failedWriteKeepsThePreviousProfile...`, `markerThatCannotBeWrittenIsNotLeftBehind` | O caso de falha só do `sync` foi conferido por leitura |
 | PE-008.3 | VERIFIED | Manifesto do AAR: só ACCESS_NETWORK_STATE | |
-| PE-009.1 | VERIFIED | Robolectric 27, EngineDeviceTest na API 27 | Condicional à execução na API 27 |
-| PE-009.2 | VERIFIED | Robolectric até 36, EngineDeviceTest na API 36 | Condicional à execução na API 36. API 37 só compilada |
+| PE-009.1 | VERIFIED | Robolectric 27; `reports/emulator/instrumented-api27.txt`: 10/10 em 299f3b6 |  |
+| PE-009.2 | **NOT_VERIFIED** | Robolectric até 36; aplicativo de diagnóstico na API 36 em 299f3b6 sem falhas | `instrumented-api36.txt` deste commit só tem o cabeçalho: nenhum teste registrado (R5-1). API 37 só compilada |
 | PE-009.3 | VERIFIED | `docs/DEVICE_COMPATIBILITY.md:112` (POCO F1, API 27) e catálogo | API inicial do C31 desconhecida |
 | PE-010.2 | VERIFIED | `docs/OEM_LIMITATIONS.md`, HyperOsAdapterTest | |
 | PE-010.3 | VERIFIED | HyperOsAdapterTest | |
@@ -66,7 +66,7 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-014.2 | VERIFIED | test_catalog.py: 59 divergências registradas | |
 | PE-014.3 | VERIFIED | test_catalog.py, RealCatalogTest | |
 | PE-014.4 | VERIFIED | SignedCatalogUpdateTest, `catalogo assinado sobrevive...` | Ver achado 11 |
-| PE-015.1 | VERIFIED | `reports/emulator/sample-api36.json`: 3 processos novos, mediana, P95 e dispersão, rótulo EMULATOR | Variação registrada, mas alta: até 85,5% na mediana e 1768,7% no P95 da CPU_BASIC. Condicional à nova execução |
+| PE-015.1 | VERIFIED | `sample-api30.json` e `sample-api36.json`: 3 execuções distintas em 299f3b6, com mediana, P95 e dispersão, rótulo EMULATOR | Variação registrada, mas muito alta: mediana da CPU_BASIC varia 98,8% na API 30 e 691,5% na 36. O arquivo da API 27 não vale (R5-2) |
 | PE-015.3 | VERIFIED | `measurementIsLabelledByWhatTheDeviceReallyIs` e regra do core |  |
 | PE-016.1 | VERIFIED | AdaptiveConfigurationTest | |
 | PE-016.2 | VERIFIED | AdaptiveConfigurationTest, FutureDeviceTest | |
@@ -79,11 +79,11 @@ A tabela mostra o parecer atual. "Achados" e "Os 11 achados da revisão 1" são 
 | PE-018.2 | VERIFIED | RuntimeSelectorTest | |
 | PE-018.3 | VERIFIED | RuntimeExecutorTest | O caso em que a própria CPU básica falha está em PE-019.3 |
 | PE-019.1 | VERIFIED | PocoEngineTest (matriz de falhas), SafeFallbackTest | |
-| PE-019.2 | VERIFIED | `falha passageira...`, `backend desativado em uso...`, `rotina basica com falhas em uso continua comprovada e selecionavel` | Cancelar durante a gravação do perfil deixa o registro mais novo que o snapshot até o próximo `initialize()` (por leitura) |
+| PE-019.2 | VERIFIED | `falha passageira...`, `backend desativado em uso...`, `rotina basica com falhas em uso...`, `cancelar durante a gravacao nao separa registro e snapshot` |  |
 | PE-019.3 | VERIFIED | `rotina basica nunca sai da cadeia mesmo depois de estourar o tempo` |  |
-| PE-020.1 | VERIFIED | Dois testes `monitor...` no AndroidProvidersTest; nenhum polling no código | Condicional às novas execuções nas APIs 27, 30 e 36 |
-| PE-020.3 | VERIFIED | Testes `monitor...`: receptor, rede, térmico, configuração e activity | Condicional às novas execuções nas APIs 27, 30 e 36 |
-| PE-021.1 | VERIFIED | Manifesto, `basicInitializationIsConsistentAndAsksNothing` | Condicional às novas execuções nas APIs 27, 30 e 36 |
+| PE-020.1 | VERIFIED | Dois testes `monitor...` no AndroidProvidersTest; nenhum polling no código | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
+| PE-020.3 | VERIFIED | Testes `monitor...`: receptor, rede, térmico, configuração e activity | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
+| PE-021.1 | VERIFIED | Manifesto, `basicInitializationIsConsistentAndAsksNothing` | 10/10 nas APIs 27 e 30 em 299f3b6; condicional à API 36 (R5-1) |
 | PE-021.2 | VERIFIED | `revokedNetworkPermissionDoesNotBreakTheEngine`, PermissionTest | |
 | PE-021.3 | VERIFIED | `permissionsAreOnlyInspected`, busca no código | |
 | PE-022.1 | VERIFIED | ProviderContractTest, matriz por provedor no PocoEngineTest | ProviderContractTest sozinho só troca o de memória |
@@ -255,3 +255,34 @@ A execução da API 30 neste commit estava em andamento; as APIs 27 e 36 ainda n
 - PE-009.1: API 27 com 10/10. PE-009.2: API 36 com 10/10.
 - PE-002.1, PE-005.1, PE-005.2, PE-020.1, PE-020.3 e PE-021.1: 10/10 nas três APIs. Para PE-005.2, também controle vazio nas APIs 27 e 30.
 - PE-015.1: `sample-api*.json` com três repetições neste commit.
+
+## Rodada 5 (commit 299f3b6)
+
+### Cancelamento durante a gravação
+
+Corrigido e testado. `publishAndSave()` publica antes de gravar, dentro do mesmo mutex. O teste `cancelar durante a gravacao nao separa registro e snapshot` passou no JUnit atual (core 321, Android 231, sem falhas nem pulados). Pela leitura, a ordem antiga o faria falhar, porque o snapshot continuaria nulo. Não encontrei regressão no diff.
+
+### Execuções em emulador
+
+O hash do APK registrado confere com os arquivos em disco, e todos os resultados citam 299f3b6.
+
+| Arquivo | Resultado |
+|---|---|
+| `instrumented-api27.txt` | 10/10, `FD engine={} controle={}` |
+| `instrumented-api30.txt` | 10/10, `FD engine={} controle={}` |
+| `instrumented-api36.txt` | **Só o cabeçalho. Nenhum PASS, nenhum OK, nenhuma linha FD** |
+| `sample-api27.json` | **Só 2 execuções distintas, embora declare 3** |
+| `sample-api30.json` | 3 execuções distintas, validação 23 PASS, 2 não avaliados, 0 FAIL |
+| `sample-api36.json` | 3 execuções distintas, validação 21 PASS, 4 não avaliados, 0 FAIL |
+
+- **R5-1, API 36 sem resultado.** O motivo não aparece, porque `instrument.sh` descarta as mensagens que não reconhece, como `INSTRUMENTATION_FAILED` ou a queda do processo. Os 10/10 anteriores na API 36 são de 5820c29, e o engine mudou depois. Por isso PE-009.2 volta a NOT_VERIFIED. Correção: repetir na API 36 e fazer o script gravar a saída bruta quando não houver `OK (`.
+- **R5-2, repetição duplicada na API 27.** As execuções 1 e 2 são idênticas nas 9 séries, em nanossegundos: o arquivo da primeira foi lido de novo. Correção: apagar o JSON remoto antes de cada execução, recusar séries repetidas, refazer a API 27 e gerar de novo `PERFORMANCE_REPORT.md`, que afirma três processos por versão.
+  Durante esta rodada, `scripts/repeat_sample.sh` já tinha uma correção ainda sem commit que apaga o JSON, recusa resultado repetido e grava os componentes não avaliados. Pela leitura ela resolve o defeito, mas os três JSON atuais são anteriores a ela.
+- **API 36, dois componentes a mais sem avaliação** do que em 5820c29 (4 contra 2), nas três execuções. O JSON não diz quais. Uma hipótese, não confirmada, é leitura com tempo esgotado, pois o diagnóstico levou de 16 a 25 s. Correção: gravar os nomes dos componentes não avaliados.
+- **Medição instável.** A CPU_BASIC e a "referência Kotlin" são a mesma rotina, e na mesma execução da API 36 diferiram 15 vezes (294901 e 19342 ns). Isso sugere aquecimento insuficiente ou máquina ocupada. O critério pede variação registrada, não um limite, então mantenho PE-015.1; os números não servem para comparar rotinas.
+
+### Condicionais e pendências
+
+- **PG-006.** A verificação de build reproduzível estava em execução; `reproducible.txt` ainda citava ee280bc.
+- **API 36.** PE-009.2 depende dela. PE-002.1, PE-005.1, PE-005.2, PE-020.1, PE-020.3 e PE-021.1 já passaram nas APIs 27 e 30 e só mudam se a nova execução mostrar falha.
+- **PE-025.1.** Depende dos critérios físicos bloqueados.
