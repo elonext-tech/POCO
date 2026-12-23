@@ -10,11 +10,8 @@ import com.elonext.poco.core.benchmark.MeasurementEnvironment
 import com.elonext.poco.core.runtime.Backend
 import com.elonext.poco.engine.PocoEngineFactory
 import com.elonext.poco.neural.contracts.ElementType
-import com.elonext.poco.neural.contracts.GraphOperator
-import com.elonext.poco.neural.contracts.GraphTensor
 import com.elonext.poco.neural.contracts.InferenceSession
 import com.elonext.poco.neural.contracts.LoadedModel
-import com.elonext.poco.neural.contracts.ModelGraph
 import com.elonext.poco.neural.contracts.ModelManifest
 import com.elonext.poco.neural.contracts.NeuralException
 import com.elonext.poco.neural.contracts.PlacementEvidence
@@ -24,6 +21,7 @@ import com.elonext.poco.neural.contracts.SessionOptions
 import com.elonext.poco.neural.contracts.Tensor
 import com.elonext.poco.neural.contracts.TensorSpec
 import com.elonext.poco.neural.contracts.Tolerance
+import com.elonext.poco.neural.model.TfliteParser
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -95,7 +93,7 @@ class NeuralDeviceTest {
                         memoryMb = m.getInt("memoryMb"),
                         tolerance = Tolerance(t.getDouble("maxAbsoluteError").toFloat(), t.getDouble("maxMeanError").toFloat(), t.getDouble("minAgreement").toFloat()),
                     ),
-                    bytes, ModelGraph(3, listOf(GraphTensor(input, null), GraphTensor(output, null)), listOf(GraphOperator("SUBGRAFO", 1, listOf(0), listOf(1))), listOf(0), listOf(1)), references,
+                    bytes, TfliteParser.parse(bytes), references,
                 ),
                 quant,
             )
