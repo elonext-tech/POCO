@@ -37,7 +37,7 @@ def xnnpack(rows: list[dict]) -> list[str]:
     worse = [m for m, a, b in pairs if b > a]
     note = f"Ficou mais lento com XNNPACK em {len(worse)} de {len(pairs)} modelos" + (f": {', '.join(worse)}." if worse else ".")
     out = ["", "Antes e depois do XNNPACK, mesmo aparelho e mesma execução (P50):", "", "| Modelo | Sem XNNPACK (ms) | Com XNNPACK (ms) | Razão |", "|---|---|---|---|"]
-    return out + [f"| {m} | {num(a / 1e6)} | {num(b / 1e6)} | {num(a / b, 2)}x |" for m, a, b in pairs] + ["", note + " A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Uma só execução, em ordem fixa, não prova ganho."]
+    return out + [f"| {m} | {num(a / 1e6)} | {num(b / 1e6)} | {num(a / b, 2)}x |" for m, a, b in pairs] + ["", note + " A carga do `litert-xnnpack` inclui a leitura do log que comprova a delegação e não representa o custo do XNNPACK: no Android 16 emulado, a abertura em si levou de 19 a 44 ms pelas marcas do log. O custo real precisa ser medido em aparelho físico. Cada ambiente tem uma só execução, em ordem fixa, e isso não prova ganho."]
 
 
 def main() -> int:

@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 83, 2026-12-23T11:18:29Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 85, 2026-12-23T11:29:08Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `7775119 Conferência final do Neural Engine: aprovado no que não é físico` |
-| Última atividade | 2026-12-23T11:18:29Z |
+| Commit na geração | `2cee604 Integra as medições do neural-sample no Android 8.1 e 11, extraídas sem root` |
+| Última atividade | 2026-12-23T11:29:08Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Concluir as repetições do neural-sample no Android 11 e 8.1; depois, homologação física do pilar 01 e do 02 em POCO das famílias C, M, X e F
+Homologação física do pilar 01 e, depois, do pilar 02 em POCO das famílias C, M, X e F. Antes de medir o 02, o neural-sample precisa de medição de consumo, temperatura e variante para NPU
 
 ## Em andamento
 
@@ -135,7 +135,7 @@ O proprietário autorizou antecipar o desenvolvimento. A aprovação continua de
 
 - Implementação: 89.5% (85/95 obrigatórios)
 - Homologação: 89.5% (85/95 obrigatórios)
-- Tarefas em andamento: T-0002 mobile-engineer: Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado
+- Tarefas em andamento: nenhuma
 - Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01
 
 Pendências por componente:

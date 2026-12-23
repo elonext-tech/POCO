@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 83,
- "eventHash": "0ccd92c3aa6456f16f26f6c2ae201c999d3417546bfc20730aa4f2fdc8735239",
- "updatedAt": "2026-12-23T11:18:29Z",
+ "seq": 85,
+ "eventHash": "322bc9b9229fd1c5d3d0e81508980266232c785172ea16da628e24f2b4381fd8",
+ "updatedAt": "2026-12-23T11:29:08Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -7227,24 +7227,24 @@
    ],
    "priority": "P1",
    "dependsOn": [],
-   "state": "IN_PROGRESS",
+   "state": "DONE",
    "createdAt": "2026-12-23T09:33:31Z",
    "startedAt": "2026-12-23T09:33:31Z",
-   "finishedAt": null,
-   "durationSeconds": null,
+   "finishedAt": "2026-12-23T11:28:22Z",
+   "durationSeconds": 6891,
    "files": [],
    "tests": {
-    "run": 0,
-    "passed": 0,
+    "run": 36,
+    "passed": 36,
     "failed": 0,
     "skipped": 0
    },
    "bugs": [],
    "blockers": [],
    "evidence": [],
-   "commit": null,
+   "commit": "2cee604",
    "approval": "PENDING",
-   "result": null,
+   "result": "Backends Android prontos e testados em emulador nas APIs 27, 30 e 36; GPU, NPU e ARM só em aparelho físico",
    "metrics": {
     "tokensIn": null,
     "tokensOut": null,
@@ -8709,6 +8709,6 @@
    "seq": 80
   }
  ],
- "note": "Concluir as repetições do neural-sample no Android 11 e 8.1; depois, homologação física do pilar 01 e do 02 em POCO das famílias C, M, X e F",
- "checksum": "4fd413c3f2926ecdd4277958e27ca59f5b7efb5c3a41160ead6f1274705e4344"
+ "note": "Homologação física do pilar 01 e, depois, do pilar 02 em POCO das famílias C, M, X e F. Antes de medir o 02, o neural-sample precisa de medição de consumo, temperatura e variante para NPU",
+ "checksum": "326b272ecaa90f99f99d1e7c3d781da70d787fcfda15e361f6354889d19d310f"
 }
