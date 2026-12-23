@@ -34,7 +34,7 @@ class NeuralBenchmarkTest {
     }
 
     @Test fun `saida que varia e apontada e a sessao fecha mesmo com falha`() {
-        val random = FakeBackend(Backend.CPU_OPTIMIZED).apply { behavior = { it.bias = System.nanoTime().toFloat() } }
+        val random = FakeBackend(Backend.CPU_OPTIMIZED).apply { behavior = { it.bias = runs.get().toFloat() } }
         assertFalse(NeuralBenchmark(host, iterations = 5).measure(identity(), random).repeatable)
         val bad = FakeBackend(Backend.CPU_OPTIMIZED).apply { behavior = { error("x") } }
         runCatching { NeuralBenchmark(host).measure(identity(), bad) }

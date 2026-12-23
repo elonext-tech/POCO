@@ -24,6 +24,7 @@ import com.elonext.poco.neural.budget.NeuralBudget
 import com.elonext.poco.neural.budget.ResourceBudget
 import com.elonext.poco.neural.budget.accelerator
 import com.elonext.poco.neural.contracts.Attempt
+import com.elonext.poco.neural.contracts.ElementType
 import com.elonext.poco.neural.contracts.ExecutionReport
 import com.elonext.poco.neural.contracts.InferenceBackend
 import com.elonext.poco.neural.contracts.InferenceRequest
@@ -36,6 +37,7 @@ import com.elonext.poco.neural.contracts.NeuralResult
 import com.elonext.poco.neural.contracts.Placement
 import com.elonext.poco.neural.contracts.SessionOptions
 import com.elonext.poco.neural.contracts.Tensor
+import com.elonext.poco.neural.contracts.TensorSpec
 import com.elonext.poco.neural.diagnostics.ExecutionLog
 import com.elonext.poco.neural.diagnostics.ExecutionRecord
 import com.elonext.poco.neural.diagnostics.NeuralDiagnosticReport
@@ -51,6 +53,9 @@ import com.elonext.poco.neural.session.SessionManager
 import com.elonext.poco.neural.store.ModelLoader
 import com.elonext.poco.neural.store.ModelRepository
 import com.elonext.poco.neural.tensor.TensorManager
+import com.elonext.poco.neural.tensor.checkTensors
+import com.elonext.poco.neural.tensor.toFloats
+import com.elonext.poco.neural.tensor.writeFloats
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -191,17 +196,21 @@ public class NeuralEngine(
         try {
             val deadline = execution.startNs + minOf(request.timeoutMs ?: budget.timeoutMs, budget.timeoutMs) * 1_000_000
             val model = load(manifest, request.priority, deadline)
-            tensors.check(model.graph.inputSpecs, request.inputs)
+            // Pela tarefa, quem chama não sabe qual variante será usada: fala em FLOAT32 e o engine converte.
+            val converts = request.task != null && request.inputs.any { it.spec.type == ElementType.FLOAT32 } &&
+                request.inputs.map { it.spec.type } != model.graph.inputSpecs.map { it.type }
+            val inputs = if (converts) fromFloats(model.graph.inputSpecs, request.inputs) else request.inputs
+            tensors.check(model.graph.inputSpecs, inputs)
             val route = Router.order(registry.facts(manifest, model.graph), budget, platform.state())
             execution.skipped = route.rejected.map { Attempt(it.backend, it.engine, NeuralError(it.code, it.reason)) }
-            return attempts(request, budget, execution, model, route, deadline)
+            return attempts(request, inputs, converts, budget, execution, model, route, deadline)
         } finally {
             ticket.close()
         }
     }
 
     private suspend fun attempts(
-        request: InferenceRequest, budget: NeuralBudget, execution: Execution, model: LoadedModel, route: Route, deadline: Long,
+        request: InferenceRequest, inputs: List<Tensor>, converts: Boolean, budget: NeuralBudget, execution: Execution, model: LoadedModel, route: Route, deadline: Long,
     ): NeuralResult {
         var last: NeuralError? = null
         for ((index, facts) in route.order.withIndex()) {
@@ -217,10 +226,10 @@ public class NeuralEngine(
             val limit = if (index < route.order.lastIndex) (leftMs / 2).coerceAtLeast(1) else leftMs
             var started = false
             val error = try {
-                val made = scheduler.submit(request.priority, limit) { token -> started = true; infer(facts, model, request.inputs, budget.threads, token) }
+                val made = scheduler.submit(request.priority, limit) { token -> started = true; infer(facts, model, inputs, budget.threads, token) }
                 registry.success(facts.engine, model.manifest, model.graph.operatorCodes, made.ns)
                 execution.attempts += Attempt(facts.backend, facts.engine, null)
-                return NeuralResult.Success(made.outputs, execution.report(made.placement, made.ns, made.reused))
+                return NeuralResult.Success(if (converts) made.outputs.map(::asFloats) else made.outputs, execution.report(made.placement, made.ns, made.reused))
             } catch (e: CancellationException) {
                 breaker.release()
                 throw e
@@ -230,7 +239,9 @@ public class NeuralEngine(
             last = error
             execution.attempts += Attempt(facts.backend, facts.engine, error)
             // Fila, orçamento e recusa por precisão não são defeitos do motor.
-            val fault = started && error.code in ENGINE_FAULTS
+            // Um prazo menor do que o motor costuma levar também não.
+            val tooShort = error.code == NeuralErrorCode.TIMEOUT && facts.medianNs?.let { limit * 1_000_000 < it * 10 } == true
+            val fault = started && error.code in ENGINE_FAULTS && !tooShort
             registry.failure(facts.engine, error, countsForBreaker = fault && !basic)
             if (error.code in REQUEST_FAULTS) break
             if (error.code == NeuralErrorCode.MEMORY_EXHAUSTED) trim()
@@ -366,6 +377,15 @@ public class NeuralEngine(
         val ENGINE_FAULTS = setOf(NeuralErrorCode.BACKEND_FAILED, NeuralErrorCode.TIMEOUT, NeuralErrorCode.MEMORY_EXHAUSTED, NeuralErrorCode.BACKEND_UNAVAILABLE)
         val REQUEST_FAULTS = setOf(NeuralErrorCode.QUEUE_FULL, NeuralErrorCode.ENGINE_CLOSED, NeuralErrorCode.MODEL_OVER_BUDGET, NeuralErrorCode.INPUT_INVALID)
         val CALIBRATION = MeasurementContext(MeasurementEnvironment.UNKNOWN, "", "", NeuralInfo.VERSION)
+
+        fun fromFloats(specs: List<TensorSpec>, given: List<Tensor>): List<Tensor> {
+            // Contagem e dimensões são conferidas antes de converter; o tipo é justamente o que muda.
+            checkTensors(specs.map { it.copy(type = ElementType.FLOAT32, quantization = null) }, given)
+            return specs.mapIndexed { i, spec -> if (spec.type == ElementType.FLOAT32) given[i] else directTensor(spec).apply { writeFloats(given[i].toFloats()) } }
+        }
+
+        fun asFloats(tensor: Tensor): Tensor = if (tensor.spec.type == ElementType.FLOAT32) tensor
+        else directTensor(tensor.spec.copy(type = ElementType.FLOAT32, quantization = null)).apply { writeFloats(tensor.toFloats()) }
 
         fun classify(e: Throwable): NeuralError = when (e) {
             is NeuralException -> e.error

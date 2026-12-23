@@ -4,7 +4,10 @@ import com.elonext.poco.core.policy.WorkPriority
 import com.elonext.poco.core.runtime.Backend
 import kotlinx.serialization.Serializable
 
-/** Informe [modelId] para um modelo específico ou [task] para o roteador escolher a menor variante suficiente. */
+/**
+ * Informe [modelId] para um modelo específico, com entradas no tipo exato dele, ou [task] para o roteador escolher a menor
+ * variante suficiente. Por [task], entradas FLOAT32 servem a qualquer variante e a saída também volta em FLOAT32.
+ */
 public class InferenceRequest(
     public val inputs: List<Tensor>,
     public val modelId: String? = null,

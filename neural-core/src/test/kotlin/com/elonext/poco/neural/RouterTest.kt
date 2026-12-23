@@ -68,6 +68,11 @@ class RouterTest {
         assertEquals(NeuralErrorCode.MODEL_NOT_FOUND, code { Router.chooseModel(all, "outra", budget) })
         assertEquals(NeuralErrorCode.MODEL_OVER_BUDGET, code { Router.chooseModel(listOf(big), "t", budget.copy(memoryMb = 20)) })
         assertNull(Router.qualityProblem(big, null, null))
+        // Outra família, sem origem, também não pode custar qualidade em silêncio; com o mínimo declarado, pode.
+        val other = manifest("other", memoryMb = 1, quality = 0.92f)
+        assertEquals("small", Router.chooseModel(all + other, "t", budget).manifest.id)
+        assertEquals("other", Router.chooseModel(all + other, "t", budget, minQuality = 0.91f).manifest.id)
+        assertEquals("other", Router.chooseModel(listOf(big, other), "t", budget.copy(memoryMb = 20)).manifest.id)
     }
 
     @Test fun `orcamento nunca passa da politica e aceita so restricao dos outros pilares`() {

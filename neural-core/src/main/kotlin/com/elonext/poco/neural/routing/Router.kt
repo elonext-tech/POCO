@@ -31,7 +31,10 @@ public object Router {
     /** Perda de qualidade aceita de uma variante em relação ao modelo de origem. */
     public const val MAX_QUALITY_DROP: Float = 0.02f
 
-    /** A menor variante da tarefa que atende à qualidade, à perda aceita e ao orçamento de memória. */
+    /**
+     * A menor variante da tarefa que atende à qualidade, à perda aceita e ao orçamento de memória. Sem [minQuality], a perda
+     * também é medida contra a melhor variante que cabe: uma economia não pode custar qualidade sem que alguém a tenha aceitado.
+     */
     public fun chooseModel(manifests: List<ModelManifest>, task: String, budget: NeuralBudget, minQuality: Float? = null): ModelChoice {
         val variants = manifests.filter { it.task == task }
         if (variants.isEmpty()) throw NeuralException(NeuralErrorCode.MODEL_NOT_FOUND, "nenhum modelo para a tarefa $task")
@@ -39,9 +42,13 @@ public object Router {
         val good = variants.filter { v -> qualityProblem(v, v.baseline?.let(byId::get), minQuality) == null }
         if (good.isEmpty()) throw NeuralException(NeuralErrorCode.MODEL_REJECTED, "nenhuma variante de $task atende à qualidade pedida")
         val fitting = good.filter { it.memoryMb <= budget.memoryMb }
-        val best = fitting.minWithOrNull(compareBy({ it.memoryMb }, { it.sizeBytes }, { it.id }))
+        val top = fitting.mapNotNull { it.quality }.groupBy { it.metric to it.dataset }.mapValues { (_, all) -> all.maxOf { it.value } }
+        val enough = if (minQuality != null) fitting else fitting.filter { v ->
+            v.quality == null || top.getValue(v.quality.metric to v.quality.dataset) - v.quality.value <= MAX_QUALITY_DROP
+        }
+        val best = enough.minWithOrNull(compareBy({ it.memoryMb }, { it.sizeBytes }, { it.id }))
             ?: throw NeuralException(NeuralErrorCode.MODEL_OVER_BUDGET, "a menor variante pede ${good.minOf { it.memoryMb }} MB de ${budget.memoryMb} MB")
-        return ModelChoice(best, "menor de ${fitting.size} variante(s) suficiente(s) para $task")
+        return ModelChoice(best, "menor de ${enough.size} variante(s) suficiente(s) para $task")
     }
 
     /** null quando a variante pode ser usada. Sem qualidade medida a perda é desconhecida, e a variante é recusada. */

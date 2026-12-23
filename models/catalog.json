@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "models": [
+    {
+      "id": "digits-cnn-fp32",
+      "version": "1.0.0",
+      "task": "digit-classification",
+      "precision": "FLOAT32",
+      "format": "tflite",
+      "file": "digits-cnn-fp32.tflite",
+      "sizeBytes": 178248,
+      "sha256": "8e5e290f7cdd95324620cdac086310c7807f0e645fa9a7d0d5c85ee285c98132",
+      "references": "digits-cnn-fp32.ref",
+      "referencesSha256": "61a6f7a6291680cb37410db49de0ce1dd446f1b04f6454df28e9f4ceb88649a2",
+      "license": "CC-BY-4.0",
+      "source": "ELONEXT, tools/models/build_models.py, semente 20260201; dados: UCI ML Repository, load_digits do scikit-learn; tensorflow-cpu 2.22.1, ai-edge-litert 2.3.0, ai-edge-quantizer 0.10.1, scikit-learn 1.10.0",
+      "memoryMb": 1,
+      "tolerance": {
+        "maxAbsoluteError": 0.001,
+        "maxMeanError": 0.0001,
+        "minAgreement": 1.0
+      },
+      "quality": {
+        "metric": "accuracy",
+        "value": 0.984444,
+        "samples": 450,
+        "dataset": "UCI Optical Recognition of Handwritten Digits (scikit-learn load_digits), divisão de teste"
+      }
+    },
+    {
+      "id": "digits-cnn-fp16",
+      "version": "1.0.0",
+      "task": "digit-classification",
+      "precision": "FLOAT16",
+      "format": "tflite",
+      "file": "digits-cnn-fp16.tflite",
+      "sizeBytes": 92904,
+      "sha256": "edde6f67e26bc9626d32e963be158a1b44ddb92234f4b101ef41adc7d31d19d9",
+      "references": "digits-cnn-fp16.ref",
+      "referencesSha256": "132091f7cfd032af8628ac3571898b3e19fd77f87dbe538056a280e0fcfb2f0d",
+      "license": "CC-BY-4.0",
+      "source": "ELONEXT, tools/models/build_models.py, semente 20260201; dados: UCI ML Repository, load_digits do scikit-learn; tensorflow-cpu 2.22.1, ai-edge-litert 2.3.0, ai-edge-quantizer 0.10.1, scikit-learn 1.10.0",
+      "baseline": "digits-cnn-fp32",
+      "memoryMb": 1,
+      "tolerance": {
+        "maxAbsoluteError": 0.005,
+        "maxMeanError": 0.0005,
+        "minAgreement": 1.0
+      },
+      "quality": {
+        "metric": "accuracy",
+        "value": 0.984444,
+        "samples": 450,
+        "dataset": "UCI Optical Recognition of Handwritten Digits (scikit-learn load_digits), divisão de teste"
+      }
+    },
+    {
+      "id": "digits-cnn-int8",
+      "version": "1.0.0",
+      "task": "digit-classification",
+      "precision": "INT8",
+      "format": "tflite",
+      "file": "digits-cnn-int8.tflite",
+      "sizeBytes": 52736,
+      "sha256": "5aec3ac4c44cf6f784bb17eb97c9611fd02f9fb37776a441415de45a4ebf1fbb",
+      "references": "digits-cnn-int8.ref",
+      "referencesSha256": "2876ba68f0bf938cbe4726666a275598b3192cbac48912b92203c1fb291ac30c",
+      "license": "CC-BY-4.0",
+      "source": "ELONEXT, tools/models/build_models.py, semente 20260201; dados: UCI ML Repository, load_digits do scikit-learn; tensorflow-cpu 2.22.1, ai-edge-litert 2.3.0, ai-edge-quantizer 0.10.1, scikit-learn 1.10.0",
+      "baseline": "digits-cnn-fp32",
+      "memoryMb": 1,
+      "tolerance": {
+        "maxAbsoluteError": 0.079,
+        "maxMeanError": 0.002,
+        "minAgreement": 1.0
+      },
+      "quality": {
+        "metric": "accuracy",
+        "value": 0.984444,
+        "samples": 450,
+        "dataset": "UCI Optical Recognition of Handwritten Digits (scikit-learn load_digits), divisão de teste"
+      }
+    },
+    {
+      "id": "digits-cnn-int4",
+      "version": "1.0.0",
+      "task": "digit-classification",
+      "precision": "INT4",
+      "format": "tflite",
+      "file": "digits-cnn-int4.tflite",
+      "sizeBytes": 28640,
+      "sha256": "af0a1a012cc8f8da9984f50fd959523ba42eec4b90847eaee6ee1660b0eb4a50",
+      "references": "digits-cnn-int4.ref",
+      "referencesSha256": "0d648cfb9969af7b80acfd33882f134ffd841c8cb04fe09633724944333b2b24",
+      "license": "CC-BY-4.0",
+      "source": "ELONEXT, tools/models/build_models.py, semente 20260201; dados: UCI ML Repository, load_digits do scikit-learn; tensorflow-cpu 2.22.1, ai-edge-litert 2.3.0, ai-edge-quantizer 0.10.1, scikit-learn 1.10.0",
+      "baseline": "digits-cnn-fp32",
+      "memoryMb": 1,
+      "tolerance": {
+        "maxAbsoluteError": 0.03,
+        "maxMeanError": 0.003,
+        "minAgreement": 1.0
+      },
+      "quality": {
+        "metric": "accuracy",
+        "value": 0.986667,
+        "samples": 450,
+        "dataset": "UCI Optical Recognition of Handwritten Digits (scikit-learn load_digits), divisão de teste"
+      }
+    },
+    {
+      "id": "digits-mlp-fp32",
+      "version": "1.0.0",
+      "task": "digit-classification",
+      "precision": "FLOAT32",
+      "format": "tflite",
+      "file": "digits-mlp-fp32.tflite",
+      "sizeBytes": 16120,
+      "sha256": "899d64522025b4158f1ec863a320bf9abadb3119071b4f464fe1e515b36de259",
+      "references": "digits-mlp-fp32.ref",
+      "referencesSha256": "096e798924b276d67a0e4cee5f52dfdeda8d0f41189b2b52d1bf640294ac77e1",
+      "license": "CC-BY-4.0",
+      "source": "ELONEXT, tools/models/build_models.py, semente 20260201; dados: UCI ML Repository, load_digits do scikit-learn; tensorflow-cpu 2.22.1, ai-edge-litert 2.3.0, ai-edge-quantizer 0.10.1, scikit-learn 1.10.0",
+      "memoryMb": 1,
+      "tolerance": {
+        "maxAbsoluteError": 0.001,
+        "maxMeanError": 0.0001,
+        "minAgreement": 1.0
+      },
+      "quality": {
+        "metric": "accuracy",
+        "value": 0.955556,
+        "samples": 450,
+        "dataset": "UCI Optical Recognition of Handwritten Digits (scikit-learn load_digits), divisão de teste"
+      }
+    },
+    {
+      "id": "digits-mlp-int8",
+      "version": "1.0.0",
+      "task": "digit-classification",
+      "precision": "INT8",
+      "format": "tflite",
+      "file": "digits-mlp-int8.tflite",
+      "sizeBytes": 7128,
+      "sha256": "dbcff45d6c04d31bcc40d3d09b855ae959aa1273b7669de8991e3023d2157ec2",
+      "references": "digits-mlp-int8.ref",
+      "referencesSha256": "891ad357b188116afab6ec5501cd57a0aa34cba4c9774d18c15a56c45e85e9e4",
+      "license": "CC-BY-4.0",
+      "source": "ELONEXT, tools/models/build_models.py, semente 20260201; dados: UCI ML Repository, load_digits do scikit-learn; tensorflow-cpu 2.22.1, ai-edge-litert 2.3.0, ai-edge-quantizer 0.10.1, scikit-learn 1.10.0",
+      "baseline": "digits-mlp-fp32",
+      "memoryMb": 1,
+      "tolerance": {
+        "maxAbsoluteError": 0.039,
+        "maxMeanError": 0.002,
+        "minAgreement": 1.0
+      },
+      "quality": {
+        "metric": "accuracy",
+        "value": 0.955556,
+        "samples": 450,
+        "dataset": "UCI Optical Recognition of Handwritten Digits (scikit-learn load_digits), divisão de teste"
+      }
+    }
+  ]
+}

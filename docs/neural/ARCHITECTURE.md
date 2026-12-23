@@ -73,28 +73,55 @@ sequenceDiagram
 
 ## Dependências entre componentes
 
+A seta aponta para o componente de que se depende.
+
 ```mermaid
 flowchart LR
-  n1["001 Core"] --> n10["010 Router"] & n11["011 Loader"] & n12["012 Sessões"] & n15["015 Fallback"] & n17["017 Orçamento"] & n18["018 Energia"] & n19["019 Térmico"] & n20["020 Benchmark"] & n23["023 Diagnóstico"]
-  n3["003 LiteRT"] --> n11 & n13["013 Tensores"]
-  n4["004 ONNX/LiteRT Android"] --> n2["002 Registro"] & n3
-  n5["005 CPU ARM"] --> n10
-  n6["006 GPU"] --> n10 & n21["021 Precisão"]
-  n7["007 Qualcomm"] --> n10 & n16["016 Hardware"]
-  n8["008 MediaTek"] --> n10 & n16
-  n9["009 Operadores"] --> n3 & n5
-  n12 --> n13 & n24["024 Cofre"]
-  n14["014 Quantização"] --> n3 & n21
-  n15 --> n2 & n10 & n14 & n23
-  n16 --> n10
-  n17 --> n12
-  n18 --> n23
-  n19 --> n17 & n18
-  n20 --> n10 & n15 & n21
-  n21 --> n11
-  n22["022 Concorrência"] --> n16 & n17
-  n23 --> n2
-  n25["025 Extensão"] --> n2 & n10 & n16
+  NE001["001 Neural Core"]
+  NE002["002 Hardware Detector"]
+  NE003["003 CPU Engine"]
+  NE004["004 ARM Optimization"]
+  NE005["005 XNNPACK Engine"]
+  NE006["006 GPU Engine"]
+  NE007["007 Qualcomm Engine"]
+  NE008["008 MediaTek Engine"]
+  NE009["009 Legacy Compatibility"]
+  NE010["010 Backend Registry"]
+  NE011["011 Tensor Manager"]
+  NE012["012 Model Loader"]
+  NE013["013 Model Validator"]
+  NE014["014 Quantization Engine"]
+  NE015["015 Intelligent Router"]
+  NE016["016 Execution Verifier"]
+  NE017["017 Session Manager"]
+  NE018["018 Thread Scheduler"]
+  NE019["019 Timeout & Cancellation"]
+  NE020["020 Fallback Engine"]
+  NE021["021 Precision Validator"]
+  NE022["022 Benchmark Engine"]
+  NE023["023 Resource Budget"]
+  NE024["024 Secure Model Manager"]
+  NE025["025 Neural Diagnostics"]
+  NE001 --> NE010 & NE011 & NE012 & NE015 & NE017 & NE018 & NE019 & NE020 & NE023
+  NE003 --> NE011 & NE013
+  NE004 --> NE002 & NE003
+  NE005 --> NE010
+  NE006 --> NE010 & NE021
+  NE007 --> NE010 & NE016
+  NE008 --> NE010 & NE016
+  NE009 --> NE003 & NE005
+  NE012 --> NE013 & NE024
+  NE014 --> NE003 & NE021
+  NE015 --> NE002 & NE010 & NE014 & NE023
+  NE016 --> NE010
+  NE017 --> NE012
+  NE018 --> NE023
+  NE019 --> NE017 & NE018
+  NE020 --> NE010 & NE015 & NE021
+  NE021 --> NE011
+  NE022 --> NE016 & NE017
+  NE023 --> NE002
+  NE025 --> NE002 & NE010 & NE016
 ```
 
 A lista legível por máquina está em `pillars/02-neural-engine/components.json`.

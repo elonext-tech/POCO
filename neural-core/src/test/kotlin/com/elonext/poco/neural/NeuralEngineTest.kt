@@ -4,6 +4,7 @@ import com.elonext.poco.core.policy.WorkPriority
 import com.elonext.poco.core.runtime.Backend
 import com.elonext.poco.neural.backend.Calibration
 import com.elonext.poco.neural.backend.CalibrationStore
+import com.elonext.poco.neural.contracts.ElementType
 import com.elonext.poco.neural.contracts.InferenceBackend
 import com.elonext.poco.neural.contracts.InferenceRequest
 import com.elonext.poco.neural.contracts.InferenceSession
@@ -24,6 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -81,21 +83,21 @@ class NeuralEngineTest {
         }
     }
 
-    @Test fun `modelo real do arquivo ao resultado, so com CPU de referencia`() = runBlocking {
+    @Test fun `modelo real do arquivo ao resultado, so com CPU de referencia`() = runBlocking<Unit> {
         val e = engine()
         assertEquals(0, e.diagnostics().loadedModels.size)
         for (case in model.references) {
             val r = ok(e.run(request(case = case)))
             val expected = Tensor(model.graph.outputSpecs[0], case.outputs[0])
             assertEquals(argmax(expected), argmax(r.outputs[0]))
-            assertEquals(setOf(Backend.CPU_BASIC), r.report.placement!!.effective); assertTrue(r.report.placement!!.asRequested)
+            assertEquals(setOf(Backend.CPU_BASIC), r.report.placement?.effective); assertEquals(true, r.report.placement?.asRequested)
         }
         val d = e.diagnostics()
         assertEquals(model.references.size.toLong(), d.executions); assertEquals(1, d.sessions.opened); assertEquals(setOf(id), d.loadedModels)
         assertEquals(model.references.size.toLong(), d.effective[Backend.CPU_BASIC])
     }
 
-    @Test fun `toda variante real executa pela tarefa e o roteador usa a menor suficiente`() = runBlocking {
+    @Test fun `toda variante real executa pela tarefa e o roteador usa a menor suficiente`() = runBlocking<Unit> {
         val e = engine()
         for (m in e.models()) { val l = loaded(m.id); assertEquals(m.precision, ok(e.run(InferenceRequest(inputs(l.references[0], l), m.id))).report.precision) }
         val small = com.elonext.poco.neural.routing.Router.chooseModel(e.models(), "digit-classification", e.budget()).manifest
@@ -104,23 +106,52 @@ class NeuralEngineTest {
         assertEquals(small.id, r.report.modelId); assertTrue(r.report.routing.contains("menor"))
     }
 
-    @Test fun `falha volta para o proximo motor, uma tentativa por pedido, e o repetido e suspenso`() = runBlocking {
+    @Test fun `pedido por tarefa em ponto flutuante serve qualquer variante e volta em ponto flutuante`() = runBlocking<Unit> {
+        val e = engine()
+        val fp = loaded("digits-cnn-fp32")
+        val chosen = com.elonext.poco.neural.routing.Router.chooseModel(e.models(), "digit-classification", e.budget()).manifest
+        assertTrue(chosen.precision != Precision.FLOAT32)
+        val official = loaded(chosen.id)
+        val spec = official.graph.inputSpecs[0]
+        var compared = 0
+        for (case in fp.references) {
+            val floats = inputs(case, fp)
+            val r = ok(e.run(InferenceRequest(floats, task = "digit-classification")))
+            assertEquals(chosen.id, r.report.modelId); assertEquals(ElementType.FLOAT32, r.outputs[0].spec.type)
+            // Onde a mesma imagem está no gabarito da variante, vale o resultado do interpretador oficial.
+            val same = official.references.firstOrNull { c -> Tensor(spec, c.inputs[0]).toFloats().zip(floats[0].toFloats()).all { (a, b) -> kotlin.math.abs(a - b) < 0.01f } } ?: continue
+            assertArrayEquals(Tensor(official.graph.outputSpecs[0], same.outputs[0]).toFloats(), r.outputs[0].toFloats(), official.manifest.tolerance.maxAbsoluteError)
+            compared++
+        }
+        assertTrue("$compared casos comparados", compared >= 10)
+        // Por id, o chamador conhece o modelo: a conversão silenciosa esconderia um engano.
+        assertEquals(NeuralErrorCode.INPUT_INVALID, failed(e.run(InferenceRequest(inputs(fp.references[0], fp), id))))
+    }
+
+    @Test fun `prazo curto do chamador nao suspende um motor saudavel`() = runBlocking<Unit> {
+        val slow = Shadow(Backend.CPU_OPTIMIZED, "cpu") { Thread.sleep(20) }
+        val e = engine(slow); repeat(12) { ok(e.run(request())) }
+        repeat(5) { e.run(request(timeoutMs = 10)) }
+        assertEquals("cpu", ok(e.run(request())).report.attempts.single().engine)
+    }
+
+    @Test fun `falha volta para o proximo motor, uma tentativa por pedido, e o repetido e suspenso`() = runBlocking<Unit> {
         val bad = Shadow(Backend.CPU_OPTIMIZED, "ruim") { error("driver") }
         val e = engine(bad)
         repeat(2) {
             val r = ok(e.run(request()))
-            assertEquals(listOf("ruim", "reference-cpu"), r.report.attempts.map { it.engine }); assertTrue(r.report.recovered)
+            assertEquals(listOf("ruim", "referencia-kotlin"), r.report.attempts.map { it.engine }); assertTrue(r.report.recovered)
             assertEquals(NeuralErrorCode.BACKEND_FAILED, r.report.attempts[0].error!!.code)
         }
         val r = ok(e.run(request()))
-        assertEquals(listOf("reference-cpu"), r.report.attempts.map { it.engine })
+        assertEquals(listOf("referencia-kotlin"), r.report.attempts.map { it.engine })
         assertEquals(NeuralErrorCode.BACKEND_SUSPENDED, r.report.skipped.first { it.engine == "ruim" }.error!!.code)
         assertEquals(2, bad.opened)
         val s = e.registry.status().first { it.engine == "ruim" }
         assertEquals(2, s.failures); assertEquals("OPEN", s.state); assertNull(s.measuredEnergyMwhPer1000)
     }
 
-    @Test fun `resultado fora da tolerancia recusa o motor para o modelo e registra`() = runBlocking {
+    @Test fun `resultado fora da tolerancia recusa o motor para o modelo e registra`() = runBlocking<Unit> {
         val saved = mutableListOf<Calibration>()
         val store = object : CalibrationStore { override fun load() = saved.toList(); override fun save(calibrations: List<Calibration>) { saved.clear(); saved += calibrations } }
         val e = engine(Shadow(Backend.CPU_OPTIMIZED, "impreciso", bias = 60f), store = store)
@@ -133,13 +164,13 @@ class NeuralEngineTest {
         ok(engine(other, store = store, environment = "outro").run(request())); assertEquals(1, other.opened)
     }
 
-    @Test fun `acelerador so entra depois da calibracao e so quando e mais rapido`() = runBlocking {
+    @Test fun `acelerador so entra depois da calibracao e so quando e mais rapido`() = runBlocking<Unit> {
         val gpu = Shadow(Backend.GPU, "gpu")
         val cpu = Shadow(Backend.CPU_OPTIMIZED, "cpu") { Thread.sleep(8) }
         val e = engine(gpu, cpu)
         assertEquals("cpu", ok(e.run(request())).report.attempts.single().engine); assertEquals(0, gpu.opened)
         val done = e.calibrate(id)
-        assertEquals(setOf("gpu", "cpu", "reference-cpu"), done.map { it.engine }.toSet()); assertTrue(done.all { it.precision.accepted && it.medianNs!! > 0 })
+        assertEquals(setOf("gpu", "cpu", "referencia-kotlin"), done.map { it.engine }.toSet()); assertTrue(done.all { it.precision.accepted && it.medianNs!! > 0 })
         val r = ok(e.run(request()))
         assertEquals("gpu", r.report.attempts.single().engine); assertTrue(host.requests.last().heavy)
         // Sem vaga para trabalho custoso a mesma inferência segue na CPU.
@@ -148,7 +179,7 @@ class NeuralEngineTest {
         assertEquals("cpu", ok(slow.run(request())).report.attempts.single().engine)
     }
 
-    @Test fun `calibracao reprova o que falha sem derrubar as demais`() = runBlocking {
+    @Test fun `calibracao reprova o que falha sem derrubar as demais`() = runBlocking<Unit> {
         val e = engine(Shadow(Backend.GPU, "gpu") { error("shader") }, Shadow(Backend.CPU_OPTIMIZED, "cpu"))
         val done = e.calibrate(id).associateBy { it.engine }
         assertFalse(done.getValue("gpu").precision.accepted); assertTrue(done.getValue("cpu").precision.accepted)
@@ -156,7 +187,7 @@ class NeuralEngineTest {
         assertTrue(e.calibrate("inexistente").isEmpty())
     }
 
-    @Test fun `motor travado nao consome o prazo inteiro e o proximo responde`() = runBlocking {
+    @Test fun `motor travado nao consome o prazo inteiro e o proximo responde`() = runBlocking<Unit> {
         val stuck = Shadow(Backend.CPU_OPTIMIZED, "travado") { Thread.sleep(3_000) }
         val e = engine(stuck, config = NeuralConfig(cancelGraceMs = 50))
         val r = ok(e.run(request(timeoutMs = 600)))
@@ -164,7 +195,7 @@ class NeuralEngineTest {
         await("identificado") { e.diagnostics().scheduler.unresponsive == 1 }
     }
 
-    @Test fun `tempo esgotado e cancelamento recuperam a sessao`() = runBlocking(Dispatchers.Default) {
+    @Test fun `tempo esgotado e cancelamento recuperam a sessao`() = runBlocking<Unit>(Dispatchers.Default) {
         val slow = Shadow(Backend.CPU_BASIC, "lento")
         val e = engine(slow)
         slow.before = { Thread.sleep(150) }
@@ -177,30 +208,36 @@ class NeuralEngineTest {
         await("nada sobrou") { e.diagnostics().let { it.scheduler.running == 0 && it.scheduler.unresponsive == 0 && it.sessions.busy == 0 && it.sessions.open == 1 } }
     }
 
-    @Test fun `pedidos simultaneos nao misturam resultados e carregam uma vez`() = runBlocking(Dispatchers.Default) {
+    @Test fun `pedidos simultaneos nao misturam resultados e carregam uma vez`() = runBlocking<Unit>(Dispatchers.Default) {
         val e = engine(config = NeuralConfig(queueCapacity = 1_000)); host.change(policy(concurrency = 8, memoryMb = 2_000))
         val cases = model.references
-        val results = (0 until 200).map { i -> async { var r: NeuralResult; do { r = e.run(request(case = cases[i % cases.size])) } while (r is NeuralResult.Failure && r.error.code == NeuralErrorCode.ADMISSION_REFUSED); i to ok(r) } }.awaitAll()
+        val results = (0 until 200).map { i -> async {
+            var r = e.run(request(case = cases[i % cases.size]))
+            while (r is NeuralResult.Failure && r.error.code == NeuralErrorCode.ADMISSION_REFUSED) { delay(1); r = e.run(request(case = cases[i % cases.size])) }
+            i to ok(r)
+        } }.awaitAll()
         val expected = cases.map { c -> ok(e.run(request(case = c))).outputs[0].toFloats() }
         for ((i, r) in results) assertArrayEquals(expected[i % cases.size], r.outputs[0].toFloats(), 0f)
         assertEquals(1, e.diagnostics().sessions.opened); assertEquals(0, e.diagnostics().sessions.busy)
     }
 
-    @Test fun `erros previstos voltam tipados`() = runBlocking {
+    @Test fun `erros previstos voltam tipados`() = runBlocking<Unit> {
         val e = engine()
         assertEquals(NeuralErrorCode.MODEL_NOT_FOUND, failed(e.run(request("nao-existe"))))
         assertEquals(NeuralErrorCode.INPUT_INVALID, failed(e.run(InferenceRequest(input(), id))))
         assertEquals(NeuralErrorCode.INPUT_INVALID, failed(e.run(InferenceRequest(emptyList(), id))))
         host.change(policy(priorities = setOf(WorkPriority.CRITICAL)))
         assertEquals(NeuralErrorCode.ADMISSION_REFUSED, failed(e.run(request()))); ok(e.run(request(priority = WorkPriority.CRITICAL)))
-        host.change(policy(memoryMb = 1))
-        assertEquals(NeuralErrorCode.MODEL_OVER_BUDGET, failed(e.run(request())).let { if (model.manifest.memoryMb <= 1) NeuralErrorCode.MODEL_OVER_BUDGET else it })
+        val huge = object : com.elonext.poco.neural.store.ModelRepository by repository { override fun manifests() = repository.manifests().map { it.copy(memoryMb = 4_000) } }
+        val tight = NeuralEngine(NeuralPlatform(host, { STRONG }), huge, emptyList()).also { engines += it }
+        assertEquals(NeuralErrorCode.MODEL_OVER_BUDGET, failed(tight.run(request())))
+        assertEquals(NeuralErrorCode.MODEL_OVER_BUDGET, failed(tight.run(request(null, "digit-classification"))))
         host.change(policy()); e.close(); e.close()
         assertEquals(NeuralErrorCode.ENGINE_CLOSED, failed(e.run(request()))); assertEquals(NeuralState.CLOSED, e.state.value)
         assertTrue(e.calibrate(id).isEmpty())
     }
 
-    @Test fun `admissao e sempre devolvida`() = runBlocking {
+    @Test fun `admissao e sempre devolvida`() = runBlocking<Unit> {
         host.change(policy(concurrency = 1, heavy = 1))
         val bad = Shadow(Backend.CPU_OPTIMIZED, "ruim") { error("x") }
         val e = engine(bad)
@@ -208,7 +245,7 @@ class NeuralEngineTest {
         ok(e.run(request()))
     }
 
-    @Test fun `diagnostico nao contem entradas nem saidas, tem teto e pode ser apagado`() = runBlocking {
+    @Test fun `diagnostico nao contem entradas nem saidas, tem teto e pode ser apagado`() = runBlocking<Unit> {
         val e = engine(config = NeuralConfig(historySize = 3))
         repeat(5) { ok(e.run(request())) }
         val d = e.diagnostics(); val json = d.toJson()
@@ -217,14 +254,14 @@ class NeuralEngineTest {
         e.clearDiagnostics(); assertEquals(0, e.diagnostics().executions); assertTrue(e.diagnostics().recent.isEmpty())
     }
 
-    @Test fun `descarregar libera o modelo e o uso seguinte recarrega`() = runBlocking {
+    @Test fun `descarregar libera o modelo e o uso seguinte recarrega`() = runBlocking<Unit> {
         val e = engine(); ok(e.run(request())); e.unload(id)
         assertTrue(e.diagnostics().loadedModels.isEmpty()); assertEquals(0, e.diagnostics().sessions.open)
         assertFalse(ok(e.run(request())).report.sessionReused); assertTrue(ok(e.run(request())).report.sessionReused)
         e.trim(); assertEquals(0, e.diagnostics().sessions.open)
     }
 
-    @Test fun `aparelho desconhecido usa so a CPU de referencia ou otimizada`() = runBlocking {
+    @Test fun `aparelho desconhecido usa so a CPU de referencia ou otimizada`() = runBlocking<Unit> {
         val gpu = Shadow(Backend.GPU, "gpu")
         val e = engine(gpu, hardware = NeuralHardware.UNKNOWN)
         e.calibrate(id); ok(e.run(request())); assertEquals(0, gpu.opened)
