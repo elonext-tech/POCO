@@ -117,8 +117,10 @@ public class PocoEngine(
     private val registry: CapabilityRegistry = InMemoryCapabilityRegistry(),
     private val clock: EngineClock = EngineClock.System,
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val stepTimeoutMs: Long = 1_500,
+    private val stepTimeoutMs: Long = 3_000,
     private val diagnosticTimeoutMs: Long = 10_000,
+    /** Sem catálogo não há identificação; um início frio lento não pode descartá-lo cedo demais. */
+    private val catalogTimeoutMs: Long = 10_000,
 ) : NeuralEngineHost, AgentOrchestratorHost {
     private val mutex = Mutex()
     private val runner = SafeRunner(dispatcher)
@@ -157,7 +159,7 @@ public class PocoEngine(
 
     private suspend fun loadEmbeddedCatalog(log: StepLog) {
         if (activeCatalog !== PocoCatalog.EMPTY) return
-        val result = log.step("catalog", ErrorCode.CATALOG_CORRUPTED, stepTimeoutMs, "sem catálogo", { Outcome.Ok(PocoCatalog.EMPTY) }) { CatalogParser.load(providers.catalog) }
+        val result = log.step("catalog", ErrorCode.CATALOG_CORRUPTED, catalogTimeoutMs, "sem catálogo", { Outcome.Ok(PocoCatalog.EMPTY) }) { CatalogParser.load(providers.catalog) }
         result.errorOrNull()?.let { log.degrade("catalog", it, "sem catálogo") }
         activeCatalog = result.valueOrNull() ?: PocoCatalog.EMPTY
     }

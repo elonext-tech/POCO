@@ -230,7 +230,7 @@ class Rig(val store: ProfileStore = MemoryStore()) {
     )
 
     fun engine(clock: EngineClock = VirtualClock(), stepMs: Long = 2_000, diagMs: Long = 2_000) =
-        PocoEngine(providers(), clock = clock, stepTimeoutMs = stepMs, diagnosticTimeoutMs = diagMs)
+        PocoEngine(providers(), clock = clock, stepTimeoutMs = stepMs, diagnosticTimeoutMs = diagMs, catalogTimeoutMs = maxOf(stepMs, 400))
 }
 
 fun <T> Outcome<T>.ok(): T = valueOrNull() ?: throw AssertionError("falhou: ${errorOrNull()}")

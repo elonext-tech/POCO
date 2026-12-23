@@ -285,6 +285,23 @@ class PocoEngineTest {
         assertEquals("diagnósticos perdidos por onSystemState", 0, lost)
     }
 
+    @Test fun `estado recebido durante a deteccao prevalece sobre o lido antes`() = runBlocking {
+        val rig = Rig(); lateinit var e: PocoEngine
+        rig.permission = { e.onSystemState(healthyState.copy(thermal = ThermalState.CRITICAL)); PermissionStatus.GRANTED }
+        e = rig.engine(); val s = e.initialize()
+        assertEquals(ThermalState.CRITICAL, s.state.thermal); assertEquals(setOf(WorkPriority.CRITICAL), s.policy.allowedPriorities)
+        assertEquals(s.policy, e.policy.value)
+    }
+
+    @Test fun `catalogo lento em inicio frio ainda identifica o aparelho`() = runBlocking {
+        val rig = Rig(); rig.catalogBytes = { Thread.sleep(250); SimCatalog.text.toByteArray() }
+        assertEquals("POCO F5", rig.engine(stepMs = 100).initialize().device.commercialName.value)
+    }
+
+    @Test fun `redator nao mascara numeros tecnicos`() {
+        for (ok in listOf("7825604608 B", "sha 6dd2ce1f", "0x9e1f", "API 36", "2511FPC34G", "OS2.0.1.0.VMRMIXM", "-128 a 127")) assertEquals(ok, Redactor.clean(ok))
+    }
+
     private val pair = KeyPairGenerator.getInstance("EC").apply { initialize(256) }.generateKeyPair()
     private fun update(version: String): SignedCatalogUpdate { val b = SimCatalog.encode(SimCatalog.document.copy(catalogVersion = version, devices = SimCatalog.document.devices.map { it.copy(name = it.name.replace("F5", "F5 Rev")) })).toByteArray()
         return SignedCatalogUpdate(b, Signature.getInstance("SHA256withECDSA").run { initSign(pair.private); update(b); sign() }) }

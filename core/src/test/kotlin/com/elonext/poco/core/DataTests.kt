@@ -4,6 +4,7 @@ import com.elonext.poco.core.capabilities.*
 import com.elonext.poco.core.catalog.*
 import com.elonext.poco.core.contracts.*
 import com.elonext.poco.core.device.DeviceDetector
+import com.elonext.poco.core.device.SocDetector
 import java.io.File
 import java.io.IOException
 import java.security.KeyPairGenerator
@@ -240,10 +241,24 @@ class RealCatalogModelTest(private val name: String, private val model: String, 
 }
 
 class RealCatalogTest {
+    @Test fun `codigo de SoC compartilhado respeita a ficha do aparelho e sem ficha nao vira nome`() {
+        val catalog = RealCatalog.catalog; val detector = SocDetector(catalog); var shared = 0
+        for (d in catalog.document.devices) {
+            val soc = catalog.soc(d.soc) ?: continue
+            for (code in soc.codes) {
+                val build = RealCatalog.build("POCO", d.models.first().code, d.codename).copy(socModel = code)
+                val p = detector.detect(build, d)
+                assertEquals("${d.name} $code", soc.id, p.catalogId); assertNull("${d.name} $code", p.contradiction)
+                if (catalog.socsByCode(code).size > 1) { shared++; val alone = detector.detect(build, null); assertNull(code, alone.name.value); assertEquals(code, alone.code.value) }
+            }
+        }
+        assertTrue(shared > 0)
+    }
+
     private fun detect(brand: String, model: String, codename: String) = DeviceDetector(RealCatalog.catalog).detect(RealCatalog.build(brand, model, codename))
 
     @Test fun `codename sem codigo - unico da nome, compartilhado fica ambiguo, sem marca POCO nao e POCO`() = with(RealCatalog) {
-        assumeTrue(present)
+        assertTrue("catálogo real ausente", present)
         for ((codename, group) in devices.groupBy { it.text("codename").lowercase() }) {
             val p = detect("POCO", "SIMULADO-000", codename); val names = group.map { it.text("name") }
             if (names.size == 1) { assertEquals(codename, MatchKind.CODENAME_ONLY, p.match); assertEquals(names.single(), p.commercialName.value) }
@@ -255,7 +270,7 @@ class RealCatalogTest {
 
     /** Há código real compartilhado (2511FPC34I: POCO X8 Pro e REDMI Turbo 5); nele a marca tem de desempatar. */
     @Test fun `todo irmao cadastrado nao e POCO e nao recebe nome POCO`() = with(RealCatalog) {
-        assumeTrue(present)
+        assertTrue("catálogo real ausente", present)
         val siblings = devices.flatMap { it["siblings"]?.jsonArray.orEmpty() }.map { it.jsonObject }
         assertTrue("catálogo sem irmãos", siblings.isNotEmpty())
         for (s in siblings) {
@@ -266,7 +281,7 @@ class RealCatalogTest {
 
     /** Âncoras escritas à mão, independentes do arquivo: codename → nomes que devem existir. */
     @Test fun `nomes quase iguais continuam separados`() = with(RealCatalog) {
-        assumeTrue(present)
+        assertTrue("catálogo real ausente", present)
         val byName = devices.groupBy({ it.text("name") }, { it.text("codename").lowercase() }).mapValues { it.value.toSet() }
         val expected = mapOf("POCO M5" to setOf("rock", "stone"), "POCO M7 Pro 5G" to setOf("beryl", "citrine"), "POCO X3" to setOf("karna"), "POCO X3 NFC" to setOf("surya"), "POCO C3" to setOf("angelicain"), "POCO C31" to setOf("angelicain"), "POCO C71" to setOf("serenity"), "POCO C81x" to setOf("serenity"))
         for ((n, codes) in expected) { assertNotNull("$n ausente", byName[n]); assertTrue("$n: ${byName[n]} fora de $codes", byName.getValue(n).all { it in codes }) }
@@ -276,7 +291,7 @@ class RealCatalogTest {
 
     /** Oráculo independente: a lista pública do Google Play guardada nas fontes, não o JSON gerado. */
     @Test fun `lista do Google Play - toda linha POCO resolve seu nome e nenhuma outra vira POCO`() = with(RealCatalog) {
-        assumeTrue(present)
+        assertTrue("catálogo real ausente", present)
         val rows = File(file.parentFile, "sources/google-play-poco.csv").readLines().map { it.split(',').map(String::trim) }.filter { it.size == 4 && it[3].isNotEmpty() && !it[0].contains("brand", ignoreCase = true) }
         val (poco, others) = rows.partition { it[1].startsWith("poco", ignoreCase = true) }
         assertTrue(poco.size >= 20 && others.size >= 20)
@@ -286,5 +301,5 @@ class RealCatalogTest {
         assertEquals(emptyList<String>(), wrong)
     }
 
-    @Test fun `nenhuma entrada real declara homologacao fisica`() = with(RealCatalog) { assumeTrue(present); assertTrue(devices.none { it.text("homologation") == "PHYSICAL" }) }
+    @Test fun `nenhuma entrada real declara homologacao fisica`() = with(RealCatalog) { assertTrue("catálogo real ausente", present); assertTrue(devices.none { it.text("homologation") == "PHYSICAL" }) }
 }
