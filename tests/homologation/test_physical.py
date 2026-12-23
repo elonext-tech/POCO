@@ -1,0 +1,63 @@
+"""Regras do resumo físico: emulador, aparelho errado ou limite estourado nunca viram PASS."""
+import importlib.util
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("physical", ROOT / "tools/homologation/physical.py")
+physical = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(physical)
+
+
+MONITOR = {"valid": True, "seconds": 600, "estimatedMah": 0.4}
+DEVICE = {"catalogId": "klee", "match": "EXACT", "romSignals": [], "codename": "klee"}
+POCO = {"environment": "PHYSICAL_DEVICE", "isPoco": True}
+
+
+def run(**changes):
+    base = {"rehearsal": False, "context": POCO, "device": DEVICE, "instrumented": True, "diagnosis": True, "validationFailures": 0, "degraded": [],
+            "oem": {"kind": "HYPEROS"}, "gpu": {"openGlEs": "OPERATION_VERIFIED", "vulkan": "OPERATION_VERIFIED"},
+            "basicMs": {"max": 900}, "cacheMs": {"p95": 40}, "monitor": MONITOR}
+    return physical.conclusions({**base, **changes})
+
+
+class ConclusionsTest(unittest.TestCase):
+    def test_healthy_x8_pro_passes_and_overhead_is_left_to_the_verifier(self):
+        result = run()
+        self.assertEqual("MEASURED", result.pop("PE-020.2"))
+        self.assertEqual({"PASS"}, set(result.values()))
+
+    def test_emulator_rehearsal_or_other_brand_never_passes(self):
+        cases = [{"context": {**POCO, "environment": "EMULATOR"}}, {"context": {**POCO, "isPoco": False}}, {"context": {"environment": "PHYSICAL_DEVICE"}}, {"rehearsal": True}]
+        for change in cases:
+            self.assertEqual({"NOT_PHYSICAL"}, set(run(**change).values()), change)
+
+    def test_any_failure_blocks_the_final_homologation(self):
+        cases = {"PG-001": {"basicMs": {"max": 1000.1}}, "PG-002": {"cacheMs": {"p95": 50.1}}, "PE-010.1": {"instrumented": False}, "PE-015.2": {"diagnosis": False}}
+        for criterion, change in cases.items():
+            result = run(**change)
+            self.assertEqual(("FAIL", "FAIL"), (result[criterion], result["PG-009"]), change)
+        for change in ({"validationFailures": 1}, {"degraded": ["cpu"]}, {"gpu": {"openGlEs": "DRIVER_FAILURE", "vulkan": "UNAVAILABLE"}},
+                       {"gpu": {"openGlEs": "OPERATION_VERIFIED", "vulkan": "DRIVER_FAILURE"}}):
+            self.assertEqual("FAIL", run(**change)["PG-009"], change)
+
+    def test_invalid_short_or_powerless_monitoring_is_not_a_measurement(self):
+        for broken in (None, {**MONITOR, "valid": False}, {**MONITOR, "seconds": 299}, {**MONITOR, "estimatedMah": None}):
+            result = run(monitor=broken)
+            self.assertEqual(("FAIL", "FAIL"), (result["PE-020.2"], result["PG-009"]), broken)
+
+    def test_uncertain_identity_is_not_homologated(self):
+        for change in ({"match": "CODENAME_ONLY"}, {"romSignals": ["TEST_KEYS"]}, {"codename": "dash"}):
+            self.assertEqual("FAIL", run(device={**DEVICE, **change})["PG-009"], change)
+
+    def test_other_poco_or_other_system_does_not_count_for_the_target(self):
+        self.assertEqual("NOT_APPLICABLE", run(device={**DEVICE, "catalogId": "dash", "codename": "dash"})["PG-009"])
+        self.assertEqual("NOT_APPLICABLE", run(oem={"kind": "MIUI"})["PE-010.1"])
+
+    def test_statistics(self):
+        self.assertEqual(19, physical.p95(list(range(1, 21))))
+        self.assertEqual(3.0, physical.cpu_seconds("12 (a b) c) S 1 1 1 0 -1 0 0 0 0 0 200 100 0 0 20", 100))
+
+
+if __name__ == "__main__":
+    unittest.main()

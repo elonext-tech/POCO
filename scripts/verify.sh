@@ -13,6 +13,7 @@ step() { # nome, comando...
 }
 step orquestracao python3 -m unittest discover -s tests/orchestration
 step politica python3 -m unittest discover -s tests/policy
+step homologacao python3 -m unittest discover -s tests/homologation
 step catalogo python3 -m unittest discover -s tests/catalog
 step catalogo-reproduzivel python3 tools/catalog/build_catalog.py --check
 step nucleo ./gradlew :core:test

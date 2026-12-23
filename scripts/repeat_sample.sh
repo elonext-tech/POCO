@@ -5,20 +5,27 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 adb=("${ANDROID_HOME:-/opt/android-sdk}/platform-tools/adb" -s "$1")
 package=com.elonext.poco.diagnostic
-work=$(mktemp -d)
+evidence=/sdcard/Android/data/$package/files/poco-homologation.json
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 "${adb[@]}" uninstall "$package" > /dev/null 2>&1 || true
 "${adb[@]}" install -r "$2" > /dev/null
 for n in $(seq "${4:-3}"); do
   "${adb[@]}" shell am force-stop "$package"
-  "${adb[@]}" logcat -c
+  # Sem o arquivo e o registro do processo anterior, uma execução nunca é contada duas vezes.
+  "${adb[@]}" shell rm -f "$evidence"
   "${adb[@]}" shell am start -W -n "$package/com.elonext.poco.sample.Homologation" > /dev/null
+  pid=$("${adb[@]}" shell pidof "$package" | tr -d '\r' || true)
+  [[ -n $pid ]] || { echo "o aplicativo encerrou ao abrir (execução $n)"; exit 1; }
+  result=
   for _ in $(seq 60); do
-    "${adb[@]}" logcat -d -s PocoDiagnostic | grep -q "DONE full=true" && break
-    "${adb[@]}" logcat -d -s AndroidRuntime:E | grep "Process: $package" && exit 1
+    result=$("${adb[@]}" logcat -d --pid="$pid" -s PocoDiagnostic | tr -d '\r' | sed -n 's/.*\(DONE full=true.*\)/\1/p')
+    [[ -n $result ]] && break
+    [[ $("${adb[@]}" shell pidof "$package" | tr -d "\r") == "$pid" ]] || { echo "o aplicativo caiu na execução $n"; exit 1; }
     sleep 1
   done
-  "${adb[@]}" logcat -d -s PocoDiagnostic | sed -n 's/.*\(DONE.*\)/\1/p'
-  "${adb[@]}" exec-out cat "/sdcard/Android/data/$package/files/poco-homologation.json" > "$work/$n.json"
+  [[ -n $result ]] || { echo "sem resultado em 60 s na execução $n"; exit 1; }
+  echo "$result"
+  "${adb[@]}" exec-out cat "$evidence" > "$work/$n.json"
 done
 python3 - "$3" "$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- core engine sample catalog || echo -dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
 import json, statistics as st, sys
@@ -26,6 +33,7 @@ out, origin, *files = sys.argv[1:]
 commit, apk = origin.split()
 runs = [json.load(open(f)) for f in files]
 context = runs[0]["context"]
+assert len({r["snapshot"]["createdAtMs"] for r in runs}) == len(runs), "execução repetida: o mesmo resultado foi lido duas vezes"
 assert all(r["context"]["environment"] == context["environment"] for r in runs)
 def spread(values):
     middle = st.median(values)

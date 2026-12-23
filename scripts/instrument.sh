@@ -11,7 +11,7 @@ apk=engine/build/outputs/apk/androidTest/debug/engine-debug-androidTest.apk
 source_id() { git rev-parse --short HEAD | tr -d '\n'; git diff --quiet HEAD -- core engine sample catalog || echo -n -dirty; }
 prop() { "${adb[@]}" shell getprop "$1" | tr -d '\r'; }
 # Calculado antes de abrir a saída: gravar no arquivo versionado marcaria o código como alterado.
-header="api $(prop ro.build.version.sdk) abi $(prop ro.product.cpu.abi) modelo $(prop ro.product.model) commit $(source_id) apk $(sha256sum < "$apk" | cut -c1-64)"
+header="api $(prop ro.build.version.sdk) abi $(prop ro.product.cpu.abi) pagina $("${adb[@]}" shell getconf PAGE_SIZE 2> /dev/null | tr -d '\r' | grep -xE '[0-9]+' || echo desconhecida) modelo $(prop ro.product.model) commit $(source_id) apk $(sha256sum < "$apk" | cut -c1-64)"
 "${adb[@]}" logcat -c
 {
   echo "$header"
@@ -24,4 +24,4 @@ header="api $(prop ro.build.version.sdk) abi $(prop ro.product.cpu.abi) modelo $
     /^OK \(|^Tests run/ { print }'
   "${adb[@]}" logcat -d -s PocoEngineTest | tr -d '\r' | sed -n 's/.*\(FD engine=.*\)/\1/p'
 } | tee "$2"
-grep -q '^OK (' "$2" && ! grep -qE '^(FAIL|SKIP)' "$2"
+grep -qE '^OK \([1-9][0-9]* tests?\)' "$2" && ! grep -qE '^(FAIL|SKIP)' "$2"

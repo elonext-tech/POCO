@@ -30,6 +30,7 @@ int failures() {
       {"EnumeratePhysicalDevices", "enumerate_devices"}, {"CreateDevice", "create_device"},
       {"Missing:vkQueueSubmit", "device_symbols"}, {"CreateBuffer", "create_buffer"},
       {"AllocateMemory", "allocate_memory"}, {"BindBufferMemory", "bind_memory"}, {"MapMemory", "map_memory"},
+      {"UnmappedMemory", "map_memory_invalid_address"}, {"HalfMappedMemory", "map_memory_invalid_address"},
       {"FlushMappedMemoryRanges", "flush_memory"}, {"CreateCommandPool", "create_command_pool"},
       {"AllocateCommandBuffers", "allocate_command_buffer"}, {"BeginCommandBuffer", "begin_command_buffer"},
       {"EndCommandBuffer", "end_command_buffer"}, {"CreateFence", "create_fence"}, {"QueueSubmit", "queue_submit"},
