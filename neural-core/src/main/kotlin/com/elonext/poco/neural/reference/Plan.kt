@@ -4,6 +4,8 @@ import com.elonext.poco.core.runtime.Backend
 import com.elonext.poco.neural.contracts.ElementType
 import com.elonext.poco.neural.contracts.GraphOperator
 import com.elonext.poco.neural.contracts.ModelGraph
+import com.elonext.poco.neural.contracts.NeuralErrorCode
+import com.elonext.poco.neural.contracts.NeuralException
 import com.elonext.poco.neural.contracts.OperatorPlacement
 import com.elonext.poco.neural.contracts.Tensor
 import com.elonext.poco.neural.contracts.TensorSpec
@@ -114,7 +116,7 @@ internal class Plan(private val graph: ModelGraph, private val kernel: DotKernel
     private fun kernelOf(op: GraphOperator) = if (spec(op.inputs[1]).type == ElementType.FLOAT32) "" else kernel.name
 
     private fun quantize(value: Double, scale: Float, zero: Int, name: String): Byte {
-        if (value.isNaN()) throw ArithmeticException("$name: NaN não pode ser quantizado")
+        if (value.isNaN()) throw NeuralException(NeuralErrorCode.BACKEND_FAILED, "$name: NaN não pode ser quantizado")
         return (roundAway(value / scale) + zero).coerceIn(-128.0, 127.0).toInt().toByte()
     }
 

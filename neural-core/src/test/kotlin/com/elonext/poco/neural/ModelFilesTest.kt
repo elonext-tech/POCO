@@ -5,6 +5,8 @@ import com.elonext.poco.neural.contracts.NeuralErrorCode
 import com.elonext.poco.neural.contracts.NeuralException
 import com.elonext.poco.neural.contracts.Precision
 import com.elonext.poco.neural.contracts.SessionOptions
+import com.elonext.poco.neural.contracts.Tensor
+import com.elonext.poco.neural.contracts.TensorSpec
 import com.elonext.poco.neural.model.ModelValidator
 import com.elonext.poco.neural.model.ReferenceSets
 import com.elonext.poco.neural.model.TfliteParser
@@ -70,7 +72,7 @@ class ModelFilesTest {
     }
 
     /**
-     * Mutações dirigidas aos bytes de estrutura e aleatórias, mais truncamentos. O que ainda for aceito também precisa abrir
+     * Mutações dirigidas aos bytes de estrutura e aleatórias, mais truncamentos. O que ainda for aceito também precisa executar
      * no motor de referência ou ser recusado por ele com erro tipado.
      */
     @Test(timeout = 60_000)
@@ -100,18 +102,19 @@ class ModelFilesTest {
             try {
                 val graph = TfliteParser.parse(ByteBuffer.wrap(bytes))
                 if (graph.tensors.sumOf { it.spec.bytes.toLong() } < 1 shl 20) {
-                    ReferenceCpuBackend().open(TestModels.wrap(graph, bytes), SessionOptions()).close()
+                    fun zeros(specs: List<TensorSpec>) = specs.map { Tensor(it, ByteBuffer.allocate(it.bytes)) }
+                    ReferenceCpuBackend().open(TestModels.wrap(graph, bytes), SessionOptions()).use { it.run(zeros(graph.inputSpecs), zeros(graph.outputSpecs)) }
                     opened++
                 }
             } catch (e: NeuralException) {
-                assertTrue(e.message, e.error.code == NeuralErrorCode.MODEL_REJECTED || e.error.code == NeuralErrorCode.OPERATOR_UNSUPPORTED)
+                assertTrue(e.message, e.error.code in setOf(NeuralErrorCode.MODEL_REJECTED, NeuralErrorCode.OPERATOR_UNSUPPORTED, NeuralErrorCode.BACKEND_FAILED))
                 rejected++
             } catch (e: Throwable) {
                 throw AssertionError("rodada $round: ${e.javaClass.name}: ${e.message}", e)
             }
         }
         val seconds = (System.nanoTime() - started) / 1e9
-        println("adulteração: 24000 arquivos, $rejected recusados, $opened abertos, ${"%.1f".format(seconds)} s")
+        println("adulteração: 24000 arquivos, $rejected recusados, $opened executados, ${"%.1f".format(seconds)} s")
         assertTrue("$rejected", rejected > 8_000)
         assertTrue("$seconds s", seconds < 15)
     }
@@ -155,6 +158,17 @@ class ModelFilesTest {
             assertFalse(drop(unknown).acceptable(1f))
         }
         assertFalse(drop(quality.copy(value = 0.9f)).acceptable(0.05f))
+    }
+
+    /** O Android 8.1 não tem ByteBuffer.clear/position/limit/flip que devolvem ByteBuffer; o descritor denuncia o uso no bytecode. */
+    @Test
+    fun `leitor e tensores nao usam metodos de buffer ausentes no Android 8_1`() {
+        val classes = listOf("model/FlatReader", "tensor/TensorManager", "tensor/TensorConversionsKt", "tensor/BuffersKt", "reference/Value")
+        for (name in classes) {
+            val code = checkNotNull(javaClass.getResourceAsStream("/com/elonext/poco/neural/$name.class")) { name }.use { it.readBytes() }.toString(Charsets.ISO_8859_1)
+            assertFalse(name, Regex("(clear|flip|rewind|mark|reset).{3}\\(\\)Ljava/nio/ByteBuffer;", RegexOption.DOT_MATCHES_ALL).containsMatchIn(code))
+            assertFalse(name, Regex("(position|limit).{3}\\(I\\)Ljava/nio/ByteBuffer;", RegexOption.DOT_MATCHES_ALL).containsMatchIn(code))
+        }
     }
 
     private companion object {

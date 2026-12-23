@@ -33,7 +33,7 @@ A softmax converte um erro *e* no logit em no máximo 0,25·*e* de probabilidade
 - **FLOAT16:** um backend pode calcular em meia precisão, em que um passo de um logit entre 16 e 32 vale 2⁻⁶ (0,0039).
 - **INT8:** um passo do logit quantizado mais um passo da saída: 0,25·escala + 1/256, calculado para cada modelo. Os núcleos oficiais
   arredondam de formas diferentes e já consomem quase todo o limite em casos próximos do empate.
-- **INT4:** pesos em 4 bits e entradas de cada camada quantizadas durante a execução; o limite é a variação oficial com folga de 1,3 vez.
+- **INT4:** pesos em 4 bits (a convolução em profundidade, 160 valores, permanece em float) e entradas de cada camada quantizadas durante a execução; o limite é a variação oficial com folga de 1,3 vez.
 
 O erro médio também é limitado (de 0,0001 a 0,003), e a classe escolhida precisa coincidir em todos os casos.
 
@@ -45,3 +45,7 @@ As saídas vieram do interpretador oficial com XNNPACK, nunca de cálculo manual
 
 Little-endian: `"NEREF1\0\0"`, `int32` casos, `int32` entradas, `int32` saídas, um `int32` com o tamanho em bytes de cada entrada e
 de cada saída e, por caso, os bytes das entradas seguidos dos bytes das saídas, nos tipos nativos do modelo.
+
+## Modelos de um operador
+
+`tools/models/build_op_goldens.py` gera, com o mesmo formato, os casos de teste por operador em `neural-core/src/test/resources/ops`.

@@ -8,6 +8,9 @@ Nos modelos híbridos vêm do XNNPACK, o padrão do runtime, que quantiza a entr
 import argparse
 from pathlib import Path
 
+import flatbuffers
+from ai_edge_litert import schema_py_generated as schema
+
 from build_models import RESOLVERS, SEED, litert, np, quantizer, recipe, reference_file, tf
 
 rng = np.random.default_rng(SEED)
@@ -52,6 +55,24 @@ def ops():
     return f
 
 
+def appended(content):
+    """Move os dados para depois do flatbuffer, como o quantizador faz em modelos maiores."""
+    model = schema.ModelT.InitFromPackedBuf(content, 0)
+    data = {i: bytes(bytearray(b.data)) for i, b in enumerate(model.buffers) if b.data is not None and len(b.data)}
+
+    def pack(start):
+        position = start
+        for i, raw in data.items():
+            model.buffers[i].data, model.buffers[i].offset, model.buffers[i].size = None, position, len(raw)
+            position += -(-len(raw) // 16) * 16
+        builder = flatbuffers.Builder(1024)
+        builder.Finish(model.Pack(builder), b"TFL3")
+        return bytes(builder.Output())
+
+    size = -(-len(pack(1 << 20)) // 16) * 16
+    return pack(size).ljust(size, b"\0") + b"".join(raw.ljust(-(-len(raw) // 16) * 16, b"\0") for raw in data.values())
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[2] / "neural-core/src/test/resources/ops")
@@ -61,9 +82,12 @@ def main():
     for name, (shape, fn) in ops().items():
         samples = [rng.normal(0, 1, shape).astype(np.float32) for _ in range(8)]
         signature = tf.function(fn).get_concrete_function(tf.TensorSpec(shape, tf.float32))
-        # hybrid: pesos int8 e ativações float; float_io: cálculo em int8 com QUANTIZE e DEQUANTIZE nas pontas.
-        for kind in ("fp32", "int8", "hybrid", "float_io"):
+        # hybrid: pesos int8 e ativações float; float_io: cálculo em int8 com QUANTIZE e DEQUANTIZE nas pontas;
+        # appended: dados guardados depois do flatbuffer.
+        for kind in ("fp32", "int8", "hybrid", "float_io", "appended"):
             weighted = name.startswith(("conv", "dense"))
+            if kind == "appended" and name != "dense_bias_relu":
+                continue
             if (kind == "hybrid" and not weighted) or (kind == "float_io" and name not in ("softmax", "dense_bias_relu")):
                 continue
             c = tf.lite.TFLiteConverter.from_concrete_functions([signature])
@@ -76,6 +100,8 @@ def main():
             content = c.convert()
             if kind == "hybrid":
                 content = bytes(quantizer.Quantizer(bytearray(content), recipe.dynamic_wi8_afp32()).quantize().quantized_model)
+            if kind == "appended":
+                content = appended(content)
             it = litert.Interpreter(model_content=content, experimental_op_resolver_type=RESOLVERS["xnnpack" if kind == "hybrid" else "referencia"], num_threads=1)
             it.allocate_tensors()
             i, o = it.get_input_details()[0], it.get_output_details()[0]

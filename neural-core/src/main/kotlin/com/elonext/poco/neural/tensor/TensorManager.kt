@@ -52,9 +52,9 @@ public class TensorManager internal constructor(private val maxPooledBytes: Long
                 ?: throw NeuralException(NeuralErrorCode.INPUT_INVALID, "${tensor.spec.name}: tensor já devolvido ou de outra origem")
             val size = buffer.capacity()
             used -= size
-            buffer.clear()
+            buffer.window()
             while (buffer.hasRemaining()) buffer.put(ZEROS, 0, minOf(ZEROS.size, buffer.remaining()))
-            buffer.clear()
+            buffer.window()
             if (pooled + size <= maxPooledBytes) {
                 pool.getOrPut(size) { ArrayDeque() }.addLast(buffer)
                 pooled += size

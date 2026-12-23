@@ -8,6 +8,7 @@ import com.elonext.poco.neural.contracts.NeuralErrorCode
 import com.elonext.poco.neural.contracts.NeuralException
 import com.elonext.poco.neural.contracts.QuantizationParams
 import com.elonext.poco.neural.contracts.TensorSpec
+import com.elonext.poco.neural.tensor.window
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
@@ -44,8 +45,9 @@ public object TfliteParser {
         val graphs = root.tables(8, MAX_TABLES)
         if (graphs.size != 1) reject("${graphs.size} subgrafos; esperado 1")
         val buffers = root.tables(12, MAX_TABLES).map { b ->
-            if (b.long(6) != 0L) reject("dados fora do arquivo principal não são aceitos")
-            b.blob(4)
+            // Modelos grandes guardam os dados depois do flatbuffer, no mesmo arquivo; 0 e 1 indicam ausência.
+            val offset = b.long(6)
+            if (offset in 0..1) b.blob(4) else r.slice(offset, b.long(8))
         }
         if (root.vectorLength(22) > 0) reject("dados externos não são aceitos")
         val graph = graphs.single()
@@ -161,12 +163,12 @@ public object TfliteParser {
 
 /** Acesso conferido a um flatbuffer. O orçamento de leitura limita a releitura do mesmo trecho por muitas referências. */
 internal class FlatReader(source: ByteBuffer) {
-    private val data: ByteBuffer = source.duplicate().apply { clear() }.order(ByteOrder.LITTLE_ENDIAN)
+    private val data: ByteBuffer = source.duplicate().order(ByteOrder.LITTLE_ENDIAN)
     val size: Int = data.capacity()
     private var budget = 8L * size + 1024
 
     fun at(offset: Long, length: Long): Int {
-        if (offset < 0 || length < 0 || offset + length > size) reject("deslocamento fora do arquivo")
+        if (offset < 0 || length < 0 || offset > size || length > size - offset) reject("deslocamento fora do arquivo")
         return offset.toInt()
     }
 
@@ -187,8 +189,7 @@ internal class FlatReader(source: ByteBuffer) {
     fun slice(p: Long, length: Long): ByteBuffer {
         val start = at(p, length)
         val view = data.duplicate()
-        view.position(start)
-        view.limit(start + length.toInt())
+        view.window(start, length.toInt())
         return view.slice().asReadOnlyBuffer().order(ByteOrder.LITTLE_ENDIAN)
     }
 }

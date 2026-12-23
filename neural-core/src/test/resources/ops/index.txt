@@ -15,6 +15,7 @@ dense_bias_relu_fp32
 dense_bias_relu_int8
 dense_bias_relu_hybrid
 dense_bias_relu_float_io
+dense_bias_relu_appended
 dense_no_bias_fp32
 dense_no_bias_int8
 dense_no_bias_hybrid

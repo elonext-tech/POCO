@@ -61,7 +61,7 @@ public fun Tensor.writeFloats(values: FloatArray) {
 private fun invalid(detail: String): Nothing = throw NeuralException(NeuralErrorCode.INPUT_INVALID, detail)
 
 /** O buffer inteiro, sem depender da posição do original nem alterá-la. */
-internal fun Tensor.view(): ByteBuffer = data.duplicate().order(ByteOrder.LITTLE_ENDIAN).apply { clear() }
+internal fun Tensor.view(): ByteBuffer = data.duplicate().order(ByteOrder.LITTLE_ENDIAN).apply { window() }
 
 /** Escala e ponto zero de cada elemento; o canal é a coordenada no eixo declarado. */
 private class Channels(spec: TensorSpec) {
