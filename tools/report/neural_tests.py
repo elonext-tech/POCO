@@ -9,10 +9,11 @@ ENV = {"host": "computador", "qemu": "ARM emulado (QEMU)", "emulator": "emulador
 def main() -> int:
     suites = {k: v for k, v in json.loads((ROOT / "registry/state.json").read_text())["suites"].items() if k.startswith("neural-")}
     lines = ["# Relatório de testes do Neural Engine", "",
-             "Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte rodou em aparelho POCO físico.** Teste pulado não conta como aprovado.", "",
+             "Gerado por `tools/report/neural_tests.py` a partir do registro. " + ("" if any(r["environment"] == "physical" for r in suites.values()) else "**Nenhuma suíte rodou em aparelho POCO físico.** ") + "Teste pulado não conta como aprovado.", "",
              "| Suíte | Ambiente | Aprovados | Falhas | Pulados | Commit | Evidência |", "|---|---|---|---|---|---|---|"]
     for name, r in sorted(suites.items()):
         lines.append(f"| {name} | {ENV[r['environment']]} | {r['passed']} | {r['failed']} | {r['skipped']} | `{(r['commit'] or '')[:7]}` | {'`' + r['evidence'] + '`' if r['evidence'] else 'junit importado'} |")
+    lines += ["", "`neural-native-arm` conta só as 19 verificações em ARM; o arquivo traz mais 4, feitas no próprio computador (x86_64)."]
     lines += ["", "## Por classe", ""]
     for name, r in sorted(suites.items()):
         if r["cases"]:

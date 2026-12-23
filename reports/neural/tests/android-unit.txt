@@ -1,6 +1,8 @@
-commit d87df31 aprovados 21 falhas 0 pulados 0 executado 2026-12-23T10:33:01.181Z
+commit 7734a9d aprovados 23 falhas 0 pulados 0 executado 2026-12-23T10:41:36.027Z
+PASS AuditCompiledBackendTest :: concurrentSilentOpeningsNeverSearchWithoutLimit
 PASS AuditCompiledBackendTest :: manifestDeclaresNoPermissionNorComponent
 PASS AuditCompiledBackendTest :: partialAccelerationDoesNotWriteTheMarkerOnEveryInference
+PASS AuditCompiledBackendTest :: silentLogIsAbandonedOnlyAfterEightOpeningsInARow
 PASS FileCalibrationStoreTest :: arquivo ausente, corrompido ou enorme vale como sem medicao
 PASS FileCalibrationStoreTest :: diretorio sem escrita nao derruba o engine
 PASS FileCalibrationStoreTest :: grava, substitui e le de volta
