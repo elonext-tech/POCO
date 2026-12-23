@@ -12,10 +12,11 @@ source_id() { git rev-parse --short HEAD | tr -d '\n'; git diff --quiet HEAD -- 
 prop() { "${adb[@]}" shell getprop "$1" | tr -d '\r'; }
 # Calculado antes de abrir a saída: gravar no arquivo versionado marcaria o código como alterado.
 header="api $(prop ro.build.version.sdk) abi $(prop ro.product.cpu.abi) modelo $(prop ro.product.model) commit $(source_id) apk $(sha256sum < "$apk" | cut -c1-64)"
+raw=$(mktemp)
 "${adb[@]}" logcat -c
 {
   echo "$header"
-  "${adb[@]}" shell am instrument -w -r "$runner" | tr -d '\r' | awk '
+  "${adb[@]}" shell am instrument -w -r "$runner" | tr -d '\r' | tee "$raw" | awk '
     /INSTRUMENTATION_STATUS: test=/ { sub(/.*test=/, ""); test = $0 }
     /INSTRUMENTATION_STATUS_CODE: 0$/ { print "PASS", test }
     /INSTRUMENTATION_STATUS_CODE: -[12]$/ { print "FAIL", test }
@@ -24,4 +25,6 @@ header="api $(prop ro.build.version.sdk) abi $(prop ro.product.cpu.abi) modelo $
     /^OK \(|^Tests run/ { print }'
   "${adb[@]}" logcat -d -s PocoEngineTest | tr -d '\r' | sed -n 's/.*\(FD engine=.*\)/\1/p'
 } | tee "$2"
-grep -q '^OK (' "$2" && ! grep -qE '^(FAIL|SKIP)' "$2"
+grep -q '^OK (' "$2" && ! grep -qE '^(FAIL|SKIP)' "$2" && { rm -f "$raw"; exit 0; }
+echo "saída completa em $raw" >&2
+exit 1

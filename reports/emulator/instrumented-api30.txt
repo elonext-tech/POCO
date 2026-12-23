@@ -1,4 +1,4 @@
-api 30 abi x86_64 modelo Android ATD built for x86_64 commit 3ea4651-dirty
+api 30 abi x86_64 modelo Android ATD built for x86_64 commit 299f3b6 apk 7ae7dc67ac4ab3428f3a8b76d85e27b67c6f21b861d68ba004e60772878b724b
 PASS nativeLibraryLoadsAndAgreesWithReference
 PASS corruptedCacheIsDiscarded
 PASS concurrentInitializationIsSafe

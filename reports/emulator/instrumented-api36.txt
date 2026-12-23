@@ -1,12 +1,1 @@
-api 36 abi x86_64 modelo Android ATD built for x86_64 commit 5820c29
-PASS nativeLibraryLoadsAndAgreesWithReference
-PASS corruptedCacheIsDiscarded
-PASS concurrentInitializationIsSafe
-PASS secondStartUsesCacheAndSnapshotRoundTrips
-PASS basicInitializationIsConsistentAndAsksNothing
-PASS diagnosisRequiresAuthorization
-PASS nativeRejectsDifferentLengths
-PASS fullDiagnosisVerifiesOnlyWhatRan
-PASS gpuDiagnosisReleasesResources
-PASS systemMonitorEmitsAndStops
-OK (10 tests)
+api 36 abi x86_64 modelo Android ATD built for x86_64 commit 299f3b6 apk 7ae7dc67ac4ab3428f3a8b76d85e27b67c6f21b861d68ba004e60772878b724b
