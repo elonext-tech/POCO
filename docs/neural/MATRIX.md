@@ -8,13 +8,13 @@ Implementação e homologação são contagens separadas. Um critério que exige
 |---|---|---|---|---|---|
 | NE-001 Neural Core | poco-master | 010, 011, 012, 015, 017, 018, 019, 020, 023 | 4/4 | 4/4 | Validado |
 | NE-002 Hardware Detector | poco-master | nenhum | 3/3 | 3/3 | Validado |
-| NE-003 CPU Engine | ai-solution-architect | 011, 013 | 2/3 | 2/3 | Em implementação |
+| NE-003 CPU Engine | ai-solution-architect | 011, 013 | 3/3 | 2/3 | Em validação |
 | NE-004 ARM Optimization | mobile-engineer | 002, 003 | 2/3 | 2/3 | Bloqueado |
-| NE-005 XNNPACK Engine | mobile-engineer | 010 | 0/5 | 0/5 | Bloqueado |
-| NE-006 GPU Engine | mobile-engineer | 010, 021 | 2/4 | 2/4 | Bloqueado |
-| NE-007 Qualcomm Engine | mobile-engineer | 010, 016 | 2/4 | 2/4 | Bloqueado |
-| NE-008 MediaTek Engine | mobile-engineer | 010, 016 | 1/3 | 1/3 | Bloqueado |
-| NE-009 Legacy Compatibility | mobile-engineer | 003, 005 | 1/4 | 1/4 | Bloqueado |
+| NE-005 XNNPACK Engine | mobile-engineer | 010 | 4/5 | 0/5 | Bloqueado |
+| NE-006 GPU Engine | mobile-engineer | 010, 021 | 3/4 | 2/4 | Bloqueado |
+| NE-007 Qualcomm Engine | mobile-engineer | 010, 016 | 3/4 | 2/4 | Bloqueado |
+| NE-008 MediaTek Engine | mobile-engineer | 010, 016 | 2/3 | 1/3 | Bloqueado |
+| NE-009 Legacy Compatibility | mobile-engineer | 003, 005 | 3/4 | 1/4 | Bloqueado |
 | NE-010 Backend Registry | poco-master | nenhum | 3/3 | 3/3 | Validado |
 | NE-011 Tensor Manager | ai-solution-architect | nenhum | 4/4 | 4/4 | Validado |
 | NE-012 Model Loader | poco-master | 013, 024 | 3/3 | 3/3 | Validado |
@@ -31,7 +31,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | NE-023 Resource Budget | poco-master | 002 | 3/3 | 3/3 | Validado |
 | NE-024 Secure Model Manager | poco-master | nenhum | 4/4 | 4/4 | Validado |
 | NE-025 Neural Diagnostics | poco-master | 002, 010, 016 | 3/3 | 3/3 | Validado |
-| PG Portões do pilar |  | nenhum | 2/10 | 2/10 | Bloqueado |
+| PG Portões do pilar |  | nenhum | 7/10 | 3/10 | Bloqueado |
 
 ## NE-001 Neural Core
 
@@ -54,7 +54,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
-| NE-003.1 Um modelo real executa por inteiro só com CPU, sem biblioteca nativa, GPU ou NPU | Não iniciado | nenhum | nenhum | nenhum |
+| NE-003.1 Um modelo real executa por inteiro só com CPU, sem biblioteca nativa, GPU ou NPU | Em validação | `neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt` | `neural-core-unit::ReferenceCpuBackendTest`<br>`neural-instrumented-api27` | nenhum |
 | NE-003.2 A saída da CPU de referência coincide com a do runtime oficial dentro da tolerância declarada de cada modelo | Validado | `neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt` | `neural-core-unit::ReferenceCpuBackendTest`<br>`neural-core-unit::AuditNumericTest` | `reports/neural/tests/core-unit.txt`<br>`reports/neural/audit/auditoria.md` |
 | NE-003.3 A CPU de referência é sempre a última opção e nunca é desativada | Validado | `neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt` | `neural-core-unit::RouterTest`<br>`neural-core-unit::NeuralEngineTest` | `reports/neural/tests/core-unit.txt`<br>`reports/neural/audit/auditoria.md` |
 
@@ -70,10 +70,10 @@ Implementação e homologação são contagens separadas. Um critério que exige
 
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
-| NE-005.1 O XNNPACK executa modelos reais e há prova de que os operadores foram delegados a ele | Não iniciado | nenhum | nenhum | nenhum |
-| NE-005.2 O resultado com XNNPACK equivale ao da referência dentro da tolerância do modelo | Não iniciado | nenhum | nenhum | nenhum |
-| NE-005.3 Existe medição antes e depois do XNNPACK, no mesmo ambiente, com o ambiente identificado | Não iniciado | nenhum | nenhum | nenhum |
-| NE-005.4 O pacote contém uma única cópia do runtime e do XNNPACK | Não iniciado | nenhum | nenhum | nenhum |
+| NE-005.1 O XNNPACK executa modelos reais e há prova de que os operadores foram delegados a ele | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt`<br>`neural/src/main/kotlin/com/elonext/poco/neural/android/DelegateLog.kt` | `neural-instrumented-api27`<br>`neural-instrumented-api30`<br>`neural-instrumented-api36` | nenhum |
+| NE-005.2 O resultado com XNNPACK equivale ao da referência dentro da tolerância do modelo | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/precision/PrecisionValidator.kt` | `neural-instrumented-api27`<br>`neural-instrumented-api30`<br>`neural-instrumented-api36` | nenhum |
+| NE-005.3 Existe medição antes e depois do XNNPACK, no mesmo ambiente, com o ambiente identificado | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/benchmark/NeuralBenchmark.kt`<br>`neural-sample/src/main/kotlin/com/elonext/poco/neural/sample/NeuralActivity.kt` | `neural-sample-r8` | nenhum |
+| NE-005.4 O pacote contém uma única cópia do runtime e do XNNPACK | Em validação | `neural/build.gradle.kts`<br>`neural-sample/build.gradle.kts` | `neural-sample-r8` | nenhum |
 | NE-005.5 Ganho do XNNPACK medido em aparelho POCO físico | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |
 
 ## NE-006 GPU Engine
@@ -81,7 +81,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
 | NE-006.1 A GPU só é ativada para um modelo depois de validação numérica bem-sucedida neste aparelho | Validado | `neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt`<br>`neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtGpuBackend.kt` | `neural-core-unit::NeuralEngineTest`<br>`neural-core-unit::RouterTest` | `reports/neural/tests/core-unit.txt`<br>`reports/neural/audit/auditoria.md` |
-| NE-006.2 Falha, ausência ou queda anterior do driver leva à CPU sem encerrar o aplicativo | Não iniciado | nenhum | nenhum | nenhum |
+| NE-006.2 Falha, ausência ou queda anterior do driver leva à CPU sem encerrar o aplicativo | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtGpuBackend.kt`<br>`neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt`<br>`neural/src/main/kotlin/com/elonext/poco/neural/android/NeuralCrashSentinel.kt` | `neural-android-unit::NeuralAndroidTest`<br>`neural-instrumented-api27`<br>`neural-instrumented-api30`<br>`neural-instrumented-api36` | nenhum |
 | NE-006.3 A GPU só passa à frente da CPU quando a medição deste aparelho mostra que ela é mais rápida | Validado | `neural-core/src/main/kotlin/com/elonext/poco/neural/routing/Router.kt` | `neural-core-unit::RouterTest`<br>`neural-core-unit::AuditConcurrencyTest` | `reports/neural/tests/core-unit.txt`<br>`reports/neural/audit/auditoria.md` |
 | NE-006.4 Modelo real executado na GPU de um aparelho POCO físico | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |
 
@@ -90,7 +90,7 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
 | NE-007.1 A integração usa somente o mecanismo oficial publicado, em módulo opcional | Validado | `neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt`<br>`neural/build.gradle.kts` | `neural-android-unit::NeuralAndroidTest` | `reports/neural/tests/android-unit.txt`<br>`reports/neural/audit/auditoria.md` |
-| NE-007.2 Runtime e hardware são detectados separadamente, e a ausência de cada um é informada com o motivo | Não iniciado | nenhum | nenhum | nenhum |
+| NE-007.2 Runtime e hardware são detectados separadamente, e a ausência de cada um é informada com o motivo | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt` | `neural-android-unit::NeuralAndroidTest`<br>`neural-instrumented-api30` | nenhum |
 | NE-007.3 Nenhum resultado declara uso da NPU Qualcomm sem a comprovação devolvida pelo runtime | Validado | `neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt`<br>`neural/src/main/kotlin/com/elonext/poco/neural/android/CompiledModels.kt` | `neural-android-unit::NeuralAndroidTest` | `reports/neural/tests/android-unit.txt`<br>`reports/neural/audit/auditoria.md` |
 | NE-007.4 Modelo real executado na NPU Qualcomm de um aparelho POCO físico | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |
 
@@ -99,16 +99,16 @@ Implementação e homologação são contagens separadas. Um critério que exige
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
 | NE-008.1 A integração usa somente o mecanismo oficial publicado, em módulo opcional e sem API privada | Validado | `neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt`<br>`neural/build.gradle.kts` | `neural-android-unit::NeuralAndroidTest` | `reports/neural/tests/android-unit.txt`<br>`reports/neural/audit/auditoria.md` |
-| NE-008.2 Sem runtime disponível a limitação é registrada e a execução continua na CPU | Não iniciado | nenhum | nenhum | nenhum |
+| NE-008.2 Sem runtime disponível a limitação é registrada e a execução continua na CPU | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/NpuBackends.kt` | `neural-android-unit::NeuralAndroidTest`<br>`neural-instrumented-api30` | nenhum |
 | NE-008.3 Modelo real executado no acelerador MediaTek de um aparelho POCO físico | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |
 
 ## NE-009 Legacy Compatibility
 
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
-| NE-009.1 O engine executa um modelo real no Android 8.1 (API 27) sem nenhum acelerador | Não iniciado | nenhum | nenhum | nenhum |
+| NE-009.1 O engine executa um modelo real no Android 8.1 (API 27) sem nenhum acelerador | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/reference/ReferenceCpuBackend.kt` | `neural-instrumented-api27` | nenhum |
 | NE-009.2 Nenhuma API acima da mínima é chamada sem verificação de versão | Validado | `neural/build.gradle.kts`<br>`neural/src/main/kotlin/com/elonext/poco/neural/android/NeuralEngineFactory.kt` | `neural-lint` | `reports/neural/tests/lint.txt`<br>`reports/neural/audit/auditoria.md` |
-| NE-009.3 O funcionamento não depende de NNAPI | Não iniciado | nenhum | nenhum | nenhum |
+| NE-009.3 O funcionamento não depende de NNAPI | Em validação | `neural/src/main/kotlin/com/elonext/poco/neural/android/LiteRtCpuBackend.kt`<br>`neural/build.gradle.kts` | `neural-instrumented-api27`<br>`neural-instrumented-api30`<br>`neural-instrumented-api36` | nenhum |
 | NE-009.4 Execução comprovada em aparelho POCO físico de geração antiga | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |
 
 ## NE-010 Backend Registry
@@ -247,13 +247,13 @@ Implementação e homologação são contagens separadas. Um critério que exige
 
 | Critério | Estado | Código | Testes | Evidência |
 |---|---|---|---|---|
-| NG-001 Existe uma única cópia de cada runtime, e modelos pesados e aceleradores ficam fora do pacote básico | Não iniciado | nenhum | nenhum | nenhum |
+| NG-001 Existe uma única cópia de cada runtime, e modelos pesados e aceleradores ficam fora do pacote básico | Em validação | `neural/build.gradle.kts`<br>`neural-sample/build.gradle.kts` | `neural-sample-r8` | nenhum |
 | NG-002 SBOM, licenças e vulnerabilidades das dependências conferidos | Validado | `tools/security/supply_chain.py` | `neural-supply-chain` | `reports/neural/vulnerabilities.json`<br>`reports/neural/audit/auditoria.md` |
-| NG-003 A execução instrumentada passa no Android 8.1 e em versão atual, com páginas de 4 KB e de 16 KB | Não iniciado | nenhum | nenhum | nenhum |
-| NG-004 O pacote minificado com R8 executa um modelo real | Não iniciado | nenhum | nenhum | nenhum |
-| NG-005 Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto | Não iniciado | nenhum | nenhum | nenhum |
+| NG-003 A execução instrumentada passa no Android 8.1 e em versão atual, com páginas de 4 KB e de 16 KB | Em validação | `neural/build.gradle.kts` | `neural-instrumented-api27`<br>`neural-instrumented-api30`<br>`neural-instrumented-api36` | nenhum |
+| NG-004 O pacote minificado com R8 executa um modelo real | Em validação | `neural-sample/src/main/kotlin/com/elonext/poco/neural/sample/NeuralActivity.kt`<br>`neural-sample/build.gradle.kts` | `neural-sample-r8` | nenhum |
+| NG-005 Matriz de compatibilidade das famílias C, M, X e F publicada, separando comprovado de previsto | Em validação | `pillars/02-neural-engine/compatibility.json`<br>`docs/neural/COMPATIBILITY.md` | `neural-docs` | nenhum |
 | NG-006 Auditoria de segurança do Neural Engine sem achado grave aberto | Validado | `neural-core/src/main/kotlin/com/elonext/poco/neural/store/SecureModelStore.kt`<br>`neural-core/src/main/kotlin/com/elonext/poco/neural/NeuralEngine.kt`<br>`docs/neural/SECURITY.md` | `neural-core-unit::AuditStoreTest`<br>`neural-core-unit::AuditStoreRound2Test`<br>`neural-core-unit::AuditFuzzTest`<br>`neural-core-unit::AuditConcurrencyTest`<br>`neural-core-unit::AuditEngineRound2Test`<br>`neural-core-unit::AuditNumericTest` | `reports/neural/tests/core-unit.txt`<br>`reports/neural/audit/auditoria.md` |
 | NG-007 Revisão independente do pilar aprovada | Não iniciado | nenhum | nenhum | nenhum |
-| NG-008 Os documentos obrigatórios estão completos | Não iniciado | nenhum | nenhum | nenhum |
+| NG-008 Os documentos obrigatórios estão completos | Validado | nenhum | nenhum | nenhum |
 | NG-009 Homologação física em ao menos um aparelho de cada família C, M, X e F | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |
 | NG-010 Pilar 01 aprovado, com homologação física concluída | Bloqueado: exige aparelho físico | nenhum | nenhum | nenhum |

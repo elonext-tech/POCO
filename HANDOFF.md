@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 67, 2026-12-23T10:41:51Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 76, 2026-12-23T11:13:59Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-02-neural-engine` |
-| Commit na geração | `3cd743f Refaz as evidências do módulo Android no código auditado` |
-| Última atividade | 2026-12-23T10:41:51Z |
+| Commit na geração | `878556d Integra a execução no Android 16 com páginas de 16 KB: 10 de 10 testes` |
+| Última atividade | 2026-12-23T11:13:59Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -133,23 +133,23 @@ Nenhuma.
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 72.6% (69/95 obrigatórios)
-- Homologação: 72.6% (69/95 obrigatórios)
+- Implementação: 88.4% (84/95 obrigatórios)
+- Homologação: 73.7% (70/95 obrigatórios)
 - Tarefas em andamento: T-0001 poco-master: Contratos, orquestração, sessões, roteamento e integração do Neural Engine; T-0002 mobile-engineer: Backends Android: LiteRT, XNNPACK, GPU, Qualcomm, MediaTek, legado; T-0003 ai-solution-architect: Modelos, formato, referência em CPU, tensores, quantização e precisão
 - Bloqueios abertos: B-0002 Homologação física do Neural Engine depende de aparelhos POCO das famílias C, M, X e F e da aprovação do pilar 01
 
 Pendências por componente:
 
-- NE-003: NOT_STARTED 1
+- NE-003: TESTED 1
 - NE-004: BLOCKED 3
-- NE-005: NOT_STARTED 1, 2, 3, 4; BLOCKED 5
-- NE-006: NOT_STARTED 2; BLOCKED 4
-- NE-007: NOT_STARTED 2; BLOCKED 4
-- NE-008: NOT_STARTED 2; BLOCKED 3
-- NE-009: NOT_STARTED 1, 3; BLOCKED 4
+- NE-005: TESTED 1, 2, 3, 4; BLOCKED 5
+- NE-006: TESTED 2; BLOCKED 4
+- NE-007: TESTED 2; BLOCKED 4
+- NE-008: TESTED 2; BLOCKED 3
+- NE-009: TESTED 1, 3; BLOCKED 4
 - NE-016: BLOCKED 4
 - NE-022: BLOCKED 4
-- PG: NOT_STARTED NG-001, NG-003, NG-004, NG-005, NG-007, NG-008; BLOCKED NG-009, NG-010
+- PG: TESTED NG-001, NG-003, NG-004, NG-005; NOT_STARTED NG-007; BLOCKED NG-009, NG-010
 
 ## Testes (última execução registrada)
 
@@ -178,6 +178,11 @@ Pendências por componente:
 - neural-lint: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:41:40Z)
 - neural-native-arm: 19 ok, 0 falhas, 0 pulados (2026-12-23T10:33:17Z)
 - neural-supply-chain: 1 ok, 0 falhas, 0 pulados (2026-12-23T10:33:18Z)
+- neural-instrumented-api27: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:48Z)
+- neural-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:48Z)
+- neural-instrumented-api36: 10 ok, 0 falhas, 0 pulados (2026-12-23T11:13:49Z)
+- neural-sample-r8: 6 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
+- neural-docs: 1 ok, 0 falhas, 0 pulados (2026-12-23T11:13:50Z)
 
 ## Evidências
 
@@ -185,6 +190,7 @@ Pendências por componente:
 - `catalog/poco/discrepancies.json` (static)
 - `docs/DEVICE_COMPATIBILITY.md` (document)
 - `docs/OEM_LIMITATIONS.md` (document)
+- `docs/neural/COMPATIBILITY.md` (testes neural-docs)
 - `reports/audit/revisao-2.md` (audit)
 - `reports/elf.txt` (static)
 - `reports/elf.txt` (testes elf)
@@ -204,6 +210,10 @@ Pendências por componente:
 - `reports/emulator/sample-api37.json` (testes sample-api37)
 - `reports/native.json` (static)
 - `reports/native.json` (testes native-arm)
+- `reports/neural/instrumented/a27/instrumentation.txt` (testes neural-instrumented-api27)
+- `reports/neural/instrumented/a30/instrumentation.txt` (testes neural-instrumented-api30)
+- `reports/neural/instrumented/a36/homologation.txt` (testes neural-sample-r8)
+- `reports/neural/instrumented/a36/instrumentation.txt` (testes neural-instrumented-api36)
 - `reports/neural/native-arm.json` (testes neural-native-arm)
 - `reports/neural/tests/android-unit.txt` (testes neural-android-unit)
 - `reports/neural/tests/core-unit.txt` (testes neural-core-unit)

@@ -7,12 +7,18 @@ REPORTS = ROOT / "reports/neural"
 LABEL = {"HOST_JVM": "computador (JVM)", "EMULATOR": "emulador sem aceleração de hardware", "PHYSICAL_DEVICE": "aparelho físico"}
 
 
+def load(path: Path) -> list[dict]:
+    """O Kotlin omite campos com valor padrão; aqui eles voltam explícitos."""
+    return [{"peakResidentKb": None, "energyMwhPer1000": None, **r, "context": {"isPoco": False, "conditions": {}, **r["context"]},
+             "placement": {"effective": [], **r["placement"]}} for r in json.loads(path.read_text())]
+
+
 def num(value: float, digits: int = 3) -> str:
     return f"{value:.{digits}f}".replace(".", ",")
 
 
 def table(rows: list[dict]) -> list[str]:
-    out = ["| Modelo | Motor | Hardware efetivo | Carga (ms) | 1ª (ms) | P50 (ms) | P95 (ms) | Inferências/s | Pico de RAM (MB) | P95/P50 | Repetível | Liberação (ms) | Consumo |",
+    out = ["| Modelo | Motor | Hardware efetivo | Carga (ms) | 1ª (ms) | P50 (ms) | P95 (ms) | Inferências/s | Pico de RAM (MB) | P95/P50 | Mesma saída sempre | Liberação (ms) | Consumo |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rows, key=lambda r: (r["modelId"], r["engine"])):
         where = ", ".join(r["placement"]["effective"]) or "sem prova"
@@ -36,11 +42,11 @@ def xnnpack(rows: list[dict]) -> list[str]:
 
 def main() -> int:
     files = [p for p in [REPORTS / "host/benchmark.json", *sorted(REPORTS.glob("instrumented/**/*benchmark*.json")), *sorted(REPORTS.glob("physical/**/*benchmark*.json"))] if p.is_file()]
-    poco = any(r["context"]["isPoco"] for p in files for r in json.loads(p.read_text()))
+    poco = any(r["context"]["isPoco"] for p in files for r in load(p))
     lines = ["# Relatório de benchmark do Neural Engine", "",
              "Gerado por `tools/report/neural_benchmark.py`. " + ("" if poco else "**Nenhum número foi medido em um aparelho POCO.** ") + "Computador e emulador servem para comprovar o funcionamento e comparar motores no mesmo ambiente; não preveem o desempenho em um telefone.", ""]
     for path in files:
-        rows = json.loads(path.read_text())
+        rows = load(path)
         if not rows:
             continue
         c = rows[0]["context"]

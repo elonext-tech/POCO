@@ -25,4 +25,15 @@ Previsão pela ficha do catálogo, não medição. O perfil real é decidido em 
 | X | 20 | 29 a 36 | 6 a 12 | 14 | 6 | 0 | prevista | prevista | depende da calibração | depende do módulo opcional e do processador | pendente |
 <!-- previsto:fim -->
 
-<!-- comprovado -->
+## Comprovado
+
+Só em emulador x86_64 sem aceleração de hardware, com os mesmos seis modelos reais. **Nada foi comprovado em aparelho POCO.** Evidência em `reports/neural/instrumented/`.
+
+| Ambiente | Página | CPU de referência | CPU com XNNPACK | GPU | NPU | Pacote minificado |
+|---|---|---|---|---|---|---|
+| Android 8.1 (API 27) | 4 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
+| Android 11 (API 30) | 4 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
+| Android 16 (API 36) | 16 KB | comprovada | comprovada nos 6 modelos | recusada pelo driver emulado, seguiu na CPU | indisponível, com motivo | executou os 6 modelos |
+
+As rotinas ARM do POCO Engine passaram em ARM emulado por QEMU (`reports/neural/native-arm.json`). Execução em GPU ou NPU, ganho de desempenho, temperatura e consumo não foram comprovados em lugar nenhum.
+

@@ -9,6 +9,9 @@
 - Seis modelos reais de dígitos em FP32, FP16, INT8 e INT4, com gabarito do interpretador oficial.
 - `neural-sample`: pacote minificado que prova a execução e servirá à homologação física.
 - Guava do LiteRT forçado para 33.8.0 por causa do aviso GHSA-xxph-c9ww-hj94.
+- Quatro conferências independentes; todos os achados altos e médios corrigidos, com teste (`reports/neural/audit/auditoria.md`).
+- Execução em emulador no Android 8.1, 11 e 16, com páginas de 4 KB e 16 KB. Nenhuma em aparelho POCO.
+- `scripts/neural_sample.sh`: mede em um aparelho por ADB, sem root.
 - Painel: responsável, dependências, tempo, compatibilidade e os seis estados pedidos pelo proprietário.
 
 ## 0.1.0 (em desenvolvimento)

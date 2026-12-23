@@ -6,8 +6,13 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 |---|---|---|---|---|---|---|
 | neural-android-unit | computador | 23 | 0 | 0 | `3cd743f` | `reports/neural/tests/android-unit.txt` |
 | neural-core-unit | computador | 137 | 0 | 0 | `e9d9195` | `reports/neural/tests/core-unit.txt` |
+| neural-docs | computador | 1 | 0 | 0 | `878556d` | `docs/neural/COMPATIBILITY.md` |
+| neural-instrumented-api27 | emulador Android | 10 | 0 | 0 | `face1e5` | `reports/neural/instrumented/a27/instrumentation.txt` |
+| neural-instrumented-api30 | emulador Android | 10 | 0 | 0 | `face1e5` | `reports/neural/instrumented/a30/instrumentation.txt` |
+| neural-instrumented-api36 | emulador Android | 10 | 0 | 0 | `face1e5` | `reports/neural/instrumented/a36/instrumentation.txt` |
 | neural-lint | computador | 1 | 0 | 0 | `3cd743f` | `reports/neural/tests/lint.txt` |
 | neural-native-arm | ARM emulado (QEMU) | 19 | 0 | 0 | `a66079d` | `reports/neural/native-arm.json` |
+| neural-sample-r8 | emulador Android | 6 | 0 | 0 | `16a2227` | `reports/neural/instrumented/a36/homologation.txt` |
 | neural-supply-chain | computador | 1 | 0 | 0 | `e9d9195` | `reports/neural/vulnerabilities.json` |
 
 `neural-native-arm` conta só as 19 verificações em ARM; o arquivo traz mais 4, feitas no próprio computador (x86_64).

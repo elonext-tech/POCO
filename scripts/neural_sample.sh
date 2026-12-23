@@ -30,5 +30,6 @@ if missing: sys.exit(f"o aplicativo não entregou: {sorted(missing)}")
 for name in ("neural-diagnostics.json", "neural-benchmark.json"):
     Path(sys.argv[1], name).write_text(json.dumps(json.loads(found[name]), ensure_ascii=False, indent=1) + "\n", "utf-8")
 ' "$3"
+rm "$3/dumpsys.txt"   # só interessa quando a extração falha
 echo "$result"
 [[ $result == APROVADO* ]]

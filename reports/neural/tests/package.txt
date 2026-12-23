@@ -1,0 +1,19 @@
+Bibliotecas nativas do neural-sample minificado (cpu), commit 16a2227, sha256 90e8c85c3ca6386cf50f477c38268bc7df0d52a6a66de213a1ad9afff11488eb
+x86_64 só existe nesta variante de emulador (-Ppoco.emulator=true). O XNNPACK fica dentro de libLiteRt.so.
+6181944 lib/arm64-v8a/libLiteRt.so
+237240 lib/arm64-v8a/liblitert_jni.so
+43504 lib/arm64-v8a/libpoco_engine.so
+3981864 lib/armeabi-v7a/libLiteRt.so
+152236 lib/armeabi-v7a/liblitert_jni.so
+27972 lib/armeabi-v7a/libpoco_engine.so
+8551296 lib/x86_64/libLiteRt.so
+236792 lib/x86_64/liblitert_jni.so
+24816 lib/x86_64/libpoco_engine.so
+Bibliotecas de GPU ou NPU: 0
+Modelos:
+92904 assets/digits-cnn-fp16.tflite
+178248 assets/digits-cnn-fp32.tflite
+28640 assets/digits-cnn-int4.tflite
+52736 assets/digits-cnn-int8.tflite
+16120 assets/digits-mlp-fp32.tflite
+7128 assets/digits-mlp-int8.tflite
