@@ -1,0 +1,322 @@
+commit 056d2c9 aprovados 321 falhas 0 pulados 0 executado 2026-12-23T03:03:22.993Z
+PASS AbiAnalyzerTest :: ordem do sistema decide a ABI
+PASS AbiAnalyzerTest :: sem ABI em comum e UNAVAILABLE, sem lista e UNKNOWN
+PASS AbiAnalyzerTest :: sistema de 32 bits em chip de 64 bits nao e tratado como chip de 32
+PASS AdaptiveConfigurationTest :: NPU anunciada nao chega ao topo
+PASS AdaptiveConfigurationTest :: RAM sozinha nao promove
+PASS AdaptiveConfigurationTest :: ausencia longa sobe um unico nivel
+PASS AdaptiveConfigurationTest :: disco sem escrita ou driver com falha derrubam o perfil
+PASS AdaptiveConfigurationTest :: estado ruim nunca melhora o perfil
+PASS AdaptiveConfigurationTest :: mesmas entradas, mesma decisao, sempre explicada
+PASS AdaptiveConfigurationTest :: oscilacao nao faz o perfil ir e voltar
+PASS AdaptiveConfigurationTest :: preferencia so reduz
+PASS AdaptiveConfigurationTest :: reducao e imediata e elevacao sobe um nivel por janela
+PASS AdaptiveConfigurationTest :: tabela por classe de aparelho simulado
+PASS AndroidAnalyzerTest :: matriz de recursos da API 26 a 37
+PASS AndroidAnalyzerTest :: minimo suportado e versoes futuras
+PASS AndroidAnalyzerTest :: restricoes so crescem com a versao
+PASS AuditRegressionTest :: atualizacao guardada invalida e descartada e nao atrapalha a abertura seguinte
+PASS AuditRegressionTest :: atualizacao que nao foi guardada e avisada ao chamador
+PASS AuditRegressionTest :: backend desativado em uso sai do registro e gera PE-RUN-002
+PASS AuditRegressionTest :: backend pulado pelo disjuntor aparece na trilha com codigo proprio
+PASS AuditRegressionTest :: cada deteccao ocorre uma vez e as consultas nao repetem nenhuma
+PASS AuditRegressionTest :: cancelar durante a gravacao nao separa registro e snapshot
+PASS AuditRegressionTest :: diagnostico relata o que esta no registro
+PASS AuditRegressionTest :: falha passageira no diagnostico nao desativa o backend ate reiniciar
+PASS AuditRegressionTest :: leitura que falha fica desconhecida e nunca vira valor
+PASS AuditRegressionTest :: mudar o registro muda a decisao
+PASS AuditRegressionTest :: politica e configuracao so conhecem o registro
+PASS AuditRegressionTest :: queda anterior do driver tem codigo proprio
+PASS AuditRegressionTest :: rotina basica com falhas em uso continua comprovada e selecionavel
+PASS AuditRegressionTest :: rotina basica nunca sai da cadeia mesmo depois de estourar o tempo
+PASS AuditRegressionTest :: sem leitura do Build a versao fica desconhecida e nada e dado como ausente
+PASS AuditRegressionTest :: snapshot publicado nao pode ser alterado nem por codigo Java
+PASS AuditRegressionTest :: todo codigo de falha e emitido por algum caminho de producao
+PASS BoundedBenchmarkTest :: estatisticas conferem com conta manual
+PASS BoundedBenchmarkTest :: iteracoes e tempo sao limitados
+PASS BoundedBenchmarkTest :: limites invalidos sao recusados
+PASS BoundedBenchmarkTest :: medicao fora de aparelho fisico nunca representa um POCO
+PASS CapabilityRegistryTest :: capacidade invalida e recusada
+PASS CapabilityRegistryTest :: duplicados e outro schema sao recusados sem alterar o estado
+PASS CapabilityRegistryTest :: publicacao e atomica sob escrita e leitura concorrentes
+PASS CapabilityRegistryTest :: slug sempre produz identificador valido
+PASS CapabilityRegistryTest :: snapshot antigo e imutavel e a colecao de origem nao vaza
+PASS CapabilityRegistryTest :: somente DETECTED e VERIFIED sao utilizaveis e ausente e UNKNOWN
+PASS CatalogTest :: UTF-8 invalido e recusado
+PASS CatalogTest :: aninhamento profundo nunca vira StackOverflowError
+PASS CatalogTest :: caracteres de controle sao recusados nos nomes e codigos
+PASS CatalogTest :: caracteres de controle sao recusados tambem em GPU, NPU, codigos de SoC, regiao e irmaos
+PASS CatalogTest :: catalogo integro carrega e checksum aceita formato sha256sum
+PASS CatalogTest :: mutacoes aleatorias do catalogo nunca lancam
+PASS CatalogTest :: referencias, duplicatas e valores invalidos sao recusados
+PASS CatalogTest :: sha divergente, vazio ou leitura com falha e recusado
+PASS CatalogTest :: texto corrompido, chave desconhecida, tamanho e schema
+PASS CpuAnalyzerTest :: clusters agrupam por frequencia e valores invalidos somem
+PASS CpuAnalyzerTest :: contradicao nao vira VERIFIED nem com relatorio de rotina
+PASS CpuAnalyzerTest :: rotina ativa nunca e uma que divergiu
+PASS CpuAnalyzerTest :: rotina divergente vira ERROR e deixa de ser usada
+PASS CpuAnalyzerTest :: sem nenhuma fonte tudo e UNKNOWN, nunca UNAVAILABLE
+PASS CpuAnalyzerTest :: so a intersecao das fontes e utilizavel e a divergencia fica registrada
+PASS DeviceDetectorTest :: BuildInfo vazio fica totalmente desconhecido
+PASS DeviceDetectorTest :: M5 nao vira M5s e X3 nao vira X3 NFC
+PASS DeviceDetectorTest :: MODEL e DEVICE de aparelhos diferentes geram contradicao, confianca baixa e nenhuma homologacao
+PASS DeviceDetectorTest :: ROM que grava o nome comercial em MODEL desempata codename compartilhado sem virar exato
+PASS DeviceDetectorTest :: aparelho de outra marca nao e POCO
+PASS DeviceDetectorTest :: caixa e espacos nao mudam a identidade
+PASS DeviceDetectorTest :: codename compartilhado com codigo conhecido separa C3 de C31
+PASS DeviceDetectorTest :: codename compartilhado sem codigo conhecido fica ambiguo e sem nome
+PASS DeviceDetectorTest :: codename unico com codigo novo nunca e exato nem homologado
+PASS DeviceDetectorTest :: codigo do modelo resolve nome exato, regiao e familia
+PASS DeviceDetectorTest :: irmao Redmi nao e POCO, nem pelo modelo nem pelo codename
+PASS DeviceDetectorTest :: lixo, vazio, unicode, controle e textos enormes nunca lancam nem viram POCO exato
+PASS DeviceDetectorTest :: mesmo codigo para dois nomes so resolve quando o codename desempata
+PASS DeviceDetectorTest :: modelo POCO em marca alheia e contradicao
+PASS DeviceDetectorTest :: nenhum texto do engine declara ROM autentica ou oficial
+PASS DeviceDetectorTest :: sinais de ROM alternativa sao observados um a um
+PASS DiagnosticEngineTest :: JSON e texto sao legiveis e sem fingerprint
+PASS DiagnosticEngineTest :: achados especificos aparecem
+PASS DiagnosticEngineTest :: codigos sao unicos, no formato e completos
+PASS DiagnosticEngineTest :: mensagens de excecao sao mascaradas
+PASS DiagnosticEngineTest :: redator cobre cada categoria
+PASS DiagnosticEngineTest :: redator cobre telefone nacional e sem separadores
+PASS DiagnosticEngineTest :: relatorio mantem a versao do HyperOS e da MIUI
+PASS FactTest :: estado sem informacao nao aceita valor nem confianca, e o contrario exige valor
+PASS FutureDeviceTest :: POCO futuro funciona com perfil provisorio, sem homologacao e no maximo BALANCED
+PASS FutureDeviceTest :: POCO futuro sem nome declarado nao recebe nome
+PASS GenericFallbackTest :: sistema sem camada do fabricante usa o generico, mesmo em aparelho POCO
+PASS GpuAnalyzerTest :: familias por renderer
+PASS GpuAnalyzerTest :: nome anunciado pelo catalogo fica REPORTED, renderer lido fica DETECTED
+PASS GpuAnalyzerTest :: sem renderer e sem anuncio e UNKNOWN
+PASS HyperOsAdapterTest :: V816 e HyperOS mesmo sem propriedades novas e sem versao inventada
+PASS HyperOsAdapterTest :: V816 no incremental e HyperOS mesmo sem nenhuma propriedade
+PASS HyperOsAdapterTest :: itens sem API publica ficam UNKNOWN e os outros seguem o estado lido
+PASS HyperOsAdapterTest :: regioes conhecidas e sufixos estranhos
+PASS HyperOsAdapterTest :: versoes 1, 2 e 3
+PASS MemoryAnalyzerTest :: advertisedMem igual ao total (sem ddr_size) tambem vira capacidade comercial
+PASS MemoryAnalyzerTest :: capacidade comercial estimada a partir da memoria visivel realista
+PASS MemoryAnalyzerTest :: leituras invalidas viram UNKNOWN
+PASS MemoryAnalyzerTest :: memoria anunciada em GB decimais vira a capacidade comercial
+PASS MemoryAnalyzerTest :: niveis por memoria fisica
+PASS MemoryAnalyzerTest :: pressao de memoria
+PASS MemoryAnalyzerTest :: swap e expansao virtual nunca somam na memoria fisica nem no nivel
+PASS MiuiAdapterTest :: MIUI com versao ilegivel e UNKNOWN, nao inventada
+PASS MiuiAdapterTest :: versoes 10 a 14 por incremental e por nome
+PASS NeuralProfileTest :: VERIFIED sem operacao e operacao sem VERIFIED sao recusados
+PASS NeuralProfileTest :: anuncio isolado nunca vira AVAILABLE
+PASS NeuralProfileTest :: apenas acesso DETECTED e AVAILABLE, falha nao
+PASS NeuralProfileTest :: referencia em CPU nunca conta como NPU
+PASS PermissionTest :: conselho nunca insiste
+PASS PermissionTest :: matriz respeita a versao do Android
+PASS PermissionTest :: so GRANTED libera e capacidade desconhecida nao
+PASS PocoEngineTest :: adaptador de fabricante com falha nao derruba a inicializacao
+PASS PocoEngineTest :: aplicativo atualizado ou processo de outra largura refaz a deteccao
+PASS PocoEngineTest :: cache corrompido e refeito sem lancar
+PASS PocoEngineTest :: cache e descartado quando sistema ou catalogo mudam
+PASS PocoEngineTest :: capacidade que deixou de existir sai do registro na nova deteccao
+PASS PocoEngineTest :: catalogo assinado sobrevive ao reinicio e nao permite voltar a versao anterior
+PASS PocoEngineTest :: catalogo lento em inicio frio ainda identifica o aparelho
+PASS PocoEngineTest :: dado vindo do cache mantem a data da verificacao real
+PASS PocoEngineTest :: diagnostico autorizado comprova e so entao libera os backends
+PASS PocoEngineTest :: diagnostico com falhas continua e desativa o que falhou
+PASS PocoEngineTest :: diagnostico sem autorizacao e recusado sem tocar em nada
+PASS PocoEngineTest :: estado do sistema concorrente nao desfaz um diagnostico recem publicado
+PASS PocoEngineTest :: estado recebido durante a deteccao prevalece sobre o lido antes
+PASS PocoEngineTest :: falha passageira de deteccao nao fica presa no cache
+PASS PocoEngineTest :: falha que nao e do driver nao vira falha de driver
+PASS PocoEngineTest :: inicializacao nunca aciona drivers nem descoberta neural
+PASS PocoEngineTest :: inicializacoes concorrentes detectam uma unica vez
+PASS PocoEngineTest :: instalar antes de inicializar nao permite rebaixar o catalogo embutido
+PASS PocoEngineTest :: instalar catalogo novo redetecta, catalogo antigo ou adulterado mantem o atual
+PASS PocoEngineTest :: mudanca de estado reavalia sem repetir deteccao
+PASS PocoEngineTest :: periferico com identificador repetido nao derruba a inicializacao
+PASS PocoEngineTest :: permissao revogada entre chamadas aparece no perfil e no registro
+PASS PocoEngineTest :: preferencia alterada durante a deteccao vale no resultado publicado
+PASS PocoEngineTest :: quando a consulta de permissoes falha nenhuma permissao antiga continua valendo
+PASS PocoEngineTest :: redator nao mascara numeros tecnicos
+PASS PocoEngineTest :: segunda abertura usa o cache e rele so o que e volatil
+PASS PocoEngineTest :: todo provider com CancellationException propria - inicializa degradado
+PASS PocoEngineTest :: todo provider com Exception - inicializa degradado
+PASS PocoEngineTest :: todo provider com LinkageError - inicializa degradado
+PASS PocoEngineTest :: todo provider com SecurityException - inicializa degradado
+PASS PocoEngineTest :: todo provider com StackOverflowError - inicializa degradado
+PASS PocoEngineTest :: todo provider travado - inicializa degradado
+PASS PocoEngineTest :: todos falhando ao mesmo tempo, inclusive o cache, ainda devolve perfil minimo
+PASS ProviderContractTest :: nenhum campo de contrato carrega identificador pessoal
+PASS ProviderContractTest :: todo provider declara a versao do contrato
+PASS ProviderContractTest :: trocar um provider nao afeta os demais
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C3 M2006C3MI angelicain]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C31 211033MI angelicain]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C40 220333QPG frost]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C50 220733SPI snow]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C51 2302EPCC4H water]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C51 2305EPCC4G water]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C55 22127PC95I earth]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C61 2312BPC51H blue]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C61 2312BPC51X blue]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C65 2310FPCA4G gust]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C65 2310FPCA4I gale]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C71 25028PC03G serenity]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C71 25028PC03I serenity]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C75 2410FPCC5G lake]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C75 5G 24116PCC1I warm]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C81 25128PC17I arctic]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C81 Pro 25128PC17G arctic]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C81 Pro 25128PC17L arctic]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C81 Pro 25128PC17Y arctic]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C81x 26020PCB4I serenity]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C85 25078PC3EE dew]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C85 25078PC3EG dew]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C85 5G 2508CPC2BI tornado]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C85x 5G 26020PC1AI somalia]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C95 Pro 2606FPC72L leedsa]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO C95 Pro 2606FPC72Y leedsa]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F1 POCOPHONE F1 beryllium]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F2 Pro POCO F2 Pro lmi]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F3 GT M2104K10I aresin]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F3 M2012K11AG alioth]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F4 22021211RG munch]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F4 22021211RI munch]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F4 GT 21121210G ingres]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F5 23049PCD8G marble]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F5 23049PCD8I marble]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F5 23049PCD8I marblein]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F5 Pro 23013PC75G mondrian]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F6 24069PC21G peridot]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F6 24069PC21I peridot]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F6 Pro 23113RKC6G vermeer]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F7 25053PC47G onyx]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F7 25053PC47I onyx]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F7 Pro 24117RK2CG zorn]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F7 Ultra 24122RKC7G miro]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F8 Pro 2510DPC44G annibale]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F8 Ultra 25102PCBEG myron]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F9 Pro 2607APCA5G athens]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO F9 Ultra 26077PC53G songyuan]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M2 M2004J19PI shiva]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M2 Pro POCO M2 Pro gram]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M3 M2010J19CG citrus]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M3 M2010J19CI citrus]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M3 Pro 5G M2103K19PG camellian]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M3 Pro 5G M2103K19PI camellia]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M4 5G 22041219PG thunder]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M4 5G 22041219PI light]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M4 Pro 2201117PG fleur]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M4 Pro 2201117PI miel]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M4 Pro 5G 21091116AG evergreen]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M5 22071219CG stone]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M5 22071219CI rock]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M5s 2207117BPG rosemary]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M6 2404APC5FG moon]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M6 Plus 5G 24066PC95I breeze]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M6 Pro 2312FPCA6G emerald]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M6 Pro 5G 23076PC4BI sky]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M7 25062PC34E creek]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M7 25062PC34G creek]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M7 5G 24108PCE2I flame]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M7 Plus 5G 25057PC09I spring]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M7 Pro 5G 2409FPCC4G citrine]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M7 Pro 5G 2409FPCC4I beryl]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M8 5G 25118PC98G kunzite]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M8 5G 25118PC98I kunzite]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M8 Power 5G 26021PC18I mist]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M8 Pro 5G 2510EPC8BG flourite]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO M8x 5G 26062PC92I steppe]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO Pad 2405CPCFBG dizi]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO Pad 5G 24074PCD2I ruan]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO Pad C1 2603APC14G guitar]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO Pad M1 2509ARPBDG flute]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X2 POCO X2 phoenixin]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X3 M2007J20CI karna]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X3 NFC M2007J20CG surya]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X3 Pro M2102J20SG vayu]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X3 Pro M2102J20SI bhima]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X4 GT 22041216G xaga]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X4 Pro 5G 2201116PG veux]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X4 Pro 5G 2201116PI peux]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X5 5G 22111317PG moonstone]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X5 5G 22111317PI moonstone]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X5 Pro 5G 22101320G redwood]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X5 Pro 5G 22101320I redwoodin]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X6 5G 23122PCD1G garnet]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X6 5G 23122PCD1I garnet]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X6 Pro 5G 2311DRK48G duchamp]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X6 Pro 5G 2311DRK48I duchamp]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X7 24095PCADG malachite]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X7 24095PCADI malachite]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X7 Pro 2412DPC0AG rodin]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X7 Pro 2412DPC0AI rodin]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8 2607DPC18G iolite]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8 2607DPC18I iolite]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8 Power 2609FPC74I brussels]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8 Pro 2511FPC34G klee]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8 Pro 2511FPC34I klee]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8 Pro Max 2602BPC18G dash]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8 Pro Max 2602BPC18I dash]
+PASS RealCatalogModelTest :: codigo e codename resolvem o nome certo como EXACT[POCO X8s 2609CPC5FG darwin]
+PASS RealCatalogTest :: codename sem codigo - unico da nome, compartilhado fica ambiguo, sem marca POCO nao e POCO
+PASS RealCatalogTest :: codigo de SoC compartilhado respeita a ficha do aparelho e sem ficha nao vira nome
+PASS RealCatalogTest :: lista do Google Play - toda linha POCO resolve seu nome e nenhuma outra vira POCO
+PASS RealCatalogTest :: nenhuma entrada real declara homologacao fisica
+PASS RealCatalogTest :: nomes quase iguais continuam separados
+PASS RealCatalogTest :: todo irmao cadastrado nao e POCO e nao recebe nome POCO
+PASS ResourcePolicyTest :: condicao critica so deixa passar trabalho critico, mesmo sem dados de memoria
+PASS ResourcePolicyTest :: construtor recusa politica ilimitada
+PASS ResourcePolicyTest :: fechar duas vezes libera uma vez e pedidos absurdos sao recusados
+PASS ResourcePolicyTest :: governador nunca passa dos limites com muitas threads
+PASS ResourcePolicyTest :: politica reduzida vale para o proximo pedido e prioridade suspensa e recusada
+PASS ResourcePolicyTest :: restrict nunca amplia a politica
+PASS ResourcePolicyTest :: sem dados essenciais a politica e a conservadora
+PASS ResourcePolicyTest :: todas as combinacoes de temperatura, memoria e perfil geram politica limitada
+PASS RuntimeExecutorTest :: falha usa o proximo backend e registra a causa
+PASS RuntimeExecutorTest :: falhas repetidas desativam o backend sem laco infinito
+PASS RuntimeExecutorTest :: nada compativel e erro tipado e tamanhos diferentes sao recusados
+PASS RuntimeExecutorTest :: provider travado estoura o tempo e cede a vez
+PASS RuntimeExecutorTest :: referencia calcula extremos de int8
+PASS RuntimeSelectorTest :: ABI e memoria incompativeis recusam
+PASS RuntimeSelectorTest :: GPU e NPU sem comprovacao nunca sao escolhidas
+PASS RuntimeSelectorTest :: comprovacao vale por operacao
+PASS RuntimeSelectorTest :: externo exige autorizacao e nunca passa na frente do processamento local
+PASS RuntimeSelectorTest :: medianas medidas decidem somente quando completas
+PASS RuntimeSelectorTest :: ordem nao depende da ordem dos providers
+PASS RuntimeSelectorTest :: politica restrita tira aceleradores comprovados
+PASS SafeFallbackTest :: CancellationException lancada pelo proprio provider vira falha, nao cancelamento do chamador
+PASS SafeFallbackTest :: StackOverflowError de um provider vira falha tipada
+PASS SafeFallbackTest :: cada falha vira erro tipado com causa
+PASS SafeFallbackTest :: cancelamento do chamador se propaga
+PASS SafeFallbackTest :: circuito abre, testa uma vez e fecha
+PASS SafeFallbackTest :: disable e definitivo
+PASS SafeFallbackTest :: rajada de falhas simultaneas conta como uma abertura, nao como tres
+PASS SafeFallbackTest :: sonda que falha reabre e o limite de aberturas desativa para sempre
+PASS SafeFallbackTest :: tempo limite abandona bloco travado, nao repete e usa a alternativa
+PASS SafeFallbackTest :: tentativas sao limitadas e memoria esgotada nao repete
+PASS SafeFallbackTest :: uma unica sonda entre muitas threads
+PASS SchemaMigrationsTest :: cadeia sintetica v1 ate v3 na ordem
+PASS SchemaMigrationsTest :: versao atual passa intacta e futura, ausente ou sem caminho e recusada
+PASS SignedCatalogUpdateTest :: atualizacao mais nova e assinada e aceita, com comparacao numerica
+PASS SignedCatalogUpdateTest :: conteudo alterado, chave errada e assinatura lixo sao recusados
+PASS SignedCatalogUpdateTest :: conteudo assinado continua sendo apenas dado validado
+PASS SignedCatalogUpdateTest :: versao igual ou antiga e recusada
+PASS SnapshotCodecTest :: conteudo invalido devolve null
+PASS SnapshotCodecTest :: ida e volta preserva tudo
+PASS SnapshotCodecTest :: listas aninhadas em profundidade devolvem null sem estourar a pilha
+PASS SnapshotCodecTest :: mutacoes aleatorias nunca lancam
+PASS SnapshotCodecTest :: objetos aninhados em profundidade devolvem null sem estourar a pilha
+PASS SnapshotCodecTest :: toda truncagem devolve null
+PASS SocDetectorTest :: SOC_MODEL fora do catalogo prevalece sobre a plataforma compartilhada
+PASS SocDetectorTest :: SoC desconhecido e conservador mesmo com fabricante conhecido
+PASS SocDetectorTest :: SoC lido diferente da ficha registra contradicao e o sistema prevalece
+PASS SocDetectorTest :: codigos hostis nao lancam
+PASS SocDetectorTest :: ficha do aparelho so e usada quando o sistema nao informa e fica REPORTED
+PASS SocDetectorTest :: plataforma da placa serve de alternativa com confianca menor
+PASS SocDetectorTest :: sem nenhum dado o SoC e UNKNOWN
+PASS SocDetectorTest :: variantes comerciais do codigo chegam ao mesmo SoC
+PASS StorageAnalyzerTest :: reserva do sistema nunca e oferecida
+PASS StorageAnalyzerTest :: sem escrita ou sem informacao nunca cabe
+PASS StorageAnalyzerTest :: tamanhos extremos nao estouram
+PASS StorageAnalyzerTest :: usa o menor entre livre e alocavel
+PASS SystemStateTest :: condicoes ativas por estado
+PASS SystemStateTest :: segundo plano bloqueia trabalho oportunista
+PASS ValidationEngineTest :: NOT_EVALUATED nao conta como aprovado
+PASS ValidationEngineTest :: incoerencias deliberadas sao reprovadas
+PASS ValidationEngineTest :: perfis saudaveis nao tem falha e cobrem os 25 componentes
+PASS ValidationEngineTest :: sem perfil nao ha validacao aprovada

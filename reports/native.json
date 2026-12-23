@@ -1,4 +1,5 @@
 {
+  "commit": "056d2c9",
   "passed": true,
   "results": [
     {
@@ -260,7 +261,7 @@
       "name": "vulkan-mock",
       "abi": "host-x86_64",
       "status": "PASS",
-      "detail": "vulkan mock cases=26 failures=0",
+      "detail": "vulkan mock cases=28 failures=0",
       "values": {}
     },
     {

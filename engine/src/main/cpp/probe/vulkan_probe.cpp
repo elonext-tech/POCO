@@ -1,7 +1,11 @@
 #define VK_NO_PROTOTYPES
 #include <dlfcn.h>
+#include <errno.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
 #include <vulkan/vulkan_core.h>
 
 #include <atomic>
@@ -177,6 +181,21 @@ void describeDevice(const Vulkan& vk, VkPhysicalDevice gpu, const VkPhysicalDevi
 
 Outcome fail(const char* step, VkResult r) { return {"DRIVER_FAILURE", step, r}; }
 
+// Há driver que devolve VK_SUCCESS com endereço sem mapeamento (emulador da API 30). Tocar nele é SIGSEGV
+// e derruba o aplicativo; mincore só consulta o kernel e responde ENOMEM.
+bool isMapped(const void* address, size_t size) {
+  const long reported = sysconf(_SC_PAGESIZE);
+  const uintptr_t page = reported > 0 ? static_cast<uintptr_t>(reported) : 4096;
+  const uintptr_t first = reinterpret_cast<uintptr_t>(address) / page * page;
+  const uintptr_t end = reinterpret_cast<uintptr_t>(address) + size;
+  if (end < size) return false;
+  for (uintptr_t at = first; at < end; at += page) {
+    unsigned char resident = 0;
+    if (mincore(reinterpret_cast<void*>(at), page, &resident) != 0 && errno == ENOMEM) return false;
+  }
+  return true;
+}
+
 // Preenche um buffer na GPU e confere o conteúdo na CPU.
 Outcome runFill(Vulkan& vk, VkPhysicalDevice gpu, uint32_t family) {
   VkQueue queue = VK_NULL_HANDLE;
@@ -212,6 +231,7 @@ Outcome runFill(Vulkan& vk, VkPhysicalDevice gpu, uint32_t family) {
   void* mapped = nullptr;
   r = vk.MapMemory(vk.device, vk.memory, 0, VK_WHOLE_SIZE, 0, &mapped);
   if (r != VK_SUCCESS || !mapped) return fail("map_memory", r);
+  if (!isMapped(mapped, kBufferSize)) return fail("map_memory_invalid_address", r);
   memset(mapped, 0, kBufferSize);
   VkMappedMemoryRange range{};
   range.sType = VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE;

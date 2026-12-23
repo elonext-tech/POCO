@@ -1,0 +1,14 @@
+commit 056d2c9
+test_any_failure_blocks_the_final_homologation (test_physical.ConclusionsTest.test_any_failure_blocks_the_final_homologation) ... ok
+test_emulator_rehearsal_or_other_brand_never_passes (test_physical.ConclusionsTest.test_emulator_rehearsal_or_other_brand_never_passes) ... ok
+test_healthy_x8_pro_passes_and_overhead_is_left_to_the_verifier (test_physical.ConclusionsTest.test_healthy_x8_pro_passes_and_overhead_is_left_to_the_verifier) ... ok
+test_invalid_short_or_powerless_monitoring_is_not_a_measurement (test_physical.ConclusionsTest.test_invalid_short_or_powerless_monitoring_is_not_a_measurement) ... ok
+test_other_poco_or_other_system_does_not_count_for_the_target (test_physical.ConclusionsTest.test_other_poco_or_other_system_does_not_count_for_the_target) ... ok
+test_statistics (test_physical.ConclusionsTest.test_statistics) ... ok
+test_uid_and_power_are_read_in_old_and_new_formats (test_physical.ConclusionsTest.test_uid_and_power_are_read_in_old_and_new_formats) ... ok
+test_uncertain_identity_is_not_homologated (test_physical.ConclusionsTest.test_uncertain_identity_is_not_homologated) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests
+
+OK

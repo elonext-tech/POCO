@@ -1,0 +1,10 @@
+commit 056d2c9
+test_full_diagnosis_shortcut_is_only_for_the_shell (test_project_policy.ManifestTest.test_full_diagnosis_shortcut_is_only_for_the_shell) ... ok
+test_library_declares_one_normal_permission_and_no_component (test_project_policy.ManifestTest.test_library_declares_one_normal_permission_and_no_component) ... ok
+test_advisories_are_downloaded_on_every_run (test_project_policy.SupplyChainTest.test_advisories_are_downloaded_on_every_run) ... ok
+test_versions_are_pinned (test_project_policy.SupplyChainTest.test_versions_are_pinned) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests
+
+OK

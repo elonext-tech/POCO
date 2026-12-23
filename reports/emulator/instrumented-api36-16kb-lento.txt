@@ -1,0 +1,19 @@
+api 36 abi x86_64 pagina 16384 modelo sdk_gphone16k_x86_64 commit 056d2c9 apk 0c9f5b0ba0157ef48b4d9a19b1587169d8df2c6e20c33da7735ff862ca4b6c20
+PASS nativeLibraryLoadsAndAgreesWithReference
+PASS corruptedCacheIsDiscarded
+PASS concurrentInitializationIsSafe
+  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<CACHE> but was:<FRESH>
+  java.lang.AssertionError: expected:<CACHE> but was:<FRESH>
+FAIL secondStartUsesCacheAndSnapshotRoundTrips
+  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: none
+  java.lang.AssertionError: none
+FAIL basicInitializationIsConsistentAndAsksNothing
+PASS diagnosisRequiresAuthorization
+PASS nativeRejectsDifferentLengths
+  INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: [Check(component=COMPATIBILITY_DATABASE, rule=Catálogo carregado e com a versão registrada no perfil, result=FAIL, evidence=none)] expected:<[]> but was:<[Check(component=COMPATIBILITY_DATABASE, rule=Catálogo carregado e com a versão registrada no perfil, result=FAIL, evidence=none)]>
+  java.lang.AssertionError: [Check(component=COMPATIBILITY_DATABASE, rule=Catálogo carregado e com a versão registrada no perfil, result=FAIL, evidence=none)] expected:<[]> but was:<[Check(component=COMPATIBILITY_DATABASE, rule=Catálogo carregado e com a versão registrada no perfil, result=FAIL, evidence=none)]>
+FAIL fullDiagnosisVerifiesOnlyWhatRan
+PASS gpuDiagnosisReleasesResources
+PASS systemMonitorEmitsAndStops
+Tests run: 10,  Failures: 3
+FD engine={/dev/goldfish_pipe_dprctd=35} controle={/dev/goldfish_pipe_dprctd=35}

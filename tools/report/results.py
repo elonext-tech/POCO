@@ -18,6 +18,9 @@ def tests() -> str:
     rows = [f"| {n} | {PLACE[r['environment']]} | {r['passed']} | {r['failed']} | {r['skipped']} | `{r['command']}` |" for n, r in sorted(suites.items())]
     total = {k: sum(r[k] for r in suites.values()) for k in ("passed", "failed", "skipped")}
     physical = sum(r["environment"] == "physical" for r in suites.values())
+    headers = [f.read_text("utf-8").splitlines()[0] for f in sorted((ROOT / "reports/emulator").glob("instrumented-api*.txt"))]
+    large = [h.split()[1] for h in headers if " pagina 16384 " in h]
+    api37 = any(h.startswith("api 37 ") for h in headers)
     return "\n".join([
         "# Relatório de testes", "", NOTE, "",
         f"Última execução de cada conjunto: {total['passed']} aprovados, {total['failed']} falhas, {total['skipped']} pulados. "
@@ -26,14 +29,16 @@ def tests() -> str:
         "## O que cada camada cobre", "",
         "- **core-unit**: detecção, catálogo, política, fallback, diagnóstico e validação, com perfis simulados.",
         "- **android-unit**: camada Android real sobre Robolectric nas APIs 27 a 36, sem biblioteca nativa.",
+        "- **homologation**: regras do procedimento físico; emulador, outro aparelho ou limite estourado nunca viram aprovação.",
         "- **native-arm**: rotinas nativas em 8 modelos de CPU arm64 e 3 arm32, com controle negativo que precisa falhar por SIGILL; ASan e UBSan; Vulkan e NNAPI simulados com falha em cada etapa e contagem de objetos vivos.",
         "- **instrumented-api\\***: biblioteca nativa, OpenGL ES, Vulkan, cache, concorrência e monitor dentro do Android.",
         "- **sample-api\\***: aplicativo de diagnóstico minificado (R8), três processos novos por versão.", "",
         "## O que não foi testado", "",
         "- Nenhum POCO físico: GPU Adreno ou Mali, NPU, temperatura, HyperOS e MIUI reais.",
         "- Biblioteca nativa dentro do Android em ARM: os emuladores desta máquina são x86_64.",
-        "- Sistema com páginas de 16 KB: só o alinhamento do arquivo foi conferido.",
-        "- Android 17 (API 37): compilado contra ele, não executado.",
+        "- Páginas de 16 KB em ARM real: " + (f"a biblioteca x86_64 carregou e passou em emulador de 16 KB (API {', '.join(large)}); da arm64 só o alinhamento foi conferido." if large
+                                             else "só o alinhamento do arquivo foi conferido."),
+        "- Android 17 (API 37) em aparelho: " + ("executado apenas em emulador x86_64." if api37 else "compilado contra ele, não executado."),
         "- O driver do emulador da API 36 perde um canal por ciclo EGL, mesmo em uma sequência mínima com encerramento completo. O teste compara com esse controle; nas APIs 27 e 30 o controle é zero.",
     ]) + "\n"
 
@@ -68,8 +73,7 @@ def performance() -> str:
             "## Limites conferidos por teste", "",
             "- `initialize` não aciona drivers e lê cada fonte uma única vez.", "- Estado do sistema por eventos, sem consulta periódica.",
             "- Medição limitada em repetições e tempo; resultado de emulador nunca é marcado como POCO.", "",
-            "## Para medir no POCO X8 Pro", "", "```bash", "scripts/instrument.sh <serial> reports/physical/instrumented.txt", "```", "",
-            "```bash", "scripts/repeat_sample.sh <serial> sample/build/outputs/apk/minified/sample-minified.apk reports/physical/x8pro.json 5", "```", ""]
+            "## Para medir no POCO X8 Pro", "", "```bash", "python3 tools/homologation/physical.py", "```", "", "Procedimento em `docs/PHYSICAL_HOMOLOGATION.md`.", ""]
     return "\n".join(out)
 
 

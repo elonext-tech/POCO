@@ -5,32 +5,37 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 adb=("${ANDROID_HOME:-/opt/android-sdk}/platform-tools/adb" -s "$1")
 package=com.elonext.poco.diagnostic
-work=$(mktemp -d)
+evidence=/sdcard/Android/data/$package/files/poco-homologation.json
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 "${adb[@]}" uninstall "$package" > /dev/null 2>&1 || true
 "${adb[@]}" install -r "$2" > /dev/null
-remote="/sdcard/Android/data/$package/files/poco-homologation.json"
 for n in $(seq "${4:-3}"); do
   "${adb[@]}" shell am force-stop "$package"
-  # Sem apagar, um registro antigo no logcat faria o resultado anterior contar como nova repetição.
-  "${adb[@]}" shell rm -f "$remote"
-  "${adb[@]}" logcat -c
+  # Sem o arquivo e o registro do processo anterior, uma execução nunca é contada duas vezes.
+  "${adb[@]}" shell rm -f "$evidence" || {
+    echo "o Android não deixa o adb acessar os arquivos do aplicativo (limite do Android 11). Em emulador, rode 'adb root' antes."; exit 1; }
   "${adb[@]}" shell am start -W -n "$package/com.elonext.poco.sample.Homologation" > /dev/null
-  for _ in $(seq 120); do
-    "${adb[@]}" logcat -d -s AndroidRuntime:E | grep "Process: $package" && exit 1
-    "${adb[@]}" exec-out cat "$remote" > "$work/$n.json" 2> /dev/null || true
-    python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "$work/$n.json" 2> /dev/null && break
+  pid=$("${adb[@]}" shell pidof "$package" | tr -d '\r' || true)
+  [[ -n $pid ]] || { echo "o aplicativo encerrou ao abrir (execução $n)"; exit 1; }
+  result=
+  for _ in $(seq 60); do
+    result=$("${adb[@]}" logcat -d --pid="$pid" -s PocoDiagnostic | tr -d '\r' | sed -n 's/.*\(DONE full=true.*\)/\1/p')
+    [[ -n $result ]] && break
+    [[ $("${adb[@]}" shell pidof "$package" | tr -d "\r") == "$pid" ]] || { echo "o aplicativo caiu na execução $n"; exit 1; }
     sleep 1
   done
-  sleep 1; "${adb[@]}" logcat -d -s PocoDiagnostic | sed -n 's/.*\(DONE.*\)/\1/p' | tail -1
+  [[ -n $result ]] || { echo "sem resultado em 60 s na execução $n"; exit 1; }
+  echo "$result"
+  "${adb[@]}" exec-out cat "$evidence" > "$work/$n.json"
 done
-python3 - "$3" "$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- core engine sample catalog || echo -dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
+python3 - "$3" "$(git log -1 --format=%h -- core engine sample catalog)$(git diff --quiet HEAD -- core engine sample catalog || echo -dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
 import json, statistics as st, sys
 out, origin, *files = sys.argv[1:]
 commit, apk = origin.split()
 runs = [json.load(open(f)) for f in files]
 context = runs[0]["context"]
+assert len({r["snapshot"]["createdAtMs"] for r in runs}) == len(runs), "execução repetida: o mesmo resultado foi lido duas vezes"
 assert all(r["context"]["environment"] == context["environment"] for r in runs)
-assert len({(r["elapsedMs"], r["snapshot"]["createdAtMs"]) for r in runs}) == len(runs), "resultado repetido"
 def spread(values):
     middle = st.median(values)
     return {"runs": values, "median": middle, "min": min(values), "max": max(values),
@@ -45,8 +50,6 @@ result = {
     "measurements": {n: {"medianNs": series(n, "medianNs"), "p95Ns": series(n, "p95Ns")} for n in names},
     "gpu": {k: runs[0]["snapshot"]["hardware"]["gpu"][k]["stage"] for k in ("openGlEs", "vulkan")},
     "validation": [{r2: sum(c["result"] == r2 for c in r["validation"]["components"]) for r2 in ("PASS", "NOT_EVALUATED", "FAIL")} for r in runs],
-    "notEvaluated": sorted({c["component"] for r in runs for c in r["validation"]["components"] if c["result"] == "NOT_EVALUATED"}),
-    "degradations": sorted({f'{d["component"]}: {d["error"]["code"]}' for r in runs for d in r["snapshot"]["degradations"]}),
 }
 json.dump(result, open(out, "w"), ensure_ascii=False, indent=1)
 print(out, result["environment"], "diagnóstico", result["diagnosisMs"]["runs"], "ms")

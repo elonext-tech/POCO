@@ -1,4 +1,4 @@
-OK   jni/arm64-v8a/libpoco_engine.so 43208 B align=16384 needed=['libdl.so', 'libm.so', 'libc.so']
-OK   jni/armeabi-v7a/libpoco_engine.so 27724 B align=4096 needed=['libdl.so', 'libm.so', 'libc.so']
-arm64-v8a: 43208 B (42.2 KiB)
-armeabi-v7a: 27724 B (27.1 KiB)
+OK   jni/arm64-v8a/libpoco_engine.so 43504 B align=16384 needed=['libdl.so', 'libm.so', 'libc.so']
+OK   jni/armeabi-v7a/libpoco_engine.so 27972 B align=4096 needed=['libdl.so', 'libm.so', 'libc.so']
+arm64-v8a: 43504 B (42.5 KiB)
+armeabi-v7a: 27972 B (27.3 KiB)

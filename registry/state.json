@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 11,
- "eventHash": "46a8577b71c9a83f70b7b43c86c05f54048279ca126d9a15378035458b6858f6",
- "updatedAt": "2026-12-23T01:58:42Z",
+ "seq": 32,
+ "eventHash": "9923f343a8a0f570744a0f171bac788b2695671e9b7d17719ff8c0ef791e6897",
+ "updatedAt": "2026-12-23T03:05:27Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -175,14 +175,1936 @@
    "history": []
   }
  },
- "requirements": {},
+ "requirements": {
+  "PE-001.1": {
+   "id": "PE-001.1",
+   "component": "PE-001",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+    "catalog/poco/poco-catalog.json"
+   ],
+   "tests": [
+    "core-unit::DeviceDetectorTest",
+    "core-unit::RealCatalogModelTest",
+    "core-unit::RealCatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-001.2": {
+   "id": "PE-001.2",
+   "component": "PE-001",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt"
+   ],
+   "tests": [
+    "core-unit::DeviceDetectorTest",
+    "core-unit::FactTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-001.3": {
+   "id": "PE-001.3",
+   "component": "PE-001",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::DeviceDetectorTest",
+    "core-unit::FutureDeviceTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-001.4": {
+   "id": "PE-001.4",
+   "component": "PE-001",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/AndroidManifest.xml",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+    "catalog/poco/poco-catalog.json"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest",
+    "policy"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-001.5": {
+   "id": "PE-001.5",
+   "component": "PE-001",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+    "catalog/poco/poco-catalog.json"
+   ],
+   "tests": [
+    "core-unit::DeviceDetectorTest",
+    "core-unit::RealCatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-001.6": {
+   "id": "PE-001.6",
+   "component": "PE-001",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+    "engine/src/main/AndroidManifest.xml"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "policy",
+    "core-unit::ProviderContractTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-002.2": {
+   "id": "PE-002.2",
+   "component": "PE-002",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::AuditRegressionTest",
+    "core-unit::DeviceDetectorTest",
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-002.3": {
+   "id": "PE-002.3",
+   "component": "PE-002",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Fact.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt"
+   ],
+   "tests": [
+    "core-unit::FactTest",
+    "core-unit::CapabilityRegistryTest",
+    "core-unit::GpuAnalyzerTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-003.1": {
+   "id": "PE-003.1",
+   "component": "PE-003",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
+    "catalog/poco/poco-catalog.json"
+   ],
+   "tests": [
+    "core-unit::SocDetectorTest",
+    "core-unit::RealCatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-003.2": {
+   "id": "PE-003.2",
+   "component": "PE-003",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::SocDetectorTest",
+    "core-unit::RealCatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-003.3": {
+   "id": "PE-003.3",
+   "component": "PE-003",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/SocDetector.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::SocDetectorTest",
+    "core-unit::NeuralProfileTest",
+    "core-unit::AdaptiveConfigurationTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-004.1": {
+   "id": "PE-004.1",
+   "component": "PE-004",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/cpp/kernels/dispatch.cpp",
+    "engine/src/main/cpp/cpu/cpu_info.cpp",
+    "engine/src/main/cpp/kernels/dot_scalar.cpp",
+    "engine/src/main/cpp/kernels/dot_neon.cpp",
+    "engine/src/main/cpp/kernels/dot_dotprod.cpp",
+    "engine/src/main/cpp/kernels/dot_i8mm.cpp"
+   ],
+   "tests": [
+    "native-arm"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Execução em QEMU, não em ARM físico."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-004.2": {
+   "id": "PE-004.2",
+   "component": "PE-004",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/cpp/kernels/dispatch.cpp",
+    "engine/src/main/cpp/kernels/dot_scalar.cpp",
+    "engine/src/main/cpp/kernels/dot_neon.cpp",
+    "engine/src/main/cpp/kernels/dot_dotprod.cpp",
+    "engine/src/main/cpp/kernels/dot_i8mm.cpp",
+    "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+   ],
+   "tests": [
+    "native-arm",
+    "core-unit::RuntimeExecutorTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-004.3": {
+   "id": "PE-004.3",
+   "component": "PE-004",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/cpp/cpu/cpu_info.cpp",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
+   ],
+   "tests": [
+    "native-arm",
+    "core-unit::CpuAnalyzerTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-004.4": {
+   "id": "PE-004.4",
+   "component": "PE-004",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/cpp/cpu/cpu_info.cpp",
+    "engine/src/main/cpp/kernels/dispatch.cpp"
+   ],
+   "tests": [
+    "native-arm"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Execução em QEMU, não em ARM físico."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-005.3": {
+   "id": "PE-005.3",
+   "component": "PE-005",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/GraphicsProvider.kt"
+   ],
+   "tests": [
+    "core-unit::GpuAnalyzerTest",
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-006.1": {
+   "id": "PE-006.1",
+   "component": "PE-006",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
+   ],
+   "tests": [
+    "core-unit::NeuralProfileTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-006.2": {
+   "id": "PE-006.2",
+   "component": "PE-006",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/nativelayer/NativeProviders.kt",
+    "engine/src/main/cpp/probe/neural_probe.cpp"
+   ],
+   "tests": [
+    "core-unit::NeuralProfileTest",
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-006.3": {
+   "id": "PE-006.3",
+   "component": "PE-006",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/cpp/probe/neural_probe.cpp",
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Profiles.kt"
+   ],
+   "tests": [
+    "core-unit::NeuralProfileTest",
+    "native-arm"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-007.1": {
+   "id": "PE-007.1",
+   "component": "PE-007",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::MemoryAnalyzerTest",
+    "core-unit::AdaptiveConfigurationTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-007.2": {
+   "id": "PE-007.2",
+   "component": "PE-007",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "core-unit::MemoryAnalyzerTest",
+    "core-unit::AdaptiveConfigurationTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-007.3": {
+   "id": "PE-007.3",
+   "component": "PE-007",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+   ],
+   "tests": [
+    "core-unit::MemoryAnalyzerTest",
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-008.1": {
+   "id": "PE-008.1",
+   "component": "PE-008",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+   ],
+   "tests": [
+    "core-unit::StorageAnalyzerTest",
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-008.2": {
+   "id": "PE-008.2",
+   "component": "PE-008",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/Persistence.kt"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-008.3": {
+   "id": "PE-008.3",
+   "component": "PE-008",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/src/main/AndroidManifest.xml"
+   ],
+   "tests": [
+    "policy"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-009.3": {
+   "id": "PE-009.3",
+   "component": "PE-009",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "gradle/libs.versions.toml",
+    "catalog/poco/poco-catalog.json"
+   ],
+   "tests": [
+    "catalog",
+    "core-unit::AndroidAnalyzerTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "API de lançamento do POCO C31 desconhecida."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-010.2": {
+   "id": "PE-010.2",
+   "component": "PE-010",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+   ],
+   "tests": [
+    "core-unit::HyperOsAdapterTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-010.3": {
+   "id": "PE-010.3",
+   "component": "PE-010",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+   ],
+   "tests": [
+    "core-unit::HyperOsAdapterTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-011.1": {
+   "id": "PE-011.1",
+   "component": "PE-011",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+   ],
+   "tests": [
+    "core-unit::MiuiAdapterTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-011.2": {
+   "id": "PE-011.2",
+   "component": "PE-011",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+   ],
+   "tests": [
+    "core-unit::MiuiAdapterTest",
+    "core-unit::GenericFallbackTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-011.3": {
+   "id": "PE-011.3",
+   "component": "PE-011",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+   ],
+   "tests": [
+    "core-unit::MiuiAdapterTest",
+    "core-unit::HyperOsAdapterTest",
+    "core-unit::GenericFallbackTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-012.1": {
+   "id": "PE-012.1",
+   "component": "PE-012",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/build.gradle.kts",
+    "tools/native/check_elf.py",
+    "core/src/main/kotlin/com/elonext/poco/core/profiling/Analyzers.kt"
+   ],
+   "tests": [
+    "elf",
+    "core-unit::AbiAnalyzerTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-012.3": {
+   "id": "PE-012.3",
+   "component": "PE-012",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "engine/build.gradle.kts",
+    "tools/native/check_elf.py"
+   ],
+   "tests": [
+    "elf"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-013.1": {
+   "id": "PE-013.1",
+   "component": "PE-013",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::AuditRegressionTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-013.2": {
+   "id": "PE-013.2",
+   "component": "PE-013",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::CapabilityRegistryTest",
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-013.3": {
+   "id": "PE-013.3",
+   "component": "PE-013",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/CapabilityMapper.kt"
+   ],
+   "tests": [
+    "core-unit::AuditRegressionTest",
+    "core-unit::CapabilityRegistryTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-013.4": {
+   "id": "PE-013.4",
+   "component": "PE-013",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/SchemaMigrations.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/capabilities/Capability.kt"
+   ],
+   "tests": [
+    "core-unit::SchemaMigrationsTest",
+    "core-unit::CapabilityRegistryTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-014.1": {
+   "id": "PE-014.1",
+   "component": "PE-014",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "catalog/poco/poco-catalog.json",
+    "catalog/poco/coverage.json",
+    "tools/catalog/build_catalog.py"
+   ],
+   "tests": [
+    "catalog",
+    "core-unit::RealCatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-014.2": {
+   "id": "PE-014.2",
+   "component": "PE-014",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "catalog/poco/discrepancies.json",
+    "tools/catalog/build_catalog.py"
+   ],
+   "tests": [
+    "catalog"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-014.3": {
+   "id": "PE-014.3",
+   "component": "PE-014",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "catalog/poco/poco-catalog.json",
+    "tools/catalog/build_catalog.py"
+   ],
+   "tests": [
+    "catalog",
+    "core-unit::RealCatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-014.4": {
+   "id": "PE-014.4",
+   "component": "PE-014",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/Persistence.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::SignedCatalogUpdateTest",
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-015.3": {
+   "id": "PE-015.3",
+   "component": "PE-015",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
+   ],
+   "tests": [
+    "core-unit::BoundedBenchmarkTest",
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-016.1": {
+   "id": "PE-016.1",
+   "component": "PE-016",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::AdaptiveConfigurationTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-016.2": {
+   "id": "PE-016.2",
+   "component": "PE-016",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::AdaptiveConfigurationTest",
+    "core-unit::FutureDeviceTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-016.3": {
+   "id": "PE-016.3",
+   "component": "PE-016",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::AdaptiveConfigurationTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-016.4": {
+   "id": "PE-016.4",
+   "component": "PE-016",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::AdaptiveConfigurationTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-017.1": {
+   "id": "PE-017.1",
+   "component": "PE-017",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt"
+   ],
+   "tests": [
+    "core-unit::ResourcePolicyTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-017.2": {
+   "id": "PE-017.2",
+   "component": "PE-017",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+   ],
+   "tests": [
+    "core-unit::ResourcePolicyTest",
+    "core-unit::RuntimeSelectorTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-017.3": {
+   "id": "PE-017.3",
+   "component": "PE-017",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/policy/ResourcePolicy.kt"
+   ],
+   "tests": [
+    "core-unit::ResourcePolicyTest",
+    "core-unit::SystemStateTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-018.1": {
+   "id": "PE-018.1",
+   "component": "PE-018",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+   ],
+   "tests": [
+    "core-unit::RuntimeSelectorTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-018.2": {
+   "id": "PE-018.2",
+   "component": "PE-018",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+   ],
+   "tests": [
+    "core-unit::RuntimeSelectorTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-018.3": {
+   "id": "PE-018.3",
+   "component": "PE-018",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt"
+   ],
+   "tests": [
+    "core-unit::RuntimeExecutorTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-019.1": {
+   "id": "PE-019.1",
+   "component": "PE-019",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest",
+    "core-unit::SafeFallbackTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-019.2": {
+   "id": "PE-019.2",
+   "component": "PE-019",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest",
+    "core-unit::AuditRegressionTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-019.3": {
+   "id": "PE-019.3",
+   "component": "PE-019",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/fallback/SafeRunner.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/runtime/RuntimeSelector.kt"
+   ],
+   "tests": [
+    "core-unit::AuditRegressionTest",
+    "core-unit::SafeFallbackTest",
+    "core-unit::RuntimeExecutorTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-021.2": {
+   "id": "PE-021.2",
+   "component": "PE-021",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "core-unit::PermissionTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-021.3": {
+   "id": "PE-021.3",
+   "component": "PE-021",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/system/Permissions.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-022.1": {
+   "id": "PE-022.1",
+   "component": "PE-022",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
+   ],
+   "tests": [
+    "core-unit::ProviderContractTest",
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-022.2": {
+   "id": "PE-022.2",
+   "component": "PE-022",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest",
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-022.3": {
+   "id": "PE-022.3",
+   "component": "PE-022",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Providers.kt",
+    "engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt"
+   ],
+   "tests": [
+    "core-unit::ProviderContractTest",
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-023.1": {
+   "id": "PE-023.1",
+   "component": "PE-023",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt"
+   ],
+   "tests": [
+    "core-unit::AuditRegressionTest",
+    "core-unit::DiagnosticEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-023.2": {
+   "id": "PE-023.2",
+   "component": "PE-023",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt"
+   ],
+   "tests": [
+    "core-unit::DiagnosticEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-023.3": {
+   "id": "PE-023.3",
+   "component": "PE-023",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/diagnostics/DiagnosticEngine.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/contracts/Errors.kt"
+   ],
+   "tests": [
+    "core-unit::DiagnosticEngineTest",
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Caminhos de cartão SD (/storage/XXXX-XXXX/) não são mascarados."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-024.1": {
+   "id": "PE-024.1",
+   "component": "PE-024",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/policy/AdaptiveConfiguration.kt"
+   ],
+   "tests": [
+    "core-unit::FutureDeviceTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-024.2": {
+   "id": "PE-024.2",
+   "component": "PE-024",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/device/DeviceDetector.kt",
+    "catalog/poco/poco-catalog.json"
+   ],
+   "tests": [
+    "core-unit::FutureDeviceTest",
+    "core-unit::RealCatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-024.3": {
+   "id": "PE-024.3",
+   "component": "PE-024",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt"
+   ],
+   "tests": [
+    "core-unit::SignedCatalogUpdateTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-024.4": {
+   "id": "PE-024.4",
+   "component": "PE-024",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/catalog/SignedCatalogUpdate.kt",
+    "core/src/main/kotlin/com/elonext/poco/core/catalog/Catalog.kt"
+   ],
+   "tests": [
+    "core-unit::SignedCatalogUpdateTest",
+    "core-unit::CatalogTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-025.2": {
+   "id": "PE-025.2",
+   "component": "PE-025",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/validation/ValidationEngine.kt"
+   ],
+   "tests": [
+    "core-unit::ValidationEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-025.3": {
+   "id": "PE-025.3",
+   "component": "PE-025",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "orchestration/rules.py",
+    "orchestration/gate.py",
+    "core/src/main/kotlin/com/elonext/poco/core/validation/ValidationEngine.kt"
+   ],
+   "tests": [
+    "orchestration",
+    "core-unit::ValidationEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PG-003": {
+   "id": "PG-003",
+   "component": "PG",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "supply-chain"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PG-004": {
+   "id": "PG-004",
+   "component": "PG",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "supply-chain"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PG-005": {
+   "id": "PG-005",
+   "component": "PG",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "tools/security/supply_chain.py"
+   ],
+   "tests": [
+    "supply-chain"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "cpu_features fica fora da base Maven consultada; 8 avisos em ferramentas de desenvolvimento, nenhum no que é distribuído."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PG-006": {
+   "id": "PG-006",
+   "component": "PG",
+   "pillar": "01",
+   "state": "TESTED",
+   "implementation": [
+    "scripts/reproducible.sh"
+   ],
+   "tests": [
+    "reproducible-build"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 31,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-010.1": {
+   "id": "PE-010.1",
+   "component": "PE-010",
+   "pillar": "01",
+   "state": "BLOCKED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/adapters/OemAdapters.kt"
+   ],
+   "tests": [
+    "core-unit::HyperOsAdapterTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Exige aparelho HyperOS físico. Procedimento pronto: tools/homologation/physical.py."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 32,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-015.2": {
+   "id": "PE-015.2",
+   "component": "PE-015",
+   "pillar": "01",
+   "state": "BLOCKED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/benchmark/BoundedBenchmark.kt",
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "core-unit::BoundedBenchmarkTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Exige medição em POCO físico. Procedimento pronto: tools/homologation/physical.py."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 32,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-020.2": {
+   "id": "PE-020.2",
+   "component": "PE-020",
+   "pillar": "01",
+   "state": "BLOCKED",
+   "implementation": [
+    "engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "android-unit::AndroidProvidersTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Exige medição de CPU e bateria em aparelho físico. Procedimento pronto: tools/homologation/physical.py."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 32,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PG-001": {
+   "id": "PG-001",
+   "component": "PG",
+   "pillar": "01",
+   "state": "BLOCKED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Exige tempo medido em POCO físico. Procedimento pronto: tools/homologation/physical.py."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 32,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PG-002": {
+   "id": "PG-002",
+   "component": "PG",
+   "pillar": "01",
+   "state": "BLOCKED",
+   "implementation": [
+    "core/src/main/kotlin/com/elonext/poco/core/PocoEngine.kt",
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "core-unit::PocoEngineTest"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Exige P95 medido em POCO físico. Procedimento pronto: tools/homologation/physical.py."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 32,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PG-009": {
+   "id": "PG-009",
+   "component": "PG",
+   "pillar": "01",
+   "state": "BLOCKED",
+   "implementation": [
+    "sample/src/main/kotlin/com/elonext/poco/sample/DiagnosticActivity.kt",
+    "tools/homologation/physical.py"
+   ],
+   "tests": [
+    "homologation"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Exige o POCO X8 Pro. Procedimento pronto: tools/homologation/physical.py."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 32,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  },
+  "PE-025.1": {
+   "id": "PE-025.1",
+   "component": "PE-025",
+   "pillar": "01",
+   "state": "BLOCKED",
+   "implementation": [
+    "orchestration/rules.py",
+    "orchestration/gate.py"
+   ],
+   "tests": [
+    "orchestration"
+   ],
+   "result": null,
+   "commit": "5574f4d",
+   "evidence": [],
+   "limitations": [
+    "Só se cumpre quando os 6 critérios físicos tiverem evidência."
+   ],
+   "implementedBy": [
+    "mobile-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 32,
+   "updatedAt": "2026-12-23T03:05:27Z"
+  }
+ },
  "tasks": {},
  "suites": {
   "core-unit": {
    "suite": "core-unit",
    "command": "./gradlew :core:test",
    "environment": "host",
-   "passed": 304,
+   "passed": 321,
    "failed": 0,
    "skipped": 0,
    "cases": {
@@ -198,6 +2120,11 @@
     },
     "com.elonext.poco.core.AndroidAnalyzerTest": {
      "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.AuditRegressionTest": {
+     "passed": 17,
      "failed": 0,
      "skipped": 0
     },
@@ -353,30 +2280,30 @@
     }
    },
    "source": "junit",
-   "evidence": null,
-   "commit": "ee280bc",
+   "evidence": "reports/tests/core-unit.txt",
+   "commit": "056d2c9",
    "durationSeconds": null,
-   "at": "2026-12-23T01:25:02Z"
+   "at": "2026-12-23T03:05:26Z"
   },
   "android-unit": {
    "suite": "android-unit",
    "command": "./gradlew :engine:testDebugUnitTest",
    "environment": "host",
-   "passed": 171,
+   "passed": 231,
    "failed": 0,
    "skipped": 0,
    "cases": {
     "com.elonext.poco.engine.AndroidProvidersTest": {
-     "passed": 171,
+     "passed": 231,
      "failed": 0,
      "skipped": 0
     }
    },
    "source": "junit",
-   "evidence": null,
-   "commit": "ee280bc",
+   "evidence": "reports/tests/android-unit.txt",
+   "commit": "056d2c9",
    "durationSeconds": null,
-   "at": "2026-12-23T01:25:02Z"
+   "at": "2026-12-23T03:05:26Z"
   },
   "catalog": {
    "suite": "catalog",
@@ -387,38 +2314,38 @@
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": null,
-   "commit": "ee280bc",
+   "evidence": "reports/tests/catalog.txt",
+   "commit": "056d2c9",
    "durationSeconds": null,
-   "at": "2026-12-23T01:25:02Z"
+   "at": "2026-12-23T03:05:26Z"
   },
   "orchestration": {
    "suite": "orchestration",
    "command": "python3 -m unittest discover -s tests/orchestration",
    "environment": "host",
-   "passed": 40,
+   "passed": 42,
    "failed": 0,
    "skipped": 0,
    "cases": {},
    "source": "manual",
-   "evidence": null,
-   "commit": "ee280bc",
+   "evidence": "reports/tests/orchestration.txt",
+   "commit": "056d2c9",
    "durationSeconds": null,
-   "at": "2026-12-23T01:25:02Z"
+   "at": "2026-12-23T03:05:26Z"
   },
   "native-arm": {
    "suite": "native-arm",
    "command": "bash tools/native/run_native_tests.sh reports/native.json",
    "environment": "qemu",
-   "passed": 22,
+   "passed": 23,
    "failed": 0,
    "skipped": 0,
    "cases": {},
    "source": "manual",
    "evidence": "reports/native.json",
-   "commit": "ee280bc",
+   "commit": "056d2c9",
    "durationSeconds": null,
-   "at": "2026-12-23T01:25:02Z"
+   "at": "2026-12-23T03:05:27Z"
   },
   "supply-chain": {
    "suite": "supply-chain",
@@ -430,9 +2357,9 @@
    "cases": {},
    "source": "manual",
    "evidence": "reports/vulnerabilities.json",
-   "commit": "ee280bc",
+   "commit": "299f3b6",
    "durationSeconds": null,
-   "at": "2026-12-23T01:25:02Z"
+   "at": "2026-12-23T02:55:05Z"
   },
   "reproducible-build": {
    "suite": "reproducible-build",
@@ -444,9 +2371,51 @@
    "cases": {},
    "source": "manual",
    "evidence": "reports/reproducible.txt",
-   "commit": "ee280bc",
+   "commit": "056d2c9",
    "durationSeconds": null,
-   "at": "2026-12-23T01:25:02Z"
+   "at": "2026-12-23T03:05:27Z"
+  },
+  "policy": {
+   "suite": "policy",
+   "command": "python3 -m unittest discover -s tests/policy",
+   "environment": "host",
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/tests/policy.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
+  },
+  "homologation": {
+   "suite": "homologation",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/tests/homologation.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
+  },
+  "elf": {
+   "suite": "elf",
+   "command": "python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar",
+   "environment": "host",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": "reports/elf.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
   }
  },
  "runs": [
@@ -540,6 +2509,253 @@
    "commit": "ee280bc",
    "durationSeconds": null,
    "at": "2026-12-23T01:25:02Z"
+  },
+  {
+   "suite": "core-unit",
+   "command": "./gradlew :core:test",
+   "environment": "host",
+   "passed": 321,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/tests/core-unit.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:04Z"
+  },
+  {
+   "suite": "android-unit",
+   "command": "./gradlew :engine:testDebugUnitTest",
+   "environment": "host",
+   "passed": 231,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/tests/android-unit.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:04Z"
+  },
+  {
+   "suite": "catalog",
+   "command": "python3 -m unittest discover -s tests/catalog",
+   "environment": "host",
+   "passed": 25,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/catalog.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "orchestration",
+   "command": "python3 -m unittest discover -s tests/orchestration",
+   "environment": "host",
+   "passed": 42,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/orchestration.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "policy",
+   "command": "python3 -m unittest discover -s tests/policy",
+   "environment": "host",
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/policy.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "homologation",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 7,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/homologation.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "native-arm",
+   "command": "bash tools/native/run_native_tests.sh reports/native.json",
+   "environment": "qemu",
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/native.json",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "elf",
+   "command": "python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar",
+   "environment": "host",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/elf.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "reproducible-build",
+   "command": "bash scripts/reproducible.sh",
+   "environment": "host",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/reproducible.txt",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "supply-chain",
+   "command": "python3 tools/security/supply_chain.py",
+   "environment": "host",
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/vulnerabilities.json",
+   "commit": "299f3b6",
+   "durationSeconds": null,
+   "at": "2026-12-23T02:55:05Z"
+  },
+  {
+   "suite": "core-unit",
+   "command": "./gradlew :core:test",
+   "environment": "host",
+   "passed": 321,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/tests/core-unit.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:26Z"
+  },
+  {
+   "suite": "android-unit",
+   "command": "./gradlew :engine:testDebugUnitTest",
+   "environment": "host",
+   "passed": 231,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": "reports/tests/android-unit.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:26Z"
+  },
+  {
+   "suite": "catalog",
+   "command": "python3 -m unittest discover -s tests/catalog",
+   "environment": "host",
+   "passed": 25,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/catalog.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:26Z"
+  },
+  {
+   "suite": "orchestration",
+   "command": "python3 -m unittest discover -s tests/orchestration",
+   "environment": "host",
+   "passed": 42,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/orchestration.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:26Z"
+  },
+  {
+   "suite": "policy",
+   "command": "python3 -m unittest discover -s tests/policy",
+   "environment": "host",
+   "passed": 4,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/policy.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
+  },
+  {
+   "suite": "homologation",
+   "command": "python3 -m unittest discover -s tests/homologation",
+   "environment": "host",
+   "passed": 8,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/tests/homologation.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
+  },
+  {
+   "suite": "native-arm",
+   "command": "bash tools/native/run_native_tests.sh reports/native.json",
+   "environment": "qemu",
+   "passed": 23,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/native.json",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
+  },
+  {
+   "suite": "elf",
+   "command": "python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar",
+   "environment": "host",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/elf.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
+  },
+  {
+   "suite": "reproducible-build",
+   "command": "bash scripts/reproducible.sh",
+   "environment": "host",
+   "passed": 2,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": "reports/reproducible.txt",
+   "commit": "056d2c9",
+   "durationSeconds": null,
+   "at": "2026-12-23T03:05:27Z"
   }
  ],
  "issues": {
@@ -558,5 +2774,5 @@
  },
  "audits": [],
  "note": null,
- "checksum": "902c5d321c9d8bc058a0b65454bb33affe6581a424028ef4a16cd3855a17156f"
+ "checksum": "61336f6fb6987dadf30cab29a0e60c1661c0198658c7429c282d20dad11e6d66"
 }

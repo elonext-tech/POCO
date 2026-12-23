@@ -1,0 +1,31 @@
+commit 056d2c9
+test_hostile_bytes (test_catalog.CorruptedCatalog.test_hostile_bytes) ... ok
+test_rejections (test_catalog.CorruptedCatalog.test_rejections) ... ok
+test_valid_document_passes (test_catalog.CorruptedCatalog.test_valid_document_passes) ... ok
+test_a_device_without_facts_gets_nulls (test_catalog.CorruptedSources.test_a_device_without_facts_gets_nulls) ... ok
+test_enrichment (test_catalog.CorruptedSources.test_enrichment) ... ok
+test_play_csv (test_catalog.CorruptedSources.test_play_csv) ... ok
+test_ram_never_exceeds_evidence_text (test_catalog.CorruptedSources.test_ram_never_exceeds_evidence_text) ... ok
+test_utf16_original_format_is_accepted (test_catalog.CorruptedSources.test_utf16_original_format_is_accepted) ... ok
+test_devices_outside_google_play_are_flagged (test_catalog.Coverage.test_devices_outside_google_play_are_flagged) ... ok
+test_duplicate_model_brand_is_recorded (test_catalog.Coverage.test_duplicate_model_brand_is_recorded) ... ok
+test_every_poco_row_is_covered (test_catalog.Coverage.test_every_poco_row_is_covered) ... ok
+test_every_shared_soc_code_is_recorded (test_catalog.Coverage.test_every_shared_soc_code_is_recorded) ... ok
+test_every_sibling_row_is_attached (test_catalog.Coverage.test_every_sibling_row_is_attached) ... ok
+test_first_physical_target (test_catalog.Coverage.test_first_physical_target) ... ok
+test_only_group_brands_are_kept (test_catalog.Coverage.test_only_group_brands_are_kept) ... ok
+test_shared_codenames_become_distinct_devices (test_catalog.Coverage.test_shared_codenames_become_distinct_devices) ... ok
+test_differences_are_printed_and_nothing_is_written (test_catalog.Fetch.test_differences_are_printed_and_nothing_is_written) ... ok
+test_network_failure (test_catalog.Fetch.test_network_failure) ... ok
+test_names (test_catalog.Normalisation.test_names) ... ok
+test_other_manufacturers_sharing_a_codename_are_dropped (test_catalog.Normalisation.test_other_manufacturers_sharing_a_codename_are_dropped) ... ok
+test_regions (test_catalog.Normalisation.test_regions) ... ok
+test_check_detects_a_changed_output (test_catalog.PublishedFiles.test_check_detects_a_changed_output) ... ok
+test_checksum_is_the_hex_of_the_exact_file (test_catalog.PublishedFiles.test_checksum_is_the_hex_of_the_exact_file) ... ok
+test_docs_never_claim_physical_homologation (test_catalog.PublishedFiles.test_docs_never_claim_physical_homologation) ... ok
+test_outputs_are_reproducible (test_catalog.PublishedFiles.test_outputs_are_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests
+
+OK

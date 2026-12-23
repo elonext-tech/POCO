@@ -142,8 +142,8 @@ for raw in sys.stdin:
     rows.append({"name": name, "abi": abi, "status": status, "detail": detail.strip(),
                  "values": dict(re.findall(r"(\w+)=(0x[0-9a-f]+|\d+)\b", detail))
                  if detail.startswith("arch=") else {}})
-json.dump({"passed": all(r["status"] == "PASS" for r in rows), "results": rows},
-          open(sys.argv[1], "w"), indent=2, ensure_ascii=False)' "$OUT"
+json.dump({"commit": sys.argv[2], "passed": all(r["status"] == "PASS" for r in rows), "results": rows},
+          open(sys.argv[1], "w"), indent=2, ensure_ascii=False)' "$OUT" "$(git -C "$ROOT" rev-parse --short HEAD)$(git -C "$ROOT" diff --quiet HEAD -- engine/src/main/cpp tests/native || echo -dirty)"
 fi
 [ $FAILED = 0 ] && echo "RESULTADO: PASS" || echo "RESULTADO: FAIL"
 exit $FAILED

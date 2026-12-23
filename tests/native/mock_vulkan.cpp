@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
+#include <unistd.h>
 #include <vulkan/vulkan_core.h>
 
 namespace {
@@ -56,7 +58,17 @@ void GetBufferMemoryRequirements(VkDevice, VkBuffer, VkMemoryRequirements* r) { 
 VkResult AllocateMemory(VkDevice, const VkMemoryAllocateInfo*, const VkAllocationCallbacks*, VkDeviceMemory* o) { return create("AllocateMemory", o); }
 void FreeMemory(VkDevice, VkDeviceMemory, const VkAllocationCallbacks*) { --gLive; }
 VkResult BindBufferMemory(VkDevice, VkBuffer, VkDeviceMemory, VkDeviceSize) { return rc("BindBufferMemory"); }
-VkResult MapMemory(VkDevice, VkDeviceMemory, VkDeviceSize, VkDeviceSize, VkMemoryMapFlags, void** p) { *p = gMemory; return rc("MapMemory"); }
+VkResult MapMemory(VkDevice, VkDeviceMemory, VkDeviceSize, VkDeviceSize, VkMemoryMapFlags, void** p) {
+  *p = gMemory;
+  // Driver que anuncia sucesso com endereço sem mapeamento, visto no emulador da API 30.
+  if (failing("UnmappedMemory") || failing("HalfMappedMemory")) {
+    const size_t page = static_cast<size_t>(sysconf(_SC_PAGESIZE));
+    auto* region = static_cast<char*>(mmap(nullptr, 2 * page, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0));
+    munmap(region + page, page);
+    *p = region + (failing("UnmappedMemory") ? page : page - 64);
+  }
+  return rc("MapMemory");
+}
 VkResult FlushMappedMemoryRanges(VkDevice, uint32_t, const VkMappedMemoryRange*) { return rc("FlushMappedMemoryRanges"); }
 VkResult InvalidateMappedMemoryRanges(VkDevice, uint32_t, const VkMappedMemoryRange*) { return rc("InvalidateMappedMemoryRanges"); }
 VkResult CreateCommandPool(VkDevice, const VkCommandPoolCreateInfo*, const VkAllocationCallbacks*, VkCommandPool* o) { return create("CreateCommandPool", o); }

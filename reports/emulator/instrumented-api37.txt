@@ -1,0 +1,13 @@
+api 37 abi x86_64 pagina 4096 modelo Android ATD built for x86_64 commit 056d2c9 apk 0c9f5b0ba0157ef48b4d9a19b1587169d8df2c6e20c33da7735ff862ca4b6c20
+PASS nativeLibraryLoadsAndAgreesWithReference
+PASS corruptedCacheIsDiscarded
+PASS concurrentInitializationIsSafe
+PASS secondStartUsesCacheAndSnapshotRoundTrips
+PASS basicInitializationIsConsistentAndAsksNothing
+PASS diagnosisRequiresAuthorization
+PASS nativeRejectsDifferentLengths
+PASS fullDiagnosisVerifiesOnlyWhatRan
+PASS gpuDiagnosisReleasesResources
+PASS systemMonitorEmitsAndStops
+OK (10 tests)
+FD engine={} controle={}

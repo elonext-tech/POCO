@@ -1,132 +1,132 @@
 {
- "commit": "299f3b6",
- "apkSha256": "4b453bec41f41945e275f54735c14f90e1650fe31ce0d5b80f6e831b994a2010",
+ "commit": "056d2c9",
+ "apkSha256": "1b3a968ff5c412958564722ae30aa589fbf350fcc237ea6efce1c6e3f2211530",
  "context": {
   "environment": "EMULATOR",
-  "deviceModel": "Android ATD built for x86_64",
-  "systemBuild": "10147527",
+  "deviceModel": "Android SDK built for x86_64",
+  "systemBuild": "10067904",
   "engineVersion": "0.1.0",
   "conditions": {},
   "isPoco": false
  },
  "environment": "EMULATOR",
  "representsPocoPerformance": false,
- "deviceModel": "Android ATD built for x86_64",
- "systemBuild": "10147527",
+ "deviceModel": "Android SDK built for x86_64",
+ "systemBuild": "10067904",
  "apiLevel": 30,
  "repetitions": 3,
  "diagnosisMs": {
   "runs": [
-   9095.7,
-   8125.4,
-   10756.7
+   7479.5,
+   7882.2,
+   6924.9
   ],
-  "median": 9095.7,
-  "min": 8125.4,
-  "max": 10756.7,
-  "spreadPercent": 28.9
+  "median": 7479.5,
+  "min": 6924.9,
+  "max": 7882.2,
+  "spreadPercent": 12.8
  },
  "measurements": {
   "dot-i8/CPU_BASIC": {
    "medianNs": {
     "runs": [
-     38879,
-     75530,
-     113499
+     33796,
+     34692,
+     34683
     ],
-    "median": 75530,
-    "min": 38879,
-    "max": 113499,
-    "spreadPercent": 98.8
+    "median": 34683,
+    "min": 33796,
+    "max": 34692,
+    "spreadPercent": 2.6
    },
    "p95Ns": {
     "runs": [
-     564853,
-     3613852,
-     3882297
+     57674,
+     53252,
+     82074
     ],
-    "median": 3613852,
-    "min": 564853,
-    "max": 3882297,
-    "spreadPercent": 91.8
+    "median": 57674,
+    "min": 53252,
+    "max": 82074,
+    "spreadPercent": 50.0
    }
   },
   "dot-i8/CPU_OPTIMIZED": {
    "medianNs": {
     "runs": [
-     20418,
-     45594,
-     37750
+     17276,
+     18042,
+     17402
     ],
-    "median": 37750,
-    "min": 20418,
-    "max": 45594,
-    "spreadPercent": 66.7
+    "median": 17402,
+    "min": 17276,
+    "max": 18042,
+    "spreadPercent": 4.4
    },
    "p95Ns": {
     "runs": [
-     39068,
-     102722,
-     95802
+     26735,
+     26055,
+     36283
     ],
-    "median": 95802,
-    "min": 39068,
-    "max": 102722,
-    "spreadPercent": 66.4
+    "median": 26735,
+    "min": 26055,
+    "max": 36283,
+    "spreadPercent": 38.3
    }
   },
   "snapshot em memória": {
    "medianNs": {
     "runs": [
-     3414,
-     7011,
-     3637
+     2781,
+     1462,
+     1460
     ],
-    "median": 3637,
-    "min": 3414,
-    "max": 7011,
-    "spreadPercent": 98.9
+    "median": 1462,
+    "min": 1460,
+    "max": 2781,
+    "spreadPercent": 90.4
    },
    "p95Ns": {
     "runs": [
-     6318,
-     10050,
-     4432
+     3459,
+     1534,
+     1910
     ],
-    "median": 6318,
-    "min": 4432,
-    "max": 10050,
-    "spreadPercent": 88.9
+    "median": 1910,
+    "min": 1534,
+    "max": 3459,
+    "spreadPercent": 100.8
    }
   },
   "referência Kotlin": {
    "medianNs": {
     "runs": [
-     39320,
-     34303,
-     39722
+     17770,
+     17151,
+     17831
     ],
-    "median": 39320,
-    "min": 34303,
-    "max": 39722,
-    "spreadPercent": 13.8
+    "median": 17770,
+    "min": 17151,
+    "max": 17831,
+    "spreadPercent": 3.8
    },
    "p95Ns": {
     "runs": [
-     62877,
-     51088,
-     68435
+     21433,
+     40755,
+     31524
     ],
-    "median": 62877,
-    "min": 51088,
-    "max": 68435,
-    "spreadPercent": 27.6
+    "median": 31524,
+    "min": 21433,
+    "max": 40755,
+    "spreadPercent": 61.3
    }
   }
  },
  "gpu": {
   "openGlEs": "OPERATION_VERIFIED",
-  "vulkan": "OPERATION_VERIFIED"
+  "vulkan": "DRIVER_FAILURE"
  },
  "validation": [
   {
