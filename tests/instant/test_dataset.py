@@ -12,15 +12,19 @@ HERE = Path(__file__).resolve().parent
 DATASET = HERE / "evaluation.json"
 SECOND = HERE / "evaluation-2.json"
 THIRD = HERE / "evaluation-3.json"
+FOURTH = HERE / "evaluation-4.json"
 CONTRACT = HERE.parents[1] / "instant-core" / "COMMANDS.md"
 # Congelado: só muda com justificativa registrada no README.
 SHA256 = "1978fcf724c34d24274a45f649a1127f61696b2ddb3375d4bd66301d5d95d134"
 SECOND_SHA256 = "8b7aff3ad81a5a1ed05bda9ce4625ab5b0f0631e7dc90196a4147e46adcfea2e"
 THIRD_SHA256 = "b507d747a56cdea9fe9e5794e280a21f1191ace9d23f207c039c86cf92f3c576"
+FOURTH_SHA256 = "dc7dad6bd1d63d18eac4e844604b65ec03c9065d147fb4348c399568ad873fdb"
 
 MINIMUMS = {"obrigatorio": 23, "variacao": 230, "transcricao": 60, "negativo": 60, "sensivel": 45, "ambiguo": 20}
 SECOND_MINIMUMS = {"variacao": 200, "transcricao": 60, "negativo": 60, "sensivel": 50, "ambiguo": 25}
 THIRD_MINIMUMS = {"variacao": 220, "transcricao": 70, "negativo": 70, "sensivel": 50, "ambiguo": 25}
+FOURTH_MINIMUMS = {"variacao": 200, "transcricao": 60, "negativo": 60, "sensivel": 45, "ambiguo": 25}
+FOURTH_COUNTS = {"variacao": 232, "transcricao": 68, "negativo": 67, "sensivel": 52, "ambiguo": 30}
 KINDS = {"command", "negated", "incomplete", "ambiguous", "complex", "unknown"}
 APP_IDS = {
     "whatsapp", "whatsapp_business", "free_fire", "free_fire_max", "instagram", "youtube", "facebook", "telegram",
@@ -59,7 +63,7 @@ def contract():
 
 
 class DatasetChecks:
-    """Verificações comuns aos três conjuntos."""
+    """Verificações comuns aos quatro conjuntos."""
 
     @classmethod
     def setUpClass(cls):
@@ -155,6 +159,21 @@ class ThirdDatasetTest(DatasetChecks, unittest.TestCase):
     def test_no_phrase_repeats_the_other_sets(self):
         others = {key(c["text"]) for p in (DATASET, SECOND) for c in json.loads(p.read_text(encoding="utf-8"))["cases"]}
         self.assertEqual([], [c["text"] for c in self.cases if key(c["text"]) in others])
+
+
+class FourthDatasetTest(DatasetChecks, unittest.TestCase):
+    path, sha256, minimums, total = FOURTH, FOURTH_SHA256, FOURTH_MINIMUMS, 390
+
+    def test_exact_counts(self):
+        self.assertEqual(FOURTH_COUNTS, dict(Counter(c["category"] for c in self.cases)))
+
+    def test_no_phrase_repeats_the_other_sets(self):
+        others = {
+            key(c["text"])
+            for p in (DATASET, SECOND, THIRD)
+            for c in json.loads(p.read_text(encoding="utf-8"))["cases"]
+        }
+        self.assertEqual(0, sum(key(c["text"]) in others for c in self.cases))
 
 
 if __name__ == "__main__":

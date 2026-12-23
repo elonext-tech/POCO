@@ -77,4 +77,26 @@ Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da pri
 
 Contestações: nenhuma.
 
-`python3 -m unittest discover -s tests/instant` confere a integridade dos três conjuntos, não a precisão do interpretador.
+## Quarto conjunto
+
+`evaluation-4.json` foi escrito em 23/12/2026 por outro agente de IA, sem ler o código, os dicionários, os relatórios nem as frases dos conjuntos anteriores; um script descartou as repetidas e informou só contagens. Os rótulos vêm de `COMMANDS.md` e das convenções acima, e o próprio autor os releu. Não há gravações nem dados de usuários reais.
+
+| Categoria | Casos | Mínimo |
+|---|---|---|
+| `variacao` | 232 | 200 |
+| `transcricao` | 68 | 60 |
+| `negativo` | 67 | 60 |
+| `sensivel` | 52 | 45 |
+| `ambiguo` | 30 | 25 |
+| Total | 449 | 390 |
+
+- `variacao` imita um uso comum: cerca de 60% de frases diretas, 25% com cortesia ou marcador de fala e 15% com justificativa, com 5 a 11 frases por comando simples. A proporção é uma estimativa, não uma medição de uso real.
+- O descarte de repetidas tira justamente as frases mais comuns; por isso o conjunto tende a ser um pouco mais difícil que o uso diário.
+- Em `util.convert`, `from` e `to` trazem a unidade como foi dita ("km", "metros"); com número por extenso, só `value` é avaliado.
+- Vale a mesma regra: depois da primeira medição o arquivo não muda, e a contestação entra abaixo.
+
+Revisão de rótulos em 23/12/2026, por agente diferente do autor e antes da primeira medição: 449 casos lidos, nenhum alterado.
+
+Contestações: nenhuma.
+
+`python3 -m unittest discover -s tests/instant` confere a integridade dos quatro conjuntos, não a precisão do interpretador.
