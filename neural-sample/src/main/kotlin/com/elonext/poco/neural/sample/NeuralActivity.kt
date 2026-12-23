@@ -133,7 +133,7 @@ class NeuralActivity : Activity() {
                         interrupted = false
                     }
                     val report = check(full)
-                    if (homologation && interrupted) { evidence = null; error("o aplicativo saiu da frente durante a medição") }
+                    if (homologation && (interrupted || !resumed)) { evidence = null; error("o aplicativo saiu da frente durante a medição") }
                     report
                 }
             } catch (e: Exception) {

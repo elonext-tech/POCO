@@ -43,15 +43,17 @@ def identify(model, codename, catalog):
     return {"catalogId": device["id"], "name": device["name"], "family": device["family"], "launchApi": device["launchApi"], "socVendor": vendor}
 
 
-def gains(rounds, slow, fast, valid=lambda row: True):
-    """Razão entre os motores por modelo, sempre dentro da mesma rodada. `complete` é falso se o par faltou em alguma."""
+def gains(rounds, slow, fast, valid, optional=False):
+    """Razão entre os motores por modelo, sempre dentro da mesma rodada. `complete` é falso se o par faltou em alguma e
+    `proven` se alguma não comprovou o motor rápido. Com `optional`, um modelo que nunca usa o motor rápido fica fora."""
     ratios = {}
     for rows in rounds:
         by = {(r["modelId"], r["engine"]): r for r in rows}
         for (model, engine), row in by.items():
-            if engine == fast and (model, slow) in by and valid(row):
-                ratios.setdefault(model, []).append(round(by[model, slow]["medianNs"] / max(1, row["medianNs"]), 3))
-    return {m: {"runs": r, "median": statistics.median(r), "complete": len(r) == len(rounds)} for m, r in sorted(ratios.items())}
+            if engine == fast and (model, slow) in by:
+                ratios.setdefault(model, []).append((round(by[model, slow]["medianNs"] / max(1, row["medianNs"]), 3), valid(row)))
+    return {m: {"runs": [v for v, _ in r], "median": statistics.median(v for v, _ in r), "complete": len(r) == len(rounds), "proven": all(ok for _, ok in r)}
+            for m, r in sorted(ratios.items()) if not optional or any(ok for _, ok in r)}
 
 
 def native_kernel(row):
@@ -81,7 +83,7 @@ def accelerated(runs, failures, variant, engine, backend):
 
 
 def gain_verdict(gain):
-    better = [g["complete"] and min(g["runs"]) >= GAIN for g in gain.values()]
+    better = [g["complete"] and g["proven"] and min(g["runs"]) >= GAIN for g in gain.values()]
     return "FAIL" if not any(better) or not all(g["complete"] for g in gain.values()) else "PASS" if all(better) else "MEASURED"
 
 
@@ -165,7 +167,7 @@ def summarize(runs, failures, device, rehearsal, commit):
                **row["sustained"]} for r in runs for row in r["benchmark"] if row.get("sustained") and row.get("energyMwhPer1000")]
     run = {
         "context": {k: contexts[0].get(k, False) for k in ("environment", "deviceModel", "systemBuild", "engineVersion", "isPoco")}, "rehearsal": rehearsal, "device": device, "commit": commit,
-        "failures": failures, "armGain": gains(cpu, "referencia-basica", "referencia-kotlin", native_kernel), "xnnpackGain": gains(cpu, "litert-builtin", "litert-xnnpack", optimized),
+        "failures": failures, "armGain": gains(cpu, "referencia-basica", "referencia-kotlin", native_kernel, optional=True), "xnnpackGain": gains(cpu, "litert-builtin", "litert-xnnpack", optimized),
         "accelerated": {c: accelerated(runs, failures, *pair) for c, pair in ACCELERATORS.items()}, "energy": energy,
         # Todos os motores que passaram pela carga prolongada precisam ter o consumo, em todas as variantes.
         "energyComplete": bool(loads) and len(energy) == len(loads),
@@ -192,9 +194,11 @@ def main():
     a = p.parse_args()
     if a.families:
         found = [(str(f.relative_to(ROOT)), json.loads(f.read_text("utf-8"))) for f in sorted(REPORTS.glob("*/summary.json"))]
+        dirty = git("status", "--porcelain", "--", *SOURCES)
+
         def current(commit):
             """O código medido é o mesmo de agora; um commit só de documentos não invalida a medição."""
-            return subprocess.run(["git", "diff", "--quiet", commit, "HEAD", "--", *SOURCES], cwd=ROOT, capture_output=True).returncode == 0
+            return not dirty and subprocess.run(["git", "diff", "--quiet", commit, "HEAD", "--", *SOURCES], cwd=ROOT, capture_output=True).returncode == 0
         result = families(found, current)
         REPORTS.mkdir(parents=True, exist_ok=True)
         (REPORTS / "families.json").write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", "utf-8")

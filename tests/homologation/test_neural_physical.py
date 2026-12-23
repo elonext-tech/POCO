@@ -70,6 +70,8 @@ class NeuralPhysicalTest(unittest.TestCase):
         unproven = cpu_rows()
         unproven[3]["placement"]["effective"] = ["CPU_BASIC"]
         self.assertEqual("FAIL", result([execution("cpu", n, unproven) for n in range(3)])["criteria"]["NE-005.5"])
+        partly = cpu_rows() + [{**r, "modelId": "m2"} for r in unproven]
+        self.assertEqual("MEASURED", result([execution("cpu", n, partly) for n in range(3)])["criteria"]["NE-005.5"])
         noise = cpu_rows()
         noise[3]["medianNs"] = 39.9
         self.assertEqual("FAIL", result([execution("cpu", n, noise) for n in range(3)])["criteria"]["NE-005.5"])

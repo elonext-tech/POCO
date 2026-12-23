@@ -11,8 +11,8 @@ rm -f "$3"/neural-diagnostics.json "$3"/neural-benchmark.json "$3"/neural-failur
 # Sem isto o Kotlin seria medido ora interpretado, ora compilado.
 [[ $("${adb[@]}" shell cmd package compile -m speed -f "$package") == *Success* ]] || { echo "o aplicativo não foi compilado antes da medição"; exit 1; }
 "${adb[@]}" shell am force-stop "$package"
-"${adb[@]}" shell input keyevent KEYCODE_WAKEUP
-"${adb[@]}" shell wm dismiss-keyguard   # com senha a tela continua bloqueada e o aplicativo recusa a medição
+"${adb[@]}" shell input keyevent KEYCODE_WAKEUP || true   # o HyperOS pode negar; o aplicativo confere a tela
+"${adb[@]}" shell wm dismiss-keyguard || true   # com senha a tela continua bloqueada e o aplicativo recusa a medição
 "${adb[@]}" shell am start -W -n "$package/com.elonext.poco.neural.sample.Homologation" --ei sustain_seconds "$sustain" --ei round "$round" > /dev/null
 pid=$("${adb[@]}" shell pidof "$package" | tr -d '\r')
 end=$((SECONDS + ${4:-600})) result=
