@@ -1,132 +1,132 @@
 {
- "commit": "056d2c9",
- "apkSha256": "1b3a968ff5c412958564722ae30aa589fbf350fcc237ea6efce1c6e3f2211530",
+ "commit": "dd24f5d",
+ "apkSha256": "f39343078167a9e546bf84e5809fa4703819ba645f5deca37b4f69a37475edee",
  "context": {
   "environment": "EMULATOR",
-  "deviceModel": "Android SDK built for x86_64",
-  "systemBuild": "10067904",
+  "deviceModel": "Android ATD built for x86_64",
+  "systemBuild": "10147527",
   "engineVersion": "0.1.0",
   "conditions": {},
   "isPoco": false
  },
  "environment": "EMULATOR",
  "representsPocoPerformance": false,
- "deviceModel": "Android SDK built for x86_64",
- "systemBuild": "10067904",
+ "deviceModel": "Android ATD built for x86_64",
+ "systemBuild": "10147527",
  "apiLevel": 30,
  "repetitions": 3,
  "diagnosisMs": {
   "runs": [
-   7479.5,
-   7882.2,
-   6924.9
+   5981.8,
+   6105.6,
+   5395.8
   ],
-  "median": 7479.5,
-  "min": 6924.9,
-  "max": 7882.2,
-  "spreadPercent": 12.8
+  "median": 5981.8,
+  "min": 5395.8,
+  "max": 6105.6,
+  "spreadPercent": 11.9
  },
  "measurements": {
   "dot-i8/CPU_BASIC": {
    "medianNs": {
     "runs": [
-     33796,
-     34692,
-     34683
+     18534,
+     17987,
+     18494
     ],
-    "median": 34683,
-    "min": 33796,
-    "max": 34692,
-    "spreadPercent": 2.6
+    "median": 18494,
+    "min": 17987,
+    "max": 18534,
+    "spreadPercent": 3.0
    },
    "p95Ns": {
     "runs": [
-     57674,
-     53252,
-     82074
+     21766,
+     22018,
+     23169
     ],
-    "median": 57674,
-    "min": 53252,
-    "max": 82074,
-    "spreadPercent": 50.0
+    "median": 22018,
+    "min": 21766,
+    "max": 23169,
+    "spreadPercent": 6.4
    }
   },
   "dot-i8/CPU_OPTIMIZED": {
    "medianNs": {
     "runs": [
-     17276,
-     18042,
-     17402
+     16405,
+     16614,
+     17767
     ],
-    "median": 17402,
-    "min": 17276,
-    "max": 18042,
-    "spreadPercent": 4.4
+    "median": 16614,
+    "min": 16405,
+    "max": 17767,
+    "spreadPercent": 8.2
    },
    "p95Ns": {
     "runs": [
-     26735,
-     26055,
-     36283
+     20676,
+     21384,
+     23171
     ],
-    "median": 26735,
-    "min": 26055,
-    "max": 36283,
-    "spreadPercent": 38.3
+    "median": 21384,
+    "min": 20676,
+    "max": 23171,
+    "spreadPercent": 11.7
    }
   },
   "snapshot em memória": {
    "medianNs": {
     "runs": [
-     2781,
-     1462,
-     1460
+     219,
+     220,
+     250
     ],
-    "median": 1462,
-    "min": 1460,
-    "max": 2781,
-    "spreadPercent": 90.4
+    "median": 220,
+    "min": 219,
+    "max": 250,
+    "spreadPercent": 14.1
    },
    "p95Ns": {
     "runs": [
-     3459,
-     1534,
-     1910
+     240,
+     260,
+     273
     ],
-    "median": 1910,
-    "min": 1534,
-    "max": 3459,
-    "spreadPercent": 100.8
+    "median": 260,
+    "min": 240,
+    "max": 273,
+    "spreadPercent": 12.7
    }
   },
   "referência Kotlin": {
    "medianNs": {
     "runs": [
-     17770,
-     17151,
-     17831
+     17924,
+     17932,
+     17995
     ],
-    "median": 17770,
-    "min": 17151,
-    "max": 17831,
-    "spreadPercent": 3.8
+    "median": 17932,
+    "min": 17924,
+    "max": 17995,
+    "spreadPercent": 0.4
    },
    "p95Ns": {
     "runs": [
-     21433,
-     40755,
-     31524
+     20761,
+     21392,
+     21787
     ],
-    "median": 31524,
-    "min": 21433,
-    "max": 40755,
-    "spreadPercent": 61.3
+    "median": 21392,
+    "min": 20761,
+    "max": 21787,
+    "spreadPercent": 4.8
    }
   }
  },
  "gpu": {
   "openGlEs": "OPERATION_VERIFIED",
-  "vulkan": "DRIVER_FAILURE"
+  "vulkan": "OPERATION_VERIFIED"
  },
  "validation": [
   {
@@ -135,8 +135,8 @@
    "FAIL": 0
   },
   {
-   "PASS": 23,
-   "NOT_EVALUATED": 2,
+   "PASS": 22,
+   "NOT_EVALUATED": 3,
    "FAIL": 0
   },
   {
@@ -144,5 +144,20 @@
    "NOT_EVALUATED": 2,
    "FAIL": 0
   }
- ]
+ ],
+ "notEvaluated": [
+  "HYPEROS_ADAPTER",
+  "MIUI_ADAPTER",
+  "STORAGE_PROFILER"
+ ],
+ "degradations": [
+  "storage: TIMEOUT"
+ ],
+ "repeatability": {
+  "compilation": "speed",
+  "limitPercent": 30,
+  "floorNs": 10000,
+  "unstable": [],
+  "ok": true
+ }
 }
