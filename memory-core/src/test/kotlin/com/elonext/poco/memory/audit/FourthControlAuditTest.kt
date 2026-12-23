@@ -66,7 +66,7 @@ internal class FourthControlAuditTest {
     private fun TestScope.engine(lab: Lab, host: MemoryHost) =
         NeuralEngine(NeuralPlatform(host, { hardware }), models, emptyList(), NeuralConfig(controls = BudgetControls(memory = lab.ram.control)))
 
-    private fun work(mb: Int) = com.elonext.poco.core.policy.WorkRequest("neural:m", com.elonext.poco.core.policy.WorkPriority.USER_VISIBLE, mb)
+    private fun work(mb: Int, model: String = "m") = com.elonext.poco.core.policy.WorkRequest("neural:$model", com.elonext.poco.core.policy.WorkPriority.USER_VISIBLE, mb)
     private fun ask(mb: Long) = com.elonext.poco.memory.contracts.MemoryRequest("d", mb * MB, com.elonext.poco.memory.contracts.TaskClass.CONVERSATION, com.elonext.poco.memory.contracts.MemoryKind.TENSOR)
 
     @Test fun `recusa de outro pedido nao apaga a admissao pendente`() = runTest {
@@ -92,7 +92,8 @@ internal class FourthControlAuditTest {
         engine(lab, host).use { neural ->
             lab.ram.register(NeuralMemory(neural, lab.clock))
             val free = lab.ram.limits().freeBytes!! / MB
-            val first = host.admit(work(400)); val second = host.admit(work(400))
+            // Modelos diferentes: o Neural Engine mantém uma sessão só por modelo, e o segundo pedido dele espera por ela.
+            val first = host.admit(work(400)); val second = host.admit(work(400, "n"))
             lab.ram.close()
             assertTrue("$first", first is com.elonext.poco.core.policy.Admission.Granted)
             assertTrue("$free livres, 800 admitidos: $second", second is com.elonext.poco.core.policy.Admission.Refused)
