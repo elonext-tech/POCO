@@ -11,6 +11,7 @@
 - Correção: três achados graves da auditoria. Reserva ativa em nível normal não era relida; limite antigo podia chegar depois do novo; sessão do Neural Engine aberta após a leitura não descontava do disponível.
 - Correção: 14 achados médios da primeira auditoria e 8 da segunda, cada um com teste (`reports/memory/audit/`), entre eles modelo ocioso que nunca era descarregado sozinho.
 - Correção: a conta das admissões do Neural Engine passou por mais quatro conferências. Agora cada pedido tem a sua entrada, por modelo, somada às sessões abertas.
+- Teste dos ciclos nativos: mede cada bloco antes e depois, sem depender da memória deixada por outros testes. Os 10 testes instrumentados passam nas APIs 27, 30 e 36 emuladas, com o mesmo APK.
 - Roteiro de homologação física: `tools/homologation/memory_physical.py`.
 
 ## Pilar 04, Thermal Control: desenvolvimento antecipado (2026-12-23)

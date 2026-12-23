@@ -3935,7 +3935,7 @@
       "memory-core-unit::ControlAuditTest"
      ],
      "result": null,
-     "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+     "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
      "evidence": [
       {
        "path": "reports/memory/tests/android-unit.txt",
@@ -3960,11 +3960,16 @@
        "kind": "audit",
        "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
        "device": null
+      },
+      {
+       "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+       "kind": "audit",
+       "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
+       "device": null
       }
      ],
      "limitations": [
-      "A sugestão de modelos recentes ganha data nova a cada início (achado baixo aberto).",
-      "Recuperação sem confirmação na API 30 (BUG-0017)."
+      "A sugestão de modelos recentes ganha data nova a cada início (achado baixo aberto)."
      ],
      "needsPhysicalDevice": false
     },
@@ -4103,7 +4108,7 @@
       "memory-core-unit::ResourceScenariosTest"
      ],
      "result": null,
-     "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+     "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
      "evidence": [
       {
        "path": "reports/memory/tests/core-unit.txt",
@@ -4114,19 +4119,31 @@
       {
        "path": "reports/memory/instrumented/api27/instrumentacao.txt",
        "kind": "emulator",
-       "sha256": "129c7385cd5a71fd6118e3e931fb3a315a9416eeb893ca303e0eda7a9f6bb039",
+       "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+       "device": null
+      },
+      {
+       "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+       "kind": "emulator",
+       "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
        "device": null
       },
       {
        "path": "reports/memory/instrumented/api36/instrumentacao.txt",
        "kind": "emulator",
-       "sha256": "f66ff057f76c5430b08febf0f402f2afbe241c909c06f423191f9dcb8bbdf006",
+       "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
        "device": null
       },
       {
        "path": "reports/memory/audit/auditoria-8-provas.md",
        "kind": "audit",
        "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+       "device": null
+      },
+      {
+       "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+       "kind": "audit",
+       "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
        "device": null
       }
      ],
@@ -4151,7 +4168,7 @@
       "memory-core-unit::ResourceScenariosTest"
      ],
      "result": null,
-     "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+     "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
      "evidence": [
       {
        "path": "reports/memory/tests/core-unit.txt",
@@ -4162,19 +4179,31 @@
       {
        "path": "reports/memory/instrumented/api27/instrumentacao.txt",
        "kind": "emulator",
-       "sha256": "129c7385cd5a71fd6118e3e931fb3a315a9416eeb893ca303e0eda7a9f6bb039",
+       "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+       "device": null
+      },
+      {
+       "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+       "kind": "emulator",
+       "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
        "device": null
       },
       {
        "path": "reports/memory/instrumented/api36/instrumentacao.txt",
        "kind": "emulator",
-       "sha256": "f66ff057f76c5430b08febf0f402f2afbe241c909c06f423191f9dcb8bbdf006",
+       "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
        "device": null
       },
       {
        "path": "reports/memory/audit/auditoria-8-provas.md",
        "kind": "audit",
        "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+       "device": null
+      },
+      {
+       "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+       "kind": "audit",
+       "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
        "device": null
       }
      ],
@@ -4269,7 +4298,7 @@
       "memory-core-unit::ResourcesAuditTest"
      ],
      "result": null,
-     "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+     "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
      "evidence": [
       {
        "path": "reports/memory/tests/core-unit.txt",
@@ -4286,7 +4315,13 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+       "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+       "device": null
+      },
+      {
+       "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+       "kind": "audit",
+       "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
        "device": null
       }
      ],
@@ -4309,7 +4344,7 @@
       "memory-core-unit::ResourcesAuditTest"
      ],
      "result": null,
-     "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+     "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
      "evidence": [
       {
        "path": "reports/memory/tests/core-unit.txt",
@@ -4326,7 +4361,13 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+       "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+       "device": null
+      },
+      {
+       "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+       "kind": "audit",
+       "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
        "device": null
       }
      ],
@@ -4349,7 +4390,7 @@
       "memory-core-unit::ResourcesAuditTest"
      ],
      "result": null,
-     "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+     "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
      "evidence": [
       {
        "path": "reports/memory/tests/core-unit.txt",
@@ -4366,7 +4407,13 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+       "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+       "device": null
+      },
+      {
+       "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+       "kind": "audit",
+       "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
        "device": null
       }
      ],
@@ -4391,7 +4438,7 @@
       "memory-core-unit::ResourcesAuditTest"
      ],
      "result": null,
-     "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+     "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
      "evidence": [
       {
        "path": "reports/memory/tests/core-unit.txt",
@@ -4408,7 +4455,13 @@
       {
        "path": "reports/memory/audit/resumo.md",
        "kind": "audit",
-       "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+       "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+       "device": null
+      },
+      {
+       "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+       "kind": "audit",
+       "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
        "device": null
       }
      ],
@@ -4423,7 +4476,7 @@
    "id": "SG-001",
    "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
    "mandatory": true,
-   "state": "BLOCKED",
+   "state": "VERIFIED",
    "implementation": [
     "memory-core/build.gradle.kts",
     "memory/build.gradle.kts"
@@ -4438,7 +4491,7 @@
     "memory-instrumented-api36"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -4457,20 +4510,57 @@
      "kind": "unit",
      "sha256": "00a105766a43b405c2cfebd3c7ff2988bc26145fcfbb453e346c72fedaa9dd8a",
      "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api27/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api36/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-8-provas.md",
+     "kind": "audit",
+     "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-9-fechamento.md",
+     "kind": "audit",
+     "sha256": "cf3ea9f45fbe779534d31f5457ea6ab7f9d8e07549d42196710cb250b1fe619f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
+     "device": null
     }
    ],
-   "limitations": [
-    "Suítes no computador e APIs 27 e 36 sem falha nem pulado. A suíte da API 30 foi reprovada (BUG-0017, B-0009)."
-   ],
+   "limitations": [],
    "needsPhysicalDevice": false
   },
   {
    "id": "SG-002",
    "title": "A execução instrumentada passa no Android 8.1, 11 e 16 emulados",
    "mandatory": true,
-   "state": "BLOCKED",
+   "state": "VERIFIED",
    "implementation": [
-    "memory/build.gradle.kts"
+    "memory/build.gradle.kts",
+    "memory/src/androidTest/kotlin/com/elonext/poco/memory/android/MemoryDeviceTest.kt",
+    "memory/src/androidTest/kotlin/com/elonext/poco/memory/android/MemoryHomologationTest.kt",
+    "memory/src/androidTest/kotlin/com/elonext/poco/memory/android/NeuralMemoryDeviceTest.kt"
    ],
    "tests": [
     "memory-instrumented-api27",
@@ -4478,23 +4568,49 @@
     "memory-instrumented-api36"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/instrumented/api27/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "129c7385cd5a71fd6118e3e931fb3a315a9416eeb893ca303e0eda7a9f6bb039",
+     "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
      "device": null
     },
     {
      "path": "reports/memory/instrumented/api36/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "f66ff057f76c5430b08febf0f402f2afbe241c909c06f423191f9dcb8bbdf006",
+     "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/ambiente.md",
+     "kind": "emulator",
+     "sha256": "5c1a170fd87a253846b71e4f88862b4cc06392368e7ee7bbab93eb5f477fc563",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-9-fechamento.md",
+     "kind": "audit",
+     "sha256": "cf3ea9f45fbe779534d31f5457ea6ab7f9d8e07549d42196710cb250b1fe619f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
    "limitations": [
-    "API 27 e 36: 10 de 10 no código final. API 30 emulada: 3 testes falharam. Em 2, não foi possível criar ou abrir arquivo na pasta privada; no terceiro, o estado salvo não voltou, sem motivo no log. O nono teste, interrompido pela queda do sistema do emulador, conta como falha, e o décimo, que não começou, como pulado. Causa não provada."
+    "Emulação por software; não comprova POCO, MIUI nem HyperOS.",
+    "Prazos internos do Android ampliados só no emulador: anr_show_background=1 na API 30 e ro.hw_timeout_multiplier=20 na API 36. A execução da API 36 não prova ausência de ANR.",
+    "O log completo da execução final da API 36 não foi guardado."
    ],
    "needsPhysicalDevice": false
   },
@@ -4550,7 +4666,7 @@
     "memory-core-unit::PillarIntegrationTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/benchmark/host.json",
@@ -4561,13 +4677,19 @@
     {
      "path": "docs/memory/BENCHMARK.md",
      "kind": "document",
-     "sha256": "a82d73ee320c659c32e5629cdfdb6b8c88c0908b2b18117999b9e873bb9cb5e1",
+     "sha256": "1b4f3fff99293bab0bbdc31e7275464016945c32b39ccb3fc65740e8f6c03501",
      "device": null
     },
     {
      "path": "reports/memory/audit/auditoria-8-provas.md",
      "kind": "audit",
      "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],

@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 317, 2026-12-23T23:20:09Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 326, 2026-12-23T23:24:58Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-05-smart-ram` |
-| Commit na geração | `104afd2 Pilar 05: medição dos ciclos por bloco, sem depender da sobra de outros testes` |
-| Última atividade | 2026-12-23T23:20:09Z |
+| Commit na geração | `d85461d Pilar 05: 10 de 10 nas APIs 27, 30 e 36 com o mesmo APK` |
+| Última atividade | 2026-12-23T23:24:58Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Pilar 05: repetir os 10 testes instrumentados no Android 11 emulado (SG-001, SG-002, B-0009, BUG-0017), confirmando antes que o sistema iniciou e que cache e no_backup aceitam escrita, e rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
+Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
 
 ## Em andamento
 
@@ -196,10 +196,10 @@ Pendências por componente:
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 89.1% (98/110 obrigatórios)
-- Homologação: 82.7% (91/110 obrigatórios)
+- Implementação: 90.9% (100/110 obrigatórios)
+- Homologação: 90.9% (100/110 obrigatórios)
 - Tarefas em andamento: nenhuma
-- Bloqueios abertos: B-0007 Homologação física do Smart RAM: 8 critérios e 2 gates aguardam POCO real (tools/homologation/memory_physical.py); BUG-0015 Achados baixos abertos da auditoria do Smart RAM, listados em docs/memory/SECURITY.md; B-0009 Falta uma execução 10 de 10 no Android 11 com o código final; BUG-0017 API 30 emulada: 3 testes falharam (2 sem conseguir gravar na pasta privada; em 1 o estado salvo não voltou) e o sistema do emulador caiu. Causa não provada
+- Bloqueios abertos: B-0007 Homologação física do Smart RAM: 8 critérios e 2 gates aguardam POCO real (tools/homologation/memory_physical.py); BUG-0015 Achados baixos abertos da auditoria do Smart RAM, listados em docs/memory/SECURITY.md
 
 Pendências por componente:
 
@@ -210,9 +210,8 @@ Pendências por componente:
 - SR-11: BLOCKED 4
 - SR-21: BLOCKED 4
 - SR-23: BLOCKED 4
-- SR-24: INVALIDADO 1, 2; BLOCKED 4
-- SR-25: INVALIDADO 1, 2, 3, 4
-- PG: BLOCKED SG-001, SG-002, SG-009, SG-010; INVALIDADO SG-004
+- SR-24: BLOCKED 4
+- PG: BLOCKED SG-009, SG-010
 
 ## Testes (última execução registrada)
 

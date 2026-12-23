@@ -7,9 +7,9 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | memory-android-unit | computador | 100 | 0 | 0 | `d9fc609` | `reports/memory/tests/android-unit.txt` |
 | memory-core-unit | computador | 237 | 0 | 0 | `d9fc609` | `reports/memory/tests/core-unit.txt` |
 | memory-homologation-script | computador | 43 | 0 | 0 | `d9fc609` | `reports/memory/tests/python.txt` |
-| memory-instrumented-api27 | emulador Android | 10 | 0 | 0 | `0243ea1` | `reports/memory/instrumented/api27/instrumentacao.txt` |
-| memory-instrumented-api30 | emulador Android | 5 | 4 | 1 | `0243ea1` | `reports/memory/instrumented/api30/tentativa-reprovada.txt` |
-| memory-instrumented-api36 | emulador Android | 10 | 0 | 0 | `0243ea1` | `reports/memory/instrumented/api36/instrumentacao.txt` |
+| memory-instrumented-api27 | emulador Android | 10 | 0 | 0 | `104afd2` | `reports/memory/instrumented/api27/instrumentacao.txt` |
+| memory-instrumented-api30 | emulador Android | 10 | 0 | 0 | `104afd2` | `reports/memory/instrumented/api30/instrumentacao.txt` |
+| memory-instrumented-api36 | emulador Android | 10 | 0 | 0 | `104afd2` | `reports/memory/instrumented/api36/instrumentacao.txt` |
 | memory-policy | computador | 12 | 0 | 0 | `d9fc609` | `reports/memory/tests/python.txt` |
 | memory-regression-core | computador | 321 | 0 | 0 | `d9fc609` | `reports/memory/tests/regressao.txt` |
 | memory-regression-engine | computador | 231 | 0 | 0 | `d9fc609` | `reports/memory/tests/regressao.txt` |

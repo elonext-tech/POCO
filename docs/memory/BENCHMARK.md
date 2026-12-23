@@ -47,8 +47,8 @@ A reavaliação completa é dominada por chamadas ao sistema num emulador lento.
 
 A emulação por software é tão lenta que estoura prazos internos do Android durante o início:
 
-- API 30: o sistema encerrava o processo de rede por falta de resposta e, por projeto, reiniciava inteiro. Os 3 testes que falharam na primeira tentativa rodaram num sistema que havia reiniciado assim, e não falharam mais num sistema estável. Ajuste: `anr_show_background=1`.
-- API 36: o vigia do sistema reiniciava o Android antes de qualquer teste. Foram quatro tentativas; o registro mostra o vigia em três, e o da primeira não foi guardado. Ajuste: `ro.hw_timeout_multiplier=20`, o multiplicador de prazos do próprio Android, definido antes de o framework iniciar.
+- API 30: o sistema encerrava o processo de rede por falta de resposta e, por projeto, reiniciava inteiro. Ajuste: `anr_show_background=1`. Os 3 testes que falharam na primeira tentativa rodaram depois de um reinício do sistema. O registro dessa tentativa não foi guardado, então a ligação com a causa acima é provável, não provada. Os mesmos testes passaram duas vezes num sistema estável, a primeira sem mudança no código.
+- API 36: o vigia do sistema reiniciava o Android antes de qualquer teste. Os registros guardados mostram três encerramentos. Ajuste: `ro.hw_timeout_multiplier=20`, o multiplicador de prazos do próprio Android, definido antes de o framework iniciar.
 
 Os ajustes valem só para o emulador. Não mudam o aplicativo nem os limites dos testes. As duas tentativas reprovadas da API 30 estão guardadas em `reports/memory/instrumented/api30/`.
 

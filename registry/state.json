@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 317,
- "eventHash": "08c96cc30b0a04e689b7c685f92528d02eb488f0039ad15462ea6d28ad50e4a9",
- "updatedAt": "2026-12-23T23:20:09Z",
+ "seq": 326,
+ "eventHash": "88396e5abf202af260b04ba18a5b89a8b0d9f66803c28d3d35464bfd9f870be2",
+ "updatedAt": "2026-12-23T23:24:58Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -263,6 +263,12 @@
      "at": "2026-12-23T21:38:17Z",
      "type": "docs.declared",
      "actor": "poco-master"
+    },
+    {
+     "seq": 325,
+     "at": "2026-12-23T23:24:44Z",
+     "type": "audit.recorded",
+     "actor": "quality-auditor"
     }
    ]
   },
@@ -17963,7 +17969,7 @@
     "memory-core-unit::ControlAuditTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/android-unit.txt",
@@ -17988,18 +17994,23 @@
      "kind": "audit",
      "sha256": "c5f7368747cf73d87167d17b23636cdb8e07bdf9736f58a110c9d0de5670e644",
      "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
+     "device": null
     }
    ],
    "limitations": [
-    "A sugestão de modelos recentes ganha data nova a cada início (achado baixo aberto).",
-    "Recuperação sem confirmação na API 30 (BUG-0017)."
+    "A sugestão de modelos recentes ganha data nova a cada início (achado baixo aberto)."
    ],
    "implementedBy": [
     "mobile-engineer"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 309,
-   "updatedAt": "2026-12-23T21:37:57Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SR-23.2": {
    "id": "SR-23.2",
@@ -19869,7 +19880,7 @@
    "id": "SG-001",
    "component": "PG",
    "pillar": "05",
-   "state": "BLOCKED",
+   "state": "VERIFIED",
    "implementation": [
     "memory-core/build.gradle.kts",
     "memory/build.gradle.kts"
@@ -19884,7 +19895,7 @@
     "memory-instrumented-api36"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -19903,17 +19914,51 @@
      "kind": "unit",
      "sha256": "00a105766a43b405c2cfebd3c7ff2988bc26145fcfbb453e346c72fedaa9dd8a",
      "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api27/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api36/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-8-provas.md",
+     "kind": "audit",
+     "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-9-fechamento.md",
+     "kind": "audit",
+     "sha256": "cf3ea9f45fbe779534d31f5457ea6ab7f9d8e07549d42196710cb250b1fe619f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
+     "device": null
     }
    ],
-   "limitations": [
-    "Suítes no computador e APIs 27 e 36 sem falha nem pulado. A suíte da API 30 foi reprovada (BUG-0017, B-0009)."
-   ],
+   "limitations": [],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 307,
-   "updatedAt": "2026-12-23T21:37:48Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SG-003": {
    "id": "SG-003",
@@ -20097,7 +20142,7 @@
     "memory-core-unit::ResourceScenariosTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -20108,19 +20153,31 @@
     {
      "path": "reports/memory/instrumented/api27/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "129c7385cd5a71fd6118e3e931fb3a315a9416eeb893ca303e0eda7a9f6bb039",
+     "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
      "device": null
     },
     {
      "path": "reports/memory/instrumented/api36/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "f66ff057f76c5430b08febf0f402f2afbe241c909c06f423191f9dcb8bbdf006",
+     "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
      "device": null
     },
     {
      "path": "reports/memory/audit/auditoria-8-provas.md",
      "kind": "audit",
      "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
@@ -20131,8 +20188,8 @@
     "poco-master"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 286,
-   "updatedAt": "2026-12-23T21:20:04Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SR-24.2": {
    "id": "SR-24.2",
@@ -20150,7 +20207,7 @@
     "memory-core-unit::ResourceScenariosTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -20161,19 +20218,31 @@
     {
      "path": "reports/memory/instrumented/api27/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "129c7385cd5a71fd6118e3e931fb3a315a9416eeb893ca303e0eda7a9f6bb039",
+     "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
      "device": null
     },
     {
      "path": "reports/memory/instrumented/api36/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "f66ff057f76c5430b08febf0f402f2afbe241c909c06f423191f9dcb8bbdf006",
+     "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
      "device": null
     },
     {
      "path": "reports/memory/audit/auditoria-8-provas.md",
      "kind": "audit",
      "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
@@ -20182,8 +20251,8 @@
     "poco-master"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 286,
-   "updatedAt": "2026-12-23T21:20:04Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SR-24.3": {
    "id": "SR-24.3",
@@ -20273,7 +20342,7 @@
     "memory-core-unit::PillarIntegrationTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/benchmark/host.json",
@@ -20284,13 +20353,19 @@
     {
      "path": "docs/memory/BENCHMARK.md",
      "kind": "document",
-     "sha256": "a82d73ee320c659c32e5629cdfdb6b8c88c0908b2b18117999b9e873bb9cb5e1",
+     "sha256": "1b4f3fff99293bab0bbdc31e7275464016945c32b39ccb3fc65740e8f6c03501",
      "device": null
     },
     {
      "path": "reports/memory/audit/auditoria-8-provas.md",
      "kind": "audit",
      "sha256": "48440aef8dce47e61ab1f1771d0f88d45564bbe1facf0e802f3ebfe8e27977b0",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
@@ -20301,16 +20376,19 @@
     "poco-master"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 303,
-   "updatedAt": "2026-12-23T21:36:13Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SG-002": {
    "id": "SG-002",
    "component": "PG",
    "pillar": "05",
-   "state": "BLOCKED",
+   "state": "VERIFIED",
    "implementation": [
-    "memory/build.gradle.kts"
+    "memory/build.gradle.kts",
+    "memory/src/androidTest/kotlin/com/elonext/poco/memory/android/MemoryDeviceTest.kt",
+    "memory/src/androidTest/kotlin/com/elonext/poco/memory/android/MemoryHomologationTest.kt",
+    "memory/src/androidTest/kotlin/com/elonext/poco/memory/android/NeuralMemoryDeviceTest.kt"
    ],
    "tests": [
     "memory-instrumented-api27",
@@ -20318,30 +20396,56 @@
     "memory-instrumented-api36"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/instrumented/api27/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "129c7385cd5a71fd6118e3e931fb3a315a9416eeb893ca303e0eda7a9f6bb039",
+     "sha256": "8f6e35cf07b9b993a92de7caace95c9127273b25dd4ba2d8cb4263eaae01b218",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "b6f02f958055716d4814152935853630d11a931ff17679217059ddb811c4ff89",
      "device": null
     },
     {
      "path": "reports/memory/instrumented/api36/instrumentacao.txt",
      "kind": "emulator",
-     "sha256": "f66ff057f76c5430b08febf0f402f2afbe241c909c06f423191f9dcb8bbdf006",
+     "sha256": "3b2c48c922303add8471d914a2d97c21f71bf942642537b3fbb079b71c2fc42f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/instrumented/ambiente.md",
+     "kind": "emulator",
+     "sha256": "5c1a170fd87a253846b71e4f88862b4cc06392368e7ee7bbab93eb5f477fc563",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-9-fechamento.md",
+     "kind": "audit",
+     "sha256": "cf3ea9f45fbe779534d31f5457ea6ab7f9d8e07549d42196710cb250b1fe619f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
    "limitations": [
-    "API 27 e 36: 10 de 10 no código final. API 30 emulada: 3 testes falharam. Em 2, não foi possível criar ou abrir arquivo na pasta privada; no terceiro, o estado salvo não voltou, sem motivo no log. O nono teste, interrompido pela queda do sistema do emulador, conta como falha, e o décimo, que não começou, como pulado. Causa não provada."
+    "Emulação por software; não comprova POCO, MIUI nem HyperOS.",
+    "Prazos internos do Android ampliados só no emulador: anr_show_background=1 na API 30 e ro.hw_timeout_multiplier=20 na API 36. A execução da API 36 não prova ausência de ANR.",
+    "O log completo da execução final da API 36 não foi guardado."
    ],
    "implementedBy": [
     "poco-master"
    ],
-   "verifiedBy": null,
-   "seq": 307,
-   "updatedAt": "2026-12-23T21:37:48Z"
+   "verifiedBy": "quality-auditor",
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SR-25.1": {
    "id": "SR-25.1",
@@ -20359,7 +20463,7 @@
     "memory-core-unit::ResourcesAuditTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -20376,7 +20480,13 @@
     {
      "path": "reports/memory/audit/resumo.md",
      "kind": "audit",
-     "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+     "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
@@ -20385,8 +20495,8 @@
     "udp-testing"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 311,
-   "updatedAt": "2026-12-23T21:38:05Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SR-25.2": {
    "id": "SR-25.2",
@@ -20404,7 +20514,7 @@
     "memory-core-unit::ResourcesAuditTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -20421,7 +20531,13 @@
     {
      "path": "reports/memory/audit/resumo.md",
      "kind": "audit",
-     "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+     "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
@@ -20430,8 +20546,8 @@
     "udp-testing"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 311,
-   "updatedAt": "2026-12-23T21:38:05Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SR-25.3": {
    "id": "SR-25.3",
@@ -20449,7 +20565,7 @@
     "memory-core-unit::ResourcesAuditTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -20466,7 +20582,13 @@
     {
      "path": "reports/memory/audit/resumo.md",
      "kind": "audit",
-     "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+     "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
@@ -20477,8 +20599,8 @@
     "udp-testing"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 311,
-   "updatedAt": "2026-12-23T21:38:05Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   },
   "SR-25.4": {
    "id": "SR-25.4",
@@ -20496,7 +20618,7 @@
     "memory-core-unit::ResourcesAuditTest"
    ],
    "result": null,
-   "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+   "commit": "104afd267a1bb44fbd055bb644c1ee79504f4ecb",
    "evidence": [
     {
      "path": "reports/memory/tests/core-unit.txt",
@@ -20513,7 +20635,13 @@
     {
      "path": "reports/memory/audit/resumo.md",
      "kind": "audit",
-     "sha256": "294f288b15454af33527c88fa9ef2f8c320a7dcc5a2aef4d7e9d173537b950d4",
+     "sha256": "896e7d8ca88946356bda069438ac4a2df4df1165255287cebcc8a2c859b45f0f",
+     "device": null
+    },
+    {
+     "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+     "kind": "audit",
+     "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
      "device": null
     }
    ],
@@ -20522,8 +20650,8 @@
     "udp-testing"
    ],
    "verifiedBy": "quality-auditor",
-   "seq": 311,
-   "updatedAt": "2026-12-23T21:38:05Z"
+   "seq": 324,
+   "updatedAt": "2026-12-23T23:24:37Z"
   }
  },
  "tasks": {
@@ -25350,10 +25478,10 @@
    "pillar": "05",
    "component": "SG-002",
    "mandatory": true,
-   "status": "OPEN",
+   "status": "RESOLVED",
    "openedAt": "2026-12-23T21:36:02Z",
-   "resolvedAt": null,
-   "resolution": null
+   "resolvedAt": "2026-12-23T23:24:18Z",
+   "resolution": "10 de 10 no Android 11 emulado com o código final (commit 104afd2)."
   },
   "BUG-0017": {
    "id": "BUG-0017",
@@ -25362,10 +25490,10 @@
    "pillar": "05",
    "component": "SG-002",
    "mandatory": true,
-   "status": "OPEN",
+   "status": "RESOLVED",
    "openedAt": "2026-12-23T21:37:45Z",
-   "resolvedAt": null,
-   "resolution": null
+   "resolvedAt": "2026-12-23T23:24:15Z",
+   "resolution": "Não se repetiu: os 3 testes passaram em duas execuções num Android 11 estável, a primeira com o mesmo código da falha. Causa provável: reinício do sistema do emulador. O registro da tentativa original não foi guardado."
   }
  },
  "audits": [
@@ -25538,8 +25666,25 @@
    "sourceSha256": "a2ca0990dad3bd712ee943b3377d50720b42250e003f66aa8eedca584e0c6458",
    "at": "2026-12-23T21:38:09Z",
    "seq": 312
+  },
+  {
+   "pillar": "05",
+   "scope": "pillar",
+   "auditor": "quality-auditor",
+   "verdict": "APPROVED",
+   "findings": "Rodada 11: 10 de 10 nas APIs 27, 30 e 36 emuladas, mesmo APK. SG-001, SG-002 e SG-004 sustentados. Dois achados médios, de texto e de registro, corrigidos conforme o relatório. Critérios físicos não aprovados. Agentes da mesma sessão, não auditoria externa.",
+   "evidence": {
+    "path": "reports/memory/audit/auditoria-11-instrumentados.md",
+    "kind": "audit",
+    "sha256": "b0ed7d2a463717673d32fd0bf173f4e90f4deab9f29f9442e46abf33964c7416",
+    "device": null
+   },
+   "commit": "d85461d",
+   "sourceSha256": "a2ca0990dad3bd712ee943b3377d50720b42250e003f66aa8eedca584e0c6458",
+   "at": "2026-12-23T23:24:44Z",
+   "seq": 325
   }
  ],
- "note": "Pilar 05: repetir os 10 testes instrumentados no Android 11 emulado (SG-001, SG-002, B-0009, BUG-0017), confirmando antes que o sistema iniciou e que cache e no_backup aceitam escrita, e rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "6c673a9c6680d5bf4c5c4f3b8245aaff8cc62901e636c5feafb8fd01d8456572"
+ "note": "Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
+ "checksum": "7a3cdbe65db8e7ad81637e623039640674c9e534858e6aa662c67d18e5b8ed92"
 }

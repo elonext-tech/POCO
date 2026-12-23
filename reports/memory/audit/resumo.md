@@ -91,4 +91,4 @@ Cada um tem teste em `memory-core/src/test/kotlin/com/elonext/poco/memory/audit/
 
 Os achados baixos abertos estão em `docs/memory/SECURITY.md`.
 
-Os relatórios originais citam BUG-0016; ele foi substituído por BUG-0017 só para corrigir o título. Os achados e a correção do parecer sobre as suítes estão em `auditoria-10-api30.md`. Depois disso, a causa foi encontrada e os 10 testes passaram nas três versões, com o mesmo APK; a conferência está em `auditoria-11-instrumentados.md`.
+Os relatórios originais citam BUG-0016; ele foi substituído por BUG-0017 só para corrigir o título. Os achados e a correção do parecer sobre as suítes estão em `auditoria-10-api30.md`. Depois disso, a causa dos reinícios do emulador foi identificada em execuções posteriores, e os 10 testes passaram nas três versões, com o mesmo APK. A conferência está em `auditoria-11-instrumentados.md`.

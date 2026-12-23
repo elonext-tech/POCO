@@ -10,7 +10,7 @@ APK das três versões: `aa6f95721e29a26ec1b725c894b2efe90694f7beaa6e61087c5b37d
 
 ## API 36: tentativas em que nenhum teste rodou
 
-Foram quatro tentativas. O registro da primeira não foi guardado. Nas outras três, o vigia do Android encerrou o `system_server` por ficar mais de 60 s ocupado no início. O Smart RAM não estava em execução.
+Os registros guardados mostram três encerramentos: o vigia do Android derrubou o `system_server` depois de 68, 69 e 76 s de bloqueio no início. Às 23:03 há um quarto bloqueio, sem linha de encerramento. O registro da primeira tentativa não foi guardado. O log completo da execução final aprovada também não: os valores da tabela vêm da saída do roteiro. O Smart RAM não estava em execução.
 
 ```
 12-23 22:47:01.201 I/watchdog(  727): Blocked in handler on main thread (main) for 68s
@@ -23,6 +23,8 @@ Foram quatro tentativas. O registro da primeira não foi guardado. Nas outras tr
 ```
 
 ## API 30: por que o sistema reiniciava
+
+Houve também uma execução das 21:33 às 21:35, sem resultado final. A tentativa das 21:25, em que 3 testes falharam, não tem o registro do sistema guardado.
 
 ```
 12-23 22:05:48.250 I/am_anr  (  549): [0,965,com.android.networkstack.process,680050253,executing service com.android.networkstack.tethering/.TetheringService]

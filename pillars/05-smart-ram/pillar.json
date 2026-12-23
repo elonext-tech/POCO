@@ -63,6 +63,12 @@
    "at": "2026-12-23T21:38:17Z",
    "type": "docs.declared",
    "actor": "poco-master"
+  },
+  {
+   "seq": 325,
+   "at": "2026-12-23T23:24:44Z",
+   "type": "audit.recorded",
+   "actor": "quality-auditor"
   }
  ],
  "approval": null,
