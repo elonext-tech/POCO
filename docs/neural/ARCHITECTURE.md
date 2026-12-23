@@ -65,7 +65,7 @@ sequenceDiagram
 ## Regras
 
 - **Aceleração exige medição.** GPU e NPU só entram na rota depois de `calibrate()`, se a precisão passar na tolerância do modelo e a mediana for menor que a da CPU naquele aparelho.
-- **O backend efetivo é declarado com prova.** `Placement.effective` fica vazio quando o runtime não confirma onde o modelo executou.
+- **O backend efetivo é declarado com prova.** `Placement.effective` fica vazio quando o runtime não confirma onde o modelo executou. No XNNPACK a prova é uma linha do log do LiteRT, que o Android pode descartar. Nesse caso o modelo roda igual, mas o resultado declara "sem prova". Depois de oito aberturas seguidas sem a linha, a instância deixa de procurá-la, para não atrasar aparelhos com o log desativado.
 - **A CPU de referência é sempre a última e nunca é desativada.** Se uma medição a colocar fora da tolerância, o resultado traz o aviso. Um acelerador mais lento que ela não entra na rota.
 - **A vaga acompanha o trabalho.** Cada motor pede a própria vaga ao POCO Engine, e ela só volta quando o trabalho para de fato. Um motor que ignora o cancelamento continua contando no limite: com limite de uma operação, os pedidos seguintes são recusados ou terminam por prazo até ele parar. Se um driver nunca parar, só reiniciar o aplicativo recupera o engine nesse limite.
 - **Reprovar exige medir.** Prazo esgotado, fila, memória ou encerramento durante a calibração não reprovam um motor. Já uma abertura que passa da metade do prazo do pedido conta como falha: se isso se repetir a cada início, a CPU atende e o acelerador fica fora de uso.

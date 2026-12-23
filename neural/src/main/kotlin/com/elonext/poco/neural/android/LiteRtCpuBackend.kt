@@ -69,7 +69,10 @@ public class LiteRtCpuBackend internal constructor(
         }
     }
 
-    internal companion object { const val MAX_SILENT = 2 }
+    internal companion object {
+        /** Alto o bastante para o descarte ocasional de linhas não ser confundido com log desativado. */
+        const val MAX_SILENT = 8
+    }
 }
 
 /** Operadores personalizados e do TensorFlow completo não existem neste runtime. */
