@@ -1,39 +1,36 @@
 package com.elonext.poco.neural.android
 
 import android.os.Process
-import android.util.Log
 import java.io.IOException
-import java.util.UUID
+import java.math.BigDecimal
 
 /**
  * Prova da delegação ao XNNPACK. O LiteRT não oferece API pública para isso, mas escreve no log quantos nós
- * entregou a cada delegado. Lê-se somente o log deste processo (não exige permissão), desta thread e entre
- * dois marcadores próprios. Sem a linha não há prova, e quem chama deve declarar isso.
+ * entregou a cada delegado. Lê-se somente o log deste processo (não exige permissão), desta thread e no
+ * intervalo de [observe]: só o que rodou ali pode ter escrito a linha. Sem ela não há prova.
  */
 internal fun interface DelegateObserver {
-    /** Executa [block] e devolve o resultado com as linhas que a thread atual registrou durante ele. */
-    fun observe(block: () -> Unit): List<String>
+    /** Executa [block] e devolve a delegação que a thread atual registrou durante ele; null quando nada foi lido. */
+    fun observe(block: () -> Unit): XnnpackDelegation?
 }
 
 internal object DelegateLog : DelegateObserver {
-    private const val TAG = "PocoNeural"
     private const val ATTEMPTS = 3
 
-    override fun observe(block: () -> Unit): List<String> {
-        val id = UUID.randomUUID().toString()
-        Log.i(TAG, "begin $id")
+    override fun observe(block: () -> Unit): XnnpackDelegation? {
+        val start = System.currentTimeMillis()
         block()
-        Log.i(TAG, "end $id")
+        val end = System.currentTimeMillis()
+        // A escrita é assíncrona e o Android descarta linhas sob carga; por isso não se depende de marcadores.
         repeat(ATTEMPTS) { attempt ->
-            between(read(), id, Process.myTid())?.let { return it }
-            // A escrita no log é assíncrona; se o sistema a desativou, desiste-se logo.
-            if (attempt < ATTEMPTS - 1) Thread.sleep(20)
+            if (attempt > 0) Thread.sleep(50)
+            XnnpackDelegation.parse(messages(read(), Process.myPid(), Process.myTid(), start..end))?.let { return it }
         }
-        return emptyList()
+        return null
     }
 
     private fun read(): List<String> = try {
-        val process = ProcessBuilder("logcat", "-d", "-v", "threadtime", "--pid=${Process.myPid()}").redirectErrorStream(true).start()
+        val process = ProcessBuilder("logcat", "-d", "-v", "threadtime", "-v", "epoch", "-s", "tflite:*").redirectErrorStream(true).start()
         try { process.inputStream.bufferedReader().use { it.readLines() } } finally { process.destroy() }
     } catch (_: IOException) {
         emptyList()
@@ -41,17 +38,15 @@ internal object DelegateLog : DelegateObserver {
         emptyList()
     }
 
-    /** null enquanto o marcador final não aparece. Formato: data hora pid tid nível etiqueta: mensagem. */
-    internal fun between(lines: List<String>, id: String, tid: Int): List<String>? {
-        val begin = lines.indexOfFirst { it.endsWith("begin $id") }
-        val end = lines.indexOfFirst { it.endsWith("end $id") }
-        if (begin < 0 || end < begin) return null
-        return lines.subList(begin + 1, end).mapNotNull { line ->
-            val fields = line.trim().split(SPACES, limit = 6)
-            fields.getOrNull(5)?.takeIf { fields[3].toIntOrNull() == tid }
-        }
+    /** Formato: segundos.milissegundos pid tid nível etiqueta: mensagem. */
+    internal fun messages(lines: List<String>, pid: Int, tid: Int, interval: LongRange): List<String> = lines.mapNotNull { line ->
+        val fields = line.trim().split(SPACES, limit = 5)
+        if (fields.size < 5 || fields[1].toIntOrNull() != pid || fields[2].toIntOrNull() != tid) return@mapNotNull null
+        val time = fields[0].toBigDecimalOrNull()?.multiply(THOUSAND)?.toLong() ?: return@mapNotNull null
+        fields[4].takeIf { time in interval }
     }
 
+    private val THOUSAND = BigDecimal(1000)
     private val SPACES = Regex("\\s+")
 }
 

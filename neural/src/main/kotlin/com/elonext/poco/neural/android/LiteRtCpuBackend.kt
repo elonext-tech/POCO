@@ -42,11 +42,19 @@ public class LiteRtCpuBackend internal constructor(
         var created: Interpreter? = null
         val create = {
             val settings = Interpreter.Options().setNumThreads(options.threads).setUseXNNPACK(useXnnpack).setCancellable(true)
+            created?.close()
+            created = null
             created = Interpreter(model.bytes.duplicate().order(ByteOrder.nativeOrder()), settings).apply { allocateTensors() }
         }
         try {
-            val log = if (useXnnpack) observer.observe(create) else { create(); emptyList() }
-            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, XnnpackDelegation.parse(log)))
+            var delegation: XnnpackDelegation? = null
+            if (useXnnpack) {
+                // O sistema pode ter descartado a linha: abre-se de novo uma única vez, e a prova é sempre da sessão entregue.
+                delegation = observer.observe(create) ?: observer.observe(create)
+            } else {
+                create()
+            }
+            return LiteRtCpuSession(checkNotNull(created), cpuPlacement(useXnnpack, delegation))
         } catch (e: LinkageError) {
             created?.close()
             throw NeuralException(NeuralErrorCode.BACKEND_FAILED, "Runtime LiteRT não carregou: ${e.message}", e)
@@ -73,7 +81,8 @@ internal fun cpuPlacement(useXnnpack: Boolean, delegation: XnnpackDelegation?): 
     )
     else -> Placement(
         Backend.CPU_OPTIMIZED, setOf(Backend.CPU_OPTIMIZED), PlacementEvidence.RUNTIME_REPORT,
-        detail = "XNNPACK recebeu ${delegation.delegated} de ${delegation.total} nós; os demais usam rotinas do LiteRT na CPU",
+        detail = "XNNPACK recebeu ${delegation.delegated} de ${delegation.total} nós" +
+            if (delegation.delegated < delegation.total) "; os demais usam rotinas do LiteRT na CPU" else "",
     )
 }
 

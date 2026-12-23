@@ -172,16 +172,19 @@ class NeuralAndroidTest {
         assertTrue("sem delegado" in cpuPlacement(false, null).detail)
     }
 
-    @Test fun delegationIsReadFromOwnThreadBetweenMarkers() {
-        fun line(tid: Int, text: String) = "12-23 10:00:00.000  100  $tid I tflite  : $text"
+    @Test fun delegationIsReadOnlyFromOwnProcessThreadAndInterval() {
         val report = "Replacing 8 out of 9 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 1 partitions for subgraph 0 (main)."
-        val lines = listOf(line(5, report), line(5, "begin A"), line(6, report.replace("8 out", "3 out")), line(5, report), line(5, "end A"))
-        assertEquals(XnnpackDelegation(8, 9), XnnpackDelegation.parse(DelegateLog.between(lines, "A", 5)!!))
-        assertNull(XnnpackDelegation.parse(DelegateLog.between(lines, "A", 7)!!))
-        assertNull(DelegateLog.between(lines.dropLast(1), "A", 5))
-        assertNull(XnnpackDelegation.parse(listOf(report.replace("8 out", "0 out"))))
-        assertNull(XnnpackDelegation.parse(listOf(report.replace("TfLiteXNNPackDelegate", "OutroDelegate"))))
-        assertNull(XnnpackDelegation.parse(listOf("Created TensorFlow Lite XNNPACK delegate for CPU.")))
+        fun parse(pid: Int = 100, tid: Int = 5, time: String = "1798021004.319", text: String = report) = XnnpackDelegation.parse(
+            DelegateLog.messages(listOf("--------- beginning of main", "  $time   $pid   $tid I tflite  : $text"), 100, 5, 1798021004319..1798021004320),
+        )
+        assertEquals(XnnpackDelegation(8, 9), parse())
+        assertNull(parse(pid = 101))
+        assertNull(parse(tid = 6))
+        assertNull(parse(time = "1798021004.318"))
+        assertNull(parse(time = "1798021004.321"))
+        assertNull(parse(text = report.replace("8 out", "0 out")))
+        assertNull(parse(text = report.replace("TfLiteXNNPackDelegate", "OutroDelegate")))
+        assertNull(parse(text = "Created TensorFlow Lite XNNPACK delegate for CPU."))
     }
 
     // --- queda do driver ---
@@ -233,6 +236,7 @@ class NeuralAndroidTest {
         assertEquals("basic", unverified.name)
         assertTrue(unverified.reason, "não comprovada" in unverified.reason)
         assertEquals("basic", NativeDotKernel.select(listOf(BasicCpuRuntime), verified(), "neon").name)
+        assertEquals("sem rotina ARM não há por que passar pelo JNI", "basic", NativeDotKernel.select(runtimes, verified(), "basic").name)
         val chosen = NativeDotKernel.select(runtimes, verified(), "dotprod")
         assertEquals("poco-native-dotprod", chosen.name)
         val a = ByteArray(40) { (it * 7 - 90).toByte() }; val b = ByteArray(50) { (it * 11 - 60).toByte() }

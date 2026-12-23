@@ -37,7 +37,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
-import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.concurrent.atomic.AtomicBoolean
@@ -149,16 +148,26 @@ class NeuralDeviceTest {
         verifyCpu(LiteRtCpuBackend())
     }
 
-    @Test fun rawRuntimeLogNamesTheDelegate() {
-        val lines = DelegateLog.observe { Interpreter(models().first().model.bytes.view(), Interpreter.Options().setUseXNNPACK(true)).use { it.allocateTensors() } }
-        lines.forEach { report("log: $it") }
-        assertNotNull(XnnpackDelegation.parse(lines))
+    /** O Android descarta linhas de log sob carga; a prova precisa resistir a isso. */
+    @Test fun delegationProofIsRepeatable() {
+        val case = models().first()
+        val proven = (1..10).count { LiteRtCpuBackend().open(case.model, SessionOptions()).use { s -> s.placement.proven } }
+        report("prova obtida em $proven de 10 aberturas")
+        assertEquals(10, proven)
     }
 
     @Test fun builtinKernelsRunEveryRealModelWithoutDelegate() {
         verifyCpu(LiteRtCpuBackend(useXnnpack = false))
-        val lines = DelegateLog.observe { Interpreter(models().first().model.bytes.view(), Interpreter.Options().setUseXNNPACK(false)).use { it.allocateTensors() } }
-        assertNull("sem XNNPACK não pode haver delegação: $lines", XnnpackDelegation.parse(lines))
+        val model = models().first().model.bytes
+        fun observe(xnnpack: Boolean) = DelegateLog.observe { Interpreter(model.view(), Interpreter.Options().setUseXNNPACK(xnnpack)).use { it.allocateTensors() } }
+        // O controle mostra que o canal funciona; sem ele, a ausência de delegação não significaria nada.
+        repeat(5) {
+            val without = observe(false); val control = observe(true)
+            report("sem XNNPACK: $without; controle com XNNPACK: $control")
+            assertNull(without)
+            if (control != null) return
+        }
+        throw AssertionError("o log não pôde ser observado")
     }
 
     @Test fun cancelledRunThrowsCancellationAndSessionStaysUsable() {
@@ -218,7 +227,8 @@ class NeuralDeviceTest {
         runBlocking { engine.diagnose(userAuthorized = true) }
         val choice = NativeDotKernel.select(context, engine)
         report("rotina ${choice.name}: ${choice.reason}")
-        assertEquals(engine.capabilities.value.verified("runtime.cpu-optimized.dot-i8"), choice.name != "basic")
+        val arm = engine.snapshot.value!!.hardware.cpu.activeKernel != "basic"
+        assertEquals(arm && engine.capabilities.value.verified("runtime.cpu-optimized.dot-i8"), choice.name != "basic")
         val a = ByteArray(300) { (it * 7).toByte() }; val b = ByteArray(300) { (it * 13 - 128).toByte() }
         for (n in listOf(0, 1, 15, 16, 17, 64, 255)) assertEquals("n=$n", BasicDotKernel.dot(a, 3, b, 41, n), choice.kernel.dot(a, 3, b, 41, n))
     }
@@ -236,13 +246,13 @@ class NeuralDeviceTest {
         }
     }
 
-    @Test fun onlyOneRuntimeIsLoaded() {
-        LiteRtCpuBackend().open(models().first().model, SessionOptions()).close()
-        val native = File("/proc/self/maps").readLines().filter { ".so" in it || ".apk" in it }
-            .mapNotNull { it.split(Regex("\\s+"), limit = 6).getOrNull(5) }.filter { it.contains("litert", true) || it.contains("tensorflow", true) || it.contains("xnn", true) }.toSet()
-        report("mapeadas: $native; LiteRt=${NativeLibraries.App.path(LITERT_RUNTIME)}")
-        assertNull(NativeLibraries.App.path("tensorflowlite_jni"))
-        assertNull(NativeLibraries.App.path("tensorflowlite"))
-        assertNotNull(NativeLibraries.App.path(LITERT_RUNTIME))
+    @Test fun packageHasOneRuntimeAndNoDuplicateLibraries() {
+        val abi = Build.SUPPORTED_ABIS.first()
+        val libraries = java.util.zip.ZipFile(context.applicationInfo.sourceDir).use { zip ->
+            zip.entries().asSequence().map { it.name }.filter { it.startsWith("lib/$abi/") }.map { it.substringAfterLast('/') }.sorted().toList()
+        }
+        report("bibliotecas $abi: $libraries")
+        // O acelerador de GPU está aqui só porque o teste o declara; o XNNPACK vive dentro de libLiteRt.so.
+        assertEquals(listOf("libLiteRt.so", "libLiteRtClGlAccelerator.so", "liblitert_jni.so", "libpoco_engine.so"), libraries)
     }
 }
