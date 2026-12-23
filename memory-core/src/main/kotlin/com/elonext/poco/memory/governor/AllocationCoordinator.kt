@@ -42,6 +42,9 @@ public class AllocationCoordinator internal constructor(
     private var bridged = false
     /** Quanto as sessões cresceram desde [grownAtNs]: a leitura anterior a isso ainda mostra essa memória como livre. */
     private var grown = 0L
+    /** Já admitido, com a sessão ainda por abrir: até [pledgeUntilNs], um valor menor do Neural Engine não apaga isto. */
+    private var pledge = 0L
+    private var pledgeUntilNs = 0L
     private var grownAtNs = Long.MIN_VALUE
     @Volatile private var total = 0L
 
@@ -67,11 +70,16 @@ public class AllocationCoordinator internal constructor(
     internal fun hostedHeld(bytes: Long?) {
         synchronized(lock) {
             bridged = bytes != null
-            sessions(bytes?.coerceAtLeast(0) ?: 0)
+            val now = bytes?.coerceAtLeast(0) ?: 0
+            if (bytes == null || now >= pledge || clock.monotonicNs() >= pledgeUntilNs) pledge = 0
+            sessions(maxOf(now, pledge))
             recount()
         }
         pump()
     }
+
+    /** O hospedeiro recusou depois da conferência: nenhuma sessão vai abrir. */
+    internal fun hostRefused(): Unit = synchronized(lock) { pledge = 0 }
 
     private fun sessions(now: Long) {
         if (seen(sampledAtNs())) grown = 0
@@ -227,7 +235,11 @@ public class AllocationCoordinator internal constructor(
             synchronized(lock) {
                 if (!open) return
                 // A sessão continua aberta depois do pedido: segue contada até o Neural Engine informar de novo.
-                if (hosted && bridged) sessions(maxOf(hostedBytes, hostedLeases()))
+                if (hosted && bridged) {
+                    val now = maxOf(hostedBytes, hostedLeases())
+                    if (now > hostedBytes) { pledge = now; pledgeUntilNs = clock.monotonicNs() + PLEDGE_NS }
+                    sessions(now)
+                }
                 open = false
                 held -= this
                 recount()
@@ -252,6 +264,7 @@ public class AllocationCoordinator internal constructor(
 
         const val MAX_LOCAL = 8
         const val SETTLE_NS = 2_000_000_000L
+        const val PLEDGE_NS = 10_000_000_000L
         const val MAX_PASSES = 8
         const val CLOSED = "Smart RAM encerrado"
         private val ORDER = compareBy<Waiter>({ it.request.task }, { it.sequence })

@@ -120,7 +120,7 @@ public class CostAwareCache<K : Any, V : Any>(
         drop(synchronized(lock) { entries.values.filter { it.pins == 0 && (now - it.atNs) / 1_000_000 >= idleMs }.map(::take) })
     }
 
-    /** Outra thread pode ter guardado o mesmo objeto nesse meio-tempo: aí ele continua em uso. */
+    /** Outra thread pode ter guardado o mesmo objeto nesse meio-tempo: aí ele continua em uso. Regravar o mesmo objeto em paralelo pode descartá-lo mais de uma vez; não faça isso com recurso nativo. */
     private fun discard(value: V) {
         if (synchronized(lock) { entries.values.none { it.value === value } }) onDropped(value)
     }

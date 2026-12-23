@@ -88,8 +88,8 @@ def main():
     run = {"commit": commit, "apkSha256": package_sha, "sdk": int(adb.prop("ro.build.version.sdk")), "rehearsal": emulator, "memTotalKb": total,
            "device": identify(adb.prop("ro.product.model"), adb.prop("ro.product.device"), json.loads(CATALOG.read_text("utf-8"))),
            "skin": adb.prop("ro.mi.os.version.name") or adb.prop("ro.miui.ui.version.name"), "exit": 0 if passed else 1,
-           "cost": joined(log, "COST"), "cycles": joined(log, "CYCLE"), "diagnostics": joined(log, "DIAG")}
-    if not passed or not run["cost"] or not run["cycles"] or not run["diagnostics"]:
+           "cost": joined(log, "COST"), "cycles": joined(log, "CYCLE"), "model": joined(log, "MODEL"), "diagnostics": joined(log, "DIAG")}
+    if not passed or not run["cost"] or not run["cycles"] or not run["model"] or not run["diagnostics"]:
         print(output[-2000:])
         return 1
     run["criteria"] = conclusions(run)

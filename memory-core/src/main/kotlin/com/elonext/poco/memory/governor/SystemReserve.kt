@@ -12,7 +12,8 @@ public class SystemReserve(private val profile: RamProfile, private val windowMs
 
     private val lock = Any()
     private val points = ArrayDeque<Point>()
-    private var own = 0L
+    /** Parte da memória da IA que as leituras já mostram como ocupada. */
+    private var visible = 0L
 
     init { require(windowMs > 0) { "Janela inválida" } }
 
@@ -20,9 +21,9 @@ public class SystemReserve(private val profile: RamProfile, private val windowMs
     public fun observe(sample: MemorySample, ownBytes: Long = 0): Unit = synchronized(lock) {
         val seen = sample.availableBytes ?: return
         // Reservar e ocupar não acontecem no mesmo instante: na dúvida, vale o total mais próximo do anterior.
-        val available = points.lastOrNull()?.bytes?.coerceIn(seen + minOf(own, ownBytes), seen + maxOf(own, ownBytes)) ?: (seen + ownBytes)
+        val available = points.lastOrNull()?.bytes?.coerceIn(seen + minOf(visible, ownBytes), seen + maxOf(visible, ownBytes)) ?: (seen + ownBytes)
         if (points.isNotEmpty() && sample.atNs <= points.last().atNs) return
-        own = ownBytes
+        visible = available - seen
         points += Point(sample.atNs, available)
         while (points.size > MAX_POINTS || sample.atNs - points.first().atNs > windowMs * 1_000_000) points.removeFirst()
     }

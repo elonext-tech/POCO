@@ -66,7 +66,7 @@ Modelo em uso não é fechado: a descarga espera a última execução terminar.
 - **Reservar antes de alocar.** O pico previsto é reservado e depois reduzido ao valor estável. Uma alocação posterior à última leitura ainda não aparece no "disponível" e é descontada, para não contar a mesma memória livre duas vezes.
 - **Comando local fora do orçamento.** Até 4 MB por pedido e oito ao mesmo tempo, sem consultar o Android.
 - **Fila com teto.** Ordem por classe e chegada, prazo por pedido e, depois de oito ultrapassagens, a vez do pedido grande.
-- **Nada em repouso.** Em nível normal e sem reserva não há espera agendada; os avisos do Android bastam.
+- **Nada em repouso.** Em nível normal e sem reserva não há espera agendada; os avisos do Android bastam. Enquanto houver memória reservada há uma conferência a cada 30 s, que também descarrega o que venceu: modelo, sessão do Neural Engine, cache, contexto e buffer parados. Quando tudo vence, as conferências param.
 - **Expansão virtual não é RAM.** O swap aparece no diagnóstico e nunca entra em conta.
 - **Mapear não elimina o consumo.** As páginas usadas de um modelo mapeado ocupam RAM; o Android pode devolvê-las sob pressão e lê-las de novo do disco.
 - **Sem biblioteca nativa nova.** Os recursos nativos reais são as sessões do LiteRT, os buffers diretos e a memória compartilhada do Android. `NativeResources` controla a posse em Kotlin; uma camada JNI própria só acrescentaria outro lugar para vazar.

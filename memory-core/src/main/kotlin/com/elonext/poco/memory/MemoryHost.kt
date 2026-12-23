@@ -77,7 +77,7 @@ public class MemoryHost internal constructor(
                 else -> host.admit(request)
             }
         }
-        if (admission is Admission.Refused) controller.hosted()
+        if (admission is Admission.Refused) { controller.allocations.hostRefused(); controller.hosted() }
         return admission
     }
 

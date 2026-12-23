@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## Pilar 05, Smart RAM: desenvolvimento antecipado (2026-12-23)
+
+- `memory-core`: leitura confiável da memória, cinco níveis de pressão, perfis pela RAM física, orçamento, reserva do sistema, coordenador único de reservas, prioridades, emergência em ordem fixa e recuperação gradual.
+- Modelos: cadastro, carga única com cancelamento, descarga por ociosidade, mapeamento conferido por SHA-256, escolha de variante, KV Cache isolado por sessão, buffers, recursos nativos e cache por custo.
+- `memory`: leitura e avisos do Android, motivo de encerramento e estado mínimo gravado de forma atômica.
+- `MemoryHost` e `NeuralMemory`: pilares 01 a 04 com o orçamento de memória, sem mudança no código deles.
+- Contratos de memória para voz e visão. Nenhum motor, captura ou permissão desses pilares.
+- Correção: os cenários independentes mostraram limites antigos no estado depois de uma mudança da política do POCO Engine.
+- Correção: três achados graves da auditoria. Reserva ativa em nível normal não era relida; limite antigo podia chegar depois do novo; sessão do Neural Engine aberta após a leitura não descontava do disponível.
+- Correção: 14 achados médios da primeira auditoria e 8 da segunda, cada um com teste (`reports/memory/audit/`), entre eles modelo ocioso que nunca era descarregado sozinho.
+- Roteiro de homologação física: `tools/homologation/memory_physical.py`.
+
 ## Pilar 04, Thermal Control: desenvolvimento antecipado (2026-12-23)
 
 - `thermal-core`: leitura confiável dos sinais, tendência, sete níveis de risco, máquina de estados com histerese, orçamento por perfil, recuperação gradual, coordenador de recursos, segundo plano, emergência, diagnóstico e medição.
