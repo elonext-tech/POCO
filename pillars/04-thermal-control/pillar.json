@@ -3,18 +3,44 @@
  "id": "04",
  "slug": "04-thermal-control",
  "title": "Thermal Control",
- "spec": null,
- "requirements": null,
- "planning": null,
- "agents": [],
- "skills": [],
- "tests": [],
- "evidence": null,
- "audit": null,
+ "spec": "pillars/04-thermal-control/spec.md",
+ "requirements": "pillars/04-thermal-control/requirements.json",
+ "planning": "pillars/04-thermal-control/planning.md",
+ "agents": [
+  "poco-master",
+  "mobile-engineer",
+  "software-engineer",
+  "udp-testing",
+  "quality-auditor"
+ ],
+ "skills": [
+  "android-engineer",
+  "mobile-performance",
+  "mobile-testing"
+ ],
+ "tests": [
+  "thermal-core-unit",
+  "thermal-android-unit"
+ ],
+ "evidence": "reports/thermal",
+ "audit": "reports/thermal/audit",
  "dependencies": [
   "03"
  ],
- "history": [],
+ "history": [
+  {
+   "seq": 186,
+   "at": "2026-12-23T18:34:45Z",
+   "type": "pillar.anticipated",
+   "actor": "owner"
+  },
+  {
+   "seq": 187,
+   "at": "2026-12-23T18:35:57Z",
+   "type": "criteria.locked",
+   "actor": "cli"
+  }
+ ],
  "approval": null,
- "status": "LOCKED"
+ "status": "ANTICIPATED"
 }

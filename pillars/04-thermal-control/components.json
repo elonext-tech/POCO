@@ -1,0 +1,181 @@
+{
+ "TC-01": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "TC-02": {
+  "responsible": "mobile-engineer",
+  "dependsOn": []
+ },
+ "TC-03": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-02"
+  ]
+ },
+ "TC-04": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-02"
+  ]
+ },
+ "TC-05": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-02"
+  ]
+ },
+ "TC-06": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-03",
+   "TC-04",
+   "TC-05"
+  ]
+ },
+ "TC-07": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-03",
+   "TC-04",
+   "TC-05"
+  ]
+ },
+ "TC-08": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-07"
+  ]
+ },
+ "TC-09": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-04",
+   "TC-07"
+  ]
+ },
+ "TC-10": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-02"
+  ]
+ },
+ "TC-11": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-08",
+   "TC-09"
+  ]
+ },
+ "TC-12": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-10",
+   "TC-11"
+  ]
+ },
+ "TC-13": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-12"
+  ]
+ },
+ "TC-14": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-12"
+  ]
+ },
+ "TC-15": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-12"
+  ]
+ },
+ "TC-16": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-12"
+  ]
+ },
+ "TC-17": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "TC-12",
+   "TC-19"
+  ]
+ },
+ "TC-18": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-12",
+   "TC-19"
+  ]
+ },
+ "TC-19": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-12"
+  ]
+ },
+ "TC-20": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-11"
+  ]
+ },
+ "TC-21": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "TC-11",
+   "TC-19"
+  ]
+ },
+ "TC-22": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "TC-02"
+  ]
+ },
+ "TC-23": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "TC-01"
+  ]
+ },
+ "TC-24": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "TC-01"
+  ]
+ },
+ "TC-25": {
+  "responsible": "udp-testing",
+  "dependsOn": [
+   "TC-01",
+   "TC-02",
+   "TC-03",
+   "TC-04",
+   "TC-05",
+   "TC-06",
+   "TC-07",
+   "TC-08",
+   "TC-09",
+   "TC-10",
+   "TC-11",
+   "TC-12",
+   "TC-13",
+   "TC-14",
+   "TC-15",
+   "TC-16",
+   "TC-17",
+   "TC-18",
+   "TC-19",
+   "TC-20",
+   "TC-21",
+   "TC-22",
+   "TC-23",
+   "TC-24"
+  ]
+ }
+}

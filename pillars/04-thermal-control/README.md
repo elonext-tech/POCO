@@ -1,5 +1,6 @@
 # Pilar 04: Thermal Control
 
-Status: LOCKED. Depende da aprovação do pilar 03.
+Antecipado pelo proprietário em 23/12/2026, só para desenvolvimento. Adapta a carga da IA à condição térmica do aparelho.
 
-A especificação ainda não foi fornecida pelo proprietário. Nenhum conteúdo deve ser criado aqui antes da liberação pelo gate; os campos de `pillar.json` estão reservados.
+- `thermal-core`: decisão, sem Android. `thermal`: leitura das APIs do Android.
+- Especificação: `spec.md`. Critérios: `requirements.json`. Documentos: `docs/thermal/`.

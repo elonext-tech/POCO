@@ -1,0 +1,1616 @@
+{
+ "schemaVersion": 1,
+ "pillar": "04",
+ "requiredDocsCount": 11,
+ "components": [
+  {
+   "id": "TC-01",
+   "title": "Thermal Core",
+   "ownerCriteria": "Núcleo térmico central, com interfaces tipadas e independentes da implementação Android.",
+   "criteria": [
+    {
+     "id": "TC-01.1",
+     "title": "O núcleo compila e roda sem nenhuma classe do Android e só depende de contratos dos pilares anteriores",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-01.2",
+     "title": "Um único controlador recebe sinais, decide o nível e publica um retrato imutável do estado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-01.3",
+     "title": "Toda falha da plataforma vira estado tipado; nenhuma exceção prevista sai do controlador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-01.4",
+     "title": "O controlador inicia, para e fecha sem deixar trabalho nem ouvinte ativo, e pode ser iniciado de novo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-02",
+   "title": "Hardware Capability Detection",
+   "ownerCriteria": "Detectar APIs, sensores e mecanismos térmicos realmente disponíveis, sem deduzir pelo nome do modelo.",
+   "criteria": [
+    {
+     "id": "TC-02.1",
+     "title": "Cada mecanismo tem estado próprio: disponível, ausente, com falha ou ainda não comprovado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-02.2",
+     "title": "A decisão usa versão do Android e resposta real das APIs; nome ou marca do aparelho não entram",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-02.3",
+     "title": "API presente que devolve valor inválido não conta como suporte comprovado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-02.4",
+     "title": "As capacidades detectadas foram conferidas em aparelhos POCO reais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-03",
+   "title": "Thermal Status Monitor",
+   "ownerCriteria": "Monitorar os estados térmicos do Android com ouvintes, removidos quando desnecessários.",
+   "criteria": [
+    {
+     "id": "TC-03.1",
+     "title": "Mudança de estado do Android chega ao controlador por evento, sem consulta periódica do estado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-03.2",
+     "title": "O ouvinte é registrado uma vez e removido ao parar, fechar ou falhar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-03.3",
+     "title": "Recusa ou ausência do serviço térmico não derruba o controlador e fica registrada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-03.4",
+     "title": "Os oito valores do Android são traduzidos, e valor desconhecido vira estado desconhecido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-04",
+   "title": "Thermal Headroom",
+   "ownerCriteria": "Previsão de aproximação da limitação térmica, respeitando intervalos e tratando valores inválidos.",
+   "criteria": [
+    {
+     "id": "TC-04.1",
+     "title": "A margem térmica nunca é consultada mais de uma vez a cada dez segundos, mesmo com pedidos simultâneos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-04.2",
+     "title": "NaN, infinito, negativo e API ausente são tratados como falta de leitura, nunca como margem segura",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-04.3",
+     "title": "Os limiares do fabricante são usados quando o Android os informa; sem eles vale só o limiar oficial 1,0 e os de cautela declarados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-04.4",
+     "title": "A margem térmica acompanhou a aproximação da limitação em aparelho real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-05",
+   "title": "Battery Temperature Monitor",
+   "ownerCriteria": "Monitorar a temperatura da bateria sem confundi-la com CPU, GPU ou NPU.",
+   "criteria": [
+    {
+     "id": "TC-05.1",
+     "title": "A temperatura é lida do aviso do sistema, em graus Celsius, sem permissão e sem receptor permanente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-05.2",
+     "title": "O dado é identificado como da bateria em toda a interface e no diagnóstico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-05.3",
+     "title": "Sozinha, a temperatura da bateria não leva a estado crítico; só o aviso de superaquecimento do Android eleva o risco",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-05.4",
+     "title": "A temperatura informada foi conferida em aparelho real durante carga",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-06",
+   "title": "Adaptive Sensor Sampling",
+   "ownerCriteria": "Amostragem adaptativa, sem polling permanente, laços ocupados nem consultas em repouso.",
+   "criteria": [
+    {
+     "id": "TC-06.1",
+     "title": "Em repouso e com risco normal não há consulta periódica agendada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-06.2",
+     "title": "O intervalo diminui com trabalho pesado, risco ou tendência de alta, respeitando o mínimo oficial",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-06.3",
+     "title": "A espera é suspensa pelo relógio de corrotinas; não existe laço ocupado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-06.4",
+     "title": "A amostragem recomeça quando surge trabalho e para quando ele termina e o aparelho esfria",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-07",
+   "title": "Sensor Reliability",
+   "ownerCriteria": "Validar tempo, registros antigos, contradições e sensores indisponíveis.",
+   "criteria": [
+    {
+     "id": "TC-07.1",
+     "title": "Leitura mais antiga que a última aceita é descartada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-07.2",
+     "title": "Leitura vencida deixa de valer e é informada como antiga",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-07.3",
+     "title": "Sinais contraditórios resultam no risco mais alto entre eles e são registrados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-07.4",
+     "title": "Ausência de qualquer leitura confiável resulta em desconhecido, nunca em normal",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-08",
+   "title": "Thermal Risk Classifier",
+   "ownerCriteria": "Classificar em desconhecido, normal, atenção, moderado, elevado, crítico e emergência.",
+   "criteria": [
+    {
+     "id": "TC-08.1",
+     "title": "Os sete níveis existem e os oito estados do Android são mapeados para eles",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-08.2",
+     "title": "O maior risco entre os sinais confiáveis prevalece",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-08.3",
+     "title": "A classificação é determinística e informa os motivos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-08.4",
+     "title": "Aumentar qualquer sinal de calor nunca reduz o risco calculado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-09",
+   "title": "Thermal Trend Prediction",
+   "ownerCriteria": "Detectar alta antes de condições críticas, com matemática leve e sem modelo de IA.",
+   "criteria": [
+    {
+     "id": "TC-09.1",
+     "title": "Uma alta sustentada é sinalizada antes de a margem atingir 1,0",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-09.2",
+     "title": "Ruído e leitura isolada não geram alerta",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-09.3",
+     "title": "O cálculo usa janela limitada e custo constante, sem modelo de IA",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-09.4",
+     "title": "A previsão antecipou a limitação em carga real no aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-10",
+   "title": "POCO Adaptive Thermal Profiles",
+   "ownerCriteria": "Perfis C, M, X e F baseados em capacidades e medições, sem limites universais de temperatura.",
+   "criteria": [
+    {
+     "id": "TC-10.1",
+     "title": "O perfil vem da capacidade comprovada do aparelho, não da linha comercial",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-10.2",
+     "title": "Informação ausente leva ao perfil mais conservador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-10.3",
+     "title": "Nenhum perfil impõe limite fixo de temperatura em graus",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-10.4",
+     "title": "Os perfis foram calibrados com medições em aparelhos das famílias C, M, X e F",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-11",
+   "title": "Thermal State Machine",
+   "ownerCriteria": "Máquina de estados determinística com histerese.",
+   "criteria": [
+    {
+     "id": "TC-11.1",
+     "title": "A mesma sequência de sinais e tempos produz sempre os mesmos estados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-11.2",
+     "title": "O aumento de risco vale na hora, inclusive saltando níveis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-11.3",
+     "title": "A redução desce um nível por vez e só depois de estabilidade contínua",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-11.4",
+     "title": "Sinal oscilando no limite não alterna o modo de desempenho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-12",
+   "title": "Thermal Budget Governor",
+   "ownerCriteria": "Orçamento computacional por estado, sem nunca ampliar limite existente.",
+   "criteria": [
+    {
+     "id": "TC-12.1",
+     "title": "Cada nível tem orçamento finito de memória, concorrência, trabalho custoso, prazo e aceleradores",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-12.2",
+     "title": "O orçamento nunca aumenta quando o risco aumenta, em todos os perfis",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-12.3",
+     "title": "O resultado nunca supera a política do POCO Engine nem o orçamento do Neural Engine",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-12.4",
+     "title": "O limite efetivo muda de imediato para os próximos pedidos quando o nível muda",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-13",
+   "title": "Adaptive CPU Scheduler",
+   "ownerCriteria": "Controlar trabalho, concorrência e tarefas intensivas; PerformanceHintManager quando aplicável; sem mexer em frequência.",
+   "criteria": [
+    {
+     "id": "TC-13.1",
+     "title": "O número de threads e a concorrência caem conforme o nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-13.2",
+     "title": "Trabalho intensivo recebe pausas entre blocos que crescem com o risco",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-13.3",
+     "title": "As dicas de desempenho são usadas só quando o Android cria a sessão, e a sessão é fechada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-13.4",
+     "title": "A sessão de dicas foi aceita e medida em aparelho real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-14",
+   "title": "Adaptive GPU Governor",
+   "ownerCriteria": "Reduzir a carga gráfica e permitir desativação temporária da GPU.",
+   "criteria": [
+    {
+     "id": "TC-14.1",
+     "title": "A GPU sai das opções a partir do nível definido e volta só depois da recuperação",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-14.2",
+     "title": "Sem GPU comprovada, o pedido segue para a CPU",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-14.3",
+     "title": "A suspensão temporária pode ser pedida, tem prazo e se desfaz sozinha",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-14.4",
+     "title": "Trabalho de GPU já admitido devolve o recurso em erro e em cancelamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-15",
+   "title": "Adaptive NPU Governor",
+   "ownerCriteria": "Gerenciar a NPU quando comprovada, sem supor que seja mais fria, com fallback seguro.",
+   "criteria": [
+    {
+     "id": "TC-15.1",
+     "title": "A NPU só é usada quando o registro de motores a comprovou neste aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-15.2",
+     "title": "Nenhuma regra prefere a NPU por suposta economia ou temperatura",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-15.3",
+     "title": "NPU ausente, recusada ou suspensa cai para a CPU sem falhar o pedido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-15.4",
+     "title": "O governo da NPU foi conferido em aparelho com NPU ativa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-16",
+   "title": "Thermal Inference Optimizer",
+   "ownerCriteria": "Adaptar threads, lote, contexto, concorrência, modelos, prioridade e geração, sem mudar a resposta em silêncio.",
+   "criteria": [
+    {
+     "id": "TC-16.1",
+     "title": "Threads, lote, contexto, geração, memória de modelo e concorrência têm limite por nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-16.2",
+     "title": "Só ajusta o que o motor declara suportar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-16.3",
+     "title": "Redução que pode mudar a resposta é informada a quem pediu, com motivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-16.4",
+     "title": "Nenhum ajuste supera o que foi pedido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-17",
+   "title": "Instant Response Protection",
+   "ownerCriteria": "Preservar os comandos simples do pilar 03, sem carregar modelos grandes.",
+   "criteria": [
+    {
+     "id": "TC-17.1",
+     "title": "Abrir aplicativo, volume e comandos locais são executados em todos os níveis, inclusive emergência",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-17.2",
+     "title": "Um comando rápido é admitido mesmo com trabalho pesado ocupando as demais vagas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-17.3",
+     "title": "O caminho rápido não carrega modelo nem consulta sensor",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-17.4",
+     "title": "A proteção não libera comando que o pilar 03 recusaria",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-18",
+   "title": "Background Work Governor",
+   "ownerCriteria": "Adiar atividade pesada não prioritária com risco e retomar quando possível.",
+   "criteria": [
+    {
+     "id": "TC-18.1",
+     "title": "Trabalho de segundo plano é adiado quando o nível não o permite, com motivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-18.2",
+     "title": "O adiado é retomado aos poucos, em ordem, só quando o nível permite",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-18.3",
+     "title": "A fila de adiados tem limite e recusa o excedente de forma explícita",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-18.4",
+     "title": "Trabalho adiado pode ser cancelado e não é executado depois",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-19",
+   "title": "Global Resource Coordination",
+   "ownerCriteria": "Controlador compartilhado que evita uso simultâneo e garante liberação.",
+   "criteria": [
+    {
+     "id": "TC-19.1",
+     "title": "Modelo, câmera, GPU, NPU e agentes disputam recursos em um único coordenador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-19.2",
+     "title": "Combinações desnecessárias são recusadas ou esperam conforme o nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-19.3",
+     "title": "O recurso é devolvido uma única vez em sucesso, erro e cancelamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-19.4",
+     "title": "Pedidos concorrentes não ultrapassam os limites nem causam impasse",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-20",
+   "title": "Intelligent Cooldown",
+   "ownerCriteria": "Recuperação gradual, sem devolver toda a carga de uma vez.",
+   "criteria": [
+    {
+     "id": "TC-20.1",
+     "title": "Depois de um nível alto, o orçamento volta em etapas, cada uma com tempo mínimo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-20.2",
+     "title": "Nova alta durante a recuperação interrompe o avanço na hora",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-20.3",
+     "title": "Recaídas seguidas alongam a recuperação até um teto",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-20.4",
+     "title": "A recuperação evitou nova limitação em carga sustentada real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-21",
+   "title": "Emergency Thermal Protection",
+   "ownerCriteria": "Interromper tarefas pesadas da IA em condição crítica, preservando as proteções do aparelho.",
+   "criteria": [
+    {
+     "id": "TC-21.1",
+     "title": "Em crítico ou emergência, as tarefas pesadas registradas recebem cancelamento uma vez",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-21.2",
+     "title": "Nova tarefa pesada é recusada enquanto durar a condição",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-21.3",
+     "title": "Tarefa que não obedece continua contabilizada até parar de fato",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-21.4",
+     "title": "Não há root, comando de sistema nem alteração das proteções do fabricante",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-22",
+   "title": "Android Compatibility Layer",
+   "ownerCriteria": "Compatibilidade com as APIs do projeto, versões antigas e particularidades de MIUI e HyperOS.",
+   "criteria": [
+    {
+     "id": "TC-22.1",
+     "title": "Do Android 8.1 ao 16, cada API é chamada só na versão em que existe",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-22.2",
+     "title": "Exceção de serviço do fabricante vira limitação registrada, não falha",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-22.3",
+     "title": "Sem informação térmica confiável vale o perfil conservador",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-22.4",
+     "title": "O comportamento foi conferido em MIUI e em HyperOS",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-23",
+   "title": "Thermal Diagnostics",
+   "ownerCriteria": "Diagnóstico local com estado, motivo, backend, orçamento, adiados, recuperação e limitações.",
+   "criteria": [
+    {
+     "id": "TC-23.1",
+     "title": "O registro traz estado, motivo da redução, motor escolhido, orçamento, adiados, tempo de recuperação e limitações",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-23.2",
+     "title": "O histórico tem tamanho limitado e pode ser apagado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-23.3",
+     "title": "É exportável em JSON e não contém dado pessoal, texto de pedido nem identificador do aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-23.4",
+     "title": "Cada mudança de nível fica registrada com causa e horário",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "TC-24",
+   "title": "Thermal Benchmark Suite",
+   "ownerCriteria": "Medir latência, memória, carga, estados, energia, concorrência, recuperação e desempenho sustentado.",
+   "criteria": [
+    {
+     "id": "TC-24.1",
+     "title": "A ferramenta mede latência, memória, concorrência, recuperação e desempenho sustentado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-24.2",
+     "title": "O custo do próprio monitor é medido e publicado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-24.3",
+     "title": "Medição de computador ou emulador é rotulada como tal e nunca como temperatura ou energia de aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-24.4",
+     "title": "Energia e desempenho sustentado foram medidos em aparelho real com o roteiro físico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "TC-25",
+   "title": "Independent Thermal Validation",
+   "ownerCriteria": "Revisão independente dos 24 componentes, com falhas, concorrência, cancelamento, sensores inválidos e recuperação.",
+   "criteria": [
+    {
+     "id": "TC-25.1",
+     "title": "Quem revisou não implementou, e cada componente tem veredito próprio",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-25.2",
+     "title": "Os vinte cenários obrigatórios têm teste escrito fora da implementação",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-25.3",
+     "title": "Mudança abrupta, evento fora de ordem e concorrência foram exercitados de forma repetida e determinística",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "TC-25.4",
+     "title": "Os achados graves e médios da revisão foram corrigidos e conferidos de novo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "TG-001",
+   "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "TG-002",
+   "title": "A execução instrumentada passa no Android 8.1, 11 e 16 emulados",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "TG-003",
+   "title": "Nenhuma permissão nova, dependência paga ou vulnerabilidade conhecida",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "TG-004",
+   "title": "O custo do monitor térmico está medido e documentado",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "TG-005",
+   "title": "Nenhum pilar anterior regrediu",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "TG-006",
+   "title": "Auditoria de segurança do Thermal Control sem achado grave aberto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "TG-007",
+   "title": "Revisão independente do pilar aprovada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "audit"
+  },
+  {
+   "id": "TG-008",
+   "title": "Os documentos obrigatórios estão completos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "documents"
+  },
+  {
+   "id": "TG-009",
+   "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "TG-010",
+   "title": "Pilares 01, 02 e 03 aprovados, com homologação física concluída",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  }
+ ]
+}

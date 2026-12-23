@@ -10,7 +10,8 @@ STATES = ("NOT_STARTED", "IN_PROGRESS", "IMPLEMENTED", "TESTED", "VERIFIED", "BL
 IMPLEMENTED = ("IMPLEMENTED", "TESTED", "VERIFIED")
 SOURCES = {"01": ("core/src/main", "engine/src/main", "catalog/poco"),
            "02": ("neural-core/src/main", "neural/src/main", "models"),
-           "03": ("instant-core/src/main", "instant/src/main")}
+           "03": ("instant-core/src/main", "instant/src/main"),
+           "04": ("thermal-core/src/main", "thermal/src/main")}
 WORKABLE = ("IN_PROGRESS", "ANTICIPATED")
 DYNAMIC = ("state", "implementation", "tests", "result", "commit", "evidence", "limitations")
 KINDS = ("physical", "unit", "instrumented", "emulator", "static", "document", "audit")

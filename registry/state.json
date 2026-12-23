@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 185,
- "eventHash": "ea02c4b9f560ffee8f2dc71fc7b1892a1ee781089df216fd64b87fb3e82ecaf6",
- "updatedAt": "2026-12-23T18:26:12Z",
+ "seq": 187,
+ "eventHash": "0ff67a133a75979ec23b68a54065c7a5e27546b64aa2ad250c036ec2678defed",
+ "updatedAt": "2026-12-23T18:35:57Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -160,11 +160,24 @@
    ]
   },
   "04": {
-   "status": "LOCKED",
+   "status": "ANTICIPATED",
    "approval": null,
-   "criteriaSha256": null,
+   "criteriaSha256": "96851571d814360e59a9345f58f622af07a1b8abec3ee3a83fd0519747ca04a7",
    "requiredDocs": [],
-   "history": []
+   "history": [
+    {
+     "seq": 186,
+     "at": "2026-12-23T18:34:45Z",
+     "type": "pillar.anticipated",
+     "actor": "owner"
+    },
+    {
+     "seq": 187,
+     "at": "2026-12-23T18:35:57Z",
+     "type": "criteria.locked",
+     "actor": "cli"
+    }
+   ]
   },
   "05": {
    "status": "LOCKED",
@@ -13696,5 +13709,5 @@
   }
  ],
  "note": "Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "17626f637a7d3a67ff7f2054b2f63af0560cab467bf7b85542856f1291cf07cb"
+ "checksum": "c6aebe3b67810f8551dbf6c677122901306e6ae5c1a11825d4c9738012334b01"
 }

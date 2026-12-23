@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 185, 2026-12-23T18:26:12Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 187, 2026-12-23T18:35:57Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `claude/pilar-03-instant-response` |
-| Commit na geração | `5585f83 Neural: teste no aparelho usa o grafo real do modelo` |
-| Última atividade | 2026-12-23T18:26:12Z |
+| Branch | `claude/pilar-04-thermal-control` |
+| Commit na geração | `7cacb5b Operação causa raiz: conjunto 9 em 94,55%, prova do XNNPACK pelo plano, auditoria registrada` |
+| Última atividade | 2026-12-23T18:35:57Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -168,6 +168,44 @@ Pendências por componente:
 - IR-024: FAILED 3; BLOCKED 4
 - IR-025: BLOCKED 4
 - PG: NOT_STARTED IG-008; BLOCKED IG-010, IG-011
+
+## Pilar 04 Thermal Control: desenvolvimento antecipado
+
+O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
+
+- Implementação: 0.0% (0/110 obrigatórios)
+- Homologação: 0.0% (0/110 obrigatórios)
+- Tarefas em andamento: nenhuma
+- Bloqueios abertos: nenhum
+
+Pendências por componente:
+
+- TC-01: NOT_STARTED 1, 2, 3, 4
+- TC-02: NOT_STARTED 1, 2, 3, 4
+- TC-03: NOT_STARTED 1, 2, 3, 4
+- TC-04: NOT_STARTED 1, 2, 3, 4
+- TC-05: NOT_STARTED 1, 2, 3, 4
+- TC-06: NOT_STARTED 1, 2, 3, 4
+- TC-07: NOT_STARTED 1, 2, 3, 4
+- TC-08: NOT_STARTED 1, 2, 3, 4
+- TC-09: NOT_STARTED 1, 2, 3, 4
+- TC-10: NOT_STARTED 1, 2, 3, 4
+- TC-11: NOT_STARTED 1, 2, 3, 4
+- TC-12: NOT_STARTED 1, 2, 3, 4
+- TC-13: NOT_STARTED 1, 2, 3, 4
+- TC-14: NOT_STARTED 1, 2, 3, 4
+- TC-15: NOT_STARTED 1, 2, 3, 4
+- TC-16: NOT_STARTED 1, 2, 3, 4
+- TC-17: NOT_STARTED 1, 2, 3, 4
+- TC-18: NOT_STARTED 1, 2, 3, 4
+- TC-19: NOT_STARTED 1, 2, 3, 4
+- TC-20: NOT_STARTED 1, 2, 3, 4
+- TC-21: NOT_STARTED 1, 2, 3, 4
+- TC-22: NOT_STARTED 1, 2, 3, 4
+- TC-23: NOT_STARTED 1, 2, 3, 4
+- TC-24: NOT_STARTED 1, 2, 3, 4
+- TC-25: NOT_STARTED 1, 2, 3, 4
+- PG: NOT_STARTED TG-001, TG-002, TG-003, TG-004, TG-005, TG-006, TG-007, TG-008, TG-009, TG-010
 
 ## Testes (última execução registrada)
 
