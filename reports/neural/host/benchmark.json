@@ -1,0 +1,534 @@
+[
+    {
+        "engine": "referencia-kotlin",
+        "requested": "CPU_BASIC",
+        "modelId": "digits-cnn-fp32",
+        "precision": "FLOAT32",
+        "threads": 1,
+        "loadNs": 1342852,
+        "firstNs": 1087667,
+        "iterations": 500,
+        "medianNs": 184216,
+        "p95Ns": 330459,
+        "inferencesPerSecond": 5428.410127241933,
+        "peakResidentKb": 92464,
+        "residentGrowthKb": 2372,
+        "energyMwhPer1000": null,
+        "spread": 1.793866982238242,
+        "repeatable": true,
+        "releaseNs": 5360,
+        "truncated": false,
+        "placement": {
+            "requested": "CPU_BASIC",
+            "effective": [
+                "CPU_BASIC"
+            ],
+            "evidence": "ENGINE_TRACE",
+            "operators": [
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "DEPTHWISE_CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "MAX_POOL_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "RESHAPE",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "SOFTMAX",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                }
+            ],
+            "detail": "Uma thread, Kotlin puro"
+        },
+        "context": {
+            "environment": "HOST_JVM",
+            "deviceModel": "",
+            "systemBuild": "",
+            "engineVersion": "0.1.0",
+            "conditions": {
+                "java": "21.0.13.1",
+                "arch": "amd64",
+                "cores": "4"
+            },
+            "isPoco": false
+        }
+    },
+    {
+        "engine": "referencia-kotlin",
+        "requested": "CPU_BASIC",
+        "modelId": "digits-cnn-fp16",
+        "precision": "FLOAT16",
+        "threads": 1,
+        "loadNs": 1233659,
+        "firstNs": 260854,
+        "iterations": 500,
+        "medianNs": 227188,
+        "p95Ns": 315700,
+        "inferencesPerSecond": 4401.640931739353,
+        "peakResidentKb": 94020,
+        "residentGrowthKb": 1444,
+        "energyMwhPer1000": null,
+        "spread": 1.3895980421501135,
+        "repeatable": true,
+        "releaseNs": 1017,
+        "truncated": false,
+        "placement": {
+            "requested": "CPU_BASIC",
+            "effective": [
+                "CPU_BASIC"
+            ],
+            "evidence": "ENGINE_TRACE",
+            "operators": [
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "DEQUANTIZE",
+                    "backend": "CPU_BASIC",
+                    "kernel": "constante convertida na abertura"
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "DEPTHWISE_CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "MAX_POOL_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "RESHAPE",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "SOFTMAX",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                }
+            ],
+            "detail": "Uma thread, Kotlin puro"
+        },
+        "context": {
+            "environment": "HOST_JVM",
+            "deviceModel": "",
+            "systemBuild": "",
+            "engineVersion": "0.1.0",
+            "conditions": {
+                "java": "21.0.13.1",
+                "arch": "amd64",
+                "cores": "4"
+            },
+            "isPoco": false
+        }
+    },
+    {
+        "engine": "referencia-kotlin",
+        "requested": "CPU_BASIC",
+        "modelId": "digits-cnn-int8",
+        "precision": "INT8",
+        "threads": 1,
+        "loadNs": 761247,
+        "firstNs": 1230396,
+        "iterations": 500,
+        "medianNs": 217391,
+        "p95Ns": 411315,
+        "inferencesPerSecond": 4600.006440009016,
+        "peakResidentKb": 99828,
+        "residentGrowthKb": 5776,
+        "energyMwhPer1000": null,
+        "spread": 1.8920516488723085,
+        "repeatable": true,
+        "releaseNs": 2302,
+        "truncated": false,
+        "placement": {
+            "requested": "CPU_BASIC",
+            "effective": [
+                "CPU_BASIC"
+            ],
+            "evidence": "ENGINE_TRACE",
+            "operators": [
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "DEPTHWISE_CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "MAX_POOL_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "RESHAPE",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "SOFTMAX",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                }
+            ],
+            "detail": "Uma thread, Kotlin puro"
+        },
+        "context": {
+            "environment": "HOST_JVM",
+            "deviceModel": "",
+            "systemBuild": "",
+            "engineVersion": "0.1.0",
+            "conditions": {
+                "java": "21.0.13.1",
+                "arch": "amd64",
+                "cores": "4"
+            },
+            "isPoco": false
+        }
+    },
+    {
+        "engine": "referencia-kotlin",
+        "requested": "CPU_BASIC",
+        "modelId": "digits-cnn-int4",
+        "precision": "INT4",
+        "threads": 1,
+        "loadNs": 3590863,
+        "firstNs": 582686,
+        "iterations": 500,
+        "medianNs": 292911,
+        "p95Ns": 415618,
+        "inferencesPerSecond": 3414.006302255634,
+        "peakResidentKb": 110160,
+        "residentGrowthKb": 9880,
+        "energyMwhPer1000": null,
+        "spread": 1.4189224713308821,
+        "repeatable": true,
+        "releaseNs": 1520,
+        "truncated": false,
+        "placement": {
+            "requested": "CPU_BASIC",
+            "effective": [
+                "CPU_BASIC"
+            ],
+            "evidence": "ENGINE_TRACE",
+            "operators": [
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "DEPTHWISE_CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "MAX_POOL_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "CONV_2D",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "RESHAPE",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "SOFTMAX",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                }
+            ],
+            "detail": "Uma thread, Kotlin puro"
+        },
+        "context": {
+            "environment": "HOST_JVM",
+            "deviceModel": "",
+            "systemBuild": "",
+            "engineVersion": "0.1.0",
+            "conditions": {
+                "java": "21.0.13.1",
+                "arch": "amd64",
+                "cores": "4"
+            },
+            "isPoco": false
+        }
+    },
+    {
+        "engine": "referencia-kotlin",
+        "requested": "CPU_BASIC",
+        "modelId": "digits-mlp-fp32",
+        "precision": "FLOAT32",
+        "threads": 1,
+        "loadNs": 283517,
+        "firstNs": 80174,
+        "iterations": 500,
+        "medianNs": 2961,
+        "p95Ns": 3517,
+        "inferencesPerSecond": 337723.7419790611,
+        "peakResidentKb": 110176,
+        "residentGrowthKb": 16,
+        "energyMwhPer1000": null,
+        "spread": 1.1877744005403579,
+        "repeatable": true,
+        "releaseNs": 1294,
+        "truncated": false,
+        "placement": {
+            "requested": "CPU_BASIC",
+            "effective": [
+                "CPU_BASIC"
+            ],
+            "evidence": "ENGINE_TRACE",
+            "operators": [
+                {
+                    "operator": "RESHAPE",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "SOFTMAX",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                }
+            ],
+            "detail": "Uma thread, Kotlin puro"
+        },
+        "context": {
+            "environment": "HOST_JVM",
+            "deviceModel": "",
+            "systemBuild": "",
+            "engineVersion": "0.1.0",
+            "conditions": {
+                "java": "21.0.13.1",
+                "arch": "amd64",
+                "cores": "4"
+            },
+            "isPoco": false
+        }
+    },
+    {
+        "engine": "referencia-kotlin",
+        "requested": "CPU_BASIC",
+        "modelId": "digits-mlp-int8",
+        "precision": "INT8",
+        "threads": 1,
+        "loadNs": 343242,
+        "firstNs": 72131,
+        "iterations": 500,
+        "medianNs": 4122,
+        "p95Ns": 7152,
+        "inferencesPerSecond": 242600.67928190198,
+        "peakResidentKb": 110176,
+        "residentGrowthKb": 0,
+        "energyMwhPer1000": null,
+        "spread": 1.735080058224163,
+        "repeatable": true,
+        "releaseNs": 1385,
+        "truncated": false,
+        "placement": {
+            "requested": "CPU_BASIC",
+            "effective": [
+                "CPU_BASIC"
+            ],
+            "evidence": "ENGINE_TRACE",
+            "operators": [
+                {
+                    "operator": "RESHAPE",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "FULLY_CONNECTED",
+                    "backend": "CPU_BASIC",
+                    "kernel": "kotlin"
+                },
+                {
+                    "operator": "SOFTMAX",
+                    "backend": "CPU_BASIC",
+                    "kernel": ""
+                }
+            ],
+            "detail": "Uma thread, Kotlin puro"
+        },
+        "context": {
+            "environment": "HOST_JVM",
+            "deviceModel": "",
+            "systemBuild": "",
+            "engineVersion": "0.1.0",
+            "conditions": {
+                "java": "21.0.13.1",
+                "arch": "amd64",
+                "cores": "4"
+            },
+            "isPoco": false
+        }
+    }
+]

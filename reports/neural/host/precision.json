@@ -1,0 +1,56 @@
+{
+    "digits-cnn-fp32": {
+        "cases": 24,
+        "maxAbsoluteError": 1.4007092E-6,
+        "meanError": 4.0639186E-8,
+        "agreement": 1.0,
+        "finite": true,
+        "accepted": true,
+        "reason": "Dentro da tolerância"
+    },
+    "digits-cnn-fp16": {
+        "cases": 24,
+        "maxAbsoluteError": 1.3709068E-6,
+        "meanError": 4.0628777E-8,
+        "agreement": 1.0,
+        "finite": true,
+        "accepted": true,
+        "reason": "Dentro da tolerância"
+    },
+    "digits-cnn-int8": {
+        "cases": 24,
+        "maxAbsoluteError": 0.0078125,
+        "meanError": 6.510417E-5,
+        "agreement": 1.0,
+        "finite": true,
+        "accepted": true,
+        "reason": "Dentro da tolerância"
+    },
+    "digits-cnn-int4": {
+        "cases": 24,
+        "maxAbsoluteError": 2.0861626E-7,
+        "meanError": 1.2822299E-8,
+        "agreement": 1.0,
+        "finite": true,
+        "accepted": true,
+        "reason": "Dentro da tolerância"
+    },
+    "digits-mlp-fp32": {
+        "cases": 24,
+        "maxAbsoluteError": 3.5762787E-7,
+        "meanError": 1.6191299E-8,
+        "agreement": 1.0,
+        "finite": true,
+        "accepted": true,
+        "reason": "Dentro da tolerância"
+    },
+    "digits-mlp-int8": {
+        "cases": 24,
+        "maxAbsoluteError": 0.0,
+        "meanError": 0.0,
+        "agreement": 1.0,
+        "finite": true,
+        "accepted": true,
+        "reason": "Dentro da tolerância"
+    }
+}

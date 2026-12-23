@@ -41,6 +41,8 @@ dependencies {
     // Única cópia do runtime e do XNNPACK. Os aceleradores (litert-gpu, litert-npu-runtime-*) são
     // declarados pelo aplicativo que os quiser; sem eles o backend informa a ausência e a CPU atende.
     implementation(libs.litert)
+    // O litert-api 2.5.0 pede a 33.5.0, com GHSA-xxph-c9ww-hj94. A restrição segue no POM para quem consome o módulo.
+    constraints { implementation(libs.guava) }
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.ext)

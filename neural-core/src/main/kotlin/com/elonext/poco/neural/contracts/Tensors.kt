@@ -37,6 +37,7 @@ public data class TensorSpec(
             total *= d
             require(total <= MAX_ELEMENTS) { "$name: tensor acima de $MAX_ELEMENTS elementos" }
         }
+        require((total * type.bits + 7) / 8 <= Int.MAX_VALUE) { "$name: tensor acima de 2 GB" }
     }
 
     val elements: Int get() = shape.fold(1) { a, b -> a * b }

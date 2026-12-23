@@ -1,0 +1,46 @@
+[
+    {
+        "id": "digits-cnn-fp16",
+        "baseline": "digits-cnn-fp32",
+        "precision": "FLOAT16",
+        "sizeBytes": 92904,
+        "baselineSizeBytes": 178248,
+        "constantBytes": 87196,
+        "baselineConstantBytes": 174384,
+        "qualityDrop": 0.0,
+        "detail": "Medido em 450 amostras"
+    },
+    {
+        "id": "digits-cnn-int8",
+        "baseline": "digits-cnn-fp32",
+        "precision": "INT8",
+        "sizeBytes": 52736,
+        "baselineSizeBytes": 178248,
+        "constantBytes": 44112,
+        "baselineConstantBytes": 174384,
+        "qualityDrop": 0.0,
+        "detail": "Medido em 450 amostras"
+    },
+    {
+        "id": "digits-cnn-int4",
+        "baseline": "digits-cnn-fp32",
+        "precision": "INT4",
+        "sizeBytes": 28640,
+        "baselineSizeBytes": 178248,
+        "constantBytes": 22904,
+        "baselineConstantBytes": 174384,
+        "qualityDrop": -0.0022229552,
+        "detail": "Medido em 450 amostras"
+    },
+    {
+        "id": "digits-mlp-int8",
+        "baseline": "digits-mlp-fp32",
+        "precision": "INT8",
+        "sizeBytes": 7128,
+        "baselineSizeBytes": 16120,
+        "constantBytes": 3792,
+        "baselineConstantBytes": 14448,
+        "qualityDrop": 0.0,
+        "detail": "Medido em 450 amostras"
+    }
+]

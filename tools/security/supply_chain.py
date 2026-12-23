@@ -23,7 +23,7 @@ REPOS = ("https://maven-central.storage-download.googleapis.com/maven2/", "https
 OSV = "https://osv-vulnerabilities.storage.googleapis.com/Maven/all.zip"
 CACHE = Path.home() / ".cache" / "poco-supply-chain"
 MODULES = ("core", "engine", "neural-core", "neural", "neural-sample", "sample", "benchmark", "macrobenchmark")
-RUNTIME = {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
+RUNTIME = {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("neural-sample", "cpuMinifiedRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
 LICENSES = {
     "apache": "Apache-2.0", "mit": "MIT", "eclipse public license 1.0": "EPL-1.0", "eclipse public license - v 1.0": "EPL-1.0",
     "eclipse public license v2": "EPL-2.0", "eclipse public license, version 2": "EPL-2.0", "eclipse public license - v 2.0": "EPL-2.0",
@@ -66,6 +66,10 @@ def locked() -> dict:
             item = found.setdefault((group, name, version), {"group": group, "name": name, "version": version, "scopes": set()})
             for c in configs.split(","):
                 item["scopes"].add("runtime" if (module, c) in RUNTIME else "development")
+    locked = {(m, c) for m in MODULES for line in (ROOT / m / "gradle.lockfile").read_text().splitlines() if "=" in line and line[0] != "#"
+              for c in line.split("=", 1)[1].split(",")}
+    if missing := RUNTIME - locked:
+        raise SystemExit(f"arquivo de trava sem a configuração de runtime: {sorted(missing)}; rode com --write-locks")
     return found
 
 
@@ -182,6 +186,10 @@ def main() -> int:
     lines += ["", "O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.", "", "## Somente desenvolvimento e testes", "", "| Componente | Versão | Licença |", "|---|---|---|"]
     lines += [f"| {c['group']}:{c['name']} | {c['version']} | {c['license']} |" for c in components if "runtime" not in c["scopes"]]
     lines += ["", "## Conteúdo do AI-LABS", "", "As skills e os agentes copiados para `.claude/` têm origem, versão, hash e licença em `registry/ai-labs.lock.json`.", ""]
+    models = json.loads((ROOT / "models/catalog.json").read_text("utf-8"))["models"]
+    lines += ["## Modelos de exemplo", "",
+              "Dados: *Optical Recognition of Handwritten Digits*, E. Alpaydin e C. Kaynak, UCI Machine Learning Repository, CC BY 4.0. Só acompanham os testes e o app de prova.", "",
+              "| Modelo | Versão | Licença |", "|---|---|---|", *(f"| {m['id']} | {m['version']} | {m['license']} |" for m in models), ""]
     (ROOT / "THIRD_PARTY_LICENSES.md").write_text("\n".join(lines))
     unknown = [c["purl"] for c in runtime if "DESCONHECIDA" in c["license"] or "NÃO MAPEADA" in c["license"]]
     dev_unknown = [c["purl"] + " " + c["license"] for c in components if c not in runtime and ("DESCONHECIDA" in c["license"] or "NÃO MAPEADA" in c["license"])]

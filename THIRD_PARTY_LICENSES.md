@@ -7,17 +7,39 @@ Gerado por `python3 tools/security/supply_chain.py` a partir dos arquivos de tra
 | Componente | Versão | Licença |
 |---|---|---|
 | com.google:cpu_features | 0.9.0 | Apache-2.0 |
+| androidx.annotation:annotation | 1.9.1 | Apache-2.0 |
+| androidx.annotation:annotation-jvm | 1.9.1 | Apache-2.0 |
+| androidx.arch.core:core-common | 2.2.0 | Apache-2.0 |
+| androidx.arch.core:core-runtime | 2.2.0 | Apache-2.0 |
+| androidx.concurrent:concurrent-futures | 1.1.0 | Apache-2.0 |
+| androidx.core:core-viewtree | 1.0.0 | Apache-2.0 |
+| androidx.lifecycle:lifecycle-common | 2.10.0 | Apache-2.0 |
+| androidx.lifecycle:lifecycle-common-jvm | 2.10.0 | Apache-2.0 |
+| androidx.lifecycle:lifecycle-runtime | 2.10.0 | Apache-2.0 |
+| androidx.lifecycle:lifecycle-runtime-android | 2.10.0 | Apache-2.0 |
+| androidx.profileinstaller:profileinstaller | 1.4.0 | Apache-2.0 |
+| androidx.startup:startup-runtime | 1.1.1 | Apache-2.0 |
+| androidx.tracing:tracing | 1.0.0 | Apache-2.0 |
+| com.google.ai.edge.litert:litert | 2.5.0 | Apache-2.0 |
+| com.google.ai.edge.litert:litert-api | 2.5.0 | Apache-2.0 |
+| com.google.errorprone:error_prone_annotations | 2.52.0 | Apache-2.0 |
+| com.google.guava:failureaccess | 1.0.3 | Apache-2.0 |
+| com.google.guava:guava | 33.8.0-android | Apache-2.0 |
+| com.google.guava:listenablefuture | 9999.0-empty-to-avoid-conflict-with-guava | Apache-2.0 |
+| com.google.j2objc:j2objc-annotations | 3.1 | Apache-2.0 |
 | org.jetbrains:annotations | 23.0.0 | Apache-2.0 |
 | org.jetbrains.kotlin:kotlin-stdlib | 2.4.21 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-android | 1.11.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-bom | 1.11.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-core | 1.11.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm | 1.11.0 | Apache-2.0 |
+| org.jetbrains.kotlinx:kotlinx-coroutines-guava | 1.11.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-serialization-bom | 1.12.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-serialization-core | 1.12.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-serialization-core-jvm | 1.12.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-serialization-json | 1.12.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-serialization-json-jvm | 1.12.0 | Apache-2.0 |
+| org.jspecify:jspecify | 1.0.1 | Apache-2.0 |
 
 O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 
@@ -27,15 +49,11 @@ O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 |---|---|---|
 | androidx.annotation:annotation | 1.7.0 | Apache-2.0 |
 | androidx.annotation:annotation | 1.8.1 | Apache-2.0 |
-| androidx.annotation:annotation | 1.9.1 | Apache-2.0 |
 | androidx.annotation:annotation-experimental | 1.4.1 | Apache-2.0 |
 | androidx.annotation:annotation-jvm | 1.7.0 | Apache-2.0 |
 | androidx.annotation:annotation-jvm | 1.8.1 | Apache-2.0 |
-| androidx.annotation:annotation-jvm | 1.9.1 | Apache-2.0 |
 | androidx.arch.core:core-common | 2.1.0 | Apache-2.0 |
-| androidx.arch.core:core-common | 2.2.0 | Apache-2.0 |
 | androidx.arch.core:core-runtime | 2.1.0 | Apache-2.0 |
-| androidx.arch.core:core-runtime | 2.2.0 | Apache-2.0 |
 | androidx.benchmark:benchmark-common | 1.5.0 | Apache-2.0 |
 | androidx.benchmark:benchmark-junit4 | 1.5.0 | Apache-2.0 |
 | androidx.benchmark:benchmark-macro | 1.5.0 | Apache-2.0 |
@@ -46,16 +64,9 @@ O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 | androidx.concurrent:concurrent-futures | 1.2.0 | Apache-2.0 |
 | androidx.concurrent:concurrent-futures-ktx | 1.2.0 | Apache-2.0 |
 | androidx.core:core | 1.9.0 | Apache-2.0 |
-| androidx.core:core-viewtree | 1.0.0 | Apache-2.0 |
-| androidx.lifecycle:lifecycle-common | 2.10.0 | Apache-2.0 |
 | androidx.lifecycle:lifecycle-common | 2.3.1 | Apache-2.0 |
-| androidx.lifecycle:lifecycle-common-jvm | 2.10.0 | Apache-2.0 |
-| androidx.lifecycle:lifecycle-runtime | 2.10.0 | Apache-2.0 |
 | androidx.lifecycle:lifecycle-runtime | 2.3.1 | Apache-2.0 |
-| androidx.lifecycle:lifecycle-runtime-android | 2.10.0 | Apache-2.0 |
-| androidx.profileinstaller:profileinstaller | 1.4.0 | Apache-2.0 |
 | androidx.profileinstaller:profileinstaller | 1.4.1 | Apache-2.0 |
-| androidx.startup:startup-runtime | 1.1.1 | Apache-2.0 |
 | androidx.test:annotation | 1.0.1 | Apache-2.0 |
 | androidx.test:core | 1.7.0 | Apache-2.0 |
 | androidx.test:monitor | 1.8.0 | Apache-2.0 |
@@ -103,8 +114,6 @@ O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 | com.android.tools.lint:lint-model | 32.5.3 | Apache-2.0 |
 | com.android.tools.lint:lint-typedef-remover | 32.5.3 | Apache-2.0 |
 | com.android.tools.utp:gradle-work-action | 32.5.3 | Apache-2.0 |
-| com.google.ai.edge.litert:litert | 2.5.0 | Apache-2.0 |
-| com.google.ai.edge.litert:litert-api | 2.5.0 | Apache-2.0 |
 | com.google.ai.edge.litert:litert-gpu | 2.5.0 | Apache-2.0 |
 | com.google.auto.value:auto-value-annotations | 1.11.1 | Apache-2.0 |
 | com.google.code.findbugs:jsr305 | 3.0.2 | Apache-2.0 |
@@ -113,14 +122,11 @@ O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 | com.google.errorprone:error_prone_annotations | 2.41.0 | Apache-2.0 |
 | com.google.errorprone:error_prone_annotations | 2.50.0 | Apache-2.0 |
 | com.google.guava:failureaccess | 1.0.2 | Apache-2.0 |
-| com.google.guava:failureaccess | 1.0.3 | Apache-2.0 |
 | com.google.guava:guava | 33.4.0-jre | Apache-2.0 |
 | com.google.guava:guava | 33.5.0-android | Apache-2.0 |
 | com.google.guava:guava | 33.7.2-jre | Apache-2.0 |
 | com.google.guava:listenablefuture | 1.0 | Apache-2.0 |
-| com.google.guava:listenablefuture | 9999.0-empty-to-avoid-conflict-with-guava | Apache-2.0 |
 | com.google.j2objc:j2objc-annotations | 3.0.0 | Apache-2.0 |
-| com.google.j2objc:j2objc-annotations | 3.1 | Apache-2.0 |
 | com.google.jimfs:jimfs | 1.1 | Apache-2.0 |
 | com.google.protobuf:protobuf-java | 3.25.5 | BSD-3-Clause |
 | com.google.testparameterinjector:test-parameter-injector | 1.25 | Apache-2.0 |
@@ -201,11 +207,9 @@ O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 | org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm | 1.8.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm | 1.8.1 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm | 1.9.0 | Apache-2.0 |
-| org.jetbrains.kotlinx:kotlinx-coroutines-guava | 1.11.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-test | 1.11.0 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-test-jvm | 1.11.0 | Apache-2.0 |
 | org.jspecify:jspecify | 1.0.0 | Apache-2.0 |
-| org.jspecify:jspecify | 1.0.1 | Apache-2.0 |
 | org.junit:junit-bom | 5.13.3 | EPL-2.0 |
 | org.junit.platform:junit-platform-commons | 1.13.3 | EPL-2.0 |
 | org.junit.platform:junit-platform-engine | 1.13.3 | EPL-2.0 |
@@ -237,3 +241,16 @@ O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.
 ## Conteúdo do AI-LABS
 
 As skills e os agentes copiados para `.claude/` têm origem, versão, hash e licença em `registry/ai-labs.lock.json`.
+
+## Modelos de exemplo
+
+Dados: *Optical Recognition of Handwritten Digits*, E. Alpaydin e C. Kaynak, UCI Machine Learning Repository, CC BY 4.0. Só acompanham os testes e o app de prova.
+
+| Modelo | Versão | Licença |
+|---|---|---|
+| digits-cnn-fp32 | 1.0.0 | CC-BY-4.0 |
+| digits-cnn-fp16 | 1.0.0 | CC-BY-4.0 |
+| digits-cnn-int8 | 1.0.0 | CC-BY-4.0 |
+| digits-cnn-int4 | 1.0.0 | CC-BY-4.0 |
+| digits-mlp-fp32 | 1.0.0 | CC-BY-4.0 |
+| digits-mlp-int8 | 1.0.0 | CC-BY-4.0 |
