@@ -27,7 +27,7 @@ for n in $(seq "${4:-3}"); do
   echo "$result"
   "${adb[@]}" exec-out cat "$evidence" > "$work/$n.json"
 done
-python3 - "$3" "$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- core engine sample catalog || echo -dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
+python3 - "$3" "$(git log -1 --format=%h -- core engine sample catalog)$(git diff --quiet HEAD -- core engine sample catalog || echo -dirty) $(sha256sum < "$2" | cut -c1-64)" "$work"/*.json <<'P'
 import json, statistics as st, sys
 out, origin, *files = sys.argv[1:]
 commit, apk = origin.split()

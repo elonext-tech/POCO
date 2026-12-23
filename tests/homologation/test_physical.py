@@ -38,7 +38,7 @@ class ConclusionsTest(unittest.TestCase):
             result = run(**change)
             self.assertEqual(("FAIL", "FAIL"), (result[criterion], result["PG-009"]), change)
         for change in ({"validationFailures": 1}, {"degraded": ["cpu"]}, {"gpu": {"openGlEs": "DRIVER_FAILURE", "vulkan": "UNAVAILABLE"}},
-                       {"gpu": {"openGlEs": "OPERATION_VERIFIED", "vulkan": "DRIVER_FAILURE"}}):
+                       {"gpu": {"openGlEs": "OPERATION_VERIFIED", "vulkan": "DRIVER_FAILURE"}}, {"gpu": {"openGlEs": "OPERATION_VERIFIED", "vulkan": "UNAVAILABLE"}}):
             self.assertEqual("FAIL", run(**change)["PG-009"], change)
 
     def test_invalid_short_or_powerless_monitoring_is_not_a_measurement(self):
@@ -53,6 +53,14 @@ class ConclusionsTest(unittest.TestCase):
     def test_other_poco_or_other_system_does_not_count_for_the_target(self):
         self.assertEqual("NOT_APPLICABLE", run(device={**DEVICE, "catalogId": "dash", "codename": "dash"})["PG-009"])
         self.assertEqual("NOT_APPLICABLE", run(oem={"kind": "MIUI"})["PE-010.1"])
+
+    def test_uid_and_power_are_read_in_old_and_new_formats(self):
+        for dump in ("    userId=10130\n", "    appId=10130\n    pkg=Package{1}"):
+            self.assertEqual(10130, physical.app_uid(dump))
+        self.assertIsNone(physical.app_uid("nada"))
+        for line in ("    Uid u0a130: 0.0123 ( cpu=0.01 )", "    UID u0a130: 0.0123 fg: 0.01 bg: 0"):
+            self.assertEqual(0.0123, physical.power_mah(f"  Estimated power use (mAh):\n    UID u0a13: 9\n{line}\n", 10130))
+        self.assertIsNone(physical.power_mah("", 10130))
 
     def test_statistics(self):
         self.assertEqual(19, physical.p95(list(range(1, 21))))

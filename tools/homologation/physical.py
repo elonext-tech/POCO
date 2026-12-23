@@ -47,13 +47,24 @@ def cpu_seconds(stat, ticks):
     return (int(fields[11]) + int(fields[12])) / ticks
 
 
+def app_uid(dump):
+    """UID em `dumpsys package`: `userId=` até o Android 13 e `appId=` nos atuais."""
+    found = re.search(r"\b(?:userId|appId)=(\d+)", dump)
+    return int(found.group(1)) if found else None
+
+
+def power_mah(stats, uid):
+    found = re.search(rf"^\s*uid u0a{uid - 10_000}: ([\d.]+(?:E-?\d+)?)", stats, re.M | re.I) if uid else None
+    return float(found.group(1)) if found else None
+
+
 def conclusions(run):
     """Situação de cada critério físico. PASS só com aparelho físico, POCO identificado com certeza e limite cumprido."""
     context, device = run["context"], run["device"]
     physical = not run["rehearsal"] and context["environment"] == "PHYSICAL_DEVICE" and context.get("isPoco") is True
     exact = device["match"] == "EXACT" and not device["romSignals"] and device["codename"] == device["catalogId"]
     healthy = run["instrumented"] and run["diagnosis"] and run["validationFailures"] == 0
-    gpu = run["gpu"]["openGlEs"] == "OPERATION_VERIFIED" and run["gpu"]["vulkan"] != "DRIVER_FAILURE"
+    gpu = run["gpu"]["openGlEs"] == "OPERATION_VERIFIED" and run["gpu"]["vulkan"] == "OPERATION_VERIFIED"
     watched = run["monitor"]
     measured = bool(watched) and watched["valid"] and watched["seconds"] >= MINIMUM_MONITOR_S and watched["estimatedMah"] is not None
 
@@ -147,7 +158,7 @@ def monitor(device, seconds):
         device.shell(f"settings put system screen_off_timeout {int(seconds * 1000) + 600_000}", check=False)
         device.start(fresh=False)
         pid = device.shell(f"pidof {PACKAGE}")
-        uid = re.search(r"userId=(\d+)", device.shell(f"dumpsys package {PACKAGE}"))
+        uid = app_uid(device.shell(f"dumpsys package {PACKAGE}"))
         time.sleep(10)  # o desenho da tela não faz parte do monitor
         device.shell("dumpsys battery unplug; dumpsys batterystats --reset", check=False)
         active = watch(device, pid, seconds, foreground=True)
@@ -159,8 +170,7 @@ def monitor(device, seconds):
         device.shell("dumpsys battery reset", check=False)
         restore = f"put system screen_off_timeout {timeout}" if timeout.isdigit() else "delete system screen_off_timeout"
         device.shell(f"settings {restore}", check=False)
-    power = re.search(rf"^\s*uid u0a{int(uid.group(1)) - 10_000}: ([\d.]+)", stats, re.M | re.I) if uid else None
-    return {"valid": active is not None, **(active or {"seconds": 0}), "estimatedMah": float(power.group(1)) if power else None, "background": idle,
+    return {"valid": active is not None, **(active or {"seconds": 0}), "estimatedMah": power_mah(stats, uid), "background": idle,
             "note": "Tela acesa e aplicativo em primeiro plano conferidos a cada 10 s; cabo USB ligado; mAh é estimativa do próprio Android e inclui o desenho da tela."}
 
 
@@ -176,7 +186,7 @@ def choose(serial):
 
 
 def git(*args):
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
 def digest(path):
@@ -202,6 +212,8 @@ def main():
     a = p.parse_args()
     if a.starts < 5:
         p.error("--starts precisa ser pelo menos 5")
+    if a.monitor_minutes * 60 < MINIMUM_MONITOR_S and not a.rehearsal:
+        p.error(f"--monitor-minutes precisa ser pelo menos {MINIMUM_MONITOR_S // 60}")
     device = Device(choose(a.serial))
     serial = device.base[2]
     emulator = (device.prop("ro.kernel.qemu") == "1" or device.prop("ro.boot.qemu") == "1" or serial.startswith("emulator-")

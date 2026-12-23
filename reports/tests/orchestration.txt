@@ -1,0 +1,48 @@
+commit 056d2c9
+test_executor_is_never_the_auditor (test_management.Audit.test_executor_is_never_the_auditor) ... ok
+test_task_approval_comes_only_from_another_agent (test_management.Audit.test_task_approval_comes_only_from_another_agent) ... ok
+test_audit_expires_when_a_requirement_changes (test_management.Gate.test_audit_expires_when_a_requirement_changes) ... ok
+test_audit_expires_when_the_source_changes (test_management.Gate.test_audit_expires_when_the_source_changes) ... ok
+test_blocked_from_the_start_with_the_exact_list (test_management.Gate.test_blocked_from_the_start_with_the_exact_list) ... ok
+test_unlocks_only_when_every_condition_holds (test_management.Gate.test_unlocks_only_when_every_condition_holds) ... ok
+test_internal_errors_never_block (test_management.Hooks.test_internal_errors_never_block) ... ok
+test_pillar_approval_fields_are_protected (test_management.Hooks.test_pillar_approval_fields_are_protected) ... ok
+test_registry_files_are_protected (test_management.Hooks.test_registry_files_are_protected) ... ok
+test_session_start_edit_log_and_stop (test_management.Hooks.test_session_start_edit_log_and_stop) ... ok
+test_shell_writes_and_owner_approval (test_management.Hooks.test_shell_writes_and_owner_approval) ... ok
+test_dashboard_matches_registry_and_escapes_text (test_management.Outputs.test_dashboard_matches_registry_and_escapes_text) ... ok
+test_dashboard_never_uses_html_from_data (test_management.Outputs.test_dashboard_never_uses_html_from_data) ... ok
+test_handoff_has_what_the_next_session_needs (test_management.Outputs.test_handoff_has_what_the_next_session_needs) ... ok
+test_agents_and_settings (test_management.Project.test_agents_and_settings) ... ok
+test_project_registry_is_valid (test_management.Project.test_project_registry_is_valid) ... ok
+test_cache_follows_file_content (test_management.Resources.test_cache_follows_file_content) ... ok
+test_duplicates_locked_pillars_and_dependencies (test_management.Resources.test_duplicates_locked_pillars_and_dependencies) ... ok
+test_four_agents_at_most (test_management.Resources.test_four_agents_at_most) ... ok
+test_metrics_exist_only_when_supplied (test_management.Resources.test_metrics_exist_only_when_supplied) ... ok
+test_changed_criterion_is_detected_and_blocks_updates (test_registry.Criteria.test_changed_criterion_is_detected_and_blocks_updates) ... ok
+test_criteria_cannot_be_locked_again (test_registry.Criteria.test_criteria_cannot_be_locked_again) ... ok
+test_lock_changed_together_with_criteria_is_detected (test_registry.Criteria.test_lock_changed_together_with_criteria_is_detected) ... ok
+test_project_criteria_are_the_approved_ones (test_registry.Criteria.test_project_criteria_are_the_approved_ones) ... ok
+test_altered_evidence_stops_counting (test_registry.Requirements.test_altered_evidence_stops_counting) ... ok
+test_batch_is_all_or_nothing (test_registry.Requirements.test_batch_is_all_or_nothing) ... ok
+test_blocked_needs_a_reason_and_derived_gates_are_not_writable (test_registry.Requirements.test_blocked_needs_a_reason_and_derived_gates_are_not_writable) ... ok
+test_executor_cannot_verify_own_work (test_registry.Requirements.test_executor_cannot_verify_own_work) ... ok
+test_failed_or_skipped_tests_never_verify (test_registry.Requirements.test_failed_or_skipped_tests_never_verify) ... ok
+test_hand_edited_state_is_reported (test_registry.Requirements.test_hand_edited_state_is_reported) ... ok
+test_junit_counts_come_from_the_file (test_registry.Requirements.test_junit_counts_come_from_the_file) ... ok
+test_missing_implementation_file_is_refused (test_registry.Requirements.test_missing_implementation_file_is_refused) ... ok
+test_percentages_are_separate_and_drop_when_proof_is_lost (test_registry.Requirements.test_percentages_are_separate_and_drop_when_proof_is_lost) ... ok
+test_physical_requirement_needs_physical_evidence (test_registry.Requirements.test_physical_requirement_needs_physical_evidence) ... ok
+test_verified_needs_every_proof (test_registry.Requirements.test_verified_needs_every_proof) ... ok
+test_checkpoint_restore_keeps_history (test_registry.Storage.test_checkpoint_restore_keeps_history) ... ok
+test_concurrent_processes_lose_nothing (test_registry.Storage.test_concurrent_processes_lose_nothing) ... ok
+test_corrupted_state_is_rebuilt_from_snapshot_and_events (test_registry.Storage.test_corrupted_state_is_rebuilt_from_snapshot_and_events) ... ok
+test_event_written_before_a_crash_is_applied (test_registry.Storage.test_event_written_before_a_crash_is_applied) ... ok
+test_interrupted_append_is_dropped_and_kept_aside (test_registry.Storage.test_interrupted_append_is_dropped_and_kept_aside) ... ok
+test_snapshot_count_is_capped (test_registry.Storage.test_snapshot_count_is_capped) ... ok
+test_tampered_event_blocks_writes (test_registry.Storage.test_tampered_event_blocks_writes) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests
+
+OK

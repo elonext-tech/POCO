@@ -33,7 +33,7 @@ def main(source, target):
     if oldest.replace(tzinfo=oldest.tzinfo or dt.timezone.utc) < committed:
         raise SystemExit("Os XML são anteriores ao último commit do código: rode os testes de novo")
     count = {s: sum(r.startswith(s) for r in rows) for s in ("PASS", "FAIL", "SKIP")}
-    head = f"commit {git('rev-parse', '--short', 'HEAD').stdout.strip()}{dirty} aprovados {count['PASS']} falhas {count['FAIL']} pulados {count['SKIP']} executado {min(times)}"
+    head = f"commit {git('log', '-1', '--format=%h', '--', 'core', 'engine', 'catalog').stdout.strip()}{dirty} aprovados {count['PASS']} falhas {count['FAIL']} pulados {count['SKIP']} executado {min(times)}"
     Path(target).parent.mkdir(parents=True, exist_ok=True)
     Path(target).write_text("\n".join([head, *sorted(rows)]) + "\n", "utf-8")
     print(target, head)
