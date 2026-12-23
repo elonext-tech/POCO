@@ -20,7 +20,8 @@ Tarefas e tempos: `python3 -m orchestration progress --pillar 05`.
 | Implementação em paralelo e cenários independentes | até 20:28 |
 | Primeira auditoria: 3 achados graves, 14 médios | 20:28 a 20:33 |
 | Correções e segunda conferência: 8 médios | 20:33 a 20:43 |
-| Terceira conferência, emuladores, regressão e registro | a partir de 20:43 |
+| Terceira a sétima conferências, com as correções | 20:43 a 20:55 |
+| Emuladores, regressão, medição e registro | a partir de 20:55 |
 
 ## Skills e plugins
 

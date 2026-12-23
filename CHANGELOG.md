@@ -10,6 +10,7 @@
 - Correção: os cenários independentes mostraram limites antigos no estado depois de uma mudança da política do POCO Engine.
 - Correção: três achados graves da auditoria. Reserva ativa em nível normal não era relida; limite antigo podia chegar depois do novo; sessão do Neural Engine aberta após a leitura não descontava do disponível.
 - Correção: 14 achados médios da primeira auditoria e 8 da segunda, cada um com teste (`reports/memory/audit/`), entre eles modelo ocioso que nunca era descarregado sozinho.
+- Correção: a conta das admissões do Neural Engine passou por mais quatro conferências. Agora cada pedido tem a sua entrada, por modelo, somada às sessões abertas.
 - Roteiro de homologação física: `tools/homologation/memory_physical.py`.
 
 ## Pilar 04, Thermal Control: desenvolvimento antecipado (2026-12-23)

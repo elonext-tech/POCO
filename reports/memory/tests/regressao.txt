@@ -1,0 +1,13 @@
+Regressão dos pilares 01 a 04 durante o Pilar 05. Nenhum arquivo desses módulos mudou desde 9bd6ace (git diff vazio), então a execução vale para o commit d9fc609454e2a689f52d0a01b2a575cbf5cc42f1.
+
+:core testes 321 falhas 0 pulados 0 executado 2026-12-23T20:28:29.305Z a 2026-12-23T20:29:04.156Z
+:engine testes 231 falhas 0 pulados 0 executado 2026-12-23T20:29:01.119Z a 2026-12-23T20:29:01.119Z
+:neural-core testes 158 falhas 0 pulados 0 executado 2026-12-23T20:57:58.650Z a 2026-12-23T20:58:28.486Z
+:neural testes 32 falhas 0 pulados 0 executado 2026-12-23T20:29:07.466Z a 2026-12-23T20:29:08.460Z
+:instant-core testes 153 falhas 0 pulados 0 executado 2026-12-23T20:28:30.898Z a 2026-12-23T20:29:23.908Z
+:instant testes 24 falhas 0 pulados 0 executado 2026-12-23T20:29:24.228Z a 2026-12-23T20:30:06.237Z
+:thermal-core testes 192 falhas 0 pulados 0 executado 2026-12-23T20:28:30.870Z a 2026-12-23T20:28:56.755Z
+:thermal testes 32 falhas 0 pulados 0 executado 2026-12-23T20:29:27.989Z a 2026-12-23T20:29:27.989Z
+
+Na primeira passagem, com emuladores e outros testes disputando a CPU, :neural-core teve 1 falha em 158: ModelFilesTest 'arquivos adulterados so produzem erro tipado' passou do seu limite de tempo (18,3 s).
+A linha acima é a repetição da suíte inteira, sem alterar o teste nem o limite, com os emuladores desligados.

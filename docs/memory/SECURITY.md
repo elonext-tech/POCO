@@ -18,12 +18,20 @@
 
 ## Auditoria
 
-Dois agentes que não escreveram o código revisaram o pilar em três rodadas (`reports/memory/audit/`). A de segurança aprovou, sem achado grave aberto. Ficam registrados, todos baixos:
+Dois agentes que não escreveram o código revisaram o pilar em sete rodadas; o resumo está em `reports/memory/audit/resumo.md`. A segurança foi aprovada, e nenhum achado grave ou médio ficou aberto. Ficam registrados, todos baixos:
 
 | Achado | Situação |
 |---|---|
 | S1: o hash do modelo mapeado vale no instante da conferência | o diretório precisa ser privado; o código não impede que o aplicativo indique outro |
 | S3: `allocations.held()` mostra o nome de quem reservou | uso interno; não registre em log |
+| N8: carga que leve mais de 2 s para ocupar a memória | uma leitura no meio dela pode ver memória livre a mais |
 | N9: a cada início, a sugestão de modelos recentes ganha data nova | é só sugestão, nada é carregado |
 | B8: avisos do Android limpam memória na thread principal | custo não medido em aparelho |
+| B9: `keepEssential()` não alcança modelo de fala com reserva ainda em curso | depende do Voice Engine, que não existe |
+| Admissão que leve mais de 10 s até abrir a sessão | deixa de contar até a sessão aparecer |
+| Trabalhos simultâneos do hospedeiro sem sessão | contam só pelo maior; somá-los exigiria mudar o pilar 01 |
+| Mesmo modelo em dois motores, ou arquivo carregado sem sessão | a segunda sessão só conta depois de registrada; o Neural Engine ainda confere o próprio limite |
+| Espera depois de uma sessão abrir | pode levar até 30 s em nível normal |
+| Mesmo objeto regravado no cache em paralelo | pode ser descartado mais de uma vez |
+| Pico de memória do modelo no cadastro | só aparece se quem integra o registrar |
 | 7 avisos de vulnerabilidade em ferramentas de desenvolvimento | nenhuma vai para o aplicativo |

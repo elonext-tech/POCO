@@ -1,0 +1,238 @@
+commit d9fc609454e2a689f52d0a01b2a575cbf5cc42f1 aprovados 237 falhas 0 pulados 0 executado 2026-12-23T20:59:02.511Z
+PASS AllocationCoordinatorTest :: cancelar a espera nao deixa reserva nem lugar na fila
+PASS AllocationCoordinatorTest :: comando local sempre passa e uma rajada nao vira brecha
+PASS AllocationCoordinatorTest :: corrida entre threads nunca passa do orcamento
+PASS AllocationCoordinatorTest :: fechar recusa quem espera e conserva o que esta em uso
+PASS AllocationCoordinatorTest :: fila atende por classe e chegada, tem teto e prazo
+PASS AllocationCoordinatorTest :: fila cheia de tarefas de fundo nao barra a voz
+PASS AllocationCoordinatorTest :: memoria livre do aparelho limita e a alocacao ja vista nao conta duas vezes
+PASS AllocationCoordinatorTest :: modelos pesados respeitam o limite do nivel
+PASS AllocationCoordinatorTest :: numero gigante nao estoura a conta
+PASS AllocationCoordinatorTest :: pedido grande nao trava os pequenos nem passa fome
+PASS AllocationCoordinatorTest :: reserva desconta, encolhe e devolve uma vez so
+PASS ConcurrencyScenariosTest :: cenario 13 - fechar duas vezes nao abre espaco a mais e reduzir nunca aumenta
+PASS ConcurrencyScenariosTest :: cenario 13 - milhares de pedidos concorrentes nunca passam do limite e terminam em zero
+PASS ConcurrencyScenariosTest :: cenario 13 - reserva ainda nao alocada desconta do disponivel uma unica vez
+PASS ConcurrencyScenariosTest :: cenario 14 - a fila respeita prioridade e depois chegada
+PASS ConcurrencyScenariosTest :: cenario 14 - fila cheia recusa o excedente, e prazo e cancelamento liberam a vaga
+PASS ConcurrencyScenariosTest :: cenario 14 - pedido que nao cabe nao prende para sempre os que cabem
+PASS ConcurrencyScenariosTest :: cenario 14 - reduzir o limite barra o proximo e aumentar acorda a fila
+PASS ControlAuditTest :: aviso nao espera o disco
+PASS ControlAuditTest :: comando local por run passa com 64 tarefas
+PASS ControlAuditTest :: comando rapido passa durante a sonda
+PASS ControlAuditTest :: espera em nivel normal percebe memoria liberada
+PASS ControlAuditTest :: interface oculta nao apaga aviso critico ainda valido
+PASS ControlAuditTest :: jogo suspende tarefa pesada em andamento
+PASS ControlAuditTest :: limite antigo nao chega depois do novo
+PASS ControlAuditTest :: parada limpa anterior nao encobre encerramento posterior
+PASS ControlAuditTest :: pedido impossivel nao esvazia o que esta ocioso
+PASS ControlAuditTest :: pedido que nunca cabe nao bloqueia os que cabem
+PASS ControlAuditTest :: reserva ativa em nivel normal tem releitura
+PASS ControlAuditTest :: sessao hospedada aberta depois da leitura desconta do disponivel
+PASS ControlAuditTest :: temperatura e consultada fora das travas
+PASS ControlAuditTest :: teto termico vale sobre o teto do engine
+PASS CostAwareCacheTest :: coordenador que recusa e descarte que lanca
+PASS CostAwareCacheTest :: custo prioridade e ultimo acesso decidem quem sai
+PASS CostAwareCacheTest :: entrada em uso nao sai e o limite menor vale na devolucao
+PASS CostAwareCacheTest :: entrada livre sem acesso vence no prazo do nivel e a que esta em uso nao
+PASS CostAwareCacheTest :: estresse respeita o limite e nao serve valor descartado
+PASS CostAwareCacheTest :: nunca passa do limite e recusa o que nao cabe sem sacrificar ninguem
+PASS CostAwareCacheTest :: remover em uso para de servir e solta na devolucao
+PASS FifthControlAuditTest :: arquivo carregado sem sessao nao encerra a admissao
+PASS FifthControlAuditTest :: readmitir o mesmo modelo nao conta duas vezes
+PASS FourthControlAuditTest :: admissao de outro modelo soma a sessao ja aberta
+PASS FourthControlAuditTest :: duas admissoes pendentes nao passam do disponivel
+PASS FourthControlAuditTest :: recusa de outro pedido nao apaga a admissao pendente
+PASS FuturePolicyTest :: em nivel critico so a voz essencial reserva
+PASS FuturePolicyTest :: pedidos simultaneos da mesma funcao dao um modelo so
+PASS FuturePolicyTest :: sob pressao elevada a visao nao recebe quadro
+PASS FuturePolicyTest :: visao limita quadros, tamanho e devolve tudo ao fechar a camera
+PASS FuturePolicyTest :: voz tem um modelo por funcao e devolve ao terminar
+PASS KvCacheManagerTest :: cancelamento falha de alocacao e fim da sessao durante a abertura devolvem a reserva
+PASS KvCacheManagerTest :: conteudo e apagado ao sair da memoria por qualquer caminho
+PASS KvCacheManagerTest :: limite em posicoes e em bytes reservado no coordenador
+PASS KvCacheManagerTest :: o ocioso mais antigo da lugar ao novo
+PASS KvCacheManagerTest :: quantizacao so com suporte comprovado pelo motor
+PASS KvCacheManagerTest :: sem prefixo comum o cache antigo e apagado antes de abrir outro
+PASS KvCacheManagerTest :: sessao parada vence no prazo do nivel e e apagada
+PASS KvCacheManagerTest :: so o prefixo identico da mesma chave e reaproveitado
+PASS MappedModelRepositoryTest :: arquivo alterado truncado ou maior e recusado
+PASS MappedModelRepositoryTest :: arquivo e servido como mapa somente leitura sem copia
+PASS MappedModelRepositoryTest :: caminho ou link para fora do diretorio e recusado
+PASS MappedModelRepositoryTest :: origem externa passa pela mesma conferencia
+PASS MappedModelRepositoryTest :: sem mapa possivel vale o carregamento do pilar 02 com motivo
+PASS MemoryBudgetTest :: RAM total alta com pouca memoria livre nao libera orcamento
+PASS MemoryBudgetTest :: orcamento encolhe com nivel, modo, recuperacao e teto, nunca cresce
+PASS MemoryBudgetTest :: reserva parte do limite do Android e cresce com quedas, com teto
+PASS MemoryBudgetTest :: sem leitura vale o teto conservador e a memoria livre fica desconhecida
+PASS MemoryControllerTest :: consumidor com defeito nao impede a limpeza dos outros
+PASS MemoryControllerTest :: controle so restringe e aplicar duas vezes da no mesmo
+PASS MemoryControllerTest :: diagnostico nao leva nome de quem reservou
+PASS MemoryControllerTest :: emergencia cancela o que nao e essencial e preserva voz e comando
+PASS MemoryControllerTest :: emergencia segue a ordem e nada pesado entra no meio
+PASS MemoryControllerTest :: falha da leitura vira desconhecido registrado, sem derrubar
+PASS MemoryControllerTest :: falta de espaco solta o ocioso e tenta de novo
+PASS MemoryControllerTest :: jogo interrompe conversa com modelo pesado e mantem a leve
+PASS MemoryControllerTest :: jogo suspende o pesado, solta o ocioso e volta ao sair
+PASS MemoryControllerTest :: medida completa e cara e respeita o intervalo
+PASS MemoryControllerTest :: parado o nivel alto permanece e o normal vira desconhecido
+PASS MemoryControllerTest :: recuperacao volta em etapas e recaida recomeca
+PASS MemoryControllerTest :: reinicio devolve sugestao e nunca carrega
+PASS MemoryControllerTest :: repouso normal nao agenda nada e eventos bastam
+PASS MemoryControllerTest :: reserva decide com leitura recente e comando local nao le nada
+PASS MemoryControllerTest :: run devolve a reserva em erro e cancelamento e nao esconde o erro
+PASS MemoryControllerTest :: sinal do Android vale por um tempo e segundo plano solta o descartavel
+PASS MemoryControllerTest :: temperatura reduz o orcamento e defeito nela nao libera nada
+PASS MemoryHostTest :: admissao nao deixa reserva e devolve as vagas que sondou
+PASS MemoryHostTest :: comando critico leve passa em qualquer nivel e o resto obedece
+PASS MemoryHostTest :: memoria reservada fora diminui o que o Neural Engine pode usar
+PASS MemoryHostTest :: reducao do pilar 01 vale no proximo pedido sem nova leitura
+PASS MemoryHostTest :: um hospedeiro por engine e a politica nunca passa da original
+PASS ModelCycleBenchmarkTest :: falha na execucao descarrega o modelo e aparece
+PASS ModelCycleBenchmarkTest :: mede carga, fria, quente, pico e memoria depois de descarregar
+PASS ModelPolicyTest :: cada fator da escolha pesa sozinho
+PASS ModelPolicyTest :: latencia so pesa quando todas foram medidas e a falta e informada
+PASS ModelPolicyTest :: prazo vencido e nivel critico
+PASS ModelPolicyTest :: pressao poe a prioridade antes de tudo e prefere soltar os maiores
+PASS ModelPolicyTest :: variante cabe no orcamento e tem backend
+PASS ModelPolicyTest :: variante sem medicao comparavel ou com perda acima do limite nunca e escolhida
+PASS ModelRegistryTest :: cadastro nasce dos manifestos do pilar 02
+PASS ModelRegistryTest :: id repetido hash malformado e dependencia ausente ou circular sao recusados com motivo
+PASS ModelRegistryTest :: medicao ausente continua ausente e a medida guarda o maior pico
+PASS ModelRegistryTest :: somente transicoes declaradas sao aceitas
+PASS ModelScenariosTest :: cenario 06 - cargas simultaneas de modelos diferentes nunca passam do orcamento
+PASS ModelScenariosTest :: cenario 07 - cadastro recusa id repetido, hash malformado e dependencia ausente ou circular
+PASS ModelScenariosTest :: cenario 07 - o mesmo modelo pedido por muitos e carregado e reservado uma vez
+PASS ModelScenariosTest :: cenario 08 - falha ao iniciar devolve a reserva, informa a causa e permite nova tentativa
+PASS ModelScenariosTest :: cenario 08 - falta de memoria ao abrir tambem devolve a reserva
+PASS ModelScenariosTest :: cenario 09 - cancelar o unico interessado cancela a carga e devolve tudo
+PASS ModelScenariosTest :: cenario 09 - modelo que fica pronto depois do cancelamento e fechado
+PASS ModelScenariosTest :: cenario 09 - se quem iniciou desiste, a carga continua para quem ainda espera
+PASS ModelScenariosTest :: cenario 11 - fechar o carregador fecha os ociosos uma unica vez
+PASS ModelScenariosTest :: cenario 11 - modelo em uso nunca e descarregado, nem em nivel critico
+PASS ModelScenariosTest :: cenario 12 - a variante segue o backend disponivel e a qualidade medida
+PASS ModelScenariosTest :: cenario 12 - trocar de backend libera o recurso anterior e a reserva dele
+PASS ModelScenariosTest :: cenario 22 - duzentos ciclos de carga e descarga terminam com reserva zero
+PASS NativeResourcesTest :: cancelamento na fila entre a concessao e a criacao e durante a criacao
+PASS NativeResourcesTest :: encerrar durante a abertura destroi o que nascer
+PASS NativeResourcesTest :: estresse de uso e fechamento concorrentes
+PASS NativeResourcesTest :: falha ao criar devolve a reserva
+PASS NativeResourcesTest :: falha ao destruir e registrada sem repetir
+PASS NativeResourcesTest :: fechar durante o uso espera o ultimo uso
+PASS NativeResourcesTest :: libera exatamente uma vez
+PASS NativeResourcesTest :: quantidade tem teto e esquecidos aparecem com dono tamanho e idade
+PASS NativeResourcesTest :: trocar libera o anterior antes de reservar o novo
+PASS PillarIntegrationTest :: comando rapido sob pressao critica nao carrega modelo e o custo e medido
+PASS PillarIntegrationTest :: modelo ocioso e descarregado sozinho e depois nada fica agendado
+PASS PillarIntegrationTest :: orcamento final respeita memoria e temperatura juntas
+PASS PillarIntegrationTest :: sessao real entra na conta e a emergencia a solta
+PASS PressureScenariosTest :: cenario 01 - com memoria disponivel tudo e permitido e o repouso nao le nada
+PASS PressureScenariosTest :: cenario 01 - swap nunca aumenta o orcamento nem o disponivel
+PASS PressureScenariosTest :: cenario 02 - perder a leitura nao reduz um nivel alto
+PASS PressureScenariosTest :: cenario 02 - sem leitura o nivel e desconhecido e nunca mais livre que o normal
+PASS PressureScenariosTest :: cenario 03 - moderada suspende so o segundo plano e reduz o orcamento
+PASS PressureScenariosTest :: cenario 04 - a descida espera estabilidade e passa por cada nivel
+PASS PressureScenariosTest :: cenario 04 - elevada deixa so comando, voz e conversa, sem trabalho pesado
+PASS PressureScenariosTest :: cenario 05 - a recuperacao passa por 40, 60, 80 e 100 e uma nova pressao restringe na hora
+PASS PressureScenariosTest :: cenario 05 - emergencia bloqueia, cancela, solta caches, buffers e modelos, nesta ordem
+PASS PressureScenariosTest :: cenario 15 - o ajuste nunca amplia a politica recebida em nenhum nivel
+PASS PressureScenariosTest :: cenario 15 - politica reduzida do hospedeiro vale no proximo pedido sem nova leitura
+PASS PressureScenariosTest :: cenario 20 - interface oculta solta cache mas nao e falta de memoria
+PASS PressureScenariosTest :: cenario 20 - jogo, camera e outro aplicativo nunca aumentam os limites
+PASS PressureScenariosTest :: cenario 20 - parar e fechar tiram o ouvinte, e iniciar de novo registra um so
+PASS PressureScenariosTest :: cenario 21 - comandos rapidos do pilar 03 funcionam em todos os niveis com a memoria toda reservada
+PASS PressureScenariosTest :: propriedade - a mesma sequencia produz as mesmas decisoes
+PASS PressureScenariosTest :: propriedade - o orcamento nunca aumenta com a severidade em nenhum perfil
+PASS PressureScenariosTest :: propriedade - os perfis seguem a RAM fisica e a falta de dado leva ao menor
+PASS ProcessRecoveryTest :: conta so encerramentos recentes por memoria e sinaliza os incertos
+PASS ProcessRecoveryTest :: estado ruim e descartado e apagado
+PASS ProcessRecoveryTest :: estado volta como sugestao
+PASS ProcessRecoveryTest :: falha do armazenamento nunca lanca
+PASS ProcessRecoveryTest :: primeiro inicio nao tem estado nem motivo de descarte
+PASS ProcessRecoveryTest :: so ids validos sem repeticao e no maximo oito
+PASS RamProfilesTest :: faixas de RAM fisica
+PASS RamProfilesTest :: limite alto do Android aumenta a reserva
+PASS RamProfilesTest :: orcamento normal igual ao teto do pilar 01
+PASS RamProfilesTest :: qualquer dado ausente ou restritivo leva ao perfil conservador
+PASS RamProfilesTest :: swap nao muda o perfil
+PASS RamProfilesTest :: tarefas e modelos por nivel
+PASS ResourceScenariosTest :: cenario 10 - excecao dentro da tarefa devolve a reserva
+PASS ResourceScenariosTest :: cenario 10 - falha ao criar ou destruir recurso nativo devolve a reserva
+PASS ResourceScenariosTest :: cenario 16 - cache cheio descarta o menos usado e nunca passa do limite
+PASS ResourceScenariosTest :: cenario 16 - entrada em uso so sai na devolucao
+PASS ResourceScenariosTest :: cenario 16 - o caro e o prioritario ficam, e a decisao se repete
+PASS ResourceScenariosTest :: cenario 17 - buffer devolvido volta zerado, uma vez so, e nunca vai a dois donos
+PASS ResourceScenariosTest :: cenario 17 - buffer so e reutilizado com tamanho, tipo e alinhamento compativeis
+PASS ResourceScenariosTest :: cenario 18 - excecao durante o uso nao prende o recurso, e o esquecido aparece no diagnostico
+PASS ResourceScenariosTest :: cenario 18 - fechar durante o uso espera o ultimo uso e destroi uma vez
+PASS ResourceScenariosTest :: cenario 19 - estado corrompido, do futuro, de outra versao ou ilegivel e descartado sem falhar
+PASS ResourceScenariosTest :: cenario 19 - reinicio traz so sugestoes, sem carregar nem reservar nada
+PASS ResourceScenariosTest :: cenario 22 - quinhentos ciclos nativos, de buffer e de cache nao deixam nada
+PASS ResourcesAuditTest :: buffer de comando local reaproveitado por conversa conta no orcamento
+PASS ResourcesAuditTest :: buffer parado de comando local nao tira a vaga dos comandos
+PASS ResourcesAuditTest :: guardar de novo o mesmo valor nao o fecha
+PASS ResourcesAuditTest :: limite antigo nao substitui o mais novo no consumidor
+PASS ResourcesAuditTest :: modelo ocioso vence sozinho no nivel normal
+PASS ResourcesAuditTest :: perda acumulada na cadeia de variantes respeita o limite
+PASS ResourcesAuditTest :: tarefa suspensa nao recebe buffer reaproveitado
+PASS ResourcesAuditTest :: troca com o anterior em uso conta os dois no orcamento
+PASS SecondAuditTest :: buffer parado nao mantem o aparelho acordando
+PASS SecondAuditTest :: falha de um consumidor nao o deixa sem limites para sempre
+PASS SecondAuditTest :: reaproveitar buffer nao conta como ultrapassagem na fila
+PASS SecondAuditTest :: regravar em paralelo nao descarta valor em uso
+PASS SecondControlAuditTest :: admissao hospedada segue contada ate o engine informar
+PASS SecondControlAuditTest :: comando rapido recusado pela sonda tenta de novo mesmo se ela acabou
+PASS SecondControlAuditTest :: entrar em jogo nao consulta a temperatura com a trava do controlador
+PASS SecondControlAuditTest :: modelo barrado pelo limite de pesados nao segura os leves
+PASS SecondControlAuditTest :: onLowMemory nao rebaixa um aviso critico
+PASS SecondControlAuditTest :: percentual antigo nao substitui o novo
+PASS SecondControlAuditTest :: sessao registrada antes de carregar nao parece queda do aparelho
+PASS SensingTest :: PSS respeita o intervalo e a repeticao mantem a hora original
+PASS SensingTest :: aviso do Android eleva e interface oculta nao
+PASS SensingTest :: campo ausente nao e impossivel
+PASS SensingTest :: campo impossivel derruba a leitura e a proxima boa recupera
+PASS SensingTest :: comeca desconhecido e aceita normal direto
+PASS SensingTest :: fracao da RAM fisica
+PASS SensingTest :: heap Java so conta com uso e maximo
+PASS SensingTest :: leitura vence depois do prazo e so entao
+PASS SensingTest :: mais grave le mais vezes e nunca abaixo do minimo
+PASS SensingTest :: margens sobre o limite do Android
+PASS SensingTest :: menos memoria nunca reduz o nivel e swap nao conta
+PASS SensingTest :: moderado sem leitura vira desconhecido so depois da espera
+PASS SensingTest :: pausa nao conta como estabilidade
+PASS SensingTest :: perder a leitura mantem nivel alto e zera a espera
+PASS SensingTest :: recaida zera a espera
+PASS SensingTest :: repouso normal nao agenda leitura
+PASS SensingTest :: resposta fora de ordem e recusada sem marcar inconsistencia
+PASS SensingTest :: sem leitura confiavel nunca e normal e aviso mais grave prevalece
+PASS SensingTest :: sobe na hora e desce um nivel por espera completa
+PASS SixthControlAuditTest :: recusa de um pedido nao desfaz a admissao concedida a outro do mesmo modelo
+PASS SmartModelLoaderTest :: abertura que lanca devolve a reserva e pode ser repetida
+PASS SmartModelLoaderTest :: cancelamento durante LOADING sem ninguem esperando devolve tudo
+PASS SmartModelLoaderTest :: cancelamento entre a concessao e a abertura nao abre o modelo
+PASS SmartModelLoaderTest :: cancelamento na fila da reserva nao deixa nada para tras
+PASS SmartModelLoaderTest :: coordenador que recusa volta a UNLOADED e o motivo chega a todos
+PASS SmartModelLoaderTest :: dependencia fica retida enquanto o dependente estiver em memoria
+PASS SmartModelLoaderTest :: encerramento exatamente na concessao nao abre o modelo
+PASS SmartModelLoaderTest :: encerrar com modelo em uso espera a devolucao
+PASS SmartModelLoaderTest :: encerrar durante a carga recusa quem espera
+PASS SmartModelLoaderTest :: estresse com threads nunca duplica nem perde um modelo
+PASS SmartModelLoaderTest :: fechamento que lanca ainda devolve a reserva
+PASS SmartModelLoaderTest :: inatividade nivel critico e proximo vencimento
+PASS SmartModelLoaderTest :: liberacao dupla e uso depois de fechar
+PASS SmartModelLoaderTest :: modelo ocioso da lugar a outro que nao caberia
+PASS SmartModelLoaderTest :: modelo que abre apesar do cancelamento e fechado
+PASS SmartModelLoaderTest :: pedido mais importante nao espera na fila com a prioridade do outro
+PASS SmartModelLoaderTest :: pedidos simultaneos compartilham uma unica carga
+PASS SmartModelLoaderTest :: quem iniciou cancela e a carga continua para quem espera
+PASS SmartModelLoaderTest :: reserva o pico antes de abrir e reduz ao estavel depois
+PASS TensorPoolTest :: alinhamento pedido e entregue com o tamanho exato
+PASS TensorPoolTest :: dados e posicao de um pedido nao aparecem no seguinte
+PASS TensorPoolTest :: devolucao repetida nao entrega o mesmo buffer a dois pedidos
+PASS TensorPoolTest :: estresse nunca empresta o mesmo buffer duas vezes
+PASS TensorPoolTest :: falha de alocacao devolve a reserva
+PASS TensorPoolTest :: parados tem teto e saem sob pressao
+PASS TensorPoolTest :: recusa solta os parados e tenta outra vez
+PASS TensorPoolTest :: so reaproveita com tamanho tipo e alinhamento iguais
+PASS ThirdControlAuditTest :: admissao concedida continua contada antes de a sessao abrir
+PASS ThirdControlAuditTest :: carga que dura duas leituras nao parece queda do aparelho

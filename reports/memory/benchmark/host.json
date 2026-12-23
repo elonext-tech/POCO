@@ -1,0 +1,35 @@
+{
+    "commit": "d9fc609454e2a689f52d0a01b2a575cbf5cc42f1",
+    "warning": "Computador, com sinais simulados: não representa um POCO.",
+    "cost": {
+        "environment": "HOST_JVM",
+        "sdk": 36,
+        "limits": {
+            "samples": 20000,
+            "medianNs": 307,
+            "p95Ns": 586
+        },
+        "reserve": {
+            "samples": 20000,
+            "medianNs": 1241,
+            "p95Ns": 2563
+        },
+        "localCommand": {
+            "samples": 20000,
+            "medianNs": 731,
+            "p95Ns": 1157
+        },
+        "refresh": {
+            "samples": 200,
+            "medianNs": 87736,
+            "p95Ns": 416039
+        },
+        "residentBeforeKb": 217588,
+        "residentAfterKb": 234168
+    },
+    "commands": 2000,
+    "aloneMedianNs": 79110,
+    "guardedMedianNs": 80813,
+    "criticalMedianNs": 66923,
+    "addedMedianNs": 1703
+}
