@@ -18,6 +18,16 @@ import com.elonext.poco.core.policy.WorkPriority
 import com.elonext.poco.core.policy.WorkRequest
 import com.elonext.poco.core.runtime.Backend
 import com.elonext.poco.core.runtime.Operation
+import com.elonext.poco.instant.InstantEngine
+import com.elonext.poco.instant.InstantPlatform
+import com.elonext.poco.instant.InstantState
+import com.elonext.poco.instant.contracts.Action
+import com.elonext.poco.instant.contracts.ActionExecutor
+import com.elonext.poco.instant.contracts.ActionResult
+import com.elonext.poco.instant.contracts.ActionState
+import com.elonext.poco.instant.contracts.AppCatalog
+import com.elonext.poco.instant.contracts.InstalledApp
+import com.elonext.poco.instant.contracts.InstantRequest
 import com.elonext.poco.memory.MemoryController
 import com.elonext.poco.memory.contracts.MemoryCapabilities
 import com.elonext.poco.memory.contracts.MemoryPlatform
@@ -169,6 +179,33 @@ class PillarIntegrationTest {
                 assertTrue("$i: $whole", whole is Admission.Granted)
                 (whole as Admission.Granted).close()
                 assertTrue(s.host.admit(WorkRequest("demais$i", WorkPriority.USER_VISIBLE, limit + 1)) is Admission.Refused)
+            }
+        }
+    }
+
+    private class Phone : AppCatalog, ActionExecutor {
+        var done = 0
+        override suspend fun installed() = listOf(InstalledApp("com.whatsapp", "WhatsApp"))
+        override fun observe(onChange: () -> Unit) = AutoCloseable {}
+        override fun unavailable(action: Action): ActionResult? = null
+        override suspend fun execute(action: Action): ActionResult { done++; return ActionResult(ActionState.DISPATCHED) }
+    }
+
+    @Test
+    fun `comando real do Instant Response roda em qualquer nivel sem ler a bateria`() = runTest {
+        Stack(this).use { s ->
+            runCurrent()
+            val phone = Phone()
+            InstantEngine(InstantPlatform(s.host, phone, phone, 36)).use { instant ->
+                val percents = listOf(80, 25, 12, 4)
+                for (percent in percents) {
+                    s.lab.percent(percent)
+                    val reads = s.lab.phone.samples
+                    val outcome = withContext(Dispatchers.Default) { instant.handle(InstantRequest("Abre o WhatsApp.")) }
+                    assertEquals("$percent%", InstantState.DISPATCHED, outcome.state)
+                    assertEquals(reads, s.lab.phone.samples)
+                }
+                assertEquals(percents.size, phone.done)
             }
         }
     }
