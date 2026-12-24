@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 390,
- "eventHash": "2281346bb7af8e12e7033c9f695361686c2c95da8ec36a25c1a720e97da4ac60",
- "updatedAt": "2026-12-24T10:44:07Z",
+ "seq": 421,
+ "eventHash": "128453db9ed6f59b6f39b0e498b641c38e56edd5b83fddc457ba09570a9360f7",
+ "updatedAt": "2026-12-24T21:51:20Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -31373,6 +31373,2053 @@
    "verifiedBy": null,
    "seq": 377,
    "updatedAt": "2026-12-24T04:11:35Z"
+  },
+  "VE-01.1": {
+   "id": "VE-01.1",
+   "component": "VE-01",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+    "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-01.2": {
+   "id": "VE-01.2",
+   "component": "VE-01",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+    "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-01.3": {
+   "id": "VE-01.3",
+   "component": "VE-01",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+    "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-01.4": {
+   "id": "VE-01.4",
+   "component": "VE-01",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+    "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-02.1": {
+   "id": "VE-02.1",
+   "component": "VE-02",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AudioDevices.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.capture.AudioDevicesCaptureTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-02.2": {
+   "id": "VE-02.2",
+   "component": "VE-02",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AudioDevices.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.capture.AudioDevicesCaptureTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-02.3": {
+   "id": "VE-02.3",
+   "component": "VE-02",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AudioDevices.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.capture.AudioDevicesCaptureTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-02.4": {
+   "id": "VE-02.4",
+   "component": "VE-02",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Homologação em aparelho adiada pelo proprietário.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-03.1": {
+   "id": "VE-03.1",
+   "component": "VE-03",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest",
+    "voice-local::com.elonext.poco.voice.android.capture.SelectedMicrophoneTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-03.2": {
+   "id": "VE-03.2",
+   "component": "VE-03",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest",
+    "voice-local::com.elonext.poco.voice.android.capture.SelectedMicrophoneTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-03.3": {
+   "id": "VE-03.3",
+   "component": "VE-03",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest",
+    "voice-local::com.elonext.poco.voice.android.capture.SelectedMicrophoneTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-03.4": {
+   "id": "VE-03.4",
+   "component": "VE-03",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Homologação em aparelho adiada pelo proprietário.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-04.1": {
+   "id": "VE-04.1",
+   "component": "VE-04",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/AdaptiveGain.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/Levels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.GainAndResamplerTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-04.2": {
+   "id": "VE-04.2",
+   "component": "VE-04",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/AdaptiveGain.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/Levels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.GainAndResamplerTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-04.3": {
+   "id": "VE-04.3",
+   "component": "VE-04",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-04.4": {
+   "id": "VE-04.4",
+   "component": "VE-04",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Homologação em aparelho adiada pelo proprietário.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-05.2": {
+   "id": "VE-05.2",
+   "component": "VE-05",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-05.3": {
+   "id": "VE-05.3",
+   "component": "VE-05",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SuppressorTrial.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-05.4": {
+   "id": "VE-05.4",
+   "component": "VE-05",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SuppressorTrial.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-06.1": {
+   "id": "VE-06.1",
+   "component": "VE-06",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-06.2": {
+   "id": "VE-06.2",
+   "component": "VE-06",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-06.3": {
+   "id": "VE-06.3",
+   "component": "VE-06",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-06.4": {
+   "id": "VE-06.4",
+   "component": "VE-06",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Homologação em aparelho adiada pelo proprietário.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-07.1": {
+   "id": "VE-07.1",
+   "component": "VE-07",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-07.2": {
+   "id": "VE-07.2",
+   "component": "VE-07",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-07.3": {
+   "id": "VE-07.3",
+   "component": "VE-07",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SpeechGate.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EnergyVoiceDetector.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-07.4": {
+   "id": "VE-07.4",
+   "component": "VE-07",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SpeechGate.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EnergyVoiceDetector.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-08.1": {
+   "id": "VE-08.1",
+   "component": "VE-08",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EndOfSpeech.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-08.2": {
+   "id": "VE-08.2",
+   "component": "VE-08",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EndOfSpeech.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-08.3": {
+   "id": "VE-08.3",
+   "component": "VE-08",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-08.4": {
+   "id": "VE-08.4",
+   "component": "VE-08",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EndOfSpeech.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-09.3": {
+   "id": "VE-09.3",
+   "component": "VE-09",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-09.4": {
+   "id": "VE-09.4",
+   "component": "VE-09",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-10.1": {
+   "id": "VE-10.1",
+   "component": "VE-10",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-10.2": {
+   "id": "VE-10.2",
+   "component": "VE-10",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0010 — licença comercial não comprovada.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-10.4": {
+   "id": "VE-10.4",
+   "component": "VE-10",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/model/VoiceModelStore.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+    "voice-local::com.elonext.poco.voice.model.VoiceModelStoreTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-11.1": {
+   "id": "VE-11.1",
+   "component": "VE-11",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/model/TwoPassRecognition.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.model.TwoPassRecognitionTest",
+    "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-11.2": {
+   "id": "VE-11.2",
+   "component": "VE-11",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-11.3": {
+   "id": "VE-11.3",
+   "component": "VE-11",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/model/TwoPassRecognition.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.model.TwoPassRecognitionTest",
+    "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-11.4": {
+   "id": "VE-11.4",
+   "component": "VE-11",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/model/TwoPassRecognition.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.model.TwoPassRecognitionTest",
+    "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-12.1": {
+   "id": "VE-12.1",
+   "component": "VE-12",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.SpokenLanguageTest",
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-12.2": {
+   "id": "VE-12.2",
+   "component": "VE-12",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-12.3": {
+   "id": "VE-12.3",
+   "component": "VE-12",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-12.4": {
+   "id": "VE-12.4",
+   "component": "VE-12",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.SpokenLanguageTest",
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-13.1": {
+   "id": "VE-13.1",
+   "component": "VE-13",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-13.2": {
+   "id": "VE-13.2",
+   "component": "VE-13",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-13.3": {
+   "id": "VE-13.3",
+   "component": "VE-13",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-13.4": {
+   "id": "VE-13.4",
+   "component": "VE-13",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-14.1": {
+   "id": "VE-14.1",
+   "component": "VE-14",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/ContextualVocabulary.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-14.2": {
+   "id": "VE-14.2",
+   "component": "VE-14",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-14.3": {
+   "id": "VE-14.3",
+   "component": "VE-14",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/ContextualVocabulary.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-14.4": {
+   "id": "VE-14.4",
+   "component": "VE-14",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/ContextualVocabulary.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-15.1": {
+   "id": "VE-15.1",
+   "component": "VE-15",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-15.2": {
+   "id": "VE-15.2",
+   "component": "VE-15",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-15.3": {
+   "id": "VE-15.3",
+   "component": "VE-15",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-16.1": {
+   "id": "VE-16.1",
+   "component": "VE-16",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/speaker/SpeakerProfiles.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/vault/KeystoreVault.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.speaker.SpeakerProfilesTest",
+    "voice-local::com.elonext.poco.voice.android.vault.KeystoreVaultTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-16.2": {
+   "id": "VE-16.2",
+   "component": "VE-16",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-16.3": {
+   "id": "VE-16.3",
+   "component": "VE-16",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/speaker/SpeakerProfiles.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/vault/KeystoreVault.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.speaker.SpeakerProfilesTest",
+    "voice-local::com.elonext.poco.voice.android.vault.KeystoreVaultTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-16.4": {
+   "id": "VE-16.4",
+   "component": "VE-16",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/speaker/SpeakerProfiles.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/vault/KeystoreVault.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.speaker.SpeakerProfilesTest",
+    "voice-local::com.elonext.poco.voice.android.vault.KeystoreVaultTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-17.1": {
+   "id": "VE-17.1",
+   "component": "VE-17",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-17.2": {
+   "id": "VE-17.2",
+   "component": "VE-17",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-17.3": {
+   "id": "VE-17.3",
+   "component": "VE-17",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-17.4": {
+   "id": "VE-17.4",
+   "component": "VE-17",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-18.1": {
+   "id": "VE-18.1",
+   "component": "VE-18",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-18.2": {
+   "id": "VE-18.2",
+   "component": "VE-18",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-18.3": {
+   "id": "VE-18.3",
+   "component": "VE-18",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-18.4": {
+   "id": "VE-18.4",
+   "component": "VE-18",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-19.1": {
+   "id": "VE-19.1",
+   "component": "VE-19",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-19.2": {
+   "id": "VE-19.2",
+   "component": "VE-19",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-19.3": {
+   "id": "VE-19.3",
+   "component": "VE-19",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-19.4": {
+   "id": "VE-19.4",
+   "component": "VE-19",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-20.1": {
+   "id": "VE-20.1",
+   "component": "VE-20",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/speech/AndroidLocalVoice.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.speech.AndroidLocalVoiceTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-20.2": {
+   "id": "VE-20.2",
+   "component": "VE-20",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0010 — licença comercial não comprovada.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-20.3": {
+   "id": "VE-20.3",
+   "component": "VE-20",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-20.4": {
+   "id": "VE-20.4",
+   "component": "VE-20",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/speech/AndroidLocalVoice.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.speech.AndroidLocalVoiceTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-21.1": {
+   "id": "VE-21.1",
+   "component": "VE-21",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/SpokenText.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/Numbers.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.speech.SpokenTextTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-21.2": {
+   "id": "VE-21.2",
+   "component": "VE-21",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/SpokenText.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/Numbers.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.speech.SpokenTextTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-21.4": {
+   "id": "VE-21.4",
+   "component": "VE-21",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-22.1": {
+   "id": "VE-22.1",
+   "component": "VE-22",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/BargeIn.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-22.2": {
+   "id": "VE-22.2",
+   "component": "VE-22",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/BargeIn.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-22.3": {
+   "id": "VE-22.3",
+   "component": "VE-22",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/BargeIn.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-22.4": {
+   "id": "VE-22.4",
+   "component": "VE-22",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Homologação em aparelho adiada pelo proprietário.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-23.1": {
+   "id": "VE-23.1",
+   "component": "VE-23",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceResourceGovernor.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoicePlan.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest",
+    "voice-local::com.elonext.poco.voice.PillarIntegrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-23.2": {
+   "id": "VE-23.2",
+   "component": "VE-23",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceResourceGovernor.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoicePlan.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest",
+    "voice-local::com.elonext.poco.voice.PillarIntegrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-23.3": {
+   "id": "VE-23.3",
+   "component": "VE-23",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceResourceGovernor.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoicePlan.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest",
+    "voice-local::com.elonext.poco.voice.PillarIntegrationTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-23.4": {
+   "id": "VE-23.4",
+   "component": "VE-23",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Homologação em aparelho adiada pelo proprietário.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-24.1": {
+   "id": "VE-24.1",
+   "component": "VE-24",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceMetrics.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnostics.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.benchmark.VoiceMetricsTest",
+    "voice-local::com.elonext.poco.voice.benchmark.VoiceDiagnosticsTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-24.3": {
+   "id": "VE-24.3",
+   "component": "VE-24",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceMetrics.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnostics.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.benchmark.VoiceMetricsTest",
+    "voice-local::com.elonext.poco.voice.benchmark.VoiceDiagnosticsTest"
+   ],
+   "result": "Testes locais aprovados. Revisão independente pendente.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-24.4": {
+   "id": "VE-24.4",
+   "component": "VE-24",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "Homologação em aparelho adiada pelo proprietário.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-25.4": {
+   "id": "VE-25.4",
+   "component": "VE-25",
+   "pillar": "07",
+   "state": "BLOCKED",
+   "implementation": [],
+   "tests": [],
+   "result": "B-0011 — falta evidência com modelos ou corpus real.",
+   "commit": "5c5a144",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [],
+   "verifiedBy": null,
+   "seq": 409,
+   "updatedAt": "2026-12-24T21:46:18Z"
+  },
+  "VE-05.1": {
+   "id": "VE-05.1",
+   "component": "VE-05",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest"
+   ],
+   "result": "Captura simulada informa indisponibilidade, falha ou estado do efeito.",
+   "commit": "51205d4",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 418,
+   "updatedAt": "2026-12-24T21:48:51Z"
+  },
+  "VE-09.1": {
+   "id": "VE-09.1",
+   "component": "VE-09",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+   ],
+   "result": "Parcial publicada durante captura antes de qualquer ação. Resultado final após o silêncio.",
+   "commit": "51205d4",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 418,
+   "updatedAt": "2026-12-24T21:48:51Z"
+  },
+  "VE-09.2": {
+   "id": "VE-09.2",
+   "component": "VE-09",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-onnx/src/main/kotlin/com/elonext/poco/voice/onnx/Beam.kt",
+    "voice-onnx/src/main/kotlin/com/elonext/poco/voice/onnx/ZipformerRecognizer.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.onnx.SearchTest"
+   ],
+   "result": "Prefixo estável preservado a cada atualização e no final do feixe.",
+   "commit": "51205d4",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 418,
+   "updatedAt": "2026-12-24T21:48:51Z"
+  },
+  "VE-15.4": {
+   "id": "VE-15.4",
+   "component": "VE-15",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+   ],
+   "tests": [
+    "voice-policy"
+   ],
+   "result": "WakeWordDetector permanece apenas contrato. Política veda escuta permanente.",
+   "commit": "51205d4",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 418,
+   "updatedAt": "2026-12-24T21:48:51Z"
+  },
+  "VE-25.2": {
+   "id": "VE-25.2",
+   "component": "VE-25",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "tools/voice/build_corpus.py",
+    "reports/voice/corpus/trava.json"
+   ],
+   "tests": [
+    "voice-corpus"
+   ],
+   "result": "Testes de hashes, gravações repetidas e separação de locutores passaram. A medição final continua pendente.",
+   "commit": "51205d4",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 418,
+   "updatedAt": "2026-12-24T21:48:51Z"
+  },
+  "VE-24.2": {
+   "id": "VE-24.2",
+   "component": "VE-24",
+   "pillar": "07",
+   "state": "TESTED",
+   "implementation": [
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnostics.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/VoiceEngineFactory.kt"
+   ],
+   "tests": [
+    "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+    "voice-local::com.elonext.poco.voice.benchmark.VoiceDiagnosticsTest"
+   ],
+   "result": "Percentis em amostras controladas. CPU do processo e reservas de modelos documentadas, sem medição física.",
+   "commit": "58e5c98",
+   "evidence": [],
+   "limitations": [],
+   "implementedBy": [
+    "software-engineer"
+   ],
+   "verifiedBy": null,
+   "seq": 420,
+   "updatedAt": "2026-12-24T21:51:05Z"
   }
  },
  "tasks": {
@@ -32162,6 +34209,81 @@
    "commit": "d4e088f",
    "approval": "PENDING",
    "result": "Pilares 01 a 06 consolidados; nenhum aprovado",
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0023": {
+   "id": "T-0023",
+   "title": "Continuidade de voz, captura segura e validação local",
+   "pillar": "07",
+   "component": null,
+   "requirement": null,
+   "agent": "software-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "FAILED",
+   "createdAt": "2026-12-24T21:37:19Z",
+   "startedAt": "2026-12-24T21:37:19Z",
+   "finishedAt": "2026-12-24T21:51:20Z",
+   "durationSeconds": 841,
+   "files": [
+    "docs/voice/INTEGRATION.md",
+    "docs/voice/SECURITY.md",
+    "reports/voice/MATRIX.md",
+    "reports/voice/TESTS.md",
+    "tests/policy/test_project_policy.py",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnostics.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt",
+    "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+    "voice-core/src/test/kotlin/com/elonext/poco/voice/VoiceEngineTest.kt",
+    "voice-core/src/test/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnosticsTest.kt",
+    "voice-core/src/test/kotlin/com/elonext/poco/voice/command/VoiceCommandRouterTest.kt",
+    "voice-core/src/test/kotlin/com/elonext/poco/voice/governor/VoicePlannerTest.kt",
+    "voice-core/src/test/kotlin/com/elonext/poco/voice/language/DictionaryTest.kt",
+    "voice-core/src/test/kotlin/com/elonext/poco/voice/language/SpokenLanguageTest.kt",
+    "voice-onnx/build.gradle.kts",
+    "voice-onnx/src/test/kotlin/com/elonext/poco/voice/onnx/OtherModelsTest.kt",
+    "voice-onnx/src/test/kotlin/com/elonext/poco/voice/onnx/VoiceEvaluationTest.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/VoiceEngineFactory.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+    "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AudioDevices.kt",
+    "voice/src/test/kotlin/com/elonext/poco/voice/android/capture/AudioDevicesCaptureTest.kt",
+    "voice/src/test/kotlin/com/elonext/poco/voice/android/capture/SelectedMicrophoneTest.kt"
+   ],
+   "tests": {
+    "run": 2009,
+    "passed": 2006,
+    "failed": 1,
+    "skipped": 2
+   },
+   "bugs": [
+    "BUG-0018",
+    "BUG-0019",
+    "BUG-0020",
+    "BUG-0021",
+    "BUG-0022",
+    "BUG-0023",
+    "BUG-0024",
+    "BUG-0025"
+   ],
+   "blockers": [
+    "B-0010",
+    "B-0011",
+    "B-0012"
+   ],
+   "evidence": [],
+   "commit": "58e5c98",
+   "approval": "PENDING",
+   "result": "Entrega parcial. 69 critérios com teste local, 8 bugs resolvidos. Falta medir áudio final e latência com modelos verificados, resolver licenças e concluir auditorias. Ver reports/voice/TESTS.md e MATRIX.md. Sem aprovação.",
    "metrics": {
     "tokensIn": null,
     "tokensOut": null,
@@ -35776,100 +37898,986 @@
    "commit": "37e60e0",
    "durationSeconds": null,
    "at": "2026-12-24T04:11:11Z"
+  },
+  "voice-local": {
+   "suite": "voice-local",
+   "command": "./gradlew --max-workers=3 :voice-core:test :voice-onnx:test :voice:testDebugUnitTest :voice:assembleRelease --continue :voice-onnx:realModelTest --tests '*OtherModelsTest.sileroSilenceAndReset' -Ppoco.voice.models=/workspace/voice-models :voice:lintRelease",
+   "environment": "host",
+   "passed": 220,
+   "failed": 0,
+   "skipped": 2,
+   "cases": {
+    "com.elonext.poco.voice.JarvisRegressionTest": {
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.PillarIntegrationTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.VoiceEngineTest": {
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.audio.DetectionAndTurnTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.audio.EchoAndInterruptionTest": {
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.audio.GainAndResamplerTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.audio.HumanVoiceAudioTest": {
+     "passed": 0,
+     "failed": 0,
+     "skipped": 2
+    },
+    "com.elonext.poco.voice.audio.SuppressorAndCalibrationTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.benchmark.VoiceDiagnosticsTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.benchmark.VoiceMetricsTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.command.VoiceCommandRouterTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.governor.VoicePlannerTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.language.DictionaryTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.language.PhraseSenseTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.language.SlangEngineTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.language.SpokenLanguageTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.model.TwoPassRecognitionTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.model.VoiceModelCatalogTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.model.VoiceModelStoreTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.speaker.SpeakerProfilesTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.speech.SpeechChunksTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.speech.SpokenTextTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.onnx.OtherModelsTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.onnx.SearchTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.onnx.VoiceEvaluationTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.android.MergedManifestTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest": {
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.android.capture.AudioDevicesCaptureTest": {
+     "passed": 30,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.android.capture.SelectedMicrophoneTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.android.speech.AndroidLocalVoiceTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.android.speech.NeuralVoiceTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.voice.android.vault.KeystoreVaultTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": null,
+   "commit": "58e5c98",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:50:56Z"
+  },
+  "voice-python": {
+   "suite": "voice-python",
+   "command": "python3 -m unittest discover -s tests/voice",
+   "environment": "host",
+   "passed": 40,
+   "failed": 1,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": null,
+   "commit": "5c5a144",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:46:42Z"
+  },
+  "voice-regression": {
+   "suite": "voice-regression",
+   "command": "./gradlew --max-workers=3 :core:test :neural-core:test :instant-core:test :thermal-core:test :memory-core:test :battery-core:test :engine:testDebugUnitTest :neural:testDebugUnitTest :instant:testDebugUnitTest :thermal:testDebugUnitTest :memory:testDebugUnitTest :battery:testDebugUnitTest --continue",
+   "environment": "host",
+   "passed": 1728,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {
+    "com.elonext.poco.battery.BatteryControllerTest": {
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.PillarIntegrationTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.audit.FirstAuditTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.audit.SecondAuditTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.governor.GovernorTest": {
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.meter.MeterTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.BatteryPropertiesTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.ChargerScenariosTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.CriticalScenariosTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.HostScenariosTest": {
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.LevelScenariosTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.MeterScenariosTest": {
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.QueueScenariosTest": {
+     "passed": 15,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.RaceScenariosTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.ReadingScenariosTest": {
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.RestrictionScenariosTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.scenario.TaskEnergyScenariosTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.sensing.SensingTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.battery.android.AndroidBatteryPlatformTest": {
+     "passed": 60,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.AbiAnalyzerTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.AdaptiveConfigurationTest": {
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.AndroidAnalyzerTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.AuditRegressionTest": {
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.BoundedBenchmarkTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.CapabilityRegistryTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.CatalogTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.CpuAnalyzerTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.DeviceDetectorTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.DiagnosticEngineTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.FactTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.FutureDeviceTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.GenericFallbackTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.GpuAnalyzerTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.HyperOsAdapterTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.MemoryAnalyzerTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.MiuiAdapterTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.NeuralProfileTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.PermissionTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.PocoEngineTest": {
+     "passed": 33,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.ProviderContractTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RealCatalogModelTest": {
+     "passed": 109,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RealCatalogTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.ResourcePolicyTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RuntimeExecutorTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.RuntimeSelectorTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SafeFallbackTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SchemaMigrationsTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SignedCatalogUpdateTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SnapshotCodecTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SocDetectorTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.StorageAnalyzerTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.SystemStateTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.core.ValidationEngineTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.engine.AndroidProvidersTest": {
+     "passed": 231,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.AuditTest": {
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.CriteriaTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.EvaluationTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.InstantEngineTest": {
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.apps.AppResolverTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.decision.DecisionTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.deeplink.DeepLinksTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.intent.FastIntentEngineTest": {
+     "passed": 43,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.language.LanguageNormalizerTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.language.NamesTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.memory.MemoryTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.registry.CommandRegistryTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.runtime.PrioritySchedulerTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.utility.QuickUtilitiesTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.android.AndroidActionExecutorTest": {
+     "passed": 21,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.instant.android.AndroidAppCatalogTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.MemoryControllerTest": {
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.MemoryHostTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.PillarIntegrationTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.ControlAuditTest": {
+     "passed": 14,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.FifthControlAuditTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.FourthControlAuditTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.ResourcesAuditTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.SecondAuditTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.SecondControlAuditTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.SixthControlAuditTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.audit.ThirdControlAuditTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.benchmark.ModelCycleBenchmarkTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.cache.CostAwareCacheTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.governor.AllocationCoordinatorTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.governor.MemoryBudgetTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.KvCacheManagerTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.MappedModelRepositoryTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.ModelPolicyTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.ModelRegistryTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.model.SmartModelLoaderTest": {
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.policy.FuturePolicyTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.profile.RamProfilesTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.recovery.ProcessRecoveryTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.resource.NativeResourcesTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.ConcurrencyScenariosTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.ModelScenariosTest": {
+     "passed": 13,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.PressureScenariosTest": {
+     "passed": 18,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.scenario.ResourceScenariosTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.sensing.SensingTest": {
+     "passed": 19,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.tensor.TensorPoolTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.android.AndroidMemoryPlatformTest": {
+     "passed": 80,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.memory.android.FileStateStoreTest": {
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.BudgetTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.HostReport": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.ModelFilesTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.NeuralBenchmarkTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.NeuralEngineTest": {
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.ReferenceCpuBackendTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.RouterTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.RuntimePreparationTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.SchedulerTest": {
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.SecureModelStoreTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.SessionManagerTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.TensorSpecTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.TensorTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditConcurrencyTest": {
+     "passed": 16,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditEngineRound2Test": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditFuzzTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditNumericTest": {
+     "passed": 1,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditStoreRound2Test": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.audit.AuditStoreTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.android.AuditCompiledBackendTest": {
+     "passed": 4,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.android.BatteryEnergyTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.android.FileCalibrationStoreTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.neural.android.NeuralAndroidTest": {
+     "passed": 22,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.AuditRegressionTest": {
+     "passed": 17,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.NeuralIntegrationTest": {
+     "passed": 2,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.ThermalControllerTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.ThermalHostTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.AcceleratorGovernorTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.BackgroundWorkGovernorTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.CooldownManagerTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.CpuGovernorTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.EmergencyGuardTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.InferenceOptimizerTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.ResourceCoordinatorTest": {
+     "passed": 12,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.ThermalBudgetGovernorTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.ThermalProfileTest": {
+     "passed": 6,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.governor.ThermalStateMachineTest": {
+     "passed": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.scenario.CompatibilityScenariosTest": {
+     "passed": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.scenario.SignalScenariosTest": {
+     "passed": 20,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.scenario.ThermalPropertiesTest": {
+     "passed": 9,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.scenario.WorkScenariosTest": {
+     "passed": 15,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.sensing.AdaptiveSamplerTest": {
+     "passed": 5,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.sensing.HeadroomGateTest": {
+     "passed": 3,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.sensing.RiskClassifierTest": {
+     "passed": 10,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.sensing.SensorReliabilityTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.sensing.TrendEstimatorTest": {
+     "passed": 11,
+     "failed": 0,
+     "skipped": 0
+    },
+    "com.elonext.poco.thermal.android.AndroidThermalPlatformTest": {
+     "passed": 32,
+     "failed": 0,
+     "skipped": 0
+    }
+   },
+   "source": "junit",
+   "evidence": null,
+   "commit": "5c5a144",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:46:59Z"
+  },
+  "voice-policy": {
+   "suite": "voice-policy",
+   "command": "python3 -m unittest discover -s tests/policy",
+   "environment": "host",
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": null,
+   "commit": "5c5a144",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:47:08Z"
+  },
+  "voice-corpus": {
+   "suite": "voice-corpus",
+   "command": "python3 -m unittest discover -s tests/voice -p test_corpus.py",
+   "environment": "host",
+   "passed": 14,
+   "failed": 0,
+   "skipped": 0,
+   "cases": {},
+   "source": "manual",
+   "evidence": null,
+   "commit": "51205d4",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:48:42Z"
   }
  },
  "runs": [
-  {
-   "suite": "instant-policy",
-   "command": "python3 -m unittest discover -s tests/policy",
-   "environment": "host",
-   "passed": 8,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/instant/tests/policy.txt",
-   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
-   "durationSeconds": null,
-   "at": "2026-12-23T15:41:52Z"
-  },
-  {
-   "suite": "instant-homologation-tools",
-   "command": "python3 -m unittest discover -s tests/homologation",
-   "environment": "host",
-   "passed": 34,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/instant/tests/homologation.txt",
-   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
-   "durationSeconds": null,
-   "at": "2026-12-23T15:41:53Z"
-  },
-  {
-   "suite": "instant-lint",
-   "command": "./gradlew :instant:lintRelease",
-   "environment": "host",
-   "passed": 1,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/instant/tests/lint.txt",
-   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
-   "durationSeconds": null,
-   "at": "2026-12-23T15:41:54Z"
-  },
-  {
-   "suite": "instant-supply-chain",
-   "command": "python3 tools/security/supply_chain.py --instant",
-   "environment": "host",
-   "passed": 1,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/instant/vulnerabilities.json",
-   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
-   "durationSeconds": null,
-   "at": "2026-12-23T15:41:55Z"
-  },
-  {
-   "suite": "instant-regression-core",
-   "command": "./gradlew :core:test --rerun",
-   "environment": "host",
-   "passed": 321,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/instant/tests/core-regression.txt",
-   "commit": "2db26bcf73963c054f78dacb58a49f670f37d5be",
-   "durationSeconds": null,
-   "at": "2026-12-23T15:41:57Z"
-  },
-  {
-   "suite": "instant-regression-engine",
-   "command": "./gradlew :engine:testDebugUnitTest --rerun",
-   "environment": "host",
-   "passed": 231,
-   "failed": 0,
-   "skipped": 0,
-   "source": "manual",
-   "evidence": "reports/instant/tests/engine-regression.txt",
-   "commit": "2db26bcf73963c054f78dacb58a49f670f37d5be",
-   "durationSeconds": null,
-   "at": "2026-12-23T15:41:58Z"
-  },
-  {
-   "suite": "neural-core-unit",
-   "command": "./gradlew :neural-core:test",
-   "environment": "host",
-   "passed": 155,
-   "failed": 0,
-   "skipped": 0,
-   "source": "junit",
-   "evidence": "reports/neural/tests/core-unit-3.txt",
-   "commit": "38c3d813eda7878ed70d4c264bb0e9078337f61c",
-   "durationSeconds": null,
-   "at": "2026-12-23T15:41:59Z"
-  },
   {
    "suite": "neural-android-unit",
    "command": "./gradlew :neural:testDebugUnitTest",
@@ -37078,6 +40086,97 @@
    "commit": "37e60e0",
    "durationSeconds": null,
    "at": "2026-12-24T04:11:11Z"
+  },
+  {
+   "suite": "voice-local",
+   "command": "./gradlew --max-workers=3 :voice-core:test :voice-onnx:test :voice:testDebugUnitTest :voice:assembleRelease --continue :voice-onnx:realModelTest --tests '*OtherModelsTest.sileroSilenceAndReset' -Ppoco.voice.models=/workspace/voice-models :voice:lintRelease",
+   "environment": "host",
+   "passed": 217,
+   "failed": 0,
+   "skipped": 2,
+   "source": "junit",
+   "evidence": null,
+   "commit": "5c5a144",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:46:10Z"
+  },
+  {
+   "suite": "voice-python",
+   "command": "python3 -m unittest discover -s tests/voice",
+   "environment": "host",
+   "passed": 40,
+   "failed": 1,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": null,
+   "commit": "5c5a144",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:46:42Z"
+  },
+  {
+   "suite": "voice-regression",
+   "command": "./gradlew --max-workers=3 :core:test :neural-core:test :instant-core:test :thermal-core:test :memory-core:test :battery-core:test :engine:testDebugUnitTest :neural:testDebugUnitTest :instant:testDebugUnitTest :thermal:testDebugUnitTest :memory:testDebugUnitTest :battery:testDebugUnitTest --continue",
+   "environment": "host",
+   "passed": 1728,
+   "failed": 0,
+   "skipped": 0,
+   "source": "junit",
+   "evidence": null,
+   "commit": "5c5a144",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:46:59Z"
+  },
+  {
+   "suite": "voice-policy",
+   "command": "python3 -m unittest discover -s tests/policy",
+   "environment": "host",
+   "passed": 18,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": null,
+   "commit": "5c5a144",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:47:08Z"
+  },
+  {
+   "suite": "voice-local",
+   "command": "./gradlew --max-workers=3 :voice-core:test :voice-onnx:test :voice:testDebugUnitTest :voice:assembleRelease --continue :voice-onnx:realModelTest --tests '*OtherModelsTest.sileroSilenceAndReset' -Ppoco.voice.models=/workspace/voice-models :voice:lintRelease",
+   "environment": "host",
+   "passed": 219,
+   "failed": 0,
+   "skipped": 2,
+   "source": "junit",
+   "evidence": null,
+   "commit": "51205d4",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:48:34Z"
+  },
+  {
+   "suite": "voice-corpus",
+   "command": "python3 -m unittest discover -s tests/voice -p test_corpus.py",
+   "environment": "host",
+   "passed": 14,
+   "failed": 0,
+   "skipped": 0,
+   "source": "manual",
+   "evidence": null,
+   "commit": "51205d4",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:48:42Z"
+  },
+  {
+   "suite": "voice-local",
+   "command": "./gradlew --max-workers=3 :voice-core:test :voice-onnx:test :voice:testDebugUnitTest :voice:assembleRelease --continue :voice-onnx:realModelTest --tests '*OtherModelsTest.sileroSilenceAndReset' -Ppoco.voice.models=/workspace/voice-models :voice:lintRelease",
+   "environment": "host",
+   "passed": 220,
+   "failed": 0,
+   "skipped": 2,
+   "source": "junit",
+   "evidence": null,
+   "commit": "58e5c98",
+   "durationSeconds": null,
+   "at": "2026-12-24T21:50:56Z"
   }
  ],
  "issues": {
@@ -37392,6 +40491,138 @@
    "openedAt": "2026-12-23T21:37:45Z",
    "resolvedAt": "2026-12-23T23:24:15Z",
    "resolution": "Não se repetiu: os 3 testes passaram em duas execuções num Android 11 estável, a primeira com o mesmo código da falha. Causa provável: reinício do sistema do emulador. O registro da tentativa original não foi guardado."
+  },
+  "B-0010": {
+   "id": "B-0010",
+   "kind": "blocker",
+   "title": "Uso comercial bloqueado até comprovar licença dos pesos Kroko PT e CAM++ e cumprir as obrigações de distribuição dos modelos.",
+   "pillar": "07",
+   "component": null,
+   "mandatory": true,
+   "status": "OPEN",
+   "openedAt": "2026-12-24T21:40:15Z",
+   "resolvedAt": null,
+   "resolution": null
+  },
+  "B-0011": {
+   "id": "B-0011",
+   "kind": "blocker",
+   "title": "Validação independente de voz sem corpus local e pesos ASR. Hugging Face retornou HTTP 403. Faltam precisão final e latência desde o fim da fala.",
+   "pillar": "07",
+   "component": null,
+   "mandatory": true,
+   "status": "OPEN",
+   "openedAt": "2026-12-24T21:40:27Z",
+   "resolvedAt": null,
+   "resolution": null
+  },
+  "BUG-0018": {
+   "id": "BUG-0018",
+   "kind": "bug",
+   "title": "Captura entregava áudio de rota divergente ou desconhecida com microfone selecionado.",
+   "pillar": "07",
+   "component": "VE-03",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:40:35Z",
+   "resolvedAt": "2026-12-24T21:44:22Z",
+   "resolution": "AndroidMicrophone agora valida a rota após cada leitura. SelectedMicrophoneTest cobre entrada errada, ausente e trocada."
+  },
+  "BUG-0019": {
+   "id": "BUG-0019",
+   "kind": "bug",
+   "title": "Hipóteses tardias com negação podiam ser descartadas antes do roteamento.",
+   "pillar": "07",
+   "component": "VE-18",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:41:30Z",
+   "resolvedAt": "2026-12-24T21:44:45Z",
+   "resolution": "VoiceCommandRouter preserva as hipóteses e recusa excesso. Testes com negação em posições tardias."
+  },
+  "BUG-0020": {
+   "id": "BUG-0020",
+   "kind": "bug",
+   "title": "Pronúncias cadastradas podiam apagar negações ou introduzir comandos.",
+   "pillar": "07",
+   "component": "VE-15",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:41:56Z",
+   "resolvedAt": "2026-12-24T21:44:54Z",
+   "resolution": "PronunciationDictionary protege palavras de ação e negações também ao recuperar o arquivo. DictionaryTest cobre injeção e legado."
+  },
+  "BUG-0021": {
+   "id": "BUG-0021",
+   "kind": "bug",
+   "title": "Reutilização exclusiva mantinha outro modelo pesado e pressão durante a carga não descartava o modelo após o uso.",
+   "pillar": "07",
+   "component": "VE-23",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:42:24Z",
+   "resolvedAt": "2026-12-24T21:45:06Z",
+   "resolution": "VoiceModels respeita exclusividade na reutilização e descarrega após pressão na abertura. VoicePlannerTest cobre as duas condições."
+  },
+  "BUG-0022": {
+   "id": "BUG-0022",
+   "kind": "bug",
+   "title": "Carga de modelo aceitava arquivo de mesmo tamanho adulterado após a instalação.",
+   "pillar": "07",
+   "component": "VE-10",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:42:52Z",
+   "resolvedAt": "2026-12-24T21:45:26Z",
+   "resolution": "VoiceEngineFactory.ready chama verify antes de abrir. VoiceModelStoreTest detecta corrupção com tamanho preservado."
+  },
+  "BUG-0023": {
+   "id": "BUG-0023",
+   "kind": "bug",
+   "title": "Nomes de aplicativos fragmentados pelo reconhecedor não eram resolvidos.",
+   "pillar": "07",
+   "component": "VE-13",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:43:13Z",
+   "resolvedAt": "2026-12-24T21:45:41Z",
+   "resolution": "SpokenLanguage corrige fragmentos em contexto de abertura. VoiceCommandRouterTest cobre quatro formas segmentadas."
+  },
+  "BUG-0024": {
+   "id": "BUG-0024",
+   "kind": "bug",
+   "title": "Pedido de iluminação doméstica podia acionar a lanterna.",
+   "pillar": "07",
+   "component": "VE-18",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:43:35Z",
+   "resolvedAt": "2026-12-24T21:45:54Z",
+   "resolution": "VoiceCommandRouter recusa o plural luzes. Testes de iluminação doméstica não disparam a lanterna."
+  },
+  "BUG-0025": {
+   "id": "BUG-0025",
+   "kind": "bug",
+   "title": "Ao entrar em SPEAKING o pedido de interrupção podia chegar antes da publicação do controle de fala.",
+   "pillar": "07",
+   "component": "VE-22",
+   "mandatory": true,
+   "status": "RESOLVED",
+   "openedAt": "2026-12-24T21:46:27Z",
+   "resolvedAt": "2026-12-24T21:46:34Z",
+   "resolution": "Controle da resposta publicado antes da transição. VoiceEngineTest confirmou cancelamento e toque imediato no estado SPEAKING."
+  },
+  "B-0012": {
+   "id": "B-0012",
+   "kind": "blocker",
+   "title": "Auditoria atual de dependências bloqueada pelo HTTP 403 para metadados Maven e OSV. Reexecutar tools/security/supply_chain.py --voice.",
+   "pillar": "07",
+   "component": null,
+   "mandatory": true,
+   "status": "OPEN",
+   "openedAt": "2026-12-24T21:47:16Z",
+   "resolvedAt": null,
+   "resolution": null
   }
  },
  "audits": [
@@ -37601,5 +40832,5 @@
   }
  ],
  "note": "Pilares 01 a 06 consolidados na main em 24/12/2026: criar os próximos branches a partir dela. Novo merge exige ordem do proprietário. Pilar 06: rodar tools/homologation/battery_physical.py com um POCO ligado e o roteiro manual de docs/battery/TESTS.md (8 critérios aguardam aparelho; calibrar os perfis só com medições). O proprietário precisa conferir o texto dos 25 componentes e 100 critérios: a lista original se perdeu com a sessão anterior. Achados baixos abertos: docs/battery/SECURITY.md. O roteiro do pilar 05 (memory_physical.py) aprova aparelho fora do catálogo POCO: corrigir como em battery_physical.py antes de usar. Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "8ff6981b600c25df1583b656bf08ed58feb701c95827a2f21cc61bbb64f82478"
+ "checksum": "38597a53b7e532dadd1b4ce5e0c05339d07bb7fbf88e7556333813d4d46f7f35"
 }
