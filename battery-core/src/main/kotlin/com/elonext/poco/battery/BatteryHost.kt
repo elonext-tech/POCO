@@ -72,16 +72,16 @@ public class BatteryHost internal constructor(
 
     /**
      * O que a bateria retirou precisa continuar livre depois desta admissão, e uma vaga fica para comandos rápidos quando há mais
-     * de uma. A sondagem pega as vagas e as devolve na hora.
+     * de uma. A sondagem pega as vagas e as devolve na hora. Ela não pede memória: isso abriria uma promessa no Smart RAM. O teto de
+     * memória da bateria vale por pedido, e o total continua com os pilares 01 e 05.
      */
     private fun within(request: WorkRequest, base: ResourcePolicy, limited: ResourcePolicy): Boolean {
         val reserve = if (base.maxConcurrency > 1) 1 else 0
         val slots = maxOf(base.maxConcurrency - limited.maxConcurrency, reserve)
         val heavy = if (request.heavy) base.maxHeavyOperations - limited.maxHeavyOperations else 0
-        val memoryMb = base.memoryBudgetMb - limited.memoryBudgetMb
         val taken = ArrayList<Admission.Granted>()
         try {
-            return List(maxOf(slots, heavy)) { WorkRequest("battery-probe", WorkPriority.CRITICAL, if (it == 0) memoryMb else 0, heavy = it < heavy) }
+            return List(maxOf(slots, heavy)) { WorkRequest("battery-probe", WorkPriority.CRITICAL, 0, heavy = it < heavy) }
                 .all { probe -> (host.admit(probe) as? Admission.Granted)?.let(taken::add) == true }
         } finally {
             taken.forEach { it.close() }

@@ -40,7 +40,7 @@ internal class ConsumptionMeter(private val virtual: () -> Boolean) {
         if (gap != null) return Consumption(gap = gap)
         val energy = series(MeterSource.ENERGY_COUNTER)
         val series = if (energy.size >= 2) energy else series(MeterSource.CHARGE_COUNTER)
-        if (series.size < 2) return Consumption(gap = MeterGap.NO_COUNTER.takeIf { window.isNotEmpty() } ?: MeterGap.SHORT_WINDOW)
+        if (series.size < 2) return Consumption(gap = if (series.isEmpty() && window.isNotEmpty()) MeterGap.NO_COUNTER else MeterGap.SHORT_WINDOW)
         val source = if (energy.size >= 2) MeterSource.ENERGY_COUNTER else MeterSource.CHARGE_COUNTER
         val spanNs = series.last().first - series.first().first
         val windowMs = spanNs / 1_000_000
