@@ -105,6 +105,7 @@ class JarvisRegressionTest {
         val turn = room.engine.listen()
         assertEquals("${room.turns}: ${voice.said}", 1, room.phone.executor.done.size)
         assertEquals("$turn", VoiceReason.ECHO, turn.reason)
+        assertEquals("não fala por cima do próprio eco", 1, voice.said.size)
     }
 
     @Test fun `09 so um reconhecedor fica na memoria e ele sai quando pedem`() = run {

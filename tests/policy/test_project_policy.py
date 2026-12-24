@@ -92,6 +92,45 @@ class BatteryPolicyTest(unittest.TestCase):
             self.assertNotRegex(f.read_text("utf-8"), r"import android[x.]", f.name)
 
 
+class VoicePolicyTest(unittest.TestCase):
+    """O pilar 07 ouve só quando pedem, sem rede, e nada do que ouve sai do aparelho."""
+
+    MODULES = ("voice-core", "voice-onnx", "voice")
+
+    def sources(self, modules=MODULES):
+        return [f for m in modules for f in (ROOT / m / "src/main").rglob("*.kt")]
+
+    def test_only_microphone_permission_and_no_component(self):
+        root = manifest("voice")
+        self.assertEqual(["android.permission.RECORD_AUDIO"], [p.get(ANDROID + "name") for p in root.iter("uses-permission")])
+        self.assertEqual({"android.hardware.microphone": "false"}, {f.get(ANDROID + "name"): f.get(ANDROID + "required") for f in root.iter("uses-feature")})
+        for tag in ("activity", "activity-alias", "service", "receiver", "provider"):
+            self.assertEqual([], list(root.iter(tag)), tag)
+
+    def test_code_has_no_network_log_shell_contacts_or_permanent_listening(self):
+        forbidden = {
+            "rede": r"java\.net\.|HttpURLConnection|okhttp|android\.net\.|DownloadManager",
+            "log": r"android\.util\.Log|println\(|printStackTrace|java\.util\.logging",
+            "reconhecimento na nuvem": r"android\.speech\.(SpeechRecognizer|RecognizerIntent)",
+            "escuta permanente": r"startForeground|AlwaysOnHotword|SoundTrigger|newWakeLock|JobScheduler|WorkManager",
+            "outros áudios": r"MediaProjection|AudioPlaybackCapture|VOICE_CALL|VOICE_DOWNLINK|VOICE_UPLINK|REMOTE_SUBMIX",
+            "contatos": r"ContactsContract|READ_CONTACTS",
+            "shell ou reflexão": r"ProcessBuilder|\.exec\(|Class\.forName|DexClassLoader|setAccessible",
+            "identificador do aparelho": r"Build\.SERIAL|getSerial|ANDROID_ID|getImei",
+        }
+        files = self.sources()
+        self.assertGreater(len(files), 25)
+        found = [f"{f.name}: {why}" for f in files for code in [re.sub(r"//.*|/\*.*?\*/", "", f.read_text("utf-8"))]
+                 for why, pattern in forbidden.items() if re.search(pattern, code)]
+        self.assertEqual([], found)
+
+    def test_core_has_no_android_and_no_model_in_the_repository(self):
+        for f in self.sources(("voice-core", "voice-onnx")):
+            self.assertNotRegex(f.read_text("utf-8"), r"import android[x.]", f.name)
+        big = [p.name for m in self.MODULES for p in (ROOT / m).rglob("*") if p.suffix in (".onnx", ".wav", ".flac", ".ogg", ".tar") and "build" not in p.parts]
+        self.assertEqual([], big)
+
+
 class InstantManifestTest(unittest.TestCase):
     """O pilar 03 não ganha permissão, componente nem visibilidade além do que a documentação declara."""
 

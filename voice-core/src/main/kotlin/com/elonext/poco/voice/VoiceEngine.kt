@@ -243,7 +243,8 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
             val outcome = act(transcript, id, hearing)
             val done = clock.monotonicNs()
             metrics = metrics.copy(actionMs = ms(done - textAt), speechToActionMs = hearing.lastVoiceAt?.let { ms(done - it) })
-            val spoken = say(outcome.response, mic, detector, last)
+            // Falar sobre o próprio eco criaria outro eco: esse aviso só aparece na tela.
+            val spoken = if ((outcome as? VoiceOutcome.NotRecognized)?.reason == VoiceReason.ECHO) Spoken(null, null) else say(outcome.response, mic, detector, last)
             metrics = metrics.copy(voiceProblem = spoken.problem, speechToVoiceMs = spoken.startedAt?.let { at -> hearing.lastVoiceAt?.let { ms(at - it) } })
             val turn = ended(id, outcome, transcript.text, metrics, spoken.barge != null)
             if (spoken.barge == null) { mic?.close(); mic = null }
