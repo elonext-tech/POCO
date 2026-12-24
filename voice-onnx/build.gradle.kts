@@ -45,6 +45,7 @@ tasks.register<Test>("realModelTest") {
     models.orNull?.let { systemProperty("poco.voice.models", it) }
     corpus.orNull?.let { systemProperty("poco.voice.corpus", it) }
     providers.gradleProperty("poco.voice.report").orNull?.let { systemProperty("poco.voice.report", rootProject.file(it).absolutePath) }
+    listOf("list", "limit", "pace").forEach { name -> providers.gradleProperty("poco.voice.$name").orNull?.let { systemProperty("poco.voice.$name", it) } }
     outputs.upToDateWhen { false }
 }
 

@@ -1,4 +1,4 @@
-"""Gera docs/{neural,instant,thermal,memory,battery}/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
+"""Gera docs/{neural,instant,thermal,memory,battery,voice}/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
 import json, sys
 from pathlib import Path
 
@@ -51,9 +51,26 @@ MEMORY = ("Smart RAM", "memory-", "docs/memory/TESTS.md", [], [
     "- SR-23.4: abrir aplicativos até o sistema encerrar o processo, reabrir e conferir o motivo e a sugestão.",
     "- SR-24.4: PSS e latência do comando rápido em cem ciclos, com `dumpsys meminfo` como leitura independente.", ""])
 
+VOICE = ("Voice Engine", "voice-", "docs/voice/TESTS.md", [
+    "", "`voice-policy` é a suíte inteira de regras do projeto; do pilar 07 são 3 testes. O que foi medido com voz humana e modelo real está em `docs/voice/BENCHMARK.md`."], [
+    "```bash", "./gradlew :voice-core:test :voice-onnx:test :voice:testDebugUnitTest :voice:lintRelease",
+    "./gradlew :voice-onnx:realModelTest -Ppoco.voice.models=<pasta> -Ppoco.voice.corpus=<pasta>   # modelos e vozes reais, fora do repositório",
+    "./gradlew :voice:connectedDebugAndroidTest -Ppoco.emulator=true   # emulador ligado",
+    "python3 -m unittest discover -s tests/voice", "```", "",
+    "Os 11 erros do antigo JARVIS têm teste próprio em `voice-core/src/test/.../voice/JarvisRegressionTest.kt` e `tests/voice/`.", "",
+    "## Homologação física", "",
+    "Com um POCO por família (C, M, X e F), salvar o resultado em `reports/voice/physical/<aparelho>/`:", "",
+    "- VE-02.4: captura de 10 min, com perdas e tempo entre quadros, e chamada recebida no meio.",
+    "- VE-03.4: microfone do aparelho, fone com fio, Bluetooth e USB; comparar a lista com `dumpsys audio`.",
+    "- VE-04.4: resposta em volume médio e alto; medir quanto da resposta volta com e sem o cancelador.",
+    "- VE-06.4: os nove comandos a 0,3, 1, 2 e 4 m, com sala quieta, TV e ventilador.",
+    "- VE-22.4: interromper 20 respostas falando e deixar 20 correrem até o fim.",
+    "- VE-23.4: `dumpsys meminfo` e processamento durante 50 comandos.",
+    "- VE-24.4: P50, P95 e P99 de 100 comandos por aparelho.", ""])
+
 
 def main() -> int:
-    return max([write(*pillar) for pillar in (NEURAL, INSTANT, THERMAL, MEMORY, BATTERY)])
+    return max([write(*pillar) for pillar in (NEURAL, INSTANT, THERMAL, MEMORY, BATTERY, VOICE)])
 
 
 def write(title, prefix, output, notes, repeat) -> int:

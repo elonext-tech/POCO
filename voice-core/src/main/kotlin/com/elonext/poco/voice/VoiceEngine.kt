@@ -61,10 +61,10 @@ import java.util.concurrent.atomic.AtomicInteger
 import java.util.concurrent.atomic.AtomicLong
 
 /** Resultado da segunda etapa. [note] sempre explica: usada, dispensada ou por que falhou. */
-public class Refined(public val transcript: Transcript, public val used: Boolean, public val note: String)
+public class Reread(public val transcript: Transcript, public val used: Boolean, public val note: String)
 
 /** Decide se a segunda etapa vale a pena e a executa. Nunca lança por falha do modelo: devolve o primeiro resultado com a nota. */
-public fun interface SecondPass { public suspend fun refine(first: Transcript, samples: FloatArray, plan: VoicePlan): Refined }
+public fun interface SecondReader { public suspend fun refine(first: Transcript, samples: FloatArray, plan: VoicePlan): Reread }
 
 /** Tudo o que o motor usa. Nada aqui é do Android. */
 public class VoiceParts(
@@ -77,7 +77,7 @@ public class VoiceParts(
     public val loadRecognizer: (VoiceModel, threads: Int) -> SpeechRecognizer,
     public val router: VoiceCommandRouter,
     public val context: () -> List<ContextPhrase> = { emptyList() },
-    public val secondPass: SecondPass? = null,
+    public val secondPass: SecondReader? = null,
     /** null quando não há voz local; a resposta continua disponível em texto. */
     public val voice: () -> SpeechVoice? = { null },
     public val calibration: () -> CalibrationProfile = { CalibrationProfile.DEFAULT },

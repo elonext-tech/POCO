@@ -140,7 +140,7 @@ internal fun voiced(n: Int): List<Any> = List(n) { VOICE }
 
 internal class Room(
     answers: List<String>, vararg scripts: List<Any>, effects: CaptureEffects = CaptureEffects(), val voice: FakeVoice? = FakeVoice(), failures: Int = 0, slowMs: Long = 0,
-    installed: List<VoiceModel> = listOf(RECOGNIZER), secondPass: SecondPass? = null, broker: CountingBroker = CountingBroker(), partials: ((Int) -> String)? = null,
+    installed: List<VoiceModel> = listOf(RECOGNIZER), secondPass: SecondReader? = null, broker: CountingBroker = CountingBroker(), partials: ((Int) -> String)? = null,
 ) {
     val phone = Phone(); val broker = broker; val detector = FakeDetector(); val turns = ArrayList<VoiceTurn>()
     val mic = FakeMicrophone(effects, ArrayDeque(scripts.toList()), phone.clock); val recognizer = FakeRecognizer(ArrayDeque(answers), failures, slowMs, partials)
@@ -327,7 +327,7 @@ class VoiceEngineTest {
     }
 
     @Test fun `segunda etapa entra na conta e falha inesperada vira resultado`() = run {
-        val room = Room(listOf("abre o sapo"), phrase, secondPass = { _, samples, _ -> assertTrue(samples.size > 16_000); Refined(Transcript("abre o zap", 0.95f), true, "usada") })
+        val room = Room(listOf("abre o sapo"), phrase, secondPass = { _, samples, _ -> assertTrue(samples.size > 16_000); Reread(Transcript("abre o zap", 0.95f), true, "usada") })
         val turn = room.engine.listen()
         assertTrue(turn.metrics.secondPass); assertTrue(turn.outcome is VoiceOutcome.Understood)
         val broken = Room(listOf("abre o zap"), phrase, secondPass = { _, _, _ -> error("quebrou") })

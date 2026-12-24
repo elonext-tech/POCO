@@ -36,12 +36,12 @@ public class VoiceCommandRouter(private val instant: InstantEngine, private val 
         val code = result.error?.code
         val outcome = when (result.state) {
             InstantState.DONE, InstantState.DISPATCHED -> VoiceOutcome.Understood(result.commandId, true, result.response, result = result)
-            InstantState.NEEDS_CONFIRMATION -> VoiceOutcome.Ambiguous(if (code == InstantErrorCode.LOW_CONFIDENCE) VoiceReason.LOW_CONFIDENCE else VoiceReason.SEVERAL_MEANINGS, result.response, result.options, result.confirmation)
+            InstantState.NEEDS_CONFIRMATION -> VoiceOutcome.Ambiguous(if (code == InstantErrorCode.LOW_CONFIDENCE) VoiceReason.LOW_CONFIDENCE else VoiceReason.SEVERAL_MEANINGS, result.response, result.options, result.confirmation, result.commandId)
             InstantState.NEEDS_CLARIFICATION -> when {
-                code == InstantErrorCode.PARAMETER -> VoiceOutcome.Ambiguous(VoiceReason.MISSING_VALUE, result.response)
+                code == InstantErrorCode.PARAMETER -> VoiceOutcome.Ambiguous(VoiceReason.MISSING_VALUE, result.response, commandId = result.commandId)
                 code == InstantErrorCode.NOT_UNDERSTOOD -> VoiceOutcome.NotRecognized(VoiceReason.NOT_A_COMMAND, result.response)
                 code == InstantErrorCode.LOW_CONFIDENCE && result.confirmation == null -> VoiceOutcome.NotRecognized(VoiceReason.LOW_CONFIDENCE, result.response)
-                else -> VoiceOutcome.Ambiguous(if (code == InstantErrorCode.LOW_CONFIDENCE) VoiceReason.LOW_CONFIDENCE else VoiceReason.SEVERAL_MEANINGS, result.response, result.options, result.confirmation)
+                else -> VoiceOutcome.Ambiguous(if (code == InstantErrorCode.LOW_CONFIDENCE) VoiceReason.LOW_CONFIDENCE else VoiceReason.SEVERAL_MEANINGS, result.response, result.options, result.confirmation, result.commandId)
             }
             InstantState.NEEDS_USER -> VoiceOutcome.Understood(result.commandId, false, result.response, VoiceReason.RESOURCE, result)
             InstantState.REFUSED -> VoiceOutcome.Unavailable(VoiceReason.FORBIDDEN, result.response)

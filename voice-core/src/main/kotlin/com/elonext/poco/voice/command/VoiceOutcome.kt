@@ -42,7 +42,7 @@ public sealed interface VoiceOutcome {
     public data class Understood(val commandId: String?, val done: Boolean, override val response: String, val reason: VoiceReason? = null, val result: InstantResult? = null) : VoiceOutcome
 
     /** Falta uma escolha ou um "sim". [confirmation] vai para `VoiceCommandRouter.confirm`. */
-    public data class Ambiguous(val reason: VoiceReason, override val response: String, val options: List<String> = emptyList(), val confirmation: String? = null) : VoiceOutcome
+    public data class Ambiguous(val reason: VoiceReason, override val response: String, val options: List<String> = emptyList(), val confirmation: String? = null, val commandId: String? = null) : VoiceOutcome
     public data class NotRecognized(val reason: VoiceReason, override val response: String) : VoiceOutcome
     public data class Unavailable(val reason: VoiceReason, override val response: String) : VoiceOutcome
 }
