@@ -12,6 +12,8 @@ public enum class CorrectionKind {
     APP_SPELLING,
     /** "abaixo volume", "abriu o zap": conjugação trocada no começo de um comando. */
     VERB_FORM,
+    /** "Tá, bora abrir…": a vírgula de uma pausa antes do pedido não separa duas ideias. */
+    PAUSE,
     /** Dicionário de pronúncia do proprietário. */
     CUSTOM,
 }
@@ -41,6 +43,7 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         dictionary()?.let { own -> own.apply(words)?.let { words = it; fixes += CorrectionKind.CUSTOM } }
         val start = commandStart(words)
         if (start < words.size) {
+            pause(words, start)?.let { words = it; fixes += CorrectionKind.PAUSE }
             unglue(words, start)?.let { words = it; fixes += CorrectionKind.GLUED_WORDS }
             verb(words, start)?.let { (fixed, certainty) -> words = fixed; trust = certainty; fixes += CorrectionKind.VERB_FORM }
             app(words, start)?.let { words = it; fixes += CorrectionKind.APP_SPELLING }
@@ -63,6 +66,13 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         return words.take(start) + listOf(verb, article, rest).map { Word(it, it) } + words.drop(start + 1)
     }
 
+    /** Só antes de um comando, e nunca depois de "não": "não, abre o zap" pede para abrir. */
+    private fun pause(words: List<Word>, start: Int): List<Word>? {
+        if (words[start].plain !in OPEN + OPENED + ADJUST.keys + SWITCH.keys + DIRECT) return null
+        if ((0 until start).none { words[it].plain in FILLERS && words[it].raw.last() == ',' }) return null
+        return words.mapIndexed { i, word -> if (i < start && word.plain in FILLERS) Word(word.raw.trimEnd(','), word.plain) else word }
+    }
+
     private fun verb(words: List<Word>, start: Int): Pair<List<Word>, Float>? {
         val said = words[start].plain
         val rest = words.drop(start + 1).filter { it.plain !in ARTICLES }
@@ -72,7 +82,7 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
             target in ADJUSTABLE && said in ADJUST -> ADJUST.getValue(said) to 1f
             target in SWITCHED && said in SWITCH -> SWITCH.getValue(said) to 1f
             // "abriu o zap" pode ser relato: vale como pedido, mas com menos certeza.
-            said in OPENED && known(rest) -> "abre" to if (start > 0 && words[start - 1].plain in INVITES) 1f else UNSURE
+            said in OPENED && known(rest) -> if (start > 0 && words[start - 1].plain in INVITES) "abrir" to 1f else "abre" to UNSURE
             else -> return null
         }
         return words.take(start) + Word(fixed, fixed) + words.drop(start + 1) to certainty
@@ -113,6 +123,8 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         val LEAD = setOf(
             "ta", "to", "estou", "com", "pressa", "bora", "vamos", "entao", "por", "favor", "nao", "oi", "ei", "elonext", "ce", "voce", "pode", "poderia", "consegue", "me", "ai", "quero", "que", "agora",
         )
+        val FILLERS = setOf("ta", "bora", "entao", "oi", "ei", "vamos", "pressa", "agora")
+        val DIRECT = setOf("liga", "ligar", "desliga", "desligar", "aumenta", "aumentar", "abaixa", "abaixar", "diminui", "diminuir")
         val INVITES = setOf("bora", "vamos")
         val OPEN = setOf("abre", "abra", "abri", "abrir", "inicia", "inicie", "roda", "rode")
         val OPENED = setOf("abriu", "abro", "abrah", "abreiro")

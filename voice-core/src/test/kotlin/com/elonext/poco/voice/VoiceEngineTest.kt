@@ -1,7 +1,6 @@
 package com.elonext.poco.voice
 
 import com.elonext.poco.battery.contracts.EnergyLevel
-import com.elonext.poco.core.contracts.EngineClock
 import com.elonext.poco.core.policy.PerformanceProfile
 import com.elonext.poco.core.policy.ResourcePolicy
 import com.elonext.poco.memory.contracts.MemoryGrant
@@ -74,7 +73,7 @@ internal class CountingBroker(private val capacity: Long = 2_000L * 1024 * 1024)
 /** Roteiro de áudio: o valor de cada quadro é a própria probabilidade de voz. */
 internal class Script(vararg val frames: Float)
 
-internal class FakeMicrophone(private val effects: CaptureEffects = CaptureEffects(), private val scripts: ArrayDeque<List<Any>>) : Microphone {
+internal class FakeMicrophone(private val effects: CaptureEffects = CaptureEffects(), private val scripts: ArrayDeque<List<Any>>, private val clock: FakeClock? = null) : Microphone {
     val opened = AtomicInteger(); val closed = AtomicInteger()
     override fun open(request: com.elonext.poco.voice.contracts.CaptureRequest): CaptureStart {
         val script = scripts.removeFirstOrNull() ?: emptyList()
@@ -87,6 +86,7 @@ internal class FakeMicrophone(private val effects: CaptureEffects = CaptureEffec
                 val item = items.removeFirstOrNull()
                 if (item is suspend () -> Any?) { @Suppress("UNCHECKED_CAST") (item as suspend () -> Unit)(); return next() }
                 if (item is CaptureProblem) return Captured.Ended(item)
+                clock?.advance(VoiceAudio.FRAME_MS.toLong())
                 val level = item as? Float ?: run { if (scripts.isEmpty() && items.isEmpty()) delay(1); 0f }
                 return Captured.Frame(AudioFrame(FloatArray(VoiceAudio.FRAME_SAMPLES) { if (it % 2 == 0) level else -level }, position)).also { position += VoiceAudio.FRAME_SAMPLES }
             }
@@ -103,7 +103,7 @@ internal class FakeDetector : VoiceDetector {
     override fun close() { closed = true }
 }
 
-internal class FakeRecognizer(private val answers: ArrayDeque<String>, var failures: Int = 0, private val slowMs: Long = 0) : SpeechRecognizer {
+internal class FakeRecognizer(private val answers: ArrayDeque<String>, var failures: Int = 0, private val slowMs: Long = 0, private val partials: ((Int) -> String)? = null) : SpeechRecognizer {
     override val modelId = "rapido"; override val supportsContext = true
     val opened = AtomicInteger(); val closed = AtomicInteger(); val streamsClosed = AtomicInteger(); @Volatile var samples = 0; @Volatile var context: List<ContextPhrase> = emptyList()
     override fun open(context: List<ContextPhrase>): RecognitionStream {
@@ -112,7 +112,7 @@ internal class FakeRecognizer(private val answers: ArrayDeque<String>, var failu
         return object : RecognitionStream {
             private var heard = 0
             override fun accept(samples: FloatArray) { if (slowMs > 0) Thread.sleep(slowMs); if (failures > 0) { failures--; error("modelo falhou") }; heard += samples.size }
-            override fun partial() = Transcript(answer.take(heard / VoiceAudio.FRAME_SAMPLES), 0.9f, stableChars = 0)
+            override fun partial() = (heard / VoiceAudio.FRAME_SAMPLES).let { Transcript(partials?.invoke(it) ?: answer.take(it), 0.9f, stableChars = 0) }
             override fun finish(): Transcript { samples = heard; if (answers.size > 1) answers.removeFirst(); return Transcript(answer, 0.95f) }
             override fun close() { streamsClosed.incrementAndGet() }
         }
@@ -140,18 +140,18 @@ internal fun voiced(n: Int): List<Any> = List(n) { VOICE }
 
 internal class Room(
     answers: List<String>, vararg scripts: List<Any>, effects: CaptureEffects = CaptureEffects(), val voice: FakeVoice? = FakeVoice(), failures: Int = 0, slowMs: Long = 0,
-    installed: List<VoiceModel> = listOf(RECOGNIZER), secondPass: SecondPass? = null, broker: CountingBroker = CountingBroker(),
+    installed: List<VoiceModel> = listOf(RECOGNIZER), secondPass: SecondPass? = null, broker: CountingBroker = CountingBroker(), partials: ((Int) -> String)? = null,
 ) {
     val phone = Phone(); val broker = broker; val detector = FakeDetector(); val turns = ArrayList<VoiceTurn>()
-    val mic = FakeMicrophone(effects, ArrayDeque(scripts.toList())); val recognizer = FakeRecognizer(ArrayDeque(answers), failures, slowMs)
+    val mic = FakeMicrophone(effects, ArrayDeque(scripts.toList()), phone.clock); val recognizer = FakeRecognizer(ArrayDeque(answers), failures, slowMs, partials)
     val host = FakeHost(ROOMY)
-    val models = VoiceModels(host, VoiceMemoryPolicy(broker), EngineClock.System)
+    val models = VoiceModels(host, VoiceMemoryPolicy(broker), phone.clock)
     val router = VoiceCommandRouter(phone.instant, SpokenLanguage(), ConfidenceScale(0.3f, 0.6f))
     val engine = VoiceEngine(
         VoiceParts(
             mic, { detector }, models, { installed }, { VoicePlanner.plan(host.policy.value, EnergyLevel.NORMAL, false, installed, 2) }, { _, _ -> recognizer }, router,
             context = { listOf(ContextPhrase("zap")) }, secondPass = secondPass, voice = { voice }, onMetrics = { turns += it },
-        ), VoiceEngineConfig(retryDelayMs = 1),
+        ), VoiceEngineConfig(retryDelayMs = 1), phone.clock,
     )
     fun released() { assertEquals(mic.opened.get(), mic.closed.get()); assertEquals(recognizer.opened.get(), recognizer.streamsClosed.get()); assertTrue(detector.closed) }
 }
@@ -269,6 +269,8 @@ class VoiceEngineTest {
         assertTrue(room.recognizer.samples >= 32 * VoiceAudio.FRAME_SAMPLES)
         val broken = Room(listOf("abre o zap"), phrase, failures = 1_000)
         val bad = broken.engine.listen()
+        assertEquals(2, bad.metrics.recognitionAttempts)
+        assertEquals("motor quebrado não fica", emptySet<VoiceModelRole>(), broken.models.active)
         assertEquals(VoiceReason.FAILED, bad.reason)
         assertTrue(bad.outcome.response.isNotBlank())
         assertEquals(2, broken.recognizer.opened.get())

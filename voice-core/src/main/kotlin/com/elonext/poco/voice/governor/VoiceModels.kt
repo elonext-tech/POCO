@@ -65,6 +65,10 @@ public class VoiceModels(private val host: AgentOrchestratorHost, private val me
             try {
                 @Suppress("UNCHECKED_CAST")
                 return ModelUse.Done(block(held.engine as E))
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
+                // Um motor que falhou não é reaproveitado no próximo pedido.
+                synchronized(lock) { held.doomed = true }
+                throw e
             } finally { giveBack(held, keepWarmMs) }
         } finally { slot.close() }
     }

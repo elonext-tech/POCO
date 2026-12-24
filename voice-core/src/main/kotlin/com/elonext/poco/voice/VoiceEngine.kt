@@ -346,7 +346,12 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
         // Sem fala não há modelo: o primeiro quadro é o que carrega.
         val first = frames.receiveCatching().getOrNull() ?: return ModelUse.Done(Transcript(""))
         waiting.decrementAndGet()
-        return parts.models.use(model, plan.threads, plan.keepWarmMs, exclusive = !plan.together, load = { parts.loadRecognizer(model, plan.threads) }) { engine ->
+        // A falha volta como resultado: lançar aqui cancelaria a captura e perderia as medidas do turno.
+        return try { listening(first, frames, waiting, audio, model, plan, work) } catch (e: CancellationException) { throw e } catch (e: Exception) { ModelUse.Missing(ModelGap.LOAD_FAILED, e.javaClass.simpleName) }
+    }
+
+    private suspend fun listening(first: FloatArray, frames: Channel<FloatArray>, waiting: AtomicInteger, audio: List<FloatArray>, model: VoiceModel, plan: VoicePlan, work: Work): ModelUse<Transcript> =
+        parts.models.use(model, plan.threads, plan.keepWarmMs, exclusive = !plan.together, load = { parts.loadRecognizer(model, plan.threads) }) { engine ->
             val context = parts.context()
             work.attempts = 1
             try { live(engine, context, first, frames, waiting, plan, work) } catch (e: CancellationException) { throw e } catch (e: Exception) {
@@ -358,12 +363,9 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
                     try { return@use engine.open(context).use { stream -> synchronized(audio) { audio.toList() }.forEach(stream::accept); stream.finish() } }
                     catch (again: CancellationException) { throw again } catch (again: Exception) { failure = again }
                 }
-                throw RecognitionFailed(failure)
+                throw failure
             }
         }
-    }
-
-    private class RecognitionFailed(cause: Exception) : Exception("Reconhecimento falhou: ${cause.javaClass.simpleName}")
 
     private suspend fun live(engine: SpeechRecognizer, context: List<ContextPhrase>, first: FloatArray, frames: Channel<FloatArray>, waiting: AtomicInteger, plan: VoicePlan, work: Work): Transcript = engine.open(context).use { stream ->
         val every = maxOf(1, plan.partialEveryMs / VoiceAudio.FRAME_MS)

@@ -48,7 +48,7 @@ public object VoicePlanner {
         val careful = installed.firstOrNull { it.role == VoiceModelRole.CAREFUL_RECOGNIZER && fits(it) }?.takeIf { heavyAllowed }
         if (!heavyAllowed) reasons += "Modelo grande suspenso por bateria, temperatura ou memória"
         val voice = installed.firstOrNull { it.role == VoiceModelRole.SYNTHESIZER && fits(it) }?.takeIf { heavyAllowed }
-        val calm = policy.profile >= PerformanceProfile.BALANCED && energy != EnergyLevel.CRITICAL && energy != EnergyLevel.LOW && !memoryTight
+        val calm = policy.profile >= PerformanceProfile.BALANCED && energy != EnergyLevel.CRITICAL && energy != EnergyLevel.LOW && heavyAllowed
         return VoicePlan(
             recognizer = recognizer?.id, careful = careful?.id, synthesizer = voice?.id,
             threads = (if (calm) 2 else 1).coerceAtMost(maxThreads.coerceIn(1, VoicePlan.MAX_THREADS)),

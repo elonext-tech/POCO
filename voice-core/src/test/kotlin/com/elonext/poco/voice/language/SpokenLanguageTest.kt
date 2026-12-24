@@ -21,7 +21,9 @@ class SpokenLanguageTest {
         assertEquals("abaixa o volume", fixed("Abaixo o volume"))
         assertEquals("aumenta volume", fixed("aumento volume"))
         assertEquals("desliga a lanterna", fixed("Desligo a lanterna"))
-        assertEquals("Tá, bora abre o zap", fixed("Tá, bora abriu o zap"))
+        assertEquals("Tá bora abrir o zap", fixed("Tá, bora abriu o zap"))
+        assertEquals("Tá bora abrir o zap", fixed("Tá, bora abrir o zap"))
+        assertEquals("Não, abre o zap", fixed("Não, abre o zap"))
         assertEquals(1f, language.prepare("Tá, bora abriu o zap").trust)
         assertTrue("relato possível tem menos certeza", language.prepare("abriu o zap").trust < 1f)
     }
