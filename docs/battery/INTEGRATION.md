@@ -38,6 +38,7 @@ battery.close()
 - `tune()` devolve as reduções feitas. Se `mustInform` for verdadeiro, avise a pessoa: a resposta pode mudar.
 - A fila do agendador vive só na memória do processo. Trabalho que precisa sobreviver ao encerramento é do `JobScheduler`.
 - `ledger.begin(id, motor)` mede a tarefa inteira. Se a medição ficar dentro de `heavy()` ou de um trabalho da fila, passe `insideActivity = true`; qualquer outra atividade de IA no período invalida a medida. O id é um código curto em minúsculas, nunca texto da pessoa.
+- O erro do contador é aprendido com as leituras do próprio aparelho. Medições de poucos segundos ou um contador grosseiro não chegam a mudar a ordem dos motores; prefira tarefas de alguns minutos.
 - Depois de `close()`, `start()` e `guard()` lançam `IllegalStateException`.
 
 ## Próximos pilares

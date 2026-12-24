@@ -109,8 +109,9 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
     }
 
     /**
-     * Passo do contador: a terceira menor queda entre leituras seguidas. Uma queda nunca é menor que o passo real, qualquer que
-     * seja o arredondamento, e uma ou duas recalibrações pequenas não enganam. Leituras espaçadas só aumentam o valor.
+     * Passo do contador: o primeiro quarto das quedas entre leituras seguidas, e ao menos a terceira menor. Uma queda nunca é menor
+     * que o passo real, qualquer que seja o arredondamento, e recalibrações pequenas e raras não enganam. Leituras espaçadas só
+     * aumentam o valor.
      */
     private class CounterStep {
         private var last: Long? = null
@@ -123,7 +124,7 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
             if (drops.size > MAX_DROPS) drops.removeFirst()
         }
 
-        fun size(): Long? = if (drops.size < MIN_DROPS) null else drops.sorted()[MIN_DROPS - 1]
+        fun size(): Long? = if (drops.size < MIN_DROPS) null else drops.sorted()[maxOf(MIN_DROPS, drops.size / 4) - 1]
     }
 
     private fun end(open: Open, units: Int): TaskEnergy? {

@@ -71,6 +71,20 @@ class SecondAuditTest {
     }
 
     @Test
+    fun `G1 parar e iniciar de novo refaz a estimativa da capacidade`() = runTest {
+        val clock = VirtualClock(this)
+        val phone = FakePhone(clock)
+        val battery = BatteryController(phone, clock, backgroundScope.coroutineContext, hardware = EnergyHardware(cores = 8, physicalMemoryMb = 8_000))
+        phone.percent = 100; phone.chargeUah = 6_000_000
+        battery.start()
+        val wrong = battery.state.value.profile.size
+        battery.stop(); wait(60_000)
+        phone.chargeUah = 4_450_000
+        battery.start()
+        assertNotEquals(wrong, battery.state.value.profile.size)
+    }
+
+    @Test
     fun `F2 contador derivado da porcentagem nao promove motor de consumo igual`() = runTest {
         val lab = Lab(this, percent = 80)
         fun gauge(percent: Int) { lab.phone.percent = percent; lab.phone.chargeUah = 4_873_123L * percent / 100 }
@@ -81,8 +95,8 @@ class SecondAuditTest {
         repeat(3) { measure(Backend.CPU_OPTIMIZED, 79) }
         val both = listOf(Backend.GPU, Backend.CPU_OPTIMIZED)
         assertEquals("um único degrau não prova consumo menor", both, lab.battery.accelerators.order("resumo", both))
-        // Uma ou duas recalibrações pequenas também não estreitam o degrau.
-        repeat(2) { lab.phone.chargeUah = lab.phone.chargeUah!! - 7; lab.battery.refresh() }
+        // Recalibrações pequenas e raras também não estreitam o degrau.
+        repeat(3) { lab.phone.chargeUah = lab.phone.chargeUah!! - 7; lab.battery.refresh() }
         assertEquals(both, lab.battery.accelerators.order("resumo", both))
     }
 

@@ -91,6 +91,10 @@ def main():
     codename = re.sub(r"[^a-z0-9_-]", "", adb.prop("ro.product.device").lower()) or "aparelho"
     out = REPORTS / (f"ensaio-{codename}" if emulator else codename)
     out.mkdir(parents=True, exist_ok=True)
+    # Antes de compilar e medir: depois disso, um cabo solto faria o adb responder com o número de série.
+    phone = {"sdk": int(adb.prop("ro.build.version.sdk")),
+             "device": identify(adb.prop("ro.product.model"), adb.prop("ro.product.device"), json.loads(CATALOG.read_text("utf-8"))),
+             "skin": adb.prop("ro.mi.os.version.name") or adb.prop("ro.miui.ui.version.name")}
     # Um resultado antigo não pode sobrar de uma rodada que falhe.
     (out / "summary.json").unlink(missing_ok=True)
     if not a.apk and not step("compilar o pacote de teste", ["./gradlew", ":battery:assembleDebugAndroidTest", "--console=plain"], out / "build.log"):
@@ -98,10 +102,6 @@ def main():
     apk = out / "test.apk"
     shutil.copyfile(a.apk or ROOT / APK, apk)
     package_sha = digest(apk)
-    # Antes da medição: depois dela, um cabo solto faria o adb responder com o número de série.
-    phone = {"sdk": int(adb.prop("ro.build.version.sdk")),
-             "device": identify(adb.prop("ro.product.model"), adb.prop("ro.product.device"), json.loads(CATALOG.read_text("utf-8"))),
-             "skin": adb.prop("ro.mi.os.version.name") or adb.prop("ro.miui.ui.version.name")}
     try:
         # Sem check=True: o erro do Python mostraria o comando, que traz o número de série.
         if subprocess.run([*adb.base, "install", "-r", "-t", str(apk)], capture_output=True).returncode != 0:

@@ -206,6 +206,8 @@ public class BatteryController(
             reliability.reset(); charger.reset(); meter.reset(); machine.pause(clock.monotonicNs())
             epoch++
             sampledNs = Long.MIN_VALUE
+            // Parado, uma recarga passa sem ser vista; a próxima leitura refaz a estimativa.
+            estimatedAt = 0
             listener.also { listener = null }
         }
         release(handle)

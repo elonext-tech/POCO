@@ -1,0 +1,132 @@
+Testes em Python que cobrem o Battery Intelligence. commit 39e35b3f9fb73739d971c06906b287d86ac3527c executado 2026-12-24T03:28:13Z
+
+tests/policy (inclui BatteryPolicyTest):
+test_code_never_changes_power_settings_holds_wakelocks_or_reaches_other_apps (test_project_policy.BatteryPolicyTest.test_code_never_changes_power_settings_holds_wakelocks_or_reaches_other_apps) ... ok
+test_core_has_no_android (test_project_policy.BatteryPolicyTest.test_core_has_no_android) ... ok
+test_module_declares_no_permission_and_no_component (test_project_policy.BatteryPolicyTest.test_module_declares_no_permission_and_no_component) ... ok
+test_code_never_reaches_shell_reflection_or_network (test_project_policy.InstantManifestTest.test_code_never_reaches_shell_reflection_or_network) ... ok
+test_library_has_one_normal_permission_and_no_component (test_project_policy.InstantManifestTest.test_library_has_one_normal_permission_and_no_component) ... ok
+test_patterns_compile_on_android (test_project_policy.InstantManifestTest.test_patterns_compile_on_android)
+O Android recusa a chave de fechamento sem escape que o Java aceita: derrubaria o aplicativo só no aparelho. ... ok
+test_sample_receives_commands_only_from_the_shell (test_project_policy.InstantManifestTest.test_sample_receives_commands_only_from_the_shell) ... ok
+test_the_brace_check_still_finds_the_real_defect (test_project_policy.InstantManifestTest.test_the_brace_check_still_finds_the_real_defect) ... ok
+test_full_diagnosis_shortcut_is_only_for_the_shell (test_project_policy.ManifestTest.test_full_diagnosis_shortcut_is_only_for_the_shell) ... ok
+test_library_declares_one_normal_permission_and_no_component (test_project_policy.ManifestTest.test_library_declares_one_normal_permission_and_no_component) ... ok
+test_code_never_kills_apps_forces_collection_or_reaches_future_pillars (test_project_policy.MemoryPolicyTest.test_code_never_kills_apps_forces_collection_or_reaches_future_pillars) ... ok
+test_module_declares_no_permission_and_no_component (test_project_policy.MemoryPolicyTest.test_module_declares_no_permission_and_no_component) ... ok
+test_advisories_are_downloaded_on_every_run (test_project_policy.SupplyChainTest.test_advisories_are_downloaded_on_every_run) ... ok
+test_versions_are_pinned (test_project_policy.SupplyChainTest.test_versions_are_pinned) ... ok
+test_module_declares_no_permission_and_no_component (test_project_policy.ThermalManifestTest.test_module_declares_no_permission_and_no_component) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.036s
+
+OK
+
+tests/homologation (inclui test_battery_physical.py):
+test_counter_the_system_does_not_have_is_not_required (test_battery_physical.ConclusionsTest.test_counter_the_system_does_not_have_is_not_required) ... ok
+test_emulator_never_passes_anything (test_battery_physical.ConclusionsTest.test_emulator_never_passes_anything) ... ok
+test_every_field_is_compared_with_the_system (test_battery_physical.ConclusionsTest.test_every_field_is_compared_with_the_system) ... ok
+test_only_what_the_script_observed_can_pass (test_battery_physical.ConclusionsTest.test_only_what_the_script_observed_can_pass) ... ok
+test_phone_outside_the_poco_catalog_never_passes (test_battery_physical.ConclusionsTest.test_phone_outside_the_poco_catalog_never_passes) ... ok
+test_system_dump_is_read_without_guessing (test_battery_physical.ConclusionsTest.test_system_dump_is_read_without_guessing) ... ok
+test_everything_measured_passes_and_a_rehearsal_never_does (test_instant_physical.ConclusionTest.test_everything_measured_passes_and_a_rehearsal_never_does) ... ok
+test_slow_dispatch_fails (test_instant_physical.ConclusionTest.test_slow_dispatch_fails) ... ok
+test_what_was_not_measured_is_not_approved (test_instant_physical.ConclusionTest.test_what_was_not_measured_is_not_approved) ... ok
+test_missing_app_is_right_only_when_it_is_really_missing (test_instant_physical.JudgeTest.test_missing_app_is_right_only_when_it_is_really_missing) ... ok
+test_opening_counts_only_when_the_system_shows_the_app (test_instant_physical.JudgeTest.test_opening_counts_only_when_the_system_shows_the_app) ... ok
+test_refusals_must_be_refused (test_instant_physical.JudgeTest.test_refusals_must_be_refused) ... ok
+test_top_package_is_read_from_each_android_layout (test_instant_physical.JudgeTest.test_top_package_is_read_from_each_android_layout) ... ok
+test_emulator_never_passes_anything (test_memory_physical.ConclusionsTest.test_emulator_never_passes_anything) ... ok
+test_extended_memory_counted_as_ram_fails (test_memory_physical.ConclusionsTest.test_extended_memory_counted_as_ram_fails) ... ok
+test_logcat_pieces_are_joined_in_order (test_memory_physical.ConclusionsTest.test_logcat_pieces_are_joined_in_order) ... ok
+test_only_what_the_script_observed_can_pass (test_memory_physical.ConclusionsTest.test_only_what_the_script_observed_can_pass) ... ok
+test_a_missing_or_failed_measurement_never_improves_the_gain (test_neural_physical.NeuralPhysicalTest.test_a_missing_or_failed_measurement_never_improves_the_gain) ... ok
+test_accelerator_needs_runtime_proof_and_accepted_output (test_neural_physical.NeuralPhysicalTest.test_accelerator_needs_runtime_proof_and_accepted_output) ... ok
+test_accelerator_that_crashed_once_never_passes (test_neural_physical.NeuralPhysicalTest.test_accelerator_that_crashed_once_never_passes) ... ok
+test_catalog_identity_and_ambiguous_code (test_neural_physical.NeuralPhysicalTest.test_catalog_identity_and_ambiguous_code) ... ok
+test_cpu_rounds_prove_gains_but_never_an_accelerator (test_neural_physical.NeuralPhysicalTest.test_cpu_rounds_prove_gains_but_never_an_accelerator) ... ok
+test_different_devices_are_never_mixed (test_neural_physical.NeuralPhysicalTest.test_different_devices_are_never_mixed) ... ok
+test_emulator_rehearsal_or_other_brand_never_passes (test_neural_physical.NeuralPhysicalTest.test_emulator_rehearsal_or_other_brand_never_passes) ... ok
+test_families_need_one_healthy_poco_each (test_neural_physical.NeuralPhysicalTest.test_families_need_one_healthy_poco_each) ... ok
+test_gain_needs_every_round_and_the_native_kernel (test_neural_physical.NeuralPhysicalTest.test_gain_needs_every_round_and_the_native_kernel) ... ok
+test_installed_package_survives_a_rebuild (test_neural_physical.NeuralPhysicalTest.test_installed_package_survives_a_rebuild) ... ok
+test_measurement_is_discarded_when_the_code_moves (test_neural_physical.NeuralPhysicalTest.test_measurement_is_discarded_when_the_code_moves) ... ok
+test_new_device_does_not_prove_the_old_generation (test_neural_physical.NeuralPhysicalTest.test_new_device_does_not_prove_the_old_generation) ... ok
+test_old_measurement_does_not_prove_new_code (test_neural_physical.NeuralPhysicalTest.test_old_measurement_does_not_prove_new_code) ... ok
+test_power_source_is_read_from_the_system (test_neural_physical.NeuralPhysicalTest.test_power_source_is_read_from_the_system) ... ok
+test_report_passes_only_with_energy_for_every_engine (test_neural_physical.NeuralPhysicalTest.test_report_passes_only_with_energy_for_every_engine) ... ok
+test_xnnpack_gain_needs_proof_and_a_margin_above_noise (test_neural_physical.NeuralPhysicalTest.test_xnnpack_gain_needs_proof_and_a_margin_above_noise) ... ok
+test_any_failure_blocks_the_final_homologation (test_physical.ConclusionsTest.test_any_failure_blocks_the_final_homologation) ... ok
+test_emulator_rehearsal_or_other_brand_never_passes (test_physical.ConclusionsTest.test_emulator_rehearsal_or_other_brand_never_passes) ... ok
+test_healthy_x8_pro_passes_and_overhead_is_left_to_the_verifier (test_physical.ConclusionsTest.test_healthy_x8_pro_passes_and_overhead_is_left_to_the_verifier) ... ok
+test_invalid_short_or_powerless_monitoring_is_not_a_measurement (test_physical.ConclusionsTest.test_invalid_short_or_powerless_monitoring_is_not_a_measurement) ... ok
+test_logs_do_not_keep_the_serial_number (test_physical.ConclusionsTest.test_logs_do_not_keep_the_serial_number) ... -> eco
+   ok
+ok
+test_modified_rom_does_not_prove_hyperos (test_physical.ConclusionsTest.test_modified_rom_does_not_prove_hyperos) ... ok
+test_one_failed_diagnosis_among_five_counts (test_physical.ConclusionsTest.test_one_failed_diagnosis_among_five_counts) ... ok
+test_other_poco_or_other_system_does_not_count_for_the_target (test_physical.ConclusionsTest.test_other_poco_or_other_system_does_not_count_for_the_target) ... ok
+test_statistics (test_physical.ConclusionsTest.test_statistics) ... ok
+test_uid_and_power_are_read_in_old_and_new_formats (test_physical.ConclusionsTest.test_uid_and_power_are_read_in_old_and_new_formats) ... ok
+test_uncertain_identity_is_not_homologated (test_physical.ConclusionsTest.test_uncertain_identity_is_not_homologated) ... ok
+test_a_device_that_never_got_hot_proves_neither_forecast_nor_recovery (test_thermal_physical.ConclusionsTest.test_a_device_that_never_got_hot_proves_neither_forecast_nor_recovery) ... ok
+test_emulator_never_passes_anything (test_thermal_physical.ConclusionsTest.test_emulator_never_passes_anything) ... ok
+test_energy_needs_the_battery_and_ten_minutes (test_thermal_physical.ConclusionsTest.test_energy_needs_the_battery_and_ten_minutes) ... ok
+test_logcat_pieces_are_joined_in_order (test_thermal_physical.ConclusionsTest.test_logcat_pieces_are_joined_in_order) ... ok
+test_repeated_throttling_fails_recovery (test_thermal_physical.ConclusionsTest.test_repeated_throttling_fails_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 0.025s
+
+OK
+
+tests/orchestration:
+test_executor_is_never_the_auditor (test_management.Audit.test_executor_is_never_the_auditor) ... ok
+test_task_approval_comes_only_from_another_agent (test_management.Audit.test_task_approval_comes_only_from_another_agent) ... ok
+test_anticipated_pillar_accepts_work_but_never_passes_the_gate (test_management.Gate.test_anticipated_pillar_accepts_work_but_never_passes_the_gate) ... ok
+test_audit_expires_when_a_requirement_changes (test_management.Gate.test_audit_expires_when_a_requirement_changes) ... ok
+test_audit_expires_when_the_source_changes (test_management.Gate.test_audit_expires_when_the_source_changes) ... ok
+test_blocked_from_the_start_with_the_exact_list (test_management.Gate.test_blocked_from_the_start_with_the_exact_list) ... ok
+test_unlocks_only_when_every_condition_holds (test_management.Gate.test_unlocks_only_when_every_condition_holds) ... ok
+test_internal_errors_never_block (test_management.Hooks.test_internal_errors_never_block) ... ok
+test_pillar_approval_fields_are_protected (test_management.Hooks.test_pillar_approval_fields_are_protected) ... ok
+test_registry_files_are_protected (test_management.Hooks.test_registry_files_are_protected) ... ok
+test_session_start_edit_log_and_stop (test_management.Hooks.test_session_start_edit_log_and_stop) ... ok
+test_shell_writes_and_owner_approval (test_management.Hooks.test_shell_writes_and_owner_approval) ... ok
+test_dashboard_matches_registry_and_escapes_text (test_management.Outputs.test_dashboard_matches_registry_and_escapes_text) ... ok
+test_dashboard_never_uses_html_from_data (test_management.Outputs.test_dashboard_never_uses_html_from_data) ... ok
+test_handoff_has_what_the_next_session_needs (test_management.Outputs.test_handoff_has_what_the_next_session_needs) ... ok
+test_agents_and_settings (test_management.Project.test_agents_and_settings) ... ok
+test_project_registry_is_valid (test_management.Project.test_project_registry_is_valid) ... ok
+test_cache_follows_file_content (test_management.Resources.test_cache_follows_file_content) ... ok
+test_duplicates_locked_pillars_and_dependencies (test_management.Resources.test_duplicates_locked_pillars_and_dependencies) ... ok
+test_four_agents_at_most (test_management.Resources.test_four_agents_at_most) ... ok
+test_metrics_exist_only_when_supplied (test_management.Resources.test_metrics_exist_only_when_supplied) ... ok
+test_changed_criterion_is_detected_and_blocks_updates (test_registry.Criteria.test_changed_criterion_is_detected_and_blocks_updates) ... ok
+test_criteria_cannot_be_locked_again (test_registry.Criteria.test_criteria_cannot_be_locked_again) ... ok
+test_lock_changed_together_with_criteria_is_detected (test_registry.Criteria.test_lock_changed_together_with_criteria_is_detected) ... ok
+test_project_criteria_are_the_approved_ones (test_registry.Criteria.test_project_criteria_are_the_approved_ones) ... ok
+test_altered_evidence_stops_counting (test_registry.Requirements.test_altered_evidence_stops_counting) ... ok
+test_batch_is_all_or_nothing (test_registry.Requirements.test_batch_is_all_or_nothing) ... ok
+test_blocked_needs_a_reason_and_derived_gates_are_not_writable (test_registry.Requirements.test_blocked_needs_a_reason_and_derived_gates_are_not_writable) ... ok
+test_executor_cannot_verify_own_work (test_registry.Requirements.test_executor_cannot_verify_own_work) ... ok
+test_failed_or_skipped_tests_never_verify (test_registry.Requirements.test_failed_or_skipped_tests_never_verify) ... ok
+test_hand_edited_state_is_reported (test_registry.Requirements.test_hand_edited_state_is_reported) ... ok
+test_junit_counts_come_from_the_file (test_registry.Requirements.test_junit_counts_come_from_the_file) ... ok
+test_missing_implementation_file_is_refused (test_registry.Requirements.test_missing_implementation_file_is_refused) ... ok
+test_percentages_are_separate_and_drop_when_proof_is_lost (test_registry.Requirements.test_percentages_are_separate_and_drop_when_proof_is_lost) ... ok
+test_physical_requirement_needs_physical_evidence (test_registry.Requirements.test_physical_requirement_needs_physical_evidence) ... ok
+test_verified_needs_every_proof (test_registry.Requirements.test_verified_needs_every_proof) ... ok
+test_checkpoint_restore_keeps_history (test_registry.Storage.test_checkpoint_restore_keeps_history) ... ok
+test_concurrent_processes_lose_nothing (test_registry.Storage.test_concurrent_processes_lose_nothing) ... ok
+test_corrupted_state_is_rebuilt_from_snapshot_and_events (test_registry.Storage.test_corrupted_state_is_rebuilt_from_snapshot_and_events) ... ok
+test_event_written_before_a_crash_is_applied (test_registry.Storage.test_event_written_before_a_crash_is_applied) ... ok
+test_interrupted_append_is_dropped_and_kept_aside (test_registry.Storage.test_interrupted_append_is_dropped_and_kept_aside) ... ok
+test_snapshot_count_is_capped (test_registry.Storage.test_snapshot_count_is_capped) ... ok
+test_tampered_event_blocks_writes (test_registry.Storage.test_tampered_event_blocks_writes) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 19.324s
+
+OK
