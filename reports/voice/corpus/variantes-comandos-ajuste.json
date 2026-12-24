@@ -1,0 +1,5097 @@
+[
+ {
+  "id": "common_voice_pt_19422690-limpo",
+  "clipe": "common_voice_pt_19422690",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19422690-limpo.wav",
+  "text": "Vá para a Play Store.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "play_store"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dfca813ad807",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "b9843eaa6502dfc42a66b68b4c337ff88ab2442d3d2f27ab43d876d048145f5e"
+ },
+ {
+  "id": "common_voice_pt_19422690-snr20",
+  "clipe": "common_voice_pt_19422690",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19422690-snr20.wav",
+  "text": "Vá para a Play Store.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "play_store"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dfca813ad807",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "abc89a4d999309147fe41274381f823146d3abfc775aa5f9091e0c48d4cdfee6"
+ },
+ {
+  "id": "common_voice_pt_19422690-snr10",
+  "clipe": "common_voice_pt_19422690",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19422690-snr10.wav",
+  "text": "Vá para a Play Store.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "play_store"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dfca813ad807",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "12cf7511b3d1d44b8089c87ea53666df641db734468f9855b7e8fd804e4803d4"
+ },
+ {
+  "id": "common_voice_pt_19422690-snr5",
+  "clipe": "common_voice_pt_19422690",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19422690-snr5.wav",
+  "text": "Vá para a Play Store.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "play_store"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dfca813ad807",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "f7f06b8a75d642ce61a462390bcb234e356f85f61c7caf9194a5f41db2ee219c"
+ },
+ {
+  "id": "common_voice_pt_19422690-snr0",
+  "clipe": "common_voice_pt_19422690",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19422690-snr0.wav",
+  "text": "Vá para a Play Store.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "play_store"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dfca813ad807",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "fb03a211cda66c4e2c8f1d216954cedb45990f0f86d14c73af88ae87152b093d"
+ },
+ {
+  "id": "common_voice_pt_19422690-menos20",
+  "clipe": "common_voice_pt_19422690",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19422690-menos20.wav",
+  "text": "Vá para a Play Store.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "play_store"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dfca813ad807",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "7abaa45f6d94b1abf5b6347542ae85038d46f0469ad00d514fe07ddff4076b1e"
+ },
+ {
+  "id": "common_voice_pt_19422690-menos30",
+  "clipe": "common_voice_pt_19422690",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19422690-menos30.wav",
+  "text": "Vá para a Play Store.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "play_store"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dfca813ad807",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "89f0cfd6243c515e4fdd61990cb109b8cb06b7897955bd724170ccd4d32a4ab9"
+ },
+ {
+  "id": "common_voice_pt_19836053-limpo",
+  "clipe": "common_voice_pt_19836053",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19836053-limpo.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "1715128ccaa8",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "546b42971a328d10172f2eb81c38f0b51e545c97a0badba85904c4e123e2a90f"
+ },
+ {
+  "id": "common_voice_pt_19836053-snr20",
+  "clipe": "common_voice_pt_19836053",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19836053-snr20.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "1715128ccaa8",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "f691815d142533d8335e232df2f31766eaddad6c2befde2721c0446802b495ff"
+ },
+ {
+  "id": "common_voice_pt_19836053-snr10",
+  "clipe": "common_voice_pt_19836053",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19836053-snr10.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "1715128ccaa8",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "fac0eec95c86500c871545b9d58c9eec5bf8e65898b2c62079fd74983fd587f6"
+ },
+ {
+  "id": "common_voice_pt_19836053-snr5",
+  "clipe": "common_voice_pt_19836053",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19836053-snr5.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "1715128ccaa8",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "0bd1ef62042544550f9c8e7202b996323e7d0ee1958fff37b7fdbf0ce6eb7985"
+ },
+ {
+  "id": "common_voice_pt_19836053-snr0",
+  "clipe": "common_voice_pt_19836053",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19836053-snr0.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "1715128ccaa8",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "1a19a2b8eae148b5d2215b19862b11d31007bab30d0e4e36c3bd3cbfab8bce20"
+ },
+ {
+  "id": "common_voice_pt_19836053-menos20",
+  "clipe": "common_voice_pt_19836053",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19836053-menos20.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "1715128ccaa8",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "5a3d340627a29457c336c53a79e9274a054b0ddf0f8e93871b7775f95fd39cef"
+ },
+ {
+  "id": "common_voice_pt_19836053-menos30",
+  "clipe": "common_voice_pt_19836053",
+  "file": "variantes-comandos-ajuste/common_voice_pt_19836053-menos30.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "1715128ccaa8",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "970c8e9217a632fca98f8f93edbcab06df2bdf228636cd1c730c31c21dc2471b"
+ },
+ {
+  "id": "common_voice_pt_20343029-limpo",
+  "clipe": "common_voice_pt_20343029",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20343029-limpo.wav",
+  "text": "Quanto é sete mais cinco.",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "55d51e0509c73435594cfe3fd4b48eb2865eb65da22065911b334a6380c2d498"
+ },
+ {
+  "id": "common_voice_pt_20343029-snr20",
+  "clipe": "common_voice_pt_20343029",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20343029-snr20.wav",
+  "text": "Quanto é sete mais cinco.",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "35b75bc567725c0398ba902e6d66a24991d06447f06c1b8dcf244ab5d137d2da"
+ },
+ {
+  "id": "common_voice_pt_20343029-snr10",
+  "clipe": "common_voice_pt_20343029",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20343029-snr10.wav",
+  "text": "Quanto é sete mais cinco.",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "f00ccad7e443dcd0915e59ecf986993e4aaf1803c91b1250059725be94eb5d31"
+ },
+ {
+  "id": "common_voice_pt_20343029-snr5",
+  "clipe": "common_voice_pt_20343029",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20343029-snr5.wav",
+  "text": "Quanto é sete mais cinco.",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "d940dbb5c46d0741c80d4f90cf633bb114f50193daee427cfe5cb6c4c09243be"
+ },
+ {
+  "id": "common_voice_pt_20343029-snr0",
+  "clipe": "common_voice_pt_20343029",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20343029-snr0.wav",
+  "text": "Quanto é sete mais cinco.",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "b93b7b98203d61e76db804239fc6a5c3ceba333b81a0448ed11c2453e0de0c21"
+ },
+ {
+  "id": "common_voice_pt_20343029-menos20",
+  "clipe": "common_voice_pt_20343029",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20343029-menos20.wav",
+  "text": "Quanto é sete mais cinco.",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "ced96f5aec86aad590064fe5ab077e12947c0082399c80309b8ca51d6f8cb0f9"
+ },
+ {
+  "id": "common_voice_pt_20343029-menos30",
+  "clipe": "common_voice_pt_20343029",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20343029-menos30.wav",
+  "text": "Quanto é sete mais cinco.",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "1858cea2f6fc2b884af61f384cdb270890002bc8bf487f45e6daeb0a86084eec"
+ },
+ {
+  "id": "common_voice_pt_20431852-limpo",
+  "clipe": "common_voice_pt_20431852",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20431852-limpo.wav",
+  "text": "Próxima música.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "866d5a935c26",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "82343eb62451201f99c57268f84df8417f628ea9089721188213df44d2526049"
+ },
+ {
+  "id": "common_voice_pt_20431852-snr20",
+  "clipe": "common_voice_pt_20431852",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20431852-snr20.wav",
+  "text": "Próxima música.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "866d5a935c26",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "807d033c3e2ca9036d05c95b8fbf663cb6ab62aaeb897982f6c7775a55b3f8ee"
+ },
+ {
+  "id": "common_voice_pt_20431852-snr10",
+  "clipe": "common_voice_pt_20431852",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20431852-snr10.wav",
+  "text": "Próxima música.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "866d5a935c26",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "11c8868dd8bd464cc2a36d64961ca3a39c2bdd2f0385165475c569807ff1bd89"
+ },
+ {
+  "id": "common_voice_pt_20431852-snr5",
+  "clipe": "common_voice_pt_20431852",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20431852-snr5.wav",
+  "text": "Próxima música.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "866d5a935c26",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "bb5c97200040515ecf78991e44677b9151ffcb2f9950f5c98d21c6698b3e0c85"
+ },
+ {
+  "id": "common_voice_pt_20431852-snr0",
+  "clipe": "common_voice_pt_20431852",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20431852-snr0.wav",
+  "text": "Próxima música.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "866d5a935c26",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "4ac8cb60a4dac1d2d6dbcf0f10b2049962d1fc114b13b532dd365bcec6cdbcde"
+ },
+ {
+  "id": "common_voice_pt_20431852-menos20",
+  "clipe": "common_voice_pt_20431852",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20431852-menos20.wav",
+  "text": "Próxima música.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "866d5a935c26",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "a72d179e9ce445a432b01d31c6889bc98188a501d58467c15e4b10f26cf63705"
+ },
+ {
+  "id": "common_voice_pt_20431852-menos30",
+  "clipe": "common_voice_pt_20431852",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20431852-menos30.wav",
+  "text": "Próxima música.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "866d5a935c26",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "3696cafccf58f8b055a6fff94f58afdd1e09a5bcc7707ae249a03e6f92291c79"
+ },
+ {
+  "id": "common_voice_pt_20496753-limpo",
+  "clipe": "common_voice_pt_20496753",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20496753-limpo.wav",
+  "text": "Abra o Netflix.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "01407c0055e7122a834130d73e812974d3d9a3349245b653e203da7c7e56b389"
+ },
+ {
+  "id": "common_voice_pt_20496753-snr20",
+  "clipe": "common_voice_pt_20496753",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20496753-snr20.wav",
+  "text": "Abra o Netflix.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "0e7233eb45597caa28157a9e33a46f0f5a2610f8cdd714eba3d5b5cc31f7d984"
+ },
+ {
+  "id": "common_voice_pt_20496753-snr10",
+  "clipe": "common_voice_pt_20496753",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20496753-snr10.wav",
+  "text": "Abra o Netflix.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "80381879b16406f8b59d89be5d76ccd9350bf162335b3122c9785c5a89f44f55"
+ },
+ {
+  "id": "common_voice_pt_20496753-snr5",
+  "clipe": "common_voice_pt_20496753",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20496753-snr5.wav",
+  "text": "Abra o Netflix.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "d1d1f6995985f8c0c4fac303745c143f0ae5133f02632b369fe14badb08497e0"
+ },
+ {
+  "id": "common_voice_pt_20496753-snr0",
+  "clipe": "common_voice_pt_20496753",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20496753-snr0.wav",
+  "text": "Abra o Netflix.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "6d11c958f91ae3f918e5468afda91fe91d143e8fda404e60f2f5b958482b8ced"
+ },
+ {
+  "id": "common_voice_pt_20496753-menos20",
+  "clipe": "common_voice_pt_20496753",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20496753-menos20.wav",
+  "text": "Abra o Netflix.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "eb9196da9b56312d0400847a19dc47085f53bc0755c9e27102fc680b81203a2f"
+ },
+ {
+  "id": "common_voice_pt_20496753-menos30",
+  "clipe": "common_voice_pt_20496753",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20496753-menos30.wav",
+  "text": "Abra o Netflix.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "netflix"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "7a23bc968e0b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "c4add1ddf51cf757cc78587bc53de55ba119fc51ee2c03dab05ce75d473595a9"
+ },
+ {
+  "id": "common_voice_pt_20634826-limpo",
+  "clipe": "common_voice_pt_20634826",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20634826-limpo.wav",
+  "text": "Pare.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "8a62c7bb4ac3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "eb8234a1fa43cb18af1e5f222366a3485e07a76b141be008ce9420720c5ba89a"
+ },
+ {
+  "id": "common_voice_pt_20634826-snr20",
+  "clipe": "common_voice_pt_20634826",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20634826-snr20.wav",
+  "text": "Pare.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "8a62c7bb4ac3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "e352200bbf2537c13062a246d4780cf6490ac0deba31101f7f342527c9214271"
+ },
+ {
+  "id": "common_voice_pt_20634826-snr10",
+  "clipe": "common_voice_pt_20634826",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20634826-snr10.wav",
+  "text": "Pare.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "8a62c7bb4ac3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "1e7ddf98417ad3ef0b571749fadf249876b3b4bea580b254dabdd9b643437f39"
+ },
+ {
+  "id": "common_voice_pt_20634826-snr5",
+  "clipe": "common_voice_pt_20634826",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20634826-snr5.wav",
+  "text": "Pare.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "8a62c7bb4ac3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "41039f16bd4fdaf9a9415742dc435a3c86b02ac9b45344a4eac72f7f70cc3146"
+ },
+ {
+  "id": "common_voice_pt_20634826-snr0",
+  "clipe": "common_voice_pt_20634826",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20634826-snr0.wav",
+  "text": "Pare.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "8a62c7bb4ac3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "5a006e34ec53a0ec8cb4bcb7f59c44e27f51d1c44dcbeae6aafc3930da17cb0f"
+ },
+ {
+  "id": "common_voice_pt_20634826-menos20",
+  "clipe": "common_voice_pt_20634826",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20634826-menos20.wav",
+  "text": "Pare.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "8a62c7bb4ac3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "8bdc72d37341bcca201137a680bb9269852c73aafe53f108451611bfd15619e1"
+ },
+ {
+  "id": "common_voice_pt_20634826-menos30",
+  "clipe": "common_voice_pt_20634826",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20634826-menos30.wav",
+  "text": "Pare.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "8a62c7bb4ac3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "3c85981ccadc4b8107f7fafd76a4bf29f352615f4307d019fd64b17f4f19a776"
+ },
+ {
+  "id": "common_voice_pt_20682774-limpo",
+  "clipe": "common_voice_pt_20682774",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20682774-limpo.wav",
+  "text": "Aumentar volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "c9b414e37986",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "bf6cb2ab383e68ed8c6a543620d6db607dea9eb91375a62ce81f4773bf7ccafc"
+ },
+ {
+  "id": "common_voice_pt_20682774-snr20",
+  "clipe": "common_voice_pt_20682774",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20682774-snr20.wav",
+  "text": "Aumentar volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "c9b414e37986",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "bcd6e3060ab081448d77b93814b49b0f5392dcbf905b210aeba6c0651c5a62d1"
+ },
+ {
+  "id": "common_voice_pt_20682774-snr10",
+  "clipe": "common_voice_pt_20682774",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20682774-snr10.wav",
+  "text": "Aumentar volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "c9b414e37986",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "c6dbfdc1e40fc55bed7c5264acdca9ffa36d0008684cb31ff4739eb8ce89743d"
+ },
+ {
+  "id": "common_voice_pt_20682774-snr5",
+  "clipe": "common_voice_pt_20682774",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20682774-snr5.wav",
+  "text": "Aumentar volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "c9b414e37986",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "086188279646444b9149fd3e2c2d4c7886196f2d3a2c02da00aea59d8f67d603"
+ },
+ {
+  "id": "common_voice_pt_20682774-snr0",
+  "clipe": "common_voice_pt_20682774",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20682774-snr0.wav",
+  "text": "Aumentar volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "c9b414e37986",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "f234f9ca0bce0bcd03e914e2ea4f8c818ec7574eb52037dd8be937f9f7a54457"
+ },
+ {
+  "id": "common_voice_pt_20682774-menos20",
+  "clipe": "common_voice_pt_20682774",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20682774-menos20.wav",
+  "text": "Aumentar volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "c9b414e37986",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "657d71bdb4c19d2c69fad8b65b9a01b9d832a7e92ec65efe1a2df05e9ce8a549"
+ },
+ {
+  "id": "common_voice_pt_20682774-menos30",
+  "clipe": "common_voice_pt_20682774",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20682774-menos30.wav",
+  "text": "Aumentar volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "c9b414e37986",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "246802c7a47c590af65ca3cf26194946a97497128c240f3918b0c2954750f4d2"
+ },
+ {
+  "id": "common_voice_pt_20911161-limpo",
+  "clipe": "common_voice_pt_20911161",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20911161-limpo.wav",
+  "text": "Pula essa.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "a1a4e8b3b2f3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "4fb8f99655d7d98569160f034fd7f9b2f5671b378e798a62245c433b21580f54"
+ },
+ {
+  "id": "common_voice_pt_20911161-snr20",
+  "clipe": "common_voice_pt_20911161",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20911161-snr20.wav",
+  "text": "Pula essa.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "a1a4e8b3b2f3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "05a529f9ce23376cb1e8cf2fbd5e545fae14b644648e3b1f121be088c2d9e064"
+ },
+ {
+  "id": "common_voice_pt_20911161-snr10",
+  "clipe": "common_voice_pt_20911161",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20911161-snr10.wav",
+  "text": "Pula essa.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "a1a4e8b3b2f3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "6d34e72eef1d0caeabfbca610e409d3eef6202767da0acdec43ac3504c142613"
+ },
+ {
+  "id": "common_voice_pt_20911161-snr5",
+  "clipe": "common_voice_pt_20911161",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20911161-snr5.wav",
+  "text": "Pula essa.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "a1a4e8b3b2f3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "712b3ab1bac2113073600190571689bad2f1795ef033f3c64b203df9ca277f16"
+ },
+ {
+  "id": "common_voice_pt_20911161-snr0",
+  "clipe": "common_voice_pt_20911161",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20911161-snr0.wav",
+  "text": "Pula essa.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "a1a4e8b3b2f3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "fb1ef92342783d0cf05d4dbdbc16fa8747898824b99e41150461cfe82f42221c"
+ },
+ {
+  "id": "common_voice_pt_20911161-menos20",
+  "clipe": "common_voice_pt_20911161",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20911161-menos20.wav",
+  "text": "Pula essa.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "a1a4e8b3b2f3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "ac20999e6501a21c3c741d3c498aa7db87e5a57312dc5eb48de3cf47a168219f"
+ },
+ {
+  "id": "common_voice_pt_20911161-menos30",
+  "clipe": "common_voice_pt_20911161",
+  "file": "variantes-comandos-ajuste/common_voice_pt_20911161-menos30.wav",
+  "text": "Pula essa.",
+  "expect": {
+   "kind": "command",
+   "command": "media.next",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "a1a4e8b3b2f3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "284c7e7d57e64cd84231a7d221034ad386861779526e538637386de18cd6af59"
+ },
+ {
+  "id": "common_voice_pt_21252259-limpo",
+  "clipe": "common_voice_pt_21252259",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21252259-limpo.wav",
+  "text": "Abra o firefox.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "firefox"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "aefa94c5beb94d4c3c5ff5c84412c4a354200643a6746686ed9d917d8de52267"
+ },
+ {
+  "id": "common_voice_pt_21252259-snr20",
+  "clipe": "common_voice_pt_21252259",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21252259-snr20.wav",
+  "text": "Abra o firefox.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "firefox"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "91f138a8bf7998b7e19a4ed0a807ce05b05ea9bf6c2e9708bdebadd437d33694"
+ },
+ {
+  "id": "common_voice_pt_21252259-snr10",
+  "clipe": "common_voice_pt_21252259",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21252259-snr10.wav",
+  "text": "Abra o firefox.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "firefox"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "bcab5856923e6f9561a83b250fb93a0daea011de6f29100a4b0d2d30e310a4b8"
+ },
+ {
+  "id": "common_voice_pt_21252259-snr5",
+  "clipe": "common_voice_pt_21252259",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21252259-snr5.wav",
+  "text": "Abra o firefox.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "firefox"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "4e33b66f93fbb5754f217b2cc4cfe0def55c7fbb1f19954ec863a14c3cbfd3fa"
+ },
+ {
+  "id": "common_voice_pt_21252259-snr0",
+  "clipe": "common_voice_pt_21252259",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21252259-snr0.wav",
+  "text": "Abra o firefox.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "firefox"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "88c6162afe7da8b75b7e3686fe9c533a61fda43e867539198d601ad1c0072f4b"
+ },
+ {
+  "id": "common_voice_pt_21252259-menos20",
+  "clipe": "common_voice_pt_21252259",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21252259-menos20.wav",
+  "text": "Abra o firefox.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "firefox"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "85a66c0619296a448271ed9daedbea72b58a5e66da34915f0f62faac63f0f23a"
+ },
+ {
+  "id": "common_voice_pt_21252259-menos30",
+  "clipe": "common_voice_pt_21252259",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21252259-menos30.wav",
+  "text": "Abra o firefox.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "app": "firefox"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "bf7d59de80368a2103bc2fc7fb890120ad3e7bb9e36ff969dc4dc8bafde8ba1f"
+ },
+ {
+  "id": "common_voice_pt_21277114-limpo",
+  "clipe": "common_voice_pt_21277114",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21277114-limpo.wav",
+  "text": "Abra o Youtube.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "7b3ea168df2509a600eb9bb68a7c76e75e49cf60c197c8f75fb9fdae5e8311fd"
+ },
+ {
+  "id": "common_voice_pt_21277114-snr20",
+  "clipe": "common_voice_pt_21277114",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21277114-snr20.wav",
+  "text": "Abra o Youtube.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "64ff165f168fefcde269c9fe271387b87d4d89875c85a8dfe3ba31c5cf578585"
+ },
+ {
+  "id": "common_voice_pt_21277114-snr10",
+  "clipe": "common_voice_pt_21277114",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21277114-snr10.wav",
+  "text": "Abra o Youtube.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "01d017f4d925e2652d40ade3b8afe7cc35930556cabee8a665dc0d232eb1d665"
+ },
+ {
+  "id": "common_voice_pt_21277114-snr5",
+  "clipe": "common_voice_pt_21277114",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21277114-snr5.wav",
+  "text": "Abra o Youtube.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "022b0a65717e1fefdaa27dba3daea15feb83fdbc0f446e9f3dc587912188ef02"
+ },
+ {
+  "id": "common_voice_pt_21277114-snr0",
+  "clipe": "common_voice_pt_21277114",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21277114-snr0.wav",
+  "text": "Abra o Youtube.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "0770ea0e1d31438d63f60b1b06ef76324825761b1bb9678add4b7191b7b6df3a"
+ },
+ {
+  "id": "common_voice_pt_21277114-menos20",
+  "clipe": "common_voice_pt_21277114",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21277114-menos20.wav",
+  "text": "Abra o Youtube.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "fd0195006adf96d4c051bbf2c7d1681e7b8db6fa46023d598e30ebe34a7ad9e1"
+ },
+ {
+  "id": "common_voice_pt_21277114-menos30",
+  "clipe": "common_voice_pt_21277114",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21277114-menos30.wav",
+  "text": "Abra o Youtube.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "youtube"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "af33e165836f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "720046ae50eda045ac8347f5f435af986d5aa7448c2689d48a7598de439c7364"
+ },
+ {
+  "id": "common_voice_pt_21293328-limpo",
+  "clipe": "common_voice_pt_21293328",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21293328-limpo.wav",
+  "text": "Abra o Spotify.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "ab1e9f974173",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "c395eb8df3d00d753bcc69d785f07194337ef08d2701bd552851a5c614629117"
+ },
+ {
+  "id": "common_voice_pt_21293328-snr20",
+  "clipe": "common_voice_pt_21293328",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21293328-snr20.wav",
+  "text": "Abra o Spotify.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "ab1e9f974173",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "b3533c390e91b18b357eaa421fdd6d427e2b36bac2661653568664c40de69ca0"
+ },
+ {
+  "id": "common_voice_pt_21293328-snr10",
+  "clipe": "common_voice_pt_21293328",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21293328-snr10.wav",
+  "text": "Abra o Spotify.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "ab1e9f974173",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "7b8a617ab44a42412a6d2bd5068e36cad0a281bb18c2f7868dbc4e36d8f805f9"
+ },
+ {
+  "id": "common_voice_pt_21293328-snr5",
+  "clipe": "common_voice_pt_21293328",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21293328-snr5.wav",
+  "text": "Abra o Spotify.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "ab1e9f974173",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "e88028b8e5898875633d9045157edc2c3c13ccea398eb6dccd62ef709bd949d4"
+ },
+ {
+  "id": "common_voice_pt_21293328-snr0",
+  "clipe": "common_voice_pt_21293328",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21293328-snr0.wav",
+  "text": "Abra o Spotify.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "ab1e9f974173",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "a215ce647a1357c3731333b7d5b1376f5ab70c4d8f5e2467eb54e63bf574f696"
+ },
+ {
+  "id": "common_voice_pt_21293328-menos20",
+  "clipe": "common_voice_pt_21293328",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21293328-menos20.wav",
+  "text": "Abra o Spotify.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "ab1e9f974173",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "661d6849b0c64990b12a1aa94e52b248b9de7d10b3cf58aaac5449db48cc960c"
+ },
+ {
+  "id": "common_voice_pt_21293328-menos30",
+  "clipe": "common_voice_pt_21293328",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21293328-menos30.wav",
+  "text": "Abra o Spotify.",
+  "expect": {
+   "kind": "command",
+   "command": "app.open",
+   "parameters": {
+    "appId": "spotify"
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "ab1e9f974173",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "40475b83084bab1b602e79eb4b8b62163b59f3f16397a936dd733daff1d14829"
+ },
+ {
+  "id": "common_voice_pt_21962626-limpo",
+  "clipe": "common_voice_pt_21962626",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21962626-limpo.wav",
+  "text": "Aumenta o volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "62f66351dca3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "3e4b02d16f6180fafd4b69b24cc2e8adddb77bf73770d2a47fe75b78259b5d09"
+ },
+ {
+  "id": "common_voice_pt_21962626-snr20",
+  "clipe": "common_voice_pt_21962626",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21962626-snr20.wav",
+  "text": "Aumenta o volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "62f66351dca3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "b6cee1fd6b65fd1d8cebb434b6d6d078c6d4116e2bcbf081232b5b20189763e6"
+ },
+ {
+  "id": "common_voice_pt_21962626-snr10",
+  "clipe": "common_voice_pt_21962626",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21962626-snr10.wav",
+  "text": "Aumenta o volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "62f66351dca3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "77df6e669e83b00539ea951dd599b60e6203827856365e02944d59c5b657d65c"
+ },
+ {
+  "id": "common_voice_pt_21962626-snr5",
+  "clipe": "common_voice_pt_21962626",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21962626-snr5.wav",
+  "text": "Aumenta o volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "62f66351dca3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "f35ca99d791f3a9b77ca49481bafb2c0bb0288dbff71b3e901333a1fbd045d46"
+ },
+ {
+  "id": "common_voice_pt_21962626-snr0",
+  "clipe": "common_voice_pt_21962626",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21962626-snr0.wav",
+  "text": "Aumenta o volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "62f66351dca3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "d1677c3442078724f5c393a144f4479d4c790d10c93eadfac281aaad12e8e56b"
+ },
+ {
+  "id": "common_voice_pt_21962626-menos20",
+  "clipe": "common_voice_pt_21962626",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21962626-menos20.wav",
+  "text": "Aumenta o volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "62f66351dca3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "8f8db235e2beb9f8613a570a2f0e30f4a300a6cf63e0a4bd2fcf05ccbdeed6d5"
+ },
+ {
+  "id": "common_voice_pt_21962626-menos30",
+  "clipe": "common_voice_pt_21962626",
+  "file": "variantes-comandos-ajuste/common_voice_pt_21962626-menos30.wav",
+  "text": "Aumenta o volume.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "62f66351dca3",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "c6342aff86849d14bdad5d08add05e56b8f93bb62ec845268870d2677dca50a6"
+ },
+ {
+  "id": "common_voice_pt_24912474-limpo",
+  "clipe": "common_voice_pt_24912474",
+  "file": "variantes-comandos-ajuste/common_voice_pt_24912474-limpo.wav",
+  "text": "Pára com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dcea9c9edf08",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "3a4710966178987fb15707ed52981dde67b2b85c4084b0b26ba3e150556da7cd"
+ },
+ {
+  "id": "common_voice_pt_24912474-snr20",
+  "clipe": "common_voice_pt_24912474",
+  "file": "variantes-comandos-ajuste/common_voice_pt_24912474-snr20.wav",
+  "text": "Pára com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dcea9c9edf08",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "bf5b6aef7c8eb267a922ea48ff382f8a525ba281ff1771de55c8212fea7da572"
+ },
+ {
+  "id": "common_voice_pt_24912474-snr10",
+  "clipe": "common_voice_pt_24912474",
+  "file": "variantes-comandos-ajuste/common_voice_pt_24912474-snr10.wav",
+  "text": "Pára com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dcea9c9edf08",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "21b0595fb56c7d40be9dee3c0afcf3602d0f3d7e032012ccf14b70eb5524398f"
+ },
+ {
+  "id": "common_voice_pt_24912474-snr5",
+  "clipe": "common_voice_pt_24912474",
+  "file": "variantes-comandos-ajuste/common_voice_pt_24912474-snr5.wav",
+  "text": "Pára com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dcea9c9edf08",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "da2f99ac32f254e8ccedc1883c00c3e1720ead30c7d9d2c37003f0c019f5bfec"
+ },
+ {
+  "id": "common_voice_pt_24912474-snr0",
+  "clipe": "common_voice_pt_24912474",
+  "file": "variantes-comandos-ajuste/common_voice_pt_24912474-snr0.wav",
+  "text": "Pára com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dcea9c9edf08",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "d82110b27394bbc59bf87e784bbb502fca2fa44d6d24a257bd10c234093775f1"
+ },
+ {
+  "id": "common_voice_pt_24912474-menos20",
+  "clipe": "common_voice_pt_24912474",
+  "file": "variantes-comandos-ajuste/common_voice_pt_24912474-menos20.wav",
+  "text": "Pára com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dcea9c9edf08",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "c9afbc1cd96fed0136a072411276aec7fe3064569069ea174b934f711a5deff6"
+ },
+ {
+  "id": "common_voice_pt_24912474-menos30",
+  "clipe": "common_voice_pt_24912474",
+  "file": "variantes-comandos-ajuste/common_voice_pt_24912474-menos30.wav",
+  "text": "Pára com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "dcea9c9edf08",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "5e52a3cc20b310729dedf81c6e8c18c16cfa7bb49fe5371993019fe91bae9ac3"
+ },
+ {
+  "id": "common_voice_pt_25312013-limpo",
+  "clipe": "common_voice_pt_25312013",
+  "file": "variantes-comandos-ajuste/common_voice_pt_25312013-limpo.wav",
+  "text": "Que horas são?",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "0aac12e5bb18",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "7a9f594f599aead2e6976e0e33d5a41ce8429be40e66f91b7fee4d867fa013f9"
+ },
+ {
+  "id": "common_voice_pt_25312013-snr20",
+  "clipe": "common_voice_pt_25312013",
+  "file": "variantes-comandos-ajuste/common_voice_pt_25312013-snr20.wav",
+  "text": "Que horas são?",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "0aac12e5bb18",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "53f38e868a0703fe4c11a69465c336dd9d98d6b97899d8cbeb1f464f85d51d20"
+ },
+ {
+  "id": "common_voice_pt_25312013-snr10",
+  "clipe": "common_voice_pt_25312013",
+  "file": "variantes-comandos-ajuste/common_voice_pt_25312013-snr10.wav",
+  "text": "Que horas são?",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "0aac12e5bb18",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "f340d0a939de297ad8940ce01a11c7cbd4f5e9c43fdace2d5055ad17fc0cbfa6"
+ },
+ {
+  "id": "common_voice_pt_25312013-snr5",
+  "clipe": "common_voice_pt_25312013",
+  "file": "variantes-comandos-ajuste/common_voice_pt_25312013-snr5.wav",
+  "text": "Que horas são?",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "0aac12e5bb18",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "b97d6cee6d9fa0af0bbf5b5d4c53dabe71694b53e61a41fa22d302203222a9f5"
+ },
+ {
+  "id": "common_voice_pt_25312013-snr0",
+  "clipe": "common_voice_pt_25312013",
+  "file": "variantes-comandos-ajuste/common_voice_pt_25312013-snr0.wav",
+  "text": "Que horas são?",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "0aac12e5bb18",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "01e04f7d0f66eaf68a5362c1ec925d58df46f1288954ac6cd4cf23ffd86a6ddd"
+ },
+ {
+  "id": "common_voice_pt_25312013-menos20",
+  "clipe": "common_voice_pt_25312013",
+  "file": "variantes-comandos-ajuste/common_voice_pt_25312013-menos20.wav",
+  "text": "Que horas são?",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "0aac12e5bb18",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "45b86079f59f4b5c56ec37f13cb1a1a1709b4c00adeec3ba276624c2a46a5ba9"
+ },
+ {
+  "id": "common_voice_pt_25312013-menos30",
+  "clipe": "common_voice_pt_25312013",
+  "file": "variantes-comandos-ajuste/common_voice_pt_25312013-menos30.wav",
+  "text": "Que horas são?",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "0aac12e5bb18",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "751b1ed32202344145ceb92ed2ffb58c0250fd31bb9ab4d79f702f07c40ab873"
+ },
+ {
+  "id": "common_voice_pt_26722659-limpo",
+  "clipe": "common_voice_pt_26722659",
+  "file": "variantes-comandos-ajuste/common_voice_pt_26722659-limpo.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "4cf05b1ced03",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "c743efeb5d3584ab1caab1c4f4371a40f8ed56109cf2dec7e1ae81615ff454db"
+ },
+ {
+  "id": "common_voice_pt_26722659-snr20",
+  "clipe": "common_voice_pt_26722659",
+  "file": "variantes-comandos-ajuste/common_voice_pt_26722659-snr20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "4cf05b1ced03",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "e28b421bd696481363e1a92f429c455737156d3beb530bb17b81841cb2427a60"
+ },
+ {
+  "id": "common_voice_pt_26722659-snr10",
+  "clipe": "common_voice_pt_26722659",
+  "file": "variantes-comandos-ajuste/common_voice_pt_26722659-snr10.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "4cf05b1ced03",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "2338a042fd1314bc6e088816b27e4a794f9b30c6e77722fc63faab59b89198ea"
+ },
+ {
+  "id": "common_voice_pt_26722659-snr5",
+  "clipe": "common_voice_pt_26722659",
+  "file": "variantes-comandos-ajuste/common_voice_pt_26722659-snr5.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "4cf05b1ced03",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "cff32f544ba7f1c238dbe1a9ca3ac3e210a0d0cdc6f70924d5a9d5e2d91db1b8"
+ },
+ {
+  "id": "common_voice_pt_26722659-snr0",
+  "clipe": "common_voice_pt_26722659",
+  "file": "variantes-comandos-ajuste/common_voice_pt_26722659-snr0.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "4cf05b1ced03",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "5c7816c814217859cc2134b30b2d8de7872963ff658879d5503d29224be4f4f0"
+ },
+ {
+  "id": "common_voice_pt_26722659-menos20",
+  "clipe": "common_voice_pt_26722659",
+  "file": "variantes-comandos-ajuste/common_voice_pt_26722659-menos20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "4cf05b1ced03",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "f823198949735a63876253d8fcf0e69118c06b7aa0c6a2fda7f05be04d06affa"
+ },
+ {
+  "id": "common_voice_pt_26722659-menos30",
+  "clipe": "common_voice_pt_26722659",
+  "file": "variantes-comandos-ajuste/common_voice_pt_26722659-menos30.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "4cf05b1ced03",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "9a8411d4a9fc450f921d44c78c6fe8e04d2387f91f25b9e36c9f6a1c7fa40b3e"
+ },
+ {
+  "id": "common_voice_pt_27033840-limpo",
+  "clipe": "common_voice_pt_27033840",
+  "file": "variantes-comandos-ajuste/common_voice_pt_27033840-limpo.wav",
+  "text": "Não precisa.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "264748f0ec9b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "676b2b31f551f61ec9466088f9749f74c87244e3dc2f911a46fc32a341780f02"
+ },
+ {
+  "id": "common_voice_pt_27033840-snr20",
+  "clipe": "common_voice_pt_27033840",
+  "file": "variantes-comandos-ajuste/common_voice_pt_27033840-snr20.wav",
+  "text": "Não precisa.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "264748f0ec9b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "7c1944b2bd6f5dd445fb00afe467467487bcb2d1d3265229a1ad2ddebfa7539a"
+ },
+ {
+  "id": "common_voice_pt_27033840-snr10",
+  "clipe": "common_voice_pt_27033840",
+  "file": "variantes-comandos-ajuste/common_voice_pt_27033840-snr10.wav",
+  "text": "Não precisa.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "264748f0ec9b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "abb8d62d231c2d226c9f949a2c3605864a1b349c3a85f8096fe1463d8e682560"
+ },
+ {
+  "id": "common_voice_pt_27033840-snr5",
+  "clipe": "common_voice_pt_27033840",
+  "file": "variantes-comandos-ajuste/common_voice_pt_27033840-snr5.wav",
+  "text": "Não precisa.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "264748f0ec9b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "ab496addb7ff51e9532e7023a1bf2a76ff913474c4a1b2d52dd8c5dbf69255a4"
+ },
+ {
+  "id": "common_voice_pt_27033840-snr0",
+  "clipe": "common_voice_pt_27033840",
+  "file": "variantes-comandos-ajuste/common_voice_pt_27033840-snr0.wav",
+  "text": "Não precisa.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "264748f0ec9b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "7149e3407869c402a8d2ad3d4f655bf4e0873cce75d58bac9068eb3c174bccf6"
+ },
+ {
+  "id": "common_voice_pt_27033840-menos20",
+  "clipe": "common_voice_pt_27033840",
+  "file": "variantes-comandos-ajuste/common_voice_pt_27033840-menos20.wav",
+  "text": "Não precisa.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "264748f0ec9b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "9aaf692d28d442522200a6682ef286be68f02c2d5602f9079660c406f40816d3"
+ },
+ {
+  "id": "common_voice_pt_27033840-menos30",
+  "clipe": "common_voice_pt_27033840",
+  "file": "variantes-comandos-ajuste/common_voice_pt_27033840-menos30.wav",
+  "text": "Não precisa.",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "264748f0ec9b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "f2c5e56a12f6b88a22778dd334802d76b03cba74a7d27ccbb685f78dc1500758"
+ },
+ {
+  "id": "common_voice_pt_32351479-limpo",
+  "clipe": "common_voice_pt_32351479",
+  "file": "variantes-comandos-ajuste/common_voice_pt_32351479-limpo.wav",
+  "text": "Silencioso",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "outro declarado",
+  "set": "ajuste",
+  "speaker": "f5a3c10a1197",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "4731e4422dcb2acb7ad82ea9e2d2500cb3bce1b8277e4532d6a82659f2a6c20d"
+ },
+ {
+  "id": "common_voice_pt_32351479-snr20",
+  "clipe": "common_voice_pt_32351479",
+  "file": "variantes-comandos-ajuste/common_voice_pt_32351479-snr20.wav",
+  "text": "Silencioso",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "outro declarado",
+  "set": "ajuste",
+  "speaker": "f5a3c10a1197",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "a1ac34cfa0d22990083f6426a55bcb76ebea605a695c70b7861ef0240d112286"
+ },
+ {
+  "id": "common_voice_pt_32351479-snr10",
+  "clipe": "common_voice_pt_32351479",
+  "file": "variantes-comandos-ajuste/common_voice_pt_32351479-snr10.wav",
+  "text": "Silencioso",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "outro declarado",
+  "set": "ajuste",
+  "speaker": "f5a3c10a1197",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "ad9bacca9045fcbdc76bc7b0661cc64542c4b0cd8711ff31413f2bf078d5d10c"
+ },
+ {
+  "id": "common_voice_pt_32351479-snr5",
+  "clipe": "common_voice_pt_32351479",
+  "file": "variantes-comandos-ajuste/common_voice_pt_32351479-snr5.wav",
+  "text": "Silencioso",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "outro declarado",
+  "set": "ajuste",
+  "speaker": "f5a3c10a1197",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "5b5e410f0b8785d38e15d2173b29772cd7820877009fefdfb86c859c9a293e0f"
+ },
+ {
+  "id": "common_voice_pt_32351479-snr0",
+  "clipe": "common_voice_pt_32351479",
+  "file": "variantes-comandos-ajuste/common_voice_pt_32351479-snr0.wav",
+  "text": "Silencioso",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "outro declarado",
+  "set": "ajuste",
+  "speaker": "f5a3c10a1197",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "509eba871839b06e702dfbdef791c7f32216305f4f3be2e3c33b44dc79660097"
+ },
+ {
+  "id": "common_voice_pt_32351479-menos20",
+  "clipe": "common_voice_pt_32351479",
+  "file": "variantes-comandos-ajuste/common_voice_pt_32351479-menos20.wav",
+  "text": "Silencioso",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "outro declarado",
+  "set": "ajuste",
+  "speaker": "f5a3c10a1197",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "db1648327c5395e26c4b99e077ce36a021f72d1bd8c817e6dfa97a2b4ead7e2e"
+ },
+ {
+  "id": "common_voice_pt_32351479-menos30",
+  "clipe": "common_voice_pt_32351479",
+  "file": "variantes-comandos-ajuste/common_voice_pt_32351479-menos30.wav",
+  "text": "Silencioso",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "outro declarado",
+  "set": "ajuste",
+  "speaker": "f5a3c10a1197",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "2286e32dd5cf298712a307799737ef3a070574fd58766afd723bfb521209cc65"
+ },
+ {
+  "id": "common_voice_pt_36014561-limpo",
+  "clipe": "common_voice_pt_36014561",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36014561-limpo.wav",
+  "text": "Ativar modo silencioso.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "2f695a7dcdfd",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "21de3b9cb9d2be0cede49aa9581d0741de4d8b55ebefef77fb6ba614909591b6"
+ },
+ {
+  "id": "common_voice_pt_36014561-snr20",
+  "clipe": "common_voice_pt_36014561",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36014561-snr20.wav",
+  "text": "Ativar modo silencioso.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "2f695a7dcdfd",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "e5d95a7ba3f0650f451ab7eb518ebb132e864d16503469210067eec487719c0a"
+ },
+ {
+  "id": "common_voice_pt_36014561-snr10",
+  "clipe": "common_voice_pt_36014561",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36014561-snr10.wav",
+  "text": "Ativar modo silencioso.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "2f695a7dcdfd",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "2df58c02dc8fb37871a55ddf75330cd1542d579f277eac5547d2db04489908b7"
+ },
+ {
+  "id": "common_voice_pt_36014561-snr5",
+  "clipe": "common_voice_pt_36014561",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36014561-snr5.wav",
+  "text": "Ativar modo silencioso.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "2f695a7dcdfd",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "b610c50deca1178df44f3dcbf5b99f07ccd5ad261088df614de86020da499245"
+ },
+ {
+  "id": "common_voice_pt_36014561-snr0",
+  "clipe": "common_voice_pt_36014561",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36014561-snr0.wav",
+  "text": "Ativar modo silencioso.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "2f695a7dcdfd",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "d4873326cad5881d2c5653fe588dabb5148610b86b96dcaaf71b4779297283e4"
+ },
+ {
+  "id": "common_voice_pt_36014561-menos20",
+  "clipe": "common_voice_pt_36014561",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36014561-menos20.wav",
+  "text": "Ativar modo silencioso.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "2f695a7dcdfd",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "7791768f90fe6a6a6d4f236980423326c492c591279693d631e8e9fba9518537"
+ },
+ {
+  "id": "common_voice_pt_36014561-menos30",
+  "clipe": "common_voice_pt_36014561",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36014561-menos30.wav",
+  "text": "Ativar modo silencioso.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.mute",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "2f695a7dcdfd",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "f87a14c5bc6faebc801940671570290d1e0c6257b23ba555bfab46ca4354f9e3"
+ },
+ {
+  "id": "common_voice_pt_36469658-limpo",
+  "clipe": "common_voice_pt_36469658",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36469658-limpo.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "0e75d5ddd98f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "e891b3d74cc1fe386151ef0d9b157a8c1803518c36c09a458147efc4108752e5"
+ },
+ {
+  "id": "common_voice_pt_36469658-snr20",
+  "clipe": "common_voice_pt_36469658",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36469658-snr20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "0e75d5ddd98f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "6c24ad6262e7cf575795e153a649592849a3a3eff2c083a4221cdfb5f1d8b05a"
+ },
+ {
+  "id": "common_voice_pt_36469658-snr10",
+  "clipe": "common_voice_pt_36469658",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36469658-snr10.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "0e75d5ddd98f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "e9a50b6be76690f337640f48a84342b857469189e68b3771e56978d835aa9746"
+ },
+ {
+  "id": "common_voice_pt_36469658-snr5",
+  "clipe": "common_voice_pt_36469658",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36469658-snr5.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "0e75d5ddd98f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "b74d7d05f2026092c3785f705cc80dd3eb654ce74a28483fc7ee5d8666bcc345"
+ },
+ {
+  "id": "common_voice_pt_36469658-snr0",
+  "clipe": "common_voice_pt_36469658",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36469658-snr0.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "0e75d5ddd98f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "e05cfe4ba7409c966ab081c17810183833a0254596195e94bb1c87cc22751024"
+ },
+ {
+  "id": "common_voice_pt_36469658-menos20",
+  "clipe": "common_voice_pt_36469658",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36469658-menos20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "0e75d5ddd98f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "499b68a02f49bf7f0a934ddd464459146040777a8bcde21ba3ec31207e8f7c2c"
+ },
+ {
+  "id": "common_voice_pt_36469658-menos30",
+  "clipe": "common_voice_pt_36469658",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36469658-menos30.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "0e75d5ddd98f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "29d8073dbe58e5b1b2409c07d5465b4baf02084392d0fced9cb03e64763ba1a8"
+ },
+ {
+  "id": "common_voice_pt_36527004-limpo",
+  "clipe": "common_voice_pt_36527004",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36527004-limpo.wav",
+  "text": "Que dia é?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b3ddb4e4a312",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "fb1b0c3b024ec7a95f7530bc23d1b86a7c7a5fd68afb35a5c75adbc11a003e05"
+ },
+ {
+  "id": "common_voice_pt_36527004-snr20",
+  "clipe": "common_voice_pt_36527004",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36527004-snr20.wav",
+  "text": "Que dia é?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b3ddb4e4a312",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "bff85e5d07f8e59a2aa5b45446cef51e6697fda8e635c3c3bde7fede1fbd8fe9"
+ },
+ {
+  "id": "common_voice_pt_36527004-snr10",
+  "clipe": "common_voice_pt_36527004",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36527004-snr10.wav",
+  "text": "Que dia é?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b3ddb4e4a312",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "e2d8a6b117770d98d6181bbc23b88d9bbbe67179d244f6d8ac39643de2fed603"
+ },
+ {
+  "id": "common_voice_pt_36527004-snr5",
+  "clipe": "common_voice_pt_36527004",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36527004-snr5.wav",
+  "text": "Que dia é?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b3ddb4e4a312",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "4db5914c4d3c7072723a25d827d94fe497831d66679ecc460c78ea0c27a21d85"
+ },
+ {
+  "id": "common_voice_pt_36527004-snr0",
+  "clipe": "common_voice_pt_36527004",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36527004-snr0.wav",
+  "text": "Que dia é?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b3ddb4e4a312",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "d07301bc68b7137c3c34c7eb6930807e59086815dfe5b5afdee110baa4897646"
+ },
+ {
+  "id": "common_voice_pt_36527004-menos20",
+  "clipe": "common_voice_pt_36527004",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36527004-menos20.wav",
+  "text": "Que dia é?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b3ddb4e4a312",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "ab0fe09fd70bb78070df6b5139186cb2ee15bfb93b28ca8e64e52c689fbcec8f"
+ },
+ {
+  "id": "common_voice_pt_36527004-menos30",
+  "clipe": "common_voice_pt_36527004",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36527004-menos30.wav",
+  "text": "Que dia é?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "F",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b3ddb4e4a312",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "a078f142b505e73d93695f6e4c49940f6d9e06c0c39a9b90f001cffcf8580968"
+ },
+ {
+  "id": "common_voice_pt_36736705-limpo",
+  "clipe": "common_voice_pt_36736705",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36736705-limpo.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "3080367015b880d430e671f55dd33292f3c822c49ca865ba9ae4dc6db2e3b909"
+ },
+ {
+  "id": "common_voice_pt_36736705-snr20",
+  "clipe": "common_voice_pt_36736705",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36736705-snr20.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "6dae1c282ca5f175975bc778c073393c18dbf2d007678b15342a6f509f3af469"
+ },
+ {
+  "id": "common_voice_pt_36736705-snr10",
+  "clipe": "common_voice_pt_36736705",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36736705-snr10.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "6b42c39d2e80ed8744a1e26d8c5e97ee248d90281244749c36fdbebb7d269f9d"
+ },
+ {
+  "id": "common_voice_pt_36736705-snr5",
+  "clipe": "common_voice_pt_36736705",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36736705-snr5.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "295978a8bff87dc7d4864112a76203cab73f66fedba7c5a5ee157ad434aebaf4"
+ },
+ {
+  "id": "common_voice_pt_36736705-snr0",
+  "clipe": "common_voice_pt_36736705",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36736705-snr0.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "98d719c40a1471cbb28c1a19a33a655de65672f692c702cefbc7c8825d066e76"
+ },
+ {
+  "id": "common_voice_pt_36736705-menos20",
+  "clipe": "common_voice_pt_36736705",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36736705-menos20.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "92fc2fc4586f39cbfcd0e5c562d6773c462d27c3f8b1bbe4d02cf79940563f6e"
+ },
+ {
+  "id": "common_voice_pt_36736705-menos30",
+  "clipe": "common_voice_pt_36736705",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36736705-menos30.wav",
+  "text": "Que horas são",
+  "expect": {
+   "kind": "command",
+   "command": "util.time",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "5842e27cf9b5b247e0c8f6852e748b19c578af40230062d1a183921d5900e36b"
+ },
+ {
+  "id": "common_voice_pt_36791031-limpo",
+  "clipe": "common_voice_pt_36791031",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36791031-limpo.wav",
+  "text": "Para com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b81d93758295",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "c887baed39b8d4ee7492afa8beefd8675083a96cca1917f6a65c282200a156e3"
+ },
+ {
+  "id": "common_voice_pt_36791031-snr20",
+  "clipe": "common_voice_pt_36791031",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36791031-snr20.wav",
+  "text": "Para com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b81d93758295",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "01e8610d2270f6d7b9f4a9c32a6a861c9b0934be1bc0f6cf85f29d87c28ea2ca"
+ },
+ {
+  "id": "common_voice_pt_36791031-snr10",
+  "clipe": "common_voice_pt_36791031",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36791031-snr10.wav",
+  "text": "Para com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b81d93758295",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "fa0047a0179ed988703300677e67679094282b0fa1841dda995030f6bf4099ac"
+ },
+ {
+  "id": "common_voice_pt_36791031-snr5",
+  "clipe": "common_voice_pt_36791031",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36791031-snr5.wav",
+  "text": "Para com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b81d93758295",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "e25bf3daaddd3c4011084cf72afb26e0df9206dcbbd4807114fd904fc2ea9f9b"
+ },
+ {
+  "id": "common_voice_pt_36791031-snr0",
+  "clipe": "common_voice_pt_36791031",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36791031-snr0.wav",
+  "text": "Para com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b81d93758295",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "83ae13b3930a266dd65426646a8b7fa061f142189727acda3b0ad752b952074a"
+ },
+ {
+  "id": "common_voice_pt_36791031-menos20",
+  "clipe": "common_voice_pt_36791031",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36791031-menos20.wav",
+  "text": "Para com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b81d93758295",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "387d1daafd6b70e92cc6d06e775e06d826abcedcd5939413919669fb18157406"
+ },
+ {
+  "id": "common_voice_pt_36791031-menos30",
+  "clipe": "common_voice_pt_36791031",
+  "file": "variantes-comandos-ajuste/common_voice_pt_36791031-menos30.wav",
+  "text": "Para com isso!",
+  "expect": {
+   "kind": "command",
+   "command": "control.cancel",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b81d93758295",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "fddce485626391ac98f369a40183f69b1f5461d31aa0b180ff2a9bf6f55afb95"
+ },
+ {
+  "id": "common_voice_pt_38347487-limpo",
+  "clipe": "common_voice_pt_38347487",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38347487-limpo.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "Nordeste",
+  "set": "ajuste",
+  "speaker": "0f43fde54352",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "45c8c75ac3b5bb10cdf5d586379a80929d9812abca3713e554023e1f47705bac"
+ },
+ {
+  "id": "common_voice_pt_38347487-snr20",
+  "clipe": "common_voice_pt_38347487",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38347487-snr20.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "Nordeste",
+  "set": "ajuste",
+  "speaker": "0f43fde54352",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "78ae7c077c9bafed65e8c3df878470b2f17542efb93fc74721c2559bb8e4ccfb"
+ },
+ {
+  "id": "common_voice_pt_38347487-snr10",
+  "clipe": "common_voice_pt_38347487",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38347487-snr10.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "Nordeste",
+  "set": "ajuste",
+  "speaker": "0f43fde54352",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "67ed53b38b9bbe950d15911f0f70b48ae8a33118bc832ee56ff7c56c24aa8e1e"
+ },
+ {
+  "id": "common_voice_pt_38347487-snr5",
+  "clipe": "common_voice_pt_38347487",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38347487-snr5.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "Nordeste",
+  "set": "ajuste",
+  "speaker": "0f43fde54352",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "bbe7e211227093b9b8b63e82c6a79173285dad955109a73d38f5ba09a20b29be"
+ },
+ {
+  "id": "common_voice_pt_38347487-snr0",
+  "clipe": "common_voice_pt_38347487",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38347487-snr0.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "Nordeste",
+  "set": "ajuste",
+  "speaker": "0f43fde54352",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "057b9d401ce708f49bbd304aafb55dc2ab12ffa275d04f8caf808f1e38ba7b3d"
+ },
+ {
+  "id": "common_voice_pt_38347487-menos20",
+  "clipe": "common_voice_pt_38347487",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38347487-menos20.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "Nordeste",
+  "set": "ajuste",
+  "speaker": "0f43fde54352",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "976c09c2ec652c843f6ad796208ca6d366d15cce7ba697aef1b5d432829a9ea1"
+ },
+ {
+  "id": "common_voice_pt_38347487-menos30",
+  "clipe": "common_voice_pt_38347487",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38347487-menos30.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "Nordeste",
+  "set": "ajuste",
+  "speaker": "0f43fde54352",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "5082982e5a6713c197e8b51ae188f7fe75af26277e83deb53bf007d204e5667c"
+ },
+ {
+  "id": "common_voice_pt_38406042-limpo",
+  "clipe": "common_voice_pt_38406042",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38406042-limpo.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "Sul",
+  "set": "ajuste",
+  "speaker": "18b32b678533",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "28702bcd1804216af6ef29e1ebaa55546e9df92d8f5f16465eb0ff40f9e710a8"
+ },
+ {
+  "id": "common_voice_pt_38406042-snr20",
+  "clipe": "common_voice_pt_38406042",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38406042-snr20.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "Sul",
+  "set": "ajuste",
+  "speaker": "18b32b678533",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "77a76e176a314290718c7d254560a72c63647505765a824f0936bcc9135cde2e"
+ },
+ {
+  "id": "common_voice_pt_38406042-snr10",
+  "clipe": "common_voice_pt_38406042",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38406042-snr10.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "Sul",
+  "set": "ajuste",
+  "speaker": "18b32b678533",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "4376e23d40949648c3b7d61afe8178913ef95273728687940a31f16409f14b20"
+ },
+ {
+  "id": "common_voice_pt_38406042-snr5",
+  "clipe": "common_voice_pt_38406042",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38406042-snr5.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "Sul",
+  "set": "ajuste",
+  "speaker": "18b32b678533",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "44e11b7d6e5cee4c8cdb34e891cdd9a69346dac0d5348c1dc38c7060ff7b9b46"
+ },
+ {
+  "id": "common_voice_pt_38406042-snr0",
+  "clipe": "common_voice_pt_38406042",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38406042-snr0.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "Sul",
+  "set": "ajuste",
+  "speaker": "18b32b678533",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "4df3193a101a2a48c8aa7ba1ccf526742a5918fdde02a6703e647d67e8aaa816"
+ },
+ {
+  "id": "common_voice_pt_38406042-menos20",
+  "clipe": "common_voice_pt_38406042",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38406042-menos20.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "Sul",
+  "set": "ajuste",
+  "speaker": "18b32b678533",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "6463369bb361c93c3cc1193c1cc73286895657329f299e42808543ce0c187b00"
+ },
+ {
+  "id": "common_voice_pt_38406042-menos30",
+  "clipe": "common_voice_pt_38406042",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38406042-menos30.wav",
+  "text": "Continua",
+  "expect": {
+   "kind": "command",
+   "command": "media.play",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "Sul",
+  "set": "ajuste",
+  "speaker": "18b32b678533",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "fa6339298d64e9a9bf8792a54067d611696d5211b3f3ec40ee404c2bc79a7800"
+ },
+ {
+  "id": "common_voice_pt_38517375-limpo",
+  "clipe": "common_voice_pt_38517375",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38517375-limpo.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "1bcc653ac36f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "a391ba42c5498053efb9d1c50266989e3c715b3feee01b02aba88cc181c492c7"
+ },
+ {
+  "id": "common_voice_pt_38517375-snr20",
+  "clipe": "common_voice_pt_38517375",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38517375-snr20.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "1bcc653ac36f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "1c83c8fcc8dd03761b2ff2f24c5de1f7b54cbc9cbc64905c390be9e1b47af4bf"
+ },
+ {
+  "id": "common_voice_pt_38517375-snr10",
+  "clipe": "common_voice_pt_38517375",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38517375-snr10.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "1bcc653ac36f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "671b8c04935922b5e249ec3e329a5b432588237ffb070f8201448e886b18cdfa"
+ },
+ {
+  "id": "common_voice_pt_38517375-snr5",
+  "clipe": "common_voice_pt_38517375",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38517375-snr5.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "1bcc653ac36f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "108ad6cf606dbe0194e251472873cb5ee408b0556c97df96d9a248481d2b1396"
+ },
+ {
+  "id": "common_voice_pt_38517375-snr0",
+  "clipe": "common_voice_pt_38517375",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38517375-snr0.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "1bcc653ac36f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "1927ab7fd168ebcae6e3a100457f29bbc0cf6e314f22b8ed986cb257528706e6"
+ },
+ {
+  "id": "common_voice_pt_38517375-menos20",
+  "clipe": "common_voice_pt_38517375",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38517375-menos20.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "1bcc653ac36f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "cf7a2a8b8e7d35a5878764d08f1d6844c1b23514fd679b5f329d6b08bfeafd6d"
+ },
+ {
+  "id": "common_voice_pt_38517375-menos30",
+  "clipe": "common_voice_pt_38517375",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38517375-menos30.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "1bcc653ac36f",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "ea267e8457972af4789fec472dfaf19fe2d9e1ef5c9baf160ab57577d127a9b1"
+ },
+ {
+  "id": "common_voice_pt_38531674-limpo",
+  "clipe": "common_voice_pt_38531674",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38531674-limpo.wav",
+  "text": "Aumente o som em vinte e cinco porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": 25
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "f6ee72f9ff308c3b1c3aae5c18f9370af0fdf5fa505cad4273a3844961ccc7e8"
+ },
+ {
+  "id": "common_voice_pt_38531674-snr20",
+  "clipe": "common_voice_pt_38531674",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38531674-snr20.wav",
+  "text": "Aumente o som em vinte e cinco porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": 25
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "c046c4a1539ef459a8c6aaa50d08bf92fd47a738565665283f86478410831d11"
+ },
+ {
+  "id": "common_voice_pt_38531674-snr10",
+  "clipe": "common_voice_pt_38531674",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38531674-snr10.wav",
+  "text": "Aumente o som em vinte e cinco porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": 25
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "2bdcea239169bc15f7eb737fc7584550c9885ac9906811ad15c69e1e74f33be8"
+ },
+ {
+  "id": "common_voice_pt_38531674-snr5",
+  "clipe": "common_voice_pt_38531674",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38531674-snr5.wav",
+  "text": "Aumente o som em vinte e cinco porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": 25
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "0ba1737635b37a5aadc00b73dc3169ce9ffe05ce3450fc9e2b2cf0cbf23ede06"
+ },
+ {
+  "id": "common_voice_pt_38531674-snr0",
+  "clipe": "common_voice_pt_38531674",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38531674-snr0.wav",
+  "text": "Aumente o som em vinte e cinco porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": 25
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "f927b0546fe7d56dbca33c4503554e501c6d13ca7113ba2bea5c78493daaf340"
+ },
+ {
+  "id": "common_voice_pt_38531674-menos20",
+  "clipe": "common_voice_pt_38531674",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38531674-menos20.wav",
+  "text": "Aumente o som em vinte e cinco porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": 25
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "c51ff8ec706ce43b7207b85e416471f5a3be21b503530b612e0a560f145d4053"
+ },
+ {
+  "id": "common_voice_pt_38531674-menos30",
+  "clipe": "common_voice_pt_38531674",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38531674-menos30.wav",
+  "text": "Aumente o som em vinte e cinco porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.up",
+   "parameters": {
+    "percent": 25
+   }
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "10c49770b5910a525a5126a1df384f557c476eff097471e04fac8af6f6404d87"
+ },
+ {
+  "id": "common_voice_pt_38563280-limpo",
+  "clipe": "common_voice_pt_38563280",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38563280-limpo.wav",
+  "text": "ajustes",
+  "expect": {
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "7bd877dec6ec332ca00b87ec03f725405ce0497cdc1286750fca110a704b562f"
+ },
+ {
+  "id": "common_voice_pt_38563280-snr20",
+  "clipe": "common_voice_pt_38563280",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38563280-snr20.wav",
+  "text": "ajustes",
+  "expect": {
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "149cb468af7d8c84bb34b05c8f5dfc4064ad9cf4f90a394e5decafec43940d13"
+ },
+ {
+  "id": "common_voice_pt_38563280-snr10",
+  "clipe": "common_voice_pt_38563280",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38563280-snr10.wav",
+  "text": "ajustes",
+  "expect": {
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "1d0430a61a80cd31cc28c2727083cfcca5f97ce8cb6d2b7c70dc0ab57141737f"
+ },
+ {
+  "id": "common_voice_pt_38563280-snr5",
+  "clipe": "common_voice_pt_38563280",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38563280-snr5.wav",
+  "text": "ajustes",
+  "expect": {
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "9ad7661e7fd7288719242f32f37d9540692e7ec30c8067db0769117245c191fe"
+ },
+ {
+  "id": "common_voice_pt_38563280-snr0",
+  "clipe": "common_voice_pt_38563280",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38563280-snr0.wav",
+  "text": "ajustes",
+  "expect": {
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "1d57e27904501231df6df051f52bc3647989c0d1b9a8102113f4cdd2577d514a"
+ },
+ {
+  "id": "common_voice_pt_38563280-menos20",
+  "clipe": "common_voice_pt_38563280",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38563280-menos20.wav",
+  "text": "ajustes",
+  "expect": {
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "bc7bc62825bb0c9401cc17afd6a106e2d167ab7454d9d6fa5366e65dc6ab5f24"
+ },
+ {
+  "id": "common_voice_pt_38563280-menos30",
+  "clipe": "common_voice_pt_38563280",
+  "file": "variantes-comandos-ajuste/common_voice_pt_38563280-menos30.wav",
+  "text": "ajustes",
+  "expect": {
+   "kind": "command",
+   "command": "panel.settings",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "ba0f745eda87",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "3f8cdf01b211c057d6d4c242582180f94a3dba2894547e4175f6fcacf0d13e4b"
+ },
+ {
+  "id": "common_voice_pt_40696208-limpo",
+  "clipe": "common_voice_pt_40696208",
+  "file": "variantes-comandos-ajuste/common_voice_pt_40696208-limpo.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "11bd49bc687564d64c355bf3163d389951283cba5acbd8cb2f4094235d880cc7"
+ },
+ {
+  "id": "common_voice_pt_40696208-snr20",
+  "clipe": "common_voice_pt_40696208",
+  "file": "variantes-comandos-ajuste/common_voice_pt_40696208-snr20.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "c9eae5fafd12300c4eead5def4ce90d52f2d78d6e478e36d72941fc84a58e6d0"
+ },
+ {
+  "id": "common_voice_pt_40696208-snr10",
+  "clipe": "common_voice_pt_40696208",
+  "file": "variantes-comandos-ajuste/common_voice_pt_40696208-snr10.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "a7fa9f1e8ef8d3e1955dd47b8862e8bfccd2769be936776049399c5294e11eba"
+ },
+ {
+  "id": "common_voice_pt_40696208-snr5",
+  "clipe": "common_voice_pt_40696208",
+  "file": "variantes-comandos-ajuste/common_voice_pt_40696208-snr5.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "a8b365e307d9c8d0be21388f7ab5e27a04e5830ebfcc1978bfe0a69f7af4d869"
+ },
+ {
+  "id": "common_voice_pt_40696208-snr0",
+  "clipe": "common_voice_pt_40696208",
+  "file": "variantes-comandos-ajuste/common_voice_pt_40696208-snr0.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "55aa32d8356c65b51c48e913823211fa3910a861cdd7266f401c7e0fb05b5375"
+ },
+ {
+  "id": "common_voice_pt_40696208-menos20",
+  "clipe": "common_voice_pt_40696208",
+  "file": "variantes-comandos-ajuste/common_voice_pt_40696208-menos20.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "c205c61ce7a621995086217bb08fa6297fe4b15f85b4fcb1180faef77fbadf9f"
+ },
+ {
+  "id": "common_voice_pt_40696208-menos30",
+  "clipe": "common_voice_pt_40696208",
+  "file": "variantes-comandos-ajuste/common_voice_pt_40696208-menos30.wav",
+  "text": "Aumente o som para trinta porcento.",
+  "expect": {
+   "kind": "command",
+   "command": "volume.set",
+   "parameters": {
+    "percent": 30
+   }
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "b0aa0100050b",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "f27ec797c553ef1c45fa1f854a0302fe5a399ee7a8d93a093fb89c0800efa2c0"
+ },
+ {
+  "id": "common_voice_pt_41059017-limpo",
+  "clipe": "common_voice_pt_41059017",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41059017-limpo.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "6392d0ef3d74",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "e440f8bcf2b530f3c31d271944c86810ea33d64ff92f31802120d5c1bd90a2c9"
+ },
+ {
+  "id": "common_voice_pt_41059017-snr20",
+  "clipe": "common_voice_pt_41059017",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41059017-snr20.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "6392d0ef3d74",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "220b25dda109d3ce360395e350b02f34d72dc72d1454b8694d02d4b24846cce8"
+ },
+ {
+  "id": "common_voice_pt_41059017-snr10",
+  "clipe": "common_voice_pt_41059017",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41059017-snr10.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "6392d0ef3d74",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "5aaf65abe2f7b7a67f3a840cceb09927b7d19553ce5cd80738096d2958a2ec45"
+ },
+ {
+  "id": "common_voice_pt_41059017-snr5",
+  "clipe": "common_voice_pt_41059017",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41059017-snr5.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "6392d0ef3d74",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "2a41ede48697e56509be23178b3cd143db9003dfb165196dfe9bcf2ea3f6dde3"
+ },
+ {
+  "id": "common_voice_pt_41059017-snr0",
+  "clipe": "common_voice_pt_41059017",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41059017-snr0.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "6392d0ef3d74",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "b13e808cb81d47d62229d41477bb80bd002ab4b28873ba35d22415f04ee4189f"
+ },
+ {
+  "id": "common_voice_pt_41059017-menos20",
+  "clipe": "common_voice_pt_41059017",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41059017-menos20.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "6392d0ef3d74",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "38322b8941f1c9927c88645ac74c1c623be55a4ed789e1538e6033a45b900aa3"
+ },
+ {
+  "id": "common_voice_pt_41059017-menos30",
+  "clipe": "common_voice_pt_41059017",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41059017-menos30.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "M",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "6392d0ef3d74",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "261f1c58b888816570726bf1cdd27b929cfe8fa1951d42c97b744cba8c9f1dbb"
+ },
+ {
+  "id": "common_voice_pt_41466768-limpo",
+  "clipe": "common_voice_pt_41466768",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41466768-limpo.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "753d04061f43",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "9513f4e23bb4aeccd151d39701a8fada90764078f6a501e667302d77b6e541c8"
+ },
+ {
+  "id": "common_voice_pt_41466768-snr20",
+  "clipe": "common_voice_pt_41466768",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41466768-snr20.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "753d04061f43",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "21e509efff1ff1f4360f96d06666b3a90d3b6dcd7997fa4224872e70c6c6c85d"
+ },
+ {
+  "id": "common_voice_pt_41466768-snr10",
+  "clipe": "common_voice_pt_41466768",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41466768-snr10.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "753d04061f43",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "9747957d2ef8230145e93a6a972a369a9416763a5af378a12b1548f1bba5c449"
+ },
+ {
+  "id": "common_voice_pt_41466768-snr5",
+  "clipe": "common_voice_pt_41466768",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41466768-snr5.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "753d04061f43",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "34afa824cd57dbc65b803ade9b86010ba45d99c85507ac24c35cbe8e60f20b59"
+ },
+ {
+  "id": "common_voice_pt_41466768-snr0",
+  "clipe": "common_voice_pt_41466768",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41466768-snr0.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "753d04061f43",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "68230f1ec9a8c5e4b77af1868622f7360a07e7b6c92146efb8ed2a46f0497d7e"
+ },
+ {
+  "id": "common_voice_pt_41466768-menos20",
+  "clipe": "common_voice_pt_41466768",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41466768-menos20.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "753d04061f43",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "ea674d48f6f8170db2baf25e9a940026854d927fc6d6aa74debbaf8b74e3d56d"
+ },
+ {
+  "id": "common_voice_pt_41466768-menos30",
+  "clipe": "common_voice_pt_41466768",
+  "file": "variantes-comandos-ajuste/common_voice_pt_41466768-menos30.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "753d04061f43",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "bddc7b4aa16f18110c4f559a20404235a7f91fb3700a216028f1a771475da8c7"
+ },
+ {
+  "id": "common_voice_pt_43367467-limpo",
+  "clipe": "common_voice_pt_43367467",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43367467-limpo.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "daf1bf60d6eb",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "1595576beb6c34bee7fc060783104340229f2b6adc6921463e62ae74c2c93ab6"
+ },
+ {
+  "id": "common_voice_pt_43367467-snr20",
+  "clipe": "common_voice_pt_43367467",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43367467-snr20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "daf1bf60d6eb",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "32f212440411087f4cdf37d670a5305bfcf02c7fbf750cd57cac07a55ea39a45"
+ },
+ {
+  "id": "common_voice_pt_43367467-snr10",
+  "clipe": "common_voice_pt_43367467",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43367467-snr10.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "daf1bf60d6eb",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "5ee7341ad5fb074329b59fbb9108a67d6123095ed33e6bfbd23ea5e0c9c449bf"
+ },
+ {
+  "id": "common_voice_pt_43367467-snr5",
+  "clipe": "common_voice_pt_43367467",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43367467-snr5.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "daf1bf60d6eb",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "eac79852abc6d213ae2c1616784ef285590ba25d629a63f9135c1409681132cd"
+ },
+ {
+  "id": "common_voice_pt_43367467-snr0",
+  "clipe": "common_voice_pt_43367467",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43367467-snr0.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "daf1bf60d6eb",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "616dc12a3771347c6b9379a88290384215ca3a60638584f7a453de20d437e4f6"
+ },
+ {
+  "id": "common_voice_pt_43367467-menos20",
+  "clipe": "common_voice_pt_43367467",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43367467-menos20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "daf1bf60d6eb",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "145cc01b421f44e2b4831114260f6e3698ae3f1fb1360b6c6531e0945174311d"
+ },
+ {
+  "id": "common_voice_pt_43367467-menos30",
+  "clipe": "common_voice_pt_43367467",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43367467-menos30.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "origem não declarada",
+  "set": "ajuste",
+  "speaker": "daf1bf60d6eb",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "e46d084816125825bc33c098ced6c0032570109c25468b2014cd445aaf6bbdd4"
+ },
+ {
+  "id": "common_voice_pt_43373804-limpo",
+  "clipe": "common_voice_pt_43373804",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43373804-limpo.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "768deb488b4c",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "e395e8061d1656f140c27b85a5d0db1eaa2689a694aebdf1e1225c84d4aa0b79"
+ },
+ {
+  "id": "common_voice_pt_43373804-snr20",
+  "clipe": "common_voice_pt_43373804",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43373804-snr20.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "768deb488b4c",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "6abbf00a6e1f6f5d565a94a0ecdaa58b20e76c6fb66fbf494b588762a8422687"
+ },
+ {
+  "id": "common_voice_pt_43373804-snr10",
+  "clipe": "common_voice_pt_43373804",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43373804-snr10.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "768deb488b4c",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "cc47137b1418139b1aff469a52847d339d0d8093377b7cd60b7da2edf6e95a23"
+ },
+ {
+  "id": "common_voice_pt_43373804-snr5",
+  "clipe": "common_voice_pt_43373804",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43373804-snr5.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "768deb488b4c",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "b5744f8ff6de85ebeac779f5b9a507dfaa08df5328a4a4ecbcc5e20002229eb1"
+ },
+ {
+  "id": "common_voice_pt_43373804-snr0",
+  "clipe": "common_voice_pt_43373804",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43373804-snr0.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "768deb488b4c",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-b",
+  "wavSha256": "78e6c2bbda93a26201e8093eccd23fce260d616c0a77ebbb7e776c37e6856b95"
+ },
+ {
+  "id": "common_voice_pt_43373804-menos20",
+  "clipe": "common_voice_pt_43373804",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43373804-menos20.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "768deb488b4c",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "0184dafae3ef6052f2082350220cc5c4c024800a01abe049db25b18f4df6dc25"
+ },
+ {
+  "id": "common_voice_pt_43373804-menos30",
+  "clipe": "common_voice_pt_43373804",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43373804-menos30.wav",
+  "text": "Quanto é dois mais dois?",
+  "expect": {
+   "kind": "command",
+   "command": "util.calc",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "SP",
+  "set": "ajuste",
+  "speaker": "768deb488b4c",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "32f3be722e51d74f305e75c5f22a0d557a66e55a8d7b775e57fb97f4873878ce"
+ },
+ {
+  "id": "common_voice_pt_43399370-limpo",
+  "clipe": "common_voice_pt_43399370",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43399370-limpo.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "eb8a92a932df",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "limpo",
+  "snr": null,
+  "reducaoDb": 0,
+  "wavSha256": "21d0233c8b68a4c93039f299440617992ca701c9bbaa7cb322091352f4eaf770"
+ },
+ {
+  "id": "common_voice_pt_43399370-snr20",
+  "clipe": "common_voice_pt_43399370",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43399370-snr20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "eb8a92a932df",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr20",
+  "snr": 20,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "b58af26f2480e17761d769665f2a39d19d03b0f64a6b919dd75b7539f1df0c51"
+ },
+ {
+  "id": "common_voice_pt_43399370-snr10",
+  "clipe": "common_voice_pt_43399370",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43399370-snr10.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "eb8a92a932df",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr10",
+  "snr": 10,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "7a5be967f42aa06d597ff5a1c012b340859e895bd8e57860e0514db86afef65e"
+ },
+ {
+  "id": "common_voice_pt_43399370-snr5",
+  "clipe": "common_voice_pt_43399370",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43399370-snr5.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "eb8a92a932df",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr5",
+  "snr": 5,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "bfb3c14c8bf70856fe39421220809a6a3ea7aaff37e944c0fa6069a1d62b1b6b"
+ },
+ {
+  "id": "common_voice_pt_43399370-snr0",
+  "clipe": "common_voice_pt_43399370",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43399370-snr0.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "eb8a92a932df",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "snr0",
+  "snr": 0,
+  "reducaoDb": 0,
+  "ruido": "ruido-a",
+  "wavSha256": "31eb271bf31bb5dd3d662f830cae17ab4ec1b88c9f3733c7248125fd52f5e762"
+ },
+ {
+  "id": "common_voice_pt_43399370-menos20",
+  "clipe": "common_voice_pt_43399370",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43399370-menos20.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "eb8a92a932df",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos20",
+  "snr": null,
+  "reducaoDb": 20,
+  "wavSha256": "14ff07cac989c26f36ac689064098d4d382d0b057ecaca4fe9758bc88503105f"
+ },
+ {
+  "id": "common_voice_pt_43399370-menos30",
+  "clipe": "common_voice_pt_43399370",
+  "file": "variantes-comandos-ajuste/common_voice_pt_43399370-menos30.wav",
+  "text": "Que dia é hoje?",
+  "expect": {
+   "kind": "command",
+   "command": "util.date",
+   "parameters": {}
+  },
+  "sexo": "não declarado",
+  "sotaque": "não declarado",
+  "set": "ajuste",
+  "speaker": "eb8a92a932df",
+  "origem": "common-voice-22-pt",
+  "licenca": "CC0-1.0",
+  "condicao": "menos30",
+  "snr": null,
+  "reducaoDb": 30,
+  "wavSha256": "cf8719914bedcac14f0eb493cbe093435cc2724754b4b1bcb9fdaeee02165aa2"
+ }
+]

@@ -67,6 +67,25 @@ class CorpusTest(unittest.TestCase):
             for clip in self.lists[name]:
                 self.assertEqual((clip["expect"], clip["motivo"]), labels.label(clip["text"]), clip["text"])
 
+    def test_variants_keep_the_side_and_the_noise_apart(self):
+        used = {}
+        for side in ("ajuste", "final"):
+            for prefix in ("", "comandos-"):
+                source = {c["id"]: c for c in self.lists[prefix + side]}
+                for clip in read(f"variantes-{prefix}{side}"):
+                    self.assertEqual((clip["set"], clip["text"]), (side, source[clip["clipe"]]["text"]))
+                    used.setdefault(side, set()).add(clip.get("ruido"))
+        self.assertEqual(used["ajuste"] & used["final"], {None})
+
+    def test_synthetic_voice_never_mixes_with_human_voice(self):
+        clips = read("comandos-sinteticos")
+        self.assertTrue(all(c["sintetico"] is True and c["set"] == "sintetico" and c["sexo"] == "sintética" for c in clips))
+        self.assertFalse(any(c.get("sintetico") for c in self.humans))
+        self.assertEqual({c["voz"] for c in clips if c["parte"] == "ajuste"} & {c["voz"] for c in clips if c["parte"] == "final"}, set())
+        mandatory = {c["text"] for c in clips if c["categoria"] == "obrigatorio"}
+        self.assertEqual(mandatory, {"Abre o Zap.", "Abre o FF.", "Abre o WhatsApp.", "Abre o Free Fire.", "Abaixa o volume.", "Aumenta o volume.",
+                                     "Que horas são?", "Liga a lanterna.", "Desliga a lanterna."})
+
     def test_no_audio_in_git(self):
         files = subprocess.run(["git", "ls-files", "tools/voice", "tests/voice", "reports/voice"], cwd=ROOT, capture_output=True, text=True, check=True)
         self.assertEqual([f for f in files.stdout.split() if re.search(r"\.(wav|mp3|ogg|flac|onnx|bin|parquet)$", f)], [])
