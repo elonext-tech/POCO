@@ -1,0 +1,65 @@
+{
+ "note": "Previsão pela versão do Android de fábrica, não medição. O suporte vale só depois que o aparelho responde. Nenhum aparelho POCO foi testado fisicamente.",
+ "columns": [
+  "Família",
+  "Aparelhos",
+  "Android de fábrica (API)",
+  "Carga e estado",
+  "Contador de carga",
+  "Classe de uso",
+  "Previsão do Android",
+  "Homologação física"
+ ],
+ "rows": [
+  [
+   "C",
+   "19",
+   "29 a 36",
+   "previstos em todas",
+   "depende do medidor do aparelho",
+   "prevista a partir da API 28",
+   "carga a partir da API 28; descarga a partir da API 31",
+   "pendente"
+  ],
+  [
+   "F",
+   "18",
+   "27 a 36",
+   "previstos em todas",
+   "depende do medidor do aparelho",
+   "prevista a partir da API 28",
+   "carga a partir da API 28; descarga a partir da API 31",
+   "pendente"
+  ],
+  [
+   "M",
+   "26",
+   "29 a 36",
+   "previstos em todas",
+   "depende do medidor do aparelho",
+   "prevista a partir da API 28",
+   "carga a partir da API 28; descarga a partir da API 31",
+   "pendente"
+  ],
+  [
+   "PAD",
+   "4",
+   "34 a 36",
+   "previstos em todas",
+   "depende do medidor do aparelho",
+   "prevista a partir da API 28",
+   "carga a partir da API 28; descarga a partir da API 31",
+   "pendente"
+  ],
+  [
+   "X",
+   "20",
+   "29 a 36",
+   "previstos em todas",
+   "depende do medidor do aparelho",
+   "prevista a partir da API 28",
+   "carga a partir da API 28; descarga a partir da API 31",
+   "pendente"
+  ]
+ ]
+}

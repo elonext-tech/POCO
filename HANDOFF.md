@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 326, 2026-12-23T23:24:58Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 328, 2026-12-24T02:45:31Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `claude/pilar-05-smart-ram` |
-| Commit na geração | `d85461d Pilar 05: 10 de 10 nas APIs 27, 30 e 36 com o mesmo APK` |
-| Última atividade | 2026-12-23T23:24:58Z |
+| Branch | `claude/pilar-06-battery-intelligence` |
+| Commit na geração | `0e460ba Pilar 05: SG-001 e SG-002 atendidos, com a auditoria 11` |
+| Última atividade | 2026-12-24T02:45:31Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -212,6 +212,44 @@ Pendências por componente:
 - SR-23: BLOCKED 4
 - SR-24: BLOCKED 4
 - PG: BLOCKED SG-009, SG-010
+
+## Pilar 06 Battery Intelligence: desenvolvimento antecipado
+
+O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
+
+- Implementação: 0.0% (0/110 obrigatórios)
+- Homologação: 0.0% (0/110 obrigatórios)
+- Tarefas em andamento: nenhuma
+- Bloqueios abertos: nenhum
+
+Pendências por componente:
+
+- BI-01: NOT_STARTED 1, 2, 3, 4
+- BI-02: NOT_STARTED 1, 2, 3, 4
+- BI-03: NOT_STARTED 1, 2, 3, 4
+- BI-04: NOT_STARTED 1, 2, 3, 4
+- BI-05: NOT_STARTED 1, 2, 3, 4
+- BI-06: NOT_STARTED 1, 2, 3, 4
+- BI-07: NOT_STARTED 1, 2, 3, 4
+- BI-08: NOT_STARTED 1, 2, 3, 4
+- BI-09: NOT_STARTED 1, 2, 3, 4
+- BI-10: NOT_STARTED 1, 2, 3, 4
+- BI-11: NOT_STARTED 1, 2, 3, 4
+- BI-12: NOT_STARTED 1, 2, 3, 4
+- BI-13: NOT_STARTED 1, 2, 3, 4
+- BI-14: NOT_STARTED 1, 2, 3, 4
+- BI-15: NOT_STARTED 1, 2, 3, 4
+- BI-16: NOT_STARTED 1, 2, 3, 4
+- BI-17: NOT_STARTED 1, 2, 3, 4
+- BI-18: NOT_STARTED 1, 2, 3, 4
+- BI-19: NOT_STARTED 1, 2, 3, 4
+- BI-20: NOT_STARTED 1, 2, 3, 4
+- BI-21: NOT_STARTED 1, 2, 3, 4
+- BI-22: NOT_STARTED 1, 2, 3, 4
+- BI-23: NOT_STARTED 1, 2, 3, 4
+- BI-24: NOT_STARTED 1, 2, 3, 4
+- BI-25: NOT_STARTED 1, 2, 3, 4
+- PG: NOT_STARTED BG-001, BG-002, BG-003, BG-004, BG-005, BG-006, BG-007, BG-008, BG-009, BG-010
 
 ## Testes (última execução registrada)
 

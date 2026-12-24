@@ -3,18 +3,44 @@
  "id": "06",
  "slug": "06-battery-intelligence",
  "title": "Battery Intelligence",
- "spec": null,
- "requirements": null,
- "planning": null,
- "agents": [],
- "skills": [],
- "tests": [],
- "evidence": null,
- "audit": null,
+ "spec": "pillars/06-battery-intelligence/spec.md",
+ "requirements": "pillars/06-battery-intelligence/requirements.json",
+ "planning": "pillars/06-battery-intelligence/planning.md",
+ "agents": [
+  "poco-master",
+  "mobile-engineer",
+  "software-engineer",
+  "udp-testing",
+  "quality-auditor"
+ ],
+ "skills": [
+  "android-engineer",
+  "mobile-performance",
+  "mobile-testing"
+ ],
+ "tests": [
+  "battery-core-unit",
+  "battery-android-unit"
+ ],
+ "evidence": "reports/battery",
+ "audit": "reports/battery/audit",
  "dependencies": [
   "05"
  ],
- "history": [],
+ "history": [
+  {
+   "seq": 327,
+   "at": "2026-12-24T02:45:28Z",
+   "type": "pillar.anticipated",
+   "actor": "owner"
+  },
+  {
+   "seq": 328,
+   "at": "2026-12-24T02:45:31Z",
+   "type": "criteria.locked",
+   "actor": "cli"
+  }
+ ],
  "approval": null,
- "status": "LOCKED"
+ "status": "ANTICIPATED"
 }

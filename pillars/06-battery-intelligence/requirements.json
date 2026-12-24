@@ -1,0 +1,1616 @@
+{
+ "schemaVersion": 1,
+ "pillar": "06",
+ "requiredDocsCount": 12,
+ "components": [
+  {
+   "id": "BI-01",
+   "title": "Battery Intelligence Core",
+   "ownerCriteria": "Núcleo independente do Android: contratos tipados, decisão única e determinística, e só restrição.",
+   "criteria": [
+    {
+     "id": "BI-01.1",
+     "title": "O núcleo compila e roda sem nenhuma classe do Android e só depende de contratos dos pilares anteriores",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-01.2",
+     "title": "Um único controlador recebe leituras e avisos, decide o nível e publica um retrato imutável com ordem crescente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-01.3",
+     "title": "A mesma sequência de leituras, avisos e tempos produz sempre as mesmas decisões",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-01.4",
+     "title": "Nenhuma decisão amplia memória, vagas, motores, prioridades ou prazos permitidos pelo POCO Engine",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-02",
+   "title": "Battery State Detection",
+   "ownerCriteria": "Ler carga, estado, fonte, tensão e contadores pelas APIs públicas do Android, sem permissão.",
+   "criteria": [
+    {
+     "id": "BI-02.1",
+     "title": "Porcentagem, estado de carga, fonte de energia, tensão e contador de carga são lidos sem permissão nenhuma",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-02.2",
+     "title": "Campo que o aparelho não informa fica vazio, nunca zero nem estimativa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-02.3",
+     "title": "Cada API só é chamada na versão do Android em que existe",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-02.4",
+     "title": "As leituras foram conferidas em aparelho POCO real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-03",
+   "title": "Real-Time Battery Monitor",
+   "ownerCriteria": "Acompanhar a bateria por eventos, sem consulta periódica em repouso.",
+   "criteria": [
+    {
+     "id": "BI-03.1",
+     "title": "Em repouso e com nível estável nada fica agendado e nenhuma leitura é feita",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-03.2",
+     "title": "Com trabalho de IA em andamento a leitura é periódica e para quando ele termina",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-03.3",
+     "title": "Parar ou encerrar remove todos os ouvintes e esperas, inclusive repetidas vezes",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-03.4",
+     "title": "Aparelho que recusa o ouvinte continua atendido, com a limitação registrada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-04",
+   "title": "Battery Reading Reliability",
+   "ownerCriteria": "Conferir cada leitura antes de usá-la.",
+   "criteria": [
+    {
+     "id": "BI-04.1",
+     "title": "Valor fora da faixa, atrasado, do futuro ou fora de ordem é descartado com o motivo registrado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-04.2",
+     "title": "Sinais que se contradizem são marcados e não melhoram o nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-04.3",
+     "title": "Falta de leitura vira nível desconhecido, nunca bateria cheia",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-04.4",
+     "title": "A corrente instantânea é só informativa, porque unidade e sinal variam por fabricante",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-05",
+   "title": "Energy Level Intelligence",
+   "ownerCriteria": "Classificar a bateria em níveis, com histerese.",
+   "criteria": [
+    {
+     "id": "BI-05.1",
+     "title": "Os níveis normal, atenção, baixo, crítico e desconhecido saem de limites declarados e testados nas bordas",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-05.2",
+     "title": "A piora vale na hora; a melhora exige margem de carga e tempo contínuo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-05.3",
+     "title": "Oscilação em torno de um limite não faz o nível alternar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-05.4",
+     "title": "Cada nível publicado informa os motivos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-06",
+   "title": "Charging Intelligence",
+   "ownerCriteria": "Distinguir carregar de fato de apenas estar na tomada.",
+   "criteria": [
+    {
+     "id": "BI-06.1",
+     "title": "Carregando, cheia, na tomada sem carregar e fora da tomada são estados distintos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-06.2",
+     "title": "Na tomada com a carga caindo o aparelho é tratado como fora da tomada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-06.3",
+     "title": "Ligar o carregador alivia no máximo um nível e só depois de um tempo contínuo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-06.4",
+     "title": "O estado de carga foi conferido em aparelho POCO com carregador real",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-07",
+   "title": "Consumption Meter",
+   "ownerCriteria": "Medir o consumo do aparelho pelos contadores da bateria.",
+   "criteria": [
+    {
+     "id": "BI-07.1",
+     "title": "O consumo sai do contador de carga e da tensão ou do contador de energia, nunca de estimativa por componente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-07.2",
+     "title": "A medição recomeça ao ligar ou desligar o carregador e não mistura os dois períodos",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-07.3",
+     "title": "Sem janela ou variação suficiente, ou no emulador, o consumo fica vazio com o motivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-07.4",
+     "title": "O consumo foi medido em aparelho POCO fora da tomada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-08",
+   "title": "Autonomy Estimator",
+   "ownerCriteria": "Estimar o tempo restante com faixa de incerteza.",
+   "criteria": [
+    {
+     "id": "BI-08.1",
+     "title": "A estimativa traz faixa mínima e máxima, a fonte e a confiança",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-08.2",
+     "title": "Sem dados suficientes ou carregando não há estimativa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-08.3",
+     "title": "Autonomia curta comprovada pode elevar o cuidado, nunca reduzi-lo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-08.4",
+     "title": "A estimativa foi comparada com uma descarga real em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-09",
+   "title": "Task Energy Ledger",
+   "ownerCriteria": "Registrar a energia medida durante cada tarefa de IA.",
+   "criteria": [
+    {
+     "id": "BI-09.1",
+     "title": "O valor é declarado como consumo do aparelho inteiro durante a tarefa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-09.2",
+     "title": "Tarefas simultâneas são marcadas e não entram na média de nenhuma",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-09.3",
+     "title": "O registro tem tamanho fixo, fica só na memória e não guarda texto do pedido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-09.4",
+     "title": "A energia por tarefa foi medida em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-10",
+   "title": "Adaptive Energy Profiles",
+   "ownerCriteria": "Perfis de limite por porte do aparelho.",
+   "criteria": [
+    {
+     "id": "BI-10.1",
+     "title": "O perfil sai de capacidade estimada, núcleos e memória informados, nunca do nome ou da marca",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-10.2",
+     "title": "Sem dado suficiente vale o perfil mais cauteloso",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-10.3",
+     "title": "Todo perfil declara que ainda não foi calibrado em aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-10.4",
+     "title": "Em qualquer perfil, nível pior nunca permite mais que nível melhor",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-11",
+   "title": "Dynamic Energy Budget",
+   "ownerCriteria": "Traduzir o nível em limites aplicados pelos pilares anteriores.",
+   "criteria": [
+    {
+     "id": "BI-11.1",
+     "title": "Os limites de vagas, trabalho pesado, threads, memória, motores e prioridades mudam com o nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-11.2",
+     "title": "O Neural Engine recebe o limite pelo encaixe já existente do pilar 06, sem mudar o código dele",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-11.3",
+     "title": "Quem pede trabalho recebe recusa com motivo quando o limite não permite",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-11.4",
+     "title": "A vaga é devolvida em sucesso, erro e cancelamento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-12",
+   "title": "Power Save Integration",
+   "ownerCriteria": "Respeitar a economia de bateria do Android.",
+   "criteria": [
+    {
+     "id": "BI-12.1",
+     "title": "Economia de bateria ligada leva ao menos ao nível baixo, com qualquer carga",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-12.2",
+     "title": "Ligar e desligar a economia é percebido por evento",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-12.3",
+     "title": "O aplicativo nunca liga, desliga nem pede para contornar a economia",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-12.4",
+     "title": "A dispensa de otimização é só lida, nunca solicitada",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-13",
+   "title": "Doze & App Standby Awareness",
+   "ownerCriteria": "Respeitar o sono do aparelho e a classe de uso do aplicativo.",
+   "criteria": [
+    {
+     "id": "BI-13.1",
+     "title": "Sono profundo, sono leve, classe de uso e restrição de segundo plano são lidos quando existem",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-13.2",
+     "title": "Com o aparelho dormindo ou o aplicativo restrito, o segundo plano espera",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-13.3",
+     "title": "Pedido da pessoa em primeiro plano não é barrado por esses estados",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-13.4",
+     "title": "O comportamento sob HyperOS foi conferido em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-14",
+   "title": "Inference Energy Optimizer",
+   "ownerCriteria": "Reduzir parâmetros de inferência com transparência.",
+   "criteria": [
+    {
+     "id": "BI-14.1",
+     "title": "Threads, lote, contexto, geração e tamanho de modelo são só reduzidos, conforme o nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-14.2",
+     "title": "Só o que o motor aceita é ajustado, e parâmetro ausente continua ausente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-14.3",
+     "title": "Toda redução é informada com o valor anterior e o novo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-14.4",
+     "title": "Redução que pode mudar a resposta obriga a avisar a pessoa",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-15",
+   "title": "Accelerator Energy Governor",
+   "ownerCriteria": "Decidir CPU, GPU e NPU por energia medida.",
+   "criteria": [
+    {
+     "id": "BI-15.1",
+     "title": "Em nível baixo ou crítico os aceleradores ficam fora",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-15.2",
+     "title": "Nenhum motor é dito mais econômico sem medição suficiente no próprio aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-15.3",
+     "title": "Com medição comparável, o motor permitido de menor energia vem primeiro, e nenhum motor é acrescentado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-15.4",
+     "title": "A comparação de energia entre motores foi medida em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-16",
+   "title": "Background Energy Scheduler",
+   "ownerCriteria": "Adiar trabalho de segundo plano conforme a energia.",
+   "criteria": [
+    {
+     "id": "BI-16.1",
+     "title": "Trabalho adiado entra em fila com limite e volta sozinho quando a condição é atendida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-16.2",
+     "title": "Trabalho que espera o carregador não segura o que pode rodar antes",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-16.3",
+     "title": "Trabalho cancelado antes ou depois de começar não deixa resíduo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-16.4",
+     "title": "Falha de um trabalho não derruba os demais e fica registrada sem conteúdo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-17",
+   "title": "Charging Window Planner",
+   "ownerCriteria": "Aproveitar o tempo na tomada.",
+   "criteria": [
+    {
+     "id": "BI-17.1",
+     "title": "Um trabalho longo só cabe na janela com carga efetiva e tempo restante suficiente ou bateria cheia",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-17.2",
+     "title": "Sem previsão do Android a resposta é desconhecido, não sim",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-17.3",
+     "title": "As condições para o agendador do Android são geradas sem criar serviço nem agendar nada sozinho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-17.4",
+     "title": "Perder o carregador no meio pede a interrupção do trabalho que dependia dele",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-18",
+   "title": "Wakeup Governor",
+   "ownerCriteria": "Reduzir despertares juntando consultas periódicas.",
+   "criteria": [
+    {
+     "id": "BI-18.1",
+     "title": "Consumidores com intervalos diferentes passam a coincidir em um mesmo instante",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-18.2",
+     "title": "O intervalo concedido nunca é menor que o pedido nem que o mínimo do nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-18.3",
+     "title": "O número de despertares por hora antes e depois é informado",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-18.4",
+     "title": "Nenhum bloqueio de sono é adquirido pelo pilar",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-19",
+   "title": "Voice Energy Policy",
+   "ownerCriteria": "Contrato de energia para os pilares de voz.",
+   "criteria": [
+    {
+     "id": "BI-19.1",
+     "title": "Cada nível define se a escuta contínua é permitida e com que ciclo de atividade",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-19.2",
+     "title": "Comando de voz iniciado pela pessoa continua aceito em qualquer nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-19.3",
+     "title": "O contrato não abre microfone nem depende de permissão",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-19.4",
+     "title": "Os limites pioram ou se mantêm conforme o nível piora",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-20",
+   "title": "Vision Energy Policy",
+   "ownerCriteria": "Contrato de energia para os pilares de visão e tela.",
+   "criteria": [
+    {
+     "id": "BI-20.1",
+     "title": "Cada nível define quadros por segundo, resolução e se o uso contínuo é permitido",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-20.2",
+     "title": "Captura única pedida pela pessoa continua aceita fora do nível crítico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-20.3",
+     "title": "O contrato não abre câmera nem captura tela",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-20.4",
+     "title": "Os limites pioram ou se mantêm conforme o nível piora",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-21",
+   "title": "Network Energy Policy",
+   "ownerCriteria": "Decidir quando usar a rede para IA.",
+   "criteria": [
+    {
+     "id": "BI-21.1",
+     "title": "Pedido da pessoa segue imediato; segundo plano é agrupado ou adiado conforme nível e tipo de rede",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-21.2",
+     "title": "Rede tarifada ou desconhecida não recebe transferência grande de segundo plano",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-21.3",
+     "title": "Sem rede a resposta é adiar, não falhar em silêncio",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-21.4",
+     "title": "O pilar não abre conexão nem envia dado algum",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-22",
+   "title": "Thermal & RAM Coordination",
+   "ownerCriteria": "Conviver com os pilares 04 e 05.",
+   "criteria": [
+    {
+     "id": "BI-22.1",
+     "title": "Bateria, temperatura e memória atuam juntas e vale sempre o limite mais restritivo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-22.2",
+     "title": "A ordem de encaixe está definida e pedir o hospedeiro duas vezes devolve o mesmo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-22.3",
+     "title": "Comandos rápidos do pilar 03 continuam em qualquer nível",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-22.4",
+     "title": "Uma inferência real passa pelos cinco pilares e é recusada quando a bateria não permite",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-23",
+   "title": "Critical Battery Protection",
+   "ownerCriteria": "Proteger o aparelho no nível crítico.",
+   "criteria": [
+    {
+     "id": "BI-23.1",
+     "title": "Ao entrar no nível crítico as tarefas pesadas registradas recebem pedido de cancelamento uma única vez",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-23.2",
+     "title": "Tarefa que não para continua visível e uma falha ao cancelar não impede as demais",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-23.3",
+     "title": "Nenhuma tarefa pesada nova começa no nível crítico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-23.4",
+     "title": "Ao recuperar, os limites voltam por etapas e nada interrompido recomeça sozinho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "BI-24",
+   "title": "Energy Benchmark & Diagnostics",
+   "ownerCriteria": "Medir o próprio custo e explicar decisões.",
+   "criteria": [
+    {
+     "id": "BI-24.1",
+     "title": "O custo de decidir, admitir e reler foi medido e publicado com o ambiente",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-24.2",
+     "title": "O diagnóstico traz nível, motivos, limites, limitações e histórico com tamanho fixo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-24.3",
+     "title": "O diagnóstico não contém dado pessoal, texto de pedido nem identificador do aparelho",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-24.4",
+     "title": "O consumo do próprio pilar foi medido em aparelho POCO",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "BI-25",
+   "title": "Independent Battery Validation",
+   "ownerCriteria": "Revisão por quem não implementou.",
+   "criteria": [
+    {
+     "id": "BI-25.1",
+     "title": "Quem revisou não implementou, e cada componente tem veredito próprio",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-25.2",
+     "title": "Os cenários obrigatórios têm teste escrito fora da implementação",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-25.3",
+     "title": "Corridas, falhas injetadas e cancelamentos foram exercitados de forma repetida",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "BI-25.4",
+     "title": "Os achados graves e médios da revisão foram corrigidos e conferidos de novo",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "BG-001",
+   "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "BG-002",
+   "title": "A execução instrumentada passa no Android 8.1, 11 e 16 emulados",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "BG-003",
+   "title": "Nenhuma permissão nova, dependência paga ou vulnerabilidade conhecida",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "BG-004",
+   "title": "O custo do Battery Intelligence está medido e documentado",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "BG-005",
+   "title": "Nenhum pilar anterior regrediu",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "BG-006",
+   "title": "Auditoria de segurança do Battery Intelligence sem achado grave aberto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "BG-007",
+   "title": "Revisão independente do pilar aprovada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "audit"
+  },
+  {
+   "id": "BG-008",
+   "title": "Os documentos obrigatórios estão completos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "documents"
+  },
+  {
+   "id": "BG-009",
+   "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "BG-010",
+   "title": "Pilares 01 a 05 aprovados, com homologação física concluída",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  }
+ ]
+}

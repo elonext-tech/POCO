@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 326,
- "eventHash": "88396e5abf202af260b04ba18a5b89a8b0d9f66803c28d3d35464bfd9f870be2",
- "updatedAt": "2026-12-23T23:24:58Z",
+ "seq": 328,
+ "eventHash": "5a964ae555c0553b9475c8536c881f7b0304a145970437324541a5575b9f6d7a",
+ "updatedAt": "2026-12-24T02:45:31Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -273,11 +273,24 @@
    ]
   },
   "06": {
-   "status": "LOCKED",
+   "status": "ANTICIPATED",
    "approval": null,
-   "criteriaSha256": null,
+   "criteriaSha256": "6ec6fb50ef90d1ba9af9ec76cab63f4eb21ba296ab90866c2ece772e5566ad3a",
    "requiredDocs": [],
-   "history": []
+   "history": [
+    {
+     "seq": 327,
+     "at": "2026-12-24T02:45:28Z",
+     "type": "pillar.anticipated",
+     "actor": "owner"
+    },
+    {
+     "seq": 328,
+     "at": "2026-12-24T02:45:31Z",
+     "type": "criteria.locked",
+     "actor": "cli"
+    }
+   ]
   },
   "07": {
    "status": "LOCKED",
@@ -25686,5 +25699,5 @@
   }
  ],
  "note": "Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "7a3cdbe65db8e7ad81637e623039640674c9e534858e6aa662c67d18e5b8ed92"
+ "checksum": "7413f54ae8ab67adcd0cb2a09b4aff31ad5b15788aabcb7ea8746250d633878a"
 }

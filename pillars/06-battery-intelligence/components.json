@@ -1,0 +1,177 @@
+{
+ "BI-01": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "BI-02": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "BI-01"
+  ]
+ },
+ "BI-03": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "BI-02"
+  ]
+ },
+ "BI-04": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "BI-02"
+  ]
+ },
+ "BI-05": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-04"
+  ]
+ },
+ "BI-06": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "BI-04"
+  ]
+ },
+ "BI-07": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "BI-04"
+  ]
+ },
+ "BI-08": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "BI-07"
+  ]
+ },
+ "BI-09": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "BI-07"
+  ]
+ },
+ "BI-10": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-05"
+  ]
+ },
+ "BI-11": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-05",
+   "BI-10"
+  ]
+ },
+ "BI-12": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "BI-03"
+  ]
+ },
+ "BI-13": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "BI-03"
+  ]
+ },
+ "BI-14": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "BI-11"
+  ]
+ },
+ "BI-15": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "BI-09",
+   "BI-11"
+  ]
+ },
+ "BI-16": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "BI-11"
+  ]
+ },
+ "BI-17": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-06",
+   "BI-16"
+  ]
+ },
+ "BI-18": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "BI-11"
+  ]
+ },
+ "BI-19": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-11"
+  ]
+ },
+ "BI-20": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-11"
+  ]
+ },
+ "BI-21": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-11"
+  ]
+ },
+ "BI-22": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-11"
+  ]
+ },
+ "BI-23": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-05",
+   "BI-11"
+  ]
+ },
+ "BI-24": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "BI-01"
+  ]
+ },
+ "BI-25": {
+  "responsible": "udp-testing",
+  "dependsOn": [
+   "BI-01",
+   "BI-02",
+   "BI-03",
+   "BI-04",
+   "BI-05",
+   "BI-06",
+   "BI-07",
+   "BI-08",
+   "BI-09",
+   "BI-10",
+   "BI-11",
+   "BI-12",
+   "BI-13",
+   "BI-14",
+   "BI-15",
+   "BI-16",
+   "BI-17",
+   "BI-18",
+   "BI-19",
+   "BI-20",
+   "BI-21",
+   "BI-22",
+   "BI-23",
+   "BI-24"
+  ]
+ }
+}
