@@ -4,13 +4,13 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 
 | Suíte | Ambiente | Aprovados | Falhas | Pulados | Commit | Evidência |
 |---|---|---|---|---|---|---|
-| battery-android-unit | computador | 60 | 0 | 0 | `22c9ffe` | `reports/battery/tests/android-unit.txt` |
-| battery-core-unit | computador | 187 | 0 | 0 | `22c9ffe` | `reports/battery/tests/core-unit.txt` |
-| battery-homologation-script | computador | 49 | 0 | 0 | `22c9ffe` | `reports/battery/tests/python.txt` |
-| battery-instrumented-api27 | emulador Android | 7 | 0 | 0 | `22c9ffe` | `reports/battery/instrumented/api27/instrumentacao.txt` |
-| battery-instrumented-api30 | emulador Android | 7 | 0 | 0 | `22c9ffe` | `reports/battery/instrumented/api30/instrumentacao.txt` |
-| battery-instrumented-api36 | emulador Android | 7 | 0 | 0 | `22c9ffe` | `reports/battery/instrumented/api36/instrumentacao.txt` |
-| battery-policy | computador | 15 | 0 | 0 | `22c9ffe` | `reports/battery/tests/python.txt` |
+| battery-android-unit | computador | 60 | 0 | 0 | `b8c79bb` | `reports/battery/tests/android-unit.txt` |
+| battery-core-unit | computador | 188 | 0 | 0 | `b8c79bb` | `reports/battery/tests/core-unit.txt` |
+| battery-homologation-script | computador | 49 | 0 | 0 | `b8c79bb` | `reports/battery/tests/python.txt` |
+| battery-instrumented-api27 | emulador Android | 7 | 0 | 0 | `b8c79bb` | `reports/battery/instrumented/api27/instrumentacao.txt` |
+| battery-instrumented-api30 | emulador Android | 7 | 0 | 0 | `b8c79bb` | `reports/battery/instrumented/api30/instrumentacao.txt` |
+| battery-instrumented-api36 | emulador Android | 7 | 0 | 0 | `b8c79bb` | `reports/battery/instrumented/api36/instrumentacao.txt` |
+| battery-policy | computador | 15 | 0 | 0 | `b8c79bb` | `reports/battery/tests/python.txt` |
 | battery-regression-core | computador | 321 | 0 | 0 | `37e60e0` | `reports/battery/tests/regressao.txt` |
 | battery-regression-engine | computador | 231 | 0 | 0 | `37e60e0` | `reports/battery/tests/regressao.txt` |
 | battery-regression-instant | computador | 24 | 0 | 0 | `37e60e0` | `reports/battery/tests/regressao.txt` |
@@ -21,6 +21,8 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | battery-regression-neural-core | computador | 158 | 0 | 0 | `37e60e0` | `reports/battery/tests/regressao.txt` |
 | battery-regression-thermal | computador | 32 | 0 | 0 | `37e60e0` | `reports/battery/tests/regressao.txt` |
 | battery-regression-thermal-core | computador | 192 | 0 | 0 | `37e60e0` | `reports/battery/tests/regressao.txt` |
+
+`battery-policy` e `battery-homologation-script` são as suítes inteiras do projeto; do pilar 06 são 3 testes na primeira e 6 na segunda.
 
 ## Por classe
 
@@ -37,7 +39,7 @@ Gerado por `tools/report/neural_tests.py` a partir do registro. **Nenhuma suíte
 | BatteryControllerTest | 17 | 0 | 0 |
 | PillarIntegrationTest | 8 | 0 | 0 |
 | FirstAuditTest | 16 | 0 | 0 |
-| SecondAuditTest | 7 | 0 | 0 |
+| SecondAuditTest | 8 | 0 | 0 |
 | GovernorTest | 10 | 0 | 0 |
 | MeterTest | 7 | 0 | 0 |
 | BatteryPropertiesTest | 7 | 0 | 0 |

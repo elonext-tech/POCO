@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 355, 2026-12-24T03:47:51Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 385, 2026-12-24T04:12:55Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-06-battery-intelligence` |
-| Commit na geração | `dfabf9c Pilar 06: instrumentados nas três versões, medição e documentos` |
-| Última atividade | 2026-12-24T03:47:51Z |
+| Commit na geração | `d086b56 Pilar 06: instrumentados, medição e suítes de b8c79bb` |
+| Última atividade | 2026-12-24T04:12:55Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
+Pilar 06: rodar tools/homologation/battery_physical.py com um POCO ligado e o roteiro manual de docs/battery/TESTS.md (8 critérios aguardam aparelho; calibrar os perfis só com medições). O proprietário precisa conferir o texto dos 25 componentes e 100 critérios: a lista original se perdeu com a sessão anterior. Achados baixos abertos: docs/battery/SECURITY.md. O roteiro do pilar 05 (memory_physical.py) aprova aparelho fora do catálogo POCO: corrigir como em battery_physical.py antes de usar. Não iniciar o Pilar 07 sem pedido do proprietário. Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
 
 ## Em andamento
 
@@ -217,39 +217,22 @@ Pendências por componente:
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 90.0% (99/110 obrigatórios)
-- Homologação: 0.9% (1/110 obrigatórios)
-- Tarefas em andamento: T-0018 poco-master: Critérios, contratos, controlador, limites, integração e registro; T-0019 mobile-engineer: Camada Android, eventos, carga e restrições; T-0020 software-engineer: Consumo, energia por tarefa, otimizador, motores e fila; T-0021 udp-testing: Cenários independentes
+- Implementação: 90.9% (100/110 obrigatórios)
+- Homologação: 90.9% (100/110 obrigatórios)
+- Tarefas em andamento: nenhuma
 - Bloqueios abertos: nenhum
 
 Pendências por componente:
 
-- BI-01: TESTED 1, 2, 3, 4
-- BI-02: TESTED 1, 2, 3; BLOCKED 4
-- BI-03: TESTED 1, 2, 3, 4
-- BI-04: TESTED 1, 2, 3, 4
-- BI-05: TESTED 1, 2, 3, 4
-- BI-06: TESTED 1, 2, 3; BLOCKED 4
-- BI-07: TESTED 1, 2, 3; BLOCKED 4
-- BI-08: TESTED 1, 2, 3; BLOCKED 4
-- BI-09: TESTED 1, 2, 3; BLOCKED 4
-- BI-10: TESTED 1, 2, 3, 4
-- BI-11: TESTED 1, 2, 3, 4
-- BI-12: TESTED 1, 2, 3, 4
-- BI-13: TESTED 1, 2, 3; BLOCKED 4
-- BI-14: TESTED 1, 2, 3, 4
-- BI-15: TESTED 1, 2, 3; BLOCKED 4
-- BI-16: TESTED 1, 2, 3, 4
-- BI-17: TESTED 1, 2, 3, 4
-- BI-18: TESTED 1, 2, 3, 4
-- BI-19: TESTED 1, 2, 3, 4
-- BI-20: TESTED 1, 2, 3, 4
-- BI-21: TESTED 1, 2, 3, 4
-- BI-22: TESTED 1, 2, 3, 4
-- BI-23: TESTED 1, 2, 3, 4
-- BI-24: TESTED 1, 2, 3; BLOCKED 4
-- BI-25: TESTED 1, 2, 3, 4
-- PG: TESTED BG-001, BG-002, BG-003, BG-004, BG-005, BG-006; NOT_STARTED BG-007; BLOCKED BG-009, BG-010
+- BI-02: BLOCKED 4
+- BI-06: BLOCKED 4
+- BI-07: BLOCKED 4
+- BI-08: BLOCKED 4
+- BI-09: BLOCKED 4
+- BI-13: BLOCKED 4
+- BI-15: BLOCKED 4
+- BI-24: BLOCKED 4
+- PG: BLOCKED BG-009, BG-010
 
 ## Testes (última execução registrada)
 
@@ -330,23 +313,23 @@ Pendências por componente:
 - memory-regression-thermal-core: 192 ok, 0 falhas, 0 pulados (2026-12-23T21:13:03Z)
 - memory-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-23T21:13:07Z)
 - memory-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T23:20:04Z)
-- battery-core-unit: 187 ok, 0 falhas, 0 pulados (2026-12-24T03:46:01Z)
-- battery-android-unit: 60 ok, 0 falhas, 0 pulados (2026-12-24T03:46:04Z)
-- battery-policy: 15 ok, 0 falhas, 0 pulados (2026-12-24T03:46:08Z)
-- battery-homologation-script: 49 ok, 0 falhas, 0 pulados (2026-12-24T03:46:14Z)
-- battery-instrumented-api27: 7 ok, 0 falhas, 0 pulados (2026-12-24T03:46:18Z)
-- battery-instrumented-api30: 7 ok, 0 falhas, 0 pulados (2026-12-24T03:46:23Z)
-- battery-instrumented-api36: 7 ok, 0 falhas, 0 pulados (2026-12-24T03:46:26Z)
-- battery-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-24T03:46:30Z)
-- battery-regression-engine: 231 ok, 0 falhas, 0 pulados (2026-12-24T03:46:34Z)
-- battery-regression-neural-core: 158 ok, 0 falhas, 0 pulados (2026-12-24T03:46:39Z)
-- battery-regression-neural: 32 ok, 0 falhas, 0 pulados (2026-12-24T03:46:43Z)
-- battery-regression-instant-core: 153 ok, 0 falhas, 0 pulados (2026-12-24T03:46:46Z)
-- battery-regression-instant: 24 ok, 0 falhas, 0 pulados (2026-12-24T03:46:52Z)
-- battery-regression-thermal-core: 192 ok, 0 falhas, 0 pulados (2026-12-24T03:46:56Z)
-- battery-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-24T03:47:02Z)
-- battery-regression-memory-core: 237 ok, 0 falhas, 0 pulados (2026-12-24T03:47:07Z)
-- battery-regression-memory: 100 ok, 0 falhas, 0 pulados (2026-12-24T03:47:12Z)
+- battery-core-unit: 188 ok, 0 falhas, 0 pulados (2026-12-24T04:09:54Z)
+- battery-android-unit: 60 ok, 0 falhas, 0 pulados (2026-12-24T04:09:58Z)
+- battery-policy: 15 ok, 0 falhas, 0 pulados (2026-12-24T04:10:03Z)
+- battery-homologation-script: 49 ok, 0 falhas, 0 pulados (2026-12-24T04:10:08Z)
+- battery-instrumented-api27: 7 ok, 0 falhas, 0 pulados (2026-12-24T04:10:13Z)
+- battery-instrumented-api30: 7 ok, 0 falhas, 0 pulados (2026-12-24T04:10:17Z)
+- battery-instrumented-api36: 7 ok, 0 falhas, 0 pulados (2026-12-24T04:10:22Z)
+- battery-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-24T04:10:27Z)
+- battery-regression-engine: 231 ok, 0 falhas, 0 pulados (2026-12-24T04:10:32Z)
+- battery-regression-neural-core: 158 ok, 0 falhas, 0 pulados (2026-12-24T04:10:38Z)
+- battery-regression-neural: 32 ok, 0 falhas, 0 pulados (2026-12-24T04:10:43Z)
+- battery-regression-instant-core: 153 ok, 0 falhas, 0 pulados (2026-12-24T04:10:48Z)
+- battery-regression-instant: 24 ok, 0 falhas, 0 pulados (2026-12-24T04:10:52Z)
+- battery-regression-thermal-core: 192 ok, 0 falhas, 0 pulados (2026-12-24T04:10:57Z)
+- battery-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-24T04:11:02Z)
+- battery-regression-memory-core: 237 ok, 0 falhas, 0 pulados (2026-12-24T04:11:06Z)
+- battery-regression-memory: 100 ok, 0 falhas, 0 pulados (2026-12-24T04:11:11Z)
 
 ## Evidências
 
