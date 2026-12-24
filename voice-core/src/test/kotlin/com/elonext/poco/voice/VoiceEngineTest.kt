@@ -143,7 +143,7 @@ internal fun voiced(n: Int): List<Any> = List(n) { VOICE }
 
 internal class Room(
     answers: List<String>, vararg scripts: List<Any>, effects: CaptureEffects = CaptureEffects(), val voice: FakeVoice? = FakeVoice(), failures: Int = 0, slowMs: Long = 0,
-    installed: List<VoiceModel> = listOf(RECOGNIZER), secondPass: SecondReader? = null, broker: CountingBroker = CountingBroker(), partials: ((Int) -> String)? = null,
+    installed: List<VoiceModel> = listOf(RECOGNIZER), secondPass: SecondReader? = null, broker: CountingBroker = CountingBroker(), cpu: (() -> Long)? = null, partials: ((Int) -> String)? = null,
 ) {
     val phone = Phone(); val broker = broker; val detector = FakeDetector(); val turns = ArrayList<VoiceTurn>()
     val mic = FakeMicrophone(effects, ArrayDeque(scripts.toList()), phone.clock); val recognizer = FakeRecognizer(ArrayDeque(answers), failures, slowMs, partials)
@@ -153,7 +153,7 @@ internal class Room(
     val engine = VoiceEngine(
         VoiceParts(
             mic, { detector }, models, { installed }, { VoicePlanner.plan(host.policy.value, EnergyLevel.NORMAL, false, installed, 2) }, { _, _ -> recognizer }, router,
-            context = { listOf(ContextPhrase("zap")) }, secondPass = secondPass, voice = { voice }, onMetrics = { turns += it },
+            context = { listOf(ContextPhrase("zap")) }, secondPass = secondPass, voice = { voice }, processCpuMs = cpu, onMetrics = { turns += it },
         ), VoiceEngineConfig(retryDelayMs = 1), phone.clock,
     )
     fun released() { assertEquals(mic.opened.get(), mic.closed.get()); assertEquals(recognizer.opened.get(), recognizer.streamsClosed.get()); assertTrue(detector.closed) }
@@ -163,6 +163,15 @@ class VoiceEngineTest {
     private fun run(block: suspend kotlinx.coroutines.CoroutineScope.() -> Unit) = runBlocking { withTimeout(20_000, block) }
     private val phrase = quiet(5) + voiced(30) + quiet(80)
 
+    @Test fun `cpu e medida pela diferenca do processo inclusive se faltar modelo`() = run {
+        val clock = ArrayDeque(listOf(1_000L, 1_042L))
+        val room = Room(emptyList(), installed = emptyList(), cpu = { clock.removeFirst() })
+        val turn = room.engine.listen()
+        assertEquals(VoiceReason.MODEL_MISSING, turn.reason)
+        assertEquals(42L, turn.metrics.processCpuMs)
+        assertEquals(0L, turn.metrics.reservedModelBytes)
+    }
+
     @Test fun `turno completo ouve entende age e responde`() = run {
         val room = Room(listOf("Abre o zap"), phrase)
         val turn = room.engine.listen()
@@ -171,6 +180,8 @@ class VoiceEngineTest {
         assertEquals(listOf(turn.outcome.response), room.voice!!.said.toList())
         assertTrue("começo da fala incluído", room.recognizer.samples >= 32 * VoiceAudio.FRAME_SAMPLES)
         assertEquals(listOf("zap"), room.recognizer.context.map { it.text })
+        assertEquals(RECOGNIZER.memoryBytes, turn.metrics.reservedModelBytes)
+        assertNull(turn.metrics.processCpuMs)
         assertNotNull(turn.metrics.finalMs); assertNotNull(turn.metrics.speechToActionMs); assertNotNull(turn.metrics.speechToVoiceMs)
         assertEquals(VoiceState.IDLE, room.engine.state.value)
         assertNull(room.engine.partial.value)

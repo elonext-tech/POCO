@@ -110,7 +110,7 @@ public class PocoVoice internal constructor(
             router = VoiceCommandRouter(instant, SpokenLanguage(dictionary = { dictionary }), options.scale),
             context = { vocabulary.ownNames(dictionary.all); vocabulary.phrases() },
             secondPass = careful?.let { model -> TwoPassRecognition(options.secondPass, models, model, scope, Dispatchers.Default) { loadCareful(model) } },
-            voice = { voice }, calibration = { calibration }, style = { style }, onMetrics = diagnostics::record,
+            voice = { voice }, calibration = { calibration }, style = { style }, processCpuMs = android.os.Process::getElapsedCpuTime, onMetrics = diagnostics::record,
         ),
         options.engine,
     )

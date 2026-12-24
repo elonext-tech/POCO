@@ -54,3 +54,11 @@ Sem o detector Silero, um detector por energia assume e a espera por fim de fala
 |---|---|---|
 | 08, palavra de ativação | `WakeWordDetector` e o nome ELONEXT no dicionário | detector, escuta contínua ou serviço |
 | 17, orquestração de agentes | `VoiceOutcome` com motivo e identificador do turno | orquestrador |
+
+## Interpretação dos diagnósticos
+
+O relatório local informa P50, P95 e P99. Para a meta de dois segundos use `speechToActionMs` e `speechToVoiceMs`, contados desde o último quadro de voz. `finalMs` começa depois da decisão de fim de fala e exclui a espera. Informe a velocidade de reprodução e o ambiente com cada medição.
+
+- `processCpuMs` mede a diferença do tempo de CPU do processo Android entre o planejamento e o fim do turno. Inclui outras tarefas do aplicativo. Sem relógio de CPU a medida fica ausente.
+- `reservedModelBytes` soma as reservas de modelos no fim do turno. Picos de memória, RSS e consumo energético precisam de medições próprias.
+- `failedAttempts` soma as repetições de captura e reconhecimento e acrescenta uma falha terminal de microfone, processamento ou síntese, quando presente.

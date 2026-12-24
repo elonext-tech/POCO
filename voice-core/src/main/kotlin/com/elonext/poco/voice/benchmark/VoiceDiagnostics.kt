@@ -26,6 +26,9 @@ public data class VoiceReport(
     val actionMs: Percentiles,
     val speechToActionMs: Percentiles,
     val speechToVoiceMs: Percentiles,
+    val processCpuMs: Percentiles = Percentiles.of(emptyList()),
+    val reservedModelBytes: Percentiles = Percentiles.of(emptyList()),
+    val failedAttempts: Percentiles = Percentiles.of(emptyList()),
 )
 
 /** Últimos turnos, só em memória e só com tempos e motivos: nem áudio, nem texto, nem nome de aplicativo. */
@@ -48,6 +51,12 @@ public class VoiceDiagnostics(private val measuredOn: MeasuredOn, private val de
             measuredOn, device, entries.size, entries.groupingBy { it.kind }.eachCount(), entries.mapNotNull { it.reason }.groupingBy { it }.eachCount(), entries.count { it.metrics.secondPass == SecondPass.USED },
             entries.sumOf { it.metrics.lostSamples }, entries.sumOf { (it.metrics.captureAttempts - 1).coerceAtLeast(0) + (it.metrics.recognitionAttempts - 1).coerceAtLeast(0) },
             of { it.firstPartialMs }, of { it.endWaitMs }, of { it.finalMs }, of { it.actionMs }, of { it.speechToActionMs }, of { it.speechToVoiceMs },
+            of { it.processCpuMs }, of { it.reservedModelBytes },
+            Percentiles.of(entries.map {
+                val retries = (it.metrics.captureAttempts - 1).coerceAtLeast(0) + (it.metrics.recognitionAttempts - 1).coerceAtLeast(0)
+                val failed = it.reason == VoiceReason.MICROPHONE || it.reason == VoiceReason.FAILED || it.metrics.voiceProblem != null
+                retries.toDouble() + if (failed) 1 else 0
+            }),
         )
     }
 }

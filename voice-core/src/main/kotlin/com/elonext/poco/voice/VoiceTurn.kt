@@ -50,6 +50,10 @@ public data class TurnMetrics(
     val recognitionAttempts: Int = 0,
     val end: TurnEnd? = null,
     val confidence: Float? = null,
+    /** CPU do processo no turno. Inclui outros trabalhos do aplicativo. */
+    val processCpuMs: Long? = null,
+    /** Bytes reservados pelos modelos geridos pelo VoiceModels no fim do turno. Não mede RSS. */
+    val reservedModelBytes: Long? = null,
 )
 
 /** Um turno terminado. [heard] é o texto entendido; fica só com quem chamou. */

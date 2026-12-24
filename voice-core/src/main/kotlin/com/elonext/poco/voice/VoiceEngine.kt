@@ -86,6 +86,7 @@ public class VoiceParts(
     public val calibration: () -> CalibrationProfile = { CalibrationProfile.DEFAULT },
     public val style: () -> SpeechStyle = { SpeechStyle() },
     public val capture: () -> CaptureRequest = { CaptureRequest() },
+    public val processCpuMs: (() -> Long)? = null,
     public val onMetrics: (VoiceTurn) -> Unit = {},
 )
 
@@ -201,11 +202,16 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
 
     private suspend fun turn(open: CaptureSession?, detector: VoiceDetector, before: List<AudioFrame>, last: Boolean): Step {
         val id = "t${ids.incrementAndGet()}"
+        val startCpu = parts.processCpuMs?.invoke()
+        fun finish(outcome: VoiceOutcome, heard: String? = null, metrics: TurnMetrics = TurnMetrics(), interrupted: Boolean = false): VoiceTurn {
+            val cpu = startCpu?.let { start -> (parts.processCpuMs.invoke() - start).takeIf { it >= 0 } }
+            return ended(id, outcome, heard, metrics.copy(processCpuMs = cpu, reservedModelBytes = parts.models.heldBytes), interrupted)
+        }
         val plan = parts.plan()
         val model = parts.installed().firstOrNull { it.id == plan.recognizer }
         if (model == null) {
             open?.close()
-            return Step(ended(id, VoiceOutcome.Unavailable(VoiceReason.MODEL_MISSING, "O reconhecimento de voz não está disponível agora")), null, null)
+            return Step(finish(VoiceOutcome.Unavailable(VoiceReason.MODEL_MISSING, "O reconhecimento de voz não está disponível agora")), null, null)
         }
         require(VoiceState.LISTENING)
         _partial.value = null
@@ -219,7 +225,7 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
                     is CaptureStart.Open -> start.session.also { mic = it }
                     is CaptureStart.Refused -> {
                         if (start.problem in PASSING && attempts < config.captureAttempts) { delay(config.retryDelayMs * attempts); continue }
-                        return Step(ended(id, VoiceOutcome.Unavailable(VoiceReason.MICROPHONE, microphone(start.problem)), metrics = TurnMetrics(captureAttempts = attempts)), null, null)
+                        return Step(finish(VoiceOutcome.Unavailable(VoiceReason.MICROPHONE, microphone(start.problem)), metrics = TurnMetrics(captureAttempts = attempts)), null, null)
                     }
                 }
                 hearing = hear(session, detector, model, plan, if (attempts == 1) before else emptyList())
@@ -228,13 +234,13 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
                 mic = null
                 // Se a pessoa já falava, metade de uma frase não vira comando: ela precisa repetir.
                 if (hearing.started || lost !in PASSING || attempts >= config.captureAttempts) {
-                    return Step(ended(id, VoiceOutcome.Unavailable(VoiceReason.MICROPHONE, microphone(lost)), metrics = hearing.metrics.copy(captureAttempts = attempts)), null, null)
+                    return Step(finish(VoiceOutcome.Unavailable(VoiceReason.MICROPHONE, microphone(lost)), metrics = hearing.metrics.copy(captureAttempts = attempts)), null, null)
                 }
                 delay(config.retryDelayMs * attempts)
             }
             var metrics = hearing.metrics.copy(captureAttempts = attempts)
-            if (hearing.metrics.end == TurnEnd.NO_SPEECH) return Step(ended(id, VoiceOutcome.NotRecognized(VoiceReason.NO_SPEECH, ""), metrics = metrics), null, null)
-            val first = hearing.text ?: return Step(ended(id, VoiceOutcome.Unavailable(hearing.reason ?: VoiceReason.FAILED, "Não consegui reconhecer a fala agora"), metrics = metrics), null, null)
+            if (hearing.metrics.end == TurnEnd.NO_SPEECH) return Step(finish(VoiceOutcome.NotRecognized(VoiceReason.NO_SPEECH, ""), metrics = metrics), null, null)
+            val first = hearing.text ?: return Step(finish(VoiceOutcome.Unavailable(hearing.reason ?: VoiceReason.FAILED, "Não consegui reconhecer a fala agora"), metrics = metrics), null, null)
             // Sem duplex o microfone não precisa mais ficar aberto.
             if (mic != null && ConversationMode.of(mic.effects) == ConversationMode.HALF_DUPLEX) { mic.close(); mic = null }
 
@@ -249,7 +255,7 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
             // Falar sobre o próprio eco criaria outro eco: esse aviso só aparece na tela.
             val spoken = if ((outcome as? VoiceOutcome.NotRecognized)?.reason == VoiceReason.ECHO) Spoken(null, null) else say(outcome.response, mic, detector, last)
             metrics = metrics.copy(voiceProblem = spoken.problem, speechToVoiceMs = spoken.startedAt?.let { at -> hearing.lastVoiceAt?.let { ms(at - it) } })
-            val turn = ended(id, outcome, transcript.text, metrics, spoken.barge != null)
+            val turn = finish(outcome, transcript.text, metrics, spoken.barge != null)
             if (spoken.barge == null) { mic?.close(); mic = null }
             return Step(turn, mic, spoken.barge).also { mic = null }
         } finally {
