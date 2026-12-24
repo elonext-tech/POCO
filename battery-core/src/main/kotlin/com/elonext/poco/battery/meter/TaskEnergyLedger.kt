@@ -56,8 +56,8 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
     private val active = mutableSetOf<Open>()
     private val records = ArrayDeque<TaskEnergy>()
 
-    /** Menor passo que explica todos os valores já lidos de cada contador. */
-    private val steps = LongArray(2)
+    private val energySteps = CounterStep()
+    private val chargeSteps = CounterStep()
 
     /**
      * [workload] é um identificador do catálogo, nunca o texto do pedido; outro formato é recusado. [insideActivity] = a medição
@@ -69,7 +69,6 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
         synchronized(lock) {
             if (active.isNotEmpty()) { open.shared = true; active.forEach { it.shared = true } }
             active += open
-            learn(open.start.sample)
         }
         return Measurement(open)
     }
@@ -87,7 +86,7 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
 
     /**
      * Faixa da energia por execução em [level], com o erro de um passo do contador por medição. As que não moveram o contador
-     * também entram: deixá-las fora aumentaria o valor. null com menos de [MIN_RECORDS].
+     * também entram: deixá-las fora aumentaria o valor. null com menos de [MIN_RECORDS] ou sem conhecer o passo.
      */
     internal fun range(workload: String, backend: Backend, level: EnergyLevel): ClosedFloatingPointRange<Double>? = synchronized(lock) {
         val same = records.filter { it.workload == workload && it.backend == backend && it.level == level && it.source != null }
@@ -95,18 +94,37 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
         val used = same.filter { it.source == source }
         if (used.size < MIN_RECORDS) return null
         val total = used.sumOf { it.milliwattHours ?: 0.0 }
-        val error = used.size * if (source == MeterSource.ENERGY_COUNTER) steps[0] / 1e6 else steps[1] / 1e6 * MAX_VOLTS_MV
+        val step = (if (source == MeterSource.ENERGY_COUNTER) energySteps.size() else chargeSteps.size()) ?: return null
+        val error = used.size * if (source == MeterSource.ENERGY_COUNTER) step / 1e6 else step / 1e6 * MAX_VOLTS_MV
         val units = used.sumOf { it.units }
         return ((total - error).coerceAtLeast(0.0) / units)..((total + error) / units)
     }
 
-    /** Dentro da trava. */
-    private fun learn(sample: BatterySample?) {
-        sample?.energyNwh?.let { steps[0] = gcd(steps[0], it) }
-        sample?.chargeUah?.let { steps[1] = gcd(steps[1], it) }
+    /** Toda leitura fora da tomada ensina o passo dos contadores, com ou sem medição em andamento. */
+    internal fun observe(sample: BatterySample?) {
+        synchronized(lock) {
+            energySteps.add(sample?.energyNwh)
+            chargeSteps.add(sample?.chargeUah)
+        }
     }
 
-    private tailrec fun gcd(a: Long, b: Long): Long = if (b == 0L) a else gcd(b, a % b)
+    /**
+     * Passo do contador: a terceira menor queda entre leituras seguidas. Uma queda nunca é menor que o passo real, qualquer que
+     * seja o arredondamento, e uma ou duas recalibrações pequenas não enganam. Leituras espaçadas só aumentam o valor.
+     */
+    private class CounterStep {
+        private var last: Long? = null
+        private val drops = ArrayDeque<Long>()
+
+        fun add(value: Long?) {
+            if (value == null || value == last) return
+            last?.let { if (value < it) drops += it - value }
+            last = value
+            if (drops.size > MAX_DROPS) drops.removeFirst()
+        }
+
+        fun size(): Long? = if (drops.size < MIN_DROPS) null else drops.sorted()[MIN_DROPS - 1]
+    }
 
     private fun end(open: Open, units: Int): TaskEnergy? {
         val finish = read()
@@ -114,7 +132,6 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
             if (open.closed) return null
             open.closed = true
             active -= open
-            learn(finish.sample)
             measure(open, finish, units).also { if (records.size == CAPACITY) records.removeFirst(); records += it }
         }
     }
@@ -152,6 +169,8 @@ public class TaskEnergyLedger internal constructor(private val read: () -> Meter
     public companion object {
         public const val MIN_RECORDS: Int = 3
         internal const val CAPACITY = 128
+        private const val MAX_DROPS = 64
+        private const val MIN_DROPS = 3
         /** Tensão usada para converter o passo do contador de carga; a maior de uma célula, para não subestimar o erro. */
         private const val MAX_VOLTS_MV = 4_500
         internal const val MIN_TASK_NS = 30_000_000_000

@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## Pilar 06, Battery Intelligence: desenvolvimento antecipado (2026-12-24)
+
+- `battery-core`: leitura confiável da bateria, cinco níveis de energia com histerese, estado do carregador, consumo e autonomia com faixa de erro, energia por tarefa, perfis pela capacidade, limites, fila de segundo plano, janela de recarga, despertares, proteção de bateria crítica, diagnóstico e medição.
+- `battery`: leitura e avisos do Android, economia de energia, Doze, classe de uso e trabalho agendado, cada API só na versão em que existe. Nenhuma permissão, serviço ou wake lock.
+- `BatteryHost`: pilares 01 a 05 com os limites de energia, sem mudança no código deles e com vaga para comandos rápidos.
+- Políticas de energia para voz, visão e rede. São só contratos: nenhum motor, captura ou permissão desses pilares.
+- O trabalho da sessão anterior não foi encontrado; o pilar foi escrito de novo sobre os pilares prontos.
+- Correção: os cenários independentes mostraram comando rápido recusado durante uma sondagem e primeira leitura contraditória tratada como normal, entre outros.
+- Correção: a primeira auditoria reprovou o pilar. O achado grave era trabalho pesado da fila que não parava com bateria crítica. Todos os achados foram corrigidos, com teste (`reports/battery/audit/`).
+- Roteiro de homologação física: `tools/homologation/battery_physical.py`.
+
 ## Pilar 05, Smart RAM: desenvolvimento antecipado (2026-12-23)
 
 - `memory-core`: leitura confiável da memória, cinco níveis de pressão, perfis pela RAM física, orçamento, reserva do sistema, coordenador único de reservas, prioridades, emergência em ordem fixa e recuperação gradual.

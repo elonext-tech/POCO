@@ -1,0 +1,14 @@
+Regressão dos pilares 01 a 05 durante o Pilar 06, com a cópia do commit 37e60e0. Nenhum arquivo src desses módulos mudou entre 0e460ba e o commit atual (git diff vazio).
+
+:core testes 321 falhas 0 pulados 0 executado 2026-12-24T03:14:38.963Z a 2026-12-24T03:14:46.906Z
+:engine testes 231 falhas 0 pulados 0 executado 2026-12-24T03:14:39.133Z a 2026-12-24T03:14:39.133Z
+:neural-core testes 158 falhas 0 pulados 0 executado 2026-12-24T03:15:00.071Z a 2026-12-24T03:15:35.089Z
+:neural testes 32 falhas 0 pulados 0 executado 2026-12-24T03:15:42.236Z a 2026-12-24T03:15:43.031Z
+:instant-core testes 153 falhas 0 pulados 0 executado 2026-12-24T03:15:50.660Z a 2026-12-24T03:16:09.403Z
+:instant testes 24 falhas 0 pulados 0 executado 2026-12-24T03:15:55.699Z a 2026-12-24T03:16:32.340Z
+:thermal-core testes 192 falhas 0 pulados 0 executado 2026-12-24T03:16:16.433Z a 2026-12-24T03:16:21.680Z
+:thermal testes 32 falhas 0 pulados 0 executado 2026-12-24T03:16:23.735Z a 2026-12-24T03:16:23.735Z
+:memory-core testes 237 falhas 0 pulados 0 executado 2026-12-24T03:16:50.907Z a 2026-12-24T03:17:03.148Z
+:memory testes 100 falhas 0 pulados 0 executado 2026-12-24T03:16:48.335Z a 2026-12-24T03:17:04.245Z
+
+total 1480

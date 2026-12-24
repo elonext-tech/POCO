@@ -167,7 +167,7 @@ class FirstAuditTest {
         assertEquals("sem mover o contador, a faixa ainda se cruza", both, lab.battery.accelerators.order("resumo", both))
 
         val fine = Lab(this).also { it.phone.chargeUah = 4_000_001; it.battery.start() }
-        fun run(backend: Backend, uah: Long) { val m = fine.battery.ledger.begin("resumo", backend); wait(60_000); fine.phone.chargeUah = fine.phone.chargeUah!! - uah; m.finish(1) }
+        fun run(backend: Backend, uah: Long) { val m = fine.battery.ledger.begin("resumo", backend); repeat(10) { wait(6_000); fine.phone.chargeUah = fine.phone.chargeUah!! - uah / 10; fine.battery.refresh() }; m.finish(1) }
         repeat(3) { run(Backend.GPU, 10_000) }
         fine.percent(25)
         repeat(3) { run(Backend.CPU_OPTIMIZED, 5_000) }

@@ -257,16 +257,17 @@ public class BatteryController(
         val started = AtomicBoolean()
         val work = async(start = CoroutineStart.LAZY) {
             begin(EnergyActivity.HEAVY).use {
-                // Abrir a atividade relê a bateria: se ela ficou crítica agora, o bloco nem começa.
+                // Abrir a atividade relê a bateria: se o nível caiu agora, o bloco nem começa.
                 currentCoroutineContext().ensureActive()
+                if (limits().maxHeavy == 0) return@async refused
                 started.set(true)
-                block()
+                EnergyOutcome.Done(block())
             }
         }
         val registration = critical.register(id) { interrupted.set(true); work.cancel() }
         if (registration == null) { work.cancel(); return@supervisorScope refused }
         try {
-            EnergyOutcome.Done(work.await())
+            work.await()
         } catch (e: Exception) {
             currentCoroutineContext().ensureActive()
             // Um bloco pode responder ao cancelamento com outro erro; a causa continua sendo a proteção.
@@ -320,7 +321,7 @@ public class BatteryController(
             // Uma leitura pedida antes de parar não vale para a execução seguinte.
             if (sample && running && turn == generation) {
                 sampledNs = now
-                if (reading != null) reliability.accept(reading, now)
+                if (reading != null && ticket >= applied) reliability.accept(reading, now)
                 if (power != null && ticket >= applied) conditions = power
                 applied = maxOf(applied, ticket)
             }
@@ -331,6 +332,9 @@ public class BatteryController(
             // Leitura contraditória não diz como a energia entra.
             val phase = if (trusted.contradictory) ChargePhase.UNKNOWN else charger.phase(trusted.sample)
             if (phase != before.phase) epoch++
+            // A cada recarga, a mesma carga de antes já refaz a estimativa: um contador recalibrado não vale para sempre.
+            if (before.phase == ChargePhase.ON_BATTERY && phase != ChargePhase.ON_BATTERY && phase != ChargePhase.UNKNOWN) estimatedAt = maxOf(estimatedAt - 1, 0)
+            if (phase == ChargePhase.ON_BATTERY) ledger.observe(trusted.sample)
             meter.add(trusted.sample, phase)
             chooseProfile(trusted.sample)
             val consumption = meter.consumption()
@@ -400,11 +404,15 @@ public class BatteryController(
             // Na tomada com o nível ainda reduzido, a carga sobe sem nenhum aviso do Android.
             RECOVERY_MS.takeIf { latest.level != EnergyLevel.NORMAL && (phase == ChargePhase.CHARGING || phase == ChargePhase.FULL) && !onlyPowerSave() },
             // Uso do aplicativo, restrição e carregador fraco que se recupera não têm aviso do Android.
-            QUEUE_MS.takeIf { scheduler.hasQueue },
+            maxOf(QUEUE_MS, shared.limits.minWakeMs).takeIf { scheduler.hasQueue },
         )
         val wait = (waits.minOrNull() ?: return).coerceAtLeast(MIN_WAIT_MS)
         val turn = generation
-        timer = scope.launch { delay(wait); if (current(turn)) evaluate(sample = true) }
+        timer = scope.launch { delay(wait); if (current(turn)) {
+            evaluate(sample = true)
+            // Mesmo sem mudança a anunciar, a fila é conferida: é a garantia contra um aviso perdido.
+            if (scheduler.hasQueue) scheduler.changed()
+        } }
     }
 
     /** A economia tem aviso próprio: com carga de sobra não há o que esperar da tomada. */

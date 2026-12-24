@@ -96,6 +96,8 @@ class GovernorTest {
     fun `motor mais economico so com medicao dos dois lados e diferenca clara`() {
         var at = 0L; var charge = 4_000_000L
         val ledger = TaskEnergyLedger { MeterPoint(BatterySample(at, 50, millivolts = 4_000, chargeUah = charge), ChargePhase.ON_BATTERY, 0, false) }
+        // Contador fino: quedas de 10 µAh entre leituras.
+        repeat(5) { charge -= 10; ledger.observe(BatterySample(at, 50, millivolts = 4_000, chargeUah = charge)) }
         fun measure(backend: Backend, uah: Long) = repeat(3) { val m = ledger.begin("op", backend); at += 60_000_000_000; charge -= uah; m.finish(1) }
         var limits = profile.of(EnergyLevel.NORMAL)
         val g = AcceleratorEnergyGovernor({ limits }, ledger)

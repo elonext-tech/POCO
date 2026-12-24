@@ -37,7 +37,7 @@ class ConclusionsTest(unittest.TestCase):
         self.assertTrue(all(v.startswith("NAO_MEDIDO") for v in battery.conclusions(run(device=None)).values()))
 
     def test_every_field_is_compared_with_the_system(self):
-        for field, bad in (("percent", 50), ("percent", None), ("plug", "NONE"), ("status", "FULL"), ("millivolts", 3500), ("millivolts", None), ("chargeUah", 2_000_000), ("chargeUah", None)):
+        for field, bad in (("percent", 50), ("percent", None), ("plug", "NONE"), ("plug", None), ("status", "FULL"), ("millivolts", 3500), ("millivolts", None), ("chargeUah", 2_000_000), ("chargeUah", None)):
             self.assertEqual(battery.conclusions(run(diagnostics={"sample": {**SAMPLE, field: bad}}))["BI-02.4"], "FAIL", f"{field}={bad}")
         self.assertEqual(battery.conclusions(run(diagnostics={"sample": None}))["BI-02.4"], "FAIL")
         self.assertEqual(battery.conclusions(run(system=None))["BI-02.4"], "FAIL")

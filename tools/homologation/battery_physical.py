@@ -55,7 +55,7 @@ def agrees(sample, system):
     """A leitura do aplicativo é a mesma do sistema, campo a campo. Tensão e contador oscilam entre uma leitura e outra."""
     if not sample or not system or sample.get("percent") is None or abs(sample["percent"] - system["percent"]) > 1:
         return False
-    if (sample.get("plug") != "NONE") != system["plugged"] or sample.get("status") != system["status"]:
+    if sample.get("plug") is None or (sample["plug"] != "NONE") != system["plugged"] or sample.get("status") != system["status"]:
         return False
     for field, margin in (("millivolts", 200), ("chargeUah", 100_000)):
         if system[field] is not None and (sample.get(field) is None or abs(sample[field] - system[field]) > margin):
@@ -98,6 +98,10 @@ def main():
     apk = out / "test.apk"
     shutil.copyfile(a.apk or ROOT / APK, apk)
     package_sha = digest(apk)
+    # Antes da medição: depois dela, um cabo solto faria o adb responder com o número de série.
+    phone = {"sdk": int(adb.prop("ro.build.version.sdk")),
+             "device": identify(adb.prop("ro.product.model"), adb.prop("ro.product.device"), json.loads(CATALOG.read_text("utf-8"))),
+             "skin": adb.prop("ro.mi.os.version.name") or adb.prop("ro.miui.ui.version.name")}
     try:
         # Sem check=True: o erro do Python mostraria o comando, que traz o número de série.
         if subprocess.run([*adb.base, "install", "-r", "-t", str(apk)], capture_output=True).returncode != 0:
@@ -114,9 +118,8 @@ def main():
     passed = re.search(rf"^OK \({COUNT} tests\)", output, re.M) is not None
     if not emulator and (git("rev-parse", "HEAD") != commit or git("status", "--porcelain", "--", *SOURCES)):
         raise SystemExit("Medição descartada: o código mudou durante a medição")
-    run = {"commit": commit, "apkSha256": package_sha, "sdk": int(adb.prop("ro.build.version.sdk")), "rehearsal": emulator, "system": system,
-           "device": identify(adb.prop("ro.product.model"), adb.prop("ro.product.device"), json.loads(CATALOG.read_text("utf-8"))),
-           "skin": adb.prop("ro.mi.os.version.name") or adb.prop("ro.miui.ui.version.name"), "exit": 0 if passed else 1,
+    run = {"commit": commit, "apkSha256": package_sha, **phone, "rehearsal": emulator, "system": system,
+           "exit": 0 if passed else 1,
            "cost": joined(log, "COST"), "events": joined(log, "EVENT"), "diagnostics": joined(log, "DIAG")}
     if not passed or not run["cost"] or not run["diagnostics"]:
         print(output[-2000:])

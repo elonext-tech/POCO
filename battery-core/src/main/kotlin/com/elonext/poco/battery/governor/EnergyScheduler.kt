@@ -93,7 +93,10 @@ public class EnergyScheduler internal constructor(
             }
         }
         if (result != Scheduling.Started) return result.also { if (it is Scheduling.Deferred) hooks.waiting() }
-        return start(work)?.let(Scheduling::Deferred) ?: Scheduling.Started
+        val wait = start(work) ?: return Scheduling.Started
+        // Voltou à fila: a vaga que ela ocupava pode servir a quem chegou nesse meio-tempo.
+        pump()
+        return Scheduling.Deferred(wait)
     }
 
     /** Retira da fila ou cancela o que está rodando. false = identificador desconhecido. */
