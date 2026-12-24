@@ -83,7 +83,9 @@ class VoiceEvaluationTest {
         val corpus = File(System.getProperty("poco.voice.corpus") ?: error("falta -Ppoco.voice.corpus"))
         val list = System.getProperty("poco.voice.list") ?: "comandos-ajuste"
         val pace = System.getProperty("poco.voice.pace")?.toDouble() ?: 6.0
+        val withContext = System.getProperty("poco.voice.context") != "nao"
         val file = File(corpus, "$list.json")
+        val name = list + (if (pace == 1.0) "-tempo-real" else "") + (if (withContext) "" else "-sem-contexto")
         val items = Json.parseToJsonElement(file.readText()).jsonArray.map { it.jsonObject }.let { all -> System.getProperty("poco.voice.limit")?.toInt()?.let { n -> all.filterIndexed { i, _ -> i % maxOf(1, all.size / n) == 0 } } ?: all }
         val vocabulary = ContextualVocabulary().also { it.apps(installed); it.ownNames(PronunciationDictionary.DEFAULTS) }
         val fast = VoiceModel("kroko-pt", "2025", VoiceModelRole.FAST_RECOGNIZER, emptyList(), "CC-BY-SA", "", "", 300L shl 20, 3_000)
@@ -95,7 +97,7 @@ class VoiceEvaluationTest {
                 { CaptureStart.Open(FileSession(audio, pace)) }, { SileroDetector(File(models, "silero/silero_vad.onnx").toPath()) }, store, { listOf(fast) },
                 { VoicePlanner.plan(RoomyHost().policy.value, EnergyLevel.NORMAL, false, listOf(fast), 2) },
                 { model, threads -> ZipformerRecognizer(model.id, ZipformerFiles.of(File(models, "kroko-pt").toPath()), OnnxTuning(threads)) },
-                VoiceCommandRouter(InstantEngine(InstantPlatform(RoomyHost(), phone, phone, 36), InstantConfig()), SpokenLanguage(dictionary = { OWN }), ConfidenceScale.KROKO_PT), context = vocabulary::phrases,
+                VoiceCommandRouter(InstantEngine(InstantPlatform(RoomyHost(), phone, phone, 36), InstantConfig()), SpokenLanguage(dictionary = { OWN }), ConfidenceScale.KROKO_PT), context = { if (withContext) vocabulary.phrases() else emptyList() },
             ), clock = EngineClock.System,
         )
         val rows = items.map { item ->
@@ -112,7 +114,7 @@ class VoiceEvaluationTest {
             list, sha(file), "computador x86, ${pace}x o tempo real; não é desempenho de POCO", mapOf("kroko-pt" to sha(File(models, "kroko-pt/encoder.onnx")), "silero" to sha(File(models, "silero/silero_vad.onnx"))), pace, rows.size, wer, cer, wer.percent, cer.percent,
             score, score.accuracyPercent, rows.count { it.expected != null && it.done == null && it.asked == it.expected }, Percentiles.of(rows.mapNotNull { it.finalMs?.toDouble() }), rows,
         )
-        System.getProperty("poco.voice.report")?.let { dir -> File(dir).mkdirs(); File(dir, "$list.json").writeText(JSON.encodeToString(Result.serializer(), result) + "\n") }
+        System.getProperty("poco.voice.report")?.let { dir -> File(dir).mkdirs(); File(dir, "$name.json").writeText(JSON.encodeToString(Result.serializer(), result) + "\n") }
         println("AVALIACAO $list: ${rows.size} áudios, WER ${wer.percent}, CER ${cer.percent}, comandos $score, perguntou certo ${result.askedRight}, final ${result.finalMs}")
         assertTrue("todo áudio termina com resultado", rows.all { it.outcome.isNotEmpty() } && rows.size == items.size)
     }
@@ -122,7 +124,7 @@ class VoiceEvaluationTest {
         val said = item.text("text"); val heard = turn.heard.orEmpty()
         val errors = VoiceMetrics.wordErrors(said, heard)
         val done = (outcome as? VoiceOutcome.Understood)?.takeIf { it.done || it.commandId == "control.cancel" }?.let { describe(it.commandId!!, action) }
-        val group = listOf("sexo", "sotaque", "categoria", "variante", "origem", "motivo", "parte", "brasileiroDeclarado", "validado", "snr").mapNotNull { key -> item[key]?.jsonPrimitive?.contentOrNull?.let { key to it } }.toMap()
+        val group = listOf("sexo", "sotaque", "categoria", "variante", "origem", "motivo", "parte", "brasileiroDeclarado", "validado", "condicao", "velocidade", "cvParte").mapNotNull { key -> item[key]?.jsonPrimitive?.contentOrNull?.let { key to it } }.toMap()
         return Row(
             item.text("id"), group, said, heard, expected(item), done, (outcome as? VoiceOutcome.Ambiguous)?.commandId, outcome.javaClass.simpleName, turn.reason?.name, turn.metrics.confidence, errors.errors, errors.total,
             turn.metrics.finalMs, turn.metrics.actionMs, turn.metrics.endWaitMs, turn.metrics.firstPartialMs,

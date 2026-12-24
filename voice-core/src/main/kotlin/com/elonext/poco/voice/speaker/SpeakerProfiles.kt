@@ -105,6 +105,9 @@ public class SpeakerProfiles(private val vault: VoiceVault, private val encoder:
 
     public companion object {
         public const val MIN_SAMPLES: Int = 3
+
+        /** Limiar do CAM++, escolhido nos locutores de ajuste; medidas em `docs/voice/BENCHMARK.md`. */
+        public const val CAMPPLUS_THRESHOLD: Float = 0.55f
         private const val MAX_WEIGHT = 10
         private val JSON = Json
 

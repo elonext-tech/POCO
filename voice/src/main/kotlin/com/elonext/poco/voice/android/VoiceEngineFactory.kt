@@ -14,6 +14,7 @@ import com.elonext.poco.voice.VoiceParts
 import com.elonext.poco.voice.android.capture.AndroidMicrophone
 import com.elonext.poco.voice.android.capture.AudioDevices
 import com.elonext.poco.voice.android.speech.AndroidLocalVoice
+import com.elonext.poco.voice.android.vault.KeystoreVault
 import com.elonext.poco.voice.audio.CalibrationProfile
 import com.elonext.poco.voice.audio.EnergyVoiceDetector
 import com.elonext.poco.voice.benchmark.MeasuredOn
@@ -26,6 +27,7 @@ import com.elonext.poco.voice.contracts.SpeechVoice
 import com.elonext.poco.voice.contracts.VoiceDetector
 import com.elonext.poco.voice.contracts.VoiceModel
 import com.elonext.poco.voice.contracts.VoiceModelRole
+import com.elonext.poco.voice.governor.ModelUse
 import com.elonext.poco.voice.governor.VoiceModels
 import com.elonext.poco.voice.governor.VoiceResourceGovernor
 import com.elonext.poco.voice.language.ContextualVocabulary
@@ -36,13 +38,16 @@ import com.elonext.poco.voice.model.ModelDevice
 import com.elonext.poco.voice.model.ModelState
 import com.elonext.poco.voice.model.TwoPassPolicy
 import com.elonext.poco.voice.model.TwoPassRecognition
+import com.elonext.poco.voice.model.VoiceModelCatalog
 import com.elonext.poco.voice.model.VoiceModelStore
+import com.elonext.poco.voice.onnx.CampPlusEncoder
 import com.elonext.poco.voice.onnx.OnnxTuning
 import com.elonext.poco.voice.onnx.ParakeetFiles
 import com.elonext.poco.voice.onnx.ParakeetRecognizer
 import com.elonext.poco.voice.onnx.SileroDetector
 import com.elonext.poco.voice.onnx.ZipformerFiles
 import com.elonext.poco.voice.onnx.ZipformerRecognizer
+import com.elonext.poco.voice.speaker.SpeakerProfiles
 import com.elonext.poco.voice.speech.SpokenText
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -112,6 +117,22 @@ public class PocoVoice internal constructor(
 
     init { governor.watch(scope, battery.state) }
 
+    private val vault = KeystoreVault(context)
+
+    /**
+     * Reconhecer quem fala é opcional e nunca autoriza nada. [block] recebe null sem o modelo instalado ou sem memória; cadastrar exige o
+     * consentimento da pessoa, e apagar funciona sempre por [forgetSpeaker].
+     */
+    public suspend fun <T> speaker(block: suspend (SpeakerProfiles?) -> T): T {
+        val model = installed().firstOrNull { it.role == VoiceModelRole.SPEAKER } ?: return block(null)
+        val used = models.use(model, 1, 0, exclusive = false, load = { CampPlusEncoder(model.id, ready(model).resolve(model.files.first().name), OnnxTuning(1)) }) { encoder ->
+            block(SpeakerProfiles(vault, encoder, SpeakerProfiles.CAMPPLUS_THRESHOLD))
+        }
+        return if (used is ModelUse.Done) used.value else block(null)
+    }
+
+    public fun forgetSpeaker(): Boolean = vault.erase()
+
     private fun loadCareful(model: VoiceModel): SpeechRecognizer = ParakeetRecognizer(model.id, ParakeetFiles.of(ready(model)), OnnxTuning())
 
     /** Só o que está completo e serve neste aparelho. */
@@ -152,6 +173,6 @@ public class PocoVoice internal constructor(
 public object VoiceEngineFactory {
     public fun create(
         context: Context, host: AgentOrchestratorHost, memory: MemoryController, battery: BatteryController, instant: InstantEngine,
-        catalog: List<VoiceModel>, options: VoiceOptions = VoiceOptions(),
+        catalog: List<VoiceModel> = VoiceModelCatalog.all, options: VoiceOptions = VoiceOptions(),
     ): PocoVoice = PocoVoice(context.applicationContext ?: context, host, memory, battery, instant, catalog, options)
 }
