@@ -37,7 +37,10 @@ tasks.withType<Test>().configureEach {
     environment("ORT_DISABLE_TELEMETRY", "1")
     testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
-tasks.test { useJUnit { excludeCategories("com.elonext.poco.voice.onnx.RealModel") } }
+tasks.test {
+    inputs.files(rootProject.fileTree("reports/voice/benchmark") { include("*comandos-ajuste.json") })
+    useJUnit { excludeCategories("com.elonext.poco.voice.onnx.RealModel") }
+}
 tasks.register<Test>("realModelTest") {
     description = "Testes com modelos e vozes reais: -Ppoco.voice.models=<pasta> -Ppoco.voice.corpus=<pasta>"
     group = "verification"

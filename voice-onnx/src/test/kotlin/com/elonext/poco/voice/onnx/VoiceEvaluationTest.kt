@@ -53,7 +53,6 @@ import java.security.MessageDigest
  * Do áudio à ação: Silero, Kroko e Parakeet de verdade, motor de turnos e Instant Response reais. Só o microfone (arquivo) e o efeito no
  * aparelho são trocados. Mede e publica; quem julga a meta é o relatório, não este teste.
  */
-@Category(RealModel::class)
 class VoiceEvaluationTest {
     @Serializable
     private data class Row(
@@ -78,6 +77,34 @@ class VoiceEvaluationTest {
         override suspend fun execute(action: Action): ActionResult { last = action; return ActionResult(ActionState.CONFIRMED) }
     }
 
+    /** Reproduz só o roteamento. Não mede o áudio, as hipóteses alternativas nem a latência. */
+    @Test fun replayTuningTranscripts() = runBlocking {
+        for (list in listOf("comandos-ajuste", "variantes-comandos-ajuste")) {
+            val file = File("../reports/voice/benchmark/$list.json")
+            val report = Json.parseToJsonElement(file.readText()).jsonObject
+            val rows = report.getValue("rows").jsonArray
+            var score = CommandScore()
+            for (item in rows) {
+                val row = item.jsonObject
+                val phone = Phone()
+                val outcome = InstantEngine(InstantPlatform(RoomyHost(), phone, phone, 36), InstantConfig()).use { instant ->
+                    val router = VoiceCommandRouter(instant, SpokenLanguage(dictionary = { OWN }), ConfidenceScale.KROKO_PT)
+                    val confidence = row["confidence"]?.jsonPrimitive?.contentOrNull?.toFloat()
+                    router.route(com.elonext.poco.voice.contracts.Transcript(row.text("heard"), confidence), row.text("id"))
+                }
+                val actual = (outcome as? VoiceOutcome.Understood)?.takeIf { it.done || it.commandId == "control.cancel" }
+                    ?.let { describe(it.commandId!!, phone.last) }
+                score = score.add(row["expected"]?.jsonPrimitive?.contentOrNull, actual)
+            }
+            val previous = report.getValue("commands").jsonObject
+            assertTrue(score.expected > 0 && score.expected == previous.getValue("expected").jsonPrimitive.int)
+            println("Roteamento de texto $list: $score")
+            assertTrue(score.right >= previous.getValue("right").jsonPrimitive.int)
+            assertTrue(score.falseAccepts <= (previous["falseAccepts"]?.jsonPrimitive?.int ?: 0))
+        }
+    }
+
+    @Category(RealModel::class)
     @Test fun `mede a lista pedida do audio a acao`() = runBlocking {
         val models = File(System.getProperty("poco.voice.models") ?: error("falta -Ppoco.voice.models"))
         val corpus = File(System.getProperty("poco.voice.corpus") ?: error("falta -Ppoco.voice.corpus"))
