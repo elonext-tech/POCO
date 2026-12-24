@@ -42,14 +42,18 @@ public class VoiceModels(private val host: AgentOrchestratorHost, private val me
 
     public val active: Set<VoiceModelRole> get() = synchronized(lock) { loaded.keys.toSet() }
 
+    /** Memória já reservada por modelos de voz carregados. */
+    public val heldBytes: Long get() = synchronized(lock) { loaded.values.sumOf { it.model.memoryBytes } }
+
     /**
      * Carrega se preciso, usa e devolve. Com [exclusive], os outros modelos pesados ociosos saem antes, e se um deles estiver em uso o
      * pedido é recusado em vez de somar os dois.
      */
     public suspend fun <E : AutoCloseable, T> use(model: VoiceModel, threads: Int, keepWarmMs: Long, exclusive: Boolean, load: () -> E, block: suspend (E) -> T): ModelUse<T> {
         val heavy = model.role == VoiceModelRole.CAREFUL_RECOGNIZER || model.role == VoiceModelRole.SYNTHESIZER
+        // Entender um comando curto continua valendo sob calor ou pouca memória; a segunda etapa e a voz neural não.
         // A memória é reservada uma vez só, no Smart RAM, e vale enquanto o modelo estiver carregado, não só durante o uso.
-        val slot = when (val admission = host.admit(WorkRequest("voice:${model.role}", WorkPriority.USER_VISIBLE, 0, heavy))) {
+        val slot = when (val admission = host.admit(WorkRequest("voice:${model.role}", if (heavy) WorkPriority.USER_VISIBLE else WorkPriority.CRITICAL, 0, heavy))) {
             is Admission.Refused -> return ModelUse.Missing(ModelGap.NOT_ADMITTED, admission.reason)
             is Admission.Granted -> admission
         }
@@ -129,14 +133,14 @@ public class VoiceModels(private val host: AgentOrchestratorHost, private val me
         return next
     }
 
-    /** Pressão de memória, calor ou bateria: o ocioso sai agora e o que está em uso sai ao terminar, sem cortar o comando em curso. */
-    public fun release(): Int {
+    /** Pressão de memória, calor ou bateria: o ocioso sai agora e o que está em uso sai ao terminar, sem cortar o comando em curso. Devolve os bytes soltos. */
+    public fun release(): Long {
         val out = synchronized(lock) {
             loaded.values.forEach { it.doomed = true }
             loaded.values.filter { it.users == 0 }.also { free -> free.forEach { loaded -= it.model.role } }
         }
         out.forEach { it.free() }
-        return out.size
+        return out.sumOf { it.model.memoryBytes }
     }
 
     override fun close() {
