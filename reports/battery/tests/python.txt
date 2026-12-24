@@ -1,4 +1,4 @@
-Testes em Python que cobrem o Battery Intelligence. commit 39e35b3f9fb73739d971c06906b287d86ac3527c executado 2026-12-24T03:28:13Z
+Testes em Python que cobrem o Battery Intelligence. commit 05dae7b1fc1a34f84f5c37398d4bc153b61b66f6 executado 2026-12-24T03:37:54Z
 
 tests/policy (inclui BatteryPolicyTest):
 test_code_never_changes_power_settings_holds_wakelocks_or_reaches_other_apps (test_project_policy.BatteryPolicyTest.test_code_never_changes_power_settings_holds_wakelocks_or_reaches_other_apps) ... ok
@@ -19,7 +19,7 @@ test_versions_are_pinned (test_project_policy.SupplyChainTest.test_versions_are_
 test_module_declares_no_permission_and_no_component (test_project_policy.ThermalManifestTest.test_module_declares_no_permission_and_no_component) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.036s
+Ran 15 tests in 0.044s
 
 OK
 
@@ -77,7 +77,7 @@ test_logcat_pieces_are_joined_in_order (test_thermal_physical.ConclusionsTest.te
 test_repeated_throttling_fails_recovery (test_thermal_physical.ConclusionsTest.test_repeated_throttling_fails_recovery) ... ok
 
 ----------------------------------------------------------------------
-Ran 49 tests in 0.025s
+Ran 49 tests in 0.017s
 
 OK
 
@@ -127,6 +127,6 @@ test_snapshot_count_is_capped (test_registry.Storage.test_snapshot_count_is_capp
 test_tampered_event_blocks_writes (test_registry.Storage.test_tampered_event_blocks_writes) ... ok
 
 ----------------------------------------------------------------------
-Ran 43 tests in 19.324s
+Ran 43 tests in 18.260s
 
 OK

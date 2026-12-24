@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 328, 2026-12-24T02:45:31Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 332, 2026-12-24T03:37:51Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-06-battery-intelligence` |
-| Commit na geração | `0e460ba Pilar 05: SG-001 e SG-002 atendidos, com a auditoria 11` |
-| Última atividade | 2026-12-24T02:45:31Z |
+| Commit na geração | `05dae7b Pilar 06: auditorias 3 e 4 e resumo` |
+| Última atividade | 2026-12-24T03:37:51Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -219,7 +219,7 @@ O proprietário autorizou antecipar o desenvolvimento. A aprovação continua de
 
 - Implementação: 0.0% (0/110 obrigatórios)
 - Homologação: 0.0% (0/110 obrigatórios)
-- Tarefas em andamento: nenhuma
+- Tarefas em andamento: T-0018 poco-master: Critérios, contratos, controlador, limites, integração e registro; T-0019 mobile-engineer: Camada Android, eventos, carga e restrições; T-0020 software-engineer: Consumo, energia por tarefa, otimizador, motores e fila; T-0021 udp-testing: Cenários independentes
 - Bloqueios abertos: nenhum
 
 Pendências por componente:

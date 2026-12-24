@@ -16,6 +16,21 @@
 | Contador grosseiro indicar motor "mais econômico" | a diferença precisa superar o erro do contador, no mesmo nível, com três medições de cada lado |
 | Carregador fraco que não sustenta o uso | tratado como descarga; trabalho que exige recarga espera |
 
+## Auditoria
+
+Dois agentes que não escreveram o código revisaram o pilar em quatro rodadas; o resumo está em `reports/battery/audit/resumo.md`. Todos os achados graves e médios foram corrigidos, cada um com teste ou conferência. Ficam registrados, todos baixos:
+
+| Achado | Situação |
+|---|---|
+| Capacidade estimada pelo contador, quando não é informada | parar e iniciar com pouca carga usa uma estimativa menos precisa, que pode trocar o perfil. Exemplo: 4.450 mAh reais lidos como 4.630 com 22%; a atenção começa em 30% em vez de 35% |
+| Estimativa errada feita em 100%, em quem só recarrega até 80% | leva 21 recargas para ser refeita com o controlador sempre ativo. Se errou para cima, os limites ficam menos cautelosos. `stop()` e `start()` ou um processo novo a refazem |
+| Poucas leituras do contador | com menos de 16 quedas vistas, três recalibrações pequenas podem esconder o passo real; conferir em aparelho (BI-15.4) |
+| Garantia do temporizador da fila | conferida só por leitura, sem teste que a isole |
+| Cabo solto entre a escolha e a leitura do aparelho, no roteiro físico | o adb pode mostrar o número de série no terminal; não vai para o relatório |
+| 7 avisos de vulnerabilidade em ferramentas de desenvolvimento | nenhuma vai para o aplicativo |
+
+Informar `EnergyHardware(capacityMah = …)` evita as duas primeiras.
+
 ## Homologação física
 
 O roteiro `tools/homologation/battery_physical.py` instala e remove um pacote de teste e limpa o log do sistema. Não grava o número de série, não muda ajuste nenhum e não simula bateria em aparelho físico.

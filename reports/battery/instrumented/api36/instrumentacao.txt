@@ -1,5 +1,5 @@
-commit 39e35b3 api 36 emulador TCG apk 645479eeeae97797fc3055fa83e7cdf17d6fcac6f825eab461ca5767c4c2be17
-system_server antes 763
+commit 05dae7b api 36 emulador TCG apk 8fe02b73b69b014a9fa46ee318c47ee1b20a3085affc22133be9b67bd353b5ac
+system_server antes 747
 INSTRUMENTATION_STATUS: class=com.elonext.poco.battery.android.BatteryDeviceTest
 INSTRUMENTATION_STATUS: current=1
 INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
@@ -102,10 +102,10 @@ INSTRUMENTATION_STATUS: test=custoDoPilarMedidoNoAparelho
 INSTRUMENTATION_STATUS_CODE: 0
 INSTRUMENTATION_RESULT: stream=
 
-Time: 47.013
+Time: 51.762
 
 OK (7 tests)
 
 
 INSTRUMENTATION_CODE: -1
-system_server depois 763
+system_server depois 747

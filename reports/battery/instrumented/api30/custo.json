@@ -1,0 +1,1 @@
+{"environment":"EMULATOR","sdk":30,"limits":{"samples":2000,"medianNs":852,"p95Ns":1193},"refresh":{"samples":200,"medianNs":70086298,"p95Ns":202315015},"baseAdmission":{"samples":2000,"medianNs":28808,"p95Ns":63360},"admission":{"samples":2000,"medianNs":576251,"p95Ns":3536786},"quickCommand":{"samples":2000,"medianNs":15521,"p95Ns":34810}}

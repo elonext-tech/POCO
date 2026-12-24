@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "seq": 328,
- "eventHash": "5a964ae555c0553b9475c8536c881f7b0304a145970437324541a5575b9f6d7a",
- "updatedAt": "2026-12-24T02:45:31Z",
+ "seq": 332,
+ "eventHash": "8eff3788fceecc8d7c3a8ad9d13f414cb78eeada4fda2803b8f343700dc1ab71",
+ "updatedAt": "2026-12-24T03:37:51Z",
  "currentPillar": "01",
  "pillars": {
   "01": {
@@ -21277,6 +21277,146 @@
     "tokensOut": null,
     "actionsMinutes": null
    }
+  },
+  "T-0018": {
+   "id": "T-0018",
+   "title": "Critérios, contratos, controlador, limites, integração e registro",
+   "pillar": "06",
+   "component": "BI-01",
+   "requirement": null,
+   "agent": "poco-master",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-24T03:37:41Z",
+   "startedAt": "2026-12-24T03:37:41Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0019": {
+   "id": "T-0019",
+   "title": "Camada Android, eventos, carga e restrições",
+   "pillar": "06",
+   "component": "BI-02",
+   "requirement": null,
+   "agent": "mobile-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-24T03:37:45Z",
+   "startedAt": "2026-12-24T03:37:45Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0020": {
+   "id": "T-0020",
+   "title": "Consumo, energia por tarefa, otimizador, motores e fila",
+   "pillar": "06",
+   "component": "BI-07",
+   "requirement": null,
+   "agent": "software-engineer",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-24T03:37:48Z",
+   "startedAt": "2026-12-24T03:37:48Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
+  },
+  "T-0021": {
+   "id": "T-0021",
+   "title": "Cenários independentes",
+   "pillar": "06",
+   "component": "BI-25",
+   "requirement": null,
+   "agent": "udp-testing",
+   "role": "executor",
+   "skills": [],
+   "priority": "P1",
+   "dependsOn": [],
+   "state": "IN_PROGRESS",
+   "createdAt": "2026-12-24T03:37:51Z",
+   "startedAt": "2026-12-24T03:37:51Z",
+   "finishedAt": null,
+   "durationSeconds": null,
+   "files": [],
+   "tests": {
+    "run": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "bugs": [],
+   "blockers": [],
+   "evidence": [],
+   "commit": null,
+   "approval": "PENDING",
+   "result": null,
+   "metrics": {
+    "tokensIn": null,
+    "tokensOut": null,
+    "actionsMinutes": null
+   }
   }
  },
  "suites": {
@@ -25699,5 +25839,5 @@
   }
  ],
  "note": "Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Não iniciar o Pilar 06 sem pedido do proprietário. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.",
- "checksum": "7413f54ae8ab67adcd0cb2a09b4aff31ad5b15788aabcb7ea8746250d633878a"
+ "checksum": "a2710a163af2e9ad91a7af168ebaedd98b984fcced612630fc59ee16224943d6"
 }

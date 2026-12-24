@@ -17,8 +17,10 @@ A mesma sessão fez os três primeiros papéis. Os testes de cenário e as audit
 | Busca do trabalho anterior: nada recuperável | 24/12/2026, antes do primeiro commit |
 | Critérios, contratos, núcleo, Android e cenários | até o commit 37e60e0 |
 | Primeira auditoria: reprovado, 1 achado grave | depois do 37e60e0 |
-| Correções, cada uma com teste | commit 912ec5c |
-| Segunda conferência, emuladores, regressão e registro | depois do 912ec5c |
+| Correções e segunda rodada: 2 médios | commit 912ec5c |
+| Correções e terceira rodada: só achados baixos | commit 5178317 |
+| Correções e quarta rodada: aprovado em código e testes locais | commit 22c9ffe |
+| Emuladores, medição e registro | depois do 22c9ffe |
 
 Tarefas e tempos: `python3 -m orchestration progress --pillar 06`.
 
