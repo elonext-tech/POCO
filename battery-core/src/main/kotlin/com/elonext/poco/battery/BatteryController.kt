@@ -323,7 +323,7 @@ public class BatteryController(
             // Uma leitura pedida antes de parar não vale para a execução seguinte.
             if (sample && running && turn == generation) {
                 sampledNs = now
-                if (reading != null && ticket >= applied) reliability.accept(reading, now)
+                if (reading != null) reliability.accept(reading, now, late = ticket < applied)
                 if (power != null && ticket >= applied) conditions = power
                 applied = maxOf(applied, ticket)
             }

@@ -13,6 +13,7 @@ import com.elonext.poco.battery.contracts.EnergyActivity
 import com.elonext.poco.battery.contracts.EnergyLevel
 import com.elonext.poco.battery.contracts.PlugSource
 import com.elonext.poco.battery.contracts.PowerConditions
+import com.elonext.poco.battery.contracts.ReadingIssue
 import com.elonext.poco.battery.governor.EnergyHardware
 import com.elonext.poco.battery.governor.EnergyNeed
 import com.elonext.poco.battery.governor.Scheduling
@@ -68,6 +69,25 @@ class SecondAuditTest {
         phone.plugIn(); wait(3_000)
         phone.percent = 100; phone.chargeUah = 4_450_000; battery.refresh()
         assertNotEquals(wrong, battery.state.value.profile.size)
+    }
+
+    @Test
+    fun `leitura que chega depois de uma mais nova e descartada com o motivo`() = runTest {
+        val clock = VirtualClock(this)
+        val phone = FakePhone(clock).also { it.percent = 50 }
+        lateinit var battery: BatteryController
+        var slow = false
+        val platform = object : BatteryPlatform by phone {
+            override fun sample() = phone.sample().also { if (slow) { slow = false; phone.percent = 49; advanceTimeBy(1_000); battery.refresh() } }
+        }
+        battery = BatteryController(platform, clock, backgroundScope.coroutineContext)
+        battery.start()
+        slow = true
+        battery.refresh()
+        assertEquals(49, battery.state.value.sample?.percent)
+        assertTrue("${battery.state.value.issues}", ReadingIssue.OUT_OF_ORDER in battery.state.value.issues)
+        battery.refresh()
+        assertEquals("a próxima leitura em ordem limpa o aviso", emptySet<ReadingIssue>(), battery.state.value.issues)
     }
 
     @Test

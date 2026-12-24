@@ -15,12 +15,12 @@ internal class ReadingReliability(private val lifeNs: Long) {
     private var last: BatterySample? = null
     private var issues: Set<ReadingIssue> = setOf(ReadingIssue.NO_READING)
 
-    /** true = a leitura passou a valer. */
-    fun accept(raw: BatterySample, nowNs: Long): Boolean {
+    /** true = a leitura passou a valer. [late] = outra, pedida depois, já foi aplicada. */
+    fun accept(raw: BatterySample, nowNs: Long, late: Boolean = false): Boolean {
         val previous = last
         val refusals = buildSet {
             if (raw.atNs > nowNs) add(ReadingIssue.FUTURE_TIMESTAMP)
-            if (previous != null && raw.atNs < previous.atNs) add(ReadingIssue.OUT_OF_ORDER)
+            if (late || previous != null && raw.atNs < previous.atNs) add(ReadingIssue.OUT_OF_ORDER)
             if (nowNs - raw.atNs > lifeNs) add(ReadingIssue.STALE)
         }
         if (refusals.isNotEmpty()) { issues = issues + refusals; return false }
