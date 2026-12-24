@@ -1,5 +1,6 @@
 # Pilar 07: Voice Engine
 
-Status: LOCKED. Depende da aprovação do pilar 06.
+Antecipado pelo proprietário em 24/12/2026, só para desenvolvimento. Ouve, entende e responde em português brasileiro, no próprio aparelho.
 
-A especificação ainda não foi fornecida pelo proprietário. Nenhum conteúdo deve ser criado aqui antes da liberação pelo gate; os campos de `pillar.json` estão reservados.
+- `voice-core`: turno de voz, sinal, linguagem e regras, sem Android. `voice-onnx`: modelos reais no ONNX Runtime. `voice`: microfone, dispositivos, fala e cofre no Android.
+- Especificação: `spec.md`. Critérios: `requirements.json`. Documentos: `docs/voice/`.

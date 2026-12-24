@@ -3,18 +3,45 @@
  "id": "07",
  "slug": "07-voice-engine",
  "title": "Voice Engine",
- "spec": null,
- "requirements": null,
- "planning": null,
- "agents": [],
- "skills": [],
- "tests": [],
- "evidence": null,
- "audit": null,
+ "spec": "pillars/07-voice-engine/spec.md",
+ "requirements": "pillars/07-voice-engine/requirements.json",
+ "planning": "pillars/07-voice-engine/planning.md",
+ "agents": [
+  "poco-master",
+  "mobile-engineer",
+  "software-engineer",
+  "udp-testing",
+  "quality-auditor"
+ ],
+ "skills": [
+  "android-engineer",
+  "mobile-performance",
+  "mobile-testing"
+ ],
+ "tests": [
+  "voice-core-unit",
+  "voice-onnx-unit",
+  "voice-android-unit"
+ ],
+ "evidence": "reports/voice",
+ "audit": "reports/voice/audit",
  "dependencies": [
   "06"
  ],
- "history": [],
+ "history": [
+  {
+   "seq": 389,
+   "at": "2026-12-24T10:44:00Z",
+   "type": "pillar.anticipated",
+   "actor": "owner"
+  },
+  {
+   "seq": 390,
+   "at": "2026-12-24T10:44:07Z",
+   "type": "criteria.locked",
+   "actor": "cli"
+  }
+ ],
  "approval": null,
- "status": "LOCKED"
+ "status": "ANTICIPATED"
 }

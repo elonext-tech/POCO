@@ -10,7 +10,7 @@ Um pilar por vez, nesta ordem. O seguinte só é liberado por `python3 -m orches
 | 04 | [Thermal Control](pillars/04-thermal-control/README.md) | ANTICIPATED |
 | 05 | [Smart RAM](pillars/05-smart-ram/README.md) | ANTICIPATED |
 | 06 | [Battery Intelligence](pillars/06-battery-intelligence/README.md) | ANTICIPATED |
-| 07 | [Voice Engine](pillars/07-voice-engine/README.md) | LOCKED |
+| 07 | [Voice Engine](pillars/07-voice-engine/README.md) | ANTICIPATED |
 | 08 | [Always Listening](pillars/08-always-listening/README.md) | LOCKED |
 | 09 | [Vision Engine](pillars/09-vision-engine/README.md) | LOCKED |
 | 10 | [Screen Intelligence](pillars/10-screen-intelligence/README.md) | LOCKED |

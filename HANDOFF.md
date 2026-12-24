@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 388, 2026-12-24T10:43:19Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 390, 2026-12-24T10:44:07Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `consolidacao-main` |
-| Commit na geração | `d4e088f Consolidação: pilar 02 já contido na sequência; o texto do último commit dele foi substituído por versão mais nova` |
-| Última atividade | 2026-12-24T10:43:19Z |
+| Branch | `claude/pilar-07-voice-engine` |
+| Commit na geração | `4c690bd Consolidação: pilares 01 a 06 na main, com registro, painel e relatórios atualizados` |
+| Última atividade | 2026-12-24T10:44:07Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -233,6 +233,44 @@ Pendências por componente:
 - BI-15: BLOCKED 4
 - BI-24: BLOCKED 4
 - PG: BLOCKED BG-009, BG-010
+
+## Pilar 07 Voice Engine: desenvolvimento antecipado
+
+O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
+
+- Implementação: 0.0% (0/110 obrigatórios)
+- Homologação: 0.0% (0/110 obrigatórios)
+- Tarefas em andamento: nenhuma
+- Bloqueios abertos: nenhum
+
+Pendências por componente:
+
+- VE-01: NOT_STARTED 1, 2, 3, 4
+- VE-02: NOT_STARTED 1, 2, 3, 4
+- VE-03: NOT_STARTED 1, 2, 3, 4
+- VE-04: NOT_STARTED 1, 2, 3, 4
+- VE-05: NOT_STARTED 1, 2, 3, 4
+- VE-06: NOT_STARTED 1, 2, 3, 4
+- VE-07: NOT_STARTED 1, 2, 3, 4
+- VE-08: NOT_STARTED 1, 2, 3, 4
+- VE-09: NOT_STARTED 1, 2, 3, 4
+- VE-10: NOT_STARTED 1, 2, 3, 4
+- VE-11: NOT_STARTED 1, 2, 3, 4
+- VE-12: NOT_STARTED 1, 2, 3, 4
+- VE-13: NOT_STARTED 1, 2, 3, 4
+- VE-14: NOT_STARTED 1, 2, 3, 4
+- VE-15: NOT_STARTED 1, 2, 3, 4
+- VE-16: NOT_STARTED 1, 2, 3, 4
+- VE-17: NOT_STARTED 1, 2, 3, 4
+- VE-18: NOT_STARTED 1, 2, 3, 4
+- VE-19: NOT_STARTED 1, 2, 3, 4
+- VE-20: NOT_STARTED 1, 2, 3, 4
+- VE-21: NOT_STARTED 1, 2, 3, 4
+- VE-22: NOT_STARTED 1, 2, 3, 4
+- VE-23: NOT_STARTED 1, 2, 3, 4
+- VE-24: NOT_STARTED 1, 2, 3, 4
+- VE-25: NOT_STARTED 1, 2, 3, 4
+- PG: NOT_STARTED VG-001, VG-002, VG-003, VG-004, VG-005, VG-006, VG-007, VG-008, VG-009, VG-010
 
 ## Testes (última execução registrada)
 

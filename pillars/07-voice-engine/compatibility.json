@@ -1,0 +1,65 @@
+{
+ "note": "Previsão pela versão do Android de fábrica, não medição. O suporte vale só depois que o aparelho responde. Nenhum aparelho POCO foi testado fisicamente.",
+ "columns": [
+  "Família",
+  "Aparelhos",
+  "Android de fábrica (API)",
+  "Captura por AudioRecord",
+  "Supressor e cancelador de eco",
+  "Reconhecimento local",
+  "Previsão do Android",
+  "Homologação física"
+ ],
+ "rows": [
+  [
+   "C",
+   "19",
+   "29 a 36",
+   "prevista em todas",
+   "depende do fabricante",
+   "depende da memória e do modelo instalado",
+   "dispositivo de comunicação a partir da API 31",
+   "pendente"
+  ],
+  [
+   "F",
+   "18",
+   "27 a 36",
+   "prevista em todas",
+   "depende do fabricante",
+   "depende da memória e do modelo instalado",
+   "dispositivo de comunicação a partir da API 31",
+   "pendente"
+  ],
+  [
+   "M",
+   "26",
+   "29 a 36",
+   "prevista em todas",
+   "depende do fabricante",
+   "depende da memória e do modelo instalado",
+   "dispositivo de comunicação a partir da API 31",
+   "pendente"
+  ],
+  [
+   "PAD",
+   "4",
+   "34 a 36",
+   "prevista em todas",
+   "depende do fabricante",
+   "depende da memória e do modelo instalado",
+   "dispositivo de comunicação a partir da API 31",
+   "pendente"
+  ],
+  [
+   "X",
+   "20",
+   "29 a 36",
+   "prevista em todas",
+   "depende do fabricante",
+   "depende da memória e do modelo instalado",
+   "dispositivo de comunicação a partir da API 31",
+   "pendente"
+  ]
+ ]
+}
