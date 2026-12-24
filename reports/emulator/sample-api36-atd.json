@@ -1,6 +1,6 @@
 {
- "commit": "056d2c9",
- "apkSha256": "1b3a968ff5c412958564722ae30aa589fbf350fcc237ea6efce1c6e3f2211530",
+ "commit": "dd24f5d",
+ "apkSha256": "f39343078167a9e546bf84e5809fa4703819ba645f5deca37b4f69a37475edee",
  "context": {
   "environment": "EMULATOR",
   "deviceModel": "Android ATD built for x86_64",
@@ -17,110 +17,110 @@
  "repetitions": 3,
  "diagnosisMs": {
   "runs": [
-   8603.8,
-   9955.3,
-   7439.3
+   7130.2,
+   6160.2,
+   5641.2
   ],
-  "median": 8603.8,
-  "min": 7439.3,
-  "max": 9955.3,
-  "spreadPercent": 29.2
+  "median": 6160.2,
+  "min": 5641.2,
+  "max": 7130.2,
+  "spreadPercent": 24.2
  },
  "measurements": {
   "dot-i8/CPU_BASIC": {
    "medianNs": {
     "runs": [
-     293150,
-     290436,
-     291254
+     17949,
+     16446,
+     17899
     ],
-    "median": 291254,
-    "min": 290436,
-    "max": 293150,
-    "spreadPercent": 0.9
+    "median": 17899,
+    "min": 16446,
+    "max": 17949,
+    "spreadPercent": 8.4
    },
    "p95Ns": {
     "runs": [
-     4883178,
-     5424759,
-     4913776
+     22475,
+     22197,
+     21912
     ],
-    "median": 4913776,
-    "min": 4883178,
-    "max": 5424759,
-    "spreadPercent": 11.0
+    "median": 22197,
+    "min": 21912,
+    "max": 22475,
+    "spreadPercent": 2.5
    }
   },
   "dot-i8/CPU_OPTIMIZED": {
    "medianNs": {
     "runs": [
-     13487,
-     16673,
-     17038
+     15619,
+     15433,
+     14132
     ],
-    "median": 16673,
-    "min": 13487,
-    "max": 17038,
-    "spreadPercent": 21.3
+    "median": 15433,
+    "min": 14132,
+    "max": 15619,
+    "spreadPercent": 9.6
    },
    "p95Ns": {
     "runs": [
-     22034,
-     29112,
-     22451
+     28068,
+     30891,
+     17923
     ],
-    "median": 22451,
-    "min": 22034,
-    "max": 29112,
-    "spreadPercent": 31.5
+    "median": 28068,
+    "min": 17923,
+    "max": 30891,
+    "spreadPercent": 46.2
    }
   },
   "snapshot em memória": {
    "medianNs": {
     "runs": [
-     841,
-     943,
-     997
+     251,
+     225,
+     245
     ],
-    "median": 943,
-    "min": 841,
-    "max": 997,
-    "spreadPercent": 16.5
+    "median": 245,
+    "min": 225,
+    "max": 251,
+    "spreadPercent": 10.6
    },
    "p95Ns": {
     "runs": [
-     1327,
-     1009,
-     1080
+     261,
+     255,
+     263
     ],
-    "median": 1080,
-    "min": 1009,
-    "max": 1327,
-    "spreadPercent": 29.4
+    "median": 261,
+    "min": 255,
+    "max": 263,
+    "spreadPercent": 3.1
    }
   },
   "referência Kotlin": {
    "medianNs": {
     "runs": [
-     289668,
-     16723,
-     290954
+     215,
+     183,
+     187
     ],
-    "median": 289668,
-    "min": 16723,
-    "max": 290954,
-    "spreadPercent": 94.7
+    "median": 187,
+    "min": 183,
+    "max": 215,
+    "spreadPercent": 17.1
    },
    "p95Ns": {
     "runs": [
-     6161185,
-     21140,
-     8884220
+     234,
+     190,
+     193
     ],
-    "median": 6161185,
-    "min": 21140,
-    "max": 8884220,
-    "spreadPercent": 143.9
+    "median": 193,
+    "min": 190,
+    "max": 234,
+    "spreadPercent": 22.8
    }
   }
  },
@@ -130,11 +130,6 @@
  },
  "validation": [
   {
-   "PASS": 23,
-   "NOT_EVALUATED": 2,
-   "FAIL": 0
-  },
-  {
    "PASS": 21,
    "NOT_EVALUATED": 4,
    "FAIL": 0
@@ -143,6 +138,28 @@
    "PASS": 23,
    "NOT_EVALUATED": 2,
    "FAIL": 0
+  },
+  {
+   "PASS": 23,
+   "NOT_EVALUATED": 2,
+   "FAIL": 0
   }
- ]
+ ],
+ "notEvaluated": [
+  "HYPEROS_ADAPTER",
+  "MIUI_ADAPTER",
+  "RAM_PROFILER",
+  "STORAGE_PROFILER"
+ ],
+ "degradations": [
+  "memory: TIMEOUT",
+  "storage: TIMEOUT"
+ ],
+ "repeatability": {
+  "compilation": "speed",
+  "limitPercent": 30,
+  "floorNs": 10000,
+  "unstable": [],
+  "ok": true
+ }
 }

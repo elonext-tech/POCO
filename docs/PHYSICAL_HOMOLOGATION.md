@@ -20,6 +20,8 @@ Opções: `--serial` com mais de um aparelho, `--starts` (padrão 20), `--monito
 
 O script compila os APKs de teste (chave de debug, sem uso comercial), instala, mede e desinstala o aplicativo de diagnóstico. O pacote `com.elonext.poco.engine.test` permanece; para removê-lo: `adb uninstall com.elonext.poco.engine.test`. Nenhum número de série é gravado.
 
+O diagnóstico repetido compila o aplicativo antes de medir (`cmd package compile -m speed`) e desfaz isso no fim, para que os tempos de abertura valham como numa instalação comum. `diagnosis.json` informa em `repeatability` se a mediana variou mais de 30% entre as execuções.
+
 ## O que cada critério exige
 
 | Critério | Medição | Resultado automático |
