@@ -121,6 +121,38 @@ class QueueScenariosTest {
         lab.advance(2 * MINUTE); assertEquals(1, ran)
     }
 
+    // O Android só avisa ao ligar, desligar e cruzar os limites dele: a subida e a descida ponto a ponto são silenciosas.
+    @Test fun `carga que sobe sem aviso solta a fila`() {
+        for (need in EnergyNeed.entries) scenario({ percent = 3; conditions = PowerConditions(powerSave = true) }) { lab ->
+            var ran = 0
+            lab.submit("fundo", need) { ran++ }
+            lab.change { plugged(); conditions = PowerConditions() }
+            repeat(90) { lab.advance(MINUTE); lab.phone.percent = 3 + it }
+            assertEquals("$need, nível ${lab.level}", 1, ran)
+            lab.percent(93); lab.advance(5 * MINUTE); assertEquals("depois de recuperar, repouso", 0, lab.waits)
+        }
+    }
+
+    @Test fun `carregador fraco perdendo carga sem aviso interrompe quem depende dele`() = scenario({ plugged(percent = 60) }) { lab ->
+        lab.submit("treino", EnergyNeed.CHARGING) { awaitCancellation() }
+        repeat(30) { lab.advance(MINUTE); lab.phone.percent = 60 - it }
+        assertEquals("leituras paradas: fase ${lab.snapshot.phase}", 1, lab.controller.scheduler.interruptedCount)
+    }
+
+    @Test fun `trabalho em andamento na fila mantem a leitura periodica`() = scenario { lab ->
+        lab.submit("longo", heavy = true) { delay(HOUR) }
+        val reads = lab.phone.samples
+        lab.advance(30 * MINUTE)
+        assertTrue("${lab.phone.samples - reads} leituras em 30 min", lab.phone.samples - reads >= 15)
+        lab.advance(2 * HOUR); assertEquals(0, lab.waits)
+    }
+
+    @Test fun `submeter depois de muito tempo parado usa leitura nova`() = scenario({ acceptsListener = false }) { lab ->
+        lab.advance(3 * HOUR); lab.phone.percent = 3
+        val scheduling = lab.submit("indice", heavy = true) {}
+        assertTrue("$scheduling com 3% e leitura de 3 h atrás", scheduling !is Scheduling.Started)
+    }
+
     @Test fun `trabalho que submete e cancela outro por dentro nao trava`() = scenario { lab ->
         val ran = events()
         lab.submit("pai") { ran += "pai"; lab.controller.scheduler.submit("filho", EnergyNeed.BATTERY_OK, false) { ran += "filho" }; lab.controller.scheduler.cancel("inexistente"); lab.controller.refresh() }

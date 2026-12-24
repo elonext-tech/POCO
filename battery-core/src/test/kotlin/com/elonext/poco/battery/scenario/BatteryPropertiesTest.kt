@@ -137,7 +137,7 @@ class BatteryPropertiesTest {
                 assertEquals(s.level, s.limits.level)
                 seen += s
             }
-            seen += lab.phone.samples; seen += lab.controller.diagnostics.history()
+            seen.add(lab.phone.samples); seen.add(lab.controller.diagnostics.history())
         }
         return seen
     }

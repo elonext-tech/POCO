@@ -171,13 +171,13 @@ class BatteryControllerTest {
         lab.phone.broken = true
         lab.battery.refresh()
         val limitations = lab.battery.state.value.capabilities.limitations
-        assertEquals(listOf("Falha ao consultar bateria", "Falha ao consultar economia e sono"), limitations)
+        assertEquals(listOf("Falha ao consultar ouvinte", "Falha ao consultar bateria", "Falha ao consultar economia e sono"), limitations)
         wait(601_000)
         lab.battery.refresh()
         assertEquals("a última leitura venceu", EnergyLevel.UNKNOWN, lab.level)
         lab.phone.broken = false
         lab.battery.refresh()
-        assertEquals(emptyList<String>(), lab.battery.state.value.capabilities.limitations)
+        assertEquals(listOf("Falha ao consultar ouvinte"), lab.battery.state.value.capabilities.limitations)
     }
 
     @Test

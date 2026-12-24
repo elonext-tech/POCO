@@ -143,7 +143,7 @@ public class BatteryController(
     public val control: BatteryIntelligence = BatteryIntelligence { policy, _ -> freshen(); restrict(policy) }
     public val ledger: TaskEnergyLedger = TaskEnergyLedger(::point)
     public val accelerators: AcceleratorEnergyGovernor = AcceleratorEnergyGovernor(::limits, ledger)
-    public val scheduler: EnergyScheduler = EnergyScheduler({ shared.let { SchedulerView(it.limits, it.phase, it.conditions) } }, scope, config.maxQueue)
+    public val scheduler: EnergyScheduler = EnergyScheduler({ shared.let { SchedulerView(it.limits, it.phase, it.conditions) } }, scope, config.maxQueue, ::freshen, ::begin)
     public val critical: CriticalBatteryGuard = CriticalBatteryGuard { shared.limits.level }
     public val wakeups: WakeupGovernor = WakeupGovernor(::limits)
     private val optimizer = EnergyOptimizer(::limits)
@@ -166,7 +166,7 @@ public class BatteryController(
     /** O trabalho cabe no tempo que resta na tomada? */
     public fun chargingFits(durationMs: Long): WindowFit { freshen(); return synchronized(lock) { ChargingWindow.fits(durationMs, latest.phase, latest.sample) } }
 
-    /** Começa a observar. Chamar de novo já em execução não faz nada. */
+    /** Começa a observar. Chamar de novo já em execução não faz nada; depois de [close], lança [IllegalStateException]. */
     public fun start() {
         val turn = synchronized(lock) {
             check(!closed) { "Controlador encerrado" }
@@ -174,7 +174,8 @@ public class BatteryController(
             running = true
             ++generation
         }
-        val handle = safely("ouvinte", null) { platform.listen { if (current(turn)) onEvent() } }
+        // Recusar o ouvinte e falhar dão no mesmo: fica a limitação, e as leituras antes de cada decisão continuam.
+        val handle = safely("ouvinte", null) { platform.listen { if (current(turn)) onEvent() } ?: throw UnsupportedOperationException() }
         val keep = synchronized(lock) { (running && turn == generation).also { if (it) listener = handle } }
         if (!keep) { release(handle); return }
         evaluate(sample = true)
@@ -270,7 +271,7 @@ public class BatteryController(
         absent
     }
 
-    private fun release(handle: AutoCloseable?) { safely("ouvinte", Unit) { handle?.close() } }
+    private fun release(handle: AutoCloseable?) { if (handle != null) safely("ouvinte", Unit) { handle.close() } }
 
     /** Leitura nova para medir uma tarefa, com a fase conferida. */
     private fun point(): MeterPoint {
@@ -336,9 +337,11 @@ public class BatteryController(
 
     private fun decide(trusted: TrustedBattery, phase: ChargePhase, autonomy: Autonomy?, now: Long): LevelAssessment {
         if (!running) return LevelAssessment(machine.level, listOf(EnergyReason.NO_READING))
-        val raw = classifier.classify(trusted.sample, phase, conditions.powerSave, autonomy)
+        var raw = classifier.classify(trusted.sample, phase, conditions.powerSave, autonomy)
+        // Sinais que se desmentem não comprovam bateria boa, nem na primeira leitura.
+        if (trusted.contradictory && raw.level == EnergyLevel.NORMAL) raw = raw.copy(level = EnergyLevel.UNKNOWN)
         var cautious = classifier.classify(trusted.sample, phase, conditions.powerSave, autonomy, MARGIN_PERCENT).level
-        if (trusted.contradictory && cautious.severity < machine.level.severity) cautious = machine.level
+        if (trusted.contradictory) cautious = maxOf(cautious, raw.level, machine.level, compareBy { it.severity })
         val level = machine.update(raw.level, cautious, now)
         val notes = listOfNotNull(EnergyReason.CONTRADICTION.takeIf { trusted.contradictory }, EnergyReason.HELD.takeIf { level.severity > raw.level.severity })
         return LevelAssessment(level, raw.reasons + notes)

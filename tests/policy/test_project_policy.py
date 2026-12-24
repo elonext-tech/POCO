@@ -62,6 +62,36 @@ class MemoryPolicyTest(unittest.TestCase):
         self.assertEqual([], found)
 
 
+class BatteryPolicyTest(unittest.TestCase):
+    """O pilar 06 lê a bateria e limita a própria IA; não muda o aparelho."""
+
+    def test_module_declares_no_permission_and_no_component(self):
+        file = ROOT / "battery/src/main/AndroidManifest.xml"
+        if file.exists():
+            self.assertEqual([], [e.tag for e in ET.parse(file).getroot().iter() if e.tag.startswith("uses-") or e.tag in ("activity", "activity-alias", "service", "receiver", "provider")])
+
+    def test_code_never_changes_power_settings_holds_wakelocks_or_reaches_other_apps(self):
+        forbidden = {
+            "bloqueio de sono": r"newWakeLock|WakeLock\b|WAKE_LOCK|FLAG_KEEP_SCREEN_ON|setKeepScreenOn",
+            "mudar economia ou otimização": r"setPowerSave|ACTION_REQUEST_IGNORE|REQUEST_IGNORE_BATTERY|ACTION_IGNORE_BATTERY|Settings\.(Global|System|Secure)\.put|WRITE_S",
+            "agendar sozinho": r"\.schedule\(|AlarmManager|setExact|JobScheduler|WorkManager|startService|startForeground",
+            "root ou shell": r"ProcessBuilder|\.exec\(|\bsu\b\s|setprop|/sys/class/power_supply",
+            "outros aplicativos": r"queryUsageStats|queryEvents|queryAndAggregate|getRunningAppProcesses|getInstalledPackages|killBackgroundProcesses|QUERY_ALL_PACKAGES|PACKAGE_USAGE_STATS",
+            "voz ou câmera": r"android\.hardware|android\.media|AudioRecord|SpeechRecognizer|RECORD_AUDIO|CameraManager|MediaProjection",
+            "rede, disco ou reflexão": r"java\.net\.|java\.io\.File|openFileOutput|SharedPreferences|Class\.forName|DexClassLoader|setAccessible",
+            "identificador do aparelho": r"Build\.SERIAL|getSerial|ANDROID_ID|getImei|EXTRA_TECHNOLOGY|SERIAL_NUMBER",
+        }
+        files = [f for m in ("battery-core", "battery") for f in (ROOT / m / "src/main").rglob("*.kt")]
+        self.assertGreater(len(files), 15)
+        found = [f"{f.name}: {why}" for f in files for code in [re.sub(r"//.*|/\*.*?\*/", "", f.read_text("utf-8"))]
+                 for why, pattern in forbidden.items() if re.search(pattern, code)]
+        self.assertEqual([], found)
+
+    def test_core_has_no_android(self):
+        for f in (ROOT / "battery-core/src/main").rglob("*.kt"):
+            self.assertNotRegex(f.read_text("utf-8"), r"import android[x.]", f.name)
+
+
 class InstantManifestTest(unittest.TestCase):
     """O pilar 03 não ganha permissão, componente nem visibilidade além do que a documentação declara."""
 

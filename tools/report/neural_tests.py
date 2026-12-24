@@ -1,4 +1,4 @@
-"""Gera docs/{neural,instant,thermal,memory}/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
+"""Gera docs/{neural,instant,thermal,memory,battery}/TESTS.md a partir das execuções registradas. Só entram resultados do registro."""
 import json, sys
 from pathlib import Path
 
@@ -22,6 +22,19 @@ THERMAL = ("Thermal Control", "thermal-", "docs/thermal/TESTS.md", [], [
     "python3 tools/homologation/thermal_physical.py --rehearsal --seconds 30", "```", "",
     "Os vinte cenários obrigatórios ficam em `thermal-core/src/test/.../thermal/scenario/` e foram escritos sem acesso à implementação.", ""])
 
+BATTERY = ("Battery Intelligence", "battery-", "docs/battery/TESTS.md", [], [
+    "```bash", "./gradlew :battery-core:test :battery:testDebugUnitTest :battery:lintRelease -Ppoco.battery.report=build/battery",
+    "./gradlew :battery:connectedDebugAndroidTest   # emulador ligado",
+    "python3 tools/homologation/battery_physical.py --rehearsal", "```", "",
+    "Os cenários obrigatórios ficam em `battery-core/src/test/.../battery/scenario/` e foram escritos por quem não implementou.", "",
+    "## Homologação física", "",
+    "`python3 tools/homologation/battery_physical.py` com o aparelho POCO ligado por ADB, uma vez por família (C, M, X e F). Ele cobre a leitura (BI-02.4) e registra o custo. O resto é manual, por ADB sem fio e fora da tomada, com o resultado salvo em `reports/battery/physical/<aparelho>/`:", "",
+    "- BI-06.4: carregador original, porta USB de computador e carregador fraco com carga de IA; conferir a fase em cada um.",
+    "- BI-07.4: 30 min fora da tomada com brilho fixo; comparar o consumo com `dumpsys batterystats`.",
+    "- BI-08.4: descarga de ao menos 20 pontos; a faixa estimada precisa conter o tempo real.",
+    "- BI-09.4 e BI-15.4: três medições de 5 min por modelo e motor, em ordem alternada, com a tela no mesmo brilho.",
+    "- BI-13.4: `dumpsys deviceidle force-idle` e aplicativo restrito no HyperOS; o segundo plano precisa esperar e voltar.",
+    "- BI-24.4: uma hora em repouso com e sem o pilar ativo, comparando `dumpsys batterystats` do pacote.", ""])
 MEMORY = ("Smart RAM", "memory-", "docs/memory/TESTS.md", [], [
     "```bash", "./gradlew :memory-core:test :memory:testDebugUnitTest :memory:lintRelease -Ppoco.memory.report=build/memory",
     "./gradlew :memory:connectedDebugAndroidTest -Ppoco.emulator=true   # emulador ligado",
@@ -39,7 +52,7 @@ MEMORY = ("Smart RAM", "memory-", "docs/memory/TESTS.md", [], [
 
 
 def main() -> int:
-    return max([write(*pillar) for pillar in (NEURAL, INSTANT, THERMAL, MEMORY)])
+    return max([write(*pillar) for pillar in (NEURAL, INSTANT, THERMAL, MEMORY, BATTERY)])
 
 
 def write(title, prefix, output, notes, repeat) -> int:

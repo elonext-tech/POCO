@@ -23,7 +23,7 @@ internal class LevelClassifier(private val profile: EnergyProfile) {
                 percent <= profile.attentionPercent + margin -> EnergyLevel.ATTENTION
                 else -> EnergyLevel.NORMAL
             }
-            if (base != EnergyLevel.NORMAL) reasons += EnergyReason.PERCENT
+            reasons += EnergyReason.PERCENT
             level = base
             if (phase == ChargePhase.CHARGING && base != EnergyLevel.NORMAL) {
                 level = relieved(base)

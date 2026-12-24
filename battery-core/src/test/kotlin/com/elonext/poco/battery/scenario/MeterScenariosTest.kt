@@ -47,7 +47,7 @@ class MeterScenariosTest {
             val period = random.nextLong(20, 90) * SECOND
             scenario({ chargeUah = 4_000_000; millivolts = 3_900 }) { lab ->
                 val startUah = 4_000_000 + random.nextLong(0, step)
-                fun counter() = (startUah - milliamps * lab.scheduler.currentTime / 3_600) / step * step
+                fun counter() = (startUah - milliamps * lab.nowMs / 3_600) / step * step
                 lab.change { chargeUah = counter() }
                 val truth = milliamps * 3.9
                 repeat((25 * MINUTE / period).toInt()) {
@@ -122,12 +122,12 @@ class MeterScenariosTest {
         for ((milliamps, step) in listOf(400 to 1_000L, 900 to 5_000L, 1_300 to 10_000L)) scenario({ percent = 100; chargeUah = 5_000_000; millivolts = 3_850 }) { lab ->
             val totalMs = 5_000L * HOUR / milliamps
             var checked = 0
-            while (lab.scheduler.currentTime < totalMs * 95 / 100) {
+            while (lab.nowMs < totalMs * 95 / 100) {
                 lab.advance(MINUTE)
-                val left = 5_000_000 - milliamps * lab.scheduler.currentTime / 3_600
+                val left = 5_000_000 - milliamps * lab.nowMs / 3_600
                 lab.change { percent = (left / 50_000).toInt(); chargeUah = left / step * step }
                 lab.snapshot.autonomy?.let {
-                    val real = (totalMs - lab.scheduler.currentTime).toDouble() / MINUTE
+                    val real = (totalMs - lab.nowMs).toDouble() / MINUTE
                     checked++
                     assertTrue("$milliamps mA: real $real min, $it", real >= it.minMinutes - 1 && real <= it.maxMinutes + 1)
                     assertEquals(MeterSource.CHARGE_COUNTER, it.source)

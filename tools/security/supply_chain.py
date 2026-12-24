@@ -27,14 +27,16 @@ NEURAL = "--neural" in sys.argv[1:]
 INSTANT = "--instant" in sys.argv[1:]
 THERMAL = "--thermal" in sys.argv[1:]
 MEMORY = "--memory" in sys.argv[1:]
-MODULES = ("neural-core", "neural", "neural-sample") if NEURAL else ("instant-core", "instant", "instant-sample") if INSTANT else ("thermal-core", "thermal") if THERMAL else ("memory-core", "memory") if MEMORY else \
+BATTERY = "--battery" in sys.argv[1:]
+MODULES = ("neural-core", "neural", "neural-sample") if NEURAL else ("instant-core", "instant", "instant-sample") if INSTANT else ("thermal-core", "thermal") if THERMAL else ("memory-core", "memory") if MEMORY else ("battery-core", "battery") if BATTERY else \
           ("core", "engine", "sample", "benchmark", "macrobenchmark")
-OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports/instant" if INSTANT else ROOT / "reports/thermal" if THERMAL else ROOT / "reports/memory" if MEMORY else ROOT / "reports"
-NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL or INSTANT or THERMAL or MEMORY else ROOT / "THIRD_PARTY_LICENSES.md"
+OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports/instant" if INSTANT else ROOT / "reports/thermal" if THERMAL else ROOT / "reports/memory" if MEMORY else ROOT / "reports/battery" if BATTERY else ROOT / "reports"
+NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL or INSTANT or THERMAL or MEMORY or BATTERY else ROOT / "THIRD_PARTY_LICENSES.md"
 RUNTIME = {("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("neural-sample", "cpuMinifiedRuntimeClasspath")} if NEURAL else \
           {("instant-core", "runtimeClasspath"), ("instant", "releaseRuntimeClasspath"), ("instant-sample", "withMinifiedRuntimeClasspath")} if INSTANT else \
           {("thermal-core", "runtimeClasspath"), ("thermal", "releaseRuntimeClasspath")} if THERMAL else \
           {("memory-core", "runtimeClasspath"), ("memory", "releaseRuntimeClasspath")} if MEMORY else \
+          {("battery-core", "runtimeClasspath"), ("battery", "releaseRuntimeClasspath")} if BATTERY else \
           {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
 LICENSES = {
     "apache": "Apache-2.0", "mit": "MIT", "eclipse public license 1.0": "EPL-1.0", "eclipse public license - v 1.0": "EPL-1.0",

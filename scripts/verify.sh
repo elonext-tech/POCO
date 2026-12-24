@@ -28,8 +28,10 @@ step instant-acuracia grep -Eq "transcrições: (98|99|100)\." reports/instant/e
 step instant-android ./gradlew :instant:testDebugUnitTest
 step thermal-android ./gradlew :thermal:testDebugUnitTest
 step memory-android ./gradlew :memory:testDebugUnitTest
-step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :thermal:lintRelease :memory:lintRelease :sample:lintRelease
-step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :thermal:assembleRelease :memory:assembleRelease :sample:assembleMinified
+step battery-nucleo ./gradlew :battery-core:test -Ppoco.battery.report=build/battery
+step battery-android ./gradlew :battery:testDebugUnitTest
+step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :thermal:lintRelease :memory:lintRelease :battery:lintRelease :sample:lintRelease
+step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :thermal:assembleRelease :memory:assembleRelease :battery:assembleRelease :sample:assembleMinified
 step elf-aar python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar
 step elf-apk python3 tools/native/check_elf.py sample/build/outputs/apk/minified/sample-minified.apk
 step nativo-arm bash tools/native/run_native_tests.sh "$OUT/native.json"
@@ -38,6 +40,7 @@ step neural-cadeia-suprimentos python3 tools/security/supply_chain.py --neural
 step instant-cadeia-suprimentos python3 tools/security/supply_chain.py --instant
 step thermal-cadeia-suprimentos python3 tools/security/supply_chain.py --thermal
 step memory-cadeia-suprimentos python3 tools/security/supply_chain.py --memory
+step battery-cadeia-suprimentos python3 tools/security/supply_chain.py --battery
 step neural-benchmark python3 tools/report/neural_benchmark.py --check
 step instant-benchmark python3 tools/report/instant_benchmark.py --check
 step testes python3 tools/report/neural_tests.py --check

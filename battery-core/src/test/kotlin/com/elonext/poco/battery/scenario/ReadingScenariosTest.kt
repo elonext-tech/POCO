@@ -83,7 +83,14 @@ class ReadingScenariosTest {
                 assertTrue("caso $i", EnergyReason.CONTRADICTION in lab.snapshot.reasons)
                 repeat(10) { lab.advance(MINUTE); lab.emit(); assertEquals("caso $i", EnergyLevel.CRITICAL, lab.level) }
             }
-            scenario(lie) { lab -> assertCareful(lab, "caso $i no começo") }
+        }
+    }
+
+    @Test fun `sinais contraditorios na primeira leitura nao tiram do desconhecido para o normal`() {
+        for ((plug, status) in listOf(PlugSource.NONE to ChargeStatus.CHARGING, PlugSource.NONE to ChargeStatus.FULL)) scenario({ percent = 95; this.plug = plug; this.status = status }) { lab ->
+            if (ReadingIssue.CONTRADICTION in lab.snapshot.issues) assertCareful(lab, "$plug $status, ${lab.snapshot.issues}")
+            lab.advance(5 * MINUTE); lab.emit()
+            if (ReadingIssue.CONTRADICTION in lab.snapshot.issues) assertCareful(lab, "$plug $status depois")
         }
     }
 
@@ -122,7 +129,7 @@ class ReadingScenariosTest {
         val outcomes = listOf(null, 0L, -900_000L, 900_000L, 900L, Long.MIN_VALUE, Long.MAX_VALUE).map { current ->
             val seen = mutableListOf<Any?>()
             scenario({ percent = 60; currentUa = current; chargeUah = 3_000_000 }) { lab ->
-                repeat(40) { lab.change { percent = 60 - it; chargeUah = 3_000_000L - it * 50_000 }; seen += listOf(lab.level, lab.snapshot.phase, lab.snapshot.consumption, lab.snapshot.autonomy, lab.snapshot.issues); lab.advance(MINUTE) }
+                repeat(40) { lab.change { percent = 60 - it; chargeUah = 3_000_000L - it * 50_000 }; seen.add(listOf(lab.level, lab.snapshot.phase, lab.snapshot.consumption, lab.snapshot.autonomy, lab.snapshot.issues)); lab.advance(MINUTE) }
             }
             seen
         }

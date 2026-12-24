@@ -26,6 +26,8 @@ public class BatteryHost internal constructor(
     scope: CoroutineScope,
 ) : NeuralEngineHost, AgentOrchestratorHost {
     private val lock = Any()
+    /** Vagas presas pela sondagem em curso; usado só dentro de [lock]. */
+    private val probes = ArrayList<Admission.Granted>()
     private val _policy = MutableStateFlow(adjusted())
     override val policy: StateFlow<ResourcePolicy> = _policy.asStateFlow()
     override val capabilities: StateFlow<CapabilitySnapshot> get() = host.capabilities
@@ -51,7 +53,12 @@ public class BatteryHost internal constructor(
     }
 
     override fun admit(request: WorkRequest): Admission {
-        if (request.priority == WorkPriority.CRITICAL && !request.heavy) return host.admit(request)
+        if (request.priority == WorkPriority.CRITICAL && !request.heavy) {
+            val quick = host.admit(request)
+            // Uma sondagem em andamento pode ocupar as vagas por um instante: a recusa só vale sem nenhuma.
+            if (quick is Admission.Granted) return quick
+            return synchronized(lock) { probes.removeLastOrNull()?.close(); host.admit(request) }
+        }
         controller.freshen()
         return synchronized(lock) {
             val base = host.policy.value
@@ -72,19 +79,20 @@ public class BatteryHost internal constructor(
 
     /**
      * O que a bateria retirou precisa continuar livre depois desta admissão, e uma vaga fica para comandos rápidos quando há mais
-     * de uma. A sondagem pega as vagas e as devolve na hora. Ela não pede memória: isso abriria uma promessa no Smart RAM. O teto de
-     * memória da bateria vale por pedido, e o total continua com os pilares 01 e 05.
+     * de uma. A sondagem pega as vagas e as devolve na hora. No Smart RAM a memória sondada segue prometida por alguns segundos;
+     * é a mesma que a bateria retirou do orçamento dele, então não falta para quem cabe no limite.
      */
     private fun within(request: WorkRequest, base: ResourcePolicy, limited: ResourcePolicy): Boolean {
         val reserve = if (base.maxConcurrency > 1) 1 else 0
+        val memoryMb = base.memoryBudgetMb - limited.memoryBudgetMb
         val slots = maxOf(base.maxConcurrency - limited.maxConcurrency, reserve)
         val heavy = if (request.heavy) base.maxHeavyOperations - limited.maxHeavyOperations else 0
-        val taken = ArrayList<Admission.Granted>()
         try {
-            return List(maxOf(slots, heavy)) { WorkRequest("battery-probe", WorkPriority.CRITICAL, 0, heavy = it < heavy) }
-                .all { probe -> (host.admit(probe) as? Admission.Granted)?.let(taken::add) == true }
+            return List(maxOf(slots, heavy)) { WorkRequest("battery-probe", WorkPriority.CRITICAL, if (it == 0) memoryMb else 0, heavy = it < heavy) }
+                .all { probe -> (host.admit(probe) as? Admission.Granted)?.let(probes::add) == true }
         } finally {
-            taken.forEach { it.close() }
+            probes.forEach { it.close() }
+            probes.clear()
         }
     }
 

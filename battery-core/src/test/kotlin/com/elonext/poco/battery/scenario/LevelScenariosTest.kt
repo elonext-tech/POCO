@@ -25,7 +25,10 @@ class LevelScenariosTest {
             lab.advance(5 * MINUTE)
         }
         assertEquals(WORSENING.zipWithNext(), lab.controller.diagnostics.history().map { it.from to it.to }.filter { it.first != EnergyLevel.UNKNOWN })
-        assertTrue(lab.controller.diagnostics.history().all { it.reasons.isNotEmpty() })
+    }
+
+    @Test fun `cada nivel publicado informa os motivos`() {
+        for (percent in listOf(3, 10, 25, null, 80)) scenario({ this.percent = percent }) { lab -> assertTrue("$percent% ${lab.level} sem motivo", lab.snapshot.reasons.isNotEmpty()) }
     }
 
     @Test fun `bordas de cada limite em todos os perfis`() {
@@ -59,8 +62,8 @@ class LevelScenariosTest {
 
     @Test fun `melhora sobe um degrau por vez`() = scenario({ percent = 3 }) { lab ->
         lab.percent(100)
-        val seen = mutableListOf(lab.scheduler.currentTime to lab.level)
-        repeat(300) { lab.advance(SECOND); if (lab.level != seen.last().second) seen += lab.scheduler.currentTime to lab.level }
+        val seen = mutableListOf(lab.nowMs to lab.level)
+        repeat(300) { lab.advance(SECOND); if (lab.level != seen.last().second) seen += lab.nowMs to lab.level }
         assertEquals(WORSENING.reversed(), seen.map { it.second })
         seen.zipWithNext { a, b -> assertTrue("degraus em ${b.first - a.first} ms", b.first - a.first >= 30_000) }
     }

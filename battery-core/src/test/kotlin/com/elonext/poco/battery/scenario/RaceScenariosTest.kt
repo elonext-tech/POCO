@@ -73,7 +73,11 @@ class RaceScenariosTest {
         repeat(200) { round ->
             realTime {
                 val lab = Real()
-                List(6) { i -> launch(Dispatchers.Default) { when (i % 3) { 0 -> lab.controller.start(); 1 -> { lab.phone.emit(); lab.controller.stop() }; else -> { lab.controller.start(); lab.controller.close() } } } }.joinAll()
+                List(6) { i -> launch(Dispatchers.Default) {
+                    // Iniciar depois de encerrado é erro de uso, recusado com esta exceção e nenhuma outra.
+                    fun start() = try { lab.controller.start() } catch (e: IllegalStateException) { assertEquals("Controlador encerrado", e.message) }
+                    when (i % 3) { 0 -> start(); 1 -> { lab.phone.emit(); lab.controller.stop() }; else -> { start(); lab.controller.close() } }
+                } }.joinAll()
                 lab.assertGone("rodada $round")
             }
         }
@@ -112,8 +116,8 @@ class RaceScenariosTest {
                 val o = lab.controller.heavy("h$it") { running.incrementAndGet(); try { awaitCancellation() } finally { running.decrementAndGet() } }
                 outcomes += o::class.simpleName.orEmpty()
             } }
-            launch(Dispatchers.Default) { lab.phone.percent = 1; lab.phone.emit() }
-            jobs.joinAll()
+            val drop = launch(Dispatchers.Default) { lab.phone.percent = 1; lab.phone.emit() }
+            jobs.joinAll(); drop.join()
             assertEquals("rodada $round", 6, outcomes.count { it == "Interrupted" || it == "Refused" }); assertEquals(0, running.get())
             lab.controller.close(); lab.assertGone("rodada $round")
         }

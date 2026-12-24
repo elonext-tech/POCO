@@ -159,6 +159,21 @@ class PillarIntegrationTest {
     }
 
     @Test
+    fun `memoria sondada no Smart RAM nao faz falta a quem cabe no limite`() = runTest {
+        Stack(this).use { s ->
+            runCurrent()
+            s.lab.percent(12); runCurrent()
+            val limit = s.host.policy.value.memoryBudgetMb
+            repeat(50) { i ->
+                val whole = s.host.admit(WorkRequest("tudo$i", WorkPriority.USER_VISIBLE, limit))
+                assertTrue("$i: $whole", whole is Admission.Granted)
+                (whole as Admission.Granted).close()
+                assertTrue(s.host.admit(WorkRequest("demais$i", WorkPriority.USER_VISIBLE, limit + 1)) is Admission.Refused)
+            }
+        }
+    }
+
+    @Test
     fun `hospedeiro devolve o mesmo e reserva uma vaga para comandos`() = runTest {
         val lab = Lab(this).also { it.battery.start() }
         val base = CountedHost(roomy(concurrency = 3))

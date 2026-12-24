@@ -1,6 +1,6 @@
 # ELONEXT POCO CORE
 
-Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar 01, POCO Engine**, está em homologação; os pilares **02, Neural Engine**, **03, Instant Response**, e **04, Thermal Control**, foram antecipados pelo proprietário só para desenvolvimento.
+Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar 01, POCO Engine**, está em homologação; os pilares **02, Neural Engine**, **03, Instant Response**, **04, Thermal Control**, **05, Smart RAM**, e **06, Battery Intelligence**, foram antecipados pelo proprietário só para desenvolvimento.
 
 ## Começar
 
@@ -10,7 +10,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar
 
 ## Regras
 
-- Um pilar por vez. Os pilares 02, 03 e 04 estão ANTICIPATED: aceitam desenvolvimento, mas não gate, aprovação nem merge definitivo antes da aprovação dos anteriores. O 05 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
+- Um pilar por vez. Os pilares 02 a 06 estão ANTICIPATED: aceitam desenvolvimento, mas não gate, aprovação nem merge definitivo antes da aprovação dos anteriores. O 07 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
 - Critérios são travados por hash. Não altere id, título, obrigatoriedade nem exigência de aparelho físico.
 - Quem executa não verifica, audita nem aprova o próprio trabalho.
 - Nenhum resultado inventado. Teste pulado não é aprovado, tarefa bloqueada não é concluída, medição em host ou emulador não é desempenho de POCO.
@@ -30,6 +30,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar
 ./gradlew :instant-core:test :instant:testDebugUnitTest :instant:assembleRelease   # pilar 03
 ./gradlew :thermal-core:test :thermal:testDebugUnitTest :thermal:assembleRelease   # pilar 04
 ./gradlew :memory-core:test :memory:testDebugUnitTest :memory:assembleRelease   # pilar 05
+./gradlew :battery-core:test :battery:testDebugUnitTest :battery:assembleRelease   # pilar 06
 python3 -m unittest discover -s tests/orchestration
 bash scripts/verify.sh
 python3 -m orchestration --help        # todos os comandos

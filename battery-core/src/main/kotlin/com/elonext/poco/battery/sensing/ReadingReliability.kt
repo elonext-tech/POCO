@@ -18,13 +18,12 @@ internal class ReadingReliability(private val lifeNs: Long) {
     /** true = a leitura passou a valer. */
     fun accept(raw: BatterySample, nowNs: Long): Boolean {
         val previous = last
-        val refusal = when {
-            raw.atNs > nowNs -> ReadingIssue.FUTURE_TIMESTAMP
-            previous != null && raw.atNs < previous.atNs -> ReadingIssue.OUT_OF_ORDER
-            nowNs - raw.atNs > lifeNs -> ReadingIssue.STALE
-            else -> null
+        val refusals = buildSet {
+            if (raw.atNs > nowNs) add(ReadingIssue.FUTURE_TIMESTAMP)
+            if (previous != null && raw.atNs < previous.atNs) add(ReadingIssue.OUT_OF_ORDER)
+            if (nowNs - raw.atNs > lifeNs) add(ReadingIssue.STALE)
         }
-        if (refusal != null) { issues = issues + refusal; return false }
+        if (refusals.isNotEmpty()) { issues = issues + refusals; return false }
         val clean = raw.copy(
             percent = raw.percent?.takeIf { it in 0..100 },
             millivolts = raw.millivolts?.takeIf { it in VOLTAGE },

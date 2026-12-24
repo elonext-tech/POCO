@@ -12,13 +12,16 @@ public object EnergyBudget {
 
     public fun apply(policy: ResourcePolicy, limits: EnergyLimits): ResourcePolicy {
         val concurrency = minOf(policy.maxConcurrency, limits.maxConcurrency)
+        val reason = "Bateria no nível ${limits.level}"
+        // A política que veio do BatteryHost já traz este corte; repetir a porcentagem cortaria a memória duas vezes.
+        val memoryPercent = if (reason in policy.restrictions) 100 else limits.memoryPercent
         return policy.restrict(policy.copy(
-            memoryBudgetMb = percentOf(policy.memoryBudgetMb, limits.memoryPercent),
+            memoryBudgetMb = percentOf(policy.memoryBudgetMb, memoryPercent),
             maxConcurrency = concurrency,
             maxHeavyOperations = minOf(policy.maxHeavyOperations, limits.maxHeavy, concurrency),
             backendPreference = policy.backendPreference.filter { limits.acceleratorsAllowed || it !in ACCELERATORS },
             allowedPriorities = policy.allowedPriorities intersect limits.priorities,
-            restrictions = if (limits.level == EnergyLevel.NORMAL) policy.restrictions else policy.restrictions + "Bateria no nível ${limits.level}",
+            restrictions = if (limits.level == EnergyLevel.NORMAL) policy.restrictions else (policy.restrictions + reason).distinct(),
         ))
     }
 }

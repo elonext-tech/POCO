@@ -63,6 +63,7 @@ class GovernorTest {
         assertEquals(listOf(Backend.CPU_BASIC, Backend.CPU_OPTIMIZED), low.backendPreference)
         assertEquals(setOf(WorkPriority.CRITICAL, WorkPriority.USER_VISIBLE), low.allowedPriorities)
         assertEquals(listOf("Bateria no nível LOW"), low.restrictions)
+        assertEquals("quem usa o hospedeiro e o encaixe juntos não perde memória duas vezes", low, EnergyBudget.apply(low, profile.of(EnergyLevel.LOW)))
     }
 
     @Test

@@ -133,6 +133,7 @@ internal class Lab(val scheduler: TestCoroutineScheduler, profile: EnergyProfile
     val controller = BatteryController(phone, clock, StandardTestDispatcher(scheduler) + parent, config, profile)
     val snapshot: BatterySnapshot get() = controller.state.value
     val level: EnergyLevel get() = snapshot.level
+    val nowMs: Long get() = scheduler.currentTime
 
     /** Corrotinas vivas do controlador: sem hospedeiro nem trabalho em fila, só pode ser a espera da próxima leitura. */
     val waits: Int get() = parent.children.sumOf { it.children.count() }

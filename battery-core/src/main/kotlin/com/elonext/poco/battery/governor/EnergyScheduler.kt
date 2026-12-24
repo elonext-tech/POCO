@@ -1,6 +1,7 @@
 package com.elonext.poco.battery.governor
 
 import com.elonext.poco.battery.contracts.ChargePhase
+import com.elonext.poco.battery.contracts.EnergyActivity
 import com.elonext.poco.battery.contracts.EnergyLimits
 import com.elonext.poco.battery.contracts.PowerConditions
 import com.elonext.poco.core.policy.WorkPriority
@@ -29,7 +30,15 @@ internal data class SchedulerView(val limits: EnergyLimits, val phase: ChargePha
  * Segundo plano conforme a energia. Quem espera o carregador não segura quem pode rodar antes; entre os que podem, vale a
  * ordem de chegada. A fila tem limite e vive só na memória do processo.
  */
-public class EnergyScheduler internal constructor(private val view: () -> SchedulerView, private val scope: CoroutineScope, private val capacity: Int = 32) {
+public class EnergyScheduler internal constructor(
+    private val view: () -> SchedulerView,
+    private val scope: CoroutineScope,
+    private val capacity: Int = 32,
+    /** Relê a bateria se a última leitura venceu. */
+    private val freshen: () -> Unit = {},
+    /** Mantém a leitura periódica enquanto o trabalho roda. */
+    private val begin: (EnergyActivity) -> AutoCloseable = { AutoCloseable {} },
+) {
     private class Work(val id: String, val need: EnergyNeed, val heavy: Boolean, val block: suspend () -> Unit) { var job: Job? = null; var lostCharger = false }
 
     private val lock = Any()
@@ -48,6 +57,7 @@ public class EnergyScheduler internal constructor(private val view: () -> Schedu
     public val interruptedCount: Int get() = synchronized(lock) { interruptedTotal }
 
     public fun submit(id: String, need: EnergyNeed, heavy: Boolean, block: suspend () -> Unit): Scheduling {
+        freshen()
         val work = Work(id, need, heavy, block)
         val result = synchronized(lock) {
             val wait = blocked(work, view()) ?: "Há trabalho igual na frente".takeIf { queue.any { it.need == need && it.heavy == heavy } }
@@ -126,7 +136,8 @@ public class EnergyScheduler internal constructor(private val view: () -> Schedu
     private fun start(work: Work) {
         val job = work.job ?: return
         // Vale também para o Job cancelado antes de começar, em que nenhum finally do bloco roda.
-        job.invokeOnCompletion { synchronized(lock) { running.remove(work.id, work) }; pump() }
+        val activity = begin(if (work.heavy) EnergyActivity.HEAVY else EnergyActivity.LIGHT)
+        job.invokeOnCompletion { synchronized(lock) { running.remove(work.id, work) }; activity.close(); pump() }
         job.start()
     }
 
