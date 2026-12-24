@@ -22,8 +22,8 @@ public enum class TurnEnd {
 @Serializable
 public data class EndOfSpeechSettings(
     val completeMs: Int = 500,
-    /** Com 800 ms, 9 de 80 frases lidas foram cortadas; com 1200, uma. */
-    val unknownMs: Int = 1_200,
+    /** Com 800 ms, 9 de 80 frases lidas foram cortadas; com 1200, uma, mas pausas de 800 ms somadas à natural ainda cortavam 3 de 56. */
+    val unknownMs: Int = 1_500,
     val incompleteMs: Int = 1_600,
     /** Ritmo da pessoa: acima de 1 espera mais. Vem da calibração. */
     val pace: Float = 1f,

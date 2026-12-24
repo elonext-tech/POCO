@@ -97,7 +97,8 @@ public class EchoGuard(public val settings: EchoSettings = EchoSettings()) {
         val block = align(heard, spoken, startMs) ?: return EchoVerdict(EchoDecision.USER, EchoReason.DIFFERENT_WORDS)
         val share = block.matches.toFloat() / heard.size
         val outside = block.from + heard.size - block.to
-        val contained = outside == 0 && share >= 0.75f
+        // O reconhecedor também junta e separa palavras ("FF ou o" vira "FFO"): letra por letra a resposta continua a mesma.
+        val contained = outside == 0 && share >= 0.75f || sameLetters(heard, spoken.map { it.word })
         if (after) return if (contained) EchoVerdict(EchoDecision.DOUBTFUL, EchoReason.SHARED_WORDS) else EchoVerdict(EchoDecision.USER, EchoReason.DIFFERENT_WORDS)
 
         val first = spoken[block.first]
@@ -167,6 +168,8 @@ public class EchoGuard(public val settings: EchoSettings = EchoSettings()) {
     public companion object {
         public const val MAX_UTTERANCES: Int = 8
         private const val SLACK_MS = 350L
+        private const val MIN_LETTERS = 12
+        private const val MAX_WRONG = 4
         private val USER_ALONE = EchoVerdict(EchoDecision.USER, EchoReason.NOT_SPEAKING)
         private val SEPARATOR = Regex("[^\\p{L}\\p{N}]+")
         private val MARKS = Regex("\\p{M}+")
@@ -179,6 +182,24 @@ public class EchoGuard(public val settings: EchoSettings = EchoSettings()) {
             if (a == b) return true
             val allowed = maxOf(a.length, b.length) / 4
             return allowed > 0 && abs(a.length - b.length) <= allowed && distance(a, b) <= allowed
+        }
+
+        /**
+         * [said] aparece em [spoke], juntando tudo, com poucas letras trocadas e só no meio: palavra nova em uma das pontas é da pessoa.
+         * Trecho curto não prova nada.
+         */
+        private fun sameLetters(said: List<String>, spoke: List<String>): Boolean {
+            val heard = said.joinToString("")
+            val spoken = spoke.joinToString("")
+            if (heard.length < MIN_LETTERS || spoke.none { similar(said.first(), it) } || spoke.none { similar(said.last(), it) }) return false
+            var previous = IntArray(spoken.length + 1)
+            for (i in heard.indices) {
+                val row = IntArray(spoken.length + 1)
+                row[0] = i + 1
+                for (j in spoken.indices) row[j + 1] = minOf(previous[j] + (if (heard[i] == spoken[j]) 0 else 1), previous[j + 1] + 1, row[j] + 1)
+                previous = row
+            }
+            return previous.min() <= minOf(heard.length / 6, MAX_WRONG)
         }
 
         private fun distance(a: String, b: String): Int {

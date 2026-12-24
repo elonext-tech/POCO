@@ -27,6 +27,12 @@ class EchoAndInterruptionTest {
         assertVerdict(ECHO, EchoReason.SPOKEN_TEXT, spoken("Abrindo a câmera.", 1_200).judge("abrindo a câmera", 10_050, 11_300))
     }
 
+    /** Transcrição real do Kroko para uma resposta lida pelo Supertonic, em 24/12/2026. */
+    @Test fun `palavras juntadas pelo reconhecedor continuam sendo eco`() {
+        assertVerdict(ECHO, EchoReason.SPOKEN_TEXT, spoken("Abre o jogo FF ou o Free Fire Max?", 2_600).judge("Abre um jogo FFO Free Fire Max", 10_150, 12_750))
+        assertEquals(USER, spoken("Abre o jogo FF ou o Free Fire Max?", 2_600).judge("abre o WhatsApp", 11_400, 12_750).decision)
+    }
+
     @Test fun `pedaco da resposta no momento certo e eco, mesmo com a fala ainda tocando`() {
         val known = EchoGuard().apply { started(reply, 10_000, expectedMs = 5_000) }
         assertVerdict(ECHO, EchoReason.SPOKEN_TEXT, known.judge("posso abrir a câmera ou", 10_050, 11_700))
