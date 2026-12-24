@@ -2,7 +2,7 @@
 
 | Tecnologia | Licença | Uso | Situação |
 |---|---|---|---|
-| ONNX Runtime 1.32.0 | MIT | executa todos os modelos | incluída, versão fixa, só CPU |
+| ONNX Runtime 1.28.0 | MIT | executa todos os modelos | incluída, versão fixa, só CPU |
 | Silero VAD v6 | MIT | detectar fala | modelo fora do APK |
 | Kroko português (Zipformer em tempo real) | CC-BY-SA | primeira etapa | modelo fora do APK |
 | Parakeet TDT 0.6B v3 | CC-BY-4.0 | segunda etapa | modelo fora do APK; desligada por padrão |

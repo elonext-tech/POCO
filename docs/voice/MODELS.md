@@ -1,6 +1,6 @@
 # Modelos e motores de voz
 
-Medidas feitas em computador x86 de 4 núcleos, 2 threads, com outras tarefas rodando ao mesmo tempo. **Não são desempenho de POCO.** Voz humana: FLEURS pt_br, divisão de desenvolvimento (CC-BY-4.0). O conjunto de teste não foi usado aqui.
+Medidas feitas em computador x86 de 4 núcleos, 2 threads, com outras tarefas rodando ao mesmo tempo. **Não são desempenho de POCO.** Voz humana: FLEURS pt_br, divisão de desenvolvimento (CC-BY-4.0). O conjunto de teste não foi usado aqui. Memória e tempos desta página saíram do ONNX Runtime 1.32.0, antes da troca para a 1.28.0; os textos reconhecidos foram conferidos de novo na versão nova.
 
 ## Escolhidos
 
@@ -25,7 +25,7 @@ Tamanho, SHA-256 e endereço com versão fixa de cada arquivo estão em `VoiceMo
 
 | Motor | Licença | Decisão |
 |---|---|---|
-| ONNX Runtime 1.32.0 | MIT | usado direto. **A versão Android 1.32.0 acrescenta permissão de internet e um provedor que inicia o envio de estatísticas à Microsoft**; o mesmo vale para 1.30.0 e 1.31.1. A 1.27.0 não tem nenhum dos dois; 1.28.0 e 1.29.0 não foram conferidas. O código desliga o envio (`setTelemetry(false)`), mas isso não remove a permissão nem o provedor. |
+| ONNX Runtime 1.28.0 | MIT | usado direto. As versões Android 1.30.0, 1.31.1 e 1.32.0 acrescentam permissão de internet e um provedor que inicia o envio de estatísticas à Microsoft, e por isso foram recusadas. O manifesto da 1.28.0 foi conferido e não traz nenhum dos dois; `MergedManifestTest` impede a volta. O código ainda chama `setTelemetry(false)`. |
 | sherpa-onnx | Apache-2.0 | referência de paridade nos testes. O pacote pronto para Android traz espeak-ng, GPL-3.0 |
 
 ## Vozes avaliadas

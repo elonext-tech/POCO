@@ -1,6 +1,6 @@
 # ELONEXT POCO CORE
 
-Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar 01, POCO Engine**, está em homologação; os pilares **02, Neural Engine**, **03, Instant Response**, **04, Thermal Control**, **05, Smart RAM**, e **06, Battery Intelligence**, foram antecipados pelo proprietário só para desenvolvimento.
+Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar 01, POCO Engine**, está em homologação; os pilares **02, Neural Engine**, **03, Instant Response**, **04, Thermal Control**, **05, Smart RAM**, **06, Battery Intelligence**, e **07, Voice Engine**, foram antecipados pelo proprietário só para desenvolvimento.
 
 ## Começar
 
@@ -10,7 +10,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar
 
 ## Regras
 
-- Um pilar por vez. Os pilares 02 a 06 estão ANTICIPATED: aceitam desenvolvimento, mas não gate nem aprovação antes da aprovação dos anteriores. A `main` recebeu os pilares 01 a 06 em 24/12/2026 por ordem do proprietário; isso não aprova nenhum deles, e novo merge exige outra ordem dele. Pilares novos partem da `main`. O 07 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
+- Um pilar por vez. Os pilares 02 a 07 estão ANTICIPATED: aceitam desenvolvimento, mas não gate nem aprovação antes da aprovação dos anteriores. A `main` recebeu os pilares 01 a 06 em 24/12/2026 por ordem do proprietário; isso não aprova nenhum deles, e novo merge exige outra ordem dele. Pilares novos partem da `main`. O 08 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
 - Critérios são travados por hash. Não altere id, título, obrigatoriedade nem exigência de aparelho físico.
 - Quem executa não verifica, audita nem aprova o próprio trabalho.
 - Nenhum resultado inventado. Teste pulado não é aprovado, tarefa bloqueada não é concluída, medição em host ou emulador não é desempenho de POCO.
@@ -31,6 +31,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar
 ./gradlew :thermal-core:test :thermal:testDebugUnitTest :thermal:assembleRelease   # pilar 04
 ./gradlew :memory-core:test :memory:testDebugUnitTest :memory:assembleRelease   # pilar 05
 ./gradlew :battery-core:test :battery:testDebugUnitTest :battery:assembleRelease   # pilar 06
+./gradlew :voice-core:test :voice-onnx:test :voice:testDebugUnitTest :voice:assembleRelease   # pilar 07
 python3 -m unittest discover -s tests/orchestration
 bash scripts/verify.sh
 python3 -m orchestration --help        # todos os comandos

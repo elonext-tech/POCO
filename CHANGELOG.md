@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## Pilar 07, Voice Engine: desenvolvimento antecipado (2026-12-24)
+
+- `voice-core`: turno completo de voz sem Android, detecção de fala, fim de fala que se adapta, eco, interrupção, português informal, dicionário do proprietário, comandos pelo Instant Response, confiança, calibração, voz falada e limites dos seis pilares.
+- `voice-onnx`: Silero, Kroko, Parakeet, CAM++ e Supertonic direto no ONNX Runtime, sem código GPL.
+- `voice`: microfone, efeitos de áudio do Android, vozes locais, cofre no Keystore e montagem do motor. A única permissão nova é a do microfone; não há serviço nem escuta permanente.
+- Os modelos ficam fora do repositório e do APK, com tamanho e SHA-256 conferidos.
+- Correção: as versões 1.30 a 1.32 do ONNX Runtime para Android traziam permissão de internet e telemetria. A versão ficou em 1.28.0, com teste no manifesto final.
+- Correção: uma resposta própria com palavras juntadas pelo reconhecedor passava como fala da pessoa.
+- Correção: pausa de 800 ms no meio da frase cortava 3 de 56 frases; a espera subiu para 1,5 s quando não se sabe se a frase acabou.
+- Resultados com voz humana, limites e o que não foi provado: `docs/voice/BENCHMARK.md`.
+- Roteiro de homologação física: `tools/homologation/voice_physical.py`.
+
 ## Consolidação dos pilares 01 a 06 na main (2026-12-24)
 
 - A `main` passa a conter os pilares 01 a 06 e é a base dos próximos. Nenhum pilar foi aprovado por isso; a homologação física continua pendente. Detalhes em `reports/consolidation/2026-12-24.md`.

@@ -16,6 +16,7 @@ O estado real de cada requisito está em [PILLAR_01_ACCEPTANCE.md](PILLAR_01_ACC
 | `thermal-core/`, `thermal/` | Pilar 04, Thermal Control, em desenvolvimento antecipado ([documentos](pillars/04-thermal-control/README.md)) |
 | `memory-core/`, `memory/` | Pilar 05, Smart RAM, em desenvolvimento antecipado ([documentos](pillars/05-smart-ram/README.md)) |
 | `battery-core/`, `battery/` | Pilar 06, Battery Intelligence, em desenvolvimento antecipado ([documentos](pillars/06-battery-intelligence/README.md)) |
+| `voice-core/`, `voice-onnx/`, `voice/` | Pilar 07, Voice Engine, em desenvolvimento antecipado ([documentos](pillars/07-voice-engine/README.md)) |
 | `sample/` | Aplicativo mínimo de diagnóstico para homologação física |
 | `benchmark/`, `macrobenchmark/` | AndroidX Benchmark (execução em aparelho) |
 | `orchestration/`, `registry/`, `pillars/`, `dashboard/` | Gestão dos 20 pilares |
