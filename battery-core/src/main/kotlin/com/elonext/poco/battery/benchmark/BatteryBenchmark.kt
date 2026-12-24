@@ -30,6 +30,7 @@ public class BatteryBenchmark(private val controller: BatteryController, private
     /** [host] é o hospedeiro anterior, já com política que aceite trabalho leve. */
     public fun run(host: NeuralEngineHost, samples: Int): BatteryCostReport {
         require(samples in 1..100_000) { "samples=$samples" }
+        check(controller.state.value.running) { "Inicie o controlador: parado, reler não custa nada" }
         val guarded = controller.guard(host)
         val work = WorkRequest("benchmark", WorkPriority.USER_VISIBLE, 1)
         val quick = WorkRequest("benchmark", WorkPriority.CRITICAL, 0)
@@ -40,7 +41,7 @@ public class BatteryBenchmark(private val controller: BatteryController, private
         )
     }
 
-    private fun cycle(host: NeuralEngineHost, request: WorkRequest) { (host.admit(request) as? Admission.Granted)?.close() }
+    private fun cycle(host: NeuralEngineHost, request: WorkRequest) { (host.admit(request) as? Admission.Granted ?: error("O hospedeiro recusou o trabalho de medição")).close() }
 
     private inline fun measure(samples: Int, block: () -> Unit): BatteryPercentiles {
         val sorted = LongArray(samples) { val start = clock.monotonicNs(); block(); clock.monotonicNs() - start }

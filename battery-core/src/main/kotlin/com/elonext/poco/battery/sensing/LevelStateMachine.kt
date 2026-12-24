@@ -13,8 +13,11 @@ internal class LevelStateMachine(private val holdNs: Long) {
     private var settled = false
     private var pausedNs: Long? = null
 
-    /** [raw] é o nível medido; [cautious], o nível com a margem exigida para melhorar. */
-    fun update(raw: EnergyLevel, cautious: EnergyLevel, nowNs: Long): EnergyLevel {
+    /**
+     * [raw] é o nível medido; [cautious], o nível com a margem exigida para melhorar. [doubtful] = medida aliviada pelo carregador
+     * ou sem prova suficiente: nem depois de uma parada ela melhora direto um nível baixo ou crítico.
+     */
+    fun update(raw: EnergyLevel, cautious: EnergyLevel, nowNs: Long, doubtful: Boolean = false): EnergyLevel {
         pausedNs?.let { if (nowNs - it >= holdNs) settled = false }
         pausedNs = null
         if (raw == EnergyLevel.UNKNOWN) {
@@ -24,7 +27,7 @@ internal class LevelStateMachine(private val holdNs: Long) {
         }
         val target = if (cautious.severity >= raw.severity) cautious else raw
         when {
-            !settled -> { level = raw; better = null }
+            !settled && !(doubtful && raw.severity < level.severity && level.severity > EnergyLevel.UNKNOWN.severity) -> { level = raw; better = null }
             raw.severity > level.severity || level == EnergyLevel.UNKNOWN && raw.severity == level.severity -> { level = raw; better = null }
             target.severity < level.severity -> {
                 val since = better ?: nowNs.also { better = it }

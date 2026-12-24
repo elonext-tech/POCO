@@ -111,7 +111,7 @@ public class BatteryController(
     private val hardware: EnergyHardware? = null,
 ) : AutoCloseable {
     /** O que os consumidores leem sem trava, trocado de uma vez. */
-    private class Shared(val limits: EnergyLimits, val phase: ChargePhase, val conditions: PowerConditions)
+    private class Shared(val limits: EnergyLimits, val phase: ChargePhase, val conditions: PowerConditions, val running: Boolean)
 
     private val lock = Any()
     private val scope = CoroutineScope(context + SupervisorJob(context[Job]))
@@ -125,7 +125,7 @@ public class BatteryController(
     private var active: EnergyProfile = profile ?: EnergyProfiles.of(null)
     private var classifier = LevelClassifier(active)
     @Volatile private var capabilities = BatteryCapabilities(0)
-    @Volatile private var shared = Shared(active.of(EnergyLevel.UNKNOWN), ChargePhase.UNKNOWN, PowerConditions())
+    @Volatile private var shared = Shared(active.of(EnergyLevel.UNKNOWN), ChargePhase.UNKNOWN, PowerConditions(), false)
     private var listener: AutoCloseable? = null
     private var timer: Job? = null
     private var running = false
@@ -134,6 +134,13 @@ public class BatteryController(
     private var epoch = 0
     private var sampledNs = Long.MIN_VALUE
     private var settleNs: Long? = null
+    /** Ordem em que as leituras foram pedidas: uma que demorou não desfaz a mais nova. */
+    private var asked = 0L
+    private var applied = 0L
+    /** Atividades abertas até hoje, para saber se uma medição foi dividida. */
+    private var begun = 0
+    /** Porcentagem em que a capacidade foi estimada; a de maior carga é a mais precisa. */
+    private var estimatedAt = 0
     private var conditions = PowerConditions()
     private val failures = LinkedHashSet<String>()
     private val activities = HashMap<Any, EnergyActivity>()
@@ -143,7 +150,15 @@ public class BatteryController(
     public val control: BatteryIntelligence = BatteryIntelligence { policy, _ -> freshen(); restrict(policy) }
     public val ledger: TaskEnergyLedger = TaskEnergyLedger(::point)
     public val accelerators: AcceleratorEnergyGovernor = AcceleratorEnergyGovernor(::limits, ledger)
-    public val scheduler: EnergyScheduler = EnergyScheduler({ shared.let { SchedulerView(it.limits, it.phase, it.conditions) } }, scope, config.maxQueue, ::freshen, ::begin)
+    public val scheduler: EnergyScheduler = EnergyScheduler(
+        { shared.let { SchedulerView(it.limits, it.phase, it.conditions, it.running) } }, scope, config.maxQueue,
+        object : EnergyScheduler.Hooks {
+            override fun freshen() = this@BatteryController.freshen()
+            override fun begin(activity: EnergyActivity) = this@BatteryController.begin(activity)
+            override fun protect(id: String, cancel: () -> Unit) = critical.register(id, cancel)
+            override fun waiting() { synchronized(lock) { if (timer == null) schedule(clock.monotonicNs()) } }
+        },
+    )
     public val critical: CriticalBatteryGuard = CriticalBatteryGuard { shared.limits.level }
     public val wakeups: WakeupGovernor = WakeupGovernor(::limits)
     private val optimizer = EnergyOptimizer(::limits)
@@ -199,9 +214,10 @@ public class BatteryController(
 
     override fun close() {
         synchronized(lock) { if (closed) return; closed = true }
+        // Antes de parar, para que a parada não solte a fila.
+        scheduler.close()
         stop()
         synchronized(lock) { generation++; timer?.cancel(); timer = null; hosts.clear() }
-        scheduler.close()
         scope.cancel()
         safely("encerramento", Unit) { platform.close() }
     }
@@ -218,7 +234,7 @@ public class BatteryController(
     /** Informa trabalho em andamento; decide a frequência das leituras. Feche ao terminar. */
     public fun begin(activity: EnergyActivity): AutoCloseable {
         val key = Any()
-        synchronized(lock) { activities[key] = activity }
+        synchronized(lock) { activities[key] = activity; begun++ }
         if (synchronized(lock) { running }) evaluate(sample = true)
         return AutoCloseable { if (synchronized(lock) { activities.remove(key) } != null) evaluate(sample = false) }
     }
@@ -239,7 +255,14 @@ public class BatteryController(
         if (limits().maxHeavy == 0) return@supervisorScope refused
         val interrupted = AtomicBoolean()
         val started = AtomicBoolean()
-        val work = async(start = CoroutineStart.LAZY) { started.set(true); begin(EnergyActivity.HEAVY).use { block() } }
+        val work = async(start = CoroutineStart.LAZY) {
+            begin(EnergyActivity.HEAVY).use {
+                // Abrir a atividade relê a bateria: se ela ficou crítica agora, o bloco nem começa.
+                currentCoroutineContext().ensureActive()
+                started.set(true)
+                block()
+            }
+        }
         val registration = critical.register(id) { interrupted.set(true); work.cancel() }
         if (registration == null) { work.cancel(); return@supervisorScope refused }
         try {
@@ -275,13 +298,16 @@ public class BatteryController(
 
     /** Leitura nova para medir uma tarefa, com a fase conferida. */
     private fun point(): MeterPoint {
+        val since = clock.monotonicNs()
         refresh()
-        return synchronized(lock) { MeterPoint(latest.sample, latest.phase, epoch, capabilities.virtual) }
+        return synchronized(lock) { MeterPoint(latest.sample?.takeIf { it.atNs >= since }, latest.phase, epoch, capabilities.virtual, latest.level, activities.size, begun) }
     }
 
     /** Única porta de decisão. Chamadas ao sistema e avisos a terceiros ficam fora da trava. */
     private fun evaluate(sample: Boolean) {
-        val turn = synchronized(lock) { generation }
+        val turn: Int
+        val ticket: Long
+        synchronized(lock) { turn = generation; ticket = ++asked }
         val reading = if (sample) safely("bateria", null) { platform.sample() } else null
         val power = if (sample) safely("economia e sono", null) { platform.conditions() } else null
         val found = safely("capacidades", BatteryCapabilities(0)) { platform.capabilities() }
@@ -295,7 +321,8 @@ public class BatteryController(
             if (sample && running && turn == generation) {
                 sampledNs = now
                 if (reading != null) reliability.accept(reading, now)
-                if (power != null) conditions = power
+                if (power != null && ticket >= applied) conditions = power
+                applied = maxOf(applied, ticket)
             }
             if (!running) conditions = PowerConditions()
             settleNs?.let { if (now >= it) settleNs = null }
@@ -310,11 +337,12 @@ public class BatteryController(
             val autonomy = meter.autonomy()
             val assessment = decide(trusted, phase, autonomy, now)
             val limits = active.of(assessment.level)
-            shared = Shared(limits, phase, conditions)
+            val resumed = shared.running != running
+            shared = Shared(limits, phase, conditions, running)
             // Sem mudança de conteúdo, o retrato é o mesmo e ninguém é acordado.
             val next = BatterySnapshot(assessment.level, assessment.reasons, trusted.sample, trusted.issues, phase, conditions, consumption, autonomy, active, limits, capabilities, running, before.sequence)
             after = if (next == before) before else next.copy(sequence = before.sequence + 1)
-            changed = before.limits != limits || before.phase != phase || before.conditions != conditions
+            changed = resumed || before.limits != limits || before.phase != phase || before.conditions != conditions
             latest = after
             if (before.level != after.level) diagnostics.record(before.level, after.level, after.reasons)
             schedule(now)
@@ -330,7 +358,11 @@ public class BatteryController(
 
     private fun chooseProfile(sample: BatterySample?) {
         if (fixedProfile) return
-        val capacity = hardware?.capacityMah ?: EnergyProfiles.capacityMah(sample?.percent, sample?.chargeUah) ?: return
+        val percent = sample?.percent ?: 0
+        // Uma estimativa só dá lugar a outra feita com mais carga. Refazê-la a cada ponto da descarga faria o perfil alternar.
+        if (hardware?.capacityMah == null && percent <= estimatedAt) return
+        val capacity = hardware?.capacityMah ?: EnergyProfiles.capacityMah(percent, sample?.chargeUah) ?: return
+        if (hardware?.capacityMah == null) estimatedAt = percent
         val chosen = EnergyProfiles.of((hardware ?: EnergyHardware()).copy(capacityMah = capacity))
         if (chosen != active) { active = chosen; classifier = LevelClassifier(chosen) }
     }
@@ -341,8 +373,9 @@ public class BatteryController(
         // Sinais que se desmentem não comprovam bateria boa, nem na primeira leitura.
         if (trusted.contradictory && raw.level == EnergyLevel.NORMAL) raw = raw.copy(level = EnergyLevel.UNKNOWN)
         var cautious = classifier.classify(trusted.sample, phase, conditions.powerSave, autonomy, MARGIN_PERCENT).level
-        if (trusted.contradictory) cautious = maxOf(cautious, raw.level, machine.level, compareBy { it.severity })
-        val level = machine.update(raw.level, cautious, now)
+        val blind = trusted.sample?.percent == null
+        if (trusted.contradictory || blind) cautious = maxOf(cautious, raw.level, machine.level, compareBy { it.severity })
+        val level = machine.update(raw.level, cautious, now, trusted.contradictory || blind || EnergyReason.CHARGING in raw.reasons)
         val notes = listOfNotNull(EnergyReason.CONTRADICTION.takeIf { trusted.contradictory }, EnergyReason.HELD.takeIf { level.severity > raw.level.severity })
         return LevelAssessment(level, raw.reasons + notes)
     }
@@ -365,12 +398,17 @@ public class BatteryController(
             machine.holdRemainingNs(now)?.div(NS_PER_MS),
             settleNs?.let { (it - now) / NS_PER_MS },
             // Na tomada com o nível ainda reduzido, a carga sobe sem nenhum aviso do Android.
-            RECOVERY_MS.takeIf { latest.level != EnergyLevel.NORMAL && (phase == ChargePhase.CHARGING || phase == ChargePhase.FULL) },
+            RECOVERY_MS.takeIf { latest.level != EnergyLevel.NORMAL && (phase == ChargePhase.CHARGING || phase == ChargePhase.FULL) && !onlyPowerSave() },
+            // Uso do aplicativo, restrição e carregador fraco que se recupera não têm aviso do Android.
+            QUEUE_MS.takeIf { scheduler.hasQueue },
         )
         val wait = (waits.minOrNull() ?: return).coerceAtLeast(MIN_WAIT_MS)
         val turn = generation
         timer = scope.launch { delay(wait); if (current(turn)) evaluate(sample = true) }
     }
+
+    /** A economia tem aviso próprio: com carga de sobra não há o que esperar da tomada. */
+    private fun onlyPowerSave() = conditions.powerSave == true && (latest.sample?.percent ?: 0) > active.attentionPercent + MARGIN_PERCENT
 
     private fun report(history: List<EnergyEvent>): BatteryReport = _state.value.let { s ->
         BatteryReport(
@@ -385,6 +423,7 @@ public class BatteryController(
         const val HEAVY_MS = 30_000L
         const val LIGHT_MS = 60_000L
         const val RECOVERY_MS = 60_000L
+        const val QUEUE_MS = 300_000L
         const val SETTLE_MS = 2_000L
         /** Impede que um resto de poucos milissegundos vire uma sequência de despertares. */
         const val MIN_WAIT_MS = 250L

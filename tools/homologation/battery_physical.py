@@ -4,8 +4,9 @@
 Uso: python3 tools/homologation/battery_physical.py [--serial S]
      --rehearsal aceita emulador, para ensaiar o procedimento; o resultado nunca serve de evidência física.
 
-Em aparelho físico o roteiro só lê: não simula bateria, não muda economia nem configuração. A simulação pelo `dumpsys battery`
-roda apenas em emulador e é desfeita no fim. Não grava no registro.
+Em aparelho físico o roteiro instala e remove o pacote de teste e limpa o log do sistema, para guardar só o desta medição. Não
+simula bateria, não muda economia nem configuração. A simulação pelo `dumpsys battery` roda apenas em emulador e é desfeita no fim.
+Não grava no registro.
 """
 import argparse
 import json
@@ -26,6 +27,7 @@ TESTS = ",".join(f"com.elonext.poco.battery.android.{t}" for t in ("BatteryDevic
 COUNT = 7
 APK = "battery/build/outputs/apk/androidTest/debug/battery-debug-androidTest.apk"
 SOURCES = ("tools/homologation", "core", "engine", "neural-core", "thermal-core", "battery-core", "battery", "catalog", "gradle", "build.gradle.kts", "settings.gradle.kts", "gradle.properties")
+STATUS = {2: "CHARGING", 3: "DISCHARGING", 4: "NOT_CHARGING", 5: "FULL"}
 CRITERIA = ("BI-02.4", "BI-06.4", "BI-07.4", "BI-08.4", "BI-09.4", "BI-13.4", "BI-15.4", "BI-24.4")
 
 
@@ -36,12 +38,29 @@ def joined(log, kind):
 
 
 def system_level(dump):
-    """Carga e fonte segundo `dumpsys battery`, leitura independente do aplicativo."""
-    level, scale = (re.search(rf"^\s*{k}: (\d+)", dump, re.M) for k in ("level", "scale"))
-    if not level or not scale or not int(scale.group(1)):
+    """Leitura do `dumpsys battery`, independente do aplicativo. None = saída que o roteiro não reconhece."""
+    def number(key):
+        found = re.search(rf"^\s*{key}: (\d+)", dump, re.M)
+        return int(found.group(1)) if found else None
+
+    level, scale = number("level"), number("scale")
+    if level is None or not scale:
         return None
     powered = [m.group(1) for m in re.finditer(r"^\s*(AC|USB|Wireless|Dock) powered: true", dump, re.M)]
-    return {"percent": int(level.group(1)) * 100 // int(scale.group(1)), "plugged": bool(powered)}
+    return {"percent": level * 100 // scale, "plugged": bool(powered), "status": STATUS.get(number("status")),
+            "millivolts": number("voltage") or None, "chargeUah": number("Charge counter") or None}
+
+
+def agrees(sample, system):
+    """A leitura do aplicativo é a mesma do sistema, campo a campo. Tensão e contador oscilam entre uma leitura e outra."""
+    if not sample or not system or sample.get("percent") is None or abs(sample["percent"] - system["percent"]) > 1:
+        return False
+    if (sample.get("plug") != "NONE") != system["plugged"] or sample.get("status") != system["status"]:
+        return False
+    for field, margin in (("millivolts", 200), ("chargeUah", 100_000)):
+        if system[field] is not None and (sample.get(field) is None or abs(sample[field] - system[field]) > margin):
+            return False
+    return True
 
 
 def conclusions(run):
@@ -49,9 +68,9 @@ def conclusions(run):
     if run["rehearsal"]:
         return {k: "NAO_MEDIDO: ensaio em emulador" for k in CRITERIA}
     result = {k: "NAO_MEDIDO: exige o procedimento manual de docs/battery/TESTS.md" for k in CRITERIA}
-    sample, system = run["diagnostics"]["sample"] or {}, run["system"]
-    same = system and sample.get("percent") is not None and abs(sample["percent"] - system["percent"]) <= 1 and (sample.get("plug") != "NONE") == system["plugged"]
-    result["BI-02.4"] = "PASS" if same and run["exit"] == 0 else "FAIL"
+    if not run.get("device"):
+        return {k: "NAO_MEDIDO: aparelho fora do catálogo POCO" for k in CRITERIA}
+    result["BI-02.4"] = "PASS" if run["exit"] == 0 and agrees(run["diagnostics"]["sample"], run["system"]) else "FAIL"
     return result
 
 
@@ -72,18 +91,26 @@ def main():
     codename = re.sub(r"[^a-z0-9_-]", "", adb.prop("ro.product.device").lower()) or "aparelho"
     out = REPORTS / (f"ensaio-{codename}" if emulator else codename)
     out.mkdir(parents=True, exist_ok=True)
+    # Um resultado antigo não pode sobrar de uma rodada que falhe.
+    (out / "summary.json").unlink(missing_ok=True)
     if not a.apk and not step("compilar o pacote de teste", ["./gradlew", ":battery:assembleDebugAndroidTest", "--console=plain"], out / "build.log"):
         return 1
     apk = out / "test.apk"
     shutil.copyfile(a.apk or ROOT / APK, apk)
     package_sha = digest(apk)
-    subprocess.run([*adb.base, "install", "-r", "-t", str(apk)], check=True, capture_output=True)
-    apk.unlink()
-    adb.shell("logcat -c", check=False)
-    system = system_level(adb.shell("dumpsys battery", check=False))
-    output = adb.shell(f"am instrument -w -e class {TESTS} {RUNNER}", check=False)
-    log = adb.shell("logcat -d -s PocoBattery:I", check=False)
-    subprocess.run([*adb.base, "uninstall", PACKAGE], capture_output=True)
+    try:
+        # Sem check=True: o erro do Python mostraria o comando, que traz o número de série.
+        if subprocess.run([*adb.base, "install", "-r", "-t", str(apk)], capture_output=True).returncode != 0:
+            raise SystemExit("O aparelho recusou a instalação do pacote de teste. No HyperOS, ligue \"Instalar via USB\".")
+        adb.shell("logcat -c", check=False)
+        system = system_level(adb.shell("dumpsys battery", check=False))
+        output = adb.shell(f"am instrument -w -e class {TESTS} {RUNNER}", check=False)
+        log = adb.shell("logcat -d -s PocoBattery:I", check=False)
+    except subprocess.TimeoutExpired:
+        raise SystemExit("O aparelho demorou demais para responder. Nada foi concluído.") from None
+    finally:
+        apk.unlink(missing_ok=True)
+        subprocess.run([*adb.base, "uninstall", PACKAGE], capture_output=True)
     passed = re.search(rf"^OK \({COUNT} tests\)", output, re.M) is not None
     if not emulator and (git("rev-parse", "HEAD") != commit or git("status", "--porcelain", "--", *SOURCES)):
         raise SystemExit("Medição descartada: o código mudou durante a medição")

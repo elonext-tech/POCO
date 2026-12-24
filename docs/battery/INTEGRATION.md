@@ -33,10 +33,11 @@ JobInfo.Builder(1, component).energy(ChargingWindow.constraints(EnergyNeed.CHARG
 battery.close()
 ```
 
-- `heavy()` não reserva vaga: peça ao `host`. Quem usa só o `host` para trabalho longo deve abrir `battery.begin(EnergyActivity.HEAVY)` e fechar no fim; sem isso não há leitura periódica nem cancelamento no nível crítico.
+- `heavy()` não reserva vaga: peça ao `host`. Quem usa só o `host` para trabalho longo precisa de duas chamadas: `battery.begin(EnergyActivity.HEAVY)` mantém a leitura periódica, e `battery.critical.register(id) { cancelar }` recebe o pedido de parada no nível crítico. `heavy()` e o agendador já fazem as duas.
+- Com o pilar parado, a fila do agendador espera.
 - `tune()` devolve as reduções feitas. Se `mustInform` for verdadeiro, avise a pessoa: a resposta pode mudar.
 - A fila do agendador vive só na memória do processo. Trabalho que precisa sobreviver ao encerramento é do `JobScheduler`.
-- `begin(id, motor)` do `ledger` mede a tarefa inteira. O id é um código curto em minúsculas, nunca texto da pessoa.
+- `ledger.begin(id, motor)` mede a tarefa inteira. Se a medição ficar dentro de `heavy()` ou de um trabalho da fila, passe `insideActivity = true`; qualquer outra atividade de IA no período invalida a medida. O id é um código curto em minúsculas, nunca texto da pessoa.
 - Depois de `close()`, `start()` e `guard()` lançam `IllegalStateException`.
 
 ## Próximos pilares

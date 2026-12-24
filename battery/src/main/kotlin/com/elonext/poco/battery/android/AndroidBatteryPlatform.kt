@@ -48,6 +48,7 @@ public class AndroidBatteryPlatform internal constructor(context: Context, priva
     private val lock = Any()
     private val open = mutableSetOf<Registration>()
     private var closed = false
+    private var answered = PowerConditions()
     private val support: MutableMap<Mechanism, Support> = Mechanism.entries.associateWithTo(mutableMapOf()) {
         if (Build.VERSION.SDK_INT < it.since || missing(it)) Support.UNSUPPORTED else Support.UNPROVEN
     }
@@ -102,7 +103,7 @@ public class AndroidBatteryPlatform internal constructor(context: Context, priva
 
     override fun conditions(): PowerConditions {
         val manager = power
-        return PowerConditions(
+        val now = PowerConditions(
             powerSave = manager?.let { ask(Mechanism.SAVER) { calls.powerSave(it) } }?.also { mark(Mechanism.SAVER, Support.SUPPORTED) },
             deviceIdle = manager?.let { ask(Mechanism.IDLE) { calls.deviceIdle(it) } }?.also { mark(Mechanism.IDLE, Support.SUPPORTED) },
             lightIdle = if (Build.VERSION.SDK_INT >= 33 && manager != null) ask(Mechanism.IDLE) { calls.lightIdle(manager) } else null,
@@ -110,6 +111,14 @@ public class AndroidBatteryPlatform internal constructor(context: Context, priva
             backgroundRestricted = activity?.let { if (Build.VERSION.SDK_INT >= 28) ask(Mechanism.STANDBY) { calls.backgroundRestricted(it) } else null },
             ignoringOptimizations = manager?.let { ask(Mechanism.IDLE) { calls.ignoringOptimizations(it, app.packageName) } },
         )
+        // Uma consulta que falha não prova que a restrição acabou: vale a última resposta de cada campo.
+        return synchronized(lock) {
+            val before = answered
+            PowerConditions(
+                now.powerSave ?: before.powerSave, now.deviceIdle ?: before.deviceIdle, now.lightIdle ?: before.lightIdle, now.bucket ?: before.bucket,
+                now.backgroundRestricted ?: before.backgroundRestricted, now.ignoringOptimizations ?: before.ignoringOptimizations,
+            ).also { answered = it }
+        }
     }
 
     /** Só avisos raros: ligar e desligar o carregador, bateria fraca, economia e sono. A mudança de cada ponto de carga não acorda nada. */

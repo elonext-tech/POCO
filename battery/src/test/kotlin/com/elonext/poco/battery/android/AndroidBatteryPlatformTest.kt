@@ -127,6 +127,15 @@ class AndroidBatteryPlatformTest {
     }
 
     @Test
+    fun `consulta que falha mantem a ultima resposta em vez de liberar`() {
+        val known = platform.conditions()
+        assertEquals(true, known.powerSave)
+        calls.error = SecurityException()
+        assertEquals(known, platform.conditions())
+        assertEquals(Support.FAILED, platform.capabilities().powerSave)
+    }
+
+    @Test
     fun `falha do servico vira limitacao sem o texto da excecao`() {
         calls.error = SecurityException("dado do fabricante")
         assertEquals(BatterySample(7), platform.sample())
@@ -191,6 +200,8 @@ class AndroidBatteryPlatformTest {
         val job = JobInfo.Builder(1, component).energy(EnergyConstraints(true, true, true, true)).build()
         assertTrue(job.isRequireCharging && job.isRequireBatteryNotLow && job.isRequireDeviceIdle)
         val light = JobInfo.Builder(2, component).energy(EnergyConstraints(false, true, false, false)).build()
+        assertEquals(JobInfo.NETWORK_TYPE_UNMETERED, @Suppress("DEPRECATION") job.networkType)
+        assertEquals(JobInfo.NETWORK_TYPE_NONE, @Suppress("DEPRECATION") light.networkType)
         assertTrue(!light.isRequireCharging && light.isRequireBatteryNotLow && !light.isRequireDeviceIdle)
     }
 

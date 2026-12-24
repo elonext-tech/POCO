@@ -43,9 +43,9 @@ flowchart TB
 - **Piora na hora, melhora aos poucos.** Um nível pior vale na mesma leitura. Melhorar exige 2 pontos de folga e 30 s seguidos por degrau.
 - **Falta de leitura não é bateria cheia.** Sem leitura confiável, ou com sinais que se desmentem, o nível é desconhecido e tem o cuidado do nível de atenção.
 - **Estar na tomada não é carregar.** Se a carga cai com o cabo ligado, o aparelho é tratado como fora da tomada.
-- **Nada em repouso.** Em nível estável e sem trabalho não há espera agendada; os avisos do Android bastam. Com trabalho, há uma leitura a cada 30 ou 60 s. Na tomada com nível reduzido, uma por minuto até o nível normalizar.
+- **Nada em repouso.** Em nível estável e sem trabalho não há espera agendada; os avisos do Android bastam. Com trabalho, há uma leitura a cada 30 ou 60 s. Na tomada com nível reduzido, uma por minuto até o nível normalizar. Com fila esperando, uma a cada 5 min, porque nem toda condição tem aviso do Android.
 - **Consumo só do medidor da bateria.** A conta é a queda do contador de carga vezes a tensão média, ou a queda do contador de energia. O valor é do aparelho inteiro, tela incluída, e nunca é dividido por componente.
-- **Nenhum motor é dito mais econômico sem prova.** A ordem dos motores só muda com três medições de cada lado, no próprio aparelho, e diferença clara.
+- **Nenhum motor é dito mais econômico sem prova.** A ordem dos motores só muda com três medições de cada lado, no próprio aparelho e no mesmo nível, e diferença maior que o erro do contador.
 - **Comando rápido passa direto.** Pedido crítico e leve não espera leitura nem é recusado por causa da bateria.
 - **Uma só contagem de vagas.** O `BatteryHost` usa a admissão do POCO Engine e confere se o que a bateria retirou continua livre.
 - **Nenhuma mudança no código dos pilares 01 a 05.**
