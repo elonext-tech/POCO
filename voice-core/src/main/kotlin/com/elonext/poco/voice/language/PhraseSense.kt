@@ -10,7 +10,7 @@ public class PhraseSense(private val names: AppNames = AliasDictionary.bundled()
         val words = Words.split(text).map { it.plain }.filter { it.isNotEmpty() }
         val last = words.lastOrNull() ?: return PhraseCompleteness.UNKNOWN
         val phrase = words.joinToString(" ")
-        if (HOURS.containsMatchIn(phrase)) return PhraseCompleteness.COMPLETE
+        if (HOURS.containsMatchIn(phrase) && last !in OPEN_ENDED) return PhraseCompleteness.COMPLETE
         if (last in OPEN_ENDED || last in VERBS) return PhraseCompleteness.INCOMPLETE
         val verb = words.indexOfLast { it in VERBS }
         if (verb < 0) return PhraseCompleteness.UNKNOWN

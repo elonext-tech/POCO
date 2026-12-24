@@ -307,7 +307,8 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
                 val heardAt = clock.monotonicNs() - backlog.size * VoiceAudio.FRAME_MS * 1_000_000L
                 if (result.opened && work.speechAt == null) {
                     work.speechAt = heardAt
-                    fromMs = heardAt / 1_000_000 - VoiceAudio.millis(frame.position - result.frames.first().position)
+                    // Sem o áudio guardado antes da voz: é o momento da fala que se compara com a resposta.
+                    fromMs = heardAt / 1_000_000 - (profile.gate.startFrames - 1) * VoiceAudio.FRAME_MS
                 }
                 if (result.voiced) lastVoice = heardAt
                 for (heard in result.frames) {
