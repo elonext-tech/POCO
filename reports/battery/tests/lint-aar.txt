@@ -1,0 +1,293 @@
+Saída de ./gradlew :battery:testDebugUnitTest :battery:lintRelease :battery:assembleRelease --offline, commit 517831762848501a24f0c43ba049677e77eab85f
+Starting a Gradle Daemon, 1 busy and 3 stopped Daemons could not be reused, use --status for details
+Calculating task graph as no cached configuration is available for tasks: :battery:testDebugUnitTest :battery:lintRelease :battery:assembleRelease
+> Task :battery-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :neural-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :thermal-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :thermal-core:processResources NO-SOURCE
+> Task :core:processResources NO-SOURCE
+> Task :neural-core:processResources NO-SOURCE
+> Task :battery-core:processResources NO-SOURCE
+> Task :battery:preBuild UP-TO-DATE
+> Task :battery:generateDebugUnitTestAssets UP-TO-DATE
+> Task :battery:generateDebugAssets UP-TO-DATE
+> Task :engine:generateDebugAssets UP-TO-DATE
+> Task :battery:preDebugBuild UP-TO-DATE
+> Task :battery:preDebugUnitTestBuild UP-TO-DATE
+> Task :battery:generateDebugResources UP-TO-DATE
+> Task :battery:processDebugNavigationResources UP-TO-DATE
+> Task :engine:packCatalog UP-TO-DATE
+> Task :engine:preBuild UP-TO-DATE
+> Task :engine:preDebugBuild UP-TO-DATE
+> Task :battery:javaPreCompileDebug UP-TO-DATE
+> Task :engine:generateDebugResources UP-TO-DATE
+> Task :battery:packageDebugResources UP-TO-DATE
+> Task :engine:packageDebugResources UP-TO-DATE
+> Task :engine:processDebugNavigationResources UP-TO-DATE
+> Task :engine:javaPreCompileDebug UP-TO-DATE
+> Task :battery:writeDebugAarMetadata UP-TO-DATE
+> Task :engine:parseDebugLocalResources UP-TO-DATE
+> Task :battery:parseDebugLocalResources UP-TO-DATE
+> Task :engine:writeDebugAarMetadata UP-TO-DATE
+> Task :engine:generateDebugRFile UP-TO-DATE
+> Task :battery:generateDebugRFile UP-TO-DATE
+> Task :battery:mapDebugUnitTestSourceSetPaths UP-TO-DATE
+> Task :battery:mapDebugSourceSetPaths UP-TO-DATE
+> Task :battery:compileDebugLibraryResources UP-TO-DATE
+> Task :battery:generateDebugUnitTestResources UP-TO-DATE
+> Task :battery:extractDeepLinksDebug UP-TO-DATE
+> Task :battery:checkDebugUnitTestAarMetadata UP-TO-DATE
+> Task :core:compileKotlin UP-TO-DATE
+> Task :engine:extractDeepLinksDebug UP-TO-DATE
+> Task :battery:processDebugManifest UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :engine:mapDebugSourceSetPaths UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :engine:compileDebugLibraryResources UP-TO-DATE
+> Task :engine:processDebugManifest UP-TO-DATE
+> Task :battery:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :battery:mergeDebugUnitTestResources UP-TO-DATE
+> Task :battery:mergeDebugAssets UP-TO-DATE
+> Task :engine:mergeDebugAssets UP-TO-DATE
+> Task :battery:mergeDebugUnitTestManifest UP-TO-DATE
+> Task :battery:processDebugUnitTestManifest UP-TO-DATE
+> Task :battery:mergeDebugUnitTestAssets UP-TO-DATE
+> Task :battery:preReleaseBuild UP-TO-DATE
+> Task :battery:generateReleaseResources UP-TO-DATE
+> Task :battery:packageReleaseResources UP-TO-DATE
+> Task :battery:processReleaseNavigationResources UP-TO-DATE
+> Task :neural-core:compileKotlin UP-TO-DATE
+> Task :battery:parseReleaseLocalResources UP-TO-DATE
+> Task :neural-core:compileJava NO-SOURCE
+> Task :neural-core:classes UP-TO-DATE
+> Task :battery:generateReleaseRFile UP-TO-DATE
+> Task :engine:preReleaseBuild UP-TO-DATE
+> Task :engine:generateReleaseResources UP-TO-DATE
+> Task :neural-core:jar UP-TO-DATE
+> Task :engine:compileDebugKotlin UP-TO-DATE
+> Task :engine:packageReleaseResources UP-TO-DATE
+> Task :engine:compileDebugJavaWithJavac NO-SOURCE
+> Task :battery:processDebugUnitTestResources UP-TO-DATE
+> Task :engine:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :engine:compressDebugJavaRes UP-TO-DATE
+> Task :engine:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :engine:processReleaseNavigationResources UP-TO-DATE
+> Task :thermal-core:compileKotlin UP-TO-DATE
+> Task :battery:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :thermal-core:compileJava NO-SOURCE
+> Task :engine:parseReleaseLocalResources UP-TO-DATE
+> Task :thermal-core:classes UP-TO-DATE
+> Task :battery:javaPreCompileRelease UP-TO-DATE
+> Task :engine:javaPreCompileRelease UP-TO-DATE
+> Task :battery:extractProguardFiles UP-TO-DATE
+> Task :engine:extractProguardFiles UP-TO-DATE
+> Task :engine:generateReleaseRFile UP-TO-DATE
+> Task :thermal-core:jar UP-TO-DATE
+> Task :battery:processReleaseManifest UP-TO-DATE
+> Task :engine:processReleaseManifest UP-TO-DATE
+> Task :engine:prepareLintJarForPublish UP-TO-DATE
+> Task :engine:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :engine:checkReleaseAarMetadata UP-TO-DATE
+> Task :engine:generateReleaseAssets UP-TO-DATE
+> Task :engine:mergeReleaseAssets UP-TO-DATE
+> Task :engine:prepareReleaseArtProfile UP-TO-DATE
+> Task :engine:writeReleaseAarMetadata UP-TO-DATE
+> Task :engine:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :battery:checkReleaseAarMetadata UP-TO-DATE
+> Task :battery:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :battery:mergeReleaseNativeLibs NO-SOURCE
+> Task :battery:stripReleaseDebugSymbols NO-SOURCE
+> Task :engine:compileReleaseKotlin UP-TO-DATE
+> Task :battery:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :engine:compileReleaseJavaWithJavac NO-SOURCE
+> Task :engine:compressReleaseJavaRes UP-TO-DATE
+> Task :engine:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :engine:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :engine:createFullJarRelease UP-TO-DATE
+> Task :engine:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :engine:extractReleaseAnnotations UP-TO-DATE
+> Task :engine:mergeReleaseJavaResource UP-TO-DATE
+> Task :engine:syncReleaseLibJars UP-TO-DATE
+> Task :engine:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :battery-core:compileKotlin UP-TO-DATE
+> Task :battery-core:compileJava NO-SOURCE
+> Task :battery-core:classes UP-TO-DATE
+> Task :engine:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :engine:generateReleaseLintModel UP-TO-DATE
+> Task :battery-core:jar UP-TO-DATE
+> Task :engine:lintAnalyzeRelease UP-TO-DATE
+> Task :battery:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :battery:generateReleaseAssets UP-TO-DATE
+> Task :battery:mergeReleaseAssets UP-TO-DATE
+> Task :battery:prepareLintJarForPublish UP-TO-DATE
+> Task :battery:prepareReleaseArtProfile UP-TO-DATE
+> Task :battery:writeReleaseAarMetadata UP-TO-DATE
+> Task :battery:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :battery:mergeReleaseResources UP-TO-DATE
+> Task :engine:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :engine:compileReleaseLibraryResources UP-TO-DATE
+> Task :battery:verifyReleaseResources UP-TO-DATE
+> Task :battery:extractReleaseAnnotations
+> Task :battery:compileReleaseKotlin
+> Task :battery:compileDebugKotlin
+> Task :battery:compileReleaseJavaWithJavac NO-SOURCE
+> Task :battery:compileDebugJavaWithJavac NO-SOURCE
+> Task :battery:compressReleaseJavaRes UP-TO-DATE
+> Task :battery:compressDebugJavaRes UP-TO-DATE
+> Task :battery:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :battery:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :battery:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :battery:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :battery:mergeReleaseJavaResource UP-TO-DATE
+> Task :battery:syncReleaseLibJars UP-TO-DATE
+> Task :battery:bundleReleaseAar UP-TO-DATE
+> Task :battery:assembleRelease UP-TO-DATE
+
+> Task :battery:generateReleaseLintReportModel
+Warning: Lint will treat :battery-core as an external dependency and not analyze it.
+ * Recommended Action: Apply the 'com.android.lint' plugin to java library project :battery-core. to enable lint to analyze those sources.
+
+Warning: Lint will treat :thermal-core as an external dependency and not analyze it.
+ * Recommended Action: Apply the 'com.android.lint' plugin to java library project :thermal-core. to enable lint to analyze those sources.
+
+Warning: Lint will treat :neural-core as an external dependency and not analyze it.
+ * Recommended Action: Apply the 'com.android.lint' plugin to java library project :neural-core. to enable lint to analyze those sources.
+
+Warning: Lint will treat :core as an external dependency and not analyze it.
+ * Recommended Action: Apply the 'com.android.lint' plugin to java library project :core. to enable lint to analyze those sources.
+
+
+> Task :battery:compileDebugUnitTestKotlin
+> Task :battery:compressDebugUnitTestJavaRes UP-TO-DATE
+> Task :battery:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :battery:extractDebugUnitTestJavaRes UP-TO-DATE
+> Task :battery:generateDebugUnitTestConfig UP-TO-DATE
+
+> Task :battery:testDebugUnitTest
+
+> Task :battery:lintAnalyzeRelease
+
+> Task :battery:lintReportRelease
+Wrote HTML report to file:///tmp/claude-0/s/699141695365/scratchpad/mine/battery/build/reports/lint-results-release.html
+Wrote SARIF report to file:///tmp/claude-0/s/699141695365/scratchpad/mine/battery/build/reports/lint-results-release.sarif
+
+> Task :battery:lintRelease
+
+BUILD SUCCESSFUL in 36s
+117 actionable tasks: 9 executed, 108 up-to-date
+Configuration cache entry stored.
+exit 0
+
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt:290: Warning: Field requires API level 28 (current min is 27): android.content.pm.PackageManager#FEATURE_STRONGBOX_KEYSTORE [InlinedApi]
+            Feature(PackageManager.FEATURE_STRONGBOX_KEYSTORE, "keystore.strongbox", "StrongBox", CapabilityCategory.SYSTEM),
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt:77: Warning: Field requires API level 30 (current min is 27): android.app.ApplicationExitInfo#REASON_LOW_MEMORY [InlinedApi]
+        ApplicationExitInfo.REASON_USER_REQUESTED, ApplicationExitInfo.REASON_USER_STOPPED, ApplicationExitInfo.REASON_LOW_MEMORY,
+                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt:77: Warning: Field requires API level 30 (current min is 27): android.app.ApplicationExitInfo#REASON_USER_REQUESTED [InlinedApi]
+        ApplicationExitInfo.REASON_USER_REQUESTED, ApplicationExitInfo.REASON_USER_STOPPED, ApplicationExitInfo.REASON_LOW_MEMORY,
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt:77: Warning: Field requires API level 30 (current min is 27): android.app.ApplicationExitInfo#REASON_USER_STOPPED [InlinedApi]
+        ApplicationExitInfo.REASON_USER_REQUESTED, ApplicationExitInfo.REASON_USER_STOPPED, ApplicationExitInfo.REASON_LOW_MEMORY,
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt:78: Warning: Field requires API level 30 (current min is 27): android.app.ApplicationExitInfo#REASON_DEPENDENCY_DIED [InlinedApi]
+        ApplicationExitInfo.REASON_PERMISSION_CHANGE, ApplicationExitInfo.REASON_DEPENDENCY_DIED,
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/PocoEngineFactory.kt:78: Warning: Field requires API level 30 (current min is 27): android.app.ApplicationExitInfo#REASON_PERMISSION_CHANGE [InlinedApi]
+        ApplicationExitInfo.REASON_PERMISSION_CHANGE, ApplicationExitInfo.REASON_DEPENDENCY_DIED,
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "InlinedApi":
+   This check scans through all the Android API field references in the
+   application and flags certain constants, such as static final integers and
+   Strings, which were introduced in later versions. These will actually be
+   copied into the class files rather than being referenced, which means that
+   the value is available even when running on older devices. In some cases
+   that's fine, and in other cases it can result in a runtime crash or
+   incorrect behavior. It depends on the context, so consider the code
+   carefully and decide whether it's safe and can be suppressed or whether the
+   code needs to be guarded.
+
+   If you really want to use this API and don't need to support older devices
+   just set the minSdkVersion in your build.gradle or AndroidManifest.xml
+   files.
+
+   If your code is deliberately accessing newer APIs, and you have ensured
+   (e.g. with conditional execution) that this code will only ever be called
+   on a supported platform, then you can annotate your class or method with
+   the @TargetApi annotation specifying the local minimum SDK to apply, such
+   as @TargetApi(11), such that this check considers 11 rather than your
+   manifest file's minimum SDK as the required API level.
+
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:19: Warning: Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of chargeRemainingMs [UseRequiresApi]
+    @TargetApi(28) fun chargeRemainingMs(manager: BatteryManager): Long
+    ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:24: Warning: Use @RequiresApi(33) instead of @TargetApi to propagate the requirement to callers of lightIdle [UseRequiresApi]
+    @TargetApi(33) fun lightIdle(power: PowerManager): Boolean
+    ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:26: Warning: Use @RequiresApi(31) instead of @TargetApi to propagate the requirement to callers of dischargeRemainingMs [UseRequiresApi]
+    @TargetApi(31) fun dischargeRemainingMs(power: PowerManager): Long?
+    ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:28: Warning: Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of bucket [UseRequiresApi]
+    @TargetApi(28) fun bucket(usage: UsageStatsManager): Int
+    ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:29: Warning: Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of backgroundRestricted [UseRequiresApi]
+    @TargetApi(28) fun backgroundRestricted(manager: ActivityManager): Boolean
+    ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:34: Warning: Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of chargeRemainingMs [UseRequiresApi]
+        @TargetApi(28) override fun chargeRemainingMs(manager: BatteryManager) = manager.computeChargeTimeRemaining()
+        ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:43: Warning: Use @RequiresApi(33) instead of @TargetApi to propagate the requirement to callers of lightIdle [UseRequiresApi]
+        @TargetApi(33) override fun lightIdle(power: PowerManager) = power.isDeviceLightIdleMode
+        ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:45: Warning: Use @RequiresApi(31) instead of @TargetApi to propagate the requirement to callers of dischargeRemainingMs [UseRequiresApi]
+        @TargetApi(31) override fun dischargeRemainingMs(power: PowerManager) = power.batteryDischargePrediction?.toMillis()
+        ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:46: Warning: Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of bucket [UseRequiresApi]
+        @TargetApi(28) override fun bucket(usage: UsageStatsManager) = usage.appStandbyBucket
+        ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt:47: Warning: Use @RequiresApi(28) instead of @TargetApi to propagate the requirement to callers of backgroundRestricted [UseRequiresApi]
+        @TargetApi(28) override fun backgroundRestricted(manager: ActivityManager) = manager.isBackgroundRestricted
+        ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt:184: Warning: Use @RequiresApi(29) instead of @TargetApi to propagate the requirement to callers of add [UseRequiresApi]
+    @TargetApi(29) fun add(power: PowerManager, executor: Executor, listener: PowerManager.OnThermalStatusChangedListener)
+    ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt:185: Warning: Use @RequiresApi(29) instead of @TargetApi to propagate the requirement to callers of remove [UseRequiresApi]
+    @TargetApi(29) fun remove(power: PowerManager, listener: PowerManager.OnThermalStatusChangedListener)
+    ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt:188: Warning: Use @RequiresApi(29) instead of @TargetApi to propagate the requirement to callers of add [UseRequiresApi]
+        @TargetApi(29) override fun add(power: PowerManager, executor: Executor, listener: PowerManager.OnThermalStatusChangedListener) =
+        ~~~~~~~~~~~~~~
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/platform/SystemMonitor.kt:190: Warning: Use @RequiresApi(29) instead of @TargetApi to propagate the requirement to callers of remove [UseRequiresApi]
+        @TargetApi(29) override fun remove(power: PowerManager, listener: PowerManager.OnThermalStatusChangedListener) =
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseRequiresApi":
+   The @TargetApi annotation only suppresses API warnings locally.
+   @RequiresApi on the other hand will propagate the requirement out to any
+   callers of this API, making sure that they either perform API level checks
+   (using for example SDK_INT), or defining @RequiresApi annotations
+   themselves.
+
+   (The @TargetApi annotation predates @RequiresApi, and was introduced as an
+   early way to suppress lint API warnings for a particular API level.
+   Accidentally using @TargetApi can lead to crashes since there is no check
+   that other calls to this method actually check that the call is safe.)
+
+/tmp/claude-0/s/699141695365/scratchpad/mine/engine/build.gradle.kts:18: Warning: Missing x86_64 ABI support for ChromeOS [ChromeOsAbiSupport]
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ChromeOsAbiSupport":
+   To properly support ChromeOS, your Android application should have an x86
+   and/or x86_64 binary as part of the build configuration. To fix the issue,
+   ensure your files are properly optimized for ARM; the binary translator
+   will then ensure compatibility with x86. Alternatively, add an abiSplit for
+   x86 within your build.gradle file and create the required x86
+   dependencies.
+
+   https://developer.android.com/ndk/guides/abis
+
+0 errors, 21 warnings

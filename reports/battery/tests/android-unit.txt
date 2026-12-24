@@ -1,0 +1,61 @@
+commit 5178317 aprovados 60 falhas 0 pulados 0 executado 2026-12-24T03:27:18.367Z
+PASS AndroidBatteryPlatformTest :: aparelho que recusa o ouvinte segue com limitacao
+PASS AndroidBatteryPlatformTest :: aparelho que recusa o ouvinte segue com limitacao[27]
+PASS AndroidBatteryPlatformTest :: aparelho que recusa o ouvinte segue com limitacao[28]
+PASS AndroidBatteryPlatformTest :: aparelho que recusa o ouvinte segue com limitacao[30]
+PASS AndroidBatteryPlatformTest :: aparelho que recusa o ouvinte segue com limitacao[31]
+PASS AndroidBatteryPlatformTest :: aparelho que recusa o ouvinte segue com limitacao[33]
+PASS AndroidBatteryPlatformTest :: campo ausente fica vazio e nunca zero
+PASS AndroidBatteryPlatformTest :: campo ausente fica vazio e nunca zero[27]
+PASS AndroidBatteryPlatformTest :: campo ausente fica vazio e nunca zero[28]
+PASS AndroidBatteryPlatformTest :: campo ausente fica vazio e nunca zero[30]
+PASS AndroidBatteryPlatformTest :: campo ausente fica vazio e nunca zero[31]
+PASS AndroidBatteryPlatformTest :: campo ausente fica vazio e nunca zero[33]
+PASS AndroidBatteryPlatformTest :: condicoes chegam ao agendador do Android
+PASS AndroidBatteryPlatformTest :: condicoes chegam ao agendador do Android[27]
+PASS AndroidBatteryPlatformTest :: condicoes chegam ao agendador do Android[28]
+PASS AndroidBatteryPlatformTest :: condicoes chegam ao agendador do Android[30]
+PASS AndroidBatteryPlatformTest :: condicoes chegam ao agendador do Android[31]
+PASS AndroidBatteryPlatformTest :: condicoes chegam ao agendador do Android[33]
+PASS AndroidBatteryPlatformTest :: consulta que falha mantem a ultima resposta em vez de liberar
+PASS AndroidBatteryPlatformTest :: consulta que falha mantem a ultima resposta em vez de liberar[27]
+PASS AndroidBatteryPlatformTest :: consulta que falha mantem a ultima resposta em vez de liberar[28]
+PASS AndroidBatteryPlatformTest :: consulta que falha mantem a ultima resposta em vez de liberar[30]
+PASS AndroidBatteryPlatformTest :: consulta que falha mantem a ultima resposta em vez de liberar[31]
+PASS AndroidBatteryPlatformTest :: consulta que falha mantem a ultima resposta em vez de liberar[33]
+PASS AndroidBatteryPlatformTest :: economia sono e classe de uso sao so lidos
+PASS AndroidBatteryPlatformTest :: economia sono e classe de uso sao so lidos[27]
+PASS AndroidBatteryPlatformTest :: economia sono e classe de uso sao so lidos[28]
+PASS AndroidBatteryPlatformTest :: economia sono e classe de uso sao so lidos[30]
+PASS AndroidBatteryPlatformTest :: economia sono e classe de uso sao so lidos[31]
+PASS AndroidBatteryPlatformTest :: economia sono e classe de uso sao so lidos[33]
+PASS AndroidBatteryPlatformTest :: estados e fontes desconhecidos nao sao adivinhados
+PASS AndroidBatteryPlatformTest :: estados e fontes desconhecidos nao sao adivinhados[27]
+PASS AndroidBatteryPlatformTest :: estados e fontes desconhecidos nao sao adivinhados[28]
+PASS AndroidBatteryPlatformTest :: estados e fontes desconhecidos nao sao adivinhados[30]
+PASS AndroidBatteryPlatformTest :: estados e fontes desconhecidos nao sao adivinhados[31]
+PASS AndroidBatteryPlatformTest :: estados e fontes desconhecidos nao sao adivinhados[33]
+PASS AndroidBatteryPlatformTest :: fabrica monta o controlador sobre o Android e nada e lido antes de iniciar
+PASS AndroidBatteryPlatformTest :: fabrica monta o controlador sobre o Android e nada e lido antes de iniciar[27]
+PASS AndroidBatteryPlatformTest :: fabrica monta o controlador sobre o Android e nada e lido antes de iniciar[28]
+PASS AndroidBatteryPlatformTest :: fabrica monta o controlador sobre o Android e nada e lido antes de iniciar[30]
+PASS AndroidBatteryPlatformTest :: fabrica monta o controlador sobre o Android e nada e lido antes de iniciar[31]
+PASS AndroidBatteryPlatformTest :: fabrica monta o controlador sobre o Android e nada e lido antes de iniciar[33]
+PASS AndroidBatteryPlatformTest :: falha do servico vira limitacao sem o texto da excecao
+PASS AndroidBatteryPlatformTest :: falha do servico vira limitacao sem o texto da excecao[27]
+PASS AndroidBatteryPlatformTest :: falha do servico vira limitacao sem o texto da excecao[28]
+PASS AndroidBatteryPlatformTest :: falha do servico vira limitacao sem o texto da excecao[30]
+PASS AndroidBatteryPlatformTest :: falha do servico vira limitacao sem o texto da excecao[31]
+PASS AndroidBatteryPlatformTest :: falha do servico vira limitacao sem o texto da excecao[33]
+PASS AndroidBatteryPlatformTest :: leitura traduz os campos e so usa a API que existe
+PASS AndroidBatteryPlatformTest :: leitura traduz os campos e so usa a API que existe[27]
+PASS AndroidBatteryPlatformTest :: leitura traduz os campos e so usa a API que existe[28]
+PASS AndroidBatteryPlatformTest :: leitura traduz os campos e so usa a API que existe[30]
+PASS AndroidBatteryPlatformTest :: leitura traduz os campos e so usa a API que existe[31]
+PASS AndroidBatteryPlatformTest :: leitura traduz os campos e so usa a API que existe[33]
+PASS AndroidBatteryPlatformTest :: ouvinte recebe so avisos raros e e removido uma vez
+PASS AndroidBatteryPlatformTest :: ouvinte recebe so avisos raros e e removido uma vez[27]
+PASS AndroidBatteryPlatformTest :: ouvinte recebe so avisos raros e e removido uma vez[28]
+PASS AndroidBatteryPlatformTest :: ouvinte recebe so avisos raros e e removido uma vez[30]
+PASS AndroidBatteryPlatformTest :: ouvinte recebe so avisos raros e e removido uma vez[31]
+PASS AndroidBatteryPlatformTest :: ouvinte recebe so avisos raros e e removido uma vez[33]

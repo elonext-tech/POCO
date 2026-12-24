@@ -1,0 +1,187 @@
+commit 5178317 aprovados 186 falhas 0 pulados 0 executado 2026-12-24T03:27:56.718Z
+PASS BatteryControllerTest :: antes de iniciar nada e lido e o nivel e desconhecido
+PASS BatteryControllerTest :: aparelho dormindo segura o segundo plano e acordar o libera
+PASS BatteryControllerTest :: aviso do sistema rele agora e de novo em seguida
+PASS BatteryControllerTest :: carregador alivia um nivel depois da espera e a carga recupera o resto
+PASS BatteryControllerTest :: coletor que chama o controlador nao trava e so ve ordem crescente
+PASS BatteryControllerTest :: com trabalho a leitura e periodica e para com ele
+PASS BatteryControllerTest :: diagnostico nao leva nome de trabalho e tem historico limitado
+PASS BatteryControllerTest :: economia de bateria vale por evento com qualquer carga
+PASS BatteryControllerTest :: em repouso estavel nada fica agendado nem e lido
+PASS BatteryControllerTest :: falha do fabricante vira limitacao fixa e aparelho surdo continua atendido
+PASS BatteryControllerTest :: heavy so volta depois que o bloco parou e repassa erro e cancelamento de quem pediu
+PASS BatteryControllerTest :: iniciar parar e fechar repetidos nao deixam ouvinte nem espera
+PASS BatteryControllerTest :: janela de carga usa a previsao do Android
+PASS BatteryControllerTest :: medicao de tarefa pelo controlador usa leitura nova
+PASS BatteryControllerTest :: parado um nivel bom vira desconhecido e um ruim continua
+PASS BatteryControllerTest :: perfil automatico sai da capacidade medida e nunca se diz calibrado
+PASS BatteryControllerTest :: tarefa pesada e cancelada no nivel critico e nao recomeca
+PASS BatteryPropertiesTest :: a mesma sequencia da as mesmas decisoes com no maximo uma espera
+PASS BatteryPropertiesTest :: a politica devolvida nunca amplia a recebida e o pior nivel nunca permite mais
+PASS BatteryPropertiesTest :: ajuste de inferencia so reduz, so o que o motor aceita, e conta tudo
+PASS BatteryPropertiesTest :: controlador inteiro nunca amplia com estados sorteados
+PASS BatteryPropertiesTest :: despertares coincidem e nunca ficam mais curtos que o pedido ou o minimo
+PASS BatteryPropertiesTest :: limites declarados pioram com o nivel em todos os perfis
+PASS BatteryPropertiesTest :: voz, visao e rede pioram ou se mantem e atendem a pessoa
+PASS ChargerScenariosTest :: abrir o aplicativo ja na tomada com pouca carga nunca vale como normal
+PASS ChargerScenariosTest :: cabo com mau contato nao alivia nem multiplica esperas
+PASS ChargerScenariosTest :: carga que volta a subir deixa de ser tratada como caindo
+PASS ChargerScenariosTest :: condicoes para o agendador do Android
+PASS ChargerScenariosTest :: estados de carga distintos
+PASS ChargerScenariosTest :: janela de carga responde sim, nao ou desconhecido
+PASS ChargerScenariosTest :: leitura do sistema que chega depois do aviso e percebida sem novo aviso
+PASS ChargerScenariosTest :: ligar o carregador alivia um nivel so e depois de tempo continuo
+PASS ChargerScenariosTest :: na tomada com carga caindo vale como fora da tomada
+PASS ChargerScenariosTest :: na tomada sem carregar nao alivia
+PASS ChargerScenariosTest :: previsao antiga do Android desconta o tempo que ja passou
+PASS CriticalScenariosTest :: bloco que ignora o cancelamento com outro erro ainda conta como interrupcao
+PASS CriticalScenariosTest :: cancelamento e pedido uma unica vez
+PASS CriticalScenariosTest :: erro e cancelamento de fora nao viram interrupcao por bateria
+PASS CriticalScenariosTest :: leitura velha nao deixa comecar tarefa pesada com bateria critica
+PASS CriticalScenariosTest :: nenhuma tarefa pesada nova comeca no nivel critico nem no baixo
+PASS CriticalScenariosTest :: quem observa pode chamar o controlador por dentro sem travar
+PASS CriticalScenariosTest :: tarefa interrompida so devolve depois de parar e nao recomeca
+PASS CriticalScenariosTest :: tarefa que nao para continua visivel e falha ao cancelar nao impede as demais
+PASS FirstAuditTest :: C1 critico com economia ligada nao melhora sem leitura da carga
+PASS FirstAuditTest :: C4 perfil automatico nao alterna durante a descarga
+PASS FirstAuditTest :: C7 consulta que demorou nao desfaz a mais nova
+PASS FirstAuditTest :: C8 na tomada cheia com economia ligada nada fica agendado
+PASS FirstAuditTest :: C9 parar por mais de 30 s nao dispensa a prova para melhorar
+PASS FirstAuditTest :: E1 leitura de menos de um minuto nao deixa trabalho da fila comecar no critico
+PASS FirstAuditTest :: E1 trabalho pesado da fila e interrompido no nivel critico e aparece na protecao
+PASS FirstAuditTest :: E10 leitura que falha no fim nao vira energia de parte da tarefa
+PASS FirstAuditTest :: E11 medicao de custo exige controlador iniciado e trabalho aceito
+PASS FirstAuditTest :: E2 e C6 bloco pesado sem suspensao nao comeca com bateria critica ja detectada
+PASS FirstAuditTest :: E3 e C5 fila presa por condicao sem aviso do Android e solta
+PASS FirstAuditTest :: E4 e C3 parar e encerrar nao soltam a fila de um aparelho dormindo
+PASS FirstAuditTest :: E5 trabalho que nao chegou a comecar volta a fila
+PASS FirstAuditTest :: E6 outra atividade de IA durante a medicao a invalida
+PASS FirstAuditTest :: E7 degrau do contador e nivel diferente nao promovem motor
+PASS FirstAuditTest :: E9 cancelar um bloco que responde com outro erro nao e falha
+PASS GovernorTest :: contratos de voz visao e rede
+PASS GovernorTest :: despertares coincidem sem encurtar nenhum intervalo
+PASS GovernorTest :: inferencia e reduzida so no que o motor aceita e com aviso
+PASS GovernorTest :: janela e condicoes de carga
+PASS GovernorTest :: limites invalidos sao recusados
+PASS GovernorTest :: motor mais economico so com medicao dos dois lados e diferenca clara
+PASS GovernorTest :: nivel pior nunca permite mais em nenhum perfil
+PASS GovernorTest :: orcamento reduz por nivel e normal nao muda nada
+PASS GovernorTest :: perfil pelo porte e o mais cauteloso sem dado
+PASS GovernorTest :: protecao critica avisa uma vez e uma falha nao impede as demais
+PASS HostScenariosTest :: aceleradores ficam fora no nivel baixo e critico com o motivo
+PASS HostScenariosTest :: comando rapido passa em todos os niveis, parado, sem leitura e encerrado
+PASS HostScenariosTest :: comando rapido que chega durante a admissao de outro nao e recusado
+PASS HostScenariosTest :: empilhado sobre os pilares 04 e 05 reais vale o limite mais restritivo
+PASS HostScenariosTest :: inferencia real passa pela pilha e e recusada quando a bateria nao permite
+PASS HostScenariosTest :: mudanca de nivel e do pilar 01 chega a quem observa
+PASS HostScenariosTest :: pedir o hospedeiro duas vezes devolve o mesmo
+PASS HostScenariosTest :: recusa vem com motivo e nao prende vaga
+PASS HostScenariosTest :: soma do que foi admitido nunca passa dos limites e comando rapido ainda cabe
+PASS HostScenariosTest :: vaga volta em sucesso, erro e cancelamento
+PASS LevelScenariosTest :: aparelho que recusa o ouvinte continua atendido
+PASS LevelScenariosTest :: aviso de bateria fraca do Android eleva o cuidado
+PASS LevelScenariosTest :: bordas de cada limite em todos os perfis
+PASS LevelScenariosTest :: cada nivel publicado informa os motivos
+PASS LevelScenariosTest :: com trabalho a leitura e periodica e para quando ele termina
+PASS LevelScenariosTest :: descarga de 100 a 1 percorre os quatro niveis na hora e sem voltar
+PASS LevelScenariosTest :: em repouso estavel nada fica agendado nem lido
+PASS LevelScenariosTest :: iniciar e parar repetidas vezes deixa no maximo um ouvinte e nenhuma espera
+PASS LevelScenariosTest :: melhora exige margem de carga e tempo continuo
+PASS LevelScenariosTest :: melhora sobe um degrau por vez
+PASS LevelScenariosTest :: oscilacao grande e rapida fica no pior nivel
+PASS LevelScenariosTest :: oscilar em torno do limite nao alterna o nivel
+PASS LevelScenariosTest :: parado o nivel nunca e normal e um nivel critico nao melhora
+PASS LevelScenariosTest :: perfil sai dos dados informados e nunca se diz calibrado
+PASS LevelScenariosTest :: piora no meio da espera zera o tempo de melhora
+PASS LevelScenariosTest :: queda brusca pula direto para o pior nivel
+PASS MeterScenariosTest :: autonomia contem o tempo real de uma descarga sintetica pelo contador
+PASS MeterScenariosTest :: autonomia curta comprovada eleva o cuidado
+PASS MeterScenariosTest :: autonomia longa nunca reduz o cuidado
+PASS MeterScenariosTest :: autonomia so pela porcentagem contem o tempo real e tem confianca baixa
+PASS MeterScenariosTest :: carregando ou sem dados nao ha autonomia
+PASS MeterScenariosTest :: consumo confere com a conta feita a mao
+PASS MeterScenariosTest :: contador de energia tem preferencia e confere com a conta
+PASS MeterScenariosTest :: contador que sobe fora da tomada nunca gera valor errado
+PASS MeterScenariosTest :: emulador, janela curta e falta de contador deixam vazio com motivo
+PASS MeterScenariosTest :: faixa contem o consumo real com contador em degraus
+PASS MeterScenariosTest :: parar e voltar nao emenda o periodo em que ninguem olhava
+PASS MeterScenariosTest :: tensao oscilando sem carga saindo nao e consumo
+PASS MeterScenariosTest :: trocar o carregador no meio recomeca e nao mistura periodos
+PASS MeterTest :: consumo sai da carga e da tensao com a faixa de um degrau
+PASS MeterTest :: contador que sobe na bateria recomeca a janela
+PASS MeterTest :: energia por tarefa com mediana so depois de tres medicoes
+PASS MeterTest :: motivos de falta de valor
+PASS MeterTest :: sem contador a autonomia sai da porcentagem com baixa confianca
+PASS MeterTest :: sem dado suficiente fica vazio com o motivo
+PASS MeterTest :: tensao oscilando sem carga saindo nao e consumo
+PASS PillarIntegrationTest :: comando real do Instant Response roda em qualquer nivel sem ler a bateria
+PASS PillarIntegrationTest :: custo do pilar medido e rotulado
+PASS PillarIntegrationTest :: hospedeiro devolve o mesmo e reserva uma vaga para comandos
+PASS PillarIntegrationTest :: inferencia real passa pelos cinco pilares e para quando a bateria acaba
+PASS PillarIntegrationTest :: memoria sondada no Smart RAM nao faz falta a quem cabe no limite
+PASS PillarIntegrationTest :: parametros termicos seguem para o ajuste da bateria
+PASS PillarIntegrationTest :: vagas voltam por inteiro depois de mil admissoes
+PASS PillarIntegrationTest :: vale sempre o limite mais restritivo dos tres
+PASS QueueScenariosTest :: bateria baixa adia e volta quando a condicao e atendida
+PASS QueueScenariosTest :: cancelar antes e depois de comecar nao deixa residuo
+PASS QueueScenariosTest :: cancelar quem esta rodando libera o proximo da fila
+PASS QueueScenariosTest :: carga que sobe sem aviso solta a fila
+PASS QueueScenariosTest :: carregador fraco perdendo carga sem aviso interrompe quem depende dele
+PASS QueueScenariosTest :: encerrar cancela o que roda, esvazia a fila e recusa novos
+PASS QueueScenariosTest :: falha de um nao derruba os demais e fica sem conteudo
+PASS QueueScenariosTest :: fila cheia recusa com motivo
+PASS QueueScenariosTest :: na fila, item do carregador na frente nao segura os de tras
+PASS QueueScenariosTest :: perder o carregador interrompe so quem dependia dele e nada volta sozinho
+PASS QueueScenariosTest :: quem espera o carregador nao segura os outros
+PASS QueueScenariosTest :: respeita a ordem de chegada e a fila esvazia sozinha
+PASS QueueScenariosTest :: submeter depois de muito tempo parado usa leitura nova
+PASS QueueScenariosTest :: trabalho em andamento na fila mantem a leitura periodica
+PASS QueueScenariosTest :: trabalho que submete e cancela outro por dentro nao trava
+PASS RaceScenariosTest :: admissoes simultaneas nunca passam do limite nem prendem vaga
+PASS RaceScenariosTest :: comando rapido concorrente nunca e recusado por causa da bateria
+PASS RaceScenariosTest :: depois de disputa o estado final e o da ultima leitura
+PASS RaceScenariosTest :: entrada no critico disputando com registro pede no maximo um cancelamento e nao esquece nenhum
+PASS RaceScenariosTest :: iniciar, parar e encerrar disputando nunca deixa ouvinte
+PASS RaceScenariosTest :: inicio, fim, eventos, admissoes e tarefas ao mesmo tempo sem deixar nada para tras
+PASS RaceScenariosTest :: tarefa pesada disputando com o nivel critico sempre termina com resultado claro
+PASS ReadingScenariosTest :: campo ausente continua ausente
+PASS ReadingScenariosTest :: corrente instantanea nao muda decisao nenhuma
+PASS ReadingScenariosTest :: excecao do fabricante vira ausencia registrada sem o texto dela
+PASS ReadingScenariosTest :: leitura boa que envelhece deixa de valer na proxima decisao
+PASS ReadingScenariosTest :: leitura do futuro, velha ou fora de ordem e descartada
+PASS ReadingScenariosTest :: leitura que falha no meio e volta se recupera
+PASS ReadingScenariosTest :: leitura vazia e nivel desconhecido
+PASS ReadingScenariosTest :: leituras defeituosas sorteadas nunca viram bateria cheia
+PASS ReadingScenariosTest :: porcentagem fora da faixa e apagada com motivo
+PASS ReadingScenariosTest :: relogio do aparelho que recua nao trava leituras futuras
+PASS ReadingScenariosTest :: sinais contraditorios na primeira leitura nao tiram do desconhecido para o normal
+PASS ReadingScenariosTest :: sinais contraditorios sao marcados e nao melhoram o nivel
+PASS ReadingScenariosTest :: tensao e contadores impossiveis sao apagados
+PASS RestrictionScenariosTest :: aparelho dormindo ou aplicativo restrito segura o segundo plano e solta depois
+PASS RestrictionScenariosTest :: classes de uso comuns e campos ausentes nao seguram
+PASS RestrictionScenariosTest :: desligar a economia volta por etapas
+PASS RestrictionScenariosTest :: economia de bateria leva ao menos ao nivel baixo com qualquer carga
+PASS RestrictionScenariosTest :: falha ao ler as condicoes nao vira conclusao de que esta tudo liberado
+PASS RestrictionScenariosTest :: pedido da pessoa e comando rapido passam com o aparelho restrito
+PASS SecondAuditTest :: C3 encerrar nao solta a fila nem com despachante imediato
+PASS SecondAuditTest :: D1 bloco pesado nao comeca se a leitura da propria atividade revela nivel baixo
+PASS SecondAuditTest :: D2 fila esperando o carregador respeita o intervalo do nivel critico
+PASS SecondAuditTest :: D3 contador recalibrado corrige o perfil na recarga seguinte
+PASS SecondAuditTest :: F1 e D4 vaga devolvida atende quem chegou nesse meio tempo
+PASS SecondAuditTest :: F2 contador derivado da porcentagem nao promove motor de consumo igual
+PASS SensingTest :: autonomia curta so eleva e so com alta confianca
+PASS SensingTest :: bordas dos niveis e motivos
+PASS SensingTest :: campos impossiveis sao apagados e o resto da leitura vale
+PASS SensingTest :: contradicoes sao marcadas
+PASS SensingTest :: fases da carga
+PASS SensingTest :: leitura fora do tempo e descartada com o motivo
+PASS SensingTest :: maquina melhora um degrau por prazo e zera a espera a cada recaida
+PASS TaskEnergyScenariosTest :: encerrar duas vezes ou descartar nao duplica registro
+PASS TaskEnergyScenariosTest :: energia de uma tarefa confere com a conta feita a mao
+PASS TaskEnergyScenariosTest :: historico de niveis tem tamanho fixo
+PASS TaskEnergyScenariosTest :: identificador com texto livre e recusado e nada fica no diagnostico
+PASS TaskEnergyScenariosTest :: motor so sobe com medicao dos dois lados e externo nunca e promovido
+PASS TaskEnergyScenariosTest :: registro tem tamanho fixo e guarda os mais novos
+PASS TaskEnergyScenariosTest :: sem tres medicoes nao ha media
+PASS TaskEnergyScenariosTest :: tarefa sem medida valida registra o motivo
+PASS TaskEnergyScenariosTest :: tarefas simultaneas sao marcadas e ficam fora da media
