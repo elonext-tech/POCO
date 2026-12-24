@@ -19,8 +19,9 @@ A mesma sessão fez os três primeiros papéis. Os testes de cenário e as audit
 | Primeira auditoria: reprovado, 1 achado grave | depois do 37e60e0 |
 | Correções e segunda rodada: 2 médios | commit 912ec5c |
 | Correções e terceira rodada: só achados baixos | commit 5178317 |
-| Correções e quarta rodada: aprovado em código e testes locais | commit 22c9ffe |
-| Emuladores, medição e registro | depois do 22c9ffe |
+| Correções e quarta rodada: energia e segurança aprovado; controle aprovado com ressalvas | commit 22c9ffe |
+| Conferência das provas: motivo de leitura atrasada ausente (BI-04.1), corrigido e conferido | commit b8c79bb |
+| Emuladores, medição e registro | depois de cada versão do código |
 
 Tarefas e tempos: `python3 -m orchestration progress --pillar 06`.
 

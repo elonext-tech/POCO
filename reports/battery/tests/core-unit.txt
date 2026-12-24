@@ -1,4 +1,4 @@
-commit 22c9ffe aprovados 187 falhas 0 pulados 0 executado 2026-12-24T03:45:50.280Z
+commit b8c79bb aprovados 188 falhas 0 pulados 0 executado 2026-12-24T03:51:00.684Z
 PASS BatteryControllerTest :: antes de iniciar nada e lido e o nivel e desconhecido
 PASS BatteryControllerTest :: aparelho dormindo segura o segundo plano e acordar o libera
 PASS BatteryControllerTest :: aviso do sistema rele agora e de novo em seguida
@@ -170,6 +170,7 @@ PASS SecondAuditTest :: D3 contador recalibrado corrige o perfil na recarga segu
 PASS SecondAuditTest :: F1 e D4 vaga devolvida atende quem chegou nesse meio tempo
 PASS SecondAuditTest :: F2 contador derivado da porcentagem nao promove motor de consumo igual
 PASS SecondAuditTest :: G1 parar e iniciar de novo refaz a estimativa da capacidade
+PASS SecondAuditTest :: leitura que chega depois de uma mais nova e descartada com o motivo
 PASS SensingTest :: autonomia curta so eleva e so com alta confianca
 PASS SensingTest :: bordas dos niveis e motivos
 PASS SensingTest :: campos impossiveis sao apagados e o resto da leitura vale

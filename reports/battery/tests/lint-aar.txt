@@ -1,93 +1,98 @@
-Saída de ./gradlew :battery:lintRelease :battery:assembleRelease --offline, commit 22c9ffe20753f687e5e7b97c16ac5fa9981dec7d
+Saída de ./gradlew :battery:lintRelease :battery:assembleRelease --offline, commit b8c79bb
 Reusing configuration cache.
 > Task :battery-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processResources NO-SOURCE
+> Task :thermal-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :neural-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :thermal-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :thermal-core:processResources NO-SOURCE
+> Task :neural-core:processResources NO-SOURCE
 > Task :battery-core:processResources NO-SOURCE
 > Task :battery:preBuild UP-TO-DATE
 > Task :battery:preReleaseBuild UP-TO-DATE
-> Task :neural-core:processResources NO-SOURCE
-> Task :core:processResources NO-SOURCE
-> Task :battery:processReleaseNavigationResources UP-TO-DATE
-> Task :core:compileKotlin UP-TO-DATE
 > Task :battery:generateReleaseResources UP-TO-DATE
+> Task :thermal-core:processResources NO-SOURCE
+> Task :battery:packageReleaseResources UP-TO-DATE
+> Task :battery:processReleaseNavigationResources UP-TO-DATE
+> Task :battery:javaPreCompileRelease UP-TO-DATE
 > Task :engine:packCatalog UP-TO-DATE
 > Task :engine:preBuild UP-TO-DATE
 > Task :engine:preReleaseBuild UP-TO-DATE
-> Task :battery:javaPreCompileRelease UP-TO-DATE
-> Task :core:compileJava NO-SOURCE
-> Task :core:classes UP-TO-DATE
-> Task :core:jar UP-TO-DATE
+> Task :battery:parseReleaseLocalResources UP-TO-DATE
 > Task :engine:generateReleaseResources UP-TO-DATE
-> Task :engine:processReleaseNavigationResources UP-TO-DATE
-> Task :engine:javaPreCompileRelease UP-TO-DATE
 > Task :engine:packageReleaseResources UP-TO-DATE
+> Task :battery:generateReleaseRFile UP-TO-DATE
+> Task :core:compileKotlin UP-TO-DATE
+> Task :core:compileJava NO-SOURCE
+> Task :engine:javaPreCompileRelease UP-TO-DATE
+> Task :engine:processReleaseNavigationResources UP-TO-DATE
 > Task :battery:extractProguardFiles UP-TO-DATE
 > Task :engine:parseReleaseLocalResources UP-TO-DATE
-> Task :battery:processReleaseManifest UP-TO-DATE
-> Task :battery:packageReleaseResources UP-TO-DATE
-> Task :engine:extractProguardFiles UP-TO-DATE
-> Task :battery:parseReleaseLocalResources UP-TO-DATE
 > Task :engine:generateReleaseRFile UP-TO-DATE
-> Task :neural-core:compileKotlin UP-TO-DATE
-> Task :battery:generateReleaseRFile UP-TO-DATE
-> Task :engine:processReleaseManifest UP-TO-DATE
-> Task :neural-core:compileJava NO-SOURCE
-> Task :neural-core:classes UP-TO-DATE
+> Task :engine:extractProguardFiles UP-TO-DATE
+> Task :core:classes UP-TO-DATE
 > Task :engine:prepareLintJarForPublish UP-TO-DATE
 > Task :engine:checkReleaseAarMetadata UP-TO-DATE
-> Task :engine:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :battery:processReleaseManifest UP-TO-DATE
 > Task :engine:generateReleaseAssets UP-TO-DATE
-> Task :neural-core:jar UP-TO-DATE
-> Task :engine:extractReleaseAnnotations UP-TO-DATE
-> Task :engine:prepareReleaseArtProfile UP-TO-DATE
+> Task :engine:processReleaseManifest UP-TO-DATE
 > Task :engine:mergeReleaseAssets UP-TO-DATE
-> Task :engine:compileReleaseKotlin UP-TO-DATE
-> Task :thermal-core:compileKotlin UP-TO-DATE
-> Task :engine:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :engine:prepareReleaseArtProfile UP-TO-DATE
 > Task :engine:writeReleaseAarMetadata UP-TO-DATE
+> Task :engine:writeReleaseLintModelMetadata UP-TO-DATE
+> Task :battery:mergeReleaseJniLibFolders UP-TO-DATE
+> Task :battery:checkReleaseAarMetadata UP-TO-DATE
+> Task :engine:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :battery:generateReleaseAssets UP-TO-DATE
+> Task :battery:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :battery:mergeReleaseAssets UP-TO-DATE
+> Task :battery:mergeReleaseNativeLibs NO-SOURCE
+> Task :battery:stripReleaseDebugSymbols NO-SOURCE
+> Task :battery:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :battery:prepareLintJarForPublish UP-TO-DATE
+> Task :battery:prepareReleaseArtProfile UP-TO-DATE
+> Task :engine:extractReleaseAnnotations UP-TO-DATE
+> Task :engine:compileReleaseKotlin UP-TO-DATE
+> Task :engine:compileReleaseJavaWithJavac NO-SOURCE
+> Task :battery:writeReleaseAarMetadata UP-TO-DATE
+> Task :battery:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :engine:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :neural-core:compileKotlin UP-TO-DATE
+> Task :neural-core:compileJava NO-SOURCE
+> Task :neural-core:classes UP-TO-DATE
+> Task :engine:compressReleaseJavaRes UP-TO-DATE
+> Task :engine:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :neural-core:jar UP-TO-DATE
+> Task :engine:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :engine:createFullJarRelease UP-TO-DATE
+> Task :engine:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :engine:mergeReleaseJavaResource UP-TO-DATE
+> Task :engine:generateReleaseLintModel UP-TO-DATE
+> Task :engine:syncReleaseLibJars UP-TO-DATE
+> Task :engine:lintAnalyzeRelease UP-TO-DATE
+> Task :engine:bundleReleaseLocalLintAar UP-TO-DATE
+> Task :engine:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :thermal-core:compileKotlin UP-TO-DATE
+> Task :engine:compileReleaseLibraryResources UP-TO-DATE
 > Task :thermal-core:compileJava NO-SOURCE
 > Task :thermal-core:classes UP-TO-DATE
 > Task :thermal-core:jar UP-TO-DATE
-> Task :engine:compileReleaseJavaWithJavac NO-SOURCE
-> Task :battery:checkReleaseAarMetadata UP-TO-DATE
-> Task :engine:compressReleaseJavaRes UP-TO-DATE
-> Task :engine:bundleLibRuntimeToJarRelease UP-TO-DATE
-> Task :engine:bundleLibCompileToJarRelease UP-TO-DATE
-> Task :engine:createFullJarRelease UP-TO-DATE
-> Task :engine:mergeReleaseGeneratedProguardFiles UP-TO-DATE
-> Task :engine:mergeReleaseJavaResource UP-TO-DATE
+> Task :battery:mergeReleaseResources UP-TO-DATE
 > Task :battery-core:compileKotlin UP-TO-DATE
-> Task :engine:generateReleaseLintModel UP-TO-DATE
-> Task :engine:mergeReleaseConsumerProguardFiles UP-TO-DATE
-> Task :engine:syncReleaseLibJars UP-TO-DATE
 > Task :battery-core:compileJava NO-SOURCE
 > Task :battery-core:classes UP-TO-DATE
-> Task :battery:mergeReleaseJniLibFolders UP-TO-DATE
-> Task :engine:bundleReleaseLocalLintAar UP-TO-DATE
-> Task :battery:mergeReleaseNativeLibs NO-SOURCE
 > Task :battery-core:jar UP-TO-DATE
-> Task :battery:extractDeepLinksForAarRelease UP-TO-DATE
-> Task :battery:stripReleaseDebugSymbols NO-SOURCE
-> Task :engine:lintAnalyzeRelease UP-TO-DATE
-> Task :battery:generateReleaseAssets UP-TO-DATE
-> Task :battery:copyReleaseJniLibsProjectAndLocalJars UP-TO-DATE
-> Task :battery:prepareLintJarForPublish UP-TO-DATE
-> Task :battery:mergeReleaseAssets UP-TO-DATE
-> Task :battery:writeReleaseAarMetadata UP-TO-DATE
-> Task :battery:prepareReleaseArtProfile UP-TO-DATE
-> Task :battery:mapReleaseSourceSetPaths UP-TO-DATE
-> Task :battery:compileReleaseKotlin UP-TO-DATE
-> Task :engine:mapReleaseSourceSetPaths UP-TO-DATE
-> Task :battery:mergeReleaseResources UP-TO-DATE
-> Task :engine:compileReleaseLibraryResources UP-TO-DATE
-> Task :battery:compileReleaseJavaWithJavac NO-SOURCE
-> Task :battery:compressReleaseJavaRes UP-TO-DATE
 > Task :battery:verifyReleaseResources UP-TO-DATE
+> Task :battery:extractReleaseAnnotations
+> Task :battery:compileReleaseKotlin
+> Task :battery:compressReleaseJavaRes UP-TO-DATE
+> Task :battery:mergeReleaseJavaResource UP-TO-DATE
+> Task :battery:compileReleaseJavaWithJavac NO-SOURCE
 > Task :battery:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :battery:syncReleaseLibJars UP-TO-DATE
 > Task :battery:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :battery:bundleReleaseAar UP-TO-DATE
+> Task :battery:assembleRelease UP-TO-DATE
 
 > Task :battery:generateReleaseLintReportModel
 Warning: Lint will treat :battery-core as an external dependency and not analyze it.
@@ -103,25 +108,25 @@ Warning: Lint will treat :core as an external dependency and not analyze it.
  * Recommended Action: Apply the 'com.android.lint' plugin to java library project :core. to enable lint to analyze those sources.
 
 
-> Task :battery:mergeReleaseJavaResource UP-TO-DATE
-> Task :battery:extractReleaseAnnotations
-> Task :battery:syncReleaseLibJars UP-TO-DATE
-> Task :battery:bundleReleaseAar UP-TO-DATE
-> Task :battery:assembleRelease UP-TO-DATE
 > Task :battery:lintAnalyzeRelease
-
-> Task :battery:lintReportRelease
-Wrote HTML report to file:///tmp/claude-0/s/699141695365/scratchpad/mine/battery/build/reports/lint-results-release.html
-Wrote SARIF report to file:///tmp/claude-0/s/699141695365/scratchpad/mine/battery/build/reports/lint-results-release.sarif
-
+> Task :battery:lintReportRelease UP-TO-DATE
 > Task :battery:lintRelease
 
-BUILD SUCCESSFUL in 9s
+BUILD SUCCESSFUL in 7s
 70 actionable tasks: 5 executed, 65 up-to-date
 Configuration cache entry reused.
 exit 0
 
 27372 battery-release.aar
+
+AndroidManifest.xml dentro do battery-release.aar:
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.elonext.poco.battery.android" >
+
+    <uses-sdk android:minSdkVersion="27" />
+
+</manifest>
 
 /tmp/claude-0/s/699141695365/scratchpad/mine/engine/src/main/kotlin/com/elonext/poco/engine/platform/AndroidProviders.kt:290: Warning: Field requires API level 28 (current min is 27): android.content.pm.PackageManager#FEATURE_STRONGBOX_KEYSTORE [InlinedApi]
             Feature(PackageManager.FEATURE_STRONGBOX_KEYSTORE, "keystore.strongbox", "StrongBox", CapabilityCategory.SYSTEM),

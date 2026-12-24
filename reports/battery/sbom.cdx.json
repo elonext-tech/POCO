@@ -6,9 +6,9 @@
   "component": {
    "type": "library",
    "group": "com.elonext.poco",
-   "name": "engine",
+   "name": "battery",
    "version": "0.1.0",
-   "bom-ref": "poco-engine"
+   "bom-ref": "poco-battery"
   }
  },
  "components": [

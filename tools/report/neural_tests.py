@@ -22,7 +22,8 @@ THERMAL = ("Thermal Control", "thermal-", "docs/thermal/TESTS.md", [], [
     "python3 tools/homologation/thermal_physical.py --rehearsal --seconds 30", "```", "",
     "Os vinte cenários obrigatórios ficam em `thermal-core/src/test/.../thermal/scenario/` e foram escritos sem acesso à implementação.", ""])
 
-BATTERY = ("Battery Intelligence", "battery-", "docs/battery/TESTS.md", [], [
+BATTERY = ("Battery Intelligence", "battery-", "docs/battery/TESTS.md", [
+    "", "`battery-policy` e `battery-homologation-script` são as suítes inteiras do projeto; do pilar 06 são 3 testes na primeira e 6 na segunda."], [
     "```bash", "./gradlew :battery-core:test :battery:testDebugUnitTest :battery:lintRelease -Ppoco.battery.report=build/battery",
     "./gradlew :battery:connectedDebugAndroidTest -Ppoco.emulator=true   # emulador ligado",
     "python3 tools/homologation/battery_physical.py --rehearsal", "```", "",

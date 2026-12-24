@@ -28,7 +28,7 @@ Emulação completa por software, com bateria simulada: serve para mostrar que a
 | Admissão com o pilar | 428 µs | 576 µs | 1,1 ms |
 | Comando rápido | 9,5 µs | 16 µs | 42 µs |
 
-A releitura é dominada por chamadas ao sistema. Por isso, chame `start()` e `refresh()` fora da thread principal.
+A releitura inclui várias chamadas ao sistema. Por isso, chame `start()` e `refresh()` fora da thread principal.
 
 Nenhum emulador mede consumo: a corrente é simulada, e o pilar devolve o consumo vazio com o motivo `VIRTUAL_DEVICE`.
 

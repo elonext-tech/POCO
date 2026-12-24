@@ -1,6 +1,6 @@
 # Segurança e privacidade
 
-- Nenhuma permissão, componente, serviço, wake lock ou dependência nova. O teste `BatteryPolicyTest` confere isso no código.
+- Nenhuma permissão, componente, serviço, wake lock ou dependência nova. O teste `BatteryPolicyTest` recusa no código as chamadas proibidas; o manifesto do pacote gerado está em `reports/battery/tests/lint-aar.txt` e as dependências, no SBOM em `reports/battery/sbom.cdx.json`.
 - O pilar só lê o que o Android entrega a qualquer aplicativo. Não pede para sair da otimização de bateria, não liga nem desliga a economia, não lê consumo de outros aplicativos e não usa ajuste próprio do HyperOS.
 - Nada é gravado em disco nem enviado. Diagnóstico, fila e medições ficam na memória do processo, com tamanho fixo.
 - O diagnóstico não traz texto de pedido, identificador do aparelho nem nome de trabalho: só contagens, níveis e motivos.
@@ -18,7 +18,7 @@
 
 ## Auditoria
 
-Dois agentes que não escreveram o código revisaram o pilar em quatro rodadas; o resumo está em `reports/battery/audit/resumo.md`. Todos os achados graves e médios foram corrigidos, cada um com teste ou conferência. Ficam registrados, todos baixos:
+Dois agentes que não escreveram o código revisaram o código em quatro rodadas e depois as provas registradas, o que revelou mais um achado baixo, já corrigido (BI-04.1); o resumo está em `reports/battery/audit/resumo.md`. Todos os achados graves e médios foram corrigidos, cada um com teste ou conferência. Ficam registrados, todos baixos:
 
 | Achado | Situação |
 |---|---|

@@ -8,7 +8,7 @@
 - Políticas de energia para voz, visão e rede. São só contratos: nenhum motor, captura ou permissão desses pilares.
 - O trabalho da sessão anterior não foi encontrado; o pilar foi escrito de novo sobre os pilares prontos.
 - Correção: os cenários independentes mostraram comando rápido recusado durante uma sondagem e primeira leitura contraditória tratada como normal, entre outros.
-- Correção: a primeira auditoria reprovou o pilar. O achado grave era trabalho pesado da fila que não parava com bateria crítica. Os achados graves e médios das quatro rodadas foram corrigidos; os baixos que restam estão em `docs/battery/SECURITY.md`.
+- Correção: a primeira auditoria reprovou o pilar. O achado grave era trabalho pesado da fila que não parava com bateria crítica. Os achados graves e médios de todas as rodadas foram corrigidos; os baixos que restam estão em `docs/battery/SECURITY.md`.
 - Roteiro de homologação física: `tools/homologation/battery_physical.py`.
 
 ## Pilar 05, Smart RAM: desenvolvimento antecipado (2026-12-23)

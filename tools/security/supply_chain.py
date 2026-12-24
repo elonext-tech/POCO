@@ -174,7 +174,7 @@ def main() -> int:
     runtime = [c for c in components if "runtime" in c["scopes"]]
     bom = {
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
-        "metadata": {"component": {"type": "library", "group": "com.elonext.poco", "name": "engine", "version": "0.1.0", "bom-ref": "poco-engine"}},
+        "metadata": {"component": {"type": "library", "group": "com.elonext.poco", "name": "battery" if BATTERY else "engine", "version": "0.1.0", "bom-ref": "poco-battery" if BATTERY else "poco-engine"}},
         "components": [
             {
                 "type": "library", "bom-ref": c["purl"], "group": c["group"], "name": c["name"], "version": c["version"], "purl": c["purl"],
