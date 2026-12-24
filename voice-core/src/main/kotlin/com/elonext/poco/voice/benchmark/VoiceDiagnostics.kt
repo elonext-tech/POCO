@@ -3,6 +3,7 @@ package com.elonext.poco.voice.benchmark
 import com.elonext.poco.voice.TurnMetrics
 import com.elonext.poco.voice.VoiceTurn
 import com.elonext.poco.voice.command.VoiceReason
+import com.elonext.poco.voice.model.SecondPass
 import kotlinx.serialization.Serializable
 
 /** De onde vieram os números. Computador e emulador nunca são desempenho de POCO. */
@@ -44,7 +45,7 @@ public class VoiceDiagnostics(private val measuredOn: MeasuredOn, private val de
     @Synchronized public fun report(): VoiceReport {
         fun of(value: (TurnMetrics) -> Long?) = Percentiles.of(entries.mapNotNull { value(it.metrics)?.toDouble() })
         return VoiceReport(
-            measuredOn, device, entries.size, entries.groupingBy { it.kind }.eachCount(), entries.mapNotNull { it.reason }.groupingBy { it }.eachCount(), entries.count { it.metrics.secondPass },
+            measuredOn, device, entries.size, entries.groupingBy { it.kind }.eachCount(), entries.mapNotNull { it.reason }.groupingBy { it }.eachCount(), entries.count { it.metrics.secondPass == SecondPass.USED },
             entries.sumOf { it.metrics.lostSamples }, entries.sumOf { (it.metrics.captureAttempts - 1).coerceAtLeast(0) + (it.metrics.recognitionAttempts - 1).coerceAtLeast(0) },
             of { it.firstPartialMs }, of { it.endWaitMs }, of { it.finalMs }, of { it.actionMs }, of { it.speechToActionMs }, of { it.speechToVoiceMs },
         )

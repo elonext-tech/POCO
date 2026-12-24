@@ -1,17 +1,21 @@
 package com.elonext.poco.voice.model
 
+import com.elonext.poco.voice.Reread
+import com.elonext.poco.voice.SecondReader
 import com.elonext.poco.voice.contracts.ModelGap
 import com.elonext.poco.voice.contracts.SpeechRecognizer
 import com.elonext.poco.voice.contracts.Transcript
 import com.elonext.poco.voice.contracts.VoiceAudio
+import com.elonext.poco.voice.contracts.VoiceModel
+import com.elonext.poco.voice.governor.ModelUse
+import com.elonext.poco.voice.governor.VoiceModels
+import com.elonext.poco.voice.governor.VoicePlan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 
@@ -23,7 +27,7 @@ public enum class SecondPass {
     /** O primeiro resultado já é confiável e sem dúvida. */
     NOT_NEEDED,
     NOTHING_HEARD, TOO_LONG,
-    /** Modelo ausente, sem memória ou não admitido; veja [Refined.gap]. */
+    /** Modelo ausente, sem memória ou não admitido; veja [Reread.gap]. */
     UNAVAILABLE,
     /** Rodou e o texto dela vale. */
     USED,
@@ -50,77 +54,60 @@ public data class TwoPassPolicy(
     }
 }
 
-/** Resposta de quem administra a memória ao pedido de carregar o segundo modelo. */
-public sealed interface SecondPassRoom {
-    /** Cabem os dois carregados, mas só um trabalha por vez. */
-    public data object Both : SecondPassRoom
-
-    /** Só cabe depois de fechar o primeiro. */
-    public data object AfterRelease : SecondPassRoom
-    public data class Denied(val gap: ModelGap) : SecondPassRoom
-}
-
-public data class Refined(val transcript: Transcript, val outcome: SecondPass, val gap: ModelGap? = null)
-
 /**
- * Relê com o modelo cuidadoso uma fala que o rápido entendeu mal. Só um reconhecedor grande trabalha por vez: quem usa o rápido passa por
- * [exclusive]. Falha ou demora devolvem o primeiro texto na hora; o modelo atrasado é interrompido e fechado em [scope], e até ele sair
- * [exclusive] espera.
+ * Relê com o modelo cuidadoso uma fala que o rápido entendeu mal. O modelo passa por [VoiceModels], que solta o rápido antes de carregar:
+ * nunca há dois reconhecedores na memória. Falha ou demora devolvem o primeiro texto na hora; o modelo atrasado é interrompido e fechado
+ * em [scope].
  */
 public class TwoPassRecognition(
     private val policy: TwoPassPolicy,
+    private val models: VoiceModels,
+    private val careful: VoiceModel,
     private val scope: CoroutineScope,
     private val worker: CoroutineDispatcher,
-    private val room: () -> SecondPassRoom,
-    /** Fecha o reconhecedor rápido e só volta quando a memória dele saiu. */
-    private val releaseFast: () -> Unit,
-    private val loadCareful: () -> SpeechRecognizer,
-) {
-    private val heavy = Mutex()
+    /** O texto admite mais de um pedido. */
+    private val ambiguous: (String) -> Boolean = { false },
+    private val load: () -> SpeechRecognizer,
+) : SecondReader {
 
-    /** Usa um reconhecedor grande com a garantia de que o outro está parado. */
-    public suspend fun <T> exclusive(block: suspend () -> T): T = heavy.withLock { block() }
-
-    public suspend fun refine(first: Transcript, speech: FloatArray, ambiguous: Boolean = false): Refined {
-        policy.refuse(first, ambiguous, VoiceAudio.millis(speech.size.toLong()))?.let { return Refined(first, it) }
-        val answer = CompletableDeferred<Refined>()
+    override suspend fun refine(first: Transcript, samples: FloatArray, plan: VoicePlan): Reread {
+        policy.refuse(first, policy.enabled && ambiguous(first.text), VoiceAudio.millis(samples.size.toLong()))?.let { return Reread(first, it) }
+        if (plan.careful != careful.id) return Reread(first, SecondPass.UNAVAILABLE, ModelGap.NOT_ADMITTED)
+        val answer = CompletableDeferred<Reread>()
         val run = Run()
-        val job = scope.launch(worker) {
-            heavy.withLock { answer.complete(read(first, speech, run)) }
-        }
-        job.invokeOnCompletion { answer.complete(Refined(first, SecondPass.FAILED)) }
+        val job = scope.launch(worker) { answer.complete(read(first, samples, plan, run)) }
+        job.invokeOnCompletion { answer.complete(Reread(first, SecondPass.FAILED)) }
         try {
-            return withTimeoutOrNull(policy.timeoutMillis) { answer.await() } ?: Refined(first, SecondPass.TIMEOUT).also { run.abandon(scope) }
+            return withTimeoutOrNull(policy.timeoutMillis) { answer.await() } ?: Reread(first, SecondPass.TIMEOUT).also { run.abandon(scope) }
         } catch (e: CancellationException) {
             run.abandon(scope)
             throw e
         }
     }
 
-    private fun read(first: Transcript, speech: FloatArray, run: Run): Refined {
-        if (run.abandoned) return Refined(first, SecondPass.TIMEOUT)
-        return try {
-            when (val r = room()) {
-                is SecondPassRoom.Denied -> return Refined(first, SecondPass.UNAVAILABLE, r.gap)
-                SecondPassRoom.AfterRelease -> releaseFast()
-                SecondPassRoom.Both -> Unit
-            }
-            val careful = loadCareful()
-            try {
-                if (!run.hold(careful)) return Refined(first, SecondPass.TIMEOUT)
-                val second = careful.open().use { it.accept(speech); it.finish() }
-                if (second.text.isBlank()) Refined(first, SecondPass.NOTHING_BETTER)
-                else Refined(Transcript(second.text, second.confidence, (listOf(first.text) + second.alternatives).filter { it.isNotBlank() && it != second.text }.distinct()), SecondPass.USED)
-            } finally {
-                careful.close()
-            }
-        } catch (_: Exception) {
-            Refined(first, if (run.abandoned) SecondPass.TIMEOUT else SecondPass.FAILED)
-        } catch (_: OutOfMemoryError) {
-            Refined(first, SecondPass.UNAVAILABLE, ModelGap.NOT_ENOUGH_RAM)
-        } catch (_: LinkageError) {
-            Refined(first, SecondPass.UNAVAILABLE, ModelGap.LOAD_FAILED)
+    private suspend fun read(first: Transcript, speech: FloatArray, plan: VoicePlan, run: Run): Reread = try {
+        val use = models.use(careful, plan.threads, keepWarmMs = 0, exclusive = !plan.together, load = load) { reader ->
+            if (run.hold(reader)) reader.open().use { it.accept(speech); it.finish() } else null
         }
+        when (use) {
+            is ModelUse.Missing -> Reread(first, SecondPass.UNAVAILABLE, use.gap)
+            is ModelUse.Done -> {
+                val second = use.value
+                when {
+                    second == null -> Reread(first, SecondPass.TIMEOUT)
+                    second.text.isBlank() -> Reread(first, SecondPass.NOTHING_BETTER)
+                    else -> Reread(Transcript(second.text, second.confidence, (listOf(first.text) + second.alternatives).filter { it.isNotBlank() && it != second.text }.distinct()), SecondPass.USED)
+                }
+            }
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        Reread(first, if (run.abandoned) SecondPass.TIMEOUT else SecondPass.FAILED)
+    } catch (_: OutOfMemoryError) {
+        Reread(first, SecondPass.UNAVAILABLE, ModelGap.NOT_ENOUGH_RAM)
+    } catch (_: LinkageError) {
+        Reread(first, SecondPass.UNAVAILABLE, ModelGap.LOAD_FAILED)
     }
 
     /** O reconhecedor em uso, para poder interrompê-lo de fora. */

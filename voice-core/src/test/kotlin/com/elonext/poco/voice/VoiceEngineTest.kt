@@ -34,6 +34,7 @@ import com.elonext.poco.voice.contracts.VoiceModelRole
 import com.elonext.poco.voice.governor.VoiceModels
 import com.elonext.poco.voice.governor.VoicePlanner
 import com.elonext.poco.voice.language.SpokenLanguage
+import com.elonext.poco.voice.model.SecondPass
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
@@ -327,9 +328,9 @@ class VoiceEngineTest {
     }
 
     @Test fun `segunda etapa entra na conta e falha inesperada vira resultado`() = run {
-        val room = Room(listOf("abre o sapo"), phrase, secondPass = { _, samples, _ -> assertTrue(samples.size > 16_000); Reread(Transcript("abre o zap", 0.95f), true, "usada") })
+        val room = Room(listOf("abre o sapo"), phrase, secondPass = { _, samples, _ -> assertTrue(samples.size > 16_000); Reread(Transcript("abre o zap", 0.95f), SecondPass.USED) })
         val turn = room.engine.listen()
-        assertTrue(turn.metrics.secondPass); assertTrue(turn.outcome is VoiceOutcome.Understood)
+        assertEquals(SecondPass.USED, turn.metrics.secondPass); assertTrue(turn.outcome is VoiceOutcome.Understood)
         val broken = Room(listOf("abre o zap"), phrase, secondPass = { _, _, _ -> error("quebrou") })
         assertEquals(VoiceReason.FAILED, broken.engine.listen().reason)
         assertEquals(VoiceState.IDLE, broken.engine.state.value)

@@ -1,9 +1,10 @@
 package com.elonext.poco.voice
 
+import com.elonext.poco.voice.audio.TurnEnd
 import com.elonext.poco.voice.command.VoiceOutcome
 import com.elonext.poco.voice.command.VoiceReason
-import com.elonext.poco.voice.audio.TurnEnd
 import com.elonext.poco.voice.contracts.SpeechProblem
+import com.elonext.poco.voice.model.SecondPass
 import kotlinx.serialization.Serializable
 
 /** Onde o turno está. As trocas permitidas ficam em [next]; qualquer outra é recusada. */
@@ -26,8 +27,7 @@ public enum class VoiceState {
 @Serializable
 public data class TurnMetrics(
     val recognizer: String? = null,
-    val secondPass: Boolean = false,
-    val secondPassNote: String? = null,
+    val secondPass: SecondPass = SecondPass.DISABLED,
     val audioMs: Long = 0,
     /** Do último som de voz até o fim do turno ser decidido. */
     val endWaitMs: Long? = null,

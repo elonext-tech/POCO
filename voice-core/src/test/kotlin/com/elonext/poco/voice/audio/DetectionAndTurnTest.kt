@@ -99,7 +99,7 @@ class DetectionAndTurnTest {
 
     @Test fun `espera cresce de frase completa para incompleta e tem limite`() {
         fun wait(c: PhraseCompleteness, s: EndOfSpeechSettings = EndOfSpeechSettings()): Int { val t = Turn(EndOfSpeech(s)); t.voice(960); val from = t.ms; assertNotNull(t.pause(5_000, c)); return t.ms - from }
-        assertEquals(512, wait(COMPLETE)); assertEquals(800, wait(UNKNOWN)); assertEquals(1_600, wait(INCOMPLETE))
+        assertEquals(512, wait(COMPLETE)); assertTrue(wait(UNKNOWN) in 1_200..1_216); assertEquals(1_600, wait(INCOMPLETE))
         assertTrue(wait(INCOMPLETE, EndOfSpeechSettings(pace = 1.5f)) in 2_400..2_432)
         assertTrue(wait(COMPLETE, EndOfSpeechSettings(pace = 0.8f)) in 400..432)
     }
@@ -114,7 +114,7 @@ class DetectionAndTurnTest {
     }
 
     @Test fun `estalo isolado nao reinicia a espera e voz retomada nao e cortada`() {
-        val end = EndOfSpeech()
+        val end = EndOfSpeech(EndOfSpeechSettings(unknownMs = 800))
         repeat(20) { end.accept(true) }
         repeat(22) { assertNull(end.accept(false)) }
         assertNull(end.accept(true)) // estalo de um quadro

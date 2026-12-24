@@ -8,6 +8,8 @@ import com.elonext.poco.voice.audio.ConversationMode
 import com.elonext.poco.voice.audio.EchoDecision
 import com.elonext.poco.voice.audio.EchoGuard
 import com.elonext.poco.voice.audio.EndOfSpeech
+import com.elonext.poco.voice.audio.EndOfSpeechSettings
+import com.elonext.poco.voice.audio.EnergyVoiceDetector
 import com.elonext.poco.voice.audio.PhraseCompleteness
 import com.elonext.poco.voice.audio.SoundState
 import com.elonext.poco.voice.audio.SpeechGate
@@ -16,11 +18,11 @@ import com.elonext.poco.voice.command.VoiceCommandRouter
 import com.elonext.poco.voice.command.VoiceOutcome
 import com.elonext.poco.voice.command.VoiceReason
 import com.elonext.poco.voice.contracts.AudioFrame
-import com.elonext.poco.voice.contracts.Captured
 import com.elonext.poco.voice.contracts.CaptureProblem
 import com.elonext.poco.voice.contracts.CaptureRequest
 import com.elonext.poco.voice.contracts.CaptureSession
 import com.elonext.poco.voice.contracts.CaptureStart
+import com.elonext.poco.voice.contracts.Captured
 import com.elonext.poco.voice.contracts.ContextPhrase
 import com.elonext.poco.voice.contracts.Microphone
 import com.elonext.poco.voice.contracts.ModelGap
@@ -37,6 +39,9 @@ import com.elonext.poco.voice.governor.ModelUse
 import com.elonext.poco.voice.governor.VoiceModels
 import com.elonext.poco.voice.governor.VoicePlan
 import com.elonext.poco.voice.language.PhraseSense
+import com.elonext.poco.voice.model.SecondPass
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineStart
@@ -57,11 +62,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.atomic.AtomicLong
 
-/** Resultado da segunda etapa. [note] sempre explica: usada, dispensada ou por que falhou. */
-public class Reread(public val transcript: Transcript, public val used: Boolean, public val note: String)
+/** Resultado da segunda etapa. [outcome] sempre explica: usada, dispensada ou por que falhou. */
+public class Reread(public val transcript: Transcript, public val outcome: SecondPass, public val gap: ModelGap? = null)
 
 /** Decide se a segunda etapa vale a pena e a executa. Nunca lança por falha do modelo: devolve o primeiro resultado com a nota. */
 public fun interface SecondReader { public suspend fun refine(first: Transcript, samples: FloatArray, plan: VoicePlan): Reread }
@@ -238,7 +241,7 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
             val refined = parts.secondPass?.refine(first, hearing.audio, plan)
             val transcript = refined?.transcript ?: first
             val textAt = clock.monotonicNs()
-            metrics = metrics.copy(secondPass = refined?.used ?: false, secondPassNote = refined?.note, finalMs = ms(textAt - hearing.endedAt), confidence = transcript.confidence)
+            metrics = metrics.copy(secondPass = refined?.outcome ?: SecondPass.DISABLED, finalMs = ms(textAt - hearing.endedAt), confidence = transcript.confidence)
             require(VoiceState.ACTING)
             val outcome = act(transcript, id, hearing)
             val done = clock.monotonicNs()
@@ -277,7 +280,9 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
         val profile = parts.calibration()
         val gate = SpeechGate(profile.gate)
         val gain = AdaptiveGain(profile.gain)
-        val end = EndOfSpeech(profile.endOfSpeech.copy(maxSpeechMs = minOf(profile.endOfSpeech.maxSpeechMs, plan.maxTurnMs)))
+        // Sem o modelo de voz o detector erra mais nas pausas, e a espera precisa ser maior.
+        val pace = if (detector is EnergyVoiceDetector) EndOfSpeechSettings.WITHOUT_MODEL.pace else profile.endOfSpeech.pace
+        val end = EndOfSpeech(profile.endOfSpeech.copy(maxSpeechMs = minOf(profile.endOfSpeech.maxSpeechMs, plan.maxTurnMs), pace = pace))
         detector.reset()
         val frames = Channel<FloatArray>(Channel.UNLIMITED) // Limitado pela duração máxima do turno.
         val waiting = AtomicInteger()
