@@ -1,0 +1,127 @@
+package com.elonext.poco.voice.language
+
+import com.elonext.poco.instant.contracts.AppNames
+import com.elonext.poco.instant.language.AliasDictionary
+import kotlinx.serialization.Serializable
+
+@Serializable
+public enum class CorrectionKind {
+    /** "abreofef": palavras coladas pelo reconhecedor. */
+    GLUED_WORDS,
+    /** "abra o EF", "abre o What's": grafia de nome que o modelo não conhece. */
+    APP_SPELLING,
+    /** "abaixo volume", "abriu o zap": conjugação trocada no começo de um comando. */
+    VERB_FORM,
+    /** Dicionário de pronúncia do proprietário. */
+    CUSTOM,
+}
+
+/** Transcrição pronta para interpretar. [original] nunca é perdido. */
+public class SpokenPhrase(
+    public val original: String,
+    public val text: String,
+    public val corrections: List<CorrectionKind>,
+    /** Quanto a correção enfraquece a certeza: 1 quando não há dúvida. */
+    public val trust: Float,
+) {
+    override fun toString(): String = "SpokenPhrase(${original.length} letras, $corrections)"
+}
+
+/**
+ * Corrige erros conhecidos do reconhecedor em português. Só age no começo de um pedido ("abre", "abaixa", "liga") e só quando o
+ * complemento é conhecido; qualquer outra frase volta igual. As regras saíram de transcrições reais.
+ */
+public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundled(), private val dictionary: () -> PronunciationDictionary? = { null }) {
+
+    public fun prepare(text: String): SpokenPhrase {
+        val fixes = ArrayList<CorrectionKind>()
+        var trust = 1f
+        var words = Words.split(text)
+        if (words.firstOrNull()?.plain == "tabora") { words = listOf(Word("tá", "ta"), Word("bora", "bora")) + words.drop(1); fixes += CorrectionKind.GLUED_WORDS }
+        dictionary()?.let { own -> own.apply(words)?.let { words = it; fixes += CorrectionKind.CUSTOM } }
+        val start = commandStart(words)
+        if (start < words.size) {
+            unglue(words, start)?.let { words = it; fixes += CorrectionKind.GLUED_WORDS }
+            verb(words, start)?.let { (fixed, certainty) -> words = fixed; trust = certainty; fixes += CorrectionKind.VERB_FORM }
+            app(words, start)?.let { words = it; fixes += CorrectionKind.APP_SPELLING }
+        }
+        return SpokenPhrase(text, if (fixes.isEmpty()) text else Words.join(words), fixes, trust)
+    }
+
+    /** Pula o que costuma vir antes do pedido: "tá, bora abrir…", "por favor, abre…", "não abre…". */
+    private fun commandStart(words: List<Word>): Int {
+        var i = 0
+        while (i < words.size && i < MAX_LEAD && words[i].plain in LEAD) i++
+        return i
+    }
+
+    /** "abreofef" e "abraozap": só separa quando o que sobra é um nome conhecido. */
+    private fun unglue(words: List<Word>, start: Int): List<Word>? {
+        val match = GLUED.matchEntire(words[start].plain) ?: return null
+        val (verb, article, rest) = match.destructured
+        if (!isFreeFire(rest) && names.find(rest).none { it.exact }) return null
+        return words.take(start) + listOf(verb, article, rest).map { Word(it, it) } + words.drop(start + 1)
+    }
+
+    private fun verb(words: List<Word>, start: Int): Pair<List<Word>, Float>? {
+        val said = words[start].plain
+        val rest = words.drop(start + 1).filter { it.plain !in ARTICLES }
+        val target = rest.firstOrNull()?.plain ?: return null
+        val (fixed, certainty) = when {
+            // "abaixo volume" e "aumento o volume" não são frases; o comando é certo.
+            target in ADJUSTABLE && said in ADJUST -> ADJUST.getValue(said) to 1f
+            target in SWITCHED && said in SWITCH -> SWITCH.getValue(said) to 1f
+            // "abriu o zap" pode ser relato: vale como pedido, mas com menos certeza.
+            said in OPENED && known(rest) -> "abre" to if (start > 0 && words[start - 1].plain in INVITES) 1f else UNSURE
+            else -> return null
+        }
+        return words.take(start) + Word(fixed, fixed) + words.drop(start + 1) to certainty
+    }
+
+    private fun known(rest: List<Word>): Boolean =
+        rest.isNotEmpty() && (1..minOf(3, rest.size)).any { size -> rest.take(size).joinToString(" ") { it.plain }.let { name -> isFreeFire(name.replace(" ", "")) || names.find(name).any { it.exact } } }
+
+    /** Só mexe no complemento de "abre", nunca em palavra solta. */
+    private fun app(words: List<Word>, start: Int): List<Word>? {
+        if (words[start].plain !in OPEN) return null
+        var from = start + 1
+        while (from < words.size && words[from].plain in ARTICLES + CONTAINERS) from++
+        var to = words.size
+        while (to > from && words[to - 1].plain in COURTESY) to--
+        if (from >= to) return null
+        val name = words.subList(from, to).joinToString("") { it.plain }
+        val fixed = when {
+            // Continua "FF": com Free Fire e Free Fire MAX instalados, quem decide é a pessoa.
+            isFreeFire(name) -> if (name == "ff" || name == "efeefe") return null else "FF"
+            FREE_CUT.matches(name) -> "Free Fire"
+            name == "whats" && words[from].raw.any { it == '\'' || it == '’' } -> "Whats"
+            else -> return null
+        }
+        if (words.subList(from, to).joinToString(" ") { it.plain } == Words.plainPhrase(fixed)) return null
+        return words.take(from) + Words.split(fixed) + words.drop(to)
+    }
+
+    /** Todas as grafias observadas de "FF" e "efe efe": F, EF, IFF, Fif, Fef, efefe. "fé" e "fio" ficam de fora. */
+    private fun isFreeFire(name: String): Boolean = FF.matches(name)
+
+    private companion object {
+        const val MAX_LEAD = 8
+        const val UNSURE = 0.5f
+        val FF = Regex("[eih]?f+|[eih]?f+[ei]?[eih]?f+[ei]?|efe")
+        val FREE_CUT = Regex("(free|fri|fre)(f|fi|fe|fai|fir)?")
+        val GLUED = Regex("(abre|abra|abri)(o|a)(.{1,14})")
+        val LEAD = setOf(
+            "ta", "to", "estou", "com", "pressa", "bora", "vamos", "entao", "por", "favor", "nao", "oi", "ei", "elonext", "ce", "voce", "pode", "poderia", "consegue", "me", "ai", "quero", "que", "agora",
+        )
+        val INVITES = setOf("bora", "vamos")
+        val OPEN = setOf("abre", "abra", "abri", "abrir", "inicia", "inicie", "roda", "rode")
+        val OPENED = setOf("abriu", "abro", "abrah", "abreiro")
+        val ADJUST = mapOf("abaixo" to "abaixa", "aumento" to "aumenta", "abaixou" to "abaixa", "aumentou" to "aumenta", "diminuo" to "diminui")
+        val ADJUSTABLE = setOf("volume", "som", "musica", "brilho")
+        val SWITCH = mapOf("ligo" to "liga", "desligo" to "desliga")
+        val SWITCHED = setOf("lanterna", "luz")
+        val ARTICLES = setOf("o", "a", "no", "na", "um", "uma", "meu")
+        val CONTAINERS = setOf("jogo", "aplicativo", "app")
+        val COURTESY = setOf("ai", "ae", "por", "favor", "agora", "para", "pra", "mim", "logo", "ja")
+    }
+}
