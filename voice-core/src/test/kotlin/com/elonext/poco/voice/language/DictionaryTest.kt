@@ -43,9 +43,23 @@ class DictionaryTest {
         assertEquals(PronunciationProblem.EXISTING_APP, problem("zap"))
         assertEquals(PronunciationProblem.COMMAND_WORD, problem("abre tudo"))
         assertEquals(PronunciationProblem.COMMON_WORD, problem("casa"))
+        for (reply in listOf("Sim!", "confirmo", "pode sim", "isso mesmo", "ok", "claro")) {
+            assertEquals(PronunciationProblem.COMMAND_WORD, (own.save(Pronunciation(reply, setOf("dudu"))) as PronunciationChange.Refused).problem)
+        }
+        assertEquals(PronunciationProblem.COMMAND_WORD, problem("nunca mais"))
+        assertEquals(PronunciationProblem.COMMAND_WORD, problem("não quero"))
+        assertEquals(PronunciationProblem.COMMAND_WORD, (own.save(Pronunciation("abre o zap", setOf("dudu"))) as PronunciationChange.Refused).problem)
         assertEquals(PronunciationProblem.OTHER_NAME, problem("elonex"))
         assertEquals(PronunciationProblem.EMPTY, (own.save(Pronunciation("!!", emptySet())) as PronunciationChange.Refused).problem)
         assertEquals(before, own.all)
+    }
+
+    @Test fun `dicionario antigo nao pode transformar negacao em comando`() {
+        val store = FileVoiceStorage(folder.root)
+        store.write("pronuncias", """[{"name":"abre o zap","heardAs":["nunca mais"]}]""".encodeToByteArray())
+        val own = PronunciationDictionary(store)
+        assertTrue(own.recovered)
+        assertEquals("nunca mais", SpokenLanguage(dictionary = { own }).prepare("nunca mais").text)
     }
 
     @Test fun `arquivo estragado volta ao padrao e avisa`() {

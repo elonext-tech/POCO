@@ -46,8 +46,12 @@ public class PronunciationDictionary(private val storage: VoiceStorage? = null, 
     init {
         val saved = storage?.read(KEY)
         val read = saved?.let { bytes -> runCatching { JSON.decodeFromString<List<Pronunciation>>(bytes.decodeToString()) }.getOrNull() }
-        recovered = saved != null && read == null
-        entries = (read ?: DEFAULTS).associateBy { Words.plainPhrase(it.name) }
+        // Também recusa regras antigas que apagam negações ou inserem comandos.
+        val safe = read?.filterNot { entry ->
+            protectedWords(Words.plainPhrase(entry.name)) || entry.heardAs.any { protectedWords(Words.plainPhrase(it)) }
+        }
+        recovered = saved != null && (read == null || safe?.size != read.size)
+        entries = (safe ?: DEFAULTS).associateBy { Words.plainPhrase(it.name) }
     }
 
     public val all: List<Pronunciation> get() = entries.values.toList()
@@ -85,9 +89,10 @@ public class PronunciationDictionary(private val storage: VoiceStorage? = null, 
         if (key.isEmpty()) return no(PronunciationProblem.EMPTY, "O nome precisa ter letras")
         if (key.length > MAX_LENGTH || heard.any { it.length > MAX_LENGTH } || heard.size > MAX_VARIANTS) return no(PronunciationProblem.TOO_LONG, "Use até $MAX_LENGTH letras e $MAX_VARIANTS variações")
         if (key !in entries && entries.size >= MAX_ENTRIES) return no(PronunciationProblem.FULL, "O dicionário aceita até $MAX_ENTRIES nomes")
+        if (protectedWords(key)) return no(PronunciationProblem.COMMAND_WORD, "O nome contém palavra de comando")
         for (said in heard) {
             if (said in COMMON) return no(PronunciationProblem.COMMON_WORD, "\"$said\" é palavra comum e seria trocada em outras frases")
-            if (said.split(' ').any { it in COMMANDS }) return no(PronunciationProblem.COMMAND_WORD, "\"$said\" contém palavra de comando")
+            if (protectedWords(said)) return no(PronunciationProblem.COMMAND_WORD, "\"$said\" contém palavra de comando")
             if (apps.find(said).any { it.exact }) return no(PronunciationProblem.EXISTING_APP, "\"$said\" já é nome de aplicativo")
             entries.values.firstOrNull { other -> Words.plainPhrase(other.name).let { it != key && (it == said || said in other.heardAs) } }
                 ?.let { return no(PronunciationProblem.OTHER_NAME, "\"$said\" já pertence a ${it.name}") }
@@ -128,7 +133,10 @@ public class PronunciationDictionary(private val storage: VoiceStorage? = null, 
             "o a os as um uma de do da em no na e ou que se eu tu ele ela nos eles voce me te lhe meu seu isso isto este esse aquele aqui ali la ja nao sim por para com sem mais menos muito pouco " +
                 "bem mal hoje ontem amanha agora depois antes quando onde como quem qual porque ser estar ter fazer ir vir ver dar dizer casa dia hora tempo vida ano mundo homem mulher filho filha amigo amiga pai mae it ti ai i t"
             ).split(' ').toSet()
-        private val COMMANDS = "abre abra abrir abri liga ligue ligar desliga desligue desligar aumenta aumente aumentar abaixa abaixe abaixar diminui diminuir toca toque pausa volume lanterna horas alarme cancela cancelar para pare".split(' ').toSet()
+        private fun protectedWords(text: String): Boolean = text.split(' ').any { it in COMMANDS || it in DENIALS || it in CONFIRMATIONS }
+        private val CONFIRMATIONS = setOf("sim", "confirmo", "confirma", "pode", "isso", "ok", "claro")
+        private val DENIALS = setOf("nenhum", "nenhuma", "nao", "n", "nn", "naum", "num", "nun", "nem", "nunca", "jamais", "deixa", "esquece")
+        private val COMMANDS = "inicia inicie roda rode abre abra abrir abri liga ligue ligar desliga desligue desligar aumenta aumente aumentar abaixa abaixe abaixar diminui diminuir toca toque pausa volume lanterna horas alarme cancela cancelar para pare".split(' ').toSet()
     }
 }
 

@@ -62,7 +62,10 @@ class VoicePlannerTest {
         assertEquals(setOf(VoiceModelRole.FAST_RECOGNIZER, VoiceModelRole.SYNTHESIZER), models.active)
         models.use(CAREFUL, 2, 10_000, false, { careful }) { assertEquals(1, fast.closed) }
         assertFalse(VoiceModelRole.FAST_RECOGNIZER in models.active)
-        models.use(SPEECH, 2, 10_000, true, { error("já carregado") }) { _: Engine -> }
+        models.use(SPEECH, 2, 10_000, true, { error("já carregado") }) { _: Engine ->
+            assertEquals(setOf(VoiceModelRole.SYNTHESIZER), models.active)
+            assertEquals(1, careful.closed)
+        }
         models.use(FAST, 2, 10_000, true, { Engine() }) { assertEquals(setOf(VoiceModelRole.FAST_RECOGNIZER), models.active) }
         assertEquals(1, speech.closed); assertEquals(1, careful.closed)
         assertEquals(FAST.memoryBytes, broker.held.get())
@@ -81,6 +84,31 @@ class VoicePlannerTest {
         runCatching { models.use(SMALL, 2, 0, false, { engine }) { error("uso falhou") } }
         assertEquals(1, engine.closed); assertEquals(0L, broker.held.get())
         assertTrue(host.admit(com.elonext.poco.core.policy.WorkRequest("x", WorkPriority.USER_VISIBLE, 0, true)) is com.elonext.poco.core.policy.Admission.Granted)
+    }
+
+    @Test fun `erro ao fechar um modelo nao prende a reserva dos demais`() = runBlocking {
+        val broker = CountingBroker()
+        val models = VoiceModels(FakeHost(policy(2_000)), VoiceMemoryPolicy(broker), FakeClock())
+        val speech = Engine()
+        models.use(FAST, 2, 10_000, false, { AutoCloseable { error("falha no fechamento") } }) {}
+        models.use(SPEECH, 2, 10_000, false, { speech }) {}
+        val failure = runCatching { models.use(SPEECH, 2, 10_000, true, { Engine() }) {} }
+        assertTrue(failure.isFailure)
+        assertEquals(1, speech.closed)
+        assertEquals(0L, broker.held.get())
+    }
+
+    @Test fun `pressao durante a carga impede reter o modelo depois do comando`() = runBlocking {
+        val broker = CountingBroker()
+        val models = VoiceModels(FakeHost(policy(2_000)), VoiceMemoryPolicy(broker), FakeClock())
+        val engine = Engine()
+        val result = models.use(FAST, 2, 60_000, false, { models.release(); engine }) {
+            assertEquals(0, it.closed)
+            "feito"
+        }
+        assertEquals("feito", (result as ModelUse.Done).value)
+        assertEquals(1, engine.closed)
+        assertEquals(0L, broker.held.get())
     }
 
     @Test fun `pressao solta o ocioso e deixa terminar o que esta em uso`() = runBlocking {

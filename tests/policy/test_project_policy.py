@@ -120,8 +120,15 @@ class VoicePolicyTest(unittest.TestCase):
         }
         files = self.sources()
         self.assertGreater(len(files), 25)
-        found = [f"{f.name}: {why}" for f in files for code in [re.sub(r"//.*|/\*.*?\*/", "", f.read_text("utf-8"))]
-                 for why, pattern in forbidden.items() if re.search(pattern, code)]
+        found = []
+        for f in files:
+            code = re.sub(r"//.*|/\*.*?\*/", "", f.read_text("utf-8"))
+            if f.name == "AudioDevices.kt":
+                # Apenas a recusa explícita da entrada virtual. Qualquer outro uso continua proibido.
+                denial = r"(?m)^[ \t]*AudioDeviceInfo\.TYPE_REMOTE_SUBMIX -> null[ \t]*$"
+                code, count = re.subn(denial, "", code)
+                self.assertEqual(1, count)
+            found.extend(f"{f.name}: {why}" for why, pattern in forbidden.items() if re.search(pattern, code))
         self.assertEqual([], found)
 
     def test_core_has_no_android_and_no_model_in_the_repository(self):

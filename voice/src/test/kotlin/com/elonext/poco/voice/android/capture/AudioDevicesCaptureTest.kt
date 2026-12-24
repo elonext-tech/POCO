@@ -45,6 +45,7 @@ class AudioDevicesCaptureTest {
             AudioDeviceInfo.TYPE_USB_HEADSET to InputKind.USB, AudioDeviceInfo.TYPE_USB_DEVICE to InputKind.USB, AudioDeviceInfo.TYPE_IP to InputKind.OTHER,
         )
         for ((type, kind) in expected) assertEquals(kind, AudioDevices.kind(type))
+        assertEquals(null, AudioDevices.kind(AudioDeviceInfo.TYPE_REMOTE_SUBMIX))
         assertEquals(null, AudioDevices.kind(AudioDeviceInfo.TYPE_TELEPHONY))
     }
 

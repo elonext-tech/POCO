@@ -11,6 +11,18 @@ import kotlin.math.sqrt
 
 @Category(RealModel::class)
 class OtherModelsTest {
+    @Test fun sileroSilenceAndReset() {
+        val silence = FloatArray(512)
+        SileroDetector(Lab.models.resolve("silero/silero_vad.onnx")).use { vad ->
+            val initial = vad.probability(silence)
+            repeat(100) {
+                org.junit.Assert.assertTrue(vad.probability(silence) in 0f..0.1f)
+            }
+            vad.reset()
+            org.junit.Assert.assertEquals(initial, vad.probability(silence), 0.000005f)
+        }
+    }
+
     @Test fun `Silero igual ao onnxruntime de referencia e reinicia limpo`() {
         SileroDetector(Lab.models.resolve("silero/silero_vad.onnx")).use { vad ->
             for ((name, text) in Reference.of("silero")) {

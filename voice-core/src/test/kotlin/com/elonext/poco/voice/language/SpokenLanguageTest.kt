@@ -36,9 +36,15 @@ class SpokenLanguageTest {
         for (text in listOf("Vá para casa", "vai para a escola", "Que dia é esse?", "Quanto é isso, mãe?", "dois, mais dois")) assertEquals(text, fixed(text))
     }
 
+    @Test fun `retira apenas o resultado falado comprovado depois da pausa`() {
+        assertEquals("Quanto é três mais cinco", fixed("Quanto é três, mais cinco, oito"))
+        assertEquals("Quanto é três mais cinco, nove", fixed("Quanto é três mais cinco, nove"))
+        assertEquals("Quanto é três mais cinco, não", fixed("Quanto é três mais cinco, não"))
+    }
+
     @Test fun `frase correta nao muda`() {
         for (text in listOf(
-            "Abre o WhatsApp", "Que horas são?", "Ele abriu o zap ontem", "Moro logo abaixo", "O volume é único", "Tenho fé", "abre o Facebook", "abre o fio", "abre o Free Fire MAX", "abre o jogo", "Abraão chegou cedo",
+            "Abre o WhatsApp", "Que horas são?", "Ele abriu o zap ontem", "Moro logo abaixo", "O volume é único", "Tenho fé", "abre o Facebook", "abre o fio", "abre o free", "abre o fri", "abre o Free Fire MAX", "abre o jogo", "Abraão chegou cedo",
             "efeito estufa", "Aumento de salário", "eu ligo para ela", "abre a porta", "Não abre o zap", "o chefe e o Jeff", "",
         )) {
             val phrase = language.prepare(text)

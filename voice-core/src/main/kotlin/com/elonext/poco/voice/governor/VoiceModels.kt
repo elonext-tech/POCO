@@ -39,6 +39,7 @@ public class VoiceModels(private val host: AgentOrchestratorHost, private val me
     /** Um carregamento por vez: dois modelos grandes nunca entram juntos por corrida. */
     private val loading = Mutex()
     private var closed = false
+    private var releaseGeneration = 0L
 
     public val active: Set<VoiceModelRole> get() = synchronized(lock) { loaded.keys.toSet() }
 
@@ -75,22 +76,26 @@ public class VoiceModels(private val host: AgentOrchestratorHost, private val me
 
     private suspend fun ready(model: VoiceModel, threads: Int, exclusive: Boolean, load: () -> AutoCloseable): ModelUse<Loaded> = loading.withLock {
         val out = ArrayList<Loaded>()
-        var busy = false
+        val generation: Long
         val current = synchronized(lock) {
             if (closed) return ModelUse.Missing(ModelGap.NOT_ADMITTED, "Voz encerrada")
-            val same = loaded[model.role]
-            if (same != null && same.model.id == model.id && same.threads == threads && !same.doomed) {
-                same.users++
-                same
-            } else {
-                loaded.values.filter { ROLES[it.model.role] == ROLES[model.role] || exclusive && it.model.role in LARGE }.forEach { if (it.users > 0) busy = true else out += it }
-                if (!busy) out.forEach { loaded -= it.model.role }
-                null
+            generation = releaseGeneration
+            val reusable = loaded[model.role]?.takeIf { it.model == model && it.threads == threads && !it.doomed }
+            // A exclusividade vale também quando o modelo pedido já está em memória.
+            loaded.values.filterTo(out) {
+                it !== reusable && (ROLES[it.model.role] == ROLES[model.role] || exclusive && it.model.role in LARGE)
             }
+            if (out.any { it.users > 0 }) return ModelUse.Missing(ModelGap.NOT_ADMITTED, "Outro modelo de voz está em uso")
+            out.forEach { loaded -= it.model.role }
+            reusable?.also { it.users++ }
+        }
+        try {
+            freeAll(out)
+        } catch (failure: Throwable) {
+            if (current != null) giveBack(current, 0)
+            throw failure
         }
         if (current != null) return ModelUse.Done(current)
-        if (busy) return ModelUse.Missing(ModelGap.NOT_ADMITTED, "Outro modelo de voz está em uso")
-        out.forEach { it.free() }
         val lease = when (val grant = memory.open(ROLES.getValue(model.role), model.memoryBytes)) {
             is MemoryGrant.Lease -> grant
             is MemoryGrant.Refused -> return ModelUse.Missing(if (grant.reason == RefusalReason.CLOSED) ModelGap.NOT_ADMITTED else ModelGap.NOT_ENOUGH_RAM, grant.detail)
@@ -103,11 +108,28 @@ public class VoiceModels(private val host: AgentOrchestratorHost, private val me
             }
             lease.commit()
             val fresh = Loaded(model, threads, engine, lease).also { it.users = 1 }
-            kept = synchronized(lock) { (!closed).also { if (it) loaded[model.role] = fresh } }
+            kept = synchronized(lock) {
+                // A pressão pode chegar durante a abertura do arquivo. Termine o uso sem manter o modelo ocioso.
+                fresh.doomed = generation != releaseGeneration
+                if (!closed) loaded[model.role] = fresh
+                !closed
+            }
             if (kept) return ModelUse.Done(fresh)
             engine.close()
             return ModelUse.Missing(ModelGap.NOT_ADMITTED, "Voz encerrada")
         } finally { if (!kept) lease.close() }
+    }
+
+    private fun freeAll(models: List<Loaded>) {
+        var failure: Throwable? = null
+        for (model in models) {
+            try {
+                model.free()
+            } catch (error: Throwable) {
+                if (failure == null) failure = error else failure.addSuppressed(error)
+            }
+        }
+        failure?.let { throw it }
     }
 
     private fun giveBack(held: Loaded, keepWarmMs: Long) {
@@ -133,17 +155,18 @@ public class VoiceModels(private val host: AgentOrchestratorHost, private val me
             next = (idle - gone.toSet()).minOfOrNull { it.keepMs - (now - it.idleSince) / 1_000_000 }?.coerceAtLeast(1)
             gone
         }
-        out.forEach { it.free() }
+        freeAll(out)
         return next
     }
 
     /** Pressão de memória, calor ou bateria: o ocioso sai agora e o que está em uso sai ao terminar, sem cortar o comando em curso. Devolve os bytes soltos. */
     public fun release(): Long {
         val out = synchronized(lock) {
+            releaseGeneration++
             loaded.values.forEach { it.doomed = true }
             loaded.values.filter { it.users == 0 }.also { free -> free.forEach { loaded -= it.model.role } }
         }
-        out.forEach { it.free() }
+        freeAll(out)
         return out.sumOf { it.model.memoryBytes }
     }
 

@@ -138,7 +138,7 @@ public class PocoVoice internal constructor(
     /** Só o que está completo e serve neste aparelho. */
     private fun installed(): List<VoiceModel> = catalog.filter { store.state(it) is ModelState.Ready }
 
-    private fun ready(model: VoiceModel): Path = when (val state = store.state(model)) {
+    private fun ready(model: VoiceModel): Path = when (val state = store.verify(model)) {
         is ModelState.Ready -> state.folder
         is ModelState.Missing -> throw IllegalStateException("${model.id}: ${state.gap}")
     }

@@ -64,6 +64,31 @@ class VoiceCommandRouterTest {
         assertTrue(phone.executor.done.isEmpty())
     }
 
+    @Test fun `hipoteses tardias e excesso de alternativas nao autorizam acao`() = runTest {
+        for (n in listOf(8, 20)) {
+            val phone = Phone()
+            val others = List(n) { "abre o zap" } + "não abre o zap"
+            phone.router().hear("abre o zap", 0.95f, *others.toTypedArray())
+            assertTrue(phone.executor.done.isEmpty())
+        }
+    }
+
+    @Test fun `iluminacao domestica nao e a lanterna`() = runTest {
+        for (text in listOf("Ligar luzes.", "Apague as luzes.", "Acenda as luzes")) {
+            val phone = Phone()
+            assertTrue(phone.router().hear(text) is VoiceOutcome.NotRecognized)
+            assertTrue(phone.executor.done.isEmpty())
+        }
+    }
+
+    @Test fun `nomes separados pelo reconhecedor chegam ao app certo`() = runTest {
+        for ((text, app) in listOf("abre z ap" to WHATSAPP, "abre what s app" to WHATSAPP, "abre f f" to FREE_FIRE, "abre free fi re" to FREE_FIRE)) {
+            val phone = Phone()
+            phone.router().hear(text)
+            assertEquals(text, listOf(Action.OpenApp(app)), phone.executor.done.toList())
+        }
+    }
+
     @Test fun `os quatro resultados sao distintos e tem motivo`() = runTest {
         val phone = Phone(WHATSAPP, FREE_FIRE, FREE_FIRE_MAX)
         val router = phone.router()
@@ -88,6 +113,15 @@ class VoiceCommandRouterTest {
         assertEquals(VoiceReason.STILL_UNCLEAR, (router.hear("abre o FF") as VoiceOutcome.NotRecognized).reason)
         phone.clock.advance(5_000)
         assertTrue("depois da orientação pode perguntar de novo", router.hear("abre o FF") is VoiceOutcome.Ambiguous)
+    }
+
+    @Test fun `recusa local invalida confirmacao pendente`() = runTest {
+        val phone = Phone()
+        val router = phone.router()
+        val ask = router.hear("abre o zap", 0.55f) as VoiceOutcome.Ambiguous
+        router.hear("ligar luzes")
+        router.confirm(ask.confirmation!!, true)
+        assertTrue(phone.executor.done.isEmpty())
     }
 
     @Test fun `certeza baixa nao age e media pergunta`() = runTest {

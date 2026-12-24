@@ -2,6 +2,9 @@ package com.elonext.poco.voice.language
 
 import com.elonext.poco.instant.contracts.AppNames
 import com.elonext.poco.instant.language.AliasDictionary
+import com.elonext.poco.instant.language.LanguageNormalizer
+import com.elonext.poco.instant.utility.CalculationException
+import com.elonext.poco.instant.utility.Calculator
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -59,6 +62,20 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
     private fun sum(words: List<Word>): List<Word>? {
         if (words.firstOrNull()?.plain != "quanto") return null
         val fixed = words.mapIndexed { i, word -> if (word.raw.endsWith(',') && words.getOrNull(i + 1)?.plain in OPERATIONS) Word(word.raw.trimEnd(','), word.plain) else word }
+        // Às vezes o ASR completa a conta com a resposta. Só retira um inteiro falado
+        // depois de vírgula se o próprio calculador confirmar a igualdade exata.
+        if (fixed.size >= 6 && fixed[1].plain == "e" && fixed[fixed.lastIndex - 1].raw.endsWith(',') &&
+            fixed.last().raw.all { it.isLetter() } && fixed.any { it.plain in OPERATIONS }) {
+            val expression = LanguageNormalizer.normalize(Words.join(fixed.drop(2).dropLast(1)).dropLast(1)).text
+            val answer = LanguageNormalizer.normalize(fixed.last().raw).text.toLongOrNull()
+            if (answer != null) {
+                val value = try { Calculator.evaluate(expression) } catch (_: CalculationException) { null }
+                if (value != null && value.compareTo(answer.toBigDecimal()) == 0) {
+                    val last = fixed[fixed.lastIndex - 1]
+                    return fixed.dropLast(2) + Word(last.raw.dropLast(1), last.plain)
+                }
+            }
+        }
         return fixed.takeIf { new -> new.indices.any { new[it].raw != words[it].raw } }
     }
 
@@ -124,12 +141,16 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         val name = words.subList(from, to).joinToString("") { it.plain }
         val fixed = when {
             // Continua "FF": com Free Fire e Free Fire MAX instalados, quem decide é a pessoa.
-            isFreeFire(name) -> if (name == "ff" || name == "efeefe") return null else "FF"
+            isFreeFire(name) -> "FF"
             FREE_CUT.matches(name) -> "Free Fire"
+            name == "whatsapp" && to - from > 1 -> "WhatsApp"
+            name == "zap" && to - from > 1 -> "zap"
+            name == "freefire" && to - from > 1 -> "Free Fire"
             name == "whats" && words[from].raw.any { it == '\'' || it == '’' } -> "Whats"
             else -> return null
         }
-        if (words.subList(from, to).joinToString(" ") { it.plain } == Words.plainPhrase(fixed)) return null
+        val original = words.subList(from, to).joinToString(" ") { it.plain }
+        if (original == "efe efe" || original == "whats app" || original == Words.plainPhrase(fixed) && fixed != "Whats") return null
         return words.take(from) + Words.split(fixed) + words.drop(to)
     }
 
@@ -140,7 +161,7 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         const val MAX_LEAD = 8
         const val UNSURE = 0.5f
         val FF = Regex("([eih]?f+|[eih]?f+[ei]?[eih]?f+[ei]?)s?|efe")
-        val FREE_CUT = Regex("(free|fri|fre)(f|fi|fe|fai|fir)?")
+        val FREE_CUT = Regex("(free|fri|fre)(f|fi|fe|fai|fir)")
         val GLUED = Regex("(abre|abra|abri)(o|a)(.{1,14})")
         val LEAD = setOf(
             "ta", "to", "estou", "com", "pressa", "bora", "vamos", "entao", "por", "favor", "nao", "oi", "ei", "elonext", "ce", "voce", "pode", "poderia", "consegue", "me", "ai", "quero", "que", "agora",

@@ -175,7 +175,6 @@ private class Session(private val recorder: Recorder, private val lease: Lease, 
         var empty = 0
         var zeros = 0L
         var reads = 0
-        var routed = false
         while (true) {
             problem.get()?.let { return it }
             val count = recorder.read(buffer)
@@ -186,14 +185,13 @@ private class Session(private val recorder: Recorder, private val lease: Lease, 
                 Thread.sleep(EMPTY_WAIT_MS)
                 continue
             }
+            // A preferência do AudioRecord não garante a rota efetiva. Não publique áudio de outra entrada.
+            if (deviceId != null && recorder.routedDevice() != deviceId) return CaptureProblem.DISCONNECTED
             empty = 0
             if (reads++ % CHECK_EVERY == 0) {
                 val silenced = recorder.silenced()
                 if (silenced == true) return CaptureProblem.SILENCED
                 if (silenced != null) zeros = Long.MIN_VALUE
-                if (deviceId != null) recorder.routedDevice().let { now ->
-                    if (now == deviceId) routed = true else if (routed && now != null) return CaptureProblem.DISCONNECTED
-                }
             }
             if (zeros >= 0) {
                 zeros = if ((0 until count).all { buffer[it] == 0f }) zeros + count else 0

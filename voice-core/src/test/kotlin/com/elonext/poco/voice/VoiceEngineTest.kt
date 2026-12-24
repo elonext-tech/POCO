@@ -36,6 +36,8 @@ import com.elonext.poco.voice.governor.VoicePlanner
 import com.elonext.poco.voice.language.SpokenLanguage
 import com.elonext.poco.voice.model.SecondPass
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
@@ -206,6 +208,19 @@ class VoiceEngineTest {
         assertFalse(VoiceState.SPEAKING in VoiceState.LISTENING.next)
         assertFalse(VoiceState.RECOGNIZING in VoiceState.IDLE.next)
         assertTrue(VoiceState.entries.filter { it != VoiceState.CLOSED }.all { VoiceState.CLOSED in it.next })
+    }
+
+    @Test fun `interrupcao por toque funciona ao entrar em SPEAKING`() = run {
+        val room = Room(listOf("Abre o zap"), phrase, voice = FakeVoice(hold = true))
+        val stopped = async(Dispatchers.Unconfined) {
+            room.engine.state.first { it == VoiceState.SPEAKING }
+            room.engine.stopSpeaking()
+        }
+        val turn = async { room.engine.listen() }
+        assertTrue(stopped.await())
+        turn.await()
+        assertTrue(room.voice!!.stops.get() > 0)
+        room.released()
     }
 
     @Test fun `cancelar ouvindo e falando solta tudo e o motor continua util`() = run {

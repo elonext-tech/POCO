@@ -20,11 +20,25 @@ public class VoiceCommandRouter(private val instant: InstantEngine, private val 
 
     /** [turnId] identifica a fala: o mesmo turno nunca executa duas vezes. */
     public suspend fun route(transcript: Transcript, turnId: String): VoiceOutcome {
-        if (transcript.text.none { it.isLetterOrDigit() }) return VoiceOutcome.NotRecognized(VoiceReason.NO_WORDS, "Não consegui entender as palavras. Pode repetir?")
+        if (transcript.text.none { it.isLetterOrDigit() }) return reject(VoiceReason.NO_WORDS, "Não consegui entender as palavras. Pode repetir?")
+        // Nunca truncar hipóteses: a primeira descartada pode negar a ação.
+        if (transcript.alternatives.size > MAX_ALTERNATIVES) {
+            return reject(VoiceReason.SEVERAL_MEANINGS, "Ouvi várias possibilidades. Pode repetir?")
+        }
         val spoken = language.prepare(transcript.text)
         val certainty = scale.certainty(transcript.confidence)?.times(spoken.trust) ?: spoken.trust.takeIf { it < 1f }
-        val others = transcript.alternatives.take(MAX_ALTERNATIVES).map { language.prepare(it).text }.filter { it != spoken.text }.distinct()
+        val others = transcript.alternatives.map { language.prepare(it).text }.filter { it != spoken.text }.distinct()
+        // A aproximação de "luzes" para "luz" pode ligar a lanterna em vez da iluminação da casa.
+        if (LIGHTS.matches(spoken.text.trim()) || others.any { LIGHTS.matches(it.trim()) }) {
+            return reject(VoiceReason.NOT_A_COMMAND, "Só controlo a lanterna do aparelho. Diga lanterna para usá-la.")
+        }
         return outcome(instant.handle(InstantRequest(spoken.text, turnId, InputSource.SPEECH, others, certainty)))
+    }
+
+    private fun reject(reason: VoiceReason, message: String): VoiceOutcome {
+        // O Instant não recebeu este turno. Uma resposta futura não pode confirmar a pergunta anterior.
+        cancel()
+        return VoiceOutcome.NotRecognized(reason, message)
     }
 
     public suspend fun confirm(token: String, accepted: Boolean): VoiceOutcome = outcome(instant.confirm(token, accepted))
@@ -67,5 +81,8 @@ public class VoiceCommandRouter(private val instant: InstantEngine, private val 
         VoiceOutcome.NotRecognized(VoiceReason.STILL_UNCLEAR, "Ainda não entendi. Diga o pedido completo, por exemplo: abre o WhatsApp.")
     }
 
-    private companion object { const val MAX_ALTERNATIVES = 8 }
+    private companion object {
+        const val MAX_ALTERNATIVES = 20
+        val LIGHTS = Regex("""(?:ligar?|ligue|desligar?|desligue|acend[ae]|acender|apagar?|apague)\s+(?:as\s+)?luzes[.!?]*""", RegexOption.IGNORE_CASE)
+    }
 }

@@ -403,12 +403,14 @@ public class VoiceEngine(private val parts: VoiceParts, public val config: Voice
 
     private suspend fun say(text: String, mic: CaptureSession?, detector: VoiceDetector, last: Boolean): Spoken {
         val voice = if (text.isBlank()) null else parts.voice()
-        if (voice == null || !move(VoiceState.SPEAKING)) return Spoken(null, null, if (voice == null && text.isNotBlank()) SpeechProblem.NO_LOCAL_VOICE else null)
+        if (voice == null) return Spoken(null, null, if (text.isNotBlank()) SpeechProblem.NO_LOCAL_VOICE else null)
         var problem: SpeechProblem? = null
         val live = Live()
         val talk = Talk(voice)
+        // Quem observar SPEAKING já precisa conseguir interromper a resposta.
         speaking = talk
         try {
+            if (!move(VoiceState.SPEAKING)) return Spoken(null, null)
             coroutineScope {
                 val listener = if (mic == null || last) null else launch {
                     val interrupt = BargeInDetector()
