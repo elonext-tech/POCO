@@ -299,6 +299,23 @@ class VoiceEngineTest {
         assertEquals(0, room.mic.opened.get())
     }
 
+    @Test fun `parcial durante a fala nao dispara acao antes do fim`() = run {
+        val resume = CompletableDeferred<Unit>()
+        val hold: suspend () -> Unit = { resume.await() }
+        val room = Room(listOf("abre o zap"), voiced(10) + listOf<Any>(hold) + voiced(20) + quiet(80), partials = { "abre" })
+        val listening = async { room.engine.listen() }
+        val partial = room.engine.partial.first { it != null }
+        assertEquals("abre", partial!!.text)
+        assertTrue(room.phone.executor.done.isEmpty())
+        assertFalse(listening.isCompleted)
+        resume.complete(Unit)
+        val turn = listening.await()
+        assertEquals("abre o zap", turn.heard)
+        assertNotNull(turn.metrics.firstPartialMs)
+        assertEquals(1, room.phone.executor.done.size)
+        room.released()
+    }
+
     @Test fun `parciais atrasados sao pulados e o final tem todo o audio`() = run {
         val room = Room(listOf("abre o zap agora por favor"), quiet(5) + voiced(150) + quiet(80), slowMs = 2)
         val turn = room.engine.listen()
