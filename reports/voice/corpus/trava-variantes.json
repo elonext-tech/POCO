@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "ruido": "DEMAND, CC-BY-4.0, voice-biomarkers/DEMAND-acoustic-noise",
+ "fontes": {
+  "ruido-a.wav": "94eda18f9461348d1d070ca69d001e7fa9e51604731509026b4905d2e321561d",
+  "ruido-b.wav": "5ebb169c264b60337b0d8366aee9ad93adab3689049f236108282a652f40bd6d",
+  "ruido-c.wav": "854dd0e5ef334a66abdd02d6d2b3e9d01b685df033d0acd1cd06e471c062550b",
+  "ruido-d.wav": "0195251c671e968c2c388ba6af6a50b5cbeb8f71f31a1b4e01a6817e61a13826"
+ },
+ "listas": {
+  "variantes-ajuste.json": {
+   "sha256": "6a2ab3347c1fb719eebda54a064b89a44672c0817622ad4dc29412eb26f7d37e",
+   "clipes": 280
+  },
+  "variantes-final.json": {
+   "sha256": "6e24e660ee226b724d9195a805b0e8cda4fa79d8217ef5cfcb39e0ca22629740",
+   "clipes": 420
+  },
+  "variantes-comandos-ajuste.json": {
+   "sha256": "f2d7cf32343891b90dbe59e7ea64435b9d84cfbe6e02966c469b40273c110644",
+   "clipes": 231
+  },
+  "variantes-comandos-final.json": {
+   "sha256": "cf3151379c33c384acf007f5e2b10d0afce995cbb571ac777a3b56a17d5670ae",
+   "clipes": 231
+  }
+ }
+}
