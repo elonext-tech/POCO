@@ -41,6 +41,9 @@ public data class EndOfSpeechSettings(
         public const val MAX_WAIT_MS: Int = 2_400
         public const val MIN_PACE: Float = 0.8f
         public const val MAX_PACE: Float = 1.5f
+
+        /** Para usar com [EnergyVoiceDetector]: ele perde sílabas fracas no ruído, então a espera precisa ser maior. */
+        public val WITHOUT_MODEL: EndOfSpeechSettings = EndOfSpeechSettings(pace = MAX_PACE)
     }
 }
 

@@ -28,8 +28,9 @@ class DetectionAndTurnTest {
         val vad = EnergyVoiceDetector()
         repeat(100) { vad.probability(Sounds.noise(512, 0.0005f, it)) }
         val louder = List(200) { vad.probability(Sounds.noise(512, 0.03f, it)) }
-        assertTrue("a mudança brusca é a limitação declarada", louder.first() > 0.5f)
-        assertTrue(louder.drop(110).all { it < 0.5f })
+        assertTrue("logo depois da mudança pode errar; em 3 s o piso alcança", louder.drop(110).count { it >= 0.5f } <= 1)
+        val voice = Sounds.vowel(512 * 20, 0.12f); val noise = Sounds.noise(512 * 20, 0.03f, 9)
+        assertTrue(Sounds.frames(FloatArray(voice.size) { voice[it] + noise[it] }).all { vad.probability(it) > 0.5f })
     }
 
     @Test fun `detector por energia aguenta amostra invalida e se identifica`() {

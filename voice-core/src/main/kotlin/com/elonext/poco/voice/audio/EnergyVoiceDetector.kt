@@ -38,9 +38,9 @@ public class EnergyVoiceDetector(noiseRms: Float? = null) : VoiceDetector {
         current = minOf(current, db)
         if (++inBlock == BLOCK_FRAMES) { minimums[block] = current; block = (block + 1) % BLOCKS; inBlock = 0; current = Float.MAX_VALUE }
         if (db < MIN_LEVEL_DB) return 0f
-        // Som periódico, como vogal, precisa de menos energia que um chiado para contar como voz.
-        val score = snr + 14f * periodicity() - 17f
-        return (1.0 / (1.0 + exp(-score / 2.5))).toFloat()
+        // Som periódico, como vogal, precisa de menos energia que um chiado; energia sozinha não basta. Pesos ajustados em voz humana.
+        val score = minOf(snr, 12f) + 40f * periodicity() - 22f
+        return (1.0 / (1.0 + exp(-score / 3.0))).toFloat()
     }
 
     /** Maior autocorrelação normalizada entre 70 e 400 Hz, de 0 a 1. */
@@ -64,7 +64,7 @@ public class EnergyVoiceDetector(noiseRms: Float? = null) : VoiceDetector {
         public const val LIMITATION: String =
             "Sem o modelo de detecção de voz: ruído que muda rápido, música e outras vozes podem ser confundidos com fala, e fala muito baixa pode passar despercebida."
         private const val DEFAULT_NOISE = 0.003f
-        private const val MIN_LEVEL_DB = -66f
+        private const val MIN_LEVEL_DB = -72f
         private const val BLOCKS = 6
         private const val BLOCK_FRAMES = 16
     }
