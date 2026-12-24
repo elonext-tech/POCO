@@ -12,12 +12,34 @@
      "id": "BI-01.1",
      "title": "O núcleo compila e roda sem nenhuma classe do Android e só depende de contratos dos pilares anteriores",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Limits.kt"
+     ],
+     "tests": [
+      "battery-policy",
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -25,12 +47,28 @@
      "id": "BI-01.2",
      "title": "Um único controlador recebe leituras e avisos, decide o nível e publica um retrato imutável com ordem crescente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Limits.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::RaceScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -38,12 +76,27 @@
      "id": "BI-01.3",
      "title": "A mesma sequência de leituras, avisos e tempos produz sempre as mesmas decisões",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Limits.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryPropertiesTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -51,12 +104,28 @@
      "id": "BI-01.4",
      "title": "Nenhuma decisão amplia memória, vagas, motores, prioridades ou prazos permitidos pelo POCO Engine",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Limits.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryPropertiesTest",
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -71,25 +140,72 @@
      "id": "BI-02.1",
      "title": "Porcentagem, estado de carga, fonte de energia, tensão e contador de carga são lidos sem permissão nenhuma",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt"
+     ],
+     "tests": [
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-instrumented-api27",
+      "battery-policy"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      },
+      {
+       "path": "reports/battery/instrumented/api27/instrumentacao.txt",
+       "kind": "emulator",
+       "sha256": "ca082a597c0350539dd5cd951b9946cd46860c79051dd325806ffa03cf5174d6",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Conferido em Robolectric e emulador; aparelho em BI-02.4."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "BI-02.2",
      "title": "Campo que o aparelho não informa fica vazio, nunca zero nem estimativa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt"
+     ],
+     "tests": [
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-core-unit::ReadingScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -97,12 +213,24 @@
      "id": "BI-02.3",
      "title": "Cada API só é chamada na versão do Android em que existe",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt"
+     ],
+     "tests": [
+      "battery-android-unit::AndroidBatteryPlatformTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -110,13 +238,20 @@
      "id": "BI-02.4",
      "title": "As leituras foram conferidas em aparelho POCO real",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryCalls.kt"
+     ],
+     "tests": [
+      "battery-android-unit::AndroidBatteryPlatformTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -130,12 +265,27 @@
      "id": "BI-03.1",
      "title": "Em repouso e com nível estável nada fica agendado e nenhuma leitura é feita",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -143,12 +293,28 @@
      "id": "BI-03.2",
      "title": "Com trabalho de IA em andamento a leitura é periódica e para quando ele termina",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::QueueScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -156,12 +322,35 @@
      "id": "BI-03.3",
      "title": "Parar ou encerrar remove todos os ouvintes e esperas, inclusive repetidas vezes",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::RaceScenariosTest",
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -169,12 +358,34 @@
      "id": "BI-03.4",
      "title": "Aparelho que recusa o ouvinte continua atendido, com a limitação registrada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::LevelScenariosTest",
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -189,12 +400,27 @@
      "id": "BI-04.1",
      "title": "Valor fora da faixa, atrasado, do futuro ou fora de ordem é descartado com o motivo registrado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ReadingReliability.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::SensingTest",
+      "battery-core-unit::ReadingScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -202,12 +428,27 @@
      "id": "BI-04.2",
      "title": "Sinais que se contradizem são marcados e não melhoram o nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ReadingReliability.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::SensingTest",
+      "battery-core-unit::ReadingScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -215,12 +456,27 @@
      "id": "BI-04.3",
      "title": "Falta de leitura vira nível desconhecido, nunca bateria cheia",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ReadingReliability.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::ReadingScenariosTest",
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -228,12 +484,26 @@
      "id": "BI-04.4",
      "title": "A corrente instantânea é só informativa, porque unidade e sinal variam por fabricante",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ReadingReliability.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::ReadingScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -248,12 +518,27 @@
      "id": "BI-05.1",
      "title": "Os níveis normal, atenção, baixo, crítico e desconhecido saem de limites declarados e testados nas bordas",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelStateMachine.kt"
+     ],
+     "tests": [
+      "battery-core-unit::SensingTest",
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -261,12 +546,27 @@
      "id": "BI-05.2",
      "title": "A piora vale na hora; a melhora exige margem de carga e tempo contínuo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelStateMachine.kt"
+     ],
+     "tests": [
+      "battery-core-unit::SensingTest",
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -274,12 +574,26 @@
      "id": "BI-05.3",
      "title": "Oscilação em torno de um limite não faz o nível alternar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelStateMachine.kt"
+     ],
+     "tests": [
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -287,12 +601,26 @@
      "id": "BI-05.4",
      "title": "Cada nível publicado informa os motivos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelStateMachine.kt"
+     ],
+     "tests": [
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -307,12 +635,25 @@
      "id": "BI-06.1",
      "title": "Carregando, cheia, na tomada sem carregar e fora da tomada são estados distintos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ChargeAnalyzer.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::SensingTest",
+      "battery-core-unit::ChargerScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -320,12 +661,25 @@
      "id": "BI-06.2",
      "title": "Na tomada com a carga caindo o aparelho é tratado como fora da tomada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ChargeAnalyzer.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::SensingTest",
+      "battery-core-unit::ChargerScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -333,12 +687,25 @@
      "id": "BI-06.3",
      "title": "Ligar o carregador alivia no máximo um nível e só depois de um tempo contínuo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ChargeAnalyzer.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::ChargerScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -346,13 +713,20 @@
      "id": "BI-06.4",
      "title": "O estado de carga foi conferido em aparelho POCO com carregador real",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/ChargeAnalyzer.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::ChargerScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -366,12 +740,24 @@
      "id": "BI-07.1",
      "title": "O consumo sai do contador de carga e da tensão ou do contador de energia, nunca de estimativa por componente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -379,12 +765,24 @@
      "id": "BI-07.2",
      "title": "A medição recomeça ao ligar ou desligar o carregador e não mistura os dois períodos",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -392,12 +790,24 @@
      "id": "BI-07.3",
      "title": "Sem janela ou variação suficiente, ou no emulador, o consumo fica vazio com o motivo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -405,13 +815,20 @@
      "id": "BI-07.4",
      "title": "O consumo foi medido em aparelho POCO fora da tomada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -425,12 +842,25 @@
      "id": "BI-08.1",
      "title": "A estimativa traz faixa mínima e máxima, a fonte e a confiança",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -438,12 +868,25 @@
      "id": "BI-08.2",
      "title": "Sem dados suficientes ou carregando não há estimativa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -451,12 +894,25 @@
      "id": "BI-08.3",
      "title": "Autonomia curta comprovada pode elevar o cuidado, nunca reduzi-lo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::SensingTest",
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -464,13 +920,20 @@
      "id": "BI-08.4",
      "title": "A estimativa foi comparada com uma descarga real em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/ConsumptionMeter.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/sensing/LevelClassifier.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterScenariosTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -484,12 +947,26 @@
      "id": "BI-09.1",
      "title": "O valor é declarado como consumo do aparelho inteiro durante a tarefa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/TaskEnergyLedger.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -497,12 +974,26 @@
      "id": "BI-09.2",
      "title": "Tarefas simultâneas são marcadas e não entram na média de nenhuma",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/TaskEnergyLedger.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -510,12 +1001,26 @@
      "id": "BI-09.3",
      "title": "O registro tem tamanho fixo, fica só na memória e não guarda texto do pedido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/TaskEnergyLedger.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -523,13 +1028,22 @@
      "id": "BI-09.4",
      "title": "A energia por tarefa foi medida em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/meter/TaskEnergyLedger.kt"
+     ],
+     "tests": [
+      "battery-core-unit::MeterTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -543,12 +1057,27 @@
      "id": "BI-10.1",
      "title": "O perfil sai de capacidade estimada, núcleos e memória informados, nunca do nome ou da marca",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyProfiles.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -556,12 +1085,25 @@
      "id": "BI-10.2",
      "title": "Sem dado suficiente vale o perfil mais cauteloso",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyProfiles.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -569,12 +1111,26 @@
      "id": "BI-10.3",
      "title": "Todo perfil declara que ainda não foi calibrado em aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyProfiles.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -582,12 +1138,26 @@
      "id": "BI-10.4",
      "title": "Em qualquer perfil, nível pior nunca permite mais que nível melhor",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyProfiles.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -602,12 +1172,27 @@
      "id": "BI-11.1",
      "title": "Os limites de vagas, trabalho pesado, threads, memória, motores e prioridades mudam com o nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -615,12 +1200,27 @@
      "id": "BI-11.2",
      "title": "O Neural Engine recebe o limite pelo encaixe já existente do pilar 06, sem mudar o código dele",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::PillarIntegrationTest",
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -628,12 +1228,26 @@
      "id": "BI-11.3",
      "title": "Quem pede trabalho recebe recusa com motivo quando o limite não permite",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -641,12 +1255,28 @@
      "id": "BI-11.4",
      "title": "A vaga é devolvida em sucesso, erro e cancelamento",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::PillarIntegrationTest",
+      "battery-core-unit::RaceScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -661,12 +1291,27 @@
      "id": "BI-12.1",
      "title": "Economia de bateria ligada leva ao menos ao nível baixo, com qualquer carga",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::RestrictionScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -674,12 +1319,34 @@
      "id": "BI-12.2",
      "title": "Ligar e desligar a economia é percebido por evento",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::RestrictionScenariosTest",
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -687,12 +1354,32 @@
      "id": "BI-12.3",
      "title": "O aplicativo nunca liga, desliga nem pede para contornar a economia",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-policy",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -700,12 +1387,39 @@
      "id": "BI-12.4",
      "title": "A dispensa de otimização é só lida, nunca solicitada",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+     ],
+     "tests": [
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-policy",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -720,25 +1434,71 @@
      "id": "BI-13.1",
      "title": "Sono profundo, sono leve, classe de uso e restrição de segundo plano são lidos quando existem",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-instrumented-api27",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      },
+      {
+       "path": "reports/battery/instrumented/api27/instrumentacao.txt",
+       "kind": "emulator",
+       "sha256": "ca082a597c0350539dd5cd951b9946cd46860c79051dd325806ffa03cf5174d6",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Conferido em emulador; o HyperOS aguarda aparelho (BI-13.4)."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "BI-13.2",
      "title": "Com o aparelho dormindo ou o aplicativo restrito, o segundo plano espera",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::RestrictionScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -746,12 +1506,28 @@
      "id": "BI-13.3",
      "title": "Pedido da pessoa em primeiro plano não é barrado por esses estados",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-core-unit::RestrictionScenariosTest",
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -759,13 +1535,23 @@
      "id": "BI-13.4",
      "title": "O comportamento sob HyperOS foi conferido em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/contracts/Signals.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-core-unit::RestrictionScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -779,12 +1565,24 @@
      "id": "BI-14.1",
      "title": "Threads, lote, contexto, geração e tamanho de modelo são só reduzidos, conforme o nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyOptimizer.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -792,12 +1590,24 @@
      "id": "BI-14.2",
      "title": "Só o que o motor aceita é ajustado, e parâmetro ausente continua ausente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyOptimizer.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -805,12 +1615,24 @@
      "id": "BI-14.3",
      "title": "Toda redução é informada com o valor anterior e o novo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyOptimizer.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -818,12 +1640,24 @@
      "id": "BI-14.4",
      "title": "Redução que pode mudar a resposta obriga a avisar a pessoa",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyOptimizer.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -838,12 +1672,27 @@
      "id": "BI-15.1",
      "title": "Em nível baixo ou crítico os aceleradores ficam fora",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/AcceleratorEnergyGovernor.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -851,12 +1700,27 @@
      "id": "BI-15.2",
      "title": "Nenhum motor é dito mais econômico sem medição suficiente no próprio aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/AcceleratorEnergyGovernor.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -864,12 +1728,27 @@
      "id": "BI-15.3",
      "title": "Com medição comparável, o motor permitido de menor energia vem primeiro, e nenhum motor é acrescentado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/AcceleratorEnergyGovernor.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -877,13 +1756,22 @@
      "id": "BI-15.4",
      "title": "A comparação de energia entre motores foi medida em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/AcceleratorEnergyGovernor.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+     ],
+     "tests": [
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -897,12 +1785,25 @@
      "id": "BI-16.1",
      "title": "Trabalho adiado entra em fila com limite e volta sozinho quando a condição é atendida",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-core-unit::QueueScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -910,12 +1811,25 @@
      "id": "BI-16.2",
      "title": "Trabalho que espera o carregador não segura o que pode rodar antes",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-core-unit::QueueScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -923,12 +1837,25 @@
      "id": "BI-16.3",
      "title": "Trabalho cancelado antes ou depois de começar não deixa resíduo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-core-unit::QueueScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -936,12 +1863,25 @@
      "id": "BI-16.4",
      "title": "Falha de um trabalho não derruba os demais e fica registrada sem conteúdo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt"
+     ],
+     "tests": [
+      "battery-core-unit::QueueScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -956,12 +1896,28 @@
      "id": "BI-17.1",
      "title": "Um trabalho longo só cabe na janela com carga efetiva e tempo restante suficiente ou bateria cheia",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/ChargingWindow.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryIntelligenceFactory.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::ChargerScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -969,12 +1925,28 @@
      "id": "BI-17.2",
      "title": "Sem previsão do Android a resposta é desconhecido, não sim",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/ChargingWindow.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryIntelligenceFactory.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::ChargerScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -982,12 +1954,41 @@
      "id": "BI-17.3",
      "title": "As condições para o agendador do Android são geradas sem criar serviço nem agendar nada sozinho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/ChargingWindow.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryIntelligenceFactory.kt"
+     ],
+     "tests": [
+      "battery-core-unit::ChargerScenariosTest",
+      "battery-android-unit::AndroidBatteryPlatformTest",
+      "battery-policy",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/android-unit.txt",
+       "kind": "unit",
+       "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+       "device": null
+      },
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -995,12 +1996,27 @@
      "id": "BI-17.4",
      "title": "Perder o carregador no meio pede a interrupção do trabalho que dependia dele",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/ChargingWindow.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyScheduler.kt",
+      "battery/src/main/kotlin/com/elonext/poco/battery/android/BatteryIntelligenceFactory.kt"
+     ],
+     "tests": [
+      "battery-core-unit::QueueScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1015,12 +2031,24 @@
      "id": "BI-18.1",
      "title": "Consumidores com intervalos diferentes passam a coincidir em um mesmo instante",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/WakeupGovernor.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1028,12 +2056,24 @@
      "id": "BI-18.2",
      "title": "O intervalo concedido nunca é menor que o pedido nem que o mínimo do nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/WakeupGovernor.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1041,12 +2081,23 @@
      "id": "BI-18.3",
      "title": "O número de despertares por hora antes e depois é informado",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/WakeupGovernor.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1054,12 +2105,23 @@
      "id": "BI-18.4",
      "title": "Nenhum bloqueio de sono é adquirido pelo pilar",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/WakeupGovernor.kt"
+     ],
+     "tests": [
+      "battery-policy"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1074,12 +2136,24 @@
      "id": "BI-19.1",
      "title": "Cada nível define se a escuta contínua é permitida e com que ciclo de atividade",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VoiceEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1087,12 +2161,24 @@
      "id": "BI-19.2",
      "title": "Comando de voz iniciado pela pessoa continua aceito em qualquer nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VoiceEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1100,12 +2186,23 @@
      "id": "BI-19.3",
      "title": "O contrato não abre microfone nem depende de permissão",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VoiceEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-policy"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1113,12 +2210,24 @@
      "id": "BI-19.4",
      "title": "Os limites pioram ou se mantêm conforme o nível piora",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VoiceEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1133,12 +2242,24 @@
      "id": "BI-20.1",
      "title": "Cada nível define quadros por segundo, resolução e se o uso contínuo é permitido",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VisionEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1146,12 +2267,24 @@
      "id": "BI-20.2",
      "title": "Captura única pedida pela pessoa continua aceita fora do nível crítico",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VisionEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1159,12 +2292,23 @@
      "id": "BI-20.3",
      "title": "O contrato não abre câmera nem captura tela",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VisionEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-policy"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1172,12 +2316,24 @@
      "id": "BI-20.4",
      "title": "Os limites pioram ou se mantêm conforme o nível piora",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/VisionEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1192,12 +2348,24 @@
      "id": "BI-21.1",
      "title": "Pedido da pessoa segue imediato; segundo plano é agrupado ou adiado conforme nível e tipo de rede",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/NetworkEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1205,12 +2373,23 @@
      "id": "BI-21.2",
      "title": "Rede tarifada ou desconhecida não recebe transferência grande de segundo plano",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/NetworkEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1218,12 +2397,24 @@
      "id": "BI-21.3",
      "title": "Sem rede a resposta é adiar, não falhar em silêncio",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/NetworkEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::BatteryPropertiesTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1231,12 +2422,23 @@
      "id": "BI-21.4",
      "title": "O pilar não abre conexão nem envia dado algum",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/policy/NetworkEnergyPolicy.kt"
+     ],
+     "tests": [
+      "battery-policy"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/python.txt",
+       "kind": "unit",
+       "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1251,12 +2453,25 @@
      "id": "BI-22.1",
      "title": "Bateria, temperatura e memória atuam juntas e vale sempre o limite mais restritivo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt"
+     ],
+     "tests": [
+      "battery-core-unit::PillarIntegrationTest",
+      "battery-core-unit::HostScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1264,12 +2479,25 @@
      "id": "BI-22.2",
      "title": "A ordem de encaixe está definida e pedir o hospedeiro duas vezes devolve o mesmo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt"
+     ],
+     "tests": [
+      "battery-core-unit::PillarIntegrationTest",
+      "battery-core-unit::HostScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1277,12 +2505,26 @@
      "id": "BI-22.3",
      "title": "Comandos rápidos do pilar 03 continuam em qualquer nível",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt"
+     ],
+     "tests": [
+      "battery-core-unit::PillarIntegrationTest",
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::RaceScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1290,12 +2532,25 @@
      "id": "BI-22.4",
      "title": "Uma inferência real passa pelos cinco pilares e é recusada quando a bateria não permite",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/EnergyBudget.kt"
+     ],
+     "tests": [
+      "battery-core-unit::PillarIntegrationTest",
+      "battery-core-unit::HostScenariosTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1310,12 +2565,28 @@
      "id": "BI-23.1",
      "title": "Ao entrar no nível crítico as tarefas pesadas registradas recebem pedido de cancelamento uma única vez",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/CriticalBatteryGuard.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::CriticalScenariosTest",
+      "battery-core-unit::RaceScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1323,12 +2594,27 @@
      "id": "BI-23.2",
      "title": "Tarefa que não para continua visível e uma falha ao cancelar não impede as demais",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/CriticalBatteryGuard.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::GovernorTest",
+      "battery-core-unit::CriticalScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1336,12 +2622,27 @@
      "id": "BI-23.3",
      "title": "Nenhuma tarefa pesada nova começa no nível crítico",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/CriticalBatteryGuard.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::CriticalScenariosTest",
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1349,12 +2650,27 @@
      "id": "BI-23.4",
      "title": "Ao recuperar, os limites voltam por etapas e nada interrompido recomeça sozinho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/governor/CriticalBatteryGuard.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt"
+     ],
+     "tests": [
+      "battery-core-unit::CriticalScenariosTest",
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1369,25 +2685,69 @@
      "id": "BI-24.1",
      "title": "O custo de decidir, admitir e reler foi medido e publicado com o ambiente",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/benchmark/BatteryBenchmark.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryDiagnostics.kt"
+     ],
+     "tests": [
+      "battery-core-unit::PillarIntegrationTest",
+      "battery-instrumented-api30",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
-     "limitations": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      },
+      {
+       "path": "reports/battery/instrumented/api30/instrumentacao.txt",
+       "kind": "emulator",
+       "sha256": "40c73bc441166e1e2a082f76a7653833b1b1d3345f49625e809f3f87114ff364",
+       "device": null
+      },
+      {
+       "path": "reports/battery/benchmark/host.json",
+       "kind": "unit",
+       "sha256": "f757f7085814b9106ce4461c4ea60b2414972d4d49be86b7d0b821337666c243",
+       "device": null
+      }
+     ],
+     "limitations": [
+      "Computador e emulador; o custo em POCO aguarda aparelho."
+     ],
      "needsPhysicalDevice": false
     },
     {
      "id": "BI-24.2",
      "title": "O diagnóstico traz nível, motivos, limites, limitações e histórico com tamanho fixo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/benchmark/BatteryBenchmark.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryDiagnostics.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1395,12 +2755,28 @@
      "id": "BI-24.3",
      "title": "O diagnóstico não contém dado pessoal, texto de pedido nem identificador do aparelho",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/benchmark/BatteryBenchmark.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryDiagnostics.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::ReadingScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1408,13 +2784,22 @@
      "id": "BI-24.4",
      "title": "O consumo do próprio pilar foi medido em aparelho POCO",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "BLOCKED",
+     "implementation": [
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/benchmark/BatteryBenchmark.kt",
+      "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryDiagnostics.kt"
+     ],
+     "tests": [
+      "battery-instrumented-api30",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
+     "commit": "22c9ffe",
      "evidence": [],
-     "limitations": [],
+     "limitations": [
+      "Aguardando homologação: exige aparelho POCO físico. Roteiro: tools/homologation/battery_physical.py e docs/battery/TESTS.md"
+     ],
      "needsPhysicalDevice": true
     }
    ]
@@ -1428,12 +2813,50 @@
      "id": "BI-25.1",
      "title": "Quem revisou não implementou, e cada componente tem veredito próprio",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/Fakes.kt",
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/RaceScenariosTest.kt"
+     ],
+     "tests": [
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-1-controle.md",
+       "kind": "audit",
+       "sha256": "56e3c1d33d4388eae46f91d66d38240450b5ddf690decfb5eab0f16f79841f92",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-4-controle.md",
+       "kind": "audit",
+       "sha256": "488f40b3506f9d0ade0bfb2ce09ea014692582eee5d54400f59ded8be00f9a0c",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-1-energia-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "dedd79f8e9c176227bf6245722e5a8841beb048babd35094e863312a7be67702",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-4-energia-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "b82d7c77ddf056d6db15061cff6d6a76ba355e5464d511f706434a2427798495",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1441,12 +2864,36 @@
      "id": "BI-25.2",
      "title": "Os cenários obrigatórios têm teste escrito fora da implementação",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/Fakes.kt",
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/RaceScenariosTest.kt"
+     ],
+     "tests": [
+      "battery-core-unit::LevelScenariosTest",
+      "battery-core-unit::ChargerScenariosTest",
+      "battery-core-unit::ReadingScenariosTest",
+      "battery-core-unit::RestrictionScenariosTest",
+      "battery-core-unit::MeterScenariosTest",
+      "battery-core-unit::TaskEnergyScenariosTest",
+      "battery-core-unit::BatteryPropertiesTest",
+      "battery-core-unit::HostScenariosTest",
+      "battery-core-unit::QueueScenariosTest",
+      "battery-core-unit::CriticalScenariosTest",
+      "battery-core-unit::RaceScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1454,12 +2901,27 @@
      "id": "BI-25.3",
      "title": "Corridas, falhas injetadas e cancelamentos foram exercitados de forma repetida",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/Fakes.kt",
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/RaceScenariosTest.kt"
+     ],
+     "tests": [
+      "battery-core-unit::RaceScenariosTest",
+      "battery-core-unit::CriticalScenariosTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     },
@@ -1467,12 +2929,50 @@
      "id": "BI-25.4",
      "title": "Os achados graves e médios da revisão foram corrigidos e conferidos de novo",
      "mandatory": true,
-     "state": "NOT_STARTED",
-     "implementation": [],
-     "tests": [],
+     "state": "TESTED",
+     "implementation": [
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/Fakes.kt",
+      "battery-core/src/test/kotlin/com/elonext/poco/battery/scenario/RaceScenariosTest.kt"
+     ],
+     "tests": [
+      "battery-core-unit::BatteryControllerTest",
+      "battery-core-unit::FirstAuditTest",
+      "battery-core-unit::SecondAuditTest"
+     ],
      "result": null,
-     "commit": null,
-     "evidence": [],
+     "commit": "22c9ffe",
+     "evidence": [
+      {
+       "path": "reports/battery/tests/core-unit.txt",
+       "kind": "unit",
+       "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-1-controle.md",
+       "kind": "audit",
+       "sha256": "56e3c1d33d4388eae46f91d66d38240450b5ddf690decfb5eab0f16f79841f92",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-4-controle.md",
+       "kind": "audit",
+       "sha256": "488f40b3506f9d0ade0bfb2ce09ea014692582eee5d54400f59ded8be00f9a0c",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-1-energia-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "dedd79f8e9c176227bf6245722e5a8841beb048babd35094e863312a7be67702",
+       "device": null
+      },
+      {
+       "path": "reports/battery/audit/auditoria-4-energia-e-seguranca.md",
+       "kind": "audit",
+       "sha256": "b82d7c77ddf056d6db15061cff6d6a76ba355e5464d511f706434a2427798495",
+       "device": null
+      }
+     ],
      "limitations": [],
      "needsPhysicalDevice": false
     }
@@ -1484,12 +2984,60 @@
    "id": "BG-001",
    "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "battery-core/build.gradle.kts",
+    "battery/build.gradle.kts"
+   ],
+   "tests": [
+    "battery-core-unit",
+    "battery-android-unit",
+    "battery-policy",
+    "battery-homologation-script",
+    "battery-instrumented-api27",
+    "battery-instrumented-api30",
+    "battery-instrumented-api36"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "22c9ffe",
+   "evidence": [
+    {
+     "path": "reports/battery/tests/core-unit.txt",
+     "kind": "unit",
+     "sha256": "c8011389096c589d89037e6808f08474c827d404a80b99d295ae06d627872696",
+     "device": null
+    },
+    {
+     "path": "reports/battery/tests/android-unit.txt",
+     "kind": "unit",
+     "sha256": "89a182dc1bac2106334725d34a26c725a2563c557b6e3cc343471a333721b2cf",
+     "device": null
+    },
+    {
+     "path": "reports/battery/tests/python.txt",
+     "kind": "unit",
+     "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+     "device": null
+    },
+    {
+     "path": "reports/battery/instrumented/api27/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "ca082a597c0350539dd5cd951b9946cd46860c79051dd325806ffa03cf5174d6",
+     "device": null
+    },
+    {
+     "path": "reports/battery/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "40c73bc441166e1e2a082f76a7653833b1b1d3345f49625e809f3f87114ff364",
+     "device": null
+    },
+    {
+     "path": "reports/battery/instrumented/api36/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "1d9ced3fd5f9dcf0228c411f28ad19ba505974e9052c186a488a06682de20412",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1497,12 +3045,44 @@
    "id": "BG-002",
    "title": "A execução instrumentada passa no Android 8.1, 11 e 16 emulados",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "battery/src/androidTest/kotlin/com/elonext/poco/battery/android/BatteryDeviceTest.kt",
+    "battery/src/androidTest/kotlin/com/elonext/poco/battery/android/BatteryHomologationTest.kt"
+   ],
+   "tests": [
+    "battery-instrumented-api27",
+    "battery-instrumented-api30",
+    "battery-instrumented-api36"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "22c9ffe",
+   "evidence": [
+    {
+     "path": "reports/battery/instrumented/api27/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "ca082a597c0350539dd5cd951b9946cd46860c79051dd325806ffa03cf5174d6",
+     "device": null
+    },
+    {
+     "path": "reports/battery/instrumented/api30/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "40c73bc441166e1e2a082f76a7653833b1b1d3345f49625e809f3f87114ff364",
+     "device": null
+    },
+    {
+     "path": "reports/battery/instrumented/api36/instrumentacao.txt",
+     "kind": "emulator",
+     "sha256": "1d9ced3fd5f9dcf0228c411f28ad19ba505974e9052c186a488a06682de20412",
+     "device": null
+    },
+    {
+     "path": "reports/battery/instrumented/ambiente.md",
+     "kind": "document",
+     "sha256": "afc2c8a294307c177655deff89860016f31d5fb031f384f5e549c7298e04b71b",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1510,12 +3090,42 @@
    "id": "BG-003",
    "title": "Nenhuma permissão nova, dependência paga ou vulnerabilidade conhecida",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "battery-core/build.gradle.kts",
+    "battery/build.gradle.kts"
+   ],
+   "tests": [
+    "battery-policy"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "22c9ffe",
+   "evidence": [
+    {
+     "path": "reports/battery/vulnerabilities.json",
+     "kind": "static",
+     "sha256": "79913699a3481d8a0483a8191772412c7f3c5f0f242e3da3dd5fb265a34a32b4",
+     "device": null
+    },
+    {
+     "path": "reports/battery/sbom.cdx.json",
+     "kind": "static",
+     "sha256": "060c2a7e1ddad2c950d2cf1d2dfda58c1161e2145397a168226397d186ab023e",
+     "device": null
+    },
+    {
+     "path": "reports/battery/THIRD_PARTY_LICENSES.md",
+     "kind": "document",
+     "sha256": "1a024214c5cf8c5d6159b16063960ea3dc1fa5a4f49ee9a0a2ff5f03683278b4",
+     "device": null
+    },
+    {
+     "path": "reports/battery/tests/python.txt",
+     "kind": "unit",
+     "sha256": "f07d1cc6c90ccc1441f18187b1333f77b8735d40f96c66a69715a6f0908b2a0b",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1523,12 +3133,30 @@
    "id": "BG-004",
    "title": "O custo do Battery Intelligence está medido e documentado",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "battery-core/src/main/kotlin/com/elonext/poco/battery/benchmark/BatteryBenchmark.kt",
+    "docs/battery/BENCHMARK.md"
+   ],
+   "tests": [
+    "battery-core-unit::PillarIntegrationTest"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "22c9ffe",
+   "evidence": [
+    {
+     "path": "reports/battery/benchmark/host.json",
+     "kind": "unit",
+     "sha256": "f757f7085814b9106ce4461c4ea60b2414972d4d49be86b7d0b821337666c243",
+     "device": null
+    },
+    {
+     "path": "docs/battery/BENCHMARK.md",
+     "kind": "document",
+     "sha256": "91b6c84d54ef85401ce7713e66507a3859622208636265462c981662303b8c06",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1536,12 +3164,32 @@
    "id": "BG-005",
    "title": "Nenhum pilar anterior regrediu",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryHost.kt"
+   ],
+   "tests": [
+    "battery-regression-core",
+    "battery-regression-engine",
+    "battery-regression-neural-core",
+    "battery-regression-neural",
+    "battery-regression-instant-core",
+    "battery-regression-instant",
+    "battery-regression-thermal-core",
+    "battery-regression-thermal",
+    "battery-regression-memory-core",
+    "battery-regression-memory"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "37e60e0",
+   "evidence": [
+    {
+     "path": "reports/battery/tests/regressao.txt",
+     "kind": "unit",
+     "sha256": "02a620fe192d0f3a829f7909f6ed27d534b6ba37652a6480789cc765417ade12",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1549,12 +3197,26 @@
    "id": "BG-006",
    "title": "Auditoria de segurança do Battery Intelligence sem achado grave aberto",
    "mandatory": true,
-   "state": "NOT_STARTED",
-   "implementation": [],
-   "tests": [],
+   "state": "TESTED",
+   "implementation": [
+    "battery-core/src/main/kotlin/com/elonext/poco/battery/BatteryController.kt",
+    "battery/src/main/kotlin/com/elonext/poco/battery/android/AndroidBatteryPlatform.kt"
+   ],
+   "tests": [
+    "battery-policy",
+    "battery-core-unit::FirstAuditTest",
+    "battery-core-unit::SecondAuditTest"
+   ],
    "result": null,
-   "commit": null,
-   "evidence": [],
+   "commit": "22c9ffe",
+   "evidence": [
+    {
+     "path": "docs/battery/SECURITY.md",
+     "kind": "document",
+     "sha256": "840b0f1fc731f2aca1d0d37117a36b10107f092c0b69a66a00d8ca609d00f504",
+     "device": null
+    }
+   ],
    "limitations": [],
    "needsPhysicalDevice": false
   },
@@ -1576,7 +3238,7 @@
    "id": "BG-008",
    "title": "Os documentos obrigatórios estão completos",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "VERIFIED",
    "implementation": [],
    "tests": [],
    "result": null,
@@ -1590,26 +3252,30 @@
    "id": "BG-009",
    "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "BLOCKED",
    "implementation": [],
    "tests": [],
    "result": null,
-   "commit": null,
+   "commit": "22c9ffe",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "Aguardando homologação em aparelho POCO físico das famílias C, M, X e F."
+   ],
    "needsPhysicalDevice": true
   },
   {
    "id": "BG-010",
    "title": "Pilares 01 a 05 aprovados, com homologação física concluída",
    "mandatory": true,
-   "state": "NOT_STARTED",
+   "state": "BLOCKED",
    "implementation": [],
    "tests": [],
    "result": null,
-   "commit": null,
+   "commit": "22c9ffe",
    "evidence": [],
-   "limitations": [],
+   "limitations": [
+    "Depende da homologação física e da aprovação dos pilares 01 a 05 pelo proprietário."
+   ],
    "needsPhysicalDevice": true
   }
  ]

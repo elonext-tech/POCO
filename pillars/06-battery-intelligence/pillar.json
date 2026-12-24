@@ -39,6 +39,12 @@
    "at": "2026-12-24T02:45:31Z",
    "type": "criteria.locked",
    "actor": "cli"
+  },
+  {
+   "seq": 355,
+   "at": "2026-12-24T03:47:51Z",
+   "type": "docs.declared",
+   "actor": "poco-master"
   }
  ],
  "approval": null,

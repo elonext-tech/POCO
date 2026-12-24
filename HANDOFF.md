@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 332, 2026-12-24T03:37:51Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 355, 2026-12-24T03:47:51Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
 | Branch | `claude/pilar-06-battery-intelligence` |
-| Commit na geração | `05dae7b Pilar 06: auditorias 3 e 4 e resumo` |
-| Última atividade | 2026-12-24T03:37:51Z |
+| Commit na geração | `dfabf9c Pilar 06: instrumentados nas três versões, medição e documentos` |
+| Última atividade | 2026-12-24T03:47:51Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -217,39 +217,39 @@ Pendências por componente:
 
 O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
 
-- Implementação: 0.0% (0/110 obrigatórios)
-- Homologação: 0.0% (0/110 obrigatórios)
+- Implementação: 90.0% (99/110 obrigatórios)
+- Homologação: 0.9% (1/110 obrigatórios)
 - Tarefas em andamento: T-0018 poco-master: Critérios, contratos, controlador, limites, integração e registro; T-0019 mobile-engineer: Camada Android, eventos, carga e restrições; T-0020 software-engineer: Consumo, energia por tarefa, otimizador, motores e fila; T-0021 udp-testing: Cenários independentes
 - Bloqueios abertos: nenhum
 
 Pendências por componente:
 
-- BI-01: NOT_STARTED 1, 2, 3, 4
-- BI-02: NOT_STARTED 1, 2, 3, 4
-- BI-03: NOT_STARTED 1, 2, 3, 4
-- BI-04: NOT_STARTED 1, 2, 3, 4
-- BI-05: NOT_STARTED 1, 2, 3, 4
-- BI-06: NOT_STARTED 1, 2, 3, 4
-- BI-07: NOT_STARTED 1, 2, 3, 4
-- BI-08: NOT_STARTED 1, 2, 3, 4
-- BI-09: NOT_STARTED 1, 2, 3, 4
-- BI-10: NOT_STARTED 1, 2, 3, 4
-- BI-11: NOT_STARTED 1, 2, 3, 4
-- BI-12: NOT_STARTED 1, 2, 3, 4
-- BI-13: NOT_STARTED 1, 2, 3, 4
-- BI-14: NOT_STARTED 1, 2, 3, 4
-- BI-15: NOT_STARTED 1, 2, 3, 4
-- BI-16: NOT_STARTED 1, 2, 3, 4
-- BI-17: NOT_STARTED 1, 2, 3, 4
-- BI-18: NOT_STARTED 1, 2, 3, 4
-- BI-19: NOT_STARTED 1, 2, 3, 4
-- BI-20: NOT_STARTED 1, 2, 3, 4
-- BI-21: NOT_STARTED 1, 2, 3, 4
-- BI-22: NOT_STARTED 1, 2, 3, 4
-- BI-23: NOT_STARTED 1, 2, 3, 4
-- BI-24: NOT_STARTED 1, 2, 3, 4
-- BI-25: NOT_STARTED 1, 2, 3, 4
-- PG: NOT_STARTED BG-001, BG-002, BG-003, BG-004, BG-005, BG-006, BG-007, BG-008, BG-009, BG-010
+- BI-01: TESTED 1, 2, 3, 4
+- BI-02: TESTED 1, 2, 3; BLOCKED 4
+- BI-03: TESTED 1, 2, 3, 4
+- BI-04: TESTED 1, 2, 3, 4
+- BI-05: TESTED 1, 2, 3, 4
+- BI-06: TESTED 1, 2, 3; BLOCKED 4
+- BI-07: TESTED 1, 2, 3; BLOCKED 4
+- BI-08: TESTED 1, 2, 3; BLOCKED 4
+- BI-09: TESTED 1, 2, 3; BLOCKED 4
+- BI-10: TESTED 1, 2, 3, 4
+- BI-11: TESTED 1, 2, 3, 4
+- BI-12: TESTED 1, 2, 3, 4
+- BI-13: TESTED 1, 2, 3; BLOCKED 4
+- BI-14: TESTED 1, 2, 3, 4
+- BI-15: TESTED 1, 2, 3; BLOCKED 4
+- BI-16: TESTED 1, 2, 3, 4
+- BI-17: TESTED 1, 2, 3, 4
+- BI-18: TESTED 1, 2, 3, 4
+- BI-19: TESTED 1, 2, 3, 4
+- BI-20: TESTED 1, 2, 3, 4
+- BI-21: TESTED 1, 2, 3, 4
+- BI-22: TESTED 1, 2, 3, 4
+- BI-23: TESTED 1, 2, 3, 4
+- BI-24: TESTED 1, 2, 3; BLOCKED 4
+- BI-25: TESTED 1, 2, 3, 4
+- PG: TESTED BG-001, BG-002, BG-003, BG-004, BG-005, BG-006; NOT_STARTED BG-007; BLOCKED BG-009, BG-010
 
 ## Testes (última execução registrada)
 
@@ -330,6 +330,23 @@ Pendências por componente:
 - memory-regression-thermal-core: 192 ok, 0 falhas, 0 pulados (2026-12-23T21:13:03Z)
 - memory-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-23T21:13:07Z)
 - memory-instrumented-api30: 10 ok, 0 falhas, 0 pulados (2026-12-23T23:20:04Z)
+- battery-core-unit: 187 ok, 0 falhas, 0 pulados (2026-12-24T03:46:01Z)
+- battery-android-unit: 60 ok, 0 falhas, 0 pulados (2026-12-24T03:46:04Z)
+- battery-policy: 15 ok, 0 falhas, 0 pulados (2026-12-24T03:46:08Z)
+- battery-homologation-script: 49 ok, 0 falhas, 0 pulados (2026-12-24T03:46:14Z)
+- battery-instrumented-api27: 7 ok, 0 falhas, 0 pulados (2026-12-24T03:46:18Z)
+- battery-instrumented-api30: 7 ok, 0 falhas, 0 pulados (2026-12-24T03:46:23Z)
+- battery-instrumented-api36: 7 ok, 0 falhas, 0 pulados (2026-12-24T03:46:26Z)
+- battery-regression-core: 321 ok, 0 falhas, 0 pulados (2026-12-24T03:46:30Z)
+- battery-regression-engine: 231 ok, 0 falhas, 0 pulados (2026-12-24T03:46:34Z)
+- battery-regression-neural-core: 158 ok, 0 falhas, 0 pulados (2026-12-24T03:46:39Z)
+- battery-regression-neural: 32 ok, 0 falhas, 0 pulados (2026-12-24T03:46:43Z)
+- battery-regression-instant-core: 153 ok, 0 falhas, 0 pulados (2026-12-24T03:46:46Z)
+- battery-regression-instant: 24 ok, 0 falhas, 0 pulados (2026-12-24T03:46:52Z)
+- battery-regression-thermal-core: 192 ok, 0 falhas, 0 pulados (2026-12-24T03:46:56Z)
+- battery-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-24T03:47:02Z)
+- battery-regression-memory-core: 237 ok, 0 falhas, 0 pulados (2026-12-24T03:47:07Z)
+- battery-regression-memory: 100 ok, 0 falhas, 0 pulados (2026-12-24T03:47:12Z)
 
 ## Evidências
 
@@ -340,6 +357,23 @@ Pendências por componente:
 - `docs/instant/COMPATIBILITY.md` (testes instant-docs)
 - `docs/neural/COMPATIBILITY.md` (testes neural-docs)
 - `reports/audit/revisao-2.md` (audit)
+- `reports/battery/instrumented/api27/instrumentacao.txt` (testes battery-instrumented-api27)
+- `reports/battery/instrumented/api30/instrumentacao.txt` (testes battery-instrumented-api30)
+- `reports/battery/instrumented/api36/instrumentacao.txt` (testes battery-instrumented-api36)
+- `reports/battery/tests/android-unit.txt` (testes battery-android-unit)
+- `reports/battery/tests/core-unit.txt` (testes battery-core-unit)
+- `reports/battery/tests/python.txt` (testes battery-homologation-script)
+- `reports/battery/tests/python.txt` (testes battery-policy)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-core)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-engine)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-instant)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-instant-core)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-memory)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-memory-core)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-neural)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-neural-core)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-thermal)
+- `reports/battery/tests/regressao.txt` (testes battery-regression-thermal-core)
 - `reports/elf.txt` (static)
 - `reports/elf.txt` (testes elf)
 - `reports/emulator/instrumented-api27.txt` (emulator)
