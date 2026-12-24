@@ -2,12 +2,6 @@ package com.elonext.poco.voice.onnx
 
 import com.elonext.poco.battery.contracts.EnergyLevel
 import com.elonext.poco.core.contracts.EngineClock
-import com.elonext.poco.core.policy.Admission
-import com.elonext.poco.core.policy.AgentOrchestratorHost
-import com.elonext.poco.core.policy.PerformanceProfile
-import com.elonext.poco.core.policy.ResourceGovernor
-import com.elonext.poco.core.policy.ResourcePolicy
-import com.elonext.poco.core.policy.WorkRequest
 import com.elonext.poco.instant.InstantConfig
 import com.elonext.poco.instant.InstantEngine
 import com.elonext.poco.instant.InstantPlatform
@@ -19,9 +13,6 @@ import com.elonext.poco.instant.contracts.AppCatalog
 import com.elonext.poco.instant.contracts.InstalledApp
 import com.elonext.poco.instant.contracts.VolumeChange
 import com.elonext.poco.instant.language.AliasDictionary
-import com.elonext.poco.memory.contracts.MemoryBroker
-import com.elonext.poco.memory.contracts.MemoryGrant
-import com.elonext.poco.memory.contracts.MemoryRequest
 import com.elonext.poco.memory.policy.VoiceMemoryPolicy
 import com.elonext.poco.voice.VoiceEngine
 import com.elonext.poco.voice.VoiceParts
@@ -33,13 +24,7 @@ import com.elonext.poco.voice.benchmark.VoiceMetrics
 import com.elonext.poco.voice.command.ConfidenceScale
 import com.elonext.poco.voice.command.VoiceCommandRouter
 import com.elonext.poco.voice.command.VoiceOutcome
-import com.elonext.poco.voice.contracts.AudioFrame
-import com.elonext.poco.voice.contracts.Captured
-import com.elonext.poco.voice.contracts.CaptureEffects
-import com.elonext.poco.voice.contracts.CaptureSession
 import com.elonext.poco.voice.contracts.CaptureStart
-import com.elonext.poco.voice.contracts.EffectState
-import com.elonext.poco.voice.contracts.VoiceAudio
 import com.elonext.poco.voice.contracts.VoiceModel
 import com.elonext.poco.voice.contracts.VoiceModelRole
 import com.elonext.poco.voice.governor.VoiceModels
@@ -47,8 +32,6 @@ import com.elonext.poco.voice.governor.VoicePlanner
 import com.elonext.poco.voice.language.ContextualVocabulary
 import com.elonext.poco.voice.language.PronunciationDictionary
 import com.elonext.poco.voice.language.SpokenLanguage
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -84,24 +67,6 @@ class VoiceEvaluationTest {
         val commands: CommandScore, val accuracyPercent: Double?, /** Pergunta certa em vez de ação; já contada como rejeição. */ val askedRight: Int, val finalMs: Percentiles, val rows: List<Row>,
     )
 
-    private class Host : AgentOrchestratorHost {
-        private val roomy = ResourcePolicy.CONSERVATIVE.copy(profile = PerformanceProfile.BALANCED, memoryBudgetMb = 2_048, maxConcurrency = 3, maxHeavyOperations = 1)
-        private val governor = ResourceGovernor(roomy)
-        override val policy = MutableStateFlow(roomy)
-        override fun admit(request: WorkRequest): Admission = governor.admit(request)
-    }
-
-    private object Broker : MemoryBroker {
-        override fun tryReserve(request: MemoryRequest): MemoryGrant = object : MemoryGrant.Lease {
-            override val request = request
-            override val bytes get() = request.bytes
-            override fun shrink(toBytes: Long) {}
-            override fun commit() {}
-            override fun close() {}
-        }
-        override suspend fun reserve(request: MemoryRequest, timeoutMs: Long) = tryReserve(request)
-    }
-
     private val names = AliasDictionary.bundled()
     private val installed = names.apps.filter { app -> VARIANTS.none { it in app.id } }.map { InstalledApp(it.packages.first(), it.name) } + InstalledApp("org.mozilla.firefox", "Firefox")
 
@@ -113,22 +78,6 @@ class VoiceEvaluationTest {
         override suspend fun execute(action: Action): ActionResult { last = action; return ActionResult(ActionState.CONFIRMED) }
     }
 
-    /** Um arquivo no lugar do microfone, com silêncio de ambiente depois. [pace] 1 é tempo real. */
-    private class FileSession(private val samples: FloatArray, private val pace: Double) : CaptureSession {
-        private var at = 0
-        private val noise = java.util.Random(7)
-        private val started = System.nanoTime()
-        override val effects = CaptureEffects()
-        override suspend fun next(): Captured {
-            val due = started + (at / 16.0 / pace * 1e6).toLong() - System.nanoTime()
-            if (due > 1_000_000) delay(due / 1_000_000)
-            val frame = FloatArray(VoiceAudio.FRAME_SAMPLES) { i -> samples.getOrElse(at + i) { (noise.nextGaussian() * 0.0003).toFloat() } }
-            return Captured.Frame(AudioFrame(frame, at.toLong())).also { at += VoiceAudio.FRAME_SAMPLES }
-        }
-        override fun noiseSuppressor(on: Boolean) = EffectState.UNSUPPORTED
-        override fun close() {}
-    }
-
     @Test fun `mede a lista pedida do audio a acao`() = runBlocking {
         val models = File(System.getProperty("poco.voice.models") ?: error("falta -Ppoco.voice.models"))
         val corpus = File(System.getProperty("poco.voice.corpus") ?: error("falta -Ppoco.voice.corpus"))
@@ -138,15 +87,15 @@ class VoiceEvaluationTest {
         val items = Json.parseToJsonElement(file.readText()).jsonArray.map { it.jsonObject }.let { all -> System.getProperty("poco.voice.limit")?.toInt()?.let { n -> all.filterIndexed { i, _ -> i % maxOf(1, all.size / n) == 0 } } ?: all }
         val vocabulary = ContextualVocabulary().also { it.apps(installed); it.ownNames(PronunciationDictionary.DEFAULTS) }
         val fast = VoiceModel("kroko-pt", "2025", VoiceModelRole.FAST_RECOGNIZER, emptyList(), "CC-BY-SA", "", "", 300L shl 20, 3_000)
-        val store = VoiceModels(Host(), VoiceMemoryPolicy(Broker))
+        val store = VoiceModels(RoomyHost(), VoiceMemoryPolicy(FreeBroker))
         var audio = FloatArray(0)
         // Cada áudio é uma conversa nova: a resposta de um não pode mudar o resultado do seguinte.
         fun conversation(phone: Phone) = VoiceEngine(
             VoiceParts(
                 { CaptureStart.Open(FileSession(audio, pace)) }, { SileroDetector(File(models, "silero/silero_vad.onnx").toPath()) }, store, { listOf(fast) },
-                { VoicePlanner.plan(Host().policy.value, EnergyLevel.NORMAL, false, listOf(fast), 2) },
+                { VoicePlanner.plan(RoomyHost().policy.value, EnergyLevel.NORMAL, false, listOf(fast), 2) },
                 { model, threads -> ZipformerRecognizer(model.id, ZipformerFiles.of(File(models, "kroko-pt").toPath()), OnnxTuning(threads)) },
-                VoiceCommandRouter(InstantEngine(InstantPlatform(Host(), phone, phone, 36), InstantConfig()), SpokenLanguage(dictionary = { OWN }), ConfidenceScale.KROKO_PT), context = vocabulary::phrases,
+                VoiceCommandRouter(InstantEngine(InstantPlatform(RoomyHost(), phone, phone, 36), InstantConfig()), SpokenLanguage(dictionary = { OWN }), ConfidenceScale.KROKO_PT), context = vocabulary::phrases,
             ), clock = EngineClock.System,
         )
         val rows = items.map { item ->
