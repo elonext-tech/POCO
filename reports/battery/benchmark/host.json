@@ -3,27 +3,27 @@
     "sdk": 36,
     "limits": {
         "samples": 20000,
-        "medianNs": 86,
-        "p95Ns": 132
+        "medianNs": 53,
+        "p95Ns": 81
     },
     "refresh": {
         "samples": 200,
-        "medianNs": 46546,
-        "p95Ns": 117339
+        "medianNs": 60251,
+        "p95Ns": 136199
     },
     "baseAdmission": {
         "samples": 20000,
-        "medianNs": 167,
-        "p95Ns": 691
+        "medianNs": 272,
+        "p95Ns": 1034
     },
     "admission": {
         "samples": 20000,
-        "medianNs": 1841,
-        "p95Ns": 5801
+        "medianNs": 1985,
+        "p95Ns": 7031
     },
     "quickCommand": {
         "samples": 20000,
-        "medianNs": 96,
-        "p95Ns": 100
+        "medianNs": 78,
+        "p95Ns": 83
     }
 }
