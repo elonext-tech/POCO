@@ -27,7 +27,8 @@ public data class OnnxTuning(
 
 /** Uma sessão do ONNX Runtime. Fechar interrompe a execução em curso, espera ela sair e libera a memória nativa. */
 internal class OnnxModel(file: Path, tuning: OnnxTuning) : AutoCloseable {
-    private val environment = OrtEnvironment.getEnvironment()
+    // O ONNX Runtime 1.32 envia estatísticas de uso à Microsoft; aqui isso fica sempre desligado, antes de qualquer sessão.
+    private val environment = OrtEnvironment.getEnvironment().also { it.setTelemetry(false) }
     private val lock = Any()
     private val options = Any()
     private val session: OrtSession

@@ -129,13 +129,16 @@ internal class ContextGraph(phrases: List<Pair<IntArray, Float>>) {
                 val t = phrase.text.trim()
                 if (t.isEmpty()) return@flatMap emptyList()
                 linkedSetOf(t, t.replaceFirstChar { it.lowercase(BRAZIL) }, t.replaceFirstChar { it.uppercase(BRAZIL) })
-                    .mapNotNull { v -> tokens.encode(v)?.let { it to minOf(phrase.boost, MAX_BOOST) } }
+                    .mapNotNull { v -> tokens.encode(v)?.let { it to minOf(phrase.boost, MAX_BOOST) * if (v == t) 1f else OTHER_CASE } }
             }
             return if (coded.isEmpty()) null else ContextGraph(coded)
         }
 
         /** Medido com o kroko-pt: de 1,5 a 3 ajuda; de 5 em diante o modelo passa a inventar as frases preferidas. */
         const val MAX_BOOST = 4f
+
+        /** A forma escrita na frase vence a mesma palavra com outra inicial. */
+        private const val OTHER_CASE = 0.8f
         private val BRAZIL = Locale.forLanguageTag("pt-BR")
     }
 }

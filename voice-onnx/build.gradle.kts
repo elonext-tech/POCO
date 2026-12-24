@@ -33,6 +33,8 @@ val models = providers.gradleProperty("poco.voice.models")
 val corpus = providers.gradleProperty("poco.voice.corpus")
 tasks.withType<Test>().configureEach {
     maxHeapSize = "2g"
+    // A biblioteca nativa do ONNX Runtime 1.32 tem envio de estatísticas; os testes nunca o usam.
+    environment("ORT_DISABLE_TELEMETRY", "1")
     testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL }
 }
 tasks.test { useJUnit { excludeCategories("com.elonext.poco.voice.onnx.RealModel") } }
@@ -45,6 +47,9 @@ tasks.register<Test>("realModelTest") {
     models.orNull?.let { systemProperty("poco.voice.models", it) }
     corpus.orNull?.let { systemProperty("poco.voice.corpus", it) }
     providers.gradleProperty("poco.voice.report").orNull?.let { systemProperty("poco.voice.report", rootProject.file(it).absolutePath) }
+    // Sem isto a glibc guarda para si o que foi liberado, e a medida de memória não diz o que o modelo soltou.
+    environment("MALLOC_MMAP_THRESHOLD_", "131072")
+    environment("MALLOC_TRIM_THRESHOLD_", "131072")
     outputs.upToDateWhen { false }
 }
 
