@@ -14,6 +14,8 @@ public enum class CorrectionKind {
     VERB_FORM,
     /** "Tá, bora abrir…": a vírgula de uma pausa antes do pedido não separa duas ideias. */
     PAUSE,
+    /** "que dia é?", "vá para a Play Store": jeito falado de um pedido conhecido. */
+    SPOKEN_FORM,
     /** Dicionário de pronúncia do proprietário. */
     CUSTOM,
 }
@@ -41,6 +43,8 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         var words = Words.split(text)
         if (words.firstOrNull()?.plain == "tabora") { words = listOf(Word("tá", "ta"), Word("bora", "bora")) + words.drop(1); fixes += CorrectionKind.GLUED_WORDS }
         dictionary()?.let { own -> own.apply(words)?.let { words = it; fixes += CorrectionKind.CUSTOM } }
+        sum(words)?.let { words = it; fixes += CorrectionKind.PAUSE }
+        spokenForm(words)?.let { words = it; fixes += CorrectionKind.SPOKEN_FORM }
         val start = commandStart(words)
         if (start < words.size) {
             pause(words, start)?.let { words = it; fixes += CorrectionKind.PAUSE }
@@ -49,6 +53,24 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
             app(words, start)?.let { words = it; fixes += CorrectionKind.APP_SPELLING }
         }
         return SpokenPhrase(text, if (fixes.isEmpty()) text else Words.join(words), fixes, trust)
+    }
+
+    /** "quanto é dois, mais dois?": a vírgula entre o número e a operação é só respiração. */
+    private fun sum(words: List<Word>): List<Word>? {
+        if (words.firstOrNull()?.plain != "quanto") return null
+        val fixed = words.mapIndexed { i, word -> if (word.raw.endsWith(',') && words.getOrNull(i + 1)?.plain in OPERATIONS) Word(word.raw.trimEnd(','), word.plain) else word }
+        return fixed.takeIf { new -> new.indices.any { new[it].raw != words[it].raw } }
+    }
+
+    private fun spokenForm(words: List<Word>): List<Word>? {
+        val plain = words.map { it.plain }
+        if (plain == listOf("que", "dia", "e")) return words.take(2) + Word("é", "e") + Word("hoje?", "hoje")
+        // "vá para a Play Store" abre; "vá para casa" fica como está.
+        if (plain.size in 3..6 && plain[0] in GO && plain[1] in TO) {
+            val name = words.drop(2).dropWhile { it.plain in ARTICLES }
+            if (name.isNotEmpty() && names.find(name.joinToString(" ") { it.plain }).any { it.exact }) return listOf(Word("abre", "abre")) + words.drop(2)
+        }
+        return null
     }
 
     /** Pula o que costuma vir antes do pedido: "tá, bora abrir…", "por favor, abre…", "não abre…". */
@@ -123,6 +145,9 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         val LEAD = setOf(
             "ta", "to", "estou", "com", "pressa", "bora", "vamos", "entao", "por", "favor", "nao", "oi", "ei", "elonext", "ce", "voce", "pode", "poderia", "consegue", "me", "ai", "quero", "que", "agora",
         )
+        val OPERATIONS = setOf("mais", "menos", "vezes", "dividido")
+        val GO = setOf("va", "vai")
+        val TO = setOf("para", "pra", "pro")
         val FILLERS = setOf("ta", "bora", "entao", "oi", "ei", "vamos", "pressa", "agora")
         val DIRECT = setOf("liga", "ligar", "desliga", "desligar", "aumenta", "aumentar", "abaixa", "abaixar", "diminui", "diminuir")
         val INVITES = setOf("bora", "vamos")
