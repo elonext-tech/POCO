@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Consolidação dos pilares 01 a 06 na main (2026-12-24)
+
+- A `main` passa a conter os pilares 01 a 06 e é a base dos próximos. Nenhum pilar foi aprovado por isso; a homologação física continua pendente. Detalhes em `reports/consolidation/2026-12-24.md`.
+
 ## Pilar 06, Battery Intelligence: desenvolvimento antecipado (2026-12-24)
 
 - `battery-core`: leitura confiável da bateria, cinco níveis de energia com histerese, estado do carregador, consumo e autonomia com faixa de erro, energia por tarefa, perfis pela capacidade, limites, fila de segundo plano, janela de recarga, despertares, proteção de bateria crítica, diagnóstico e medição.

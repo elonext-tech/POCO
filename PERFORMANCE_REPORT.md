@@ -17,36 +17,42 @@ Variação = (máximo - mínimo) / mediana entre as três execuções.
 
 ### API 27 (EMULATOR, `reports/emulator/sample-api27.json`)
 
-Diagnóstico completo: 6.357, 5.406, 5.428 ms, variação 17.5%. OpenGL ES OPERATION_VERIFIED, Vulkan UNAVAILABLE.
+Diagnóstico completo: 2.704, 2.858, 2.568 ms, variação 10.8%. OpenGL ES OPERATION_VERIFIED, Vulkan UNAVAILABLE.
 
 | Operação | Medianas (ns) | Variação | P95 (ns) | Variação |
 |---|---|---|---|---|
-| dot-i8/CPU_BASIC | 1.172.605, 639.027, 637.220 | 83.8% | 16.944.283, 6.741.575, 5.111.776 | 175.5% |
-| dot-i8/CPU_OPTIMIZED | 53.946, 30.412, 34.127 | 69.0% | 98.877, 52.482, 52.283 | 88.8% |
-| snapshot em memória | 15.031, 10.466, 9.354 | 54.2% | 23.053, 18.296, 15.333 | 42.2% |
-| referência Kotlin | 665.213, 625.310, 625.816 | 6.4% | 8.538.184, 6.325.246, 5.126.905 | 53.9% |
+| dot-i8/CPU_BASIC | 18.254, 18.172, 18.132 | 0.7% | 21.638, 21.607, 24.238 | 12.2% |
+| dot-i8/CPU_OPTIMIZED | 16.647, 16.862, 16.674 | 1.3% | 21.174, 23.423, 22.081 | 10.2% |
+| snapshot em memória | 369, 511, 388 | 36.6% | 405, 547, 409 | 34.7% |
+| referência Kotlin | 18.133, 18.264, 18.661 | 2.9% | 22.867, 22.410, 23.548 | 5.0% |
+
+Reproduzível: sim. Limite de 30% na mediana das operações a partir de 10 µs, com o aplicativo compilado antes.
 
 ### API 30 (EMULATOR, `reports/emulator/sample-api30.json`)
 
-Diagnóstico completo: 7.480, 7.882, 6.925 ms, variação 12.8%. OpenGL ES OPERATION_VERIFIED, Vulkan DRIVER_FAILURE.
+Diagnóstico completo: 5.982, 6.106, 5.396 ms, variação 11.9%. OpenGL ES OPERATION_VERIFIED, Vulkan OPERATION_VERIFIED.
 
 | Operação | Medianas (ns) | Variação | P95 (ns) | Variação |
 |---|---|---|---|---|
-| dot-i8/CPU_BASIC | 33.796, 34.692, 34.683 | 2.6% | 57.674, 53.252, 82.074 | 50.0% |
-| dot-i8/CPU_OPTIMIZED | 17.276, 18.042, 17.402 | 4.4% | 26.735, 26.055, 36.283 | 38.3% |
-| snapshot em memória | 2.781, 1.462, 1.460 | 90.4% | 3.459, 1.534, 1.910 | 100.8% |
-| referência Kotlin | 17.770, 17.151, 17.831 | 3.8% | 21.433, 40.755, 31.524 | 61.3% |
+| dot-i8/CPU_BASIC | 18.534, 17.987, 18.494 | 3.0% | 21.766, 22.018, 23.169 | 6.4% |
+| dot-i8/CPU_OPTIMIZED | 16.405, 16.614, 17.767 | 8.2% | 20.676, 21.384, 23.171 | 11.7% |
+| snapshot em memória | 219, 220, 250 | 14.1% | 240, 260, 273 | 12.7% |
+| referência Kotlin | 17.924, 17.932, 17.995 | 0.4% | 20.761, 21.392, 21.787 | 4.8% |
+
+Reproduzível: sim. Limite de 30% na mediana das operações a partir de 10 µs, com o aplicativo compilado antes.
 
 ### API 36 (EMULATOR, `reports/emulator/sample-api36-atd.json`)
 
-Diagnóstico completo: 8.604, 9.955, 7.439 ms, variação 29.2%. OpenGL ES OPERATION_VERIFIED, Vulkan OPERATION_VERIFIED.
+Diagnóstico completo: 7.130, 6.160, 5.641 ms, variação 24.2%. OpenGL ES OPERATION_VERIFIED, Vulkan OPERATION_VERIFIED.
 
 | Operação | Medianas (ns) | Variação | P95 (ns) | Variação |
 |---|---|---|---|---|
-| dot-i8/CPU_BASIC | 293.150, 290.436, 291.254 | 0.9% | 4.883.178, 5.424.759, 4.913.776 | 11.0% |
-| dot-i8/CPU_OPTIMIZED | 13.487, 16.673, 17.038 | 21.3% | 22.034, 29.112, 22.451 | 31.5% |
-| snapshot em memória | 841, 943, 997 | 16.5% | 1.327, 1.009, 1.080 | 29.4% |
-| referência Kotlin | 289.668, 16.723, 290.954 | 94.7% | 6.161.185, 21.140, 8.884.220 | 143.9% |
+| dot-i8/CPU_BASIC | 17.949, 16.446, 17.899 | 8.4% | 22.475, 22.197, 21.912 | 2.5% |
+| dot-i8/CPU_OPTIMIZED | 15.619, 15.433, 14.132 | 9.6% | 28.068, 30.891, 17.923 | 46.2% |
+| snapshot em memória | 251, 225, 245 | 10.6% | 261, 255, 263 | 3.1% |
+| referência Kotlin | 215, 183, 187 | 17.1% | 234, 190, 193 | 22.8% |
+
+Reproduzível: sim. Limite de 30% na mediana das operações a partir de 10 µs, com o aplicativo compilado antes.
 
 ### API 36 (EMULATOR, `reports/emulator/sample-api36.json`)
 
@@ -59,6 +65,8 @@ Diagnóstico completo: 10.844, 8.550, 9.272 ms, variação 24.7%. OpenGL ES OPER
 | snapshot em memória | 1.093, 1.062, 1.014 | 7.4% | 1.161, 2.275, 1.227 | 90.8% |
 | referência Kotlin | 16.938, 290.910, 278.429 | 98.4% | 22.540, 7.105.984, 4.694.872 | 150.9% |
 
+Medida antes da compilação prévia: a mesma função saiu ora interpretada, ora compilada. Não vale como prova de repetição.
+
 ### API 37 (EMULATOR, `reports/emulator/sample-api37.json`)
 
 Diagnóstico completo: 8.872, 8.063, 7.397 ms, variação 18.3%. OpenGL ES OPERATION_VERIFIED, Vulkan UNAVAILABLE.
@@ -70,7 +78,9 @@ Diagnóstico completo: 8.872, 8.063, 7.397 ms, variação 18.3%. OpenGL ES OPERA
 | snapshot em memória | 2.433, 2.549, 1.384 | 47.9% | 3.372, 3.515, 3.016 | 14.8% |
 | referência Kotlin | 17.929, 444.483, 17.620 | 2380.9% | 27.952, 8.724.496, 28.962 | 30027.4% |
 
-Variações altas, sobretudo no P95, são esperadas aqui: o emulador divide 4 núcleos com o restante da máquina.
+Medida antes da compilação prévia: a mesma função saiu ora interpretada, ora compilada. Não vale como prova de repetição.
+
+O P95 varia mais que a mediana: o emulador divide 4 núcleos com o restante da máquina.
 
 ## Limites conferidos por teste
 

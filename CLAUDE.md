@@ -10,7 +10,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar
 
 ## Regras
 
-- Um pilar por vez. Os pilares 02 a 06 estão ANTICIPATED: aceitam desenvolvimento, mas não gate, aprovação nem merge definitivo antes da aprovação dos anteriores. O 07 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
+- Um pilar por vez. Os pilares 02 a 06 estão ANTICIPATED: aceitam desenvolvimento, mas não gate nem aprovação antes da aprovação dos anteriores. A `main` recebeu os pilares 01 a 06 em 24/12/2026 por ordem do proprietário; isso não aprova nenhum deles, e novo merge exige outra ordem dele. Pilares novos partem da `main`. O 07 e os seguintes estão LOCKED; quem libera é o `gate`, com a aprovação do proprietário.
 - Critérios são travados por hash. Não altere id, título, obrigatoriedade nem exigência de aparelho físico.
 - Quem executa não verifica, audita nem aprova o próprio trabalho.
 - Nenhum resultado inventado. Teste pulado não é aprovado, tarefa bloqueada não é concluída, medição em host ou emulador não é desempenho de POCO.

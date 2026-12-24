@@ -1,19 +1,19 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 385, 2026-12-24T04:12:55Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 388, 2026-12-24T10:43:19Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `claude/pilar-06-battery-intelligence` |
-| Commit na geração | `d086b56 Pilar 06: instrumentados, medição e suítes de b8c79bb` |
-| Última atividade | 2026-12-24T04:12:55Z |
+| Branch | `consolidacao-main` |
+| Commit na geração | `d4e088f Consolidação: pilar 02 já contido na sequência; o texto do último commit dele foi substituído por versão mais nova` |
+| Última atividade | 2026-12-24T10:43:19Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
 ## Próxima ação
 
-Pilar 06: rodar tools/homologation/battery_physical.py com um POCO ligado e o roteiro manual de docs/battery/TESTS.md (8 critérios aguardam aparelho; calibrar os perfis só com medições). O proprietário precisa conferir o texto dos 25 componentes e 100 critérios: a lista original se perdeu com a sessão anterior. Achados baixos abertos: docs/battery/SECURITY.md. O roteiro do pilar 05 (memory_physical.py) aprova aparelho fora do catálogo POCO: corrigir como em battery_physical.py antes de usar. Não iniciar o Pilar 07 sem pedido do proprietário. Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
+Pilares 01 a 06 consolidados na main em 24/12/2026: criar os próximos branches a partir dela. Novo merge exige ordem do proprietário. Pilar 06: rodar tools/homologation/battery_physical.py com um POCO ligado e o roteiro manual de docs/battery/TESTS.md (8 critérios aguardam aparelho; calibrar os perfis só com medições). O proprietário precisa conferir o texto dos 25 componentes e 100 critérios: a lista original se perdeu com a sessão anterior. Achados baixos abertos: docs/battery/SECURITY.md. O roteiro do pilar 05 (memory_physical.py) aprova aparelho fora do catálogo POCO: corrigir como em battery_physical.py antes de usar. Pilar 05: rodar tools/homologation/memory_physical.py com um POCO ligado (8 critérios aguardam aparelho; calibrar os perfis de RAM só com medições). Achados baixos abertos: docs/memory/SECURITY.md. Pilar 04: rodar tools/homologation/thermal_physical.py com um POCO ligado (10 critérios aguardam aparelho; calibrar os perfis C, M, X e F só com medições). Achados baixos abertos: N1, S1, S2 e S3 (docs/thermal/SECURITY.md). Pilar 03, IR-002.4: 94,55% no conjunto 9 (91,55% nas frases inéditas); seguir pelas causas de reports/instant/evaluation/causa-raiz.md e só medir em conjunto novo com autorização do proprietário. IR-024.3: medir o despacho em aparelho. Pilar 02, BUG-0001: 3 rodadas frias válidas na API 36 com o LiteRT no orçamento (COLD=1 scripts/neural_sample.sh). BUG-0002: auditoria independente da prova pelo plano (10 de 10 aberturas na API 36) e repetição nas APIs 27 e 30. Reauditar as correções de linguagem de fce5a83. Repetir os instrumentados Android: o código mudou depois de 38c3d81. Com um POCO ligado: tools/homologation/physical.py, neural_physical.py e instant_physical.py. Merge, assinatura e aprovação dos pilares dependem do proprietário.
 
 ## Em andamento
 
