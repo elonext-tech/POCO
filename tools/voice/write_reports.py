@@ -57,7 +57,7 @@ def models(folder, out):
         size = sum(f["bytes"] for f in general["arquivos"].values())
         entries.append({
             "modelo": name, "motor": ENGINES.get(name, "sherpa-onnx 2.0.4"), "licenca": license_name, "tamanhoMb": round(size / 1e6),
-            **{k: general[k] for k in ("frases", "palavras", "wer", "cer", "frasesExatas", "rtf", "msPorFrase", "cargaMs", "memoriaPicoMb", "memoriaAntesMb", "arquivos")},
+            **{k: general[k] for k in ("frases", "palavras", "wer", "cer", "frasesExatas", "rtf", "cpuPorSegundoDeAudio", "cargaDaMaquina", "msPorFrase", "cargaMs", "memoriaPicoMb", "memoriaAntesMb", "arquivos")},
             "comandos": {k: commands[k] for k in ("frases", "wer", "cer", "frasesExatas", "msPorFrase")},
             "transcricoes": [{k: r[k] for k in ("id", "hyp", "ms")} for r in general["frasesMedidas"]],
             "transcricoesComandos": [{k: r[k] for k in ("id", "hyp", "ms")} for r in commands["frasesMedidas"]],
@@ -66,19 +66,21 @@ def models(folder, out):
     data = {"schemaVersion": 1, "conjunto": "ajuste (voz humana brasileira, Common Voice 22 pt)", "ambiente": environment, "modelos": entries,
             "foraDaComparacao": [{"modelo": "nvidia/stt_pt_fastconformer_hybrid_large_pc", "motivo": "CC-BY-NC-4.0: não pode ser usado no produto"}]}
     (out / "comparacao.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    rows = [[e["modelo"], number(e["wer"]), number(e["cer"]), number(e["frasesExatas"]), number(e["comandos"]["wer"]), number(e["comandos"]["frasesExatas"]), number(e["rtf"]),
+    rows = [[e["modelo"], number(e["wer"]), number(e["cer"]), number(e["frasesExatas"]), number(e["comandos"]["wer"]), number(e["comandos"]["frasesExatas"]), number(e["rtf"]), number(e["cpuPorSegundoDeAudio"]),
              e["msPorFrase"]["p50"], e["msPorFrase"]["p95"], e["cargaMs"], e["memoriaPicoMb"], e["tamanhoMb"], e["licenca"]] for e in sorted(entries, key=lambda e: e["wer"])]
     (out / "comparacao.md").write_text(f"""# Comparação de modelos de fala (VE-10.1)
 
 {entries[0]['frases']} frases humanas de até 7 s e {entries[0]['comandos']['frases']} comandos humanos do conjunto de ajuste, as mesmas para todos. O conjunto final não foi usado.
 
-{table(["Modelo", "WER %", "CER %", "Frases exatas %", "WER comandos %", "Comandos exatos %", "RTF", "P50 ms", "P95 ms", "Carga ms", "RAM pico MB", "Arquivo MB", "Licença"], rows)}
+{table(["Modelo", "WER %", "CER %", "Frases exatas %", "WER comandos %", "Comandos exatos %", "RTF", "CPU s por s de áudio", "P50 ms", "P95 ms", "Carga ms", "RAM pico MB", "Arquivo MB", "Licença"], rows)}
 
-- **Ambiente:** computador ({environment['cpu']}, {environment['nucleos']} núcleos divididos com outros processos, {environment['threads']} threads). Tempo e memória não são desempenho de POCO e oscilam com a carga da máquina.
+- **Ambiente:** computador ({environment['cpu']}, {environment['nucleos']} núcleos divididos com outros processos, {environment['threads']} threads). Tempo e memória não são desempenho de POCO e oscilam com a carga da máquina, que era alta e diferente em cada medição (`cargaDaMaquina` no JSON). Para comparar custo entre modelos, use a coluna de CPU.
 - **Tempo por frase:** processamento da frase inteira de uma vez. O kroko-pt trabalha enquanto a pessoa fala; os outros só começam no fim.
 - **Texto:** minúsculas, sem pontuação, número em algarismo igual ao falado. Acento errado conta como erro.
 - **Memória de pico:** do processo Python inteiro, com o modelo carregado.
 - **Limite:** o Common Voice é público e pode ter entrado no treino de qualquer um destes modelos. Parte das frases é tradução automática e soa estranha.
+- **Whisper no sherpa-onnx:** a primeira medição foi descartada, porque o limite padrão de fichas por segundo cortava as frases. Os números acima são da segunda, com limite maior.
+- **Fim da fala:** o kroko-pt recebeu 2 s de silêncio no fim. Com 0,5 s ele errou a última palavra em 25 de 105 frases; com 1 s, em 11; com 2 s ou 3 s, em 9 (`cauda.json`).
 - **Fora:** o FastConformer pt da NVIDIA é CC-BY-NC e não pode ir para o produto.
 """, encoding="utf-8")
 

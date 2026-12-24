@@ -6,6 +6,7 @@ Nunca aceita lista do conjunto final: ela só é medida com o motor do produto.
 import argparse
 import hashlib
 import json
+import os
 import pathlib
 import platform
 import resource
@@ -20,6 +21,7 @@ import metrics
 SHERPA = ("kroko-pt", "parakeet-v3", "parakeet-ptbr", "whisper-small", "whisper-base", "omni300")
 WHISPER_CPP = {"whispercpp-small-q5_1": "ggml-small-q5_1.bin", "whispercpp-base": "ggml-base.bin"}
 THREADS = 2
+TAIL = 32000  # 2 s de silêncio no fim: com 0,5 s o kroko-pt perde a última palavra (ver cauda.json)
 
 
 def peak_mb():
@@ -41,7 +43,7 @@ def load(name, root):
 
         def stream(audio):
             s = engine.create_stream()
-            s.accept_waveform(16000, np.concatenate([audio, np.zeros(16000, np.float32)]))
+            s.accept_waveform(16000, np.concatenate([audio, np.zeros(TAIL, np.float32)]))
             s.input_finished()
             while engine.is_ready(s):
                 engine.decode_stream(s)
@@ -61,6 +63,9 @@ def load(name, root):
 
     def offline(audio):
         s = engine.create_stream()
+        if name.startswith("whisper"):
+            # O padrão do sherpa-onnx (6 fichas por segundo) corta frases em português no meio.
+            s.set_option("max_tokens_per_second", "50")
         s.accept_waveform(16000, audio)
         engine.decode_stream(s)
         return s.result.text
@@ -109,25 +114,26 @@ def main():
     load_ms = (time.perf_counter() - started) * 1000
     clean = suppressor(args.supressor) if args.supressor else None
     transcribe(np.zeros(16000, np.float32))  # aquecimento fora da conta
-    rows, busy, total = [], 0.0, 0.0
+    rows, busy, total, cpu = [], 0.0, 0.0, 0.0
     for clip in clips:
         audio, _ = sf.read(args.corpus / clip["file"], dtype="float32")
-        started = time.perf_counter()
+        started, cpu_started = time.perf_counter(), time.process_time()
         text = transcribe(clean(audio) if clean else audio)
         spent = time.perf_counter() - started
+        cpu += time.process_time() - cpu_started
         busy, total = busy + spent, total + len(audio) / 16000
         rows.append({"id": clip["id"], "text": clip["text"], "hyp": text.strip(), "ms": round(spent * 1000), "condicao": clip.get("condicao"), "sexo": clip["sexo"], "sotaque": clip["sotaque"]})
     result = {
         "modelo": args.model, "supressor": args.supressor.name if args.supressor else None, "lista": args.listing.name,
-        **metrics.error_rates([(r["text"], r["hyp"]) for r in rows]), "rtf": round(busy / total, 3), "audioSegundos": round(total, 1),
+        **metrics.error_rates([(r["text"], r["hyp"]) for r in rows]), "rtf": round(busy / total, 3), "cpuPorSegundoDeAudio": round(cpu / total, 3), "cargaDaMaquina": round(os.getloadavg()[0], 1), "audioSegundos": round(total, 1),
         "msPorFrase": metrics.latency([r["ms"] for r in rows]), "cargaMs": round(load_ms), "memoriaPicoMb": peak_mb(), "memoriaAntesMb": before,
         "arquivos": {p.name: {"bytes": p.stat().st_size, "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths},
-        "ambiente": {"tipo": "computador, não é POCO", "cpu": cpu_name(), "nucleos": len(__import__("os").sched_getaffinity(0)), "threads": THREADS, "sistema": platform.platform()},
+        "ambiente": {"tipo": "computador, não é POCO", "cpu": cpu_name(), "nucleos": len(os.sched_getaffinity(0)), "threads": THREADS, "sistema": platform.platform()},
         "frasesMedidas": rows,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print({k: result[k] for k in ("modelo", "supressor", "lista", "frases", "wer", "cer", "frasesExatas", "rtf", "msPorFrase", "cargaMs", "memoriaPicoMb")}, flush=True)
+    print({k: result[k] for k in ("modelo", "supressor", "lista", "frases", "wer", "cer", "frasesExatas", "rtf", "cpuPorSegundoDeAudio", "cargaDaMaquina", "msPorFrase", "cargaMs", "memoriaPicoMb")}, flush=True)
 
 
 if __name__ == "__main__":
