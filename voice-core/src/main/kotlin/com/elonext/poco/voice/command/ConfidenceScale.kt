@@ -21,5 +21,11 @@ public class ConfidenceScale(public val reject: Float, public val accept: Float)
 
         /** Sem ajuste medido: aceita só o que é muito provável. */
         public val CAUTIOUS: ConfidenceScale = ConfidenceScale(0.5f, 0.85f)
+
+        /**
+         * Kroko em português, pelos conjuntos de ajuste (580 áudios): abaixo de 0,85 nenhum dos 113 textos virou um comando errado, e
+         * a maioria estava certa. Os enganos vieram todos com nota alta, então quem os segura é a gramática e a confirmação do Instant Response.
+         */
+        public val KROKO_PT: ConfidenceScale = ConfidenceScale(0.3f, 0.6f)
     }
 }

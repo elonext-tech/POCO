@@ -18,6 +18,7 @@ import com.elonext.poco.voice.audio.CalibrationProfile
 import com.elonext.poco.voice.audio.EnergyVoiceDetector
 import com.elonext.poco.voice.benchmark.MeasuredOn
 import com.elonext.poco.voice.benchmark.VoiceDiagnostics
+import com.elonext.poco.voice.command.ConfidenceScale
 import com.elonext.poco.voice.command.VoiceCommandRouter
 import com.elonext.poco.voice.contracts.SpeechRecognizer
 import com.elonext.poco.voice.contracts.SpeechStyle
@@ -53,6 +54,8 @@ import java.nio.file.Path
 /** O que o aplicativo escolhe. O padrão não liga nada opcional. */
 public class VoiceOptions(
     public val engine: VoiceEngineConfig = VoiceEngineConfig(),
+    /** Do reconhecedor do catálogo; outro modelo exige outra medida. */
+    public val scale: ConfidenceScale = ConfidenceScale.KROKO_PT,
     /** Desligada até haver ganho medido no aparelho. */
     public val secondPass: TwoPassPolicy = TwoPassPolicy(),
     /** Outra voz no lugar da do Android; precisa funcionar sem rede. */
@@ -99,7 +102,7 @@ public class PocoVoice internal constructor(
         VoiceParts(
             microphone = AndroidMicrophone(context), detector = ::detector, models = models, installed = ::installed, plan = governor::plan,
             loadRecognizer = { model, threads -> ZipformerRecognizer(model.id, ZipformerFiles.of(ready(model)), OnnxTuning(threads)) },
-            router = VoiceCommandRouter(instant, SpokenLanguage(dictionary = { dictionary })),
+            router = VoiceCommandRouter(instant, SpokenLanguage(dictionary = { dictionary }), options.scale),
             context = { vocabulary.ownNames(dictionary.all); vocabulary.phrases() },
             secondPass = careful?.let { model -> TwoPassRecognition(options.secondPass, models, model, scope, Dispatchers.Default) { loadCareful(model) } },
             voice = { voice }, calibration = { calibration }, style = { style }, onMetrics = diagnostics::record,

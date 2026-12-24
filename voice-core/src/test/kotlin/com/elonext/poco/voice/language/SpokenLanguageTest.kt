@@ -10,7 +10,7 @@ class SpokenLanguageTest {
 
     /** Grafias produzidas pelo kroko-pt real para "abre o FF" e "abre o efe efe" em 24/12/2026. */
     @Test fun `FF escrito pelo modelo real vira FF ou Free Fire`() {
-        for (heard in listOf("Abra o F", "Abre o EF", "Abra o IFF", "Abreofef", "abre o f f", "abre o efe efe", "abre efe efe", "abre o jogo FF por favor", "Abra o Free F", "Abra o free Fi")) {
+        for (heard in listOf("Abra o F", "Abre o EF", "Abre o Efefs", "Abrou a fefé", "Abra o FFs", "Abra o IFF", "Abreofef", "abre o f f", "abre o efe efe", "abre efe efe", "abre o jogo FF por favor", "Abra o Free F", "Abra o free Fi")) {
             val text = fixed(heard).lowercase()
             assertTrue("$heard -> $text", "free fire" in text || text.replace(" ", "").endsWith("ff") || "ff por favor" in text || "efe efe" in text)
         }

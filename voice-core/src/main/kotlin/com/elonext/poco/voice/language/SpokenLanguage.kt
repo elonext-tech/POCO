@@ -139,7 +139,7 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
     private companion object {
         const val MAX_LEAD = 8
         const val UNSURE = 0.5f
-        val FF = Regex("[eih]?f+|[eih]?f+[ei]?[eih]?f+[ei]?|efe")
+        val FF = Regex("([eih]?f+|[eih]?f+[ei]?[eih]?f+[ei]?)s?|efe")
         val FREE_CUT = Regex("(free|fri|fre)(f|fi|fe|fai|fir)?")
         val GLUED = Regex("(abre|abra|abri)(o|a)(.{1,14})")
         val LEAD = setOf(
@@ -152,7 +152,7 @@ public class SpokenLanguage(private val names: AppNames = AliasDictionary.bundle
         val DIRECT = setOf("liga", "ligar", "desliga", "desligar", "aumenta", "aumentar", "abaixa", "abaixar", "diminui", "diminuir")
         val INVITES = setOf("bora", "vamos")
         val OPEN = setOf("abre", "abra", "abri", "abrir", "inicia", "inicie", "roda", "rode")
-        val OPENED = setOf("abriu", "abro", "abrah", "abreiro")
+        val OPENED = setOf("abriu", "abro", "abrou", "abrah", "abreiro")
         val ADJUST = mapOf("abaixo" to "abaixa", "aumento" to "aumenta", "abaixou" to "abaixa", "aumentou" to "aumenta", "diminuo" to "diminui")
         val ADJUSTABLE = setOf("volume", "som", "musica", "brilho")
         val SWITCH = mapOf("ligo" to "liga", "desligo" to "desliga")

@@ -30,6 +30,7 @@ import com.elonext.poco.voice.benchmark.CommandScore
 import com.elonext.poco.voice.benchmark.ErrorRate
 import com.elonext.poco.voice.benchmark.Percentiles
 import com.elonext.poco.voice.benchmark.VoiceMetrics
+import com.elonext.poco.voice.command.ConfidenceScale
 import com.elonext.poco.voice.command.VoiceCommandRouter
 import com.elonext.poco.voice.command.VoiceOutcome
 import com.elonext.poco.voice.contracts.AudioFrame
@@ -64,7 +65,6 @@ import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.security.MessageDigest
-import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Do áudio à ação: Silero, Kroko e Parakeet de verdade, motor de turnos e Instant Response reais. Só o microfone (arquivo) e o efeito no
@@ -83,12 +83,6 @@ class VoiceEvaluationTest {
         val list: String, val listSha256: String, val measuredOn: String, val models: Map<String, String>, val pace: Double, val clips: Int, val wer: ErrorRate, val cer: ErrorRate, val werPercent: Double?, val cerPercent: Double?,
         val commands: CommandScore, val accuracyPercent: Double?, /** Pergunta certa em vez de ação; já contada como rejeição. */ val askedRight: Int, val finalMs: Percentiles, val rows: List<Row>,
     )
-
-    private class Skipping : EngineClock {
-        val extra = AtomicLong()
-        override fun monotonicNs() = System.nanoTime() + extra.get()
-        override fun wallMs() = System.currentTimeMillis()
-    }
 
     private class Host : AgentOrchestratorHost {
         private val roomy = ResourcePolicy.CONSERVATIVE.copy(profile = PerformanceProfile.BALANCED, memoryBudgetMb = 2_048, maxConcurrency = 3, maxHeavyOperations = 1)
@@ -142,27 +136,26 @@ class VoiceEvaluationTest {
         val pace = System.getProperty("poco.voice.pace")?.toDouble() ?: 6.0
         val file = File(corpus, "$list.json")
         val items = Json.parseToJsonElement(file.readText()).jsonArray.map { it.jsonObject }.let { all -> System.getProperty("poco.voice.limit")?.toInt()?.let { n -> all.filterIndexed { i, _ -> i % maxOf(1, all.size / n) == 0 } } ?: all }
-        val clock = Skipping(); val phone = Phone()
-        val instant = InstantEngine(InstantPlatform(Host(), phone, phone, 36), InstantConfig(), clock = clock)
         val vocabulary = ContextualVocabulary().also { it.apps(installed); it.ownNames(PronunciationDictionary.DEFAULTS) }
         val fast = VoiceModel("kroko-pt", "2025", VoiceModelRole.FAST_RECOGNIZER, emptyList(), "CC-BY-SA", "", "", 300L shl 20, 3_000)
         val store = VoiceModels(Host(), VoiceMemoryPolicy(Broker))
         var audio = FloatArray(0)
-        val engine = VoiceEngine(
+        // Cada áudio é uma conversa nova: a resposta de um não pode mudar o resultado do seguinte.
+        fun conversation(phone: Phone) = VoiceEngine(
             VoiceParts(
                 { CaptureStart.Open(FileSession(audio, pace)) }, { SileroDetector(File(models, "silero/silero_vad.onnx").toPath()) }, store, { listOf(fast) },
                 { VoicePlanner.plan(Host().policy.value, EnergyLevel.NORMAL, false, listOf(fast), 2) },
                 { model, threads -> ZipformerRecognizer(model.id, ZipformerFiles.of(File(models, "kroko-pt").toPath()), OnnxTuning(threads)) },
-                VoiceCommandRouter(instant, SpokenLanguage(dictionary = { OWN })), context = vocabulary::phrases,
+                VoiceCommandRouter(InstantEngine(InstantPlatform(Host(), phone, phone, 36), InstantConfig()), SpokenLanguage(dictionary = { OWN }), ConfidenceScale.KROKO_PT), context = vocabulary::phrases,
             ), clock = EngineClock.System,
         )
         val rows = items.map { item ->
-            clock.extra.addAndGet(60_000_000_000); instant.cancel(); phone.last = null
+            val phone = Phone()
             audio = wav(File(corpus, item.text("file")))
-            val turn = engine.listen()
+            val turn = conversation(phone).listen()
             row(item, turn, phone.last)
         }
-        engine.close()
+        store.close()
         val wer = rows.fold(ErrorRate(0, 0)) { sum, r -> sum + ErrorRate(r.wordErrors, r.words) }
         val cer = rows.fold(ErrorRate(0, 0)) { sum, r -> sum + VoiceMetrics.characterErrors(r.said, r.heard) }
         val score = rows.fold(CommandScore()) { s, r -> s.add(r.expected, r.done) }
