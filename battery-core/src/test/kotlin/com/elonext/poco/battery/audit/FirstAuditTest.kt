@@ -204,7 +204,7 @@ class FirstAuditTest {
         try { benchmark.run(CountedHost(), 10); fail("parado") } catch (_: IllegalStateException) { }
         lab.battery.start()
         benchmark.run(CountedHost(), 10)
-        val full = CountedHost(roomy(concurrency = 1))
+        val full = CountedHost(roomy(concurrency = 1, heavy = 1))
         full.admit(WorkRequest("ocupa", WorkPriority.CRITICAL, 1))
         try { benchmark.run(full, 10); fail("recusado") } catch (_: IllegalStateException) { }
     }
