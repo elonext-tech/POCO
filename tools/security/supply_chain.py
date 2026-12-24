@@ -28,15 +28,18 @@ INSTANT = "--instant" in sys.argv[1:]
 THERMAL = "--thermal" in sys.argv[1:]
 MEMORY = "--memory" in sys.argv[1:]
 BATTERY = "--battery" in sys.argv[1:]
+VOICE = "--voice" in sys.argv[1:]
 MODULES = ("neural-core", "neural", "neural-sample") if NEURAL else ("instant-core", "instant", "instant-sample") if INSTANT else ("thermal-core", "thermal") if THERMAL else ("memory-core", "memory") if MEMORY else ("battery-core", "battery") if BATTERY else \
+          ("voice-core", "voice-onnx", "voice") if VOICE else \
           ("core", "engine", "sample", "benchmark", "macrobenchmark")
-OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports/instant" if INSTANT else ROOT / "reports/thermal" if THERMAL else ROOT / "reports/memory" if MEMORY else ROOT / "reports/battery" if BATTERY else ROOT / "reports"
-NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL or INSTANT or THERMAL or MEMORY or BATTERY else ROOT / "THIRD_PARTY_LICENSES.md"
+OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports/instant" if INSTANT else ROOT / "reports/thermal" if THERMAL else ROOT / "reports/memory" if MEMORY else ROOT / "reports/battery" if BATTERY else ROOT / "reports/voice" if VOICE else ROOT / "reports"
+NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL or INSTANT or THERMAL or MEMORY or BATTERY or VOICE else ROOT / "THIRD_PARTY_LICENSES.md"
 RUNTIME = {("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("neural-sample", "cpuMinifiedRuntimeClasspath")} if NEURAL else \
           {("instant-core", "runtimeClasspath"), ("instant", "releaseRuntimeClasspath"), ("instant-sample", "withMinifiedRuntimeClasspath")} if INSTANT else \
           {("thermal-core", "runtimeClasspath"), ("thermal", "releaseRuntimeClasspath")} if THERMAL else \
           {("memory-core", "runtimeClasspath"), ("memory", "releaseRuntimeClasspath")} if MEMORY else \
           {("battery-core", "runtimeClasspath"), ("battery", "releaseRuntimeClasspath")} if BATTERY else \
+          {("voice-core", "runtimeClasspath"), ("voice-onnx", "runtimeClasspath"), ("voice", "releaseRuntimeClasspath")} if VOICE else \
           {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
 LICENSES = {
     "apache": "Apache-2.0", "mit": "MIT", "eclipse public license 1.0": "EPL-1.0", "eclipse public license - v 1.0": "EPL-1.0",
@@ -174,7 +177,7 @@ def main() -> int:
     runtime = [c for c in components if "runtime" in c["scopes"]]
     bom = {
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
-        "metadata": {"component": {"type": "library", "group": "com.elonext.poco", "name": "battery" if BATTERY else "engine", "version": "0.1.0", "bom-ref": "poco-battery" if BATTERY else "poco-engine"}},
+        "metadata": {"component": {"type": "library", "group": "com.elonext.poco", "name": "battery" if BATTERY else "voice" if VOICE else "engine", "version": "0.1.0", "bom-ref": "poco-battery" if BATTERY else "poco-voice" if VOICE else "poco-engine"}},
         "components": [
             {
                 "type": "library", "bom-ref": c["purl"], "group": c["group"], "name": c["name"], "version": c["version"], "purl": c["purl"],

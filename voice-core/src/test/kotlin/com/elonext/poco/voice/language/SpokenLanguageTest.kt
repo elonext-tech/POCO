@@ -28,6 +28,14 @@ class SpokenLanguageTest {
         assertTrue("relato possível tem menos certeza", language.prepare("abriu o zap").trust < 1f)
     }
 
+    @Test fun `jeito falado de um pedido conhecido`() {
+        assertEquals("abre a Play Store", fixed("Vá para a Play Store"))
+        assertEquals("abre o zap", fixed("vai pro o zap"))
+        assertEquals("Que dia é hoje?", fixed("Que dia é?"))
+        assertEquals("Quanto é dois mais dois?", fixed("Quanto é dois, mais dois?"))
+        for (text in listOf("Vá para casa", "vai para a escola", "Que dia é esse?", "Quanto é isso, mãe?", "dois, mais dois")) assertEquals(text, fixed(text))
+    }
+
     @Test fun `frase correta nao muda`() {
         for (text in listOf(
             "Abre o WhatsApp", "Que horas são?", "Ele abriu o zap ontem", "Moro logo abaixo", "O volume é único", "Tenho fé", "abre o Facebook", "abre o fio", "abre o Free Fire MAX", "abre o jogo", "Abraão chegou cedo",
