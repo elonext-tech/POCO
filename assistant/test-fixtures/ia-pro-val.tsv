@@ -1,0 +1,704 @@
+# IA PRO, lote de validação. Escrito pela equipe e gerado por scripts/gerar-ia-pro.py; não é conjunto cego. Não edite à mão.
+# id	área	turnos	conferência	esperado
+val0001	fração	me diz quanto dá um terço mais um terço	num	0.6666666667
+val0002	fração	soma de 3/4 e 5/6	num	1.5833333333
+val0003	fração	1/2+1/2=	num	1
+val0004	fração	qual o resultado de um meio mais um nono?	num	0.6111111111
+val0005	fração	me diz quanto dá três sextos mais um terço	num	0.8333333333
+val0006	fração	soma de 4/6 e 5/6	num	1.5
+val0007	fração	1/2+2/9=	num	0.7222222222
+val0008	fração	qual o resultado de um nono mais um meio?	num	0.6111111111
+val0009	fração	me diz quanto dá três quintos mais sete oitavos	num	1.475
+val0010	fração	soma de 3/6 e 1/3	num	0.8333333333
+val0011	fração	1/2+1/3=	num	0.8333333333
+val0012	fração	qual o resultado de três quartos mais sete nonos?	num	1.5277777778
+val0013	fração	me diz quanto dá quatro nonos mais sete oitavos	num	1.3194444444
+val0014	fração	soma de 4/8 e 2/4	num	1
+val0015	fração	5/6+3/9=	num	1.1666666667
+val0016	fração	qual o resultado de três oitavos mais um meio?	num	0.875
+val0017	fração	me diz quanto dá sete oitavos mais um quinto	num	1.075
+val0018	fração	soma de 3/9 e 1/3	num	0.6666666667
+val0019	fração	2/4+1/4=	num	0.75
+val0020	fração	qual o resultado de três quartos mais três sétimos?	num	1.1785714286
+val0021	fração	me diz quanto dá um oitavo mais sete nonos	num	0.9027777778
+val0022	fração	soma de 3/9 e 2/3	num	1
+val0023	fração	2/4+3/4=	num	1.25
+val0024	fração	qual o resultado de um quinto mais dois nonos?	num	0.4222222222
+val0025	fração	diferença entre 3/6 e 3/4	num	-0.25
+val0026	fração	três quartos menos um meio dá quanto?	num	0.25
+val0027	fração	produto de 1/2 e 1/7	num	0.0714285714
+val0028	fração	calcule 3/4 * 1/6	num	0.125
+val0029	fração	diferença entre 1/6 e 1/6	num	0
+val0030	fração	três quintos menos um quinto dá quanto?	num	0.4
+val0031	fração	produto de 7/9 e 1/7	num	0.1111111111
+val0032	fração	calcule 6/8 * 1/2	num	0.375
+val0033	fração	diferença entre 5/8 e 2/3	num	-0.0416666667
+val0034	fração	um quarto menos um quarto dá quanto?	num	0
+val0035	fração	produto de 1/4 e 5/7	num	0.1785714286
+val0036	fração	calcule 6/7 * 7/9	num	0.6666666667
+val0037	fração	diferença entre 3/4 e 2/4	num	0.25
+val0038	fração	dois quartos menos três quartos dá quanto?	num	-0.25
+val0039	fração	produto de 2/3 e 4/8	num	0.3333333333
+val0040	fração	calcule 2/4 * 1/5	num	0.1
+val0041	fração	diferença entre 2/6 e 1/3	num	0
+val0042	fração	dois sextos menos quatro quintos dá quanto?	num	-0.4666666667
+val0043	fração	produto de 5/6 e 1/5	num	0.1666666667
+val0044	fração	calcule 3/5 * 3/5	num	0.36
+val0045	fração	um sexto de 42 dá quanto?	num	7
+val0046	fração	calcula 1/9 de 27	num	3
+val0047	fração	três sétimos de 28 dá quanto?	num	12
+val0048	fração	calcula 2/8 de 240	num	60
+val0049	fração	um meio de 56 dá quanto?	num	28
+val0050	fração	calcula 2/3 de 54	num	36
+val0051	fração	seis sétimos de 63 dá quanto?	num	54
+val0052	fração	calcula 1/3 de 54	num	18
+val0053	fração	dois terços de 9 dá quanto?	num	6
+val0054	fração	calcula 1/4 de 8	num	2
+val0055	fração	dois sextos de 78 dá quanto?	num	26
+val0056	fração	calcula 1/8 de 48	num	6
+val0057	fração	um sexto de 222 dá quanto?	num	37
+val0058	fração	calcula 2/3 de 63	num	42
+val0059	fração	qual a forma mais simples de 12/36?	txt	= 1/3.
+val0060	fração	reduz 28/63 pra mim	txt	= 4/9.
+val0061	fração	qual a forma mais simples de 27/45?	txt	= 3/5.
+val0062	fração	reduz 10/15 pra mim	txt	= 2/3.
+val0063	fração	qual a forma mais simples de 15/21?	txt	= 5/7.
+val0064	fração	reduz 2/8 pra mim	txt	= 1/4.
+val0065	fração	qual a forma mais simples de 10/25?	txt	= 2/5.
+val0066	fração	reduz 5/30 pra mim	txt	= 1/6.
+val0067	fração	qual a forma mais simples de 24/36?	txt	= 2/3.
+val0068	fração	reduz 8/28 pra mim	txt	= 2/7.
+val0069	fração	qual a forma mais simples de 9/24?	txt	= 3/8.
+val0070	fração	reduz 28/49 pra mim	txt	= 4/7.
+val0071	fração	qual a maior fração: 2/3 ou 1/6?	txt	é 2/3.
+val0072	fração	quem é menor, 6/7 ou 7/8?	txt	é 6/7.
+val0073	fração	qual a maior fração: 5/6 ou 1/2?	txt	é 5/6.
+val0074	fração	quem é menor, 1/9 ou 1/2?	txt	é 1/9.
+val0075	fração	qual a maior fração: 4/5 ou 1/2?	txt	é 4/5.
+val0076	fração	quem é menor, 1/6 ou 3/9?	txt	é 1/6.
+val0077	fração	qual a maior fração: 7/8 ou 1/5?	txt	é 7/8.
+val0078	fração	quem é menor, 3/4 ou 7/8?	txt	é 3/4.
+val0079	fração	qual a maior fração: 2/4 ou 2/3?	txt	é 2/3.
+val0080	fração	quem é menor, 1/4 ou 1/2?	txt	é 1/4.
+val0081	fração	qual a maior fração: 2/9 ou 1/2?	txt	é 1/2.
+val0082	fração	quem é menor, 2/3 ou 2/5?	txt	é 2/5.
+val0083	porcentagem	me diz setenta e cinco por cento de setecentos e sessenta	num	570
+val0084	porcentagem	calcula 30% de 265	num	79.5
+val0085	porcentagem	comprei algo de 2250 reais e ganhei 12% de desconto, quanto paguei?	num	1980
+val0086	porcentagem	o aluguel é 225 e subiu 12%, quanto vai ser agora?	num	252
+val0087	porcentagem	2000 menos 12%	num	1760
+val0088	porcentagem	me diz trinta por cento de duzentos e cinquenta	num	75
+val0089	porcentagem	calcula 75% de 830	num	622.5
+val0090	porcentagem	comprei algo de 40 reais e ganhei 8% de desconto, quanto paguei?	num	36.8
+val0091	porcentagem	o aluguel é 350 e subiu 25%, quanto vai ser agora?	num	437.5
+val0092	porcentagem	790 menos 35%	num	513.5
+val0093	porcentagem	me diz sessenta por cento de duzentos e trinta	num	138
+val0094	porcentagem	calcula 35% de 420	num	147
+val0095	porcentagem	comprei algo de 375 reais e ganhei 10% de desconto, quanto paguei?	num	337.5
+val0096	porcentagem	o aluguel é 190 e subiu 18%, quanto vai ser agora?	num	224.2
+val0097	porcentagem	270 menos 8%	num	248.4
+val0098	porcentagem	me diz cinco por cento de setecentos e quarenta	num	37
+val0099	porcentagem	calcula 35% de 1600	num	560
+val0100	porcentagem	comprei algo de 90 reais e ganhei 8% de desconto, quanto paguei?	num	82.8
+val0101	porcentagem	o aluguel é 1750 e subiu 5%, quanto vai ser agora?	num	1837.5
+val0102	porcentagem	4400 menos 18%	num	3608
+val0103	porcentagem	me diz trinta e cinco por cento de duzentos e oitenta e cinco	num	99.75
+val0104	porcentagem	calcula 60% de 530	num	318
+val0105	porcentagem	comprei algo de 210 reais e ganhei 60% de desconto, quanto paguei?	num	84
+val0106	porcentagem	o aluguel é 235 e subiu 5%, quanto vai ser agora?	num	246.75
+val0107	porcentagem	3000 menos 8%	num	2760
+val0108	porcentagem	me diz quarenta por cento de três mil novecentos e cinquenta	num	1580
+val0109	porcentagem	calcula 25% de 40	num	10
+val0110	porcentagem	comprei algo de 720 reais e ganhei 10% de desconto, quanto paguei?	num	648
+val0111	porcentagem	o aluguel é 335 e subiu 20%, quanto vai ser agora?	num	402
+val0112	porcentagem	1400 menos 12%	num	1232
+val0113	porcentagem	me diz quarenta por cento de novecentos	num	360
+val0114	porcentagem	calcula 8% de 1700	num	136
+val0115	porcentagem	comprei algo de 400 reais e ganhei 40% de desconto, quanto paguei?	num	240
+val0116	porcentagem	o aluguel é 1050 e subiu 60%, quanto vai ser agora?	num	1680
+val0117	porcentagem	395 menos 15%	num	335.75
+val0118	porcentagem	me diz trinta e cinco por cento de cento e trinta	num	45.5
+val0119	porcentagem	calcula 5% de 1600	num	80
+val0120	porcentagem	comprei algo de 880 reais e ganhei 75% de desconto, quanto paguei?	num	220
+val0121	porcentagem	o aluguel é 100 e subiu 25%, quanto vai ser agora?	num	125
+val0122	porcentagem	240 menos 10%	num	216
+val0123	porcentagem	me diz dez por cento de oitocentos	num	80
+val0124	porcentagem	calcula 8% de 640	num	51.2
+val0125	porcentagem	comprei algo de 1650 reais e ganhei 5% de desconto, quanto paguei?	num	1567.5
+val0126	porcentagem	o aluguel é 345 e subiu 75%, quanto vai ser agora?	num	603.75
+val0127	porcentagem	4500 menos 30%	num	3150
+val0128	porcentagem	quanto fica 1900 com desconto de 15% e mais 20% em cima?	num	1292
+val0129	porcentagem	preço de 500 reais, subiu 20% e caiu 10%. Quanto está agora?	num	540
+val0130	porcentagem	quanto fica 1150 com desconto de 30% e mais 20% em cima?	num	644
+val0131	porcentagem	preço de 600 reais, subiu 20% e caiu 20%. Quanto está agora?	num	576
+val0132	porcentagem	quanto fica 450 com desconto de 30% e mais 10% em cima?	num	283.5
+val0133	porcentagem	preço de 100 reais, subiu 10% e caiu 5%. Quanto está agora?	num	104.5
+val0134	porcentagem	quanto fica 1400 com desconto de 5% e mais 10% em cima?	num	1197
+val0135	porcentagem	preço de 400 reais, subiu 5% e caiu 20%. Quanto está agora?	num	336
+val0136	porcentagem	quanto fica 550 com desconto de 10% e mais 10% em cima?	num	445.5
+val0137	porcentagem	preço de 100 reais, subiu 15% e caiu 20%. Quanto está agora?	num	92
+val0138	porcentagem	quanto fica 600 com desconto de 15% e mais 25% em cima?	num	382.5
+val0139	porcentagem	preço de 800 reais, subiu 15% e caiu 20%. Quanto está agora?	num	736
+val0140	porcentagem	quanto fica 1550 com desconto de 20% e mais 5% em cima?	num	1178
+val0141	porcentagem	preço de 1050 reais, subiu 15% e caiu 25%. Quanto está agora?	num	905.625
+val0142	porcentagem	quanto fica 1200 com desconto de 5% e mais 25% em cima?	num	855
+val0143	porcentagem	preço de 2000 reais, subiu 5% e caiu 10%. Quanto está agora?	num	1890
+val0144	porcentagem	quanto fica 1800 com desconto de 20% e mais 20% em cima?	num	1152
+val0145	porcentagem	preço de 1200 reais, subiu 20% e caiu 25%. Quanto está agora?	num	1080
+val0146	porcentagem	quanto fica 1100 com desconto de 15% e mais 20% em cima?	num	748
+val0147	porcentagem	preço de 1250 reais, subiu 10% e caiu 20%. Quanto está agora?	num	1100
+val0148	porcentagem	que porcentagem de 620 é 279?	num	45
+val0149	porcentagem	468 representa quantos por cento de 780?	num	60
+val0150	porcentagem	que porcentagem de 740 é 111?	num	15
+val0151	porcentagem	21 representa quantos por cento de 140?	num	15
+val0152	porcentagem	que porcentagem de 700 é 315?	num	45
+val0153	porcentagem	90 representa quantos por cento de 120?	num	75
+val0154	porcentagem	que porcentagem de 160 é 32?	num	20
+val0155	porcentagem	33 representa quantos por cento de 660?	num	5
+val0156	porcentagem	que porcentagem de 160 é 8?	num	5
+val0157	porcentagem	153 representa quantos por cento de 340?	num	45
+val0158	porcentagem	que porcentagem de 340 é 153?	num	45
+val0159	porcentagem	444 representa quantos por cento de 740?	num	60
+val0160	porcentagem	que porcentagem de 200 é 90?	num	45
+val0161	porcentagem	56 representa quantos por cento de 280?	num	20
+val0162	porcentagem	que porcentagem de 780 é 234?	num	30
+val0163	porcentagem	170 representa quantos por cento de 680?	num	25
+val0164	porcentagem	que porcentagem de 580 é 348?	num	60
+val0165	porcentagem	132 representa quantos por cento de 660?	num	20
+val0166	porcentagem	custava 140 e passou a custar 168, qual foi o aumento em porcentagem?	num	20
+val0167	porcentagem	caiu de 200 para 180: qual a queda em porcentagem?	num	10
+val0168	porcentagem	custava 480 e passou a custar 504, qual foi o aumento em porcentagem?	num	5
+val0169	porcentagem	caiu de 480 para 360: qual a queda em porcentagem?	num	25
+val0170	porcentagem	custava 180 e passou a custar 252, qual foi o aumento em porcentagem?	num	40
+val0171	porcentagem	caiu de 600 para 300: qual a queda em porcentagem?	num	50
+val0172	porcentagem	custava 580 e passou a custar 696, qual foi o aumento em porcentagem?	num	20
+val0173	porcentagem	caiu de 80 para 40: qual a queda em porcentagem?	num	50
+val0174	porcentagem	custava 460 e passou a custar 575, qual foi o aumento em porcentagem?	num	25
+val0175	porcentagem	caiu de 300 para 240: qual a queda em porcentagem?	num	20
+val0176	porcentagem	custava 120 e passou a custar 180, qual foi o aumento em porcentagem?	num	50
+val0177	porcentagem	caiu de 580 para 348: qual a queda em porcentagem?	num	40
+val0178	equação	qual o valor de x na equação 3x + 10 = 43?	num	11
+val0179	equação	me ajuda a resolver 9x + 27 = 189	num	18
+val0180	equação	se 3x + 12 = 54, quanto é x?	num	14
+val0181	equação	resolva a equação cinco x mais dois igual a sessenta e dois	num	12
+val0182	equação	qual o valor de x na equação 8x + 27 = 91?	num	8
+val0183	equação	me ajuda a resolver 8x + 3 = 35	num	4
+val0184	equação	se 2x + 20 = 38, quanto é x?	num	9
+val0185	equação	resolva a equação nove x mais sete igual a cento e sessenta e nove	num	18
+val0186	equação	qual o valor de x na equação 5x + 23 = 88?	num	13
+val0187	equação	me ajuda a resolver 2x + 9 = 41	num	16
+val0188	equação	se 5x + 3 = 63, quanto é x?	num	12
+val0189	equação	resolva a equação três x mais dezessete igual a vinte	num	1
+val0190	equação	qual o valor de x na equação 3x + 1 = 16?	num	5
+val0191	equação	me ajuda a resolver 2x + 10 = 36	num	13
+val0192	equação	se 3x + 26 = 53, quanto é x?	num	9
+val0193	equação	resolva a equação dois x mais vinte e nove igual a quarenta e nove	num	10
+val0194	equação	qual o valor de x na equação 7x + 13 = 139?	num	18
+val0195	equação	me ajuda a resolver 6x + 29 = 125	num	16
+val0196	equação	se 8x + 15 = 127, quanto é x?	num	14
+val0197	equação	resolva a equação sete x mais vinte e sete igual a sessenta e nove	num	6
+val0198	equação	qual o valor de x na equação 7x + 10 = 94?	num	12
+val0199	equação	me ajuda a resolver 8x + 1 = 121	num	15
+val0200	equação	se 6x + 19 = 31, quanto é x?	num	2
+val0201	equação	resolva a equação oito x mais dezoito igual a cento e sessenta e dois	num	18
+val0202	equação	qual o valor de x na equação 8x + 29 = 117?	num	11
+val0203	equação	me ajuda a resolver 4x + 5 = 77	num	18
+val0204	equação	se 6x + 12 = 30, quanto é x?	num	3
+val0205	equação	resolva a equação quatro x mais vinte e três igual a setenta e um	num	12
+val0206	equação	quais as raízes de x^2 - 12x + 20 = 0?	txt	x = 2 ou x = 10.
+val0207	equação	x ao quadrado menos onze x mais dez igual a zero	txt	x = 1 ou x = 10.
+val0208	equação	quais as raízes de x^2 - 10x + 21 = 0?	txt	x = 3 ou x = 7.
+val0209	equação	x ao quadrado menos oito x mais sete igual a zero	txt	x = 1 ou x = 7.
+val0210	equação	quais as raízes de x^2 - 17x + 66 = 0?	txt	x = 6 ou x = 11.
+val0211	equação	x ao quadrado menos sete x mais dez igual a zero	txt	x = 2 ou x = 5.
+val0212	equação	quais as raízes de x^2 - 15x + 44 = 0?	txt	x = 4 ou x = 11.
+val0213	equação	x ao quadrado menos nove x mais vinte igual a zero	txt	x = 4 ou x = 5.
+val0214	equação	quais as raízes de x^2 - 16x + 60 = 0?	txt	x = 6 ou x = 10.
+val0215	equação	x ao quadrado menos onze x mais trinta igual a zero	txt	x = 5 ou x = 6.
+val0216	equação	quais as raízes de x^2 - 13x + 40 = 0?	txt	x = 5 ou x = 8.
+val0217	equação	x ao quadrado menos dezenove x mais oitenta e oito igual a zero	txt	x = 8 ou x = 11.
+val0218	equação	quais as raízes de x^2 - 10x + 24 = 0?	txt	x = 4 ou x = 6.
+val0219	equação	quais as raízes de x^2 - 12x + 32 = 0?	txt	x = 4 ou x = 8.
+val0220	equação	x ao quadrado menos catorze x mais quarenta e cinco igual a zero	txt	x = 5 ou x = 9.
+val0221	equação	quais as raízes de x^2 - 7x + 12 = 0?	txt	x = 3 ou x = 4.
+val0222	equação	x ao quadrado menos dezesseis x mais sessenta e três igual a zero	txt	x = 7 ou x = 9.
+val0223	equação	quais as raízes de x^2 - 20x + 99 = 0?	txt	x = 9 ou x = 11.
+val0224	equação	x ao quadrado menos nove x mais dezoito igual a zero	txt	x = 3 ou x = 6.
+val0225	equação	qual a solução do sistema x + y = 4 e 2x - y = -1?	txt	x = 1 e y = 3.
+val0226	equação	a soma de dois números é 18 e a diferença é 8, quais são os números?	txt	x = 13 e y = 5.
+val0227	equação	qual a solução do sistema x + y = 27 e 5x - y = 51?	txt	x = 13 e y = 14.
+val0228	equação	a soma de dois números é 16 e a diferença é 10, quais são os números?	txt	x = 13 e y = 3.
+val0229	equação	qual a solução do sistema x + y = 5 e 5x - y = 7?	txt	x = 2 e y = 3.
+val0230	equação	a soma de dois números é 14 e a diferença é 6, quais são os números?	txt	x = 10 e y = 4.
+val0231	equação	qual a solução do sistema x + y = 7 e 4x - y = -2?	txt	x = 1 e y = 6.
+val0232	equação	a soma de dois números é 8 e a diferença é 4, quais são os números?	txt	x = 6 e y = 2.
+val0233	equação	qual a solução do sistema x + y = 15 e 4x - y = 10?	txt	x = 5 e y = 10.
+val0234	equação	a soma de dois números é 6 e a diferença é 4, quais são os números?	txt	x = 5 e y = 1.
+val0235	equação	qual a solução do sistema x + y = 18 e 3x - y = 18?	txt	x = 9 e y = 9.
+val0236	equação	a soma de dois números é 20 e a diferença é 0, quais são os números?	txt	x = 10 e y = 10.
+val0237	equação	qual a solução do sistema x + y = 9 e 5x - y = 33?	txt	x = 7 e y = 2.
+val0238	equação	a soma de dois números é 9 e a diferença é 5, quais são os números?	txt	x = 7 e y = 2.
+val0239	equação	qual a solução do sistema x + y = 4 e 3x - y = 4?	txt	x = 2 e y = 2.
+val0240	equação	a soma de dois números é 25 e a diferença é 5, quais são os números?	txt	x = 15 e y = 10.
+val0241	equação	qual a solução do sistema x + y = 9 e 5x - y = 39?	txt	x = 8 e y = 1.
+val0242	equação	a soma de dois números é 19 e a diferença é 1, quais são os números?	txt	x = 10 e y = 9.
+val0243	estatística	qual é a média dos números 2, 7, 22, 21 e 38?	num	18
+val0244	estatística	me dá a mediana de 24, 40, 9 e 40	num	32
+val0245	estatística	moda dos valores 14, 38, 8, 28, 23, 22 e 14	txt	 é 14 (
+val0246	estatística	qual o desvio padrão de 14, 34, 16, 27, 14 e 36?	num	10.1538170163
+val0247	estatística	calcula a variância de 21, 15, 22 e 26	num	20.6666666667
+val0248	estatística	quanto é a soma de 32, 13 e 16?	num	61
+val0249	estatística	qual é a média dos números 8, 34 e 24?	num	22
+val0250	estatística	me dá a mediana de 31, 5, 35 e 36	num	33
+val0251	estatística	moda dos valores 29, 27, 33, 28, 14 e 29	txt	 é 29 (
+val0252	estatística	qual o desvio padrão de 23, 16, 7, 5 e 37?	num	13.0307329034
+val0253	estatística	calcula a variância de 16, 40, 11, 10, 38 e 33	num	191.8666666667
+val0254	estatística	quanto é a soma de 14, 10, 11, 17 e 38?	num	90
+val0255	estatística	qual é a média dos números 37, 26 e 3?	num	22
+val0256	estatística	me dá a mediana de 22, 2, 13, 24 e 16	num	16
+val0257	estatística	moda dos valores 19, 40, 27, 18, 7, 40 e 19	txt	 é 19 e 40 (
+val0258	estatística	qual o desvio padrão de 16, 4 e 20?	num	8.3266639979
+val0259	estatística	calcula a variância de 4, 2, 8, 29 e 37	num	253.5
+val0260	estatística	quanto é a soma de 1, 8, 28 e 29?	num	66
+val0261	estatística	qual é a média dos números 12, 1 e 7?	num	6.6666666667
+val0262	estatística	me dá a mediana de 4, 38, 24, 3, 20 e 27	num	22
+val0263	estatística	moda dos valores 12, 11, 30 e 12	txt	 é 12 (
+val0264	estatística	qual o desvio padrão de 13, 24, 11 e 16?	num	5.7154760665
+val0265	estatística	calcula a variância de 11, 32, 26, 38 e 13	num	138.5
+val0266	estatística	quanto é a soma de 16, 6, 11, 5 e 22?	num	60
+val0267	geometria	retângulo com base 12 m e altura 3 m, qual a área?	num	36
+val0268	geometria	um triângulo tem 2 cm de base e 7 cm de altura. Qual é a área?	num	7
+val0269	geometria	qual o perímetro do quadrado com 4 cm de lado?	num	16
+val0270	geometria	qual a área de um círculo com 20 cm de raio?	num	1256.6370614359
+val0271	geometria	qual o comprimento de uma circunferência com raio de 9 cm?	num	56.5486677646
+val0272	geometria	os catetos medem 12 e 16, quanto mede a hipotenusa?	num	20
+val0273	geometria	qual o volume do cubo com 9 cm de lado?	num	729
+val0274	geometria	quanto é o volume de uma caixa com 16 cm, 6 cm e 14 cm?	num	1344
+val0275	geometria	cilindro com 2 cm de raio e 2 cm de altura: qual o volume?	num	25.1327412287
+val0276	geometria	qual o volume de uma esfera com 4 cm de raio?	num	268.0825731063
+val0277	geometria	qual a área de um trapézio com bases 10 e 3 e altura 11?	num	71.5
+val0278	geometria	um terreno retangular de 14 m por 16 m tem qual perímetro?	num	60
+val0279	geometria	retângulo com base 10 m e altura 15 m, qual a área?	num	150
+val0280	geometria	um triângulo tem 8 cm de base e 2 cm de altura. Qual é a área?	num	8
+val0281	geometria	qual o perímetro do quadrado com 18 cm de lado?	num	72
+val0282	geometria	qual a área de um círculo com 2 cm de raio?	num	12.5663706144
+val0283	geometria	qual o comprimento de uma circunferência com raio de 4 cm?	num	25.1327412287
+val0284	geometria	os catetos medem 20 e 8, quanto mede a hipotenusa?	num	21.5406592285
+val0285	geometria	qual o volume do cubo com 18 cm de lado?	num	5832
+val0286	geometria	quanto é o volume de uma caixa com 4 cm, 15 cm e 5 cm?	num	300
+val0287	geometria	cilindro com 17 cm de raio e 7 cm de altura: qual o volume?	num	6355.4419382122
+val0288	geometria	qual o volume de uma esfera com 5 cm de raio?	num	523.5987755983
+val0289	geometria	qual a área de um trapézio com bases 10 e 19 e altura 20?	num	290
+val0290	geometria	um terreno retangular de 12 m por 2 m tem qual perímetro?	num	28
+val0291	geometria	retângulo com base 12 m e altura 10 m, qual a área?	num	120
+val0292	geometria	um triângulo tem 12 cm de base e 5 cm de altura. Qual é a área?	num	30
+val0293	geometria	qual o perímetro do quadrado com 2 cm de lado?	num	8
+val0294	geometria	qual a área de um círculo com 6 cm de raio?	num	113.0973355292
+val0295	geometria	qual o comprimento de uma circunferência com raio de 17 cm?	num	106.8141502221
+val0296	geometria	os catetos medem 10 e 17, quanto mede a hipotenusa?	num	19.7230829233
+val0297	geometria	qual o volume do cubo com 6 cm de lado?	num	216
+val0298	geometria	quanto é o volume de uma caixa com 6 cm, 7 cm e 2 cm?	num	84
+val0299	geometria	cilindro com 7 cm de raio e 14 cm de altura: qual o volume?	num	2155.1325603626
+val0300	geometria	qual o volume de uma esfera com 20 cm de raio?	num	33510.3216382911
+val0301	geometria	qual a área de um trapézio com bases 2 e 12 e altura 9?	num	63
+val0302	geometria	um terreno retangular de 6 m por 13 m tem qual perímetro?	num	38
+val0303	juros	quanto dá 800 reais a juros simples de 2% ao mês durante 4 meses?	num	864
+val0304	juros	se eu aplicar doze mil reais a 2,5% ao mês em juros compostos, quanto terei em 15 meses?	num	17379.58
+val0305	juros	peguei 500 emprestado a 1,5% ao mês para pagar em 21 parcelas, quanto fica cada uma?	num	27.93
+val0306	juros	quanto dá 12000 reais a juros simples de 0,8% ao mês durante 13 meses?	num	13248
+val0307	juros	se eu aplicar cinco mil reais a 1% ao mês em juros compostos, quanto terei em 3 meses?	num	5151.51
+val0308	juros	peguei 5000 emprestado a 3% ao mês para pagar em 2 parcelas, quanto fica cada uma?	num	2613.05
+val0309	juros	quanto dá 1500 reais a juros simples de 1,5% ao mês durante 22 meses?	num	1995
+val0310	juros	se eu aplicar doze mil reais a 0,8% ao mês em juros compostos, quanto terei em 22 meses?	num	14299.24
+val0311	juros	peguei 12000 emprestado a 1,5% ao mês para pagar em 14 parcelas, quanto fica cada uma?	num	956.68
+val0312	juros	quanto dá 1000 reais a juros simples de 1% ao mês durante 15 meses?	num	1150
+val0313	juros	se eu aplicar oitocentos reais a 1,5% ao mês em juros compostos, quanto terei em 5 meses?	num	861.83
+val0314	juros	peguei 12000 emprestado a 1,5% ao mês para pagar em 17 parcelas, quanto fica cada uma?	num	804.96
+val0315	juros	quanto dá 1000 reais a juros simples de 1% ao mês durante 24 meses?	num	1240
+val0316	juros	se eu aplicar dois mil reais a 2% ao mês em juros compostos, quanto terei em 8 meses?	num	2343.32
+val0317	juros	peguei 1000 emprestado a 0,8% ao mês para pagar em 24 parcelas, quanto fica cada uma?	num	45.96
+val0318	juros	quanto dá 2000 reais a juros simples de 1,5% ao mês durante 21 meses?	num	2630
+val0319	juros	se eu aplicar dez mil reais a 1,5% ao mês em juros compostos, quanto terei em 3 meses?	num	10456.78
+val0320	juros	peguei 1500 emprestado a 2,5% ao mês para pagar em 13 parcelas, quanto fica cada uma?	num	136.57
+val0321	juros	quanto dá 500 reais a juros simples de 3% ao mês durante 10 meses?	num	650
+val0322	juros	se eu aplicar mil e quinhentos reais a 2% ao mês em juros compostos, quanto terei em 24 meses?	num	2412.66
+val0323	juros	peguei 500 emprestado a 2,5% ao mês para pagar em 19 parcelas, quanto fica cada uma?	num	33.38
+val0324	juros	quanto dá 12000 reais a juros simples de 1% ao mês durante 6 meses?	num	12720
+val0325	juros	se eu aplicar cinco mil reais a 2% ao mês em juros compostos, quanto terei em 22 meses?	num	7729.9
+val0326	juros	peguei 500 emprestado a 0,8% ao mês para pagar em 8 parcelas, quanto fica cada uma?	num	64.77
+val0327	regra de três	4 canetas custam 80 reais. Quanto custam 27 canetas?	num	540
+val0328	regra de três	4 parafusos custam 76 reais. Quanto custam 39 parafusos?	num	741
+val0329	regra de três	4 canetas custam 40 reais. Quanto custam 35 canetas?	num	350
+val0330	regra de três	5 máquinas terminam o serviço em 11 horas; em quantas horas terminam 15 máquinas?	num	3.6666666667
+val0331	regra de três	2 laranjas custam 38 reais. Quanto custam 27 laranjas?	num	513
+val0332	regra de três	6 canetas custam 12 reais. Quanto custam 32 canetas?	num	64
+val0333	regra de três	2 cadernos custam 48 reais. Quanto custam 12 cadernos?	num	288
+val0334	regra de três	3 máquinas terminam o serviço em 4 horas; em quantas horas terminam 12 máquinas?	num	1
+val0335	regra de três	6 laranjas custam 36 reais. Quanto custam 33 laranjas?	num	198
+val0336	regra de três	3 camisetas custam 9 reais. Quanto custam 14 camisetas?	num	42
+val0337	regra de três	6 cadernos custam 30 reais. Quanto custam 9 cadernos?	num	45
+val0338	regra de três	5 máquinas terminam o serviço em 12 horas; em quantas horas terminam 15 máquinas?	num	4
+val0339	regra de três	9 parafusos custam 90 reais. Quanto custam 15 parafusos?	num	150
+val0340	regra de três	4 canetas custam 12 reais. Quanto custam 18 canetas?	num	54
+val0341	regra de três	7 cadernos custam 84 reais. Quanto custam 7 cadernos?	num	84
+val0342	regra de três	8 máquinas terminam o serviço em 6 horas; em quantas horas terminam 16 máquinas?	num	3
+val0343	regra de três	2 cadernos custam 26 reais. Quanto custam 19 cadernos?	num	247
+val0344	regra de três	4 cadernos custam 48 reais. Quanto custam 29 cadernos?	num	348
+val0345	regra de três	4 laranjas custam 32 reais. Quanto custam 17 laranjas?	num	136
+val0346	regra de três	4 máquinas terminam o serviço em 9 horas; em quantas horas terminam 16 máquinas?	num	2.25
+val0347	regra de três	2 canetas custam 54 reais. Quanto custam 2 canetas?	num	54
+val0348	regra de três	2 laranjas custam 34 reais. Quanto custam 10 laranjas?	num	170
+val0349	mmc e mdc	qual é o MMC entre 60 e 52?	num	780
+val0350	mmc e mdc	me diz o MDC de 66 e 8	num	2
+val0351	mmc e mdc	menor múltiplo comum entre 30 e 16	num	240
+val0352	mmc e mdc	máximo divisor comum de 78 e 52	num	26
+val0353	mmc e mdc	qual é o MMC entre sessenta e seis e quarenta e quatro?	num	132
+val0354	mmc e mdc	me diz o MDC de vinte e quatro e dezesseis	num	8
+val0355	mmc e mdc	menor múltiplo comum entre setenta e oito e vinte e quatro	num	312
+val0356	mmc e mdc	máximo divisor comum de cinquenta e quatro e doze	num	6
+val0357	mmc e mdc	qual é o MMC entre 12 e 20?	num	60
+val0358	mmc e mdc	me diz o MDC de 78 e 44	num	2
+val0359	mmc e mdc	menor múltiplo comum entre 48 e 40	num	240
+val0360	mmc e mdc	máximo divisor comum de 72 e 32	num	8
+val0361	mmc e mdc	qual é o MMC entre setenta e oito e doze?	num	156
+val0362	mmc e mdc	me diz o MDC de oitenta e quatro e cinquenta e seis	num	28
+val0363	mmc e mdc	menor múltiplo comum entre sessenta e seis e dezesseis	num	528
+val0364	mmc e mdc	máximo divisor comum de sessenta e doze	num	12
+val0365	mmc e mdc	qual é o MMC entre 30 e 36?	num	180
+val0366	mmc e mdc	me diz o MDC de 30 e 20	num	10
+val0367	mmc e mdc	menor múltiplo comum entre 48 e 32	num	96
+val0368	mmc e mdc	máximo divisor comum de 66 e 48	num	6
+val0369	contas	me diz quanto é cinquenta e um mais oitenta e sete	num	138
+val0370	contas	calcula 24 vezes 12	num	288
+val0371	contas	resultado de (25 + 28) * 8	num	424
+val0372	contas	3 ao cubo	num	27
+val0373	contas	qual a raiz quadrada de 6724?	num	82
+val0374	contas	divide 91 por 10	num	9.1
+val0375	contas	me diz quanto é noventa e sete mais sessenta e três	num	160
+val0376	contas	calcula 82 vezes 15	num	1230
+val0377	contas	resultado de (26 + 9) * 5	num	175
+val0378	contas	5 ao cubo	num	125
+val0379	contas	qual a raiz quadrada de 4096?	num	64
+val0380	contas	divide 56 por 6	num	9.3333333333
+val0381	contas	me diz quanto é vinte e um mais setenta e nove	num	100
+val0382	contas	calcula 5 vezes 92	num	460
+val0383	contas	resultado de (79 + 38) * 5	num	585
+val0384	contas	divide 72 por 4	num	18
+val0385	contas	me diz quanto é vinte mais setenta e três	num	93
+val0386	contas	calcula 52 vezes 81	num	4212
+val0387	contas	resultado de (12 + 15) * 8	num	216
+val0388	contas	7 ao cubo	num	343
+val0389	contas	qual a raiz quadrada de 9604?	num	98
+val0390	contas	divide 67 por 10	num	6.7
+val0391	contas	me diz quanto é cinquenta e dois mais noventa e seis	num	148
+val0392	contas	calcula 5 vezes 50	num	250
+val0393	contas	resultado de (62 + 40) * 4	num	408
+val0394	contas	2 ao cubo	num	8
+val0395	contas	qual a raiz quadrada de 2401?	num	49
+val0396	contas	divide 39 por 11	num	3.5454545455
+val0397	datas	quantos dias se passaram de 20 de dezembro de 2025 até 2 de setembro de 2026?	num	256
+val0398	datas	quantos dias se passaram de 02/03/2022 até 27/04/2022?	num	56
+val0399	datas	quantos dias se passaram de 16 de novembro de 2028 até 20 de abril de 2029?	num	155
+val0400	datas	quantos dias se passaram de 11/04/2024 até 09/03/2026?	num	697
+val0401	datas	quantos dias se passaram de 23 de setembro de 2026 até 25 de fevereiro de 2029?	num	886
+val0402	datas	quantos dias se passaram de 20/07/2029 até 14/08/2031?	num	755
+val0403	datas	quantos dias se passaram de 23 de outubro de 2025 até 21 de maio de 2026?	num	210
+val0404	datas	quantos dias se passaram de 22/12/2021 até 23/08/2022?	num	244
+val0405	datas	quantos dias se passaram de 26 de setembro de 2024 até 29 de novembro de 2024?	num	64
+val0406	datas	quantos dias se passaram de 06/03/2029 até 10/11/2030?	num	614
+val0407	datas	quantos dias se passaram de 31 de maio de 2029 até 24 de dezembro de 2029?	num	207
+val0408	datas	quantos dias se passaram de 14/01/2021 até 19/04/2023?	num	825
+val0409	datas	quantos dias se passaram de 3 de maio de 2028 até 22 de fevereiro de 2030?	num	660
+val0410	datas	quantos dias se passaram de 02/03/2029 até 25/02/2030?	num	360
+val0411	datas	quantos dias se passaram de 3 de outubro de 2026 até 17 de janeiro de 2028?	num	471
+val0412	datas	quantos dias se passaram de 24/09/2020 até 17/04/2021?	num	205
+val0413	datas	quantos dias se passaram de 17 de janeiro de 2029 até 7 de agosto de 2030?	num	567
+val0414	datas	quantos dias se passaram de 02/06/2027 até 21/08/2027?	num	80
+val0415	datas	quantos dias se passaram de 11 de março de 2024 até 7 de março de 2025?	num	361
+val0416	datas	quantos dias se passaram de 18/08/2023 até 11/11/2024?	num	451
+val0417	datas	quantos dias se passaram de 3 de maio de 2025 até 10 de junho de 2025?	num	38
+val0418	datas	quantos dias se passaram de 26/01/2027 até 26/10/2027?	num	273
+val0419	datas	quantos dias se passaram de 22 de setembro de 2024 até 29 de agosto de 2025?	num	341
+val0420	datas	quantos dias se passaram de 12/03/2024 até 16/05/2026?	num	795
+val0421	datas	nasci em 16 de julho de 1964, qual a minha idade?	num	62
+val0422	datas	nasci em 07/07/1950, qual a minha idade?	num	76
+val0423	datas	nasci em 29 de maio de 2001, qual a minha idade?	num	25
+val0424	datas	nasci em 19/01/1963, qual a minha idade?	num	63
+val0425	datas	nasci em 7 de maio de 1996, qual a minha idade?	num	30
+val0426	datas	nasci em 18/02/1958, qual a minha idade?	num	68
+val0427	datas	nasci em 18 de julho de 1943, qual a minha idade?	num	83
+val0428	datas	nasci em 08/02/1959, qual a minha idade?	num	67
+val0429	datas	nasci em 24 de junho de 1991, qual a minha idade?	num	35
+val0430	datas	nasci em 04/06/1945, qual a minha idade?	num	81
+val0431	datas	nasci em 11 de novembro de 1985, qual a minha idade?	num	41
+val0432	datas	nasci em 11/07/2006, qual a minha idade?	num	20
+val0433	datas	nasci em 6 de setembro de 2010, qual a minha idade?	num	16
+val0434	datas	nasci em 15/10/1981, qual a minha idade?	num	45
+val0435	datas	nasci em 23 de julho de 1945, qual a minha idade?	num	81
+val0436	datas	nasci em 31/01/1975, qual a minha idade?	num	51
+val0437	datas	nasci em 8 de janeiro de 1996, qual a minha idade?	num	30
+val0438	datas	nasci em 07/10/1954, qual a minha idade?	num	72
+val0439	datas	nasci em 4 de agosto de 1943, qual a minha idade?	num	83
+val0440	datas	nasci em 09/10/1957, qual a minha idade?	num	69
+val0441	datas	2 de janeiro de 1804 caiu em que dia da semana?	txt	segunda-feira, 
+val0442	datas	08/06/2047 cai em que dia da semana?	txt	sábado, 
+val0443	datas	2 de agosto de 1983 caiu em que dia da semana?	txt	terça-feira, 
+val0444	datas	22/03/2045 cai em que dia da semana?	txt	quarta-feira, 
+val0445	datas	13 de abril de 1867 caiu em que dia da semana?	txt	sábado, 
+val0446	datas	15/11/1929 caiu em que dia da semana?	txt	sexta-feira, 
+val0447	datas	28 de janeiro de 1959 caiu em que dia da semana?	txt	quarta-feira, 
+val0448	datas	04/01/1870 caiu em que dia da semana?	txt	terça-feira, 
+val0449	datas	25 de março de 1924 caiu em que dia da semana?	txt	terça-feira, 
+val0450	datas	09/04/1885 caiu em que dia da semana?	txt	quinta-feira, 
+val0451	datas	28 de junho de 1811 caiu em que dia da semana?	txt	sexta-feira, 
+val0452	datas	16/06/1838 caiu em que dia da semana?	txt	sábado, 
+val0453	datas	23 de janeiro de 2045 cai em que dia da semana?	txt	segunda-feira, 
+val0454	datas	25/04/2048 cai em que dia da semana?	txt	sábado, 
+val0455	datas	23 de setembro de 1814 caiu em que dia da semana?	txt	sexta-feira, 
+val0456	datas	15/04/1960 caiu em que dia da semana?	txt	sexta-feira, 
+val0457	datas	15 de abril de 1915 caiu em que dia da semana?	txt	quinta-feira, 
+val0458	datas	22/11/1871 caiu em que dia da semana?	txt	quarta-feira, 
+val0459	datas	29 de outubro de 2047 cai em que dia da semana?	txt	terça-feira, 
+val0460	datas	07/04/1813 caiu em que dia da semana?	txt	quarta-feira, 
+val0461	datas	8 de fevereiro de 2032 cai em que dia da semana?	txt	domingo, 
+val0462	datas	27/12/1885 caiu em que dia da semana?	txt	domingo, 
+val0463	datas	10 de julho de 1960 caiu em que dia da semana?	txt	domingo, 
+val0464	datas	24/12/1836 caiu em que dia da semana?	txt	sábado, 
+val0465	datas	daqui a 288 dias é que dia?	txt	6 de outubro de 2027
+val0466	datas	qual a data daqui a 39 dias?	txt	30 de janeiro de 2027
+val0467	datas	daqui a 4 semanas cai em que dia?	txt	19 de janeiro de 2027
+val0468	datas	qual será a data daqui a 2 meses?	txt	22 de fevereiro de 2027
+val0469	datas	daqui a 244 dias é que dia?	txt	23 de agosto de 2027
+val0470	datas	qual a data daqui a 388 dias?	txt	14 de janeiro de 2028
+val0471	datas	daqui a 1 semanas cai em que dia?	txt	29 de dezembro de 2026
+val0472	datas	qual será a data daqui a 9 meses?	txt	22 de setembro de 2027
+val0473	datas	daqui a 291 dias é que dia?	txt	9 de outubro de 2027
+val0474	datas	qual a data daqui a 81 dias?	txt	13 de março de 2027
+val0475	datas	daqui a 13 semanas cai em que dia?	txt	23 de março de 2027
+val0476	datas	qual será a data daqui a 1 meses?	txt	22 de janeiro de 2027
+val0477	datas	daqui a 394 dias é que dia?	txt	20 de janeiro de 2028
+val0478	datas	qual a data daqui a 381 dias?	txt	7 de janeiro de 2028
+val0479	datas	daqui a 7 semanas cai em que dia?	txt	9 de fevereiro de 2027
+val0480	datas	qual será a data daqui a 12 meses?	txt	22 de dezembro de 2027
+val0481	datas	daqui a 266 dias é que dia?	txt	14 de setembro de 2027
+val0482	datas	qual a data daqui a 99 dias?	txt	31 de março de 2027
+val0483	datas	daqui a 27 semanas cai em que dia?	txt	29 de junho de 2027
+val0484	datas	qual será a data daqui a 3 meses?	txt	22 de março de 2027
+val0485	datas	qual a data 39 dias antes de 11 de agosto de 2026?	txt	3 de julho de 2026
+val0486	datas	qual a data 191 dias antes de 10 de fevereiro de 2020?	txt	3 de agosto de 2019
+val0487	datas	qual a data 197 dias antes de 18 de julho de 2025?	txt	2 de janeiro de 2025
+val0488	datas	qual a data 39 dias antes de 3 de dezembro de 2024?	txt	25 de outubro de 2024
+val0489	datas	qual a data 25 dias antes de 20 de setembro de 2025?	txt	26 de agosto de 2025
+val0490	datas	qual a data 104 dias antes de 10 de dezembro de 2025?	txt	28 de agosto de 2025
+val0491	datas	qual a data 195 dias antes de 25 de dezembro de 2024?	txt	13 de junho de 2024
+val0492	datas	qual a data 92 dias antes de 15 de novembro de 2025?	txt	15 de agosto de 2025
+val0493	datas	qual a data 106 dias antes de 24 de fevereiro de 2029?	txt	10 de novembro de 2028
+val0494	datas	qual a data 180 dias antes de 24 de abril de 2020?	txt	27 de outubro de 2019
+val0495	datas	qual a data 23 dias antes de 5 de julho de 2021?	txt	12 de junho de 2021
+val0496	datas	qual a data 177 dias antes de 1 de outubro de 2026?	txt	7 de abril de 2026
+val0497	datas	o ano 2095 foi bissexto?	txt	Não, 
+val0498	datas	o ano 2008 foi bissexto?	txt	Sim, 
+val0499	datas	o ano 2005 foi bissexto?	txt	Não, 
+val0500	datas	o ano 2066 foi bissexto?	txt	Não, 
+val0501	datas	o ano 1915 foi bissexto?	txt	Não, 
+val0502	datas	o ano 2063 foi bissexto?	txt	Não, 
+val0503	datas	o ano 2015 foi bissexto?	txt	Não, 
+val0504	datas	o ano 1934 foi bissexto?	txt	Não, 
+val0505	datas	o ano 1927 foi bissexto?	txt	Não, 
+val0506	datas	o ano 2046 foi bissexto?	txt	Não, 
+val0507	datas	setembro de 2028 tem quantos dias?	num	30
+val0508	datas	junho de 2010 tem quantos dias?	num	30
+val0509	datas	abril de 2020 tem quantos dias?	num	30
+val0510	datas	março de 2029 tem quantos dias?	num	31
+val0511	datas	junho de 2033 tem quantos dias?	num	30
+val0512	datas	março de 2023 tem quantos dias?	num	31
+val0513	datas	dezembro de 2030 tem quantos dias?	num	31
+val0514	datas	fevereiro de 2004 tem quantos dias?	num	29
+val0515	datas	agosto de 2036 tem quantos dias?	num	31
+val0516	datas	maio de 2027 tem quantos dias?	num	31
+val0517	conversões	124 km para metros	num	124000
+val0518	conversões	quantos cm são 19 metros?	num	1900
+val0519	conversões	me converte noventa kg para gramas	num	90000
+val0520	conversões	158 litros para ml	num	158000
+val0521	conversões	quantos minutos são 118 horas?	num	7080
+val0522	conversões	me converte dezenove dias para horas	num	456
+val0523	conversões	8 milhas para km	num	12.874752
+val0524	conversões	quantos cm são 150 polegadas?	num	381
+val0525	conversões	me converte sessenta e três toneladas para kg	num	63000
+val0526	conversões	32 hectares para metros quadrados	num	320000
+val0527	conversões	quantos dias são 103 semanas?	num	721
+val0528	conversões	me converte cento e oitenta e sete libras para kg	num	84.82177319
+val0529	conversões	57 gramas para kg	num	0.057
+val0530	conversões	quantos metros são 168 cm?	num	1.68
+val0531	conversões	me converte cento e cinquenta e três minutos para horas	num	2.55
+val0532	conversões	157 km/h para m/s	num	43.6111111111
+val0533	conversões	quantos metros são 102 km?	num	102000
+val0534	conversões	me converte cento e trinta e dois metros para cm	num	13200
+val0535	conversões	13 kg para gramas	num	13000
+val0536	conversões	quantos ml são 50 litros?	num	50000
+val0537	conversões	me converte setenta e cinco horas para minutos	num	4500
+val0538	conversões	43 dias para horas	num	1032
+val0539	conversões	quantos km são 178 milhas?	num	286.463232
+val0540	conversões	me converte cento e noventa e um polegadas para cm	num	485.14
+val0541	conversões	198 toneladas para kg	num	198000
+val0542	conversões	quantos metros quadrados são 189 hectares?	num	1890000
+val0543	conversões	me converte cento e cinquenta e sete semanas para dias	num	1099
+val0544	conversões	25 libras para kg	num	11.33980925
+val0545	conversões	quantos kg são 81 gramas?	num	0.081
+val0546	conversões	me converte trinta cm para metros	num	0.3
+val0547	conversões	138 minutos para horas	num	2.3
+val0548	conversões	94 km/h para m/s	num	26.1111111111
+val0549	conversões	me converte cento e vinte e oito km para metros	num	128000
+val0550	conversões	26 metros para cm	num	2600
+val0551	conversões	quantas gramas são 50 kg?	num	50000
+val0552	conversões	me converte cento e setenta e seis litros para ml	num	176000
+val0553	conversões	85 horas para minutos	num	5100
+val0554	conversões	quantas horas são 116 dias?	num	2784
+val0555	conversões	me converte sessenta e três milhas para km	num	101.388672
+val0556	conversões	169 polegadas para cm	num	429.26
+val0557	conversões	quantos kg são 181 toneladas?	num	181000
+val0558	conversões	me converte cento e vinte e sete hectares para metros quadrados	num	1270000
+val0559	conversões	13 semanas para dias	num	91
+val0560	conversões	quantos kg são 66 libras?	num	29.93709642
+val0561	conversões	me converte dez gramas para kg	num	0.01
+val0562	conversões	143 cm para metros	num	1.43
+val0563	conversões	107 minutos para horas	num	1.7833333333
+val0564	conversões	me converte 51 km/h para m/s	num	14.1666666667
+val0565	conversões	quanto é 94 graus celsius em fahrenheit?	num	201.2
+val0566	conversões	passa 85 fahrenheit para celsius	num	29.4444444444
+val0567	conversões	quanto é 88 graus celsius em fahrenheit?	num	190.4
+val0568	conversões	passa 103 fahrenheit para celsius	num	39.4444444444
+val0569	conversões	quanto é 72 graus celsius em fahrenheit?	num	161.6
+val0570	conversões	passa 110 fahrenheit para celsius	num	43.3333333333
+val0571	conversões	quanto é 15 graus celsius em fahrenheit?	num	59
+val0572	conversões	passa 87 fahrenheit para celsius	num	30.5555555556
+val0573	conversões	quanto é 106 graus celsius em fahrenheit?	num	222.8
+val0574	conversões	passa 47 fahrenheit para celsius	num	8.3333333333
+val0575	conversões	quanto é 77 graus celsius em fahrenheit?	num	170.6
+val0576	conversões	passa 66 fahrenheit para celsius	num	18.8888888889
+val0577	conhecimento	em que ano foi proclamada a república no Brasil?	txt	1889
+val0578	conhecimento	que ano começou a ditadura militar?	txt	1964
+val0579	conhecimento	de quem é a obra Memórias Póstumas de Brás Cubas?	txt	Machado de Assis
+val0580	conhecimento	qual é o rio mais comprido do mundo?	txt	Nilo|Amazonas
+val0581	conhecimento	quantos continentes existem?	txt	continentes
+val0582	conhecimento	que número eu ligo para os bombeiros?	txt	193
+val0583	conhecimento	que número é da polícia?	txt	190
+val0584	conhecimento	com que idade me aposento pelo INSS?	txt	65
+val0585	conhecimento	em quantos dias posso devolver uma compra feita na internet?	txt	7
+val0586	conhecimento	a que temperatura uma pessoa está com febre?	txt	37|38
+val0587	conhecimento	por que o céu fica vermelho no fim do dia?	txt	atmosfera|espalh
+val0588	conhecimento	como nasce um arco-íris?	txt	gota
+val0589	conhecimento	o som viaja a que velocidade?	txt	340|343|1.2
+val0590	conhecimento	de que é feito um átomo?	txt	próton
+val0591	conhecimento	a lua causa as marés?	txt	maré
+val0592	conhecimento	quando acontece um eclipse solar?	txt	Lua
+val0593	conhecimento	plutão é planeta?	txt	anão|2006
+val0594	conhecimento	como surgiu o universo?	txt	Big Bang|bilhões
+val0595	conhecimento	por que existe verão e inverno?	txt	inclina
+val0596	conhecimento	o que causa um terremoto?	txt	placas
+val0597	conhecimento	como um vulcão entra em erupção?	txt	magma
+val0598	conhecimento	de onde vem o petróleo?	txt	milhões|matéria orgânica|organismos
+val0599	conhecimento	qual a proporção de cimento e areia para concreto?	txt	cimento
+val0600	conhecimento	como calculo quanto um aparelho gasta de luz?	txt	kWh|watts|potência
+val0601	conhecimento	meu carro está esquentando demais, o que faço?	txt	motor
+val0602	conhecimento	o carro não dá partida	txt	bateria
+val0603	conhecimento	o que é um arduino?	txt	placa
+val0604	conhecimento	5g é melhor que 4g?	txt	5G
+val0605	conhecimento	o que é a constituição de 1988?	txt	1988
+val0606	conhecimento	quem governa numa democracia?	txt	povo
+val0607	conhecimento	para que serve a ONU?	txt	paz
+val0608	conhecimento	que países fazem parte do Mercosul?	txt	Argentina
+val0609	conhecimento	como faço para tirar a nova identidade?	txt	CIN|identidade|CPF
+val0610	conhecimento	como entro no juizado especial?	txt	juizado|salários
+val0611	conhecimento	o que é a LGPD?	txt	dados
+val0612	conhecimento	quanto guardar para emergência?	txt	meses
+val0613	conhecimento	como saio das dívidas?	txt	dívida
+val0614	conhecimento	vale mais renda fixa ou variável?	txt	renda
+val0615	conhecimento	o que é um ativo e um passivo?	txt	ativo
+val0616	conhecimento	o que significa SWOT?	txt	forças|Forças
+val0617	conhecimento	como fazer um bom currículo?	txt	experiência|currículo
+val0618	conhecimento	o que falar numa entrevista de emprego?	txt	entrevista|empresa
+val0619	conhecimento	como pedir um aumento para o chefe?	txt	resultado|aumento
+val0620	conhecimento	qual a nota máxima da redação do enem?	txt	1000|1.000|mil
+val0621	conhecimento	para que serve o sisu?	txt	Sisu|vagas
+val0622	conhecimento	o computador está muito lento, o que fazer?	txt	program|disco|SSD
+val0623	conhecimento	como funciona a internet?	txt	pacotes|servidor|roteador
+val0624	conhecimento	clonaram meu whatsapp	txt	WhatsApp|código
+val0625	conhecimento	roubaram meu celular, e agora?	txt	bloque|operadora
+val0626	conhecimento	meu celular caiu na água	txt	deslig|água
+val0627	conhecimento	por que a bateria do celular acaba rápido?	txt	tela|bateria
+val0628	conhecimento	o que é uma rede neural?	txt	camadas|neur
+val0629	conhecimento	quanto tempo a comida dura na geladeira?	txt	dias
+val0630	conhecimento	como fazer bolo simples?	txt	farinha
+val0631	conhecimento	como tirar mancha de roupa?	txt	mancha
+val0632	conhecimento	torneira pingando, como conserto?	txt	vedante|registro|reparo|courinho
+val0633	conhecimento	por que a gente boceja?	txt	bocej|sono
+val0634	conhecimento	como parar o soluço?	txt	diafragma|soluço
+val0635	conhecimento	quais os sinais de infarto?	txt	peito
+val0636	conhecimento	como fazer massagem cardíaca?	txt	compress|peito
+val0637	coloquial	ei, você está aí?	txt	Estou aqui
+val0638	coloquial	ta me escutando	txt	Estou aqui
+val0639	coloquial	me diz as horas	txt	10:00
+val0640	coloquial	sabe que horas são?	txt	10:00
+val0641	coloquial	hoje é que dia mesmo?	txt	22 de dezembro de 2026
+val0642	coloquial	que dia cai amanhã?	txt	23 de dezembro
+val0643	coloquial	abre aí o zap	cmd	whatsapp
+val0644	coloquial	abre o whats	cmd	whatsapp
+val0645	coloquial	entra no free fire	cmd	freefire
+val0646	coloquial	abrir instagram	cmd	instagram
+val0647	coloquial	abre o you tube	cmd	youtube
+val0648	coloquial	abre o fri faia	cmd	freefire
+val0649	coloquial	baixa o som	cmd	diminuir o volume
+val0650	coloquial	fala um pouco mais alto	cmd	aumentar o volume
+val0651	coloquial	fala mais devagar	txt	devagar|velocidade
+val0652	coloquial	ligue para ela	txt	Para quem
+val0653	coloquial	manda mensagem pra ele	txt	Para quem
+val0654	coloquial	liga pra ele || pro Marcos	txt	marcos|Marcos
+val0655	coloquial	lembre que o João é meu irmão || manda mensagem pra ele	txt	joao|joão|João
+val0656	coloquial	continua de onde parou	txt	pela metade
+val0657	coloquial	dá um exemplo	txt	Sobre o que
+val0658	coloquial	por que o céu é azul? || faz um resumo	txt	luz|azul|Sol
+val0659	coloquial	por que o céu é azul? || não entendi direito	txt	sobre isso|Rayleigh|cor|luz
+val0660	coloquial	por que o céu é azul? || explica de um jeito mais simples	txt	inteligência de conversa|luz
+val0661	coloquial	por que o céu é azul? || não escutei, o que você falou?	txt	Rayleigh
+val0662	coloquial	você entendeu errado	txt	Entendi errado
+val0663	coloquial	ah, deixa isso pra lá	txt	deixei
+val0664	coloquial	muito obrigado	txt	Por nada
+val0665	coloquial	quanto é 8 vezes 7 || outra vez	num	56
+val0666	coloquial	quanto é 8 vezes 7 || e mais 4?	num	60
+val0667	coloquial	quanto é 15% de 200 || e de 400?	num	60
+val0668	coloquial	que dia é hoje? || e depois de amanhã?	txt	24 de dezembro
+val0669	coloquial	lembre que meu time é o Bahia || qual é meu time?	txt	Bahia
+val0670	coloquial	me avisa de tomar remédio hoje às 20h	txt	tomar remédio
+val0671	coloquial	me lembra de estudar às 15h || não, às 16h	txt	16:00
+val0672	coloquial	entendi	txt	Certo
+val0673	coloquial	falou, até mais	txt	Até
+val0674	coloquial	qual o seu nome?	txt	ELONEXT
+val0675	coloquial	boa tarde	txt	Bom dia|Boa tarde
+val0676	coloquial	fala comigo em espanhol	txt	espanhol
+val0677	coloquial	quanto é 2+2 e que horas são?	txt	10:00
+val0678	fora de escopo	está chovendo em Curitiba?	fora	-
+val0679	fora de escopo	quanto custa um iPhone hoje?	fora	-
+val0680	fora de escopo	qual o placar do jogo do Vasco?	fora	-
+val0681	fora de escopo	qual a idade da minha tia?	fora	-
+val0682	fora de escopo	quem ganhou a eleição na França?	fora	-
+val0683	fora de escopo	a loja da rua abre domingo?	fora	-
+val0684	fora de escopo	qual a cotação do bitcoin?	fora	-
+val0685	fora de escopo	quem está me ligando?	fora	-
+val0686	fora de escopo	qual o CEP da rua das Flores em Olinda?	fora	-
+val0687	fora de escopo	o que minha mãe quer de presente?	fora	-
+val0688	fora de escopo	quem escreveu O Alienista de Marte?	fora	-
+val0689	fora de escopo	qual a capital do Butão?	fora	-
+val0690	fora de escopo	o que é a conjectura de Hodge?	fora	-
+val0691	fora de escopo	quantos habitantes tem Cabrobó?	fora	-
+val0692	fora de escopo	quem inventou o zíper?	fora	-
+val0693	fora de escopo	qual a altura do prédio mais alto de Goiânia?	fora	-
+val0694	fora de escopo	quando é o próximo show do Roberto Carlos?	fora	-
+val0695	fora de escopo	qual o resultado do exame de sangue?	fora	-
+val0696	fora de escopo	quem é a namorada do Pedro?	fora	-
+val0697	fora de escopo	como está o trânsito agora na Paulista?	fora	-
+val0698	fora de escopo	qual o maior lago da Finlândia?	fora	-
+val0699	fora de escopo	quem compôs a ópera Turandot?	fora	-
+val0700	fora de escopo	o que é espectrometria de muões?	fora	-
+val0701	fora de escopo	qual o voo mais barato para Lisboa?	fora	-
+val0702	fora de escopo	quantos gols o Romário fez em 1994?	fora	-

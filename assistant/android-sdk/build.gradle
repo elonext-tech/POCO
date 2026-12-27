@@ -1,0 +1,10 @@
+plugins { id 'com.android.library' }
+// Client SDK (AAR) for apps that use ELONEXT AI through the Neural Bridge. No dependencies.
+android {
+    namespace 'tech.elonext.ai.sdk'
+    compileSdk 37
+    defaultConfig { minSdk 27; targetSdk 35; consumerProguardFiles 'consumer-rules.pro' }
+    buildFeatures { aidl true; buildConfig false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+}
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xlint:all,-options,-serial,-deprecation', '-Werror'] }

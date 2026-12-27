@@ -1,0 +1,125 @@
+package tech.elonext.ai.voice;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.concurrent.atomic.AtomicLong;
+
+/**
+ * Streaming speech output: chunks are queued as soon as they are known, a single worker synthesizes the
+ * next chunk while the current one plays, and {@link #cancel()} (barge-in, "pare", a new request) drops
+ * the queue and stops playback at once. Every chunk carries the generation it belongs to, so audio
+ * synthesized for a cancelled answer is never played.
+ */
+public final class SpeechOutput implements SpokenOutput {
+    public interface Player {
+        /** Blocks until played or stopped. */
+        void play(float[] pcm, int sampleRate);
+        void stop();
+        /** Called before {@link #play}, never after the {@link #stop} of a cancelled answer: forgets an earlier stop. */
+        default void arm() {}
+        /** The answer ended by itself: give the audio focus back. */
+        default void idle() {}
+        /** Silence between chunks (the pause of the plan). */
+        void pause(int ms);
+    }
+
+    public interface Listener {
+        default void onSpeaking(boolean speaking) {}
+        default void onChunk(String text) {}
+        default void onError(String message) {}
+    }
+
+    private final SpeechEngines.Synthesizer tts;
+    private final Player player;
+    private final Listener listener;
+    private final Deque<Item> queue = new ArrayDeque<>();
+    private final AtomicLong generation = new AtomicLong();
+    private volatile float speed = 1.0f;
+    private volatile int speaker;
+    private volatile float volume = 1.0f;
+    private Thread worker;
+    private boolean speaking, closed;
+
+    private static final class Item {
+        final long gen; final SpeechPlanner.Chunk chunk;
+        Item(long gen, SpeechPlanner.Chunk chunk) { this.gen = gen; this.chunk = chunk; }
+    }
+
+    public SpeechOutput(SpeechEngines.Synthesizer tts, Player player, Listener listener) {
+        this.tts = tts; this.player = player; this.listener = listener;
+    }
+
+    public void setSpeed(float s) { speed = Math.max(0.6f, Math.min(1.6f, s)); }
+    public void setVolume(float v) { volume = Math.max(0f, Math.min(1f, v)); }
+    public void setSpeaker(int id) { speaker = Math.max(0, id); }
+    public float speed() { return speed; }
+
+    /** The owner's speed multiplied by the style's, within the engines' range (0.6–1.6). */
+    static float effectiveSpeed(float owner, float style) { return Math.max(0.6f, Math.min(1.6f, owner * style)); }
+
+    /** Starts a new answer: whatever was queued or playing for the previous one is dropped. */
+    public long begin() { cancel(); return generation.get(); }
+
+    public synchronized void enqueue(long gen, SpeechPlanner.Chunk c) {
+        if (closed || gen != generation.get()) return;
+        queue.addLast(new Item(gen, c));
+        ensureWorker();
+        notifyAll();
+    }
+
+    public synchronized boolean speaking() { return speaking || !queue.isEmpty(); }
+
+    public synchronized void cancel() { generation.incrementAndGet(); queue.clear(); notifyAll(); player.stop(); }
+
+    /** The voice may be closed right after: a sentence being synthesized ends on its own and is not played. */
+    public synchronized void close() { closed = true; cancel(); }
+
+    private void ensureWorker() {
+        if (worker != null && worker.isAlive()) return;
+        worker = new Thread(this::loop, "elx-tts");
+        worker.setDaemon(true);
+        worker.start();
+    }
+
+    private void loop() {
+        while (true) {
+            Item it;
+            // Reports go out without the lock: whoever listens may call back or wait for a thread that does.
+            if (!hasNext()) { quiet(); if (!awaitNext()) return; }
+            boolean first;
+            synchronized (this) {
+                it = queue.pollFirst();
+                if (it == null || it.gen != generation.get()) continue;
+                first = !speaking;
+                speaking = true;     // with the poll: speaking() never says "no" between the two
+            }
+            if (first) listener.onSpeaking(true);
+            try {
+                SpeechPlanner.Chunk c = it.chunk;    // the owner's speed times the style's; the owner's voice unless one was chosen for the style
+                float[] pcm = tts.synthesize(c.text, c.speaker >= 0 ? c.speaker : speaker, effectiveSpeed(speed, c.speedFactor));
+                if (pcm.length == 0) continue;
+                if (Intonation.isQuestion(c.text)) pcm = Intonation.questionRise(pcm, tts.sampleRate());   // the voice alone barely rises (ProsodyIT)
+                if (volume < 1f) for (int i = 0; i < pcm.length; i++) pcm[i] *= volume;
+                synchronized (this) {
+                    if (it.gen != generation.get()) continue;          // cancelled while synthesizing
+                    player.arm();
+                }
+                listener.onChunk(it.chunk.text);
+                player.play(pcm, tts.sampleRate());
+                if (it.gen == generation.get()) player.pause(it.chunk.pauseAfterMs);
+            } catch (RuntimeException | UnsatisfiedLinkError e) { listener.onError("síntese falhou: " + e.getMessage()); }
+        }
+    }
+
+    private synchronized boolean hasNext() { return !closed && !queue.isEmpty(); }
+
+    private synchronized boolean awaitNext() {
+        while (queue.isEmpty() && !closed) { try { wait(); } catch (InterruptedException e) { return false; } }
+        return !closed;
+    }
+
+    private void quiet() {
+        synchronized (this) { if (!speaking) return; speaking = false; player.idle(); }
+        listener.onSpeaking(false);
+    }
+}

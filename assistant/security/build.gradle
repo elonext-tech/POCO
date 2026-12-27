@@ -1,0 +1,2 @@
+// What makes the phone and the central trust each other: signatures, pairing, licences and the pinned connection.
+dependencies { api project(':assistant:intelligence-core') }

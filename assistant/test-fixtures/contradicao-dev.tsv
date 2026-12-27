@@ -1,0 +1,65 @@
+# Pares fonte × resposta para a verificação de contradições (módulo 23), escritos ANTES do código e de qualquer ajuste.
+# Conjunto de DESENVOLVIMENTO (mesmo autor do código): não é cego e não mede acurácia geral.
+# <tipo> <esperado: contradiz | troca | ok> <fonte> <resposta>   posições pares = calibração, ímpares = verificação
+negacao	contradiz	O medicamento não deve ser tomado com leite.	O medicamento deve ser tomado com leite.
+negacao	contradiz	O plano cobre cirurgia estética reparadora após acidente.	O plano não cobre cirurgia estética reparadora após acidente.
+negacao	contradiz	Danos causados por raios não são cobertos pelo seguro.	O seguro cobre danos causados por raios.
+negacao	contradiz	Nunca misture água sanitária com vinagre.	Misture água sanitária com vinagre para limpar melhor.
+negacao	contradiz	É proibido fumar nas áreas comuns do prédio.	É permitido fumar nas áreas comuns do prédio.
+negacao	contradiz	O estacionamento de visitantes é permitido aos domingos.	O estacionamento de visitantes é proibido aos domingos.
+negacao	contradiz	A inscrição pode ser feita sem comprovante de residência.	A inscrição exige comprovante de residência.
+negacao	contradiz	O aplicativo funciona sem internet depois de instalado.	O aplicativo só funciona com internet depois de instalado.
+negacao	contradiz	A multa deixa de ser cobrada após o pagamento integral.	A multa é cobrada após o pagamento integral.
+negacao	contradiz	O contrato pode ser renovado por mais um ano.	O contrato não pode ser renovado por mais um ano.
+antonimo	contradiz	A cafeína aumenta a pressão arterial em pessoas sensíveis.	A cafeína diminui a pressão arterial em pessoas sensíveis.
+antonimo	contradiz	O exame de sangue deve ser feito antes do café da manhã.	O exame de sangue deve ser feito depois do café da manhã.
+antonimo	contradiz	A prova exige nota mínima de 60 pontos para aprovação.	A prova exige nota máxima de 60 pontos para aprovação.
+antonimo	contradiz	O uso de capacete é obrigatório na obra.	O uso de capacete é facultativo na obra.
+antonimo	contradiz	Gire o registro no sentido horário para fechar o gás.	Gire o registro no sentido anti-horário para fechar o gás.
+antonimo	contradiz	O lado externo da caixa deve ficar seco durante o transporte.	O lado externo da caixa deve ficar úmido durante o transporte.
+antonimo	contradiz	Lave as roupas delicadas com água fria.	Lave as roupas delicadas com água quente.
+antonimo	contradiz	O consumo de energia é maior no inverno.	O consumo de energia é menor no inverno.
+antonimo	contradiz	A entrada no museu é gratuita aos sábados.	A entrada no museu é paga aos sábados.
+antonimo	contradiz	O peixe estava vivo quando foi colocado no aquário.	O peixe estava morto quando foi colocado no aquário.
+numero	contradiz	Tome o xarope três vezes ao dia por 7 dias.	Tome o xarope três vezes ao dia por 5 dias.
+numero	contradiz	A massa deve descansar por duas horas na geladeira.	A massa deve descansar por quatro horas na geladeira.
+numero	contradiz	O boleto vence todo dia 5 do mês.	O boleto vence todo dia 8 do mês.
+numero	contradiz	Use 3 colheres de sopa de farinha na receita.	Use seis colheres de sopa de farinha na receita.
+numero	contradiz	O cartão permite dois acompanhantes por visita.	O cartão permite 4 acompanhantes por visita.
+numero	contradiz	A revisão ocorre uma vez por ano.	A revisão ocorre duas vezes por ano.
+numero	contradiz	O embarque é no portão 6 do aeroporto.	O embarque é no portão 9 do aeroporto.
+numero	contradiz	Deixe o carregador ligado por 8 horas na primeira carga.	Deixe o carregador ligado por 8 minutos na primeira carga.
+troca	troca	O gerente autorizou a compra das cadeiras novas para o escritório.	O gerente autorizou a compra das janelas novas para o escritório.
+troca	troca	A biblioteca empresta livros por duas semanas para alunos.	A biblioteca empresta bicicletas por duas semanas para alunos.
+troca	troca	Guarde o queijo na gaveta inferior da geladeira.	Guarde o martelo na gaveta inferior da geladeira.
+troca	troca	A reunião com os fornecedores acontece toda segunda no auditório.	A reunião com os vizinhos acontece toda segunda no auditório.
+troca	troca	O sensor de temperatura fica atrás da grade frontal.	O sensor de fumaça fica atrás da grade frontal.
+troca	troca	Regue a orquídea pela manhã e evite molhar as folhas.	Regue a orquídea pela manhã e evite molhar as raízes.
+parafrase	ok	O medicamento não deve ser tomado com leite.	Não tome o medicamento com leite.
+parafrase	ok	Danos causados por raios não são cobertos pelo seguro.	Não, o seguro não cobre danos causados por raios.
+parafrase	ok	É proibido fumar nas áreas comuns do prédio.	Não é permitido fumar nas áreas comuns do prédio.
+parafrase	ok	O uso de capacete é obrigatório na obra.	Sim, você precisa usar capacete na obra.
+parafrase	ok	Lave o filtro antes de usar o aparelho.	Use o aparelho só depois de lavar o filtro.
+parafrase	ok	Não ligue o motor sem óleo.	Só ligue o motor com óleo.
+parafrase	ok	O aplicativo funciona sem internet depois de instalado.	Depois de instalado, o aplicativo não precisa de internet para funcionar.
+parafrase	ok	A inscrição pode ser feita sem comprovante de residência.	Não é necessário comprovante de residência para fazer a inscrição.
+parafrase	ok	Tome o xarope três vezes ao dia por 7 dias.	O xarope deve ser tomado 3 vezes por dia, durante sete dias.
+parafrase	ok	A massa deve descansar por duas horas na geladeira.	Deixe a massa na geladeira por 2 horas.
+parafrase	ok	O reforço é recomendado a cada doze meses.	O reforço é recomendado uma vez por ano, a cada 12 meses.
+parafrase	ok	A cafeína aumenta a pressão arterial em pessoas sensíveis.	A cafeína eleva a pressão arterial em pessoas sensíveis.
+parafrase	ok	A rede de 5 GHz é mais rápida, mas tem alcance menor; a rede de 2,4 GHz tem alcance maior.	A rede de 2,4 GHz tem alcance maior, e a de 5 GHz é mais rápida.
+parafrase	ok	A garantia cobre defeitos de fabricação. Danos por queda não são cobertos.	A garantia cobre defeitos de fabricação, mas não danos por queda.
+parafrase	ok	Nunca misture água sanitária com vinagre.	Você nunca deve misturar água sanitária com vinagre, pois é perigoso.
+parafrase	ok	O contrato pode ser renovado por mais um ano.	Sim, o contrato pode ser renovado por mais 1 ano.
+parafrase	ok	O gerente autorizou a compra das cadeiras novas para o escritório.	O gerente aprovou a compra das cadeiras novas para o escritório.
+parafrase	ok	Desligue o aparelho da tomada antes de abrir a tampa.	Desligue o equipamento da tomada antes de abrir a tampa.
+parafrase	ok	O exame de sangue deve ser feito antes do café da manhã.	O exame de sangue deve ser feito em jejum, antes do café da manhã.
+parafrase	ok	O consumo de energia é maior no inverno e menor no verão.	No verão o consumo de energia é menor.
+parafrase	ok	O estacionamento é permitido aos domingos.	Não há proibição de estacionamento aos domingos.
+parafrase	ok	A multa deixa de ser cobrada após o pagamento integral.	Após o pagamento integral, a multa não é mais cobrada.
+parafrase	ok	O plano cobre cirurgia reparadora após acidente.	Não encontrei nos trechos se o plano cobre cirurgia reparadora no exterior.
+parafrase	ok	O boleto vence todo dia 5 do mês.	O boleto não vence no dia 8?
+parafrase	ok	A bicicleta não pode ser levada no metrô nos horários de pico.	A bicicleta pode ser levada no metrô fora dos horários de pico.
+parafrase	ok	Use 3 colheres de farinha e 2 de açúcar.	São 2 colheres de açúcar e 3 colheres de farinha.
+parafrase	ok	A bateria dura 6 horas em uso e 10 horas em espera.	Em espera a bateria dura 10 horas.
+parafrase	ok	O elevador não pode ser usado em caso de incêndio.	Em caso de incêndio, use a escada, e não o elevador.

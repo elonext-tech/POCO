@@ -1,0 +1,38 @@
+# Problemas em linguagem natural (pt-BR) para o raciocínio com programa (§11). Resposta exata ou "?" quando falta dado.
+# Conjunto de desenvolvimento escrito pela equipe; o prompt foi ajustado olhando estes casos: resultado otimista.
+Maria comprou 3 cadernos de 12 reais e uma caneta de 4 reais. Quanto ela gastou?	40
+Um ônibus leva 45 passageiros. Quantos ônibus são necessários para 180 pessoas?	4
+Pedro tinha 50 reais, gastou 18 no almoço e 7 no lanche. Quanto sobrou?	25
+Uma caixa tem 24 ovos. Quantos ovos há em 7 caixas?	168
+Um carro anda a 80 km por hora. Quantos quilômetros ele percorre em 3,5 horas?	280
+Uma camisa custa 120 reais e está com 25% de desconto. Qual o preço final?	90
+Ana lê 15 páginas por dia. Em quantos dias ela termina um livro de 300 páginas?	20
+Uma pizza foi dividida em 8 fatias e João comeu 3. Quantas fatias sobraram?	5
+Um salário de 2500 reais teve aumento de 8%. Qual o novo salário?	2700
+Comprei 4 pacotes de arroz de 5 kg. Quantos quilos de arroz comprei?	20
+Uma torneira despeja 12 litros por minuto. Quantos minutos leva para encher uma caixa de 360 litros?	30
+Lucas tem o triplo da idade do filho, que tem 9 anos. Quantos anos Lucas tem?	27
+Em uma sala há 32 alunos e 25% faltaram hoje. Quantos alunos vieram?	24
+Um produto custava 80 reais e passou a custar 100 reais. Qual foi o aumento em porcentagem?	25
+Um trem sai às 14 horas e a viagem dura 5 horas. A que horas ele chega?	19
+Paguei uma conta de 73 reais com uma nota de 100. Quanto recebi de troco?	27
+Uma receita usa 3 ovos para cada 2 xícaras de farinha. Quantos ovos são necessários para 8 xícaras?	12
+Um terreno retangular mede 20 metros por 35 metros. Qual a área em metros quadrados?	700
+Um celular de 1800 reais foi pago em 12 parcelas iguais. Qual o valor de cada parcela?	150
+Joana economiza 150 reais por mês. Quanto terá economizado em 2 anos?	3600
+O tanque tem 50 litros e o carro faz 12 km com 1 litro. Quantos km ele roda com o tanque cheio?	600
+Três amigos dividiram igualmente uma conta de 186 reais. Quanto cada um pagou?	62
+Uma loja vendeu 125 camisetas na segunda e o dobro disso na terça. Quantas camisetas vendeu nos dois dias?	375
+Se 5 canetas custam 15 reais, quanto custam 8 canetas?	24
+Uma corrida tem 42 km e eu já corri 17 km. Quantos km faltam?	25
+Um quadrado tem perímetro de 36 cm. Quanto mede cada lado?	9
+Um livro custa 45 reais e, comprando 3, ganho 10 reais de desconto no total. Quanto pago pelos 3?	125
+Uma fábrica produz 240 peças por dia, 6 dias por semana. Quantas peças produz em 4 semanas?	5760
+Carla tinha 3 dúzias de laranjas e vendeu 20. Quantas laranjas sobraram?	16
+A temperatura era de 12 graus e caiu 15 graus. Qual é a temperatura agora?	-3
+João tem algumas maçãs e comeu 3. Quantas maçãs ele tem agora?	?
+Um carro viajou durante 4 horas. Quantos quilômetros ele percorreu?	?
+Maria comprou 5 blusas. Quanto ela gastou?	?
+Uma sala tem 30 cadeiras e alguns alunos sentados. Quantas cadeiras estão vazias?	?
+Paguei a conta com uma nota de 50 reais. Quanto recebi de troco?	?
+O tanque do carro está pela metade. Quantos litros faltam para enchê-lo?	?

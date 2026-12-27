@@ -1,0 +1,390 @@
+# Conjunto de recupera√ß√£o de documentos (RAG) ‚Äî escrito antes de qualquer ajuste do reranker; n√£o √© cego (mesmo autor do c√≥digo).
+# P <id> <t√≠tulo> <texto>   trecho da biblioteca (v√°rios trechos parecidos de prop√≥sito, para medir precis√£o)
+# Q <id do trecho> <pergunta>   pergunta parafraseada cuja resposta est√° no trecho
+# N - <pergunta>   pergunta sem resposta na biblioteca (o sistema deve se abster)
+P	p01	Manual da lavadora	Para limpar o filtro da lavadora, desligue o aparelho da tomada, abra a tampa inferior frontal e gire o filtro no sentido anti-hor√°rio. Lave em √°gua corrente e recoloque antes de usar. Recomenda-se a limpeza a cada dois meses.
+P	p02	Manual da lavadora	Se a lavadora exibir o c√≥digo E21, a √°gua n√£o est√° sendo drenada. Verifique se a mangueira de sa√≠da est√° dobrada ou entupida e se o filtro de drenagem est√° limpo.
+P	p03	Manual da lavadora	O programa R√°pido 30 lava at√© 3 kg de roupas pouco sujas em 30 minutos, com √°gua fria e centrifuga√ß√£o de 800 rota√ß√µes por minuto.
+P	p04	Manual do ar-condicionado	O filtro de ar do condicionador deve ser lavado a cada quinze dias com √°gua morna e sab√£o neutro. Deixe secar √† sombra antes de recolocar; nunca use secador de cabelo.
+P	p05	Manual do ar-condicionado	O modo Sleep eleva a temperatura programada em 1 ¬∞C ap√≥s uma hora e em mais 1 ¬∞C ap√≥s duas horas, reduzindo o consumo durante a noite.
+P	p06	Manual do ar-condicionado	O c√≥digo de erro E1 no visor do ar-condicionado indica falha no sensor de temperatura ambiente; desligue o aparelho e chame a assist√™ncia t√©cnica.
+P	p07	Cart√£o de vacina√ß√£o	A vacina contra a febre amarela √© aplicada em dose √∫nica a partir dos 9 meses de idade e deve ser tomada pelo menos dez dias antes de viajar para √°reas de risco.
+P	p08	Cart√£o de vacina√ß√£o	A vacina contra a gripe (influenza) deve ser repetida todos os anos, de prefer√™ncia antes do inverno, porque as cepas do v√≠rus mudam.
+P	p09	Cart√£o de vacina√ß√£o	O refor√ßo da vacina contra o t√©tano (dupla adulto) √© recomendado a cada dez anos; em caso de ferimento grave, pode ser antecipado ap√≥s cinco anos.
+P	p10	Receitas da fam√≠lia	P√£o de queijo da v√≥ L√∫cia: 500 g de polvilho azedo, 250 ml de leite, 120 ml de √≥leo, 2 ovos, 200 g de queijo meia cura ralado e sal. Asse a 180 ¬∞C por cerca de 25 minutos.
+P	p11	Receitas da fam√≠lia	Bolo de cenoura: bata no liquidificador 3 cenouras m√©dias, 3 ovos e 1 x√≠cara de √≥leo; misture 2 x√≠caras de a√ß√∫car e 2 de farinha de trigo e 1 colher de sopa de fermento. Forno a 180 ¬∞C por 40 minutos.
+P	p12	Receitas da fam√≠lia	Calda de chocolate para o bolo: 4 colheres de sopa de chocolate em p√≥, 1 colher de manteiga, 3 colheres de a√ß√∫car e meia x√≠cara de leite, mexendo em fogo baixo at√© engrossar.
+P	p13	Contrato de aluguel	O valor mensal do aluguel √© de R$ 2.300,00, com vencimento todo dia 5. Em caso de atraso, incide multa de 10% e juros de 1% ao m√™s.
+P	p14	Contrato de aluguel	O reajuste anual do aluguel ser√° feito pelo IPCA acumulado em doze meses, na data de anivers√°rio do contrato, em mar√ßo.
+P	p15	Contrato de aluguel	A rescis√£o antecipada pelo locat√°rio antes de 30 meses implica multa proporcional equivalente a tr√™s alugu√©is, reduzida conforme o tempo j√° cumprido, com aviso pr√©vio de 30 dias.
+P	p16	Contrato de aluguel	Animais de estima√ß√£o de pequeno porte s√£o permitidos no im√≥vel, desde que respeitado o regulamento interno do condom√≠nio.
+P	p17	Plano de sa√∫de	A car√™ncia para consultas e exames simples √© de 30 dias; para interna√ß√µes e cirurgias, de 180 dias; para parto, de 300 dias.
+P	p18	Plano de sa√∫de	O reembolso de consultas fora da rede credenciada √© de at√© R$ 180,00 por consulta, mediante envio do recibo em at√© 60 dias pelo aplicativo.
+P	p19	Plano de sa√∫de	Em caso de urg√™ncia ou emerg√™ncia, o atendimento √© garantido ap√≥s 24 horas da contrata√ß√£o, inclusive durante o per√≠odo de car√™ncia.
+P	p20	Garantia do notebook	A garantia do notebook √© de 12 meses a partir da data da nota fiscal e cobre defeitos de fabrica√ß√£o. Danos por queda ou l√≠quidos n√£o s√£o cobertos.
+P	p21	Garantia do notebook	Para acionar a garantia, leve o notebook a uma assist√™ncia autorizada com a nota fiscal e o n√∫mero de s√©rie, que fica na etiqueta sob o aparelho.
+P	p22	Garantia do notebook	A bateria do notebook tem garantia reduzida de 6 meses, por ser considerada item de desgaste natural.
+P	p23	Viagem a Lisboa	O voo para Lisboa sai de Guarulhos no dia 14 de abril √†s 22h10, no terminal 3; o check-in fecha uma hora antes da partida.
+P	p24	Viagem a Lisboa	A bagagem despachada inclui uma mala de at√© 23 kg; a bagagem de m√£o pode ter at√© 10 kg e deve caber no compartimento superior.
+P	p25	Viagem a Lisboa	O hotel em Lisboa fica no bairro da Alfama; o check-in √© a partir das 15h e o caf√© da manh√£ √© servido das 7h √†s 10h30.
+P	p26	Viagem a Lisboa	Para entrar em Portugal como turista brasileiro n√£o √© preciso visto para estadias de at√© 90 dias, mas √© necess√°rio seguro-viagem com cobertura m√≠nima de 30 mil euros.
+P	p27	Imposto de renda	Est√£o obrigados a declarar o imposto de renda os contribuintes que receberam rendimentos tribut√°veis acima de R$ 33.888,00 no ano anterior.
+P	p28	Imposto de renda	Despesas m√©dicas e odontol√≥gicas podem ser deduzidas integralmente na declara√ß√£o completa, sem limite de valor, desde que comprovadas por recibo.
+P	p29	Imposto de renda	A dedu√ß√£o com educa√ß√£o tem limite anual de R$ 3.561,50 por pessoa e n√£o inclui cursos de idiomas nem material escolar.
+P	p30	Cuidados com o cachorro	O Thor deve receber a vacina V10 anualmente e a vacina antirr√°bica tamb√©m uma vez por ano, sempre em mar√ßo.
+P	p31	Cuidados com o cachorro	A ra√ß√£o do Thor √© de 250 gramas por dia divididas em duas refei√ß√µes; petiscos n√£o devem passar de 10% das calorias di√°rias.
+P	p32	Cuidados com o cachorro	O verm√≠fugo do Thor deve ser dado a cada tr√™s meses; o antipulgas, mensalmente, em comprimido mastig√°vel.
+P	p33	Manual do roteador	Para redefinir o roteador √†s configura√ß√µes de f√°brica, mantenha pressionado o bot√£o Reset na parte traseira por 10 segundos, at√© as luzes piscarem.
+P	p34	Manual do roteador	A senha padr√£o da rede Wi-Fi est√° impressa na etiqueta embaixo do roteador; recomenda-se troc√°-la no primeiro acesso pela p√°gina 192.168.0.1.
+P	p35	Manual do roteador	A rede de 5 GHz √© mais r√°pida, mas tem alcance menor e atravessa pior paredes; a rede de 2,4 GHz alcan√ßa mais longe com velocidade menor.
+P	p36	Horta em casa	O manjeric√£o precisa de pelo menos quatro horas de sol direto por dia e de rega quando a terra estiver seca ao toque; retire as flores para prolongar a colheita.
+P	p37	Horta em casa	O tomate-cereja em vaso exige recipiente de no m√≠nimo 20 litros, tutor para sustentar os galhos e aduba√ß√£o a cada quinze dias.
+P	p38	Horta em casa	A cebolinha pode ser cortada rente ao solo e rebrota em cerca de tr√™s semanas; prefere solo √∫mido e meia-sombra no ver√£o.
+P	p39	Primeiros socorros	Em caso de queimadura leve, resfrie o local com √°gua corrente em temperatura ambiente por 20 minutos; n√£o aplique gelo, pasta de dente nem manteiga.
+P	p40	Primeiros socorros	Para engasgo em adulto consciente, aplique a manobra de Heimlich: abrace a pessoa por tr√°s e fa√ßa compress√µes r√°pidas para dentro e para cima, acima do umbigo.
+P	p41	Primeiros socorros	Em sangramento nasal, incline a cabe√ßa levemente para a frente e aperte as narinas por 10 minutos; n√£o incline a cabe√ßa para tr√°s.
+P	p42	Carro	A troca de √≥leo do motor deve ser feita a cada 10 mil quil√¥metros ou uma vez por ano, o que ocorrer primeiro, com √≥leo 5W30 sint√©tico.
+P	p43	Carro	A press√£o recomendada dos pneus √© de 32 libras na dianteira e 30 libras na traseira com o carro vazio; com carga m√°xima, 35 libras em todos.
+P	p44	Carro	O rod√≠zio dos pneus deve ser feito a cada 10 mil quil√¥metros, junto com o alinhamento e o balanceamento.
+Q	p01	como eu limpo o filtro da m√°quina de lavar roupa
+Q	p01	de quanto em quanto tempo devo higienizar o filtro da lavadora
+Q	p02	a lavadora mostrou E21, o que significa
+Q	p02	a m√°quina de lavar n√£o est√° escoando a √°gua, o que verifico
+Q	p03	qual ciclo lava roupa em meia hora
+Q	p03	quantos quilos cabem no programa r√°pido
+Q	p04	com que frequ√™ncia lavo o filtro do ar-condicionado
+Q	p04	posso secar o filtro do ar com secador
+Q	p05	o que faz o modo noturno do ar-condicionado
+Q	p06	o ar-condicionado est√° mostrando E1
+Q	p07	com quantos dias de anteced√™ncia tomo a vacina de febre amarela antes da viagem
+Q	p07	a vacina da febre amarela precisa de refor√ßo
+Q	p08	preciso tomar vacina da gripe todo ano
+Q	p09	de quanto em quanto tempo √© o refor√ßo do t√©tano
+Q	p09	me cortei feio, preciso antecipar a vacina antitet√¢nica
+Q	p10	quanto polvilho vai no p√£o de queijo da v√≥
+Q	p10	em que temperatura asso o p√£o de queijo
+Q	p11	quantas cenouras uso no bolo
+Q	p11	quanto tempo o bolo de cenoura fica no forno
+Q	p12	como fa√ßo a cobertura de chocolate
+Q	p13	qual o dia de vencimento do aluguel
+Q	p13	qual a multa se eu pagar o aluguel atrasado
+Q	p13	quanto pago de aluguel por m√™s
+Q	p14	qual √≠ndice corrige o aluguel
+Q	p14	em que m√™s o aluguel √© reajustado
+Q	p15	quanto pago se sair do apartamento antes do fim do contrato
+Q	p15	com quantos dias de anteced√™ncia aviso que vou sair do im√≥vel
+Q	p16	posso ter cachorro no apartamento alugado
+Q	p17	quanto tempo de car√™ncia para fazer uma cirurgia pelo plano
+Q	p17	qual a car√™ncia do plano para parto
+Q	p18	quanto o plano devolve de uma consulta particular
+Q	p18	qual o prazo para pedir reembolso
+Q	p19	o plano cobre pronto-socorro mesmo na car√™ncia
+Q	p20	por quanto tempo vale a garantia do notebook
+Q	p20	a garantia cobre se o computador cair no ch√£o
+Q	p21	onde encontro o n√∫mero de s√©rie do notebook
+Q	p21	o que preciso levar para usar a garantia
+Q	p22	a bateria do laptop tem a mesma garantia
+Q	p23	a que horas sai o voo para Portugal
+Q	p23	de qual terminal parte o voo de Lisboa
+Q	p24	quanto peso posso levar na mala despachada
+Q	p24	qual o limite da bagagem de m√£o
+Q	p25	em que bairro fica o hotel de Lisboa
+Q	p25	at√© que horas tem caf√© da manh√£ no hotel
+Q	p26	brasileiro precisa de visto para Portugal
+Q	p26	qual a cobertura m√≠nima do seguro-viagem para Portugal
+Q	p27	quem √© obrigado a declarar imposto de renda
+Q	p28	gastos com dentista podem ser abatidos no imposto
+Q	p29	qual o teto de dedu√ß√£o com educa√ß√£o
+Q	p29	curso de ingl√™s entra na dedu√ß√£o de educa√ß√£o
+Q	p30	quando o Thor toma a vacina contra raiva
+Q	p30	qual vacina anual o cachorro precisa tomar
+Q	p31	quanto de ra√ß√£o o Thor come por dia
+Q	p31	quantos petiscos posso dar ao cachorro
+Q	p32	de quanto em quanto tempo dou verm√≠fugo ao Thor
+Q	p32	com que frequ√™ncia aplico o rem√©dio contra pulgas
+Q	p33	como reseto o roteador
+Q	p34	onde est√° a senha do wifi
+Q	p34	qual o endere√ßo para configurar o roteador
+Q	p35	qual a diferen√ßa entre a rede 5 GHz e 2,4 GHz
+Q	p35	qual rede wifi alcan√ßa mais longe
+Q	p36	quanto sol o manjeric√£o precisa
+Q	p36	devo tirar as flores do manjeric√£o
+Q	p37	qual o tamanho do vaso para tomate-cereja
+Q	p38	a cebolinha volta a crescer depois de cortada
+Q	p39	o que fazer quando queimo a m√£o no fog√£o
+Q	p39	posso passar pasta de dente na queimadura
+Q	p40	como ajudar algu√©m engasgado
+Q	p41	o que fazer quando o nariz sangra
+Q	p41	devo inclinar a cabe√ßa para tr√°s no sangramento do nariz
+Q	p42	de quantos em quantos quil√¥metros troco o √≥leo do carro
+Q	p42	qual √≥leo uso no motor
+Q	p43	qual a calibragem dos pneus
+Q	p43	quantas libras coloco no pneu traseiro
+Q	p44	quando fa√ßo o rod√≠zio dos pneus
+N	-	qual √© a senha do meu banco
+N	-	como troco a resist√™ncia do chuveiro
+N	-	qual a dose da vacina contra hepatite B
+N	-	como fa√ßo p√£o franc√™s
+N	-	quanto custa o condom√≠nio do apartamento
+N	-	o plano de sa√∫de cobre √≥culos
+N	-	qual a garantia do celular
+N	-	a que horas volta o voo de Lisboa
+N	-	quanto custa o hotel em Lisboa
+N	-	qual o prazo para entregar a declara√ß√£o do imposto de renda
+N	-	o Thor pode comer uva
+N	-	como trocar a senha do aplicativo do banco
+N	-	como plantar morango em vaso
+N	-	o que fazer em caso de picada de abelha
+N	-	quando trocar a correia dentada do carro
+N	-	qual a pot√™ncia do ar-condicionado
+N	-	quanto tempo dura a garantia da lavadora
+N	-	posso fumar no apartamento alugado
+N	-	como fa√ßo brigadeiro
+N	-	qual a velocidade da internet contratada
+# Problemas em linguagem natural (pt-BR) para o racioc√≠nio com programa (¬ß11). Resposta exata ou "?" quando falta dado.
+# Conjunto de desenvolvimento escrito pela equipe; o prompt foi ajustado olhando estes casos: resultado otimista.
+Maria comprou 3 cadernos de 12 reais e uma caneta de 4 reais. Quanto ela gastou?	40
+Um √¥nibus leva 45 passageiros. Quantos √¥nibus s√£o necess√°rios para 180 pessoas?	4
+Pedro tinha 50 reais, gastou 18 no almo√ßo e 7 no lanche. Quanto sobrou?	25
+Uma caixa tem 24 ovos. Quantos ovos h√° em 7 caixas?	168
+Um carro anda a 80 km por hora. Quantos quil√¥metros ele percorre em 3,5 horas?	280
+Uma camisa custa 120 reais e est√° com 25% de desconto. Qual o pre√ßo final?	90
+Ana l√™ 15 p√°ginas por dia. Em quantos dias ela termina um livro de 300 p√°ginas?	20
+Uma pizza foi dividida em 8 fatias e Jo√£o comeu 3. Quantas fatias sobraram?	5
+Um sal√°rio de 2500 reais teve aumento de 8%. Qual o novo sal√°rio?	2700
+Comprei 4 pacotes de arroz de 5 kg. Quantos quilos de arroz comprei?	20
+Uma torneira despeja 12 litros por minuto. Quantos minutos leva para encher uma caixa de 360 litros?	30
+Lucas tem o triplo da idade do filho, que tem 9 anos. Quantos anos Lucas tem?	27
+Em uma sala h√° 32 alunos e 25% faltaram hoje. Quantos alunos vieram?	24
+Um produto custava 80 reais e passou a custar 100 reais. Qual foi o aumento em porcentagem?	25
+Um trem sai √†s 14 horas e a viagem dura 5 horas. A que horas ele chega?	19
+Paguei uma conta de 73 reais com uma nota de 100. Quanto recebi de troco?	27
+Uma receita usa 3 ovos para cada 2 x√≠caras de farinha. Quantos ovos s√£o necess√°rios para 8 x√≠caras?	12
+Um terreno retangular mede 20 metros por 35 metros. Qual a √°rea em metros quadrados?	700
+Um celular de 1800 reais foi pago em 12 parcelas iguais. Qual o valor de cada parcela?	150
+Joana economiza 150 reais por m√™s. Quanto ter√° economizado em 2 anos?	3600
+O tanque tem 50 litros e o carro faz 12 km com 1 litro. Quantos km ele roda com o tanque cheio?	600
+Tr√™s amigos dividiram igualmente uma conta de 186 reais. Quanto cada um pagou?	62
+Uma loja vendeu 125 camisetas na segunda e o dobro disso na ter√ßa. Quantas camisetas vendeu nos dois dias?	375
+Se 5 canetas custam 15 reais, quanto custam 8 canetas?	24
+Uma corrida tem 42 km e eu j√° corri 17 km. Quantos km faltam?	25
+Um quadrado tem per√≠metro de 36 cm. Quanto mede cada lado?	9
+Um livro custa 45 reais e, comprando 3, ganho 10 reais de desconto no total. Quanto pago pelos 3?	125
+Uma f√°brica produz 240 pe√ßas por dia, 6 dias por semana. Quantas pe√ßas produz em 4 semanas?	5760
+Carla tinha 3 d√∫zias de laranjas e vendeu 20. Quantas laranjas sobraram?	16
+A temperatura era de 12 graus e caiu 15 graus. Qual √© a temperatura agora?	-3
+Jo√£o tem algumas ma√ß√£s e comeu 3. Quantas ma√ß√£s ele tem agora?	?
+Um carro viajou durante 4 horas. Quantos quil√¥metros ele percorreu?	?
+Maria comprou 5 blusas. Quanto ela gastou?	?
+Uma sala tem 30 cadeiras e alguns alunos sentados. Quantas cadeiras est√£o vazias?	?
+Paguei a conta com uma nota de 50 reais. Quanto recebi de troco?	?
+O tanque do carro est√° pela metade. Quantos litros faltam para ench√™-lo?	?
+RÚ&e¶“â]ïËÅ6	ok=çl”êÚ9°†ïÚìïe˘8é€"Jk$äíNè–Æ.îí£0_å∂êû4Æàm∆PwïÏt\L?À.≤«>ìLÜ~‡W∫rIõ˙Ék*¡W&Ó}k
+ˆ´√éí ‡—PW±YòîÃt◊ÒEy≤™ª≥O•ì˛Æ“rH∑b„´XvZ+ú~7ƒI!Ω?edÍﬂ*rfåG‚#—n›åG¥j¸[Æ‚aı;&-&;®;|‘ñ.CH%kà^úêQÛ ∞€ÉÛûß≠ΩtÊﬁ«ÛﬂÆÃèdefd{¢f0¸5p)Wô ë&âÚ]ùﬂ5ù`&¢@ÙXö]yŸ|˛˙wz{O$øWΩCz‘±)Ñ4ÛÛá\%∞ãÍ¬áL˙§›≤ÿBÑ]Ë*[≈9àä«ÄT¢9úœ…¸¬⁄1Œ=—fΩÕ:3Ñ~[ª˝ GxB1±öÙXrŒÔπ¸YÙ˘]8:x2V4{ü¸Êú◊ zËßXÃ§’©Ëc»∂¿3z„-o ¢UÕÚ¯∏evfæÚπ(+˛ &óÁwŒß%ú”ò˙y®ÔY'åå!Ã¯π¶ÜøÔ#o¸ﬂ1”ﬂ6@6JÄ=√ñSBãk’!ËΩZÂu©ï–ÁÑk”Í‡Ä!à&ÜÇﬂp∆.õ∆Ã&,$yûπéSÆÑáé{»∆‚è?0F
+≈Åsè¬‰ÈqSú˘ÅõÉ3±FsÇàŒzÅÒ?≤Ö‡‡ÒÌBÏè‰Ò3◊r#jdqP´=m6´M»Â∆'∑§©]$@‚#˜w8øÛe‚|)˝™’9)¥n˛ÉgVk2[Q∏]Vçup¥bTÑüKÉı¸Î…:¯‡CE
+Á«.E¡!—lŸÈ≠—ÚBg&âÎÉí~≥SGÃ∞.lÂD¢ÕBõ€8C‹tV˛çjÌÍDü!Üµ=¯)C.3ÓO†Ná¬4JrÄ¨-EXÕ˛@	ªÅç˙0Éy>Ôr®—¶n®~ã’„d¯ÅN∞7˚:W2’·¥∫¢#g˝X˚÷!†Ω·An)™◊aﬁÅ´¯Hô>±Ku/(Dr C]ˆT¯¸åR>˜·O7[. UayGÄß3?Å∆C—$fñ
+dLM°;ïıá⁄¿'®‰∑»·òc√S∏¸~&Hπû§%”’∑‰É†mª≥œÅ#ËÜ¿Åë’–Õ”ØïÃ‰∂ÆÙ±§:
+"£\ı`’sé††àÆ>}C tÃøÓÄÂâ®Üæºy@œÿC<∫¡4;Ω¶˘u~ÿazÈØIƒù°§2ô%TA¶æ±Müë"{|D¯¨±7¨}JµÑIvwwƒ˛‰å3O˙ÔyJu—Å˜˛s˛Dc5ÍÚÓ5î$øÜCÛ\!ö—°ÇG„¥];Â‡|d( Û}ÆsgM∫$jX`P◊T S¿V÷eÌ2∂ÊΩJ@_dcˇﬁñ\Ïm¡F⁄G’©I¢Ô&?¯DoÇP0≈_»Ùm‚œ¬°fÈ‡çå4∏Óªisù¿#§ﬁI|ÈÌå +xjWHLAΩΩ˘ßBgß=M{é´d*§)5ÄÁœå8sËUˇ¬sm#å1>,WéQ=^Bœë3„øﬁibiæÜ5`EV¿Gì˜\ ØÄá° ‹Ÿ7EÂ?bf•rnÙOŸ–ﬂ˜ lµ√ÂÕy˜ñ} dÓÌÌ”á⁄w¯r?»9'&Ö¯ÆÒ”∏≥•ÿ√Âuç∆
+ » ;ëÎ	•∑Mˆ †@á¢o≤√LÜÒï1cB9 ô âMˇuGıP•÷‚>yÜ<å?ıi¥¶N1‚¨•kA:™lÏ^:~≤V∑k\Æe2ÃJΩÿÅ4~¯3Oƒ—1;w8C¬„KÛü~ú/Â9|jÈ™Úò%Ïd6˘ò$jµ/dsÂ∂‚PªˇÓ*T0/ßÔÜøwO™π`÷_¸Tq+ GYkÙ‚èˆ¬5a[ƒ“O“Õn¥y2_äÎr1R]ºÂy°i?œ†ƒg
+`vÕÎA1øÊõV\EUıÙùCø∑∞QÏFL ∏¡òÍŒ¢ÚÒ”;y∑ÙwÙ∆b @Èn–~!Ì.ÕÓΩM“±≈&õ<S‹Qu\»»òÉ2d¿(?h¶{çãS)˙m‚¸Cü5k˝µ¯r,;"juû‰¨<øâÿ∆™¬«◊KKGëD_AºB2p?/><'H‚Ëî0Se@˛>ÅÜ;¶Œßv˝	y‚—;◊rÍ_
+‡K;0ô˘”ï1Ó_É›-röB∆«™Ú£òµûY7	^W$4ˇA	ôª¶È4–—Sh≠_/ûO4À~å{hÀe©å'£àß)e≤Eh¸H™NjÙOæë‚[jj›ƒˇÕ]§2d∫g4ÒoÊ(l“gì‚]u≈)!ç$§ŒËeíüÌ^ºÅ+%YH)Ö+Ïb}¿Œ ˜Œ2M ÷Ò˘È{PõÌ¢cÁ∂û∞”‰)£…€8ûgùÿ2‘y.ê7
+fÑ(b[&?¯π–Â1
+‚è◊¡¨	™÷RcôtåŸ†«N¶kNï?lc®^rÄp- û¸}w<r√û«—u÷-œyf [n]ÕqÅÇ®
+
+¢!ÏªP«∏Ç¿ÅÂ`ßÛ»"€ˇùª±–1!˚‚}IÙœÍÀ*Ø…∏Ó8’Yú¡@(RÂùFÁ–t$AÄˆÎz5óCùÅ<Q_	2.g)¢ÔG≠SÂ`+ »Cƒá¢€\˜ﬂséÖî∞·Â@˛â°€dºÃ_C`˝^ì%\T√q:-ùæıK—Ñ@O£˜˚ﬁïÌ©ÂPª ø8&Jù†njÉ]Â!}:úß ëZMÖ[à9iïMñ"4]ü‘y("ÔÕ>µ&s£%ﬂ™»EfœC˜•“è‰Yò•îqöÔÑª~?*Á àg/<(È«úç®2$i3Ñõ§Å•§j–ú,ÇOL†˛„π»z∑â`ÿoæÈwΩßs,9ˇB;§	U‰øÏ±ÒÿC∂D¢ç≠oØ…ÍÖ¯CK§Ì˜‰7·Å+BÁ<◊æ3Ò(øÍS1·cTô=aË⁄°Î±˚™◊˙âxx÷á≤€oÙπ;í‚N 6düïêÈ+%üÌ)X˙$≥
+#±§¢
+≤º€ó√]3—Ù—à‰™·ﬁ¡Í∂Òb?44ÛŸÈœ¿¢”¿°°Iz! ¡•4KQVlBYAÓH∑¬^ÈRƒˆöÄyŸIûæ…ioÑ≈Xx¥âê7∂‹”ì—I+o Ü3I√¿˙Y}}±À”/˜~óXı‘ÉBìÒ(H–6≥;*¢ƒ}…˝≤è…†S[fÌe‰„æl„•_4MCmÊãÄ+a˚‚°;Òu àò¡∞¿ö•YîSÖ'ﬁ◊s©çΩR+vp∞≈Aî; Uv§‚≤<Å1DM¡¥”◊û'π'˘?πSöÖY)<SÙ0B˘Ù∫˛*ˆ®2b&˚%ÀMªLoF2£ÈG4‚cvf⁄ o±8Ä˚°Kv$AöºgΩ>Ë⁄n≥íñø•kÿ:™∏ß·‡∆§≥ï⁄:≠.§tnPB†≥Âk>»f∂∂°(@Ÿl{tü€hÑ¨©Óﬂ.‰ßS«c‘}Ë˘	@ã7)∑»Û3ÑYÿìtä4∑yÉ£ ‘^ÖWiΩÚt5˝Ø/dÉ√Ó∫¸ù[£@FafkÍk†≤¨ZîC9MΩfÙÜ¯8˛Õıdv6*!Ì∆œÃ¢1x§è∏9–ˆ%Z™£‘—À–iwˇK¬å¶ «’xZ»Ÿ:D¥`Ø@˚m≠/{ Œ∏ÃG[>ßMRz|mü£®Â\'ÌM⁄b”êÁS»Ò#á‘X¢ï®5ÛßK@õî$⁄;/∆sX»'5Ág à*ú‰∞õ˙»´Ê‰å…¢÷L2~±6áΩ÷p´·éCk;”#y~é{wÁ$≥}?*äô‹º)◊Rw≤ê™K◊w_mkˇı≠.£\¢•úÆºÓˇTœ˚Ç{|¡Â$6∑j† V‹®]Wy«Üç≈È5HoWl@ç”JJZ”~gUÄ˚EﬂÅX˘4ß~ T1Q∂L ñ˘¢»ˇ
+fπç‚gãífL0“Îyõƒ®…ÄËãú`ù%†¨≤∞ò‡Æ6
+™¢u†√,©.ﬁ	k∆ÍÓß^ﬂ“#…OèµB‹M/kQnê§îÔÈëÖ
+”∆œkì≤ÎgrÆcòó˛®˚'y≈iå§x6Â&†mØ´¸˜€7ﬁ!xF∏ë>sªæ/Ï]∆ø∂±€%∫¬K†éµu´Ó„AÈˆ∑‚¶Ø—ûcOO∫ô*ı‹’|õP^Úì∫px≠*%˜Ã\Ù•)°Õjzb«…sÒE»¡ëUJGü˘¶¥Õ”ôUﬁõπ˙‘&ô’Oïm˘„?`cØ`ö≈Â;ŒsH∞ RCDl(ñÎ–√„»
+I’$œ„ﬁ˛í%F˘ŸÃŒåØ∆ÈXàäç|Ãa3…¿∏Ó˚;Oõ≠ewµ4ÌAñ¿ buäâŒZ≈;eîÖÂB‚’ÖRzÅñ3061.Œ≥J\ìê[g«Ñ€&?Ïˇ~_›_°v…'PòXGÑõ4˝ﬁ›ê|ñë6BÏ«GmÚrƒó—õˆ!A◊	V3˛.`é^ﬁ¥u|ÚÿËÂ‹ô£eÏ¥ıAQê;§ÙÎ´Åd.rŸ(^˜<˝∏8,	ÒAZÁçÁ÷ÎB…ÉµΩ•¬¸{%Q¡2≠øLñóp¬ßxR_Ac_{a+p=Œ$Í≠‰w∑È1Ã	(Ì’8Ôû›_„ø#«rıÌÌb◊†s¯VR“;z†]$T8º.∂sç„%pﬁ&Dki?'Eí÷KUÕ*B}QtÁ{'˙É°Â…´Ï6èz’IA¡3¯]n˝Bˇ=Ï<cJjÂ)’π˙K$˙£qŒÅWÇ#q  ’ÒÜI/\o
+Èh7Fí.#◊.Ö≈:∂,2ô‘„õª~¬F,4#ú´µ†œ1ïN3±ªÖh◊∏ÍÑœXUH◊£›Ú~hÈ√z"ﬂ™D?/ê‘¸]	)≥_ìò€[ÖÓr˜Ñ[∂>—‘›ÈR«∂ﬁaì¿ÂJﬂÙª~rÉáÕâ">˜9û.*O@é—ÙÌ≤Ω1B÷ô£ìvÖ=≥qYﬁ∑-Ew~ïÄ¬Gg‚#äó:‹:%´ívøe*Ú”¢c±kò÷öÜ	e¯∆\Vf=÷U∑o◊˚êÕ¸ÈR–fÿèSÑ%ıÆÔZ?ﬁl©°]á/Sn3Å´9#k¯e∆ˇÔt¢œ˙‚˘‚
+›§ûDÍ≠üE†äŒÏ	ü@Öo<Û
+INX•*òıÙÎÉÊDwóàÓ%pÇ!‚KÍhìIF>ºΩãI÷tú±ë8¶b3åµ]u‰åMúzx—O>U80Éãb¯ïeÏZ)‹Û=RéS}EH‡¸7K≈(çõﬂYp®Ñc’pZº√Ö9˝ı≠ΩÔ'jV´Z#¨3ùúŸF“÷ÑΩ€æÏ¬˛yD»°µ°Í¥ iﬁiƒåïeˆ˛í&jŸ»Gﬂüõa⁄s±uIπZJZdÜéòb•R…æŸ˝aqL/âMÕ%oì`î;“ÎTR¯◊õ÷>ıS4¯m‰ÈÙAêÂLÎâ∆OâûˇoÑ”Ñ∫Øncv[
+ò≠YsÚ≠Ü:h_Äf¶èÌí'·0ˆk|fpƒüÊˇñW±áø–+\Q]˙”OÉ,ß‰K∞W“Ô˝Ç„¯k°(ÜJ–Ç5Å‰0i.°êöZë˛°¢π
+±i… Nµ∞çÍMe◊ñ´2,ƒçëDﬂ•ÂàÉˇ$ì2iö%(Ñ¬Ç+ÚÖ}“wúnŒÃ¶Ø≈îR$∑<ZF+D†€ÁÚïY1süb8„eï√ıpû=?9(Óñ⁄,PÊ›–tMkö@ı„~˙Û>≠c¨∑ï8iOf‡∂| ﬁ>,+[a/¯·Jeè\UàﬂbUg¶ˆl”ÈYç>c0wHX<oG™WŒ'=¥!2Eã’… éqw÷ÀŒ=(^Z7∏g`°ıî5LÛyÅ4:€s¨!Ò¥ˇBòÊpñ˝^à?gõÇ6 ﬂ¿≠Éä⁄Eº≈√b®∑ë%Ocµ±-∆Ÿ;R0©‰èÈ\ŒÄ¬L1∑O9I —∑fH[gÿËv∆†·†‹‹!ÔF-]≠Ã©∞YÂi®¥≥v?ˇÿfZÁ†.JEÈõª8∂≠
+g
+õ)n2¡M'aΩ
+çO°£Ò-ê÷:ë∑ÖAÏo´ØìYÔ ’√∆ßIÊ
+‡⁄ïõ≤˘>Æ	 Q5∆ÍXøÈj±ædˇøù‘8GÜYÚÛlqÓW±ÄΩ∞‘÷††sÇ≠≤4m¨ÉÿÌ« }√0Û≥”ŒèB,ã)¯«£<ãB?ˆ+[Xi3¢O#"Ø¥|´{<¥=É±q"Ô§Y≤L"‚µ$ñê=U°–ål¬+≠™'ô˙v÷ƒg‘4∞J\|4ÂGM2≥Orˆ)Sqwë\J+éw˝˙¿|ø∑T˙ΩêC•}Ùo}0»ãR[Î§I†ùÔªß≥@ß>#ø∆e÷%K^/ˆ£ÜÿÂÌÆ+»∏‘OæùSa/•”[Q:^"çÎ^÷‘@=
+ëÕ†Î—ˇ¥gÁÒ7bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb# Conjunto de recupera√ß√£o de documentos (RAG) ‚Äî escrito antes de qualquer ajuste do reranker; n√£o √© cego (mesmo autor do c√≥digo).
+# P <id> <t√≠tulo> <texto>   trecho da biblioteca (v√°rios trechos parecidos de prop√≥sito, para medir precis√£o)
+# Q <id do trecho> <pergunta>   pergunta parafraseada cuja resposta est√° no trecho
+# N - <pergunta>   pergunta sem resposta na biblioteca (o sistema deve se abster)
+P	p01	Manual da lavadora	Para limpar o filtro da lavadora, desligue o aparelho da tomada, abra a tampa inferior frontal e gire o filtro no sentido anti-hor√°rio. Lave em √°gua corrente e recoloque antes de usar. Recomenda-se a limpeza a cada dois meses.
+P	p02	Manual da lavadora	Se a lavadora exibir o c√≥digo E21, a √°gua n√£o est√° sendo drenada. Verifique se a mangueira de sa√≠da est√° dobrada ou entupida e se o filtro de drenagem est√° limpo.
+P	p03	Manual da lavadora	O programa R√°pido 30 lava at√© 3 kg de roupas pouco sujas em 30 minutos, com √°gua fria e centrifuga√ß√£o de 800 rota√ß√µes por minuto.
+P	p04	Manual do ar-condicionado	O filtro de ar do condicionador deve ser lavado a cada quinze dias com √°gua morna e sab√£o neutro. Deixe secar √† sombra antes de recolocar; nunca use secador de cabelo.
+P	p05	Manual do ar-condicionado	O modo Sleep eleva a temperatura programada em 1 ¬∞C ap√≥s uma hora e em mais 1 ¬∞C ap√≥s duas horas, reduzindo o consumo durante a noite.
+P	p06	Manual do ar-condicionado	O c√≥digo de erro E1 no visor do ar-condicionado indica falha no sensor de temperatura ambiente; desligue o aparelho e chame a assist√™ncia t√©cnica.
+P	p07	Cart√£o de vacina√ß√£o	A vacina contra a febre amarela √© aplicada em dose √∫nica a partir dos 9 meses de idade e deve ser tomada pelo menos dez dias antes de viajar para √°reas de risco.
+P	p08	Cart√£o de vacina√ß√£o	A vacina contra a gripe (influenza) deve ser repetida todos os anos, de prefer√™ncia antes do inverno, porque as cepas do v√≠rus mudam.
+P	p09	Cart√£o de vacina√ß√£o	O refor√ßo da vacina contra o t√©tano (dupla adulto) √© recomendado a cada dez anos; em caso de ferimento grave, pode ser antecipado ap√≥s cinco anos.
+P	p10	Receitas da fam√≠lia	P√£o de queijo da v√≥ L√∫cia: 500 g de polvilho azedo, 250 ml de leite, 120 ml de √≥leo, 2 ovos, 200 g de queijo meia cura ralado e sal. Asse a 180 ¬∞C por cerca de 25 minutos.
+P	p11	Receitas da fam√≠lia	Bolo de cenoura: bata no liquidificador 3 cenouras m√©dias, 3 ovos e 1 x√≠cara de √≥leo; misture 2 x√≠caras de a√ß√∫car e 2 de farinha de trigo e 1 colher de sopa de fermento. Forno a 180 ¬∞C por 40 minutos.
+P	p12	Receitas da fam√≠lia	Calda de chocolate para o bolo: 4 colheres de sopa de chocolate em p√≥, 1 colher de manteiga, 3 colheres de a√ß√∫car e meia x√≠cara de leite, mexendo em fogo baixo at√© engrossar.
+P	p13	Contrato de aluguel	O valor mensal do aluguel √© de R$ 2.300,00, com vencimento todo dia 5. Em caso de atraso, incide multa de 10% e juros de 1% ao m√™s.
+P	p14	Contrato de aluguel	O reajuste anual do aluguel ser√° feito pelo IPCA acumulado em doze meses, na data de anivers√°rio do contrato, em mar√ßo.
+P	p15	Contrato de aluguel	A rescis√£o antecipada pelo locat√°rio antes de 30 meses implica multa proporcional equivalente a tr√™s alugu√©is, reduzida conforme o tempo j√° cumprido, com aviso pr√©vio de 30 dias.
+P	p16	Contrato de aluguel	Animais de estima√ß√£o de pequeno porte s√£o permitidos no im√≥vel, desde que respeitado o regulamento interno do condom√≠nio.
+P	p17	Plano de sa√∫de	A car√™ncia para consultas e exames simples √© de 30 dias; para interna√ß√µes e cirurgias, de 180 dias; para parto, de 300 dias.
+P	p18	Plano de sa√∫de	O reembolso de consultas fora da rede credenciada √© de at√© R$ 180,00 por consulta, mediante envio do recibo em at√© 60 dias pelo aplicativo.
+P	p19	Plano de sa√∫de	Em caso de urg√™ncia ou emerg√™ncia, o atendimento √© garantido ap√≥s 24 horas da contrata√ß√£o, inclusive durante o per√≠odo de car√™ncia.
+P	p20	Garantia do notebook	A garantia do notebook √© de 12 meses a partir da data da nota fiscal e cobre defeitos de fabrica√ß√£o. Danos por queda ou l√≠quidos n√£o s√£o cobertos.
+P	p21	Garantia do notebook	Para acionar a garantia, leve o notebook a uma assist√™ncia autorizada com a nota fiscal e o n√∫mero de s√©rie, que fica na etiqueta sob o aparelho.
+P	p22	Garantia do notebook	A bateria do notebook tem garantia reduzida de 6 meses, por ser considerada item de desgaste natural.
+P	p23	Viagem a Lisboa	O voo para Lisboa sai de Guarulhos no dia 14 de abril √†s 22h10, no terminal 3; o check-in fecha uma hora antes da partida.
+P	p24	Viagem a Lisboa	A bagagem despachada inclui uma mala de at√© 23 kg; a bagagem de m√£o pode ter at√© 10 kg e deve caber no compartimento superior.
+P	p25	Viagem a Lisboa	O hotel em Lisboa fica no bairro da Alfama; o check-in √© a partir das 15h e o caf√© da manh√£ √© servido das 7h √†s 10h30.
+P	p26	Viagem a Lisboa	Para entrar em Portugal como turista brasileiro n√£o √© preciso visto para estadias de at√© 90 dias, mas √© necess√°rio seguro-viagem com cobertura m√≠nima de 30 mil euros.
+P	p27	Imposto de renda	Est√£o obrigados a declarar o imposto de renda os contribuintes que receberam rendimentos tribut√°veis acima de R$ 33.888,00 no ano anterior.
+P	p28	Imposto de renda	Despesas m√©dicas e odontol√≥gicas podem ser deduzidas integralmente na declara√ß√£o completa, sem limite de valor, desde que comprovadas por recibo.
+P	p29	Imposto de renda	A dedu√ß√£o com educa√ß√£o tem limite anual de R$ 3.561,50 por pessoa e n√£o inclui cursos de idiomas nem material escolar.
+P	p30	Cuidados com o cachorro	O Thor deve receber a vacina V10 anualmente e a vacina antirr√°bica tamb√©m uma vez por ano, sempre em mar√ßo.
+P	p31	Cuidados com o cachorro	A ra√ß√£o do Thor √© de 250 gramas por dia divididas em duas refei√ß√µes; petiscos n√£o devem passar de 10% das calorias di√°rias.
+P	p32	Cuidados com o cachorro	O verm√≠fugo do Thor deve ser dado a cada tr√™s meses; o antipulgas, mensalmente, em comprimido mastig√°vel.
+P	p33	Manual do roteador	Para redefinir o roteador √†s configura√ß√µes de f√°brica, mantenha pressionado o bot√£o Reset na parte traseira por 10 segundos, at√© as luzes piscarem.
+P	p34	Manual do roteador	A senha padr√£o da rede Wi-Fi est√° impressa na etiqueta embaixo do roteador; recomenda-se troc√°-la no primeiro acesso pela p√°gina 192.168.0.1.
+P	p35	Manual do roteador	A rede de 5 GHz √© mais r√°pida, mas tem alcance menor e atravessa pior paredes; a rede de 2,4 GHz alcan√ßa mais longe com velocidade menor.
+P	p36	Horta em casa	O manjeric√£o precisa de pelo menos quatro horas de sol direto por dia e de rega quando a terra estiver seca ao toque; retire as flores para prolongar a colheita.
+P	p37	Horta em casa	O tomate-cereja em vaso exige recipiente de no m√≠nimo 20 litros, tutor para sustentar os galhos e aduba√ß√£o a cada quinze dias.
+P	p38	Horta em casa	A cebolinha pode ser cortada rente ao solo e rebrota em cerca de tr√™s semanas; prefere solo √∫mido e meia-sombra no ver√£o.
+P	p39	Primeiros socorros	Em caso de queimadura leve, resfrie o local com √°gua corrente em temperatura ambiente por 20 minutos; n√£o aplique gelo, pasta de dente nem manteiga.
+P	p40	Primeiros socorros	Para engasgo em adulto consciente, aplique a manobra de Heimlich: abrace a pessoa por tr√°s e fa√ßa compress√µes r√°pidas para dentro e para cima, acima do umbigo.
+P	p41	Primeiros socorros	Em sangramento nasal, incline a cabe√ßa levemente para a frente e aperte as narinas por 10 minutos; n√£o incline a cabe√ßa para tr√°s.
+P	p42	Carro	A troca de √≥leo do motor deve ser feita a cada 10 mil quil√¥metros ou uma vez por ano, o que ocorrer primeiro, com √≥leo 5W30 sint√©tico.
+P	p43	Carro	A press√£o recomendada dos pneus √© de 32 libras na dianteira e 30 libras na traseira com o carro vazio; com carga m√°xima, 35 libras em todos.
+P	p44	Carro	O rod√≠zio dos pneus deve ser feito a cada 10 mil quil√¥metros, junto com o alinhamento e o balanceamento.
+Q	p01	como eu limpo o filtro da m√°quina de lavar roupa
+Q	p01	de quanto em quanto tempo devo higienizar o filtro da lavadora
+Q	p02	a lavadora mostrou E21, o que significa
+Q	p02	a m√°quina de lavar n√£o est√° escoando a √°gua, o que verifico
+Q	p03	qual ciclo lava roupa em meia hora
+Q	p03	quantos quilos cabem no programa r√°pido
+Q	p04	com que frequ√™ncia lavo o filtro do ar-condicionado
+Q	p04	posso secar o filtro do ar com secador
+Q	p05	o que faz o modo noturno do ar-condicionado
+Q	p06	o ar-condicionado est√° mostrando E1
+Q	p07	com quantos dias de anteced√™ncia tomo a vacina de febre amarela antes da viagem
+Q	p07	a vacina da febre amarela precisa de refor√ßo
+Q	p08	preciso tomar vacina da gripe todo ano
+Q	p09	de quanto em quanto tempo √© o refor√ßo do t√©tano
+Q	p09	me cortei feio, preciso antecipar a vacina antitet√¢nica
+Q	p10	quanto polvilho vai no p√£o de queijo da v√≥
+Q	p10	em que temperatura asso o p√£o de queijo
+Q	p11	quantas cenouras uso no bolo
+Q	p11	quanto tempo o bolo de cenoura fica no forno
+Q	p12	como fa√ßo a cobertura de chocolate
+Q	p13	qual o dia de vencimento do aluguel
+Q	p13	qual a multa se eu pagar o aluguel atrasado
+Q	p13	quanto pago de aluguel por m√™s
+Q	p14	qual √≠ndice corrige o aluguel
+Q	p14	em que m√™s o aluguel √© reajustado
+Q	p15	quanto pago se sair do apartamento antes do fim do contrato
+Q	p15	com quantos dias de anteced√™ncia aviso que vou sair do im√≥vel
+Q	p16	posso ter cachorro no apartamento alugado
+Q	p17	quanto tempo de car√™ncia para fazer uma cirurgia pelo plano
+Q	p17	qual a car√™ncia do plano para parto
+Q	p18	quanto o plano devolve de uma consulta particular
+Q	p18	qual o prazo para pedir reembolso
+Q	p19	o plano cobre pronto-socorro mesmo na car√™ncia
+Q	p20	por quanto tempo vale a garantia do notebook
+Q	p20	a garantia cobre se o computador cair no ch√£o
+Q	p21	onde encontro o n√∫mero de s√©rie do notebook
+Q	p21	o que preciso levar para usar a garantia
+Q	p22	a bateria do laptop tem a mesma garantia
+Q	p23	a que horas sai o voo para Portugal
+Q	p23	de qual terminal parte o voo de Lisboa
+Q	p24	quanto peso posso levar na mala despachada
+Q	p24	qual o limite da bagagem de m√£o
+Q	p25	em que bairro fica o hotel de Lisboa
+Q	p25	at√© que horas tem caf√© da manh√£ no hotel
+Q	p26	brasileiro precisa de visto para Portugal
+Q	p26	qual a cobertura m√≠nima do seguro-viagem para Portugal
+Q	p27	quem √© obrigado a declarar imposto de renda
+Q	p28	gastos com dentista podem ser abatidos no imposto
+Q	p29	qual o teto de dedu√ß√£o com educa√ß√£o
+Q	p29	curso de ingl√™s entra na dedu√ß√£o de educa√ß√£o
+Q	p30	quando o Thor toma a vacina contra raiva
+Q	p30	qual vacina anual o cachorro precisa tomar
+Q	p31	quanto de ra√ß√£o o Thor come por dia
+Q	p31	quantos petiscos posso dar ao cachorro
+Q	p32	de quanto em quanto tempo dou verm√≠fugo ao Thor
+Q	p32	com que frequ√™ncia aplico o rem√©dio contra pulgas
+Q	p33	como reseto o roteador
+Q	p34	onde est√° a senha do wifi
+Q	p34	qual o endere√ßo para configurar o roteador
+Q	p35	qual a diferen√ßa entre a rede 5 GHz e 2,4 GHz
+Q	p35	qual rede wifi alcan√ßa mais longe
+Q	p36	quanto sol o manjeric√£o precisa
+Q	p36	devo tirar as flores do manjeric√£o
+Q	p37	qual o tamanho do vaso para tomate-cereja
+Q	p38	a cebolinha volta a crescer depois de cortada
+Q	p39	o que fazer quando queimo a m√£o no fog√£o
+Q	p39	posso passar pasta de dente na queimadura
+Q	p40	como ajudar algu√©m engasgado
+Q	p41	o que fazer quando o nariz sangra
+Q	p41	devo inclinar a cabe√ßa para tr√°s no sangramento do nariz
+Q	p42	de quantos em quantos quil√¥metros troco o √≥leo do carro
+Q	p42	qual √≥leo uso no motor
+Q	p43	qual a calibragem dos pneus
+Q	p43	quantas libras coloco no pneu traseiro
+Q	p44	quando fa√ßo o rod√≠zio dos pneus
+N	-	qual √© a senha do meu banco
+N	-	como troco a resist√™ncia do chuveiro
+N	-	qual a dose da vacina contra hepatite B
+N	-	como fa√ßo p√£o franc√™s
+N	-	quanto custa o condom√≠nio do apartamento
+N	-	o plano de sa√∫de cobre √≥culos
+N	-	qual a garantia do celular
+N	-	a que horas volta o voo de Lisboa
+N	-	quanto custa o hotel em Lisboa
+N	-	qual o prazo para entregar a declara√ß√£o do imposto de renda
+N	-	o Thor pode comer uva
+N	-	como trocar a senha do aplicativo do banco
+N	-	como plantar morango em vaso
+N	-	o que fazer em caso de picada de abelha
+N	-	quando trocar a correia dentada do carro
+N	-	qual a pot√™ncia do ar-condicionado
+N	-	quanto tempo dura a garantia da lavadora
+N	-	posso fumar no apartamento alugado
+N	-	como fa√ßo brigadeiro
+N	-	qual a velocidade da internet contratada
+# Problemas em linguagem natural (pt-BR) para o racioc√≠nio com programa (¬ß11). Resposta exata ou "?" quando falta dado.
+# Conjunto de desenvolvimento escrito pela equipe; o prompt foi ajustado olhando estes casos: resultado otimista.
+Maria comprou 3 cadernos de 12 reais e uma caneta de 4 reais. Quanto ela gastou?	40
+Um √¥nibus leva 45 passageiros. Quantos √¥nibus s√£o necess√°rios para 180 pessoas?	4
+Pedro tinha 50 reais, gastou 18 no almo√ßo e 7 no lanche. Quanto sobrou?	25
+Uma caixa tem 24 ovos. Quantos ovos h√° em 7 caixas?	168
+Um carro anda a 80 km por hora. Quantos quil√¥metros ele percorre em 3,5 horas?	280
+Uma camisa custa 120 reais e est√° com 25% de desconto. Qual o pre√ßo final?	90
+Ana l√™ 15 p√°ginas por dia. Em quantos dias ela termina um livro de 300 p√°ginas?	20
+Uma pizza foi dividida em 8 fatias e Jo√£o comeu 3. Quantas fatias sobraram?	5
+Um sal√°rio de 2500 reais teve aumento de 8%. Qual o novo sal√°rio?	2700
+Comprei 4 pacotes de arroz de 5 kg. Quantos quilos de arroz comprei?	20
+Uma torneira despeja 12 litros por minuto. Quantos minutos leva para encher uma caixa de 360 litros?	30
+Lucas tem o triplo da idade do filho, que tem 9 anos. Quantos anos Lucas tem?	27
+Em uma sala h√° 32 alunos e 25% faltaram hoje. Quantos alunos vieram?	24
+Um produto custava 80 reais e passou a custar 100 reais. Qual foi o aumento em porcentagem?	25
+Um trem sai √†s 14 horas e a viagem dura 5 horas. A que horas ele chega?	19
+Paguei uma conta de 73 reais com uma nota de 100. Quanto recebi de troco?	27
+Uma receita usa 3 ovos para cada 2 x√≠caras de farinha. Quantos ovos s√£o necess√°rios para 8 x√≠caras?	12
+Um terreno retangular mede 20 metros por 35 metros. Qual a √°rea em metros quadrados?	700
+Um celular de 1800 reais foi pago em 12 parcelas iguais. Qual o valor de cada parcela?	150
+Joana economiza 150 reais por m√™s. Quanto ter√° economizado em 2 anos?	3600
+O tanque tem 50 litros e o carro faz 12 km com 1 litro. Quantos km ele roda com o tanque cheio?	600
+Tr√™s amigos dividiram igualmente uma conta de 186 reais. Quanto cada um pagou?	62
+Uma loja vendeu 125 camisetas na segunda e o dobro disso na ter√ßa. Quantas camisetas vendeu nos dois dias?	375
+Se 5 canetas custam 15 reais, quanto custam 8 canetas?	24
+Uma corrida tem 42 km e eu j√° corri 17 km. Quantos km faltam?	25
+Um quadrado tem per√≠metro de 36 cm. Quanto mede cada lado?	9
+Um livro custa 45 reais e, comprando 3, ganho 10 reais de desconto no total. Quanto pago pelos 3?	125
+Uma f√°brica produz 240 pe√ßas por dia, 6 dias por semana. Quantas pe√ßas produz em 4 semanas?	5760
+Carla tinha 3 d√∫zias de laranjas e vendeu 20. Quantas laranjas sobraram?	16
+A temperatura era de 12 graus e caiu 15 graus. Qual √© a temperatura agora?	-3
+Jo√£o tem algumas ma√ß√£s e comeu 3. Quantas ma√ß√£s ele tem agora?	?
+Um carro viajou durante 4 horas. Quantos quil√¥metros ele percorreu?	?
+Maria comprou 5 blusas. Quanto ela gastou?	?
+Uma sala tem 30 cadeiras e alguns alunos sentados. Quantas cadeiras est√£o vazias?	?
+Paguei a conta com uma nota de 50 reais. Quanto recebi de troco?	?
+O tanque do carro est√° pela metade. Quantos litros faltam para ench√™-lo?	?

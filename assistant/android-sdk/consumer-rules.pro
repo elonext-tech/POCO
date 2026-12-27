@@ -1,0 +1,1 @@
+-keep class tech.elonext.ai.sdk.** { *; }

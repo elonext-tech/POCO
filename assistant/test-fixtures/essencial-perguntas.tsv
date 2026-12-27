@@ -1,0 +1,75 @@
+# pergunta	tema esperado (- = fora do acervo: não pode responder como certo)	lote
+Por que o céu é azul?	Por que o céu é azul	dev
+pq o ceu e azul	Por que o céu é azul	dev
+me explica por que o céu é azul	Por que o céu é azul	dev
+vc sabe pq o céu fica azul?	Por que o céu é azul	dev
+o que é fotosintese	Fotossíntese	dev
+como funciona a gravidade?	Gravidade	dev
+explica a teoria da relatividade	Teoria da relatividade	dev
+quem descobriu o Brasil?	Descobrimento do Brasil	dev
+em que ano foi a independência do Brasil?	Independência do Brasil	dev
+qual é a capital do Brasil	Capital do Brasil	dev
+quantos ossos a gente tem no corpo?	Quantos ossos tem o corpo humano	dev
+o que são buracos negros?	Buraco negro	dev
+fala sobre a segunda guerra mundial	Segunda Guerra Mundial	dev
+qual a diferença entre vírus e bactérias?	Vírus e bactérias	dev
+como que faz arroz soltinho	Como fazer arroz soltinho	dev
+meu celular caiu na água, o que eu faço?	Celular molhou	dev
+o que é juros compostos?	Juros simples e compostos	dev
+o que significa PIB?	PIB	dev
+como tirar o passaporte?	Como tirar passaporte	dev
+quais os sintomas da dengue?	Dengue	dev
+quando usar crase?	Crase	dev
+como faço um currículo?	Como fazer um currículo	dev
+o que é um LLM?	Modelo de linguagem	dev
+quantos planetas tem o sistema solar?	Sistema Solar	dev
+qual o maior planeta do sistema solar?	Sistema Solar	dev
+como desentupir pia	Pia entupida	dev
+por que o avião não cai?	Como o avião voa	dev
+quem pintou a monalisa?	Mona Lisa	dev
+o que é inflassão	Inflação	dev
+qual o número do samu?	Telefones de emergência	dev
+quem ganhou a copa do mundo de 2030?	-	dev
+qual a senha do meu wifi?	-	dev
+quem é o presidente da França?	-	dev
+quanto custa um iPhone?	-	dev
+qual a capital da Mongólia?	-	dev
+quando foi a guerra do Paraguai?	-	dev
+quem inventou o telefone?	-	dev
+qual a cor do céu em Marte?	-	dev
+me explica o que é um eclipse	Eclipse	val
+por que é que o gelo boia na água?	Por que o gelo flutua	val
+pq existe ano com verão e inverno	Estações do ano	val
+qual a velocidade que a luz viaja?	Velocidade da luz	val
+quem foi que assinou a Lei Áurea?	Abolição da escravidão no Brasil	val
+quando acabou a ditadura no Brasil?	Ditadura militar no Brasil	val
+o que acontece se misturar água sanitária com vinagre?	Misturar água sanitária com outros produtos	val
+quais são os biomas do Brasil?	Biomas do Brasil	val
+o que é taxa selic?	Selic	val
+como saber se estou tendo um infarto?	Sinais de infarto	val
+minha mãe está com a boca torta, pode ser derrame?	Sinais de AVC	val
+quanto tempo leva pra cozinhar um ovo?	Ovo cozido	val
+como que começa a programar?	Como aprender a programar	val
+o que é o ph?	pH	val
+internet do wifi está lenta, como resolver?	Wi-Fi lento	val
+roubaram o meu telefone, e agora?	Celular roubado	val
+o que é impedimento no futebol?	Regra do impedimento	val
+qual a diferença de volts e watts?	Tensão, corrente e potência	val
+como calcular a área de um triângulo?	Área de figuras	val
+o que é o mei?	MEI	val
+quem foi Machado de Assis?	Machado de Assis	val
+como abrir uma empresa?	Como começar um negócio	val
+o que é a ONU?	ONU	val
+porque a gente boceja?	Por que bocejamos	val
+como funciona um vulcão?	Vulcão	val
+o que é banco de dados sqlite?	SQLite	val
+quantos anos o universo tem?	Big Bang	val
+como tirar mancha de vinho da roupa?	Como tirar manchas de roupa	val
+posso devolver uma compra que fiz na internet?	Direitos do consumidor	val
+quem inventou a lâmpada?	-	val
+qual o preço da gasolina hoje?	-	val
+quem ganhou o jogo ontem?	-	val
+qual a capital do Japão?	-	val
+o que é um buraco de minhoca?	-	val
+quando nasceu Santos Dumont?	-	val
+qual o maior animal do mundo?	-	val

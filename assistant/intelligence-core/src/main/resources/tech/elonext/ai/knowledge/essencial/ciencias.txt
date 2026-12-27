@@ -1,0 +1,178 @@
+# fisica | Física
+## Raio, relâmpago e trovão
+? por que vemos o relâmpago antes de ouvir o trovão; por que o trovão demora; diferença entre raio e relâmpago; como se forma o raio; o que é trovão; a que distância caiu o raio
+O raio é uma descarga elétrica entre nuvens ou entre a nuvem e o chão. O relâmpago é o clarão e o trovão é o som do ar que se expande de repente. A luz chega quase na hora, porque é muito mais rápida que o som. Conte os segundos entre o clarão e o barulho e divida por 3: é a distância aproximada em quilômetros. Em tempestade, saia de campo aberto, praia e piscina, e não fique embaixo de árvore.
+## Estados físicos da matéria
+? sólido líquido e gasoso; quais são os estados da matéria; o que é evaporação; o que é condensação; o que é fusão; o que é sublimação; mudanças de estado físico
+Os três estados mais comuns são sólido, líquido e gasoso; o plasma, presente nas estrelas e nos raios, é o quarto. Do sólido para o líquido é fusão; o contrário é solidificação. Do líquido para o gás é vaporização, e do gás para o líquido é condensação. Sublimação é passar direto do sólido para o gás, como acontece com o gelo seco e a naftalina.
+## Densidade
+? o que é densidade; como calcular densidade; por que o óleo fica em cima da água; por que o navio flutua
+Densidade é quanta massa cabe em um volume: massa dividida pelo volume. A água tem cerca de 1 grama por centímetro cúbico. O que é menos denso que ela, como o óleo e o gelo, fica por cima. O navio é de aço, mas é oco: o conjunto de aço e ar é menos denso que a água, por isso flutua.
+## Ímã e magnetismo
+? como funciona o ímã; o que é magnetismo; o que o ímã atrai; por que a bússola aponta para o norte; como funciona a bússola
+O ímã tem dois polos, norte e sul: polos iguais se repelem e diferentes se atraem. Ele atrai ferro, níquel, cobalto e muitas ligas de aço, mas não alumínio, cobre nem ouro. A Terra também se comporta como um ímã gigante, e por isso a agulha da bússola se alinha com ela e aponta para perto do norte geográfico.
+## Eletricidade estática
+? por que levo choque ao encostar no carro; choque na maçaneta; por que o cabelo arrepia com o pente; choque estático
+Quando dois materiais se esfregam, elétrons passam de um para o outro e sobra carga elétrica parada no corpo. Ao tocar em metal, ela sai de uma vez e você sente o choquinho. É mais comum em dias secos, com roupa sintética e tapete. Tocar o metal com uma chave ou hidratar a pele diminui o incômodo.
+## Eco
+? o que é eco; por que existe eco; como funciona o sonar
+Eco é o som que bate em uma superfície distante e volta aos ouvidos um pouco depois do original. Para ouvi-lo separado, o obstáculo precisa estar a pelo menos uns 17 metros. Morcegos, golfinhos e o sonar dos navios usam o mesmo princípio para localizar coisas.
+## Energia nuclear
+? o que é energia nuclear; fissão e fusão nuclear; como funciona uma usina nuclear; usinas nucleares do brasil; onde ficam as usinas de angra
+Na fissão, um núcleo pesado, como o do urânio, se divide e libera muita energia; na fusão, núcleos leves se juntam, como acontece no Sol. A usina usa o calor da fissão para ferver água e girar turbinas. O Brasil tem as usinas Angra 1 e Angra 2, em Angra dos Reis, no Rio de Janeiro. A usina quase não emite gás carbônico, mas gera rejeito radioativo que precisa ser guardado por muito tempo.
+## Energia solar
+? como funciona a energia solar; painel solar; placa solar funciona em dia nublado; vale a pena energia solar
+O painel fotovoltaico transforma luz em eletricidade; o inversor converte essa eletricidade para o padrão da casa. Em dia nublado ele produz menos, e à noite não produz: aí a casa usa a rede ou baterias. O retorno depende do consumo, do sol da região, do preço da instalação e das regras de compensação, então compare orçamentos e a sua conta de luz.
+## Fontes de energia renováveis
+? o que é energia renovável; exemplos de energia renovável; energia eólica; energia hidrelétrica; principal fonte de energia elétrica do brasil; como funciona a hidrelétrica
+Renovável é a fonte que a natureza repõe: água, vento, sol, biomassa e calor da Terra. Petróleo, carvão e gás natural não são renováveis. No Brasil, a maior parte da eletricidade vem de hidrelétricas, em que a queda da água gira turbinas ligadas a geradores; vento e sol cresceram muito nos últimos anos.
+## Isaac Newton
+? quem foi isaac newton; quem descobriu a gravidade; quem formulou a lei da gravidade; quem criou a lei da gravitação universal; o que newton descobriu; quando nasceu newton
+Isaac Newton (1643 a 1727) foi um cientista inglês. Formulou as três leis do movimento e a lei da gravitação universal, publicadas em 1687 no livro conhecido como Principia. Também estudou a luz, mostrando que a branca é a soma das cores, e desenvolveu o cálculo, assim como Leibniz. A história da maçã que caiu na cabeça dele é exagero, mas ele contou que ver uma maçã cair o fez pensar no assunto.
+## Albert Einstein
+? quem foi einstein; o que einstein descobriu; quem criou a teoria da relatividade; por que einstein ganhou o nobel; onde nasceu einstein; quando nasceu einstein
+Albert Einstein (1879 a 1955) nasceu em Ulm, na Alemanha, e mudou a física com a teoria da relatividade, restrita em 1905 e geral em 1915. É dele a equação E = mc². O Nobel de Física de 1921 veio pela explicação do efeito fotoelétrico, não pela relatividade. Judeu, deixou a Alemanha com a chegada do nazismo e viveu nos Estados Unidos.
+## Galileu Galilei
+? quem foi galileu; o que galileu descobriu; quem provou que a terra gira em torno do sol; quem foi copérnico; heliocentrismo
+Galileu (1564 a 1642) foi um cientista italiano que apontou a luneta para o céu e viu as luas de Júpiter, as fases de Vênus e as crateras da Lua. Isso reforçou a ideia de Nicolau Copérnico de que a Terra gira em torno do Sol, chamada heliocentrismo. A Inquisição o obrigou a negar essa ideia em 1633 e ele terminou a vida em prisão domiciliar.
+## Marie Curie
+? quem foi marie curie; o que marie curie descobriu; quem descobriu o rádio elemento; primeira mulher a ganhar o nobel; quem descobriu a radioatividade
+Marie Curie (1867 a 1934), nascida na Polônia e radicada na França, estudou a radioatividade, descoberta por Henri Becquerel, e descobriu os elementos polônio e rádio com o marido, Pierre. Foi a primeira mulher a ganhar um Nobel e ganhou dois: Física em 1903 e Química em 1911.
+# quimica | Química
+## Por que o mar é salgado
+? por que a água do mar é salgada; de onde vem o sal do mar; quanto sal tem no mar; pode beber água do mar
+A chuva e os rios dissolvem aos poucos os sais minerais das rochas e os levam para o mar; fontes quentes no fundo do oceano também soltam minerais. A água evapora e volta como chuva, mas o sal fica, e foi se acumulando por bilhões de anos. Cada litro de água do mar tem em média 35 gramas de sais. Bebê-la desidrata, porque o corpo gasta mais água para eliminar o sal.
+## A quantos graus a água ferve e congela
+? a que temperatura a água ferve; temperatura de ebulição da água; ponto de fusão do gelo; a quantos graus a água congela; a água ferve a 100 graus
+Ao nível do mar, a água pura ferve a 100 °C e congela a 0 °C. Em lugares altos a pressão do ar é menor e ela ferve antes: em La Paz, na Bolívia, por volta de 87 °C. Na panela de pressão acontece o contrário: ferve perto de 120 °C, e por isso a comida cozinha mais rápido. Sal na água muda muito pouco esse valor.
+## Composição do ar
+? do que é feito o ar; qual o gás mais abundante da atmosfera; quanto oxigênio tem no ar; gases da atmosfera; que gás respiramos
+O ar seco é formado por cerca de 78% de nitrogênio, 21% de oxigênio e quase 1% de argônio. O gás carbônico é só cerca de 0,04%, mas pesa muito no efeito estufa. Há ainda vapor de água, em quantidade que varia. O corpo aproveita o oxigênio e devolve gás carbônico.
+## Sal de cozinha
+? fórmula do sal; o que é cloreto de sódio; nome químico do sal; nacl; por que o sal tem iodo; do que é feito o sal
+O sal de cozinha é cloreto de sódio, de fórmula NaCl. No Brasil ele recebe iodo por lei, para prevenir o bócio e problemas no desenvolvimento dos bebês. A Organização Mundial da Saúde recomenda menos de 5 gramas de sal por dia, contando o que já vem nos alimentos prontos.
+## Diamante e grafite
+? do que é feito o diamante; diferença entre diamante e grafite; material mais duro que existe; como se forma o diamante; o que é carbono
+Os dois são feitos do mesmo elemento, o carbono; o que muda é como os átomos se ligam. No diamante cada átomo prende outros quatro em uma rede rígida, e ele é o material natural mais duro. No grafite, o carbono forma folhas que deslizam, por isso risca o papel. O diamante se forma sob enorme pressão e calor, a mais de 100 quilômetros de profundidade.
+## Ligas metálicas
+? o que é aço; do que é feito o aço; do que é feito o bronze; do que é feito o latão; o que é ouro 18 quilates; o que é aço inox; o que é liga metálica
+Liga é a mistura de um metal com outros elementos. Aço é ferro com um pouco de carbono; o inox leva também cromo, que resiste à ferrugem. Bronze é cobre com estanho, e latão é cobre com zinco. Ouro 18 quilates tem 75% de ouro, e o 24 quilates é praticamente puro.
+## Plástico
+? do que é feito o plástico; quanto tempo o plástico demora para se decompor; o que é microplástico; o que é polímero
+A maioria dos plásticos é feita de derivados do petróleo, ligados em moléculas muito compridas chamadas polímeros. Eles podem levar de décadas a séculos para se decompor, e vão se quebrando em pedaços minúsculos, os microplásticos, já encontrados no mar, em alimentos e no corpo humano. Reduzir e reutilizar ajuda mais do que só reciclar.
+## Gelo seco
+? o que é gelo seco; gelo seco queima; do que é feito o gelo seco
+Gelo seco é gás carbônico congelado, a cerca de 78 graus abaixo de zero. Ele passa direto de sólido a gás, sem molhar. Não toque sem luva grossa, porque queima a pele pelo frio, não guarde em pote fechado, que pode explodir, e use em lugar ventilado.
+# astronomia | Astronomia
+## Mercúrio, o planeta mais perto do Sol
+? qual o planeta mais próximo do sol; planeta mais perto do sol; menor planeta do sistema solar; planeta mercúrio; quanto dura o ano em mercúrio
+Mercúrio é o planeta mais próximo do Sol e também o menor do Sistema Solar. Dá uma volta no Sol em 88 dias. Quase não tem atmosfera, então o lado iluminado passa de 400 °C e o escuro cai para cerca de 180 °C negativos.
+## Vênus, o planeta mais quente
+? qual o planeta mais quente do sistema solar; por que vênus é mais quente que mercúrio; planeta vênus; estrela d'alva; planeta mais perto da terra
+Vênus é o planeta mais quente, com cerca de 460 °C, mais que Mercúrio, porque sua atmosfera grossa de gás carbônico prende o calor. É também o ponto mais brilhante do céu depois do Sol e da Lua: a chamada estrela-d'alva é Vênus, não uma estrela.
+## Júpiter, o maior planeta
+? qual o maior planeta do sistema solar; planeta júpiter; quantas luas tem júpiter; o que é a grande mancha vermelha; quantas terras cabem em júpiter
+Júpiter é o maior planeta do Sistema Solar: caberiam nele mais de mil Terras em volume. É feito quase todo de hidrogênio e hélio. A Grande Mancha Vermelha é uma tempestade maior que a Terra, observada há séculos. Tem dezenas de luas conhecidas; as quatro maiores são Io, Europa, Ganimedes e Calisto.
+## Anéis de Saturno
+? do que são feitos os anéis de saturno; qual planeta tem anéis; planeta saturno
+Os anéis de Saturno são formados por pedaços de gelo e rocha, de grãos de poeira a blocos do tamanho de casas, que giram em volta do planeta. Júpiter, Urano e Netuno também têm anéis, mas bem mais fracos. Saturno é tão pouco denso que flutuaria na água, se houvesse um oceano grande o bastante.
+## Rotação e translação da Terra
+? movimentos da terra; quanto tempo a terra leva para dar a volta no sol; por que existe dia e noite; o que é ano bissexto; por que existe ano bissexto; quantos dias tem o ano bissexto; diferença entre rotação e translação
+Rotação é o giro da Terra em torno de si mesma, em cerca de 24 horas, e cria o dia e a noite. Translação é a volta em torno do Sol, em cerca de 365 dias e 6 horas. Essas 6 horas somam um dia a cada quatro anos: por isso existe o ano bissexto, com 366 dias e 29 de fevereiro. Anos terminados em 00 só são bissextos se divisíveis por 400.
+## Distância da Terra ao Sol
+? qual a distância da terra ao sol; quanto a terra está longe do sol; quantos quilômetros até o sol; unidade astronômica
+A Terra está, em média, a cerca de 150 milhões de quilômetros do Sol. A luz faz esse caminho em pouco mais de 8 minutos. Essa distância é chamada de unidade astronômica e serve para medir o Sistema Solar.
+## Via Láctea
+? o que é a via láctea; em que galáxia estamos; o que é uma galáxia; quantas estrelas tem a via láctea; qual o nome da nossa galáxia
+A Via Láctea é a galáxia onde está o Sistema Solar: uma espiral com centenas de bilhões de estrelas e cerca de 100 mil anos-luz de diâmetro. Galáxia é um conjunto enorme de estrelas, gás e poeira preso pela gravidade. No céu escuro ela aparece como uma faixa esbranquiçada.
+## Estrela cadente
+? o que é estrela cadente; diferença entre meteoro e meteorito; o que é um cometa; o que é um asteroide; chuva de meteoros
+Estrela cadente não é estrela: é um meteoro, o risco de luz de um pedacinho de rocha que queima ao entrar na atmosfera. Se um pedaço chega ao chão, chama-se meteorito. Asteroide é uma rocha que gira em torno do Sol, e cometa é um corpo de gelo e poeira que forma cauda perto dele.
+## Idade da Terra
+? quantos anos tem a terra; quando a terra surgiu; como a terra se formou; idade do planeta terra
+A Terra tem cerca de 4,5 bilhões de anos. Formou-se da mesma nuvem de gás e poeira que deu origem ao Sol, com pedaços de rocha que se juntaram pela gravidade. A idade é medida pela radioatividade de meteoritos e rochas antigas. A vida apareceu há pelo menos 3,5 bilhões de anos.
+# geologia | Geologia
+## Placas tectônicas
+? o que são placas tectônicas; o que é deriva continental; o que foi a pangeia; como se formam as montanhas
+A camada rígida da Terra é dividida em placas que se movem alguns centímetros por ano. Onde elas se chocam ou deslizam surgem montanhas, vulcões e terremotos. Há cerca de 250 milhões de anos os continentes formavam um só bloco, a Pangeia. O Brasil fica no meio de uma placa, a Sul-Americana, e por isso sente poucos tremores fortes.
+## Tipos de rocha
+? quais são os tipos de rocha; rocha magmática sedimentar e metamórfica; o que é rocha ígnea; do que é feito o granito; do que é feito o mármore
+Há três grandes grupos. Magmáticas, ou ígneas, vêm do magma que esfriou, como granito e basalto. Sedimentares são camadas de grãos ou restos compactados, como arenito e calcário, e são onde se acham fósseis. Metamórficas são rochas transformadas por calor e pressão: o mármore vem do calcário e o gnaisse pode vir do granito.
+## Fósseis
+? o que é fóssil; como se forma um fóssil; como sabem a idade dos fósseis; carbono 14
+Fósseis são restos ou marcas de seres antigos preservados, em geral, em rochas sedimentares: ossos, conchas, pegadas. O ser é coberto depressa por lama ou areia e minerais ocupam o lugar do que apodrece. O carbono 14 data restos de até cerca de 50 mil anos; para os mais velhos usam-se outros elementos radioativos das rochas em volta.
+# meio-ambiente | Meio ambiente
+## Ciclo da água
+? como se forma a chuva; por que chove; o que é o ciclo da água; como se formam as nuvens; o que é granizo; de onde vem a chuva
+O sol evapora a água de rios, mares e plantas. O vapor sobe, esfria e vira gotinhas ou cristais de gelo, que formam as nuvens. Quando as gotas ficam pesadas, caem como chuva e a água volta aos rios e ao solo. Granizo são pedras de gelo que crescem dentro de nuvens altas, levadas para cima e para baixo por correntes de ar.
+## Furacão, tornado e tufão
+? diferença entre furacão e tornado; o que é furacão; o que é tornado; como se forma um furacão; o que é um ciclone; diferença entre furacão e tufão
+Furacão é uma tempestade giratória enorme, de centenas de quilômetros, que nasce em mar quente e dura dias. Tufão é o mesmo fenômeno no oeste do Pacífico, e ciclone é o nome geral. Tornado é um funil de vento estreito que desce de uma nuvem de tempestade, dura minutos e pode ter ventos ainda mais fortes.
+## Tsunami
+? o que é tsunami; o que causa um tsunami; como se forma um maremoto; pode ter tsunami no brasil
+Tsunami é uma série de ondas causada quase sempre por terremoto no fundo do mar, e às vezes por deslizamento ou vulcão. Em mar aberto quase não se nota; perto da costa a onda cresce. Se o mar recuar de repente ou você sentir um tremor forte na praia, vá para um lugar alto na hora. No Brasil é muito raro, porque o país está longe das bordas de placas.
+## El Niño e La Niña
+? o que é el niño; o que é la niña; diferença entre el niño e la niña; como o el niño afeta o brasil
+El Niño é o aquecimento anormal das águas do Pacífico na região do equador; La Niña é o resfriamento. Os dois mudam o clima do mundo. No Brasil, o El Niño costuma trazer mais chuva ao Sul e seca ao Norte e parte do Nordeste; a La Niña tende ao contrário.
+## Cadeia alimentar
+? o que é cadeia alimentar; produtores consumidores e decompositores; o que é teia alimentar; o que é um ecossistema; o que é predador
+É o caminho da energia entre os seres vivos. As plantas são produtoras, os animais que as comem são consumidores primários, quem come esses animais vem em seguida, e fungos e bactérias decompõem os restos. Ecossistema é o conjunto dos seres vivos com o ambiente onde vivem. Tirar uma espécie pode desequilibrar todas as outras.
+## Desmatamento
+? o que é desmatamento; consequências do desmatamento; por que desmatar é ruim; causas do desmatamento da amazônia
+Desmatamento é a retirada da floresta, em geral para pasto, lavoura, madeira, garimpo ou cidade. Ele libera gás carbônico, reduz as chuvas, destrói espécies e deixa o solo sujeito à erosão. Parte da chuva do Centro-Sul vem da umidade da Amazônia, os chamados rios voadores. Denúncias podem ser feitas ao Ibama, na Linha Verde 0800 061 8080.
+## Chuva ácida
+? o que é chuva ácida; o que causa a chuva ácida; consequências da chuva ácida
+Chuva ácida é a chuva com ácidos formados por gases da queima de carvão e combustíveis, como óxidos de enxofre e de nitrogênio. Ela prejudica plantas, lagos e solo e corrói estátuas e prédios. Combustível com menos enxofre e filtros nas indústrias diminuem o problema.
+# biologia | Biologia
+## Que gás as plantas absorvem
+? qual gás as plantas absorvem do ar; que gás as plantas soltam; as plantas respiram; como as plantas fazem a própria comida; como as plantas fabricam o próprio alimento; planta no quarto faz mal
+As plantas absorvem gás carbônico, o CO₂, e com água e luz produzem açúcar e oxigênio: é a fotossíntese, que é como fabricam a própria comida. Elas também respiram dia e noite, gastando oxigênio, mas de dia produzem mais do que gastam. Uma planta no quarto não faz mal: ela usa muito menos oxigênio que uma pessoa.
+## Maior animal do mundo
+? qual o maior animal do mundo; maior animal que já existiu; tamanho da baleia azul; maior animal terrestre; quanto pesa um elefante
+A baleia-azul é o maior animal do mundo e, pelo que se conhece, um dos mais pesados que já existiram: pode chegar a cerca de 30 metros e passar de 150 toneladas. Em terra, o maior é o elefante-africano, com até umas 6 toneladas. O mais alto é a girafa, com até cerca de 5,5 metros.
+## Animal mais rápido do mundo
+? qual o animal mais rápido do mundo; animal terrestre mais rápido; velocidade do guepardo; velocidade do falcão-peregrino
+Em terra é o guepardo, que passa de 100 km/h, mas só por poucos segundos. No ar, o falcão-peregrino ultrapassa 300 km/h quando mergulha atrás da presa. Na água, o agulhão-vela e o marlim estão entre os mais rápidos.
+## Mamíferos
+? o que é um mamífero; baleia é peixe ou mamífero; o morcego é ave ou mamífero; golfinho é peixe; características dos mamíferos
+Mamíferos são vertebrados de sangue quente que têm pelos em alguma fase da vida e alimentam os filhotes com leite. Baleia e golfinho são mamíferos, não peixes: respiram por pulmões e amamentam. O morcego é o único mamífero que voa de verdade. O ornitorrinco é um caso raro de mamífero que bota ovos.
+## Classificação dos animais vertebrados
+? quais são os grupos de vertebrados; diferença entre vertebrado e invertebrado; diferença entre répteis e anfíbios; sapo é réptil; animais de sangue frio
+Vertebrados têm coluna vertebral e se dividem em peixes, anfíbios, répteis, aves e mamíferos. Anfíbios, como o sapo, têm pele úmida e começam a vida na água; répteis, como cobra e jacaré, têm escamas. Invertebrados não têm coluna e são a grande maioria: insetos, aranhas, moluscos, minhocas.
+## Diferença entre aranha e inseto
+? aranha é inseto; quantas patas tem uma aranha; quantas patas tem um inseto; escorpião é inseto; o que é aracnídeo; quantas pernas tem uma aranha; quantas pernas tem um inseto
+Inseto tem 6 patas, corpo em três partes e, em geral, antenas e asas. Aranha tem 8 patas, corpo em duas partes e nenhuma antena: é um aracnídeo, como o escorpião e o carrapato.
+## Metamorfose da borboleta
+? como nasce a borboleta; fases da borboleta; o que é metamorfose; lagarta vira borboleta; o que é casulo
+A borboleta passa por quatro fases: ovo, lagarta, crisálida e adulto. A lagarta come muito e cresce; dentro da crisálida o corpo se reorganiza até sair o adulto com asas. Essa mudança completa de forma se chama metamorfose. O casulo de seda é típico das mariposas.
+## Mitose e meiose
+? diferença entre mitose e meiose; o que é mitose; o que é meiose; divisão celular
+Na mitose, uma célula gera duas iguais a ela: serve para crescer e reparar o corpo. Na meiose, uma célula gera quatro com metade dos cromossomos, todas diferentes: são os óvulos e espermatozoides. Na fecundação, as duas metades se juntam e formam os 46 cromossomos humanos.
+## Cromossomos e sexo do bebê
+? quantos cromossomos tem o ser humano; o que define o sexo do bebê; quem define o sexo do bebê; cromossomo x e y; o que é síndrome de down
+O ser humano tem 46 cromossomos em 23 pares. Um dos pares define o sexo biológico: em geral XX para menina e XY para menino. A mãe sempre passa um X, e é o espermatozoide do pai que leva X ou Y. Na síndrome de Down há um cromossomo 21 a mais.
+## Gêmeos
+? diferença entre gêmeos idênticos e fraternos; como se formam gêmeos; gêmeos univitelinos; gêmeos têm a mesma digital
+Gêmeos idênticos vêm de um só óvulo fecundado que se dividiu, e por isso têm quase o mesmo DNA. Fraternos vêm de dois óvulos fecundados por espermatozoides diferentes e se parecem como irmãos comuns. Nem os idênticos têm a mesma impressão digital, porque ela também depende do que acontece na gestação.
+## Fungos
+? cogumelo é planta; o que são fungos; diferença entre fungo e planta; fermento é um fungo; o que é levedura
+Fungos não são plantas nem animais: não fazem fotossíntese e se alimentam absorvendo matéria orgânica. Fazem parte do grupo os cogumelos, os mofos e as leveduras, como o fermento de pão. Alguns causam micoses, outros dão remédios, como a penicilina. Não coma cogumelo colhido no mato, porque há espécies mortais parecidas com as comestíveis.
+## Idade do cachorro em anos humanos
+? quantos anos humanos tem um cachorro; um ano de cachorro equivale a quantos; quanto tempo vive um cachorro; quanto tempo vive um gato
+A conta de multiplicar por 7 é só aproximada. O cão amadurece rápido: com 1 ano equivale a um adolescente de uns 15 anos, com 2 a cerca de 24, e depois soma de 4 a 5 por ano, mais nos cães grandes. Cães costumam viver de 10 a 13 anos, e gatos de 12 a 18.
+## O que cachorro não pode comer
+? cachorro pode comer chocolate; alimentos proibidos para cachorro; cachorro pode comer uva; cachorro pode comer cebola; comida tóxica para gato; cachorro comeu chocolate o que fazer; cachorro comeu uva
+Chocolate, uva, passa, cebola, alho, álcool, café, abacate em excesso e adoçante xilitol fazem mal a cães, e vários deles também a gatos. Ossos cozidos podem lascar e furar o intestino. Se comeu algo tóxico, não provoque vômito por conta própria: ligue para um veterinário e diga o quê, quanto e quando.
+## Polvo e outros animais curiosos
+? quantos corações tem o polvo; polvo tem três corações; quantos estômagos tem a vaca; a vaca tem quatro estômagos; de que cor é o sangue do polvo
+O polvo tem três corações e sangue azulado, por usar cobre para levar o oxigênio. A vaca tem um estômago com quatro partes, e por isso rumina: engole o capim, traz de volta e mastiga de novo. O beija-flor consegue voar para trás, e o canguru é um marsupial, com bolsa para o filhote.
+## Charles Darwin
+? quem foi darwin; quem criou a teoria da evolução; quem pensou a seleção natural; quando darwin publicou a origem das espécies
+Charles Darwin (1809 a 1882) foi um naturalista inglês. Viajou cinco anos no navio Beagle, passando também pelo Brasil, e em 1859 publicou A Origem das Espécies, com a teoria da evolução por seleção natural: indivíduos com características favoráveis deixam mais descendentes. Alfred Russel Wallace chegou à mesma ideia na mesma época.
+# biologia | Biologia
+## Diferença entre jacaré e crocodilo
+? jacaré ou crocodilo; tem crocodilo no brasil; quem é maior jacaré ou crocodilo
+O jacaré tem o focinho largo e arredondado, e com a boca fechada quase só se veem os dentes de cima. O crocodilo tem focinho mais fino, em V, e o quarto dente de baixo fica à mostra. No Brasil vivem jacarés, como o do Pantanal e o jacaré-açu, mas não crocodilos.
+## Diferença entre sapo, rã e perereca
+? diferença entre sapo e rã; diferença entre rã e perereca; sapo é venenoso; xixi de sapo cega
+O sapo tem a pele seca e enrugada e anda em pulos curtos; a rã tem pele lisa e úmida e vive perto da água; a perereca tem ventosas nos dedos e sobe em paredes e plantas. O sapo tem veneno em glândulas atrás dos olhos, que só sai se for apertado: xixi de sapo não cega, mas cachorro que morde um pode se intoxicar.

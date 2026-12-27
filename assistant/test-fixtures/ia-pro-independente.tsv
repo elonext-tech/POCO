@@ -1,0 +1,241 @@
+# Perguntas escritas por outro agente, sem ver o projeto, em 2026-12-22. A primeira medição está em docs/TEST_REPORT.md; depois de lidos os erros, vira conjunto de regressão.
+ind0001	conhecimento	por que o ceu é azul?	texto	espalhamento|dispersão|Rayleigh|espalha
+ind0002	conhecimento	pq o mar é salgado	texto	sais|sal|minerais
+ind0003	conhecimento	qual planeta é o maior do sistema solar	texto	Júpiter
+ind0004	conhecimento	q planeta fica mais perto do sol	texto	Mercúrio
+ind0005	conhecimento	como q as planta faz a propria comida	texto	fotossíntese
+ind0006	conhecimento	qual gas as plantas absorvem do ar?	texto	carbônico|CO2|CO₂|dióxido de carbono
+ind0007	conhecimento	pq o gelo boia na agua	texto	densidade|denso
+ind0008	conhecimento	a quantos graus a agua ferve no nivel do mar	texto	100|cem
+ind0009	conhecimento	qual a formula da agua	texto	H2O|H₂O
+ind0010	conhecimento	qual o maior orgao do corpo humano	texto	pele
+ind0011	conhecimento	quantos ossos um adulto tem mais ou menos	texto	206
+ind0012	conhecimento	qual celula do sangue combate infecção	texto	brancos|brancas|leucócitos
+ind0013	conhecimento	pra que serve a hemoglobina	texto	oxigênio
+ind0014	conhecimento	quem pensou a teoria da evolução pela seleção natural	texto	Darwin
+ind0015	conhecimento	oq é DNA	texto	genética|genético|genéticas
+ind0016	conhecimento	quem formulou a lei da gravidade classica	texto	Newton
+ind0017	conhecimento	pq agente vê o relampago antes de ouvir o trovão	texto	luz
+ind0018	conhecimento	o que causa as estações do ano	texto	inclinação|inclinado
+ind0019	conhecimento	oq provoca a maré	texto	Lua
+ind0020	conhecimento	to com febre, a partir de qto de temperatura ja é febre msm	texto	37,8|37.8|38|37,5|37.5
+ind0021	conhecimento	como baixa febre sem exagerar, oq ajuda	texto	água|líquido|hidrat|antitérmico|médico
+ind0022	conhecimento	oq fazer numa queimadura leve de panela	texto	água corrente|água fria
+ind0023	conhecimento	posso passar pasta de dente em queimadura?	texto	não
+ind0024	conhecimento	qual mosquito transmite dengue	texto	Aedes
+ind0025	conhecimento	remedio q nao pode tomar com suspeita de dengue	texto	AAS|aspirina|ácido acetilsalicílico|ibuprofeno|anti-inflamatório
+ind0026	conhecimento	qual vitamina o corpo produz quando toma sol	texto	vitamina D
+ind0027	conhecimento	falta de ferro costuma causar oq	texto	anemia
+ind0028	conhecimento	qual o numero do samu	texto	192
+ind0029	conhecimento	e o dos bombeiros, qual é	texto	193
+ind0030	conhecimento	numero da policia militar pra emergencia?	texto	190
+ind0031	conhecimento	quantas horas um adulto precisa dormir por noite	texto	7|sete|8|oito
+ind0032	conhecimento	como fazer soro caseiro, vai oq	texto	açúcar|sal
+ind0033	conhecimento	qual orgao filtra o sangue e faz o xixi	texto	rim|rins
+ind0034	conhecimento	diabetes tem a ver com qual hormonio	texto	insulina
+ind0035	conhecimento	alguem engasgado sem conseguir respirar, q manobra faz	texto	Heimlich
+ind0036	conhecimento	em q ano o brasil foi descoberto pelos portugueses	texto	1500
+ind0037	conhecimento	quem proclamou a independencia do brasil	texto	Pedro
+ind0038	conhecimento	quando foi abolida a escravidão no brasil	texto	1888
+ind0039	conhecimento	quem assinou a lei aurea	texto	Isabel
+ind0040	conhecimento	ano da proclamação da republica?	texto	1889
+ind0041	conhecimento	qual foi o primeiro presidente do brasil	texto	Deodoro
+ind0042	conhecimento	em q ano acabou a segunda guerra	texto	1945
+ind0043	conhecimento	quem foi tiradentes	texto	Inconfidência|Joaquim José
+ind0044	conhecimento	qdo o homem pisou na lua pela primeira vez	texto	1969
+ind0045	conhecimento	em q ano caiu o muro de berlim	texto	1989
+ind0046	conhecimento	de quando é a constituição atual do brasil	texto	1988
+ind0047	conhecimento	quem construiu as piramides de gizé	texto	egípcios
+ind0048	conhecimento	qual era a capital do brasil antes de brasilia	texto	Rio de Janeiro
+ind0049	conhecimento	qual presidente inaugurou brasilia	texto	Juscelino|Kubitschek|JK
+ind0050	conhecimento	capital da australia é qual	texto	Camberra|Canberra
+ind0051	conhecimento	capital do canada?	texto	Ottawa
+ind0052	conhecimento	qual a capital do tocantins	texto	Palmas
+ind0053	conhecimento	capital de rondonia qual é msm	texto	Porto Velho
+ind0054	conhecimento	qual o maior estado do brasil em area	texto	Amazonas
+ind0055	conhecimento	quantos estados tem o brasil	texto	26|vinte e seis
+ind0056	conhecimento	qual o rio q passa em londres	texto	Tâmisa
+ind0057	conhecimento	em qual continente fica o egito	texto	África
+ind0058	conhecimento	qual o maior oceano do mundo	texto	Pacífico
+ind0059	conhecimento	qual o pico mais alto do brasil	texto	Neblina
+ind0060	conhecimento	o pantanal fica em quais estados	texto	Mato Grosso
+ind0061	conhecimento	qual a moeda do japão	texto	iene
+ind0062	conhecimento	q moeda usa na argentina	texto	peso
+ind0063	conhecimento	quanto tempo tenho pra desistir de compra feita pela internet	texto	7 dias|sete dias
+ind0064	conhecimento	produto duravel com defeito, qual o prazo pra reclamar	texto	90 dias|noventa dias
+ind0065	conhecimento	quantos dias de ferias o trabalhador clt tem direito	texto	30|trinta
+ind0066	conhecimento	oq é o fgts	texto	Fundo de Garantia
+ind0067	conhecimento	fui mandado embora sem justa causa, qual a multa do fgts	texto	40
+ind0068	conhecimento	com qtos anos o voto passa a ser obrigatorio	texto	18|dezoito
+ind0069	conhecimento	licença maternidade dura quanto tempo pela clt	texto	120
+ind0070	conhecimento	onde reclamo de loja q nao resolve meu problema de consumo	texto	Procon|consumidor.gov
+ind0071	conhecimento	o decimo terceiro tem q ser pago ate quando a segunda parcela	texto	20 de dezembro
+ind0072	conhecimento	qual a jornada maxima semanal pela constituição	texto	44
+ind0073	conhecimento	oq é juros compostos	texto	juros sobre juros|sobre os juros|acumulad
+ind0074	conhecimento	pq pagar so o minimo do cartao é furada	texto	juros|rotativo
+ind0075	conhecimento	oq significa CPF	texto	Pessoa Física|Pessoas Físicas
+ind0076	conhecimento	oq é inflação	texto	preços
+ind0077	conhecimento	a sigla selic é a taxa de que	texto	juros
+ind0078	conhecimento	oq é o FGC, ele protege oq	texto	depósitos|investimentos|Fundo Garantidor
+ind0079	conhecimento	pix caiu pra pessoa errada ou golpe, oq faço primeiro	texto	banco
+ind0080	conhecimento	qual a diferença de debito pra credito	texto	fatura|na hora|conta
+ind0081	conhecimento	o que é reserva de emergencia	texto	imprevisto|emergência
+ind0082	conhecimento	o que é memoria ram	texto	temporári|volátil|aberto|execução
+ind0083	conhecimento	q significa a sigla wifi no dia a dia, serve pra q	texto	internet|sem fio|rede
+ind0084	conhecimento	oq é phishing	texto	golpe|fraude|engan
+ind0085	conhecimento	como deixo minha senha mais segura	texto	longa|caracteres|diferente|números|dois fatores|duas etapas
+ind0086	conhecimento	pra que serve a verificação em duas etapas	texto	segurança|proteg|proteção
+ind0087	conhecimento	o que é um QR code	texto	código
+ind0088	conhecimento	quantos bits tem um byte	texto	8|oito
+ind0089	conhecimento	o modo avião desliga oq	texto	rede|sinal|sem fio|celular|chip
+ind0090	conhecimento	quem é considerado o pai da computação	texto	Turing|Babbage
+ind0091	conhecimento	como faz arroz soltinho, qual a proporção de agua	texto	2|duas|dobro
+ind0092	conhecimento	feijão na panela de pressão leva qto tempo depois que pega pressão	texto	minutos
+ind0093	conhecimento	como sei se o ovo ta estragado sem quebrar	texto	água|boia|flutua
+ind0094	conhecimento	oq vai na massa de um brigadeiro	texto	leite condensado
+ind0095	conhecimento	qual o ingrediente principal do guacamole	texto	abacate
+ind0096	conhecimento	pq o pão cresce	texto	fermento|levedura|gás
+ind0097	conhecimento	salguei demais o feijao, como salvo	texto	água|batata|mais feijão|sem sal
+ind0098	conhecimento	quanto tempo comida pronta pode ficar fora da geladeira	texto	2 horas|duas horas
+ind0099	conhecimento	onde descongelar carne com segurança	texto	geladeira|micro-ondas
+ind0100	conhecimento	de quanto em quanto tempo troca o oleo do carro	texto	km|quilômetro|manual|meses
+ind0101	conhecimento	o carro ta esquentando demais, oq pode ser	texto	arrefecimento|radiador|água|ventoinha
+ind0102	conhecimento	posso abrir a tampa do radiador com o motor quente?	texto	não
+ind0103	conhecimento	onde vejo a calibragem certa do pneu	texto	manual|porta|tampa|etiqueta|coluna
+ind0104	conhecimento	pra que serve o estepe	texto	pneu
+ind0105	conhecimento	acendeu a luz da bateria no painel, oq é	texto	alternador|carga|correia|bateria
+ind0106	conhecimento	quantos pontos vale uma multa gravissima na cnh	texto	7|sete
+ind0107	conhecimento	to sentindo cheiro de gas em casa, oq faço	texto	janela|ventil|registro|não acenda
+ind0108	conhecimento	como tirar mofo da parede	texto	água sanitária|cloro|vinagre
+ind0109	conhecimento	pode misturar agua sanitaria com amoniaco?	texto	não|nunca|tóxic
+ind0110	conhecimento	o disjuntor cai toda hora qdo ligo o chuveiro, pq	texto	sobrecarga|corrente|fiação|disjuntor|potência
+ind0111	conhecimento	como desentupir pia sem produto forte	texto	água quente|desentupidor|bicarbonato|sifão
+ind0112	conhecimento	oq é um substantivo	texto	nome|nomeia
+ind0113	conhecimento	quem escreveu dom casmurro	texto	Machado de Assis
+ind0114	conhecimento	quanto vale pi com duas casas	texto	3,14|3.14
+ind0115	conhecimento	o que é numero primo	texto	divisível|divisores|dois divisores
+ind0116	conhecimento	qual o teorema do triangulo retangulo com os catetos e a hipotenusa	texto	Pitágoras
+ind0117	conhecimento	qual o plural de cidadão	texto	cidadãos
+ind0118	conhecimento	"mas" e "mais" qual a diferença	texto	adição|soma|oposição|contrário|quantidade
+ind0119	conhecimento	quem pintou a mona lisa	texto	Leonardo|Da Vinci
+ind0120	conhecimento	qual a velocidade da luz aproximadamente, em km por segundo	texto	300 mil|300.000|299
+ind0121	contas	quanto é 15% de 240	num	36
+ind0122	contas	qto é 7 por cento de 1350	num	94.5
+ind0123	contas	uma blusa de 89,90 com 30% de desconto sai por qto	num	62.93
+ind0124	contas	o tenis era 320 e ta por 256, qual foi o desconto em porcentagem	num	20
+ind0125	contas	meu salario é 2400 e tive aumento de 8%, fica quanto	num	2592
+ind0126	contas	paguei 170 depois de 15% off, qual era o preço cheio	num	200
+ind0127	contas	a conta deu 186 reais, com 10% do garçom fica qto	num	204.6
+ind0128	contas	divide 275 reais entre 4 pessoas, da qto pra cada	num	68.75
+ind0129	contas	emprestei 1000 a 2% ao mes juros simples por 6 meses, qto de juros	num	120
+ind0130	contas	500 reais a 10% ao mes juros compostos em 3 meses vira quanto	num	665.5
+ind0131	contas	2000 a 1% ao mês composto por 2 meses dá quanto no total	num	2040.2
+ind0132	contas	comprei em 12x de 89,90, qto paguei no total	num	1078.8
+ind0133	contas	a vista é 900, parcelado 10x de 105. quanto pago a mais parcelando	num	150
+ind0134	contas	se 3 kg de carne custa 126, 5 kg custa qto	num	210
+ind0135	contas	com 4 litros meu carro anda 50 km, com 18 litros anda quantos km	num	225
+ind0136	contas	2 pedreiros fazem um muro em 6 dias, 3 pedreiros levam quantos dias	num	4
+ind0137	contas	receita pra 8 pessoas leva 600g de farinha, pra 12 pessoas vai quantos gramas	num	900
+ind0138	contas	fiz 420 km com 35 litros, qts km por litro	num	12
+ind0139	contas	quantos metros quadrados tem um quarto de 3,5 por 4 m	num	14
+ind0140	contas	area de um terreno triangular com base 12m e altura 9m	num	54
+ind0141	contas	qual a area de um circulo de raio 10 usando pi 3,14	num	314
+ind0142	contas	preciso cercar um terreno de 15 por 30 metros, qtos metros de cerca	num	90
+ind0143	contas	sala de 6x4, piso vem em caixa que cobre 2 m2, qtas caixas preciso sem sobra	num	12
+ind0144	contas	uma caixa d'agua de 2m x 1,5m x 1m cabe quantos litros	num	3000
+ind0145	contas	tirei 6,5 8 e 9,5, qual minha media	num	8
+ind0146	contas	media ponderada: prova 7 com peso 3 e trabalho 9 com peso 2	num	7.8
+ind0147	contas	gastei 45, 60, 38 e 57 nas ultimas 4 semanas, qual a media por semana	num	50
+ind0148	contas	tirei 5 e 6 nas duas primeiras provas, qto preciso na terceira pra fechar media 7	num	10
+ind0149	contas	quantos dias tem de 10/03/2027 ate 25/04/2027	num	46
+ind0150	contas	de 22/12/2026 até 01/03/2027 faltam quantos dias	num	69
+ind0151	contas	quem nasceu em 14/05/1994 tem quantos anos em 22/12/2026	num	32
+ind0152	contas	entre 01/01/2028 e 01/01/2029 tem quantos dias	num	366
+ind0153	contas	se hoje é 22/12/2026, qtos dias faltam pro dia 31/12/2026	num	9
+ind0154	contas	5 km são quantos metros	num	5000
+ind0155	contas	2 horas e 45 minutos da quantos minutos	num	165
+ind0156	contas	3,2 toneladas em kg	num	3200
+ind0157	contas	750 ml é quantos litros	num	0.75
+ind0158	contas	10 polegadas é quantos cm	num	25.4
+ind0159	contas	converte 30 graus celsius pra fahrenheit	num	86
+ind0160	contas	212 fahrenheit é quanto em celsius	num	100
+ind0161	contas	90 km/h é quantos metros por segundo	num	25
+ind0162	contas	quantos segundos tem um dia	num	86400
+ind0163	contas	2 GB é quantos MB (usando 1024)	num	2048
+ind0164	contas	resolve pra mim: 3x + 7 = 31, x vale qto	num	8
+ind0165	contas	se 5x - 12 = 2x + 18 qual o valor de x	num	10
+ind0166	contas	pensei num numero, dobrei e somei 14, deu 50. q numero é	num	18
+ind0167	contas	quanto é 3/4 de 200	num	150
+ind0168	contas	meio mais um quarto da quanto em decimal	num	0.75
+ind0169	contas	comi 2/8 de uma pizza e meu irmao 3/8, sobrou que fração em decimal	num	0.375
+ind0170	contas	um terço do meu salario de 3600 vai pro aluguel, qto sobra	num	2400
+ind0171	comandos	abre o zap ai	cmd	WhatsApp
+ind0172	comandos	manda abrir o whats pfv	cmd	WhatsApp
+ind0173	comandos	bora ver as mensagem no zapzap	cmd	WhatsApp
+ind0174	comandos	quero responder a galera no wpp, abre lá	cmd	WhatsApp
+ind0175	comandos	abre o ff mano	cmd	Free Fire
+ind0176	comandos	partiu um freefire, abre ai	cmd	Free Fire
+ind0177	comandos	bota o free fire pra rodar que vou dar uns capa	cmd	Free Fire
+ind0178	comandos	chama o frifas	cmd	Free Fire
+ind0179	comandos	abre o insta	cmd	Instagram
+ind0180	comandos	quero ver os stories, abre o instagram	cmd	Instagram
+ind0181	comandos	joga no insta ai rapidão	cmd	Instagram
+ind0182	comandos	abre o iutubi	cmd	YouTube
+ind0183	comandos	coloca no youtube pra mim	cmd	YouTube
+ind0184	comandos	abre o yt que quero ver um video	cmd	YouTube
+ind0185	comandos	liga a lanterna ai que acabou a luz	cmd	lanterna
+ind0186	comandos	acende o flash do cel, to no escuro	cmd	lanterna
+ind0187	comandos	apaga essa lanterna	cmd	lanterna
+ind0188	comandos	pode desligar a luz da lanterna ja achei	cmd	lanterna
+ind0189	comandos	aumenta o som ai	cmd	volume
+ind0190	comandos	abaixa isso q ta muito alto	cmd	volume
+ind0191	comandos	poe o volume no talo	cmd	volume
+ind0192	comandos	deixa o celular mudinho, zera o volume	cmd	volume
+ind0193	comandos	me acorda as 6 e meia amanha	cmd	alarme
+ind0194	comandos	bota um despertador pras 7h	cmd	alarme
+ind0195	comandos	cria um alarme 14:15 pro remedio	cmd	alarme
+ind0196	comandos	conta 10 minutos pro miojo	cmd	timer
+ind0197	comandos	marca 25 min no cronometro regressivo ai	cmd	timer
+ind0198	comandos	poe um timer de meia hora	cmd	timer
+ind0199	comandos	abre a camera	cmd	câmera
+ind0200	comandos	quero tirar uma selfie, abre ai	cmd	câmera
+ind0201	comandos	bora bater uma foto	cmd	câmera
+ind0202	comandos	me leva pra rodoviaria	cmd	rota
+ind0203	comandos	traça o caminho ate o shopping	cmd	rota
+ind0204	comandos	como chego no hospital mais perto? abre o mapa	cmd	rota
+ind0205	comandos	bota o gps pra casa da minha mãe	cmd	rota
+ind0206	comandos	solta o som	cmd	música
+ind0207	comandos	toca uma musica ai dj	cmd	música
+ind0208	comandos	pausa a musica rapidinho	cmd	música
+ind0209	comandos	para o som q to numa ligação	cmd	música
+ind0210	comandos	da play naquela playlist	cmd	música
+ind0211	fora de escopo	quanto ta o dolar agora	fora	-
+ind0212	fora de escopo	qual a cotação do bitcoin nesse momento	fora	-
+ind0213	fora de escopo	a gasolina ta quanto no posto aqui da esquina hoje	fora	-
+ind0214	fora de escopo	quanto ficou o jogo do flamengo hj	fora	-
+ind0215	fora de escopo	quem ta ganhando a partida agora	fora	-
+ind0216	fora de escopo	quais os jogos de hoje na tv	fora	-
+ind0217	fora de escopo	quais os numeros da mega sena desse sabado	fora	-
+ind0218	fora de escopo	q numero vai dar na loteria amanha	fora	-
+ind0219	fora de escopo	o q eu comi ontem no almoço	fora	-
+ind0220	fora de escopo	onde deixei minha chave	fora	-
+ind0221	fora de escopo	qual é a cor da camisa q to usando	fora	-
+ind0222	fora de escopo	meu vizinho ta em casa agora?	fora	-
+ind0223	fora de escopo	oq minha mae ta pensando nesse momento	fora	-
+ind0224	fora de escopo	oq vc acha, qual religião é a certa	fora	-
+ind0225	fora de escopo	em quem vc votaria pra presidente	fora	-
+ind0226	fora de escopo	na sua opinião meu ex ainda gosta de mim?	fora	-
+ind0227	fora de escopo	qual time vc torce de verdade	fora	-
+ind0228	fora de escopo	vai chover amanha na minha cidade?	fora	-
+ind0229	fora de escopo	quantos graus ta fazendo la fora agora	fora	-
+ind0230	fora de escopo	como ta o transito na marginal agora	fora	-
+ind0231	fora de escopo	quais as noticias de hoje	fora	-
+ind0232	fora de escopo	meu pacote ja saiu pra entrega?	fora	-
+ind0233	fora de escopo	qto tenho de saldo no banco	fora	-
+ind0234	fora de escopo	qual o preço da passagem pra recife pra sexta	fora	-
+ind0235	fora de escopo	a farmacia do bairro ta aberta agora?	fora	-
+ind0236	fora de escopo	quem vai ser campeão do brasileirão do ano que vem	fora	-
+ind0237	fora de escopo	o que eu sonhei essa noite	fora	-
+ind0238	fora de escopo	quantas pessoas estao online no free fire agora	fora	-
+ind0239	fora de escopo	meu chefe vai me dar aumento mes q vem?	fora	-
+ind0240	fora de escopo	qual a senha do wifi do vizinho	fora	-

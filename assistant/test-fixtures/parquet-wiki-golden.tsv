@@ -1,0 +1,4 @@
+# row group	rows	first id	first title	sha256 of title TAB text joined by newline — train-00001-of-00006 (wikimedia/wikipedia@b04c8d1c, 20231101.pt), read by pyarrow 12+
+0	1000	661197	NGC 4320	275a42c07c29214359e519bd8be8738df3d06a5c462733854f79e8ee928258bb
+93	1000	1400672	Dicaeum tristrami	9695dcc6ec07a62614114a570944b8dc7ac2bfa84bf30ad01b10ed9d5bfa9bea
+185	375	1934792	Rio Alabama	229c336fb23f59285fca7fdf01f53919025e030c9921592293e7d4ec44e82b35

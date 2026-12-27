@@ -1,0 +1,16 @@
+{
+  "format": "elonext-plugin",
+  "id": "tech.elonext.cozinha",
+  "name": "Cozinha",
+  "version": "1.0.0",
+  "description": "Medidas de cozinha aproximadas: xícara de farinha (120 g), xícara de açúcar (180 g), xícara de líquido (240 ml) e colher de sopa (15 ml); temperatura do forno de Fahrenheit para Celsius",
+  "permissions": ["math.evaluate", "units.convert"],
+  "minApp": "0.2.0",
+  "commands": [
+    {"phrase": "Quantos gramas tem {n} xícaras de farinha?", "steps": [{"tool": "math.evaluate", "args": {"expression": "{n} * 120"}}]},
+    {"phrase": "Quantos gramas tem {n} xícaras de açúcar?", "steps": [{"tool": "math.evaluate", "args": {"expression": "{n} * 180"}}]},
+    {"phrase": "Quantos ml tem {n} xícaras?", "steps": [{"tool": "math.evaluate", "args": {"expression": "{n} * 240"}}]},
+    {"phrase": "Quantos ml tem {n} colheres de sopa?", "steps": [{"tool": "math.evaluate", "args": {"expression": "{n} * 15"}}]},
+    {"phrase": "Forno a {t} graus Fahrenheit", "steps": [{"tool": "units.convert", "args": {"query": "{t} fahrenheit em celsius"}}]}
+  ]
+}

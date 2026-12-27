@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_voice_short">Voz</string>
+    <string name="shortcut_voice_long">Abrir a tela de voz</string>
+    <string name="shortcut_chat_short">Conversa</string>
+    <string name="shortcut_chat_long">Abrir a conversa</string>
+    <string name="shortcut_reminders_short">Lembretes</string>
+    <string name="shortcut_reminders_long">Abrir os lembretes</string>
+    <string name="widget_label">ELONEXT AI</string>
+    <string name="widget_description">Atalhos para Voz e Conversa</string>
+    <string name="tile_listen">Ouvir</string>
+    <string name="assistant_label">ELONEXT</string>
+    <string name="process_text_label">Perguntar ao ELONEXT</string>
+</resources>

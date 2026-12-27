@@ -1,0 +1,41 @@
+package tech.elonext.ai.agent;
+
+import tech.elonext.ai.storage.Db;
+import java.util.*;
+import java.util.function.LongSupplier;
+
+/** Prospective memory (L6): commitments and reminders with due time. The Android layer schedules the notification. */
+public final class Reminders {
+    private final Db db;
+    private final LongSupplier clock;
+
+    public Reminders(Db db, LongSupplier clock) { this.db = db; this.clock = clock; }
+
+    public static final class Item {
+        public final long id; public final String title; public final Long due; public final String status; public final long created;
+        Item(long id, String t, Long d, String s, long created) { this.id = id; title = t; due = d; status = s; this.created = created; }
+    }
+
+    public long create(String title, Long due, String source) {
+        return db.insert("INSERT INTO tasks(title, due, status, created, source) VALUES (?,?,?,?,?)", title, due, "pending", clock.getAsLong(), source);
+    }
+
+    public boolean complete(long id) { return db.update("UPDATE tasks SET status = 'done' WHERE id = ? AND status = 'pending'", id) > 0; }
+    public boolean cancel(long id) { return db.update("UPDATE tasks SET status = 'cancelled' WHERE id = ? AND status = 'pending'", id) > 0; }
+
+    public List<Item> pending() { return query("SELECT * FROM tasks WHERE status = 'pending' ORDER BY due IS NULL, due, id"); }
+
+    /** Pending items due up to now (to notify). */
+    public List<Item> due() { return query("SELECT * FROM tasks WHERE status = 'pending' AND due IS NOT NULL AND due <= ? ORDER BY due", clock.getAsLong()); }
+
+    public Item get(long id) { List<Item> l = query("SELECT * FROM tasks WHERE id = ?", id); return l.isEmpty() ? null : l.get(0); }
+
+    private List<Item> query(String sql, Object... args) {
+        List<Item> out = new ArrayList<>();
+        for (Db.Row r : db.query(sql, args)) {
+            Object d = r.get("due");
+            out.add(new Item(r.num("id"), r.str("title"), d == null ? null : ((Number) d).longValue(), r.str("status"), r.num("created")));
+        }
+        return out;
+    }
+}

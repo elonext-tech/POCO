@@ -1,0 +1,89 @@
+(µ/ıd¥;V<"# Conjunto de recuperaÃ§Ã£o de documentos (RAG) â€” escrito antes de qualquer ajuste do reranker; nÃ£o Ã© cego (mesmo autor do cÃ³digo).
+# P <id> <tÃ­tulo> <texto>   trecho da biblioteca (vÃ¡rios trechos parecidos de propÃ³sito, para medir precisÃ£o)
+# Q <id do trecho> <pergunta>   pergunta parafraseada cuja resposta estÃ¡ no trecho
+# N -sem resposta na biblioteca (o sistema deve se abster)
+P	p01	Manual da lavadora	Para limpar o filtro da lavadora, desligue o aparelho da tomada, abra a tampa inferior frontal e gireno sentido anti-hor. Lave em Ã¡gua corrente e recoloque antes de usar. Recomenda-se a limpeza a cada dois meses.
+P	p02	Manual	Se  exibir o cÃ³digo E21, a Ã¡guaestÃ¡ sendo drenada. Verifiqu mangueira de saÃ­da estÃ¡ dobrada ou entupida e sde drenagemlimpo.
+P	p03O programa RÃ¡pido 30 lava atÃ© 3 kg de roupas pouco sujas em 30 minutos, comfria e centrifugaÃ§Ã£o de 800 rotaÃ§Ãµes por minuto.
+P	p04o ar-condicionado	Ode ar do condicionador deve ser a cada quinze diasmorna e sabÃ£o neutro. Deixe secar Ã  sombra antes de recolocar; nunca use sec cabelo.
+P	p05modo Sleep eleva a temperaturada em 1 Â°C apÃ³s uma hora e em maisduas horas, reduzindo o consumo durante a noite6	Man de erro E1 no vis indica falha no sensor de temperatura ambiente; desligue o aparelho e chame a assistÃªncia tÃ©cnica.
+P	p07	CartÃ£vacinaÃ§Ã£o	A vacina contfebre amarela Ã© aplicdose Ãºnica a partir dos 9 mesidade er tomada pelo menos dez diasviajar Ã¡rearisco8	Cartgripe (influenza)repetidos os anos, de preferÃªnciao inverno, porque as cepas do vÃ­rus mudam9O reforÃ§o dao tÃ©tano (dupla adulto) Ã© rdez anos; em caso de ferimento grave, pode ser antecipado apÃ³s cinco ano10	Receitas da famÃ­lia	Pqueijo da vÃ³ LÃºcia: 500 g de polvilho azedo, 250 ml de leite, 12Ã³leo, 2 ovos, 2meia cura ralado e sal. Asse a 180 Â°C por cerca de 25 minut1	RecBolo de cenoura: bata no liquidificador 3 cenouras mÃ©dias, 3 ovos e 1 xÃ­cara; misture 2aÃ§Ãºcar e 2 de farinha de trigo e 1 colher de sopa de fermento. Forno40 minutos.
+P	p12Calda de chocolateo bolo: 4 colhereschocolate em pÃ³,manteiga, 3mexendo em fogo baixo atÃ© engrossar3	Contrato de aluguel	O valor mensalluguel Ã© de R$ 2.300,00vencimento todo dia 5. Eatraso, incide multa de 10% e juros de 1% ao mÃª4reajuste serÃ¡ feito pelo IPCA acumuladoze meses, na daaniverstrato, em marÃ§o.
+P	p15	C	A rescisÃ£ocipadalocatÃ¡rioeeses im multa proporcional equivalente a trÃªs aluguÃ©is, reduzida conforme o tempo jÃ¡ cumpridoaviso prÃ©vi30 dia6	ConAnimaisstimaÃ§pequeno porte sÃ£o permitidos no imÃ³vel, desde que respeitaregulainterndomÃ­ni17	PlansaÃºde	A carltas e exames simples Ã©;aÃ§Ãµes e cirurgias, de 18parto,8O reembolso defora da rede credenciadaatÃ© R$ 180,00 por, mediante envio do recib6ativo.
+P	p19urgÃªncia ou emerg, o atendimento Ã© gara24 horas da caÃ§Ã£lusiveo perÃ­e car.
+P	p20	Garantia do notebook	Aa do notebook12 meses a partir da nota fiscal e cobre desbricaÃ§Ã£o. Danos por queda ou lÃ­quÃ£o sÃ£o cobertos1	Garar a garantia, leve  a umautorizada com a nota fiscal e o nÃºmero de sÃ©rie, que fica na etiqueta sob2	Garbatertemd6, por ser considerada item de desgaste natural.
+P	p23	Viagem a Lisboa	O voo par sai de Guarulhos no dia 14 de abril Ã s 22h10, no terminal 3; o check-in fechhoraida.
+P	p24A bagagspachada inclui uma malatÃ© 23 kg; a mÃ£o pode ter atÃ© 10 kg e deve caber no compartsuperior.
+P	p25O hotel em Lisboa fica no bairro da AlfamaÃ©s 15h e o cafÃ© da manhÃ£ Ã© servido das 7h10h306entrar em Portugal como turista brasileiroÃ© preciso visto pstadia9, mas Ã© necessÃ¡rio seguro-vcom cobertura mÃ­nimail eur27	Imposto de renda	EstÃ£o obrigados a declarar o i os contribuiceberams tributÃ¡veis acR$ 33.888,00 no anrior.
+P	p28	I	Despesas mÃ©dicas e odontolÃ³gicas podem ser ds integralmen declacompleta, sem limite de, des comprovadasrecibo9	ImpA dedu educatem limite .561,5pessoa e nÃ£oi cursoidiomas nem material escolar.
+P	p30	Cuidadmchorro	O Thor a vacina V10 anualmente e antirrÃ¡bica tambÃ©m uma vez por ano, sempre em marÃ§31A raÃ§Ã£o do Thor250 gramas por dia divididas em duas refei; petiscos nevem passar de 10%calorias diÃ¡rias2	CuiO vermÃ­fugo do ThtrÃªs meses; ipulgas, mensalmente, emimido mastigÃ¡vel33	Mo roteador	Para redefinir o roteador Ã s configuµfÃ¡brica, mantenha pressionado o botÃ£o Reset ne traspor 10 segundos, atÃ© as luzes piscarem.
+P	p3roteador	A senha padrÃ£o da rede Wi-Fi estÃ¡ impressembaix;-se trocÃ¡-lprimeiro acesso pela pÃ¡gina 192.168.0.1.
+P	p35d5 GHz Ã© mais rÃ¡pida, mas tem alcance menor e atravessa pior paredes; a2,4 GHzÃ§a mais longe com velocmenor6	Hortcasa	O manjericÃ£omenos quatro horasol diretorega quando a teriver seca ao toque; retire as floresprolongar aita.
+P	p37tomate-cerejvaso exige recipienno mÃ­nimo 20 litros, tutor para sustentar os gae adub8A cebolrtada rente ao solobrota em cercsemanas; prefere solo Ãº-sombrverÃ£o9	Primeiros socorrosqueimadura leve, resfrie o local comcorrenambiente por 2;aplique gelo, pastdnem manteiga40	Prgasgo em adulto consciente, aplique a manobHeimlich: abrace apor trÃ¡s e faÃ§aessÃµedentro e para cima, acimumbigo1	PriEm sangramento nasal, incline aÃ§a levementa frente e aperte as narinasinclinetrÃ¡s2	Carro	A troÃ³leo do motfeita1quilÃ´metros ouoer primeiro,5W30 sintÃ©tico.
+P	p43	Carro	AÃ£oa dos pneus32 libr diantlibras na traseirao carro vazio; com carga mÃ¡xima, 35em tod44	Carro	O rodÃ­zio, junt o alinhamento e o balanceamento.
+Q	p01	como euda mÃ¡quina de lavar roupa
+Q	p01	de quanto em quadevo higienizarr2	mostrou E21significmÃ¡quirescoanverifico
+Q	p03	qual ciclo roupaeia hquilosm no4	com que frequÃªncia lavoposso secaro ar com secador
+Q	p05	faz onoturn6	ando E17teced tomobre amarelaa viagem
+Q	p07	dareforÃ§8	preciso tomartodo an9	de Ã© o do tÃ©tme cortei feio,iparantitetÃ¢nic10	quanto polvilho vai no pÃ£osso o p1nouras uso n deo for12	como faÃ§l o dise eu pagar ago depor mÃªs
+Q	p14	qual Ã­ndice corrige4	em que mÃªsajust5	quase saipartao fimque vou sairmÃ³vel6	posso ter nlugado7fazer umaplanlr do plano par8 devolvcular
+Q	p18prazopedir reembolso
+Q	p19	o cobre pronto-socorro mesmo n
+Q	p20	por vale asomputador caihÃ£o
+Qonde eno ebooko levaa us2	a bateria do laptop tem a mesma3	a quesai oPortugal
+Q	p23	de terminal parte o voeso posso levar nl od5bairroo5	atÃ©tn6	67	quem Ã©i8	gastdentista podem ser abat9o tetoduÃ§Ã£curso de inglÃªs entra nade educ
+Q	p30do o Thor tomaa raiv3lcachortomar
+Q	p31de raÃ§Ã£o comeosdar a2dou vermÃ­fugo ao Thore frequaplicmÃ©di 3	como reseto 4	ondea senhwifio endereÃ§ol a diferenÃ§e a rewifinto sol o manjericÃ£tirar as floramanho do vas8	a cebolinha voltrescer depois de9o a mÃ£fogÃ£opastaadura
+Qajudar alguÃ©m engasgado
+Q	p41o nariz sangr41	devrÃ¡s no do nariz
+Q	p42	detroco o Ã³lecarro
+Qmotor
+Q	p43a calibragemas libras coloco no pneu4ndo faÃ§o o rodÃ­zss
+N	-Ã© ado meu bancoistchuveiro
+N	-hepatite BfaÃ§francÃªnto custa Ã³culolelularvolta o voo eml o prazo ptregarcomer uvatrocarativo do bancplantar morango em vasopicadabelhnocar a iada dpodura N	-	posso fumar neirl a velocidadetda
+# Problemalinguagem natural (pt-BR)o raciocÃ­ni (Â§11). Rexata ou "?"lta dado.
+desenvolvimescrito pela equipe;ompt foi ajustado olhandes casos: redo otimista.
+Mariarou 3 caderno12 reais e uma cane4 reais. Quala gastou?	40
+Um Ã´nibus 45 passageiros. Qs Ã´nibus s180 pessoas?	4
+Pedro tinha 50 reais, gastou 18 no almoÃ§o e 7 no lanche. Quanto sobrou?	25
+Uma caixa tem 24 ovosshÃ¡ em 7 caixas?	168
+Um anda a 80 kmhoraele per em 3,5?	280misa custa 120com 25%scontofinal?	90
+Ana lÃª 15 pÃ¡ginas por dia. Em ela termina um livr300?	20
+Uma pizza foi em 8 fatias e JoÃ£eu 3as fatias sobraram?	5
+Um salÃ¡rio de 250 teve aument8%. Qnovo salÃ¡rio?	2700
+Comprei 4 pacotearroz kg. Qei?	20torneispeja 12 litrsencherde 36?	30
+Lucas tem o triplo da idade do filho,tem 9 anos?	27
+Esala hÃ¡ 32 alunos e 25%ram hojevieram?	24
+Uduto custava 8passou a custar 10foi oecentag5
+Um trem sai1iura 5. Aele chega?	19
+Paguei uma73 reais conota de 100 recebi de troco?	27
+Umaita usa 3 ov2 xÃ­caras de farinha8?	12
+Umeno retangular medepor 35a Ã¡re quadrados?	700
+Um de 18 foi pa12 parcelas iguaioparcela?	150
+Joana economiza 15Ãªs terÃ¡d2?	3600
+O tan5 faz 12 km com 1 litro. km ele rodatanque cheio?	600
+Tamigosram igu186ada umu?	62
+Uma loja vendeu 125 camisetas na segunda e o dobro disso na terÃ§amisetas vendeu nos dois dias?	375
+Se 5 cancustam 15 reais, q8 canet4corrida tem 42 km jÃ¡ corri 17 km. QperÃ­metro de 36 cmo medelado?	9
+Um livro custa 45 e, comprando 3, ganho 1 no total pelos 3?	125z 240 peÃ§adia, 6por semanaas peÃ§as produz em 4 semanas?	5760
+Carla t3 dÃºzlaranjas e vendeu 20sobraram?	16
+Ae 12 graus e caiu 15 graugora?	-3
+JoÃ£mas maÃ§Ã£s emaÃ§Ã£?
+Umviajounte 4u?	?5 blus?sala tcalgunsentadstÃ£o vazias?	?
+Paguei ebi deo?	?
+O¡metadesenchÃª-lo?	?
+ƒw¨âR„@#„ ¥1L‘¸928H,Fš¢~ˆÄIC##£ IR(4˜D¼nuúĞ@áVOåjÏŒ‰{Ô„
+7m-­Q vĞ9'ÕE¡ ÕíT‡
+R:¨/°v½¥Ñ©Ë¢#eT5	¢B:¼Æ
+Ş¥òn{Ú®·¸e<;Hq˜½®;s‚ÜkzgˆnØhÎ%ÉÙ~ŒîAIW‘Øºsa'.I.Zg¤½Û‚=Š“0Já2‡öEÃY·¸XøX6À«eB_-×–
+X/Gˆv@Àı>uäùû›)ñ EŒu‰ µˆ]:,¤$®¸re€ï:`ÃA.0XŒ“ÉŒ–òŸ¨ë`²E«aoãï_æĞ\™¬›ÍÊ°¬yªT8³»ÿ¼–ŞúáÄ0!¶¸åávÇ&@·4ª0­e€¡cáq³;µ–™)l†yšXŒ­°k¤PqbŒ¶éEë”ä›ÌÃÅG2Ô·”SÄö¢"­«Kb
+?²åE‡ÎÇ<å–‚ğo}l°ĞB¢OÀ¤²ĞşuØ•Ñ$öªÒ¢5
+Ö‰ÑÜƒÛÒhí8xŒ€K!Á¯#ë_¤İˆXıŞÃø*øpQÍ=lF®ğ.XLøiÖTÇ¿{DbÃÌ+4ï¶­¦ıZHÛë cÔb¸üÃ€ƒ/ üæ¯g 2Ec„şÒ;Ör=‚á¤†ééÎ‹‚–¢ şz&Ğo!//_ÜI²@Â¿ñE®Lî÷m„…°€4Š[WtµNïÈç»öíoÇ‚aù~äµßÛ™jdêòU3ºÛœ($y¬‰N=ÔbNZiXSd%ÂØŠÚYöNÔ„CÿÃRÁ{„DÖ—yç¯¼šÅELöÕò‘Ôİ a$AO\®AkÒBÙ-oÄ%ò>¹Õ£8GŒ
+E(&vg‡ORğ©Éñ©g¤a…Õ¸•	¦RSæÏ3óNğWQp†J_ô1áO¼É«ÇqsB_±¹Š¨İÿ&ñ[äˆ¹œ)±Wc$ÈÕ•SëÔ‚R‘+Òb-&Î	P¼^à®œ•ê¢G.D™rÔ˜ë¢„1!d+-[ÕØ$ØQƒ:L!Åf±f
+3VÏXë†ÌÑ¢á©=m,õ²¸-æ£ñìR¢Ú™2™¥WTÒÛpªóbJù ü„²Ñ@úÀCŸ&@|‡Ü»ìò—ÜÌî›“0Mt%ßAùœgn¹¹zïÁ¹ÃîoEYŠŠ’ÃC–¨_Æclg"	ùû;…”µÒ¨Aù%Ê9`™ƒj¿‰€!ùÄŠ;zzÂÊaøöH Éş§ILËFŒÖğqá>:¥\ˆ@É˜êÉBŠ„Üãe\)2¢Æ…ÍWí?Ywğ±°úCÙ¥¯Èhùn(Ô‹iª;L;Œ^¤{ALg¡Ò·™ÿúb;LÆ{»XlŒa²Ê½tn¡ZÛIpœ9-Ñî×âæYo+Tˆ{™Q>!Á2É›Œ.ÓFŠ»¹ËƒƒV†tªÙ5ÏäwE@${lWÅ>ÊjäO0Yél8yï1Nqˆ¾aìÜOà ?ïR“”e}ˆ}˜”Œ¬Kn…l‹gğÔ 9,!xÃìqf¯ÚÅ›1I¶©ØÚjà«Æu86ŞDMéİ¦ßèûêm$IvŒ'70ŸŸ8ŞU¼†Bl¦îÀ=5GR#»4°'Ô²ŠáÎ)û÷ÂšİÒ¹Û·¤×¤V‡PSf'aöC ‘lTv24å_K§¿xÛ`¾*ì‘*3q€ÛvÎëdÿC)@XÌ8\0¡ørŒÅªÔ€í\^\£Ñ“k[[N…°+V¨è¢3²È 4qâ¡@=cäËÍ×s¤|Bù°ş( bDLR-	3•F#uÜf9a@MS|r)ÏS;Dª{ªáa‚Q<“·nÙT»­ @AMø§’Ú9ÈÀ»é2#«„xïB9ÊæC$g 3Fÿ`¶]èÉNGÃ•‰ÍQw1 E)ÕÌ’=Âşc¼†‹è8
+LÂß@é€tÌÇş5—o¸	ç"R
+`@·ÄÄ›Êğ…{º˜%©¢ï%îN²ÔyQŠ] Iº«è¶?Å”_geá½Ÿ3´]åïa ªØòÙNïJ@1dBş%ìõ´˜€5ÊeptNÆ“Ó¥;ñ2WøË‘#DêQF-HûKúA¡F’nïßÖ•ñ§í'×P ,DRh½5EPÃSˆAÎÁåÑUMe¿yÉq>È±’cŒ]p×] \k&À¥mic—)Ú`¦<ØŒ<TVÒ¬+‰df4j4-9ã•pOJËu7O¥am³²=¡_»Í’…
+¸kğñP‚k©,™ƒD\ewÊ–¡ŸJ‡åHh ›4|¥ĞL‚ŞØYUÊœêøáèCƒî®h¦ø6§ß›ÈZ.¼àğqÿ¢q6ÿÔ;h 9ÕŠ‡§ax<{š_]ÁIY¥µM£Ê-(ÙsP_ÏÓv%Ó?ãáj	eâ-×ívø³“‰[=w6S˜àîî§û1üPe­5¥AXÛ¥9ÈLíÚk©‰¬gN,J’óó}š!Ë|øšîàØ.2J,ğ°e´©Ğ2Ğ2u¬^}Õ„ì@Ëxáº[£ºau’_Ï?ÅU”¤îCã>æ‚œxó8^ãçT©eXR47J^›p:Òku²ËÑ (§eáÊF²*æ¢Œ'wD²—›¸[Æ¤ käÀò8aFd
+b@3ø©©sä±˜ß@U…BNĞ’ôg7œ<-ÊC)ü€W3¸Ó¸OsˆYá]®edwÕ™ÄBpÜÀQÁ•
+
+*Ó: i©”¢”o~Q

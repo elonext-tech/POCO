@@ -1,0 +1,61 @@
+# Benchmark de memória: F = fato ensinado ("lembre que …"); Q = consulta parafraseada → id do fato esperado; N = consulta sem resposta (deve abster).
+F	1	lembre que minha cor favorita é azul
+F	2	lembre que eu trabalho como engenheiro de software na Elonext
+F	3	lembre que minha mãe se chama Maria Aparecida
+F	4	lembre que eu sou alérgico a camarão
+F	5	lembre que meu carro é um Onix prata placa final 42
+F	6	lembre que o aniversário da Ana é 3 de maio
+F	7	lembre que eu prefiro café sem açúcar
+F	8	lembre que o wifi do escritório se chama Elonext-5G
+F	9	lembre que meu time de futebol é o Corinthians
+F	10	lembre que eu moro em Curitiba no bairro Batel
+F	11	lembre que meu cachorro se chama Thor
+F	12	lembre que a academia fecha às 22 horas
+F	13	lembre que meu médico é o doutor Paulo Souza
+F	14	lembre que eu não gosto de cebola
+F	15	lembre que minha filha estuda no colégio Positivo
+F	16	lembre que o condomínio vence todo dia 10
+F	17	lembre que meu tipo sanguíneo é O positivo
+F	18	lembre que eu estaciono na vaga 118 do subsolo 2
+F	19	lembre que meu livro favorito é Dom Casmurro
+F	20	lembre que a reunião semanal da equipe é na segunda às 9
+Q	1	qual cor eu mais gosto
+Q	1	minha cor preferida
+Q	2	onde eu trabalho
+Q	2	qual é a minha profissão
+Q	3	qual o nome da minha mãe
+Q	3	como minha mãe se chama
+Q	4	tenho alguma alergia alimentar
+Q	4	posso comer frutos do mar
+Q	5	qual é o meu carro
+Q	5	qual o modelo do meu veículo
+Q	6	quando é o aniversário da Ana
+Q	6	que dia a Ana faz aniversário
+Q	7	como eu gosto do meu café
+Q	8	qual o nome da rede wifi do escritório
+Q	9	para que time eu torço
+Q	10	em que cidade eu moro
+Q	10	qual é o meu bairro
+Q	11	qual o nome do meu cachorro
+Q	11	como se chama meu cão
+Q	12	que horas a academia fecha
+Q	13	quem é o meu médico
+Q	14	tem alguma comida que eu não gosto
+Q	15	em que escola minha filha estuda
+Q	16	quando vence o condomínio
+Q	17	qual é o meu tipo de sangue
+Q	18	onde eu deixo o carro na garagem
+Q	18	qual é a minha vaga de estacionamento
+Q	19	qual meu livro preferido
+Q	20	quando é a reunião da equipe
+Q	20	que dia acontece a reunião semanal
+N	-	qual é a capital da Austrália
+N	-	qual o nome do meu pai
+N	-	qual é o meu número de telefone
+N	-	quando é o meu aniversário
+N	-	qual a minha comida favorita
+N	-	como se chama meu gato
+N	-	qual é a senha do banco
+N	-	quem ganhou a copa de 2002
+N	-	em que ano eu nasci
+N	-	qual é o meu filme favorito

@@ -1,0 +1,51 @@
+# Conjunto de verificação (consumido): escrito pela mesma equipe das regras, antes delas. Rodado uma vez (0,860, 7 erros) e visto antes dos ajustes feitos no dev; NÃO é mais independente. Resultado de generalização reportável: 0,860.
+IDENTITY	meu nome é Carlos Eduardo
+IDENTITY	eu me chamo Beatriz
+IDENTITY	me chame de chefe
+IDENTITY	tenho 27 anos
+IDENTITY	nasci no dia 5 de março
+IDENTITY	meu aniversário é no dia 20 de junho
+IDENTITY	sou brasileira
+IDENTITY	meus pronomes são ele e dele
+IDENTITY	minha idade é 40 anos
+IDENTITY	meu nome social é Alex
+PREFERENCE	eu adoro praia
+PREFERENCE	não curto futebol
+PREFERENCE	prefiro respostas curtas
+PREFERENCE	minha música favorita é Asa Branca
+PREFERENCE	gosto de dormir com ventilador ligado
+PREFERENCE	eu detesto cebola crua
+PREFERENCE	minha série preferida é Dark
+PREFERENCE	torço para o Vitória
+PREFERENCE	meu jogo preferido é xadrez
+PREFERENCE	amo sorvete de açaí
+FACT	eu moro no bairro da Pituba
+FACT	eu trabalho como motorista
+FACT	meu irmão se chama Pedro
+FACT	Lúcia é minha tia
+FACT	meu cachorro se chama Thor
+FACT	minha moto é uma Fan 160
+FACT	eu estudo engenharia na UFBA
+FACT	o aniversário do Pedro é 9 de outubro
+FACT	meu médico é o doutor Silva
+FACT	eu sou alérgico a camarão
+EPISODE	ontem jantei no restaurante japonês
+EPISODE	hoje esqueci o guarda-chuva no trabalho
+EPISODE	fui ao cinema no sábado
+EPISODE	mês passado troquei o pneu do carro
+EPISODE	liguei para minha mãe hoje
+EPISODE	ganhei um relógio no meu aniversário em 2025
+EPISODE	no fim de semana fui à praia com os amigos
+EPISODE	vi um acidente na avenida hoje cedo
+PROCEDURE	para abrir o portão, aperte o controle duas vezes
+PROCEDURE	sempre que eu disser boa noite, apague as luzes
+PROCEDURE	quando a bateria estiver baixa, ative o modo economia
+PROCEDURE	pra fazer o bolo, bata os ovos primeiro
+PROCEDURE	a forma de limpar o filtro é tirar a tampa e lavar com água
+PROCEDURE	toda vez que eu treinar, me lembre de beber água
+KNOWLEDGE	o mercado fecha às 22 horas aos domingos
+KNOWLEDGE	Salvador foi a primeira capital do Brasil
+KNOWLEDGE	o feriado de Dois de Julho é estadual na Bahia
+KNOWLEDGE	o posto da esquina aceita cartão
+KNOWLEDGE	a padaria nova faz pão de queijo
+KNOWLEDGE	o metrô funciona até meia-noite

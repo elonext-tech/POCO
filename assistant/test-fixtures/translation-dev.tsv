@@ -1,0 +1,42 @@
+# Conjunto de DESENVOLVIMENTO de tradução (T55). Autoria: o mesmo agente que escreveu o código; não é cego nem independente.
+# Colunas: direção<TAB>pedido como o dono diria<TAB>tradução de referência. Métrica: chrF (caracteres, n=6, beta=2) contra a referência.
+pt-en	traduz para o inglês: bom dia, tudo bem?	Good morning, how are you?
+pt-en	traduza para o inglês: eu gosto muito de café	I really like coffee
+pt-en	como se diz obrigado pela ajuda em inglês	Thanks for the help
+pt-en	traduz para o inglês: onde fica a estação de trem?	Where is the train station?
+pt-en	traduza para o inglês: amanhã vai chover o dia inteiro	It will rain all day tomorrow
+pt-en	traduz para o inglês: preciso marcar uma consulta com o médico	I need to make an appointment with the doctor
+pt-en	traduza para o inglês: o livro está em cima da mesa	The book is on the table
+pt-en	traduz para o inglês: quanto custa esta camisa?	How much does this shirt cost?
+pt-en	traduza para o inglês: minha irmã mora em São Paulo	My sister lives in São Paulo
+pt-en	traduz para o inglês: a reunião foi adiada para sexta-feira	The meeting was postponed to Friday
+pt-en	traduza para o inglês: estou cansado depois do trabalho	I am tired after work
+pt-en	traduz para o inglês: você pode falar mais devagar?	Can you speak more slowly?
+pt-en	traduza para o inglês: o restaurante fecha às dez da noite	The restaurant closes at ten at night
+pt-en	traduz para o inglês: eu esqueci minha senha	I forgot my password
+pt-en	traduza para o inglês: as crianças estão brincando no parque	The children are playing in the park
+pt-en	traduz para o inglês: o voo atrasou duas horas	The flight was delayed two hours
+pt-en	traduza para o inglês: gostaria de um copo de água, por favor	I would like a glass of water, please
+pt-en	traduz para o inglês: ele trabalha como engenheiro há cinco anos	He has worked as an engineer for five years
+pt-en	traduza para o inglês: não consigo encontrar minhas chaves	I can't find my keys
+pt-en	traduz para o inglês: a loja abre às oito da manhã	The store opens at eight in the morning
+en-pt	traduz para o português: good night, see you tomorrow	Boa noite, até amanhã
+en-pt	traduza para o português: I am learning to cook	Estou aprendendo a cozinhar
+en-pt	traduz para o português: the weather is very hot today	O tempo está muito quente hoje
+en-pt	traduza para o português: please close the door	Por favor, feche a porta
+en-pt	traduz para o português: where is the nearest pharmacy?	Onde fica a farmácia mais próxima?
+en-pt	traduza para o português: my phone battery is almost dead	A bateria do meu celular está quase acabando
+en-pt	traduz para o português: we are going to the beach on Saturday	Vamos à praia no sábado
+en-pt	traduza para o português: she reads a book every week	Ela lê um livro por semana
+en-pt	traduz para o português: the bus leaves at seven	O ônibus sai às sete
+en-pt	traduza para o português: I don't understand the question	Eu não entendo a pergunta
+en-pt	traduz para o português: can you help me carry this box?	Você pode me ajudar a carregar esta caixa?
+en-pt	traduza para o português: the museum is closed on Mondays	O museu fica fechado às segundas-feiras
+en-pt	traduz para o português: I need to buy bread and milk	Preciso comprar pão e leite
+en-pt	traduza para o português: thank you for your patience	Obrigado pela paciência
+en-pt	traduz para o português: the movie starts in ten minutes	O filme começa em dez minutos
+pt-es	traduz para o espanhol: bom dia, como vai você?	Buenos días, ¿cómo estás?
+pt-es	traduza para o espanhol: eu moro perto da praia	Vivo cerca de la playa
+pt-es	traduz para o espanhol: onde fica o banheiro?	¿Dónde está el baño?
+pt-es	traduza para o espanhol: obrigado pelo jantar	Gracias por la cena
+pt-es	traduz para o espanhol: o trem sai às nove horas	El tren sale a las nueve

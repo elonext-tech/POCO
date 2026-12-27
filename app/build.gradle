@@ -1,0 +1,82 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins { alias(libs.plugins.android.application) }
+// Aplicativo ELONEXT: o assistente (assistant/) sobre os pilares do POCO. Pacote e assinatura são os do aplicativo já instalado.
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')   // só na máquina do proprietário, nunca no Git
+def signRelease = signingFile.exists() && !project.hasProperty('elonextUnsigned')
+if (signRelease) signingFile.withInputStream { signing.load(it) }
+// -PelonextLite: mesmo pacote e mesmo código, sem o motor de GPU e sem o motor de processadores antigos.
+def lite = project.hasProperty('elonextLite')
+def appVersion = file('VERSION').text.trim()
+android {
+    namespace = 'tech.elonext.ai.app'
+    compileSdk = libs.versions.compileSdk.get().toInteger()
+    buildToolsVersion = libs.versions.buildTools.get()
+    ndkVersion = libs.versions.ndk.get()
+    defaultConfig {
+        applicationId = 'tech.elonext.ai'
+        minSdk = libs.versions.minSdk.get().toInteger()
+        targetSdk = 35
+        // versionCode segue VERSION (maior*10000 + menor*100 + correção): sempre acima da 0.11.0 já publicada.
+        def v = appVersion.tokenize('.-')
+        versionCode = v[0].toInteger() * 10000 + v[1].toInteger() * 100 + v[2].toInteger()
+        versionName = appVersion + (lite ? '-lite' : '')
+        buildConfigField 'boolean', 'LITE', "${lite}"
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+        ndk {
+            // x86_64 só entra com -Ppoco.emulator=true, para testar os pilares no emulador; os motores de IA existem só em arm64-v8a.
+            abiFilters 'arm64-v8a'
+            if (providers.gradleProperty('poco.emulator').orNull == 'true') abiFilters 'x86_64'
+        }
+    }
+    signingConfigs {
+        if (signRelease) {
+            release {
+                storeFile rootProject.file(signing['storeFile'])
+                storePassword signing['storePassword']
+                keyAlias signing['keyAlias']
+                keyPassword signing['keyPassword']
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+    buildTypes {
+        // Instala ao lado do aplicativo assinado, sem tocar nos dados dele.
+        debug { applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao' }
+        release {
+            minifyEnabled = false
+            if (signRelease) signingConfig = signingConfigs.release
+        }
+    }
+    // O motor é um executável com nome lib*.so: precisa ser extraído para rodar.
+    packaging { jniLibs {
+        useLegacyPackaging = true
+        if (lite) excludes += ['**/libelxengine_vk.so', '**/libelxengine.so']
+    } }
+    buildFeatures { buildConfig = true }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    testOptions { unitTests { includeAndroidResources = true } }
+    lint { abortOnError = true; checkReleaseBuilds = true; disable 'GradleDependency', 'OldTargetApi', 'SetTextI18n', 'HardcodedText', 'UseCompoundDrawables', 'ObsoleteSdkInt', 'AndroidGradlePluginVersion', 'NewerVersionAvailable' }
+}
+kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17; allWarningsAsErrors = true } }
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xlint:all,-options,-serial,-deprecation,-classfile,-processing', '-Werror'] }
+dependencies {
+    implementation project(':assistant:intelligence-core')
+    implementation project(':assistant:sync-engine')
+    implementation project(':assistant:android-sdk')
+    implementation project(':assistant:voice-sherpa')
+    implementation project(':assistant:onnx-bridge')
+    implementation project(':engine')
+    implementation project(':thermal')
+    implementation project(':memory')
+    implementation project(':battery')
+    implementation project(':instant')
+    implementation project(':voice-core')
+    testImplementation libs.junit
+    testImplementation libs.robolectric
+    testImplementation libs.androidx.test.ext
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.test.ext
+}

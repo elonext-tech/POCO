@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone's assistant, when the owner chooses ELONEXT. Not offered over the lock screen: voice is not a password. -->
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sessionService="tech.elonext.ai.app.AssistantSessionService"
+    android:recognitionService="tech.elonext.ai.app.Dictate"
+    android:settingsActivity="tech.elonext.ai.app.MainActivity"
+    android:supportsAssist="true"
+    android:supportsLaunchVoiceAssistFromKeyguard="false" />

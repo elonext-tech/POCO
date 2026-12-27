@@ -1,0 +1,374 @@
+{
+ "schema": 1,
+ "note": "Catálogo embarcado de pacotes de conhecimento offline. O aparelho baixa as fontes licenciadas (URL fixada numa revisão, conferidas por tamanho e SHA-256), constrói o pacote localmente e apaga cada fonte depois de convertida. Nada é instalado automaticamente.",
+ "packs": [
+  {
+   "id": "wikipedia-pt-20231101",
+   "title": "Wikipédia em português",
+   "language": "pt",
+   "source": "wikimedia/wikipedia@b04c8d1ceb2f5cd4588862100d08de323dccfbaa (20231101.pt)",
+   "license": "CC BY-SA 3.0 / GFDL",
+   "licenseUrl": "https://huggingface.co/datasets/wikimedia/wikipedia",
+   "attribution": "Texto da Wikipédia em português (colaboradores da Wikipédia), instantâneo de 01/11/2023, distribuído pela Wikimedia Foundation sob CC BY-SA 3.0 e GFDL. Cada trecho citado leva o título do artigo.",
+   "snapshot": "2023-11-01",
+   "estimatedBytes": 3220000000,
+   "notes": "Medido no host com o arquivo 2 (184 383 artigos): 1,0 min de construção, 432 MB de pacote, busca média 33 ms. Estimativa do pacote completo: ≈ 3,2 GB (6 partes). Tempo de construção no aparelho não medido.",
+   "sources": [
+    {
+     "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00000-of-00006.parquet",
+     "sha256": "059136d457150f9c033a4bdfb7fbea2eef2b6e58e03e2c0cb8275144ce99fb34",
+     "sizeBytes": 425972594
+    },
+    {
+     "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00001-of-00006.parquet",
+     "sha256": "5e9b4476c0d69b0bffdcf76529de424dfda9510e3a6867676e5d482e6c70f1be",
+     "sizeBytes": 212472795
+    },
+    {
+     "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00002-of-00006.parquet",
+     "sha256": "d136dc9359e96408ed739bedc3c7da0bb4ee4481597299eb5d4170b36d1fca9c",
+     "sizeBytes": 202884385
+    },
+    {
+     "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00003-of-00006.parquet",
+     "sha256": "786f1ee2e400298e4b0889de8eef4d8bc465629cf773970a84adb520ae900e4f",
+     "sizeBytes": 218920129
+    },
+    {
+     "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00004-of-00006.parquet",
+     "sha256": "181d7004d5cedf4704ec5baa5c1c549520634234e3bdf7ea9aa8cfeb0f505cbc",
+     "sizeBytes": 227282628
+    },
+    {
+     "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.pt/train-00005-of-00006.parquet",
+     "sha256": "5d60245e7e8c8176e2b9f7f0ed5ba5dcf4eb748bb94f852582ccac01d7ec72fd",
+     "sizeBytes": 292108528
+    }
+   ],
+   "profiles": [],
+   "areas": [
+    "Conhecimento geral (todas as áreas)"
+   ]
+  },
+  {
+   "id": "wikipedia-pt-2026-05",
+   "title": "Wikipédia em português (2026)",
+   "language": "pt",
+   "source": "Kiwix/openZIM wikipedia_pt_all_nopic_2026-05.zim (artigos completos, sem imagens)",
+   "license": "CC BY-SA 4.0 / GFDL",
+   "licenseUrl": "https://download.kiwix.org/zim/wikipedia/",
+   "attribution": "Texto da Wikipédia em português (colaboradores da Wikipédia), arquivo Kiwix de maio de 2026, sob CC BY-SA 4.0 e GFDL. Cada trecho citado leva o título do artigo e a data do arquivo.",
+   "snapshot": "2026-05-09",
+   "replaces": "wikipedia-pt-20231101",
+   "estimatedBytes": 3500000000,
+   "notes": "Arquivo oficial de 6,6 GB listado em 09/05/2026 (a data exata do conteúdo é lida do próprio arquivo, metadado Date). Tamanho e SHA-256 são lidos dos arquivos de soma oficiais da Kiwix no momento da instalação e fixados no aparelho. Tamanho do pacote convertido (≈ 3,5 GB) e tempo de construção no aparelho são estimativas ainda não medidas. A base de 2023 continua instalada até você validar esta e removê-la.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/wikipedia/wikipedia_pt_all_nopic_2026-05.zim",
+     "checksum": "official"
+    }
+   ],
+   "profiles": [
+    "avancado",
+    "profissional",
+    "universal"
+   ],
+   "listedBytes": 7086696038,
+   "areas": [
+    "Conhecimento geral (todas as áreas)"
+   ]
+  },
+  {
+   "id": "wikcionario-pt",
+   "title": "Wikcionário (dicionário livre)",
+   "language": "pt",
+   "source": "Kiwix/openZIM wiktionary_pt_all_nopic_2026-09.zim",
+   "license": "CC BY-SA 4.0 / GFDL",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+   "attribution": "Texto do Wikcionário em português (colaboradores do projeto), arquivo Kiwix de 24/09/2026, sob CC BY-SA 4.0 e GFDL. Cada trecho citado leva o título da página e a data do arquivo.",
+   "snapshot": "2026-09-24",
+   "listedBytes": 370147328,
+   "estimatedBytes": 185073664,
+   "profiles": [
+    "geral",
+    "avancado",
+    "profissional",
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/wiktionary/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/wiktionary/wiktionary_pt_all_nopic_2026-09.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Idiomas",
+    "Língua portuguesa"
+   ]
+  },
+  {
+   "id": "wikilivros-pt",
+   "title": "Wikilivros (livros didáticos)",
+   "language": "pt",
+   "source": "Kiwix/openZIM wikibooks_pt_all_nopic_2026-10.zim",
+   "license": "CC BY-SA 4.0 / GFDL",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+   "attribution": "Texto do Wikilivros em português (colaboradores do projeto), arquivo Kiwix de 15/10/2026, sob CC BY-SA 4.0 e GFDL. Cada trecho citado leva o título da página e a data do arquivo.",
+   "snapshot": "2026-10-15",
+   "listedBytes": 57671680,
+   "estimatedBytes": 28835840,
+   "profiles": [
+    "geral",
+    "avancado",
+    "profissional",
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/wikibooks/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/wikibooks/wikibooks_pt_all_nopic_2026-10.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Educação",
+    "Livros didáticos"
+   ]
+  },
+  {
+   "id": "wikivoyage-pt",
+   "title": "Wikivoyage (guias de viagem)",
+   "language": "pt",
+   "source": "Kiwix/openZIM wikivoyage_pt_all_nopic_2026-12.zim",
+   "license": "CC BY-SA 4.0 / GFDL",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+   "attribution": "Texto do Wikivoyage em português (colaboradores do projeto), arquivo Kiwix de 16/12/2026, sob CC BY-SA 4.0 e GFDL. Cada trecho citado leva o título da página e a data do arquivo.",
+   "snapshot": "2026-12-16",
+   "listedBytes": 18874368,
+   "estimatedBytes": 9437184,
+   "profiles": [
+    "geral",
+    "avancado",
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/wikivoyage/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/wikivoyage/wikivoyage_pt_all_nopic_2026-12.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Geografia",
+    "Viagens"
+   ]
+  },
+  {
+   "id": "wikiversidade-pt",
+   "title": "Wikiversidade (cursos)",
+   "language": "pt",
+   "source": "Kiwix/openZIM wikiversity_pt_all_nopic_2026-10.zim",
+   "license": "CC BY-SA 4.0 / GFDL",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+   "attribution": "Texto do Wikiversidade em português (colaboradores do projeto), arquivo Kiwix de 16/10/2026, sob CC BY-SA 4.0 e GFDL. Cada trecho citado leva o título da página e a data do arquivo.",
+   "snapshot": "2026-10-16",
+   "listedBytes": 46137344,
+   "estimatedBytes": 23068672,
+   "profiles": [
+    "avancado",
+    "profissional",
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/wikiversity/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/wikiversity/wikiversity_pt_all_nopic_2026-10.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Educação"
+   ]
+  },
+  {
+   "id": "wikiquote-pt",
+   "title": "Wikiquote (citações)",
+   "language": "pt",
+   "source": "Kiwix/openZIM wikiquote_pt_all_nopic_2026-10.zim",
+   "license": "CC BY-SA 4.0 / GFDL",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+   "attribution": "Texto do Wikiquote em português (colaboradores do projeto), arquivo Kiwix de 16/10/2026, sob CC BY-SA 4.0 e GFDL. Cada trecho citado leva o título da página e a data do arquivo.",
+   "snapshot": "2026-10-16",
+   "listedBytes": 27262976,
+   "estimatedBytes": 13631488,
+   "profiles": [
+    "avancado",
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/wikiquote/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/wikiquote/wikiquote_pt_all_nopic_2026-10.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Literatura"
+   ]
+  },
+  {
+   "id": "wikisource-pt",
+   "title": "Wikisource (livros e documentos em domínio público ou livres)",
+   "language": "pt",
+   "source": "Kiwix/openZIM wikisource_pt_all_nopic_2026-10.zim",
+   "license": "CC BY-SA 4.0 / GFDL",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+   "attribution": "Texto do Wikisource em português (colaboradores do projeto), arquivo Kiwix de 15/10/2026, sob CC BY-SA 4.0 e GFDL. Cada trecho citado leva o título da página e a data do arquivo.",
+   "snapshot": "2026-10-15",
+   "listedBytes": 1610612736,
+   "estimatedBytes": 805306368,
+   "profiles": [
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/wikisource/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida. Cada obra pode ter licença própria, indicada na página dela.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/wikisource/wikisource_pt_all_nopic_2026-10.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Literatura",
+    "História",
+    "Documentos históricos"
+   ]
+  },
+  {
+   "id": "stackoverflow-pt",
+   "title": "Stack Overflow em português",
+   "language": "pt",
+   "source": "Kiwix/openZIM pt.stackoverflow.com_mul_all_2026-10.zim",
+   "license": "CC BY-SA 2.5, 3.0 e 4.0 (conforme a data da contribuição)",
+   "licenseUrl": "https://stackoverflowteams.com/help/licensing",
+   "attribution": "Perguntas e respostas dos participantes do Stack Overflow em português, arquivo Kiwix de 22/10/2026. Cada trecho citado leva o título da pergunta.",
+   "snapshot": "2026-10-22",
+   "listedBytes": 933232640,
+   "estimatedBytes": 466616320,
+   "profiles": [
+    "profissional",
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/stack_exchange/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/stack_exchange/pt.stackoverflow.com_mul_all_2026-10.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Programação",
+    "Tecnologia"
+   ]
+  },
+  {
+   "id": "stackexchange-portugues",
+   "title": "Português (dúvidas da língua, Stack Exchange)",
+   "language": "pt",
+   "source": "Kiwix/openZIM portuguese.stackexchange.com_mul_all_2026-10.zim",
+   "license": "CC BY-SA 2.5, 3.0 e 4.0 (conforme a data da contribuição)",
+   "licenseUrl": "https://stackoverflowteams.com/help/licensing",
+   "attribution": "Perguntas e respostas dos participantes do Portuguese Language Stack Exchange, arquivo Kiwix de 20/10/2026. Cada trecho citado leva o título da pergunta.",
+   "snapshot": "2026-10-20",
+   "listedBytes": 20971520,
+   "estimatedBytes": 10485760,
+   "profiles": [
+    "avancado",
+    "profissional",
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/stack_exchange/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (metade do arquivo de origem), não medida.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/stack_exchange/portuguese.stackexchange.com_mul_all_2026-10.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Idiomas",
+    "Língua portuguesa"
+   ]
+  },
+  {
+   "id": "ifixit-pt",
+   "title": "iFixit (guias de conserto)",
+   "language": "pt",
+   "source": "Kiwix/openZIM ifixit_pt_all_2026-03.zim",
+   "license": "CC BY-NC-SA 3.0 (uso não comercial)",
+   "licenseUrl": "https://www.ifixit.com/Info/Licensing",
+   "attribution": "Guias de conserto da comunidade iFixit (www.ifixit.com), arquivo Kiwix de 10/03/2026, sob CC BY-NC-SA 3.0: só para uso pessoal, não comercial.",
+   "snapshot": "2026-03-10",
+   "listedBytes": 3650722201,
+   "estimatedBytes": 314572800,
+   "profiles": [
+    "universal"
+   ],
+   "notes": "Nome, data e tamanho lidos em 22/12/2026 na listagem do espelho oficial da FAU (ftp.fau.de/kiwix/zim/ifixit/), arredondados como lá. Tamanho exato e SHA-256 são lidos dos arquivos de soma da Kiwix ao instalar. O tamanho do pacote pronto é estimativa (quase todo o arquivo são fotos, que não entram), não medida. Uso não comercial.",
+   "sources": [
+    {
+     "url": "https://download.kiwix.org/zim/ifixit/ifixit_pt_all_2026-03.zim",
+     "checksum": "official"
+    }
+   ],
+   "areas": [
+    "Tecnologia",
+    "Reparos"
+   ]
+  },
+  {
+   "id": "legislacao-federal-br-2026-11",
+   "title": "Legislação federal brasileira",
+   "language": "pt",
+   "areas": [
+    "Direito"
+   ],
+   "cue": "\\b(?:leis?\\b(?! d[aeo]s? (?:ohm|newton|kepler|coulomb|faraday|hooke|lenz|snell|boyle|charles|lavoisier|proust|mendel|murphy|gauss|ampere|gravitacao|gravidade|conservacao|inercia|oferta|procura|acao e reacao|selva|natureza|retorno|atracao))|legal|ilegal|legislacao|artigo \\d+|art\\.? ?\\d+|inciso|paragrafo unico|constituicao|constitucional|inconstitucional|(?<!braco )(?<!lado )(?<!olho )(?<!mao )(?<!pe )(?<!ombro )(?<!joelho )(?<!perna )direitos?|deveres|crimes?|criminos[ao]|penal|cadeia|prisao|preso|multas?|contratos?|contratual|consumidor|procon|trabalhist[ao]|clt|carteira assinada|ferias|salario minimo|decimo terceiro|aviso previo|fgts|inss|aposentadoria|seguro desemprego|impostos?|tributo|tributari[ao]|decreto|juiz|justica|judicial|tribunal|processar|processo (?:judicial|trabalhista|civil|penal)|acao judicial|codigo (?:civil|penal|de defesa do consumidor|de processo|tributario|de transito|eleitoral|florestal|comercial)|heranca|herdeiros?|testamento|inventario|divorcio|pensao alimenticia|guarda d[oa]s? filhos?|aluguel|inquilino|locacao|despejo|desistir d[ae]|devolucao|devolver|reembolso|troca de produto|compras? (?:pela internet|online|a distancia)|garantia|indenizacao|indenizar|arrependimento|demitid[ao]|demissao|rescisao|justa causa|estatuto|transito|cnh|habilitacao|infracao|eleitoral|licenca maternidade|licenca paternidade|usucapiao|condominio|cnpj|mei|registro civil|uniao estavel|casamento civil)\\b",
+   "source": "wrpbr/legislacao-federal-brasileira@6ae02b5fce06b5105caf6db7f61922dffca80a4b (data/legislacao.jsonl.gz)",
+   "license": "ODbL 1.0 (base de dados); textos oficiais sem proteção autoral (Lei 9.610/1998, art. 8º); Normas.leg.br sob CC BY 4.0",
+   "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "attribution": "Legislação federal brasileira em Markdown, OKF Index (https://okfindex.com/legislation), instantâneo de 20/11/2026, base sob ODbL 1.0; textos coletados do Normas.leg.br (Senado Federal, CC BY 4.0) e de ctresb/leis. A vigência não é verificada pela fonte: confira o texto oficial (link de cada lei) antes de agir.",
+   "snapshot": "2026-11-20",
+   "estimatedBytes": 186000000,
+   "notes": "Constituição, leis ordinárias, complementares e delegadas e decretos-leis (29 433 textos na fonte; os 1 192 que a própria fonte marca como não vigentes ou revogados ficam de fora). Medido no host: 28 241 normas, 289 078 trechos, pacote de 186 MB a partir de 45 MB baixados, construção em 1,5 min. Tempo de construção no aparelho não medido. A fonte não garante a vigência: a resposta cita a lei e a data do instantâneo.",
+   "columns": {
+    "id": "id",
+    "url": "{fonte}",
+    "title": "{titulo}",
+    "text": [
+     "Ementa: {ementa}",
+     "Situação informada pela fonte: {situacao}",
+     "{texto}"
+    ],
+    "skip": {
+     "situacao": [
+      "\"NotInForce\"",
+      "NotInForce",
+      "Revogada"
+     ]
+    },
+    "markdown": true
+   },
+   "sources": [
+    {
+     "url": "https://huggingface.co/datasets/wrpbr/legislacao-federal-brasileira/resolve/6ae02b5fce06b5105caf6db7f61922dffca80a4b/data/legislacao.jsonl.gz",
+     "sha256": "6695a7ad2cb6bd49a818c1aa2e5ee403f15e232b96d5bedd40155645c6839d41",
+     "sizeBytes": 45040529
+    }
+   ],
+   "profiles": [
+    "profissional",
+    "universal"
+   ]
+  }
+ ]
+}

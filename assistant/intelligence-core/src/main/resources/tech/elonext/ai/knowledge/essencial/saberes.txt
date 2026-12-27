@@ -1,0 +1,231 @@
+# gramatica | Gramática
+## Substantivo
+? o que é substantivo; exemplos de substantivo; substantivo próprio e comum; substantivo concreto e abstrato; o que é substantivo coletivo; tipos de substantivo
+Substantivo é a palavra que dá nome a seres, coisas, lugares, ações e sentimentos: casa, Maria, Recife, amor. O próprio nomeia um só e leva letra maiúscula; o comum vale para todos da espécie. O concreto existe por si, como mesa; o abstrato depende de alguém, como saudade. O coletivo nomeia um grupo, como cardume.
+## Adjetivo
+? o que é adjetivo; exemplos de adjetivo; o que é locução adjetiva; adjetivo pátrio; grau do adjetivo; o que é superlativo
+Adjetivo é a palavra que dá qualidade, estado ou origem ao substantivo e concorda com ele: casa bonita, casas bonitas. O pátrio indica o lugar de origem: baiano, japonês. No comparativo dizemos mais alto que; no superlativo, altíssimo. Bom vira melhor, e ruim ou mau vira pior.
+## Verbo
+? o que é verbo; exemplos de verbo; tempos verbais; o que é verbo no infinitivo; o que é gerúndio; o que é particípio; modos verbais; o que é verbo transitivo; verbo de ligação
+Verbo é a palavra que indica ação, estado ou fenômeno: correr, ser, chover. Muda conforme pessoa, tempo e modo. Os modos são indicativo (certeza), subjuntivo (dúvida ou desejo) e imperativo (ordem). Infinitivo é falar, gerúndio é falando, particípio é falado. O transitivo pede complemento, como comprar algo; o intransitivo, não, como dormir.
+## Advérbio
+? o que é advérbio; exemplos de advérbio; tipos de advérbio; muito é advérbio ou pronome
+Advérbio modifica o verbo, o adjetivo ou outro advérbio e indica tempo, lugar, modo, intensidade, dúvida, negação ou afirmação: hoje, aqui, devagar, muito, talvez, não, sim. Ele não varia: as meninas estão muito cansadas. Quando acompanha substantivo e varia, como em muitas pessoas, é pronome.
+## Pronome
+? o que é pronome; exemplos de pronome; pronomes pessoais; pronomes possessivos; pronomes demonstrativos; esse ou este; o que é próclise; para eu ou para mim
+Pronome substitui ou acompanha o substantivo: eu, você, meu, este, quem, que. Este fica perto de quem fala, esse perto de quem ouve, aquele longe dos dois. Diga "para eu fazer", porque eu é quem faz, e "para mim" quando nada vem depois: ela trouxe para mim. Entre mim e você, nunca entre eu e você.
+## Preposição e conjunção
+? o que é preposição; o que é conjunção; exemplos de preposição; exemplos de conjunção; diferença entre preposição e conjunção; lista de conectivos
+Preposição liga palavras: a, de, em, para, com, sem, por, sobre. Conjunção liga orações ou termos: e, mas, ou, porque, embora, quando, se. Em redação, conectivos como além disso, no entanto, portanto e por exemplo mostram a relação entre as ideias.
+## Classes de palavras
+? quais são as classes de palavras; quais são as classes gramaticais; quantas classes gramaticais existem; o que é artigo na gramática; o que é interjeição; o que é numeral
+São dez: substantivo, artigo, adjetivo, numeral, pronome, verbo, advérbio, preposição, conjunção e interjeição. As seis primeiras variam em gênero, número ou pessoa; as outras quatro não variam. Artigo acompanha o substantivo (o, a, um, uma) e interjeição mostra emoção, como oba e ai.
+## Sujeito e predicado
+? o que é sujeito; o que é predicado; diferença entre sujeito e predicado; o que é sujeito oculto; o que é objeto direto; diferença entre objeto direto e indireto; oração sem sujeito
+Sujeito é de quem se fala, e predicado é o que se diz dele: "Os meninos (sujeito) jogaram bola (predicado)". O sujeito oculto aparece só pelo verbo: fomos à praia. Objeto direto completa o verbo sem preposição, como comprei pão; o indireto, com ela, como gosto de pão. "Choveu muito" não tem sujeito.
+## Plural de palavras terminadas em ão
+? qual o plural de cidadão; plural de pão; plural de mão; plural de cidadãos; como fazer plural de ão; plural de alemão; plural de irmão; plural de limão; plural de cristão; plural de capitão; plural de avião; plural de coração
+Há três formas. A mais comum é -ões: limões, aviões, corações. Algumas fazem -ãos: cidadão vira cidadãos, mão vira mãos, irmão vira irmãos, cristão vira cristãos. Outras fazem -ães: pão vira pães, alemão vira alemães, capitão vira capitães, cão vira cães. Não há regra segura, então na dúvida consulte o dicionário.
+## Plural de outras palavras
+? plural de chapéu; plural de degrau; plural de lápis; plural de mal; plural de cor; plural de fácil; plural de caráter; plural de guarda-chuva; plural de couve-flor; plural de papel; plural de fóssil; plural de qualquer
+Papel vira papéis, fácil vira fáceis e fóssil vira fósseis. Chapéu e degrau ganham só s: chapéus, degraus. Lápis e ônibus não mudam. Mal vira males, cor vira cores, caráter vira caracteres e qualquer vira quaisquer. Nos compostos: guarda-chuvas e couves-flores.
+## Coletivos
+? qual o coletivo de abelha; coletivo de peixe; coletivo de lobo; coletivo de estrelas; coletivo de cachorro; coletivo de pássaro; coletivo de ilha; coletivo de porco; coletivo de boi; coletivo de elefante
+Abelhas: enxame. Peixes: cardume. Lobos: alcateia. Cães: matilha. Aves: bando ou revoada. Bois: boiada ou manada. Porcos: vara. Elefantes: manada. Ilhas: arquipélago. Estrelas: constelação. Navios: frota ou esquadra. Alunos: turma. Livros: biblioteca.
+## Sinônimo e antônimo
+? o que é sinônimo; o que é antônimo; diferença entre sinônimo e antônimo; o que é homônimo; o que é parônimo; comprimento ou cumprimento
+Sinônimos têm sentido parecido: feliz e contente. Antônimos têm sentido oposto: alto e baixo. Homônimos têm som ou escrita iguais e sentidos diferentes: manga da camisa e manga fruta. Parônimos são parecidos: comprimento é tamanho e cumprimento é saudação; iminente é o que está para acontecer e eminente é ilustre.
+## Sílaba tônica e acentuação
+? o que é sílaba tônica; o que é oxítona; diferença entre oxítona paroxítona e proparoxítona; regras de acentuação; quando acentuar; ideia tem acento; voo tem acento
+Sílaba tônica é a mais forte. Na oxítona é a última (café), na paroxítona a penúltima (mesa) e na proparoxítona a antepenúltima (médico). Toda proparoxítona leva acento. Oxítonas levam quando terminam em a, e, o, em, ens. Desde o acordo ortográfico, ideia, jiboia, voo e leem não levam mais acento.
+## Uso da vírgula
+? quando usar vírgula; regras da vírgula; vírgula antes de e; vírgula antes de mas; onde não usar vírgula; quando usar ponto e vírgula; o que é vocativo
+Use vírgula para separar itens de uma lista, o vocativo (João, venha), explicações no meio da frase e antes de mas, porém e portanto. Nunca separe o sujeito do verbo: está errado "Os alunos, chegaram". Antes de "e", só quando muda o sujeito ou há ênfase. O ponto e vírgula separa itens longos ou frases ligadas.
+## Há ou a
+? quando usar há ou a; há dois anos ou a dois anos; há ou à; diferença entre há e a; houve ou houveram; fazem dois anos ou faz dois anos; tem ou têm
+Use há para tempo passado, quando dá para trocar por faz: há dois anos. Use a para futuro ou distância: daqui a dois dias, a 5 km daqui. "Há dois anos atrás" repete a ideia. Haver com sentido de existir e fazer para tempo ficam no singular: houve festas, faz dois anos. Ele tem, eles têm.
+## Sessão, seção ou cessão
+? diferença entre sessão e seção; sessão ou seção; o que é cessão; seção eleitoral ou sessão eleitoral; sessão de cinema
+Sessão é reunião ou período de tempo: sessão de cinema, sessão da Câmara. Seção, ou secção, é parte ou divisão: seção de roupas, seção eleitoral. Cessão vem de ceder: cessão de direitos.
+## Dúvidas comuns de escrita
+? trás ou traz; meio-dia e meia ou meio; menos ou menas; obrigado ou obrigada; concerteza ou com certeza; exceção ou excessão; mendigo ou mendingo; de repente junto ou separado; perca ou perda; seja ou seje; a fim ou afim; bem-vindo ou benvindo; vem ou vêm; iogurte ou iorgute
+Traz vem de trazer; trás, de atrás. O certo é meio-dia e meia (hora). Menos não varia: "menas" não existe. Homem diz obrigado, mulher diz obrigada. Escreva com certeza, de repente, a fim de, exceção, mendigo, seja, bem-vindo e iogurte. Perda é o substantivo (que perda!); perca, o verbo (não perca).
+## Figuras de linguagem
+? o que são figuras de linguagem; o que é metáfora; o que é comparação; o que é hipérbole; o que é ironia; o que é metonímia; diferença entre metáfora e comparação; o que é pleonasmo; o que é onomatopeia; o que é personificação
+Metáfora compara sem dizer "como": ela é um anjo. Comparação usa o conectivo: ela é como um anjo. Hipérbole exagera: morri de rir. Ironia diz o contrário. Metonímia troca o todo pela parte ou o autor pela obra: li Machado. Personificação dá vida a coisas. Pleonasmo repete a ideia, como subir para cima, e onomatopeia imita sons, como tique-taque.
+## Alfabeto
+? quantas letras tem o alfabeto; quais são as vogais; quais são as consoantes; k w e y fazem parte do alfabeto; o que é ditongo; o que é hiato; o que é dígrafo
+O alfabeto português tem 26 letras, contando K, W e Y, que voltaram oficialmente com o acordo ortográfico. As vogais são a, e, i, o, u, e o Y costuma ter som de i. Ditongo são dois sons vocálicos na mesma sílaba (pai), hiato, em sílabas separadas (sa-í-da), e dígrafo são duas letras com um som só (ch, lh, rr).
+## Uso do hífen
+? quando usar hífen; regra do hífen; micro-ondas tem hífen; autoescola tem hífen; antissocial ou anti-social; dia a dia tem hífen; fim de semana tem hífen
+Use hífen quando o prefixo termina com a mesma vogal que inicia a palavra (micro-ondas, anti-inflamatório) e antes de h (super-homem). Não use com vogais diferentes (autoescola). Se a palavra começa com r ou s, a letra dobra: antissocial, minissaia. Dia a dia, fim de semana e pé de moleque são sem hífen.
+# matematica | Matemática
+## Valor de pi
+? quanto vale o pi; quanto vale pi com duas casas; valor do número pi; pi 3,14; quantas casas decimais tem o pi; quem descobriu o pi
+Pi vale aproximadamente 3,14 com duas casas, ou 3,14159 com cinco. É a divisão do comprimento de qualquer círculo pelo diâmetro. As casas nunca acabam nem se repetem em padrão, porque ele é irracional. Arquimedes calculou uma boa aproximação no século 3 a.C.
+## Números pares e ímpares
+? o que é número par; o que é número ímpar; zero é par ou ímpar; como saber se um número é par
+Par é o número inteiro que se divide por 2 sem resto e termina em 0, 2, 4, 6 ou 8. Ímpar termina em 1, 3, 5, 7 ou 9. Zero é par. A soma de dois ímpares é sempre par.
+## MMC e MDC
+? o que é mmc; o que é mdc; diferença entre mmc e mdc; para que serve o mmc; para que serve o mdc
+MMC é o menor número que é múltiplo de todos: o de 4 e 6 é 12. Serve para somar frações e saber quando ciclos coincidem. MDC é o maior número que divide todos: o de 12 e 18 é 6. Serve para simplificar frações e dividir em partes iguais do maior tamanho. Diga os números e eu calculo.
+## Frações
+? o que é fração; o que é numerador e denominador; como somar frações; como dividir frações; como multiplicar frações; o que é fração equivalente; o que é número misto
+Fração é uma parte do todo. O de baixo, denominador, diz em quantas partes foi dividido; o de cima, numerador, quantas foram tomadas. Para somar, deixe os denominadores iguais. Para multiplicar, multiplique em cima e embaixo. Para dividir, repita a primeira e multiplique pelo inverso da segunda.
+## Conjuntos numéricos
+? o que são números naturais; o que são números inteiros; o que são números racionais; o que é número irracional; o que são números reais; diferença entre número racional e irracional
+Naturais são 0, 1, 2, 3 e assim por diante. Inteiros incluem os negativos. Racionais podem ser escritos como fração, como 0,5 e 1/3. Irracionais não podem, como pi e raiz de 2: suas casas não acabam nem se repetem. Reais são todos esses juntos.
+## Potência e raiz quadrada
+? o que é potência na matemática; o que é raiz quadrada; por que todo número elevado a zero é 1; o que é expoente; o que é notação científica; o que é raiz cúbica
+Potência é multiplicar um número por ele mesmo: 2 elevado a 3 é 2 × 2 × 2, ou 8. Raiz quadrada é o contrário: a de 25 é 5, porque 5 × 5 é 25. Número diferente de zero elevado a 0 dá 1, porque cada passo para baixo divide pela base. Notação científica escreve 3.000.000 como 3 × 10⁶.
+## Ordem das operações
+? qual conta fazer primeiro; o que resolver primeiro multiplicação ou soma; ordem das operações matemáticas; parênteses colchetes e chaves; como resolver expressão numérica
+Primeiro os parênteses, depois colchetes e chaves; em seguida potências e raízes; depois multiplicação e divisão, na ordem em que aparecem; por fim soma e subtração. Por isso 2 + 3 × 4 é 14, e não 20.
+## Ângulos
+? tipos de ângulo; o que é ângulo reto; o que é ângulo agudo; o que é ângulo obtuso; quantos graus tem um círculo; soma dos ângulos de um triângulo; quantos graus tem um ângulo reto; quantos graus tem um triângulo; quantos graus tem um quadrado
+O ângulo agudo tem menos de 90 graus, o reto tem 90, o obtuso fica entre 90 e 180, e o raso tem 180. A volta completa do círculo tem 360 graus. A soma dos ângulos internos de um triângulo é sempre 180 graus, e a de um quadrilátero, 360.
+## Tipos de triângulo
+? quais são os tipos de triângulo; o que é triângulo equilátero; o que é triângulo isósceles; o que é triângulo escaleno; diferença entre triângulo isósceles e equilátero
+Equilátero tem os três lados iguais e ângulos de 60 graus. Isósceles tem dois lados iguais. Escaleno tem os três diferentes. Pelos ângulos, o retângulo tem um de 90 graus, o acutângulo tem todos menores que 90 e o obtusângulo tem um maior.
+## Polígonos
+? quantos lados tem um hexágono; quantos lados tem um pentágono; quantos lados tem um octógono; o que é polígono; quantos lados tem um heptágono; quantos lados tem um decágono; o que é losango; o que é trapézio
+Polígono é a figura fechada de lados retos. Triângulo tem 3 lados, quadrilátero 4, pentágono 5, hexágono 6, heptágono 7, octógono 8, eneágono 9, decágono 10 e dodecágono 12. Losango tem quatro lados iguais; trapézio tem um par de lados paralelos.
+## Perímetro, área e volume
+? o que é perímetro; diferença entre perímetro e área; o que é volume; como calcular volume; como calcular perímetro; quantos metros quadrados tem um hectare; quantos litros tem um metro cúbico; quantos metros quadrados tem um alqueire
+Perímetro é a soma dos lados; área, o espaço dentro; volume, o quanto cabe. Uma sala de 3 por 4 metros tem 14 metros de perímetro e 12 m² de área; com 2,5 de altura, 30 m³. Um hectare tem 10.000 m² e um metro cúbico tem 1.000 litros. O alqueire paulista tem 24.200 m² e o mineiro, 48.400.
+## Círculo e circunferência
+? diferença entre círculo e circunferência; o que é raio do círculo; o que é diâmetro; comprimento da circunferência; diferença entre raio e diâmetro
+Circunferência é só a linha; círculo é a linha com tudo dentro. O raio vai do centro à borda, e o diâmetro atravessa pelo centro e é o dobro do raio. O comprimento é 2 × pi × raio, e a área, pi × raio ao quadrado.
+## Números romanos
+? como funcionam os números romanos; números romanos de 1 a 10; quanto vale o l em romano; quanto vale o d em romano; o que é mcm; século xxi é qual
+Os símbolos são I (1), V (5), X (10), L (50), C (100), D (500) e M (1.000). Somam-se da maior para a menor, e uma letra menor antes de outra maior subtrai: IV é 4, IX é 9, XL é 40. De 1 a 10: I, II, III, IV, V, VI, VII, VIII, IX, X. O século XXI, 21, começou em 2001.
+## Regras de divisibilidade
+? como saber se um número é divisível por 3; divisível por 9; regras de divisibilidade; como saber se um número é divisível por 4; divisível por 6
+Por 2: termina em par. Por 3: a soma dos algarismos é múltipla de 3. Por 4: os dois últimos formam múltiplo de 4. Por 5: termina em 0 ou 5. Por 6: vale para 2 e 3. Por 9: a soma é múltipla de 9. Por 10: termina em 0. Exemplo: 123 soma 6, então divide por 3.
+## Sequência de Fibonacci
+? o que é a sequência de fibonacci; quem foi fibonacci; o que é o número de ouro; proporção áurea
+Cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8, 13, 21. O italiano Fibonacci a apresentou em 1202, com um problema sobre coelhos. A divisão de um termo pelo anterior se aproxima de 1,618, o número de ouro, que aparece em girassóis e pinhas.
+## Dúzia, dezena e outras quantidades
+? quanto é uma dúzia; quantas unidades tem uma dúzia; quantos anos tem uma década; quantos anos tem um século; quantos anos tem um milênio; quantas dezenas tem uma centena; quantos quilos tem uma tonelada; quantos zeros tem um milhão; quantos quilos tem uma arroba
+Dezena são 10, dúzia são 12, centena são 100 e milheiro são 1.000. Uma década tem 10 anos, um século 100 e um milênio 1.000. Tonelada tem 1.000 quilos e a arroba tem 15 (14,69, arredondados). Um milhão tem 6 zeros e um bilhão, 9.
+## Seno, cosseno e tangente
+? o que é seno; o que é cosseno; o que é tangente; para que serve a trigonometria; seno de 30; o que é trigonometria
+No triângulo retângulo, seno é o cateto oposto dividido pela hipotenusa, cosseno é o adjacente dividido pela hipotenusa e tangente é o oposto dividido pelo adjacente. O seno de 30 graus é 0,5. Servem para medir alturas e distâncias sem ir até lá.
+## Função matemática
+? o que é uma função na matemática; o que é função afim; o que é função do primeiro grau; o que é função do segundo grau; o que é logaritmo; o que é uma parábola
+Função é uma regra que dá um resultado para cada entrada: em f(x) = 2x + 1, se x é 3, o resultado é 7. A do primeiro grau faz uma reta; a do segundo, uma parábola. Logaritmo pergunta a que número elevar a base: o de 100 na base 10 é 2.
+# esportes | Esportes
+## Regras básicas do futebol
+? quantos jogadores tem um time de futebol; quanto tempo dura uma partida de futebol; quantas substituições pode no futebol; tamanho do campo de futebol; o que é cartão vermelho; quem inventou o futebol; quem trouxe o futebol para o brasil; distância do pênalti; tamanho do gol
+São 11 jogadores de cada lado, em dois tempos de 45 minutos mais acréscimos. O pênalti é cobrado a 11 metros; o gol tem 7,32 por 2,44 metros. Dois amarelos ou um vermelho expulsam. A regra atual permite 5 substituições na maioria dos torneios. As regras modernas são inglesas, de 1863, e Charles Miller é lembrado por trazer o jogo ao Brasil, em 1894.
+## Vôlei
+? quantos jogadores tem um time de vôlei; quantos pontos tem um set de vôlei; quantos toques pode no vôlei; o que faz o líbero; altura da rede de vôlei; quem inventou o vôlei; quanto tempo dura uma partida de vôlei
+São 6 jogadores em quadra. Não há tempo fixo de partida: ganha quem vence 3 sets de 25 pontos, com 2 de diferença; o quinto set vai a 15. Cada time pode dar 3 toques, sem contar o bloqueio. A rede tem 2,43 metros no masculino e 2,24 no feminino. O líbero só defende. Foi criado por William Morgan nos Estados Unidos, em 1895.
+## Basquete
+? quantos jogadores tem um time de basquete; quanto tempo dura uma partida de basquete; quem inventou o basquete; altura da cesta de basquete; quanto vale a cesta de três
+São 5 jogadores em quadra. No padrão internacional são 4 períodos de 10 minutos; na NBA, de 12. A cesta fica a 3,05 metros. Vale 1 ponto no lance livre, 2 dentro da linha e 3 de fora. James Naismith criou o jogo em 1891, nos Estados Unidos.
+## Pelé
+? quem foi pelé; quando nasceu pelé; quando pelé morreu; quantas copas pelé ganhou; quantos gols pelé fez; qual o nome verdadeiro do pelé; onde pelé nasceu; rei do futebol
+Edson Arantes do Nascimento, o Pelé, nasceu em 23 de outubro de 1940, em Três Corações, Minas Gerais, e morreu em 29 de dezembro de 2022. É o único jogador com três Copas do Mundo: 1958, 1962 e 1970. Brilhou no Santos e no Cosmos. A conta de mais de 1.280 gols inclui amistosos.
+## Ayrton Senna
+? quem foi ayrton senna; quando ayrton senna morreu; como ayrton senna morreu; quantos títulos ayrton senna ganhou; onde ayrton senna morreu; pilotos brasileiros campeões da fórmula 1
+Ayrton Senna (1960 a 1994) foi tricampeão mundial de Fórmula 1, em 1988, 1990 e 1991. Morreu em um acidente em 1º de maio de 1994, no circuito de Ímola, na Itália. Os outros campeões brasileiros foram Emerson Fittipaldi, duas vezes, e Nelson Piquet, três.
+## Primeira Copa do Mundo
+? quando foi a primeira copa do mundo; onde foi a primeira copa do mundo; quem ganhou a primeira copa do mundo; de quantos em quantos anos tem copa; quanto foi brasil e alemanha em 2014; o que foi o maracanaço; quem é a marta do futebol
+A primeira Copa foi no Uruguai, em 1930, vencida pelos donos da casa. Acontece a cada 4 anos. No Brasil foram duas: em 1950, com a derrota para o Uruguai no Maracanã, e em 2014, com o 7 a 1 da Alemanha na semifinal. Marta foi eleita seis vezes a melhor jogadora do mundo.
+## Olimpíadas
+? o que são as olimpíadas; quando foi a primeira olimpíada; onde surgiram as olimpíadas; o que significam os anéis olímpicos; de quantos em quantos anos tem olimpíada; quando foi a olimpíada no brasil; o que são as paralimpíadas
+Os Jogos nasceram em Olímpia, na Grécia Antiga, em 776 a.C., segundo a tradição, e os modernos começaram em Atenas, em 1896, com Pierre de Coubertin. Acontecem a cada 4 anos. O Rio de Janeiro sediou os de 2016. Os cinco anéis representam os continentes unidos. As Paralimpíadas reúnem atletas com deficiência.
+## Capoeira
+? o que é capoeira; origem da capoeira; quem criou a capoeira; quem foi mestre bimba; o que é berimbau; capoeira angola e regional
+Capoeira é uma mistura de luta, dança e música criada por africanos escravizados e seus descendentes no Brasil. Foi crime até o século 20. Mestre Bimba criou o estilo regional, e Mestre Pastinha preservou a Angola. O berimbau comanda o ritmo. A roda de capoeira é patrimônio da humanidade pela Unesco desde 2014.
+# arte | Arte
+## Van Gogh
+? quem foi van gogh; quem pintou a noite estrelada; por que van gogh cortou a orelha; quando van gogh morreu; quem pintou os girassóis
+Vincent van Gogh (1853 a 1890) foi um pintor holandês, autor de A Noite Estrelada, de 1889, e da série Girassóis. Sofria de crises mentais e cortou parte da orelha em 1888. Morreu na França aos 37 anos, quase sem ter vendido quadros, e hoje é um dos artistas mais valorizados.
+## Pablo Picasso
+? quem foi picasso; quem pintou guernica; o que é guernica; quem criou o cubismo; onde picasso nasceu
+Pablo Picasso (1881 a 1973) foi um pintor espanhol, nascido em Málaga. Com Georges Braque criou o cubismo, que mostra as coisas por vários lados ao mesmo tempo. Guernica, de 1937, retrata o horror do bombardeio de uma cidade na Guerra Civil Espanhola e está em Madri.
+## Michelangelo
+? quem foi michelangelo; quem pintou a capela sistina; quem esculpiu o davi; quem pintou a criação de adão; o que é a capela sistina; quem pintou a última ceia; quem foi leonardo da vinci
+Michelangelo (1475 a 1564), italiano, esculpiu o Davi e a Pietà e pintou o teto da Capela Sistina, no Vaticano, com A Criação de Adão. Leonardo da Vinci (1452 a 1519), da mesma época, pintou a Mona Lisa e A Última Ceia, e também estudou anatomia e máquinas.
+## Tarsila do Amaral e a arte brasileira
+? quem foi tarsila do amaral; quem pintou o abaporu; quem foi candido portinari; quem foi aleijadinho; quem pintou os operários; artistas brasileiros famosos; quando foi pintado o abaporu
+Tarsila do Amaral (1886 a 1973) pintou o Abaporu, em 1928, e Operários, em 1933. Candido Portinari pintou O Lavrador de Café e os painéis Guerra e Paz, na sede da ONU. Aleijadinho esculpiu os profetas de Congonhas, em Minas Gerais, no barroco dos séculos 18 e 19.
+## Oscar Niemeyer
+? quem foi oscar niemeyer; quem projetou o congresso nacional; quem projetou a igreja da pampulha; quando niemeyer morreu; quem foi lúcio costa
+Oscar Niemeyer (1907 a 2012) foi o arquiteto brasileiro das curvas de concreto. Projetou o Congresso, a Catedral e o Palácio da Alvorada, em Brasília, a igreja da Pampulha, em Belo Horizonte, e o Museu de Arte Contemporânea de Niterói. O plano urbano de Brasília é de Lúcio Costa.
+# literatura | Literatura
+## Dom Casmurro
+? quem escreveu dom casmurro; do que fala dom casmurro; quando foi publicado dom casmurro; resumo de dom casmurro; capitu traiu bentinho
+Dom Casmurro é um romance de Machado de Assis publicado na virada de 1899 para 1900. Bentinho conta sua história de amor com Capitu e o ciúme de que ela o teria traído com o amigo Escobar. O livro nunca confirma: só temos a versão dele, e é aí que está a graça.
+## Shakespeare
+? quem foi shakespeare; quem escreveu romeu e julieta; quem escreveu hamlet; ser ou não ser eis a questão; onde shakespeare nasceu
+William Shakespeare (1564 a 1616) foi um dramaturgo e poeta inglês, nascido em Stratford-upon-Avon. Escreveu Romeu e Julieta, Hamlet, de onde vem "ser ou não ser, eis a questão", Macbeth, Otelo e Sonho de uma Noite de Verão, além de 154 sonetos.
+## Dom Quixote
+? quem escreveu dom quixote; do que fala dom quixote; quem foi cervantes; quem é sancho pança; quando foi publicado dom quixote
+Dom Quixote é do espanhol Miguel de Cervantes, publicado em duas partes, em 1605 e 1615. Um fidalgo que leu livros de cavalaria demais sai pelo mundo como cavaleiro, com o escudeiro Sancho Pança, e luta contra moinhos achando que são gigantes. É considerado o primeiro romance moderno.
+## Monteiro Lobato
+? quem foi monteiro lobato; quem escreveu o sítio do picapau amarelo; personagens do sítio do picapau amarelo; quem criou a emília; quem criou o jeca tatu
+Monteiro Lobato (1882 a 1948), paulista de Taubaté, criou o Sítio do Picapau Amarelo, com Emília, Visconde de Sabugosa, Narizinho, Pedrinho, Dona Benta e Tia Nastácia, e também o Jeca Tatu. Trechos de sua obra são criticados hoje por racismo.
+## Carlos Drummond de Andrade
+? quem foi carlos drummond de andrade; quem escreveu no meio do caminho tinha uma pedra; quem escreveu e agora josé; onde drummond nasceu; quem escreveu a canção do exílio; quem foi manuel bandeira
+Carlos Drummond de Andrade (1902 a 1987), mineiro de Itabira, é um dos maiores poetas brasileiros. São dele "No meio do caminho", da pedra famosa, e "José", do verso "E agora, José?". Já a Canção do Exílio, "Minha terra tem palmeiras", é de Gonçalves Dias.
+## Clarice Lispector
+? quem foi clarice lispector; quem escreveu a hora da estrela; onde clarice lispector nasceu; livros de clarice lispector
+Clarice Lispector (1920 a 1977) nasceu na Ucrânia e veio bebê para o Brasil, vivendo em Maceió, no Recife e no Rio. Escreveu Perto do Coração Selvagem, Laços de Família, A Paixão Segundo G.H. e A Hora da Estrela, sobre a alagoana Macabéa. Muitas frases que circulam na internet com o nome dela são falsas.
+## Jorge Amado
+? quem foi jorge amado; quem escreveu capitães da areia; quem escreveu gabriela cravo e canela; quem escreveu dona flor e seus dois maridos; livros de jorge amado
+Jorge Amado (1912 a 2001), baiano, retratou o povo e a cultura da Bahia. Escreveu Capitães da Areia (1937), Gabriela, Cravo e Canela (1958), Dona Flor e Seus Dois Maridos (1966) e Tieta do Agreste (1977). É um dos brasileiros mais traduzidos.
+## Guimarães Rosa e Graciliano Ramos
+? quem escreveu grande sertão veredas; quem foi guimarães rosa; quem escreveu vidas secas; quem foi graciliano ramos; quem escreveu o quinze; quem foi rachel de queiroz
+Guimarães Rosa, mineiro, escreveu Grande Sertão: Veredas, de 1956, famoso pela linguagem inventada. Graciliano Ramos, alagoano, escreveu Vidas Secas, de 1938, sobre a família de Fabiano e a cachorra Baleia. Rachel de Queiroz, cearense, escreveu O Quinze, de 1930, sobre a seca de 1915.
+## O Cortiço e outros clássicos escolares
+? quem escreveu o cortiço; quem escreveu iracema; quem escreveu a moreninha; quem escreveu macunaíma; quem escreveu o guarani; quem escreveu memórias de um sargento de milícias; quem foi josé de alencar; quem escreveu triste fim de policarpo quaresma
+O Cortiço, de 1890, é de Aluísio Azevedo. Iracema e O Guarani são de José de Alencar. A Moreninha é de Joaquim Manuel de Macedo. Memórias de um Sargento de Milícias é de Manuel Antônio de Almeida. Triste Fim de Policarpo Quaresma é de Lima Barreto, e Macunaíma, de Mário de Andrade.
+## Autores de livros famosos
+? quem escreveu harry potter; quem escreveu o pequeno príncipe; quem escreveu senhor dos anéis; quem escreveu sherlock holmes; quem escreveu o diário de anne frank; quem escreveu o alquimista; quem escreveu 1984; quem escreveu os miseráveis; quem escreveu frankenstein
+Harry Potter é de J. K. Rowling; O Pequeno Príncipe, de Antoine de Saint-Exupéry; O Senhor dos Anéis, de J. R. R. Tolkien; Sherlock Holmes, de Arthur Conan Doyle; O Alquimista, do brasileiro Paulo Coelho; 1984, de George Orwell; Os Miseráveis, de Victor Hugo; Frankenstein, de Mary Shelley.
+## Cecília Meireles e Fernando Pessoa
+? quem foi cecília meireles; quem foi fernando pessoa; heterônimos de fernando pessoa; quem escreveu ou isto ou aquilo; quem foi camões; quem escreveu os lusíadas; tudo vale a pena se a alma não é pequena
+Cecília Meireles (1901 a 1964), carioca, escreveu Romanceiro da Inconfidência e o infantil Ou Isto ou Aquilo. Fernando Pessoa (1888 a 1935), português, criou os heterônimos Alberto Caeiro, Ricardo Reis e Álvaro de Campos, e escreveu "tudo vale a pena se a alma não é pequena". Luís de Camões escreveu Os Lusíadas, de 1572.
+# musica | Música
+## Beethoven, Mozart e Bach
+? quem foi beethoven; quem foi mozart; beethoven era surdo; quem compôs a nona sinfonia; quem foi bach; quem compôs as quatro estações; quem compôs für elise
+Ludwig van Beethoven (1770 a 1827), alemão, compôs a Nona Sinfonia quando já estava surdo, e também Für Elise. Wolfgang Amadeus Mozart (1756 a 1791), austríaco, compunha desde criança. Johann Sebastian Bach (1685 a 1750) é o grande nome do barroco, e As Quatro Estações são do italiano Vivaldi.
+## Bossa nova e samba
+? o que é bossa nova; quem criou a bossa nova; quem compôs garota de ipanema; quem foi tom jobim; origem do samba; primeiro samba gravado; quem foi cartola; quem foi noel rosa
+O samba nasceu da cultura negra, da Bahia e do Rio, e "Pelo Telefone", de 1916, registrado por Donga, é tido como o primeiro gravado com esse nome. A bossa nova surgiu no Rio no fim dos anos 1950, com João Gilberto, Tom Jobim e Vinicius de Moraes. Tom e Vinicius fizeram Garota de Ipanema, de 1962. Cartola e Noel Rosa são grandes sambistas.
+## Luiz Gonzaga e o forró
+? quem foi luiz gonzaga; quem canta asa branca; quem compôs asa branca; rei do baião; origem do forró; o que é baião; onde luiz gonzaga nasceu
+Luiz Gonzaga (1912 a 1989), nascido em Exu, Pernambuco, é o Rei do Baião e levou a música do sertão ao país todo com sanfona, zabumba e triângulo. Asa Branca, de 1947, é dele com Humberto Teixeira. O forró reúne ritmos como baião, xote e xaxado.
+## Beatles e outros nomes da música
+? quem foram os beatles; quais são os integrantes dos beatles; quem foi michael jackson; quem foi elvis presley; rei do pop; rei do rock; quando john lennon morreu; quem foi freddie mercury; quando morreu elvis presley; quando morreu michael jackson
+Os Beatles, de Liverpool, na Inglaterra, eram John Lennon, Paul McCartney, George Harrison e Ringo Starr; a banda acabou em 1970, e Lennon foi assassinado em 1980. Elvis Presley (1935 a 1977) é o Rei do Rock, e Michael Jackson (1958 a 2009), o Rei do Pop. Freddie Mercury foi a voz do Queen e morreu em 1991.
+# antropologia | Antropologia
+## Folclore brasileiro
+? o que é folclore; lendas do folclore brasileiro; quem é o saci pererê; o que é a curupira; lenda da iara; lenda do boto; mula sem cabeça; quando é o dia do folclore; lenda do lobisomem
+Folclore é o conjunto de lendas, festas, músicas e costumes de um povo; o dia é 22 de agosto. O Saci tem uma perna só, gorro vermelho e faz travessuras. O Curupira protege a mata com os pés virados para trás. A Iara atrai com o canto, o Boto vira moço em noite de festa e a Mula sem cabeça solta fogo.
+## Festa junina
+? origem da festa junina; o que se comemora na festa junina; quando é são joão; santos da festa junina; comidas de festa junina; por que tem fogueira na festa junina; o que é quadrilha
+As festas juninas celebram Santo Antônio (13 de junho), São João (24) e São Pedro (29). Vieram de Portugal e se misturaram a costumes indígenas e africanos, com destaque para o milho: pamonha, canjica, bolo. A quadrilha vem de uma dança francesa. As maiores festas são em Campina Grande, na Paraíba, e Caruaru, em Pernambuco.
+## Carnaval
+? origem do carnaval; por que a data do carnaval muda; como calcular a data do carnaval; o que é a quarta-feira de cinzas; o que é frevo; o que é a quaresma; quando é o carnaval
+O carnaval vem de festas europeias de antes da Quaresma, os 40 dias de preparação para a Páscoa. A data muda porque a terça-feira de carnaval cai 47 dias antes da Páscoa. No Brasil ele ganhou samba, frevo, maracatu e trio elétrico, com as escolas do Rio, os blocos de Salvador e o carnaval de Olinda e Recife.
+## Páscoa
+? o que é a páscoa; por que a data da páscoa muda; o que significa a páscoa; por que o coelho é símbolo da páscoa; o que significa o ovo de páscoa; páscoa judaica
+Para os cristãos, a Páscoa celebra a ressurreição de Jesus; para os judeus, Pessach lembra a saída do Egito. A Páscoa cristã cai no domingo depois da primeira lua cheia a partir de 21 de março, por isso varia entre 22 de março e 25 de abril. Coelho e ovo são símbolos de fertilidade e vida nova.
+## Natal
+? por que comemoramos o natal em 25 de dezembro; origem do papai noel; o que significa o natal; por que montamos a árvore de natal; o que é missa do galo; quando montar a árvore de natal; dia de reis
+O Natal celebra o nascimento de Jesus; a Bíblia não diz o dia, e 25 de dezembro foi fixado pela Igreja em Roma no século 4. O Papai Noel vem de São Nicolau, bispo que ajudava os pobres. Costuma-se montar a árvore no começo do Advento, uns quatro domingos antes, e desmontar em 6 de janeiro, Dia de Reis.
+# educacao | Educação
+## Paulo Freire
+? quem foi paulo freire; o que paulo freire defendia; pedagogia do oprimido; patrono da educação brasileira; quem foi anísio teixeira
+Paulo Freire (1921 a 1997), pernambucano, criou um método de alfabetizar adultos a partir das palavras do dia a dia deles e defendeu uma educação com diálogo e pensamento crítico. Escreveu Pedagogia do Oprimido, viveu no exílio durante a ditadura e é patrono da educação brasileira desde 2012.
+# comunicacao | Comunicação
+## Mauricio de Sousa e Walt Disney
+? quem criou a turma da mônica; quem é mauricio de sousa; quem criou o mickey; quem foi walt disney; primeiro personagem do mauricio de sousa; primeiro filme da disney; quem criou o cebolinha
+Mauricio de Sousa, paulista nascido em 1935, criou a Turma da Mônica; os primeiros personagens foram Bidu e Franjinha, em 1959, e a Mônica veio em 1963, inspirada na filha dele. Walt Disney (1901 a 1966), americano, criou o Mickey em 1928 com Ub Iwerks, e lançou Branca de Neve, seu primeiro longa, em 1937.
+## Oscar e Nobel
+? o que é o oscar; o que é o prêmio nobel; quem criou o prêmio nobel; quais são os prêmios nobel; o brasil já ganhou o oscar; o brasil já ganhou o nobel; quem foi alfred nobel
+O Nobel, criado pelo testamento do sueco Alfred Nobel, inventor da dinamite, premia desde 1901 Física, Química, Medicina, Literatura e Paz; Economia veio depois. O Oscar premia o cinema desde 1929. O Brasil ganhou o Oscar de filme internacional em 2025, com Ainda Estou Aqui, e não tem Nobel entregue a um brasileiro por seu trabalho no país.
