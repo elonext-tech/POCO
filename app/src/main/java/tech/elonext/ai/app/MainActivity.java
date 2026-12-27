@@ -193,7 +193,7 @@ public final class MainActivity extends Activity {
         super.onResume(); visible = true;
         // T64: the core asks for location only when the owner saves a place or creates a place routine; the dialog needs this screen.
         PlaceWatcher.asker = () -> runOnUiThread(this::askLocation);
-        if ("Assistente do Android".equals(current)) refresh(); if (planet != null) planet.resumeRendering(); }
+        if ("Assistente do Android".equals(current) || PermissionCenter.SCREEN.equals(current)) refresh(); if (planet != null) planet.resumeRendering(); }
 
     @Override protected void onPause() { visible = false; PlaceWatcher.asker = null; if (planet != null) planet.pauseRendering(); super.onPause(); }
 
@@ -323,6 +323,7 @@ public final class MainActivity extends Activity {
             case "Lembretes": return reminders();
             case "Rotinas": return routines();
             case "Privacidade": return privacy();
+            case PermissionCenter.SCREEN: return PermissionCenter.build(this, core);
             case "Proteção": return protection();
             case "Integrações": return integrations();
             case "Aparência": return appearance();
@@ -1621,6 +1622,11 @@ public final class MainActivity extends Activity {
         String fit = ModelPacks.recommended(core.catalog, snap.totalRamMb, smart, advanced), recommended = fit == null ? "lite" : fit;   // nothing fits this minute: the lightest set
         // One choice first: the set that fits this phone. Everything else is a fold away.
         Ui.add(col, packCard(recommended, snap.totalRamMb, ModelPacks.budgetFor(recommended, smart, advanced), true));
+        Switch wifi = Ui.target(new Switch(this));
+        wifi.setText("Baixar só no Wi-Fi"); wifi.setTextColor(Ui.TEXT); wifi.setTextSize(16);
+        wifi.setChecked(core.prefs.getBoolean("models_wifi_only", true));
+        wifi.setOnCheckedChangeListener((v, yes) -> core.prefs.edit().putBoolean("models_wifi_only", yes).apply());
+        Ui.add(col, wifi);
         List<ModelSpec> rest = new ArrayList<>();
         for (ModelSpec s : core.catalog) if (isInstalled(s.id) || downloadStatus.containsKey(s.id) || core.installer.state(s.id) == ModelInstaller.State.PAUSED) Ui.add(col, modelCard(s)); else rest.add(s);
         Ui.add(col, Ui.fold(this, "Outros conjuntos", b -> { for (String p : ModelPacks.PACKS) if (!p.equals(recommended)) Ui.add(b, packCard(p, snap.totalRamMb, ModelPacks.budgetFor(p, smart, advanced), false)); }));
@@ -1851,6 +1857,8 @@ public final class MainActivity extends Activity {
                             long now = System.currentTimeMillis();
                             if (now - last[0] < 500) return;
                             last[0] = now;
+                            // Left the Wi-Fi halfway: stops here and keeps what was downloaded.
+                            if (cm != null && core.prefs.getBoolean("models_wifi_only", true) && cm.isActiveNetworkMetered()) core.installer.pause(id);
                             downloadStatus.put(id, String.format(Locale.ROOT, "%.1f%% %s de %s", size > 0 ? got * 100.0 / size : 0, Ui.size(got), Ui.size(size)));
                             task(size > 0 ? (float) got / size : -1f);
                             if ("Modelos".equals(current)) refresh();
@@ -1877,7 +1885,9 @@ public final class MainActivity extends Activity {
                 refresh();
             });
         };
-        if (cm != null && cm.isActiveNetworkMetered())
+        if (cm != null && cm.isActiveNetworkMetered() && core.prefs.getBoolean("models_wifi_only", true))
+            Ui.info(this, "Esperando o Wi-Fi", "\"Baixar só no Wi-Fi\" está ligado e esta rede cobra por uso. Conecte ao Wi-Fi ou desligue a opção em Modelos. Faltam " + Ui.size(total) + ".");
+        else if (cm != null && cm.isActiveNetworkMetered())
             Ui.confirm(this, "Rede móvel", "Você está numa rede com cobrança por uso. Baixar " + Ui.size(total) + " mesmo assim?", "Baixar", go);
         else go.run();
     }
@@ -2254,7 +2264,7 @@ public final class MainActivity extends Activity {
         StringBuilder b = new StringBuilder();
         b.append("Versão ").append(BuildConfig.VERSION_NAME).append(" · Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(") · ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
         b.append("Aparelho: ").append(core.device.snapshot()).append('\n');
-        b.append(core.device.runtime == null ? "Runtime POCO: usando só as leituras do app" : core.device.runtime.describe()).append('\n');
+        b.append(core.device.runtime == null ? "Runtime do aparelho: usando só as leituras do app" : core.device.runtime.describe()).append('\n');
         b.append("Voz: ").append(core.voice().status().replace("\n", " · ")).append('\n');
         b.append("Orçamento: ").append(core.ai.budget()).append('\n');
         b.append("Segundo plano: ").append(core.background.state());
@@ -2580,7 +2590,7 @@ public final class MainActivity extends Activity {
             Ui.body(this, on ? "Estou esperando você chamar. O som é processado no aparelho e não é guardado." : "Nada está sendo ouvido."),
             on ? Ui.actions(this, Ui.button(this, "Desligar o microfone", true, v -> { homeAction(tech.elonext.ai.design.AssistantState.Action.PAUSE); content.postDelayed(this::refresh, 400); })) : null));
         Ui.add(col, Ui.card(this, Ui.label(this, "Permissões"), Ui.body(this, "Você pode rever o que o aplicativo acessa quando quiser."),
-            Ui.actions(this, Ui.button(this, "Abrir permissões do Android", false, v -> startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", getPackageName(), null)))))));
+            Ui.actions(this, Ui.button(this, "Ver permissões", false, v -> show(PermissionCenter.SCREEN)))));
         col.addView(Ui.label(this, "Apagar"));
         Ui.add(col, Ui.actions(this,
             Ui.danger(this, "Apagar todo o histórico", v -> Ui.confirm(this, "Apagar todo o histórico de conversas",

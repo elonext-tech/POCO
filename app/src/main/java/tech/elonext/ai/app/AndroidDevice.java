@@ -16,7 +16,8 @@ import java.util.TreeMap;
  * Carries out {@link DeviceCommands} with public intents only (§25): the launcher intent of an installed app, the web
  * search and VIEW intents, AlarmClock's set-alarm and set-timer (the clock app shows them), and ACTION_DIAL, which only
  * fills the number in the dialer. Success means Android accepted the intent and an app resolved it; the reply says so
- * in those words. No accessibility service, no call permission, no root.
+ * in those words. Calendar, notifications and taps on other apps work only after the owner turns each one on in Android
+ * ({@link PermissionCenter}). No call permission, no root.
  */
 final class AndroidDevice implements DeviceCommands.Executor {
     private final Context context;
@@ -64,6 +65,78 @@ final class AndroidDevice implements DeviceCommands.Executor {
     private static String missingEyes(String action) {
         Core core = Core.existing();
         return core == null || VisionAnswer.missing(core, "read") == null ? null : VisionAnswer.missing(core, action);
+    }
+
+    @Override public String missing(DeviceCommands.Kind k) {
+        switch (k) {
+            case CALENDAR: return PhoneRead.calendar(context) ? null : "Para ler a agenda, preciso da sua permissão. Libere no pedido do Android e peça de novo.";
+            case NOTICES: case REPLY: return NoticeReader.allowed(context) ? null : "Para ler as notificações, libere \"Ler notificações\" na tela que abri e peça de novo.";
+            case TOUCH: return ScreenTouch.allowed(context) ? null : "Para tocar na tela de outros aplicativos, libere \"Tocar na tela\" na tela que abri e peça de novo.";
+            default: return null;
+        }
+    }
+
+    @Override public String[] replyTarget(String name) {
+        java.util.List<tech.elonext.ai.agent.Notices.Item> all = NoticeReader.items(context);
+        tech.elonext.ai.agent.Notices.Item i = all == null ? null : tech.elonext.ai.agent.Notices.toReply(all, name);
+        return i == null ? null : new String[] {i.key, tech.elonext.ai.util.Text.clip(i.who, 60), tech.elonext.ai.util.Text.clip(i.app, 60)};
+    }
+
+    /** Asks for what is missing: Android's own question for the calendar, the explained list for the special accesses. */
+    private DeviceCommands.Result askFor(DeviceCommands.Kind k, String why) {
+        try {
+            start(k == DeviceCommands.Kind.CALENDAR ? AskPermission.of(context, android.Manifest.permission.READ_CALENDAR)
+                : new Intent(context, MainActivity.class).putExtra("open", PermissionCenter.SCREEN).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        } catch (ActivityNotFoundException | SecurityException e) { return new DeviceCommands.Result(false, why.replace(" na tela que abri", " em Central, Privacidade, Permissões")); }
+        return new DeviceCommands.Result(false, why);
+    }
+
+    private DeviceCommands.Result notices(DeviceCommands.Command c) {
+        if (c.kind == DeviceCommands.Kind.REPLY) return NoticeReader.reply(context, c.arg("key"), c.arg("name"), c.arg("text"));
+        if ("playing".equals(c.arg("action"))) return NoticeReader.playing(context);
+        java.util.List<tech.elonext.ai.agent.Notices.Item> all = NoticeReader.items(context);
+        return all == null ? new DeviceCommands.Result(false, "O Android está ligando a leitura das notificações. Peça de novo em alguns segundos.")
+            : new DeviceCommands.Result(true, tech.elonext.ai.agent.Notices.describe(all, c.arg("app"), "true".equals(c.arg("messages"))), true);
+    }
+
+    private DeviceCommands.Result touch(DeviceCommands.Command c, String pkg) {
+        ScreenTouch screen = ScreenTouch.live();
+        if (screen == null) return new DeviceCommands.Result(false, "O Android ainda não ligou o toque na tela. Desligue e ligue o ELONEXT em Acessibilidade e peça de novo.");
+        if (pkg != null) {
+            Intent i = context.getPackageManager().getLaunchIntentForPackage(pkg);
+            if (i == null) return new DeviceCommands.Result(false, "Não consegui abrir " + c.arg("app") + ".");
+            start(i);
+        }
+        try { return new tech.elonext.ai.agent.ScreenAgent(screen, () -> Thread.currentThread().isInterrupted()).run(pkg, context.getPackageName(), java.util.Arrays.asList(c.arg("steps").split("\n"))); }
+        catch (InterruptedException e) { Thread.currentThread().interrupt(); return new DeviceCommands.Result(false, "Cancelado."); }
+    }
+
+    /** The app each phone uses for this, whatever its maker calls it. */
+    private DeviceCommands.Result role(DeviceCommands.Command c, String role) {
+        String done = "Abri " + c.arg("app") + ".";
+        switch (role) {
+            case "dialer": return first(done, c, new Intent(Intent.ACTION_DIAL));
+            case "contacts": return first(done, c, new Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI), category(Intent.CATEGORY_APP_CONTACTS));
+            case "browser": return first(done, c, category(Intent.CATEGORY_APP_BROWSER), new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com")));
+            case "calculator": return first(done, c, category(Intent.CATEGORY_APP_CALCULATOR));
+            case "calendar": return first(done, c, category(Intent.CATEGORY_APP_CALENDAR), new Intent(Intent.ACTION_VIEW, Uri.parse("content://com.android.calendar/time/" + System.currentTimeMillis())));
+            case "gallery": return first(done, c, category(Intent.CATEGORY_APP_GALLERY), new Intent(Intent.ACTION_VIEW).setType("image/*"));
+            case "messaging": return first(done, c, category(Intent.CATEGORY_APP_MESSAGING), new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:")));
+            case "email": return first(done, c, category(Intent.CATEGORY_APP_EMAIL), new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")));
+            case "music": return first(done, c, category(Intent.CATEGORY_APP_MUSIC));
+            case "maps": return first(done, c, category(Intent.CATEGORY_APP_MAPS), new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0")));
+            case "market": return first(done, c, category(Intent.CATEGORY_APP_MARKET), new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=")));
+            case "files": return first(done, c, category("android.intent.category.APP_FILES"), new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS));
+            case "clock": return first(done, c, new Intent(AlarmClock.ACTION_SHOW_ALARMS));
+            case "camera": return first(done, c, new Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
+            default: return new DeviceCommands.Result(false, "Não sei abrir isso neste celular.");
+        }
+    }
+    private static Intent category(String c) { return Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, c); }
+
+    private static String address(String said) {
+        String a = said.trim().toLowerCase(java.util.Locale.ROOT).replace(" arroba ", "@").replace(" ponto ", ".");
+        return a.matches("[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}") ? a : null;
     }
 
     @Override public boolean seeing() { return VisionActivity.open != null; }
@@ -134,10 +207,30 @@ final class AndroidDevice implements DeviceCommands.Executor {
         }
         android.app.KeyguardManager kg = (android.app.KeyguardManager) context.getSystemService(Context.KEYGUARD_SERVICE);
         if (kg != null && kg.isKeyguardLocked()) return new DeviceCommands.Result(false, "Desbloqueie o aparelho para eu " + c.describe() + ".");
+        String lacks = missing(c.kind);
+        if (lacks != null) return askFor(c.kind, lacks);
         PackageManager pm = context.getPackageManager();
         Intent i;
         String done;
         switch (c.kind) {
+            case CALENDAR: return PhoneRead.agenda(context, c.arg("range"));
+            case NOTICES: case REPLY: return notices(c);
+            case PHONE: return PhoneRead.about(context, c.arg("what"), launchableApps());
+            case TOUCH: return touch(c, pkg);
+            case CHAT: {
+                boolean telegram = "telegram".equals(c.arg("app"));
+                String who = c.arg("name") == null ? "a conversa" : c.arg("name");
+                Intent text = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, c.arg("text"));
+                DeviceCommands.Result r = first("O texto está pronto no " + (telegram ? "Telegram" : "WhatsApp") + ". Escolha " + who + " e toque em enviar; eu não envio sozinho.", c,
+                    new Intent(text).setPackage(telegram ? "org.telegram.messenger" : "com.whatsapp"), new Intent(text).setPackage(telegram ? "org.telegram.messenger.web" : "com.whatsapp.w4b"));
+                return r.ok ? r : new DeviceCommands.Result(false, "O " + (telegram ? "Telegram" : "WhatsApp") + " não está instalado neste celular.");
+            }
+            case EMAIL: {
+                String to = c.arg("to") == null ? null : address(c.arg("to"));
+                Intent mail = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + (to == null ? "" : Uri.encode(to, "@"))));
+                if (c.arg("text") != null) mail.putExtra(Intent.EXTRA_TEXT, c.arg("text"));
+                return first("Abri o e-mail" + (c.arg("to") != null && to == null ? "; escolha o endereço de " + c.arg("to") : "") + ". Confira e toque em enviar; eu não envio sozinho.", c, mail);
+            }
             case VISION: return vision(c);
             case SCREEN_LOOK:
                 start(new Intent(context, ScreenAsk.class).putExtra("action", c.arg("action")));
@@ -170,6 +263,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
                     return new DeviceCommands.Result(true, home ? "Fechei." : "Aqui está.");
                 } catch (ActivityNotFoundException | SecurityException e) { return new DeviceCommands.Result(false, "O Android não deixou abrir a tela agora."); }
             case OPEN_APP:
+                if (pkg != null && pkg.startsWith("role:")) return role(c, pkg.substring(5));
                 i = pkg == null ? null : pm.getLaunchIntentForPackage(pkg);
                 done = "Pedi ao Android para abrir " + c.arg("app") + ".";
                 break;

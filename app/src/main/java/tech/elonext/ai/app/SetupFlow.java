@@ -71,6 +71,7 @@ final class SetupFlow {
                     question("Sua voz é o controle", "Para ouvir e falar sem internet, baixo as partes de voz uma vez (" + Ui.size(ModelPacks.bytes(missing)) + ").");
                     Ui.add(box, Ui.button(a, "Baixar a voz", true, v -> { a.installAll(missing, "Voz"); a.toast("Baixando. Pode continuar a configuração."); }));
                 }
+                Ui.add(box, Ui.muted(a, "Este celular: " + PhoneRead.about(a, "model", java.util.Collections.emptyMap()).text));
                 if (!a.hasMic()) Ui.add(box, Ui.button(a, "Liberar o microfone", missing.isEmpty(), v -> a.withMic(this::draw)));
                 break;
             }
@@ -94,6 +95,7 @@ final class SetupFlow {
             case 3: {
                 question("Assistente do celular", "Escolha o ELONEXT como assistente digital para abrir aplicativos por voz com a tela em outro lugar.");
                 Ui.add(box, Ui.button(a, "Escolher assistente", true, v -> a.show("Assistente do Android")));
+                Ui.add(box, Ui.button(a, "Ver permissões", false, v -> a.show(PermissionCenter.SCREEN)));
                 break;
             }
             default: {

@@ -101,6 +101,12 @@ final class Core {
         ai.setWakeNames(prefs.getString("voice_wake", null));
         wakeNamesChanged = (p, key) -> { if ("voice_wake".equals(key)) ai.setWakeNames(p.getString("voice_wake", null)); };
         prefs.registerOnSharedPreferenceChangeListener(wakeNamesChanged);
+        ai.setRenamed(name -> {   // "seu nome agora é Fênix": the new name joins the ones that already wake the assistant
+            java.util.List<String> names = new java.util.ArrayList<>(tech.elonext.ai.voice.WakeWord.names(prefs.getString("voice_wake", null)));
+            names.removeIf(n -> n.equalsIgnoreCase(name));
+            names.add(0, name);
+            prefs.edit().putString("voice_wake", String.join(", ", names)).apply();
+        });
         ai.setSpokenReplies(new Intelligence.SpokenReplies() {   // "me responde por voz", "fala mais devagar"
             @Override public void set(boolean on) { prefs.edit().putBoolean("speak", on).putBoolean("voice_speak", on).apply(); }
             @Override public boolean adjust(String how) {

@@ -10,7 +10,7 @@ ANDROID = "{http://schemas.android.com/apk/res/android}"
 ALLOWED = {
     "INTERNET", "ACCESS_NETWORK_STATE", "RECORD_AUDIO", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_MICROPHONE",
     "FOREGROUND_SERVICE_MEDIA_PROJECTION", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "PACKAGE_USAGE_STATS",
-    "SET_ALARM", "CAMERA", "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "USE_BIOMETRIC",
+    "SET_ALARM", "CAMERA", "READ_CALENDAR", "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "USE_BIOMETRIC",
 }
 
 
@@ -23,10 +23,22 @@ class AppPolicy(unittest.TestCase):
         names = {p.get(ANDROID + "name").rsplit(".", 1)[1] for p in self.manifest.iter("uses-permission")}
         self.assertEqual(names, ALLOWED)
 
-    def test_no_accessibility_no_overlay_no_shared_backup(self):
+    def test_no_overlay_no_battery_bypass_no_shared_backup(self):
         text = (ROOT / "app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
-        for word in ("BIND_ACCESSIBILITY_SERVICE", "SYSTEM_ALERT_WINDOW", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "usesCleartextTraffic=\"true\"", "sharedUserId"):
+        for word in ("SYSTEM_ALERT_WINDOW", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "QUERY_ALL_PACKAGES", "usesCleartextTraffic=\"true\"", "sharedUserId"):
             self.assertNotIn(word, text)
+
+    def test_special_access_services_are_closed_and_minimal(self):
+        """Notificações e acessibilidade: só o Android se conecta, sem gestos, sem captura e sem se dizer ferramenta de acessibilidade."""
+        services = {s.get(ANDROID + "name"): s for s in self.manifest.iter("service")}
+        self.assertEqual(services[".NoticeReader"].get(ANDROID + "permission"), "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE")
+        self.assertEqual(services[".ScreenTouch"].get(ANDROID + "permission"), "android.permission.BIND_ACCESSIBILITY_SERVICE")
+        for name in (".NoticeReader", ".ScreenTouch"):
+            self.assertEqual(services[name].get(ANDROID + "exported"), "false")
+        config = ET.parse(ROOT / "app/src/main/res/xml/screen_touch.xml").getroot()
+        self.assertEqual(config.get(ANDROID + "isAccessibilityTool"), "false")
+        for power in ("canPerformGestures", "canTakeScreenshot", "canRequestFilterKeyEvents", "canRequestTouchExplorationMode"):
+            self.assertIsNone(config.get(ANDROID + power), power)
 
     def test_exported_components_are_the_expected_ones(self):
         app = self.manifest.find("application")
