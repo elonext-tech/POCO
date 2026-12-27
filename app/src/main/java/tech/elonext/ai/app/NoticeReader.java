@@ -52,7 +52,7 @@ public final class NoticeReader extends NotificationListenerService {
             String app = s.getPackageName();
             try { app = String.valueOf(c.getPackageManager().getApplicationLabel(c.getPackageManager().getApplicationInfo(app, 0))); }
             catch (android.content.pm.PackageManager.NameNotFoundException ignored) { /* the package name is what is known */ }
-            boolean message = Notification.CATEGORY_MESSAGE.equals(n.category) || action(n) != null;
+            boolean message = Notification.CATEGORY_MESSAGE.equals(n.category) || x.containsKey(Notification.EXTRA_MESSAGES) || action(n) != null;
             out.add(new Notices.Item(s.getKey(), app, s.getPackageName(), string(x.getCharSequence(Notification.EXTRA_TITLE)), string(x.getCharSequence(Notification.EXTRA_TEXT)), s.getPostTime(), message, action(n) != null));
         }
         return out;

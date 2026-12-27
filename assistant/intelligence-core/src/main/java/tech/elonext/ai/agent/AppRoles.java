@@ -28,6 +28,7 @@ public final class AppRoles {
         role("files", "arquivos", "gerenciador de arquivos", "meus arquivos", "downloads");
         role("clock", "relogio", "alarme", "alarmes", "despertador", "cronometro");
         role("camera", "camera");
+        role("settings", "configuracoes", "ajustes", "configuracao", "configuracoes do celular", "ajustes do celular");
         role(BANK, "banco", "app do banco", "aplicativo do banco", "conta do banco");
     }
     private static void role(String role, String... names) { for (String n : names) ROLES.put(n, role); }

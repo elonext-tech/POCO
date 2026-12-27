@@ -1792,12 +1792,13 @@ public final class Intelligence implements AutoCloseable {
                 for (String l : m.alternatives) choices.put(l, installed.get(l));
                 pendingAsk.put(req.client, new Object[] {"abre o ", choices, clock.getAsLong() + 60_000L});
             }
-            if (!m.found())
+            String role = !m.found() && m.alternatives.isEmpty() && c.kind == DeviceCommands.Kind.TOUCH ? tech.elonext.ai.agent.AppRoles.of(c.arg("app")) : null;
+            if (!m.found() && role == null)
                 return reply(req, t0, Response.Route.CLARIFY, m.alternatives.isEmpty()
                     ? "Não encontrei um aplicativo chamado \"" + c.arg("app") + "\" instalado."
                     : m.alternatives.size() == 1 ? "Você quis dizer " + m.alternatives.get(0) + "?"
                     : "Encontrei mais de um: " + String.join(", ", m.alternatives) + ". Qual deles?", Intents.DEVICE, 1, null, null);
-            pkg = m.pkg;
+            pkg = role == null ? m.pkg : "role:" + role;
         }
         DeviceCommands.Result r = tech.elonext.ai.agent.DeviceTools.run(dx, c, pkg);   // arguments checked, time limit, cancelled when it passes
         audit.record("device", req.client, c.describe() + (r.verified ? ": feito e conferido" : r.ok ? ": aceito pelo sistema" : ": falhou"));

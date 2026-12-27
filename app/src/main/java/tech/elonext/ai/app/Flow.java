@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.RadioGroup;
+import android.widget.TextView;
 
 /**
  * Lays children side by side and continues on the next line when the next one does not fit. No child is ever
@@ -34,6 +35,10 @@ final class Flow {
             View v = g.getChildAt(i);
             if (v.getVisibility() == View.GONE) continue;
             v.measure(View.MeasureSpec.makeMeasureSpec(max, View.MeasureSpec.AT_MOST), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            if (v instanceof TextView) {   // some fonts draw past the width they report, and the last letter was cut
+                int room = Math.min(max, v.getMeasuredWidth() + Ui.dp(g.getContext(), 4));
+                v.measure(View.MeasureSpec.makeMeasureSpec(room, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            }
             ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
             if (x > 0 && x + v.getMeasuredWidth() > max) { y += line; x = 0; line = 0; }
             widest = Math.max(widest, x + v.getMeasuredWidth());

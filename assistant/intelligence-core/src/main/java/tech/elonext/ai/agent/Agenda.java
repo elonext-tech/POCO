@@ -8,8 +8,8 @@ public final class Agenda {
     private Agenda() {}
 
     public static final class Event {
-        public final String title, place; public final long begin; public final boolean allDay;
-        public Event(String title, String place, long begin, boolean allDay) { this.title = title == null || title.trim().isEmpty() ? "sem título" : title.trim(); this.place = place == null ? "" : place.trim(); this.begin = begin; this.allDay = allDay; }
+        public final String title, place; public final long begin, end; public final boolean allDay;
+        public Event(String title, String place, long begin, long end, boolean allDay) { this.title = title == null || title.trim().isEmpty() ? "sem título" : title.trim(); this.place = place == null ? "" : place.trim(); this.begin = begin; this.end = end; this.allDay = allDay; }
         /** All-day events are stored at midnight UTC, whatever the time zone of the phone. */
         LocalDate day(ZoneId z) { return Instant.ofEpochMilli(begin).atZone(allDay ? ZoneOffset.UTC : z).toLocalDate(); }
     }
@@ -25,7 +25,10 @@ public final class Agenda {
         String when = "today".equals(range) ? "hoje" : "tomorrow".equals(range) ? "amanhã" : "nos próximos sete dias";
         List<Event> l = new ArrayList<>();
         // An event that began earlier and is still on belongs to the first day of the period.
-        for (Event e : events) if (e.day(now.getZone()).isBefore(to) && !(e.allDay && e.day(now.getZone()).isBefore(from))) l.add(e);
+        for (Event e : events) {
+            long start = from.atStartOfDay(e.allDay ? ZoneOffset.UTC : now.getZone()).toInstant().toEpochMilli();
+            if (e.day(now.getZone()).isBefore(to) && (e.begin >= start || e.end > start)) l.add(e);
+        }
         if (l.isEmpty()) return "Agenda: nada marcado " + when + ".";
         l.sort(Comparator.comparing((Event e) -> e.day(now.getZone())).thenComparing(e -> !e.allDay).thenComparingLong(e -> e.begin));
         StringBuilder b = new StringBuilder("Agenda, " + when + ":");
@@ -34,7 +37,7 @@ public final class Agenda {
             LocalTime t = Instant.ofEpochMilli(e.begin).atZone(now.getZone()).toLocalTime();
             b.append("\n• ");
             if (days(range) > 1) b.append(DAYS[d.getDayOfWeek().getValue() - 1]).append(" ").append(d.getDayOfMonth()).append("/").append(d.getMonthValue()).append(", ");
-            b.append(e.allDay ? "o dia todo" : String.format(Locale.ROOT, "%02d:%02d", t.getHour(), t.getMinute())).append(" ").append(e.title);
+            b.append(e.allDay ? "o dia todo" : d.isBefore(from) ? "desde " + d.getDayOfMonth() + "/" + d.getMonthValue() : String.format(Locale.ROOT, "%02d:%02d", t.getHour(), t.getMinute())).append(" ").append(e.title);
             if (!e.place.isEmpty()) b.append(" (").append(tech.elonext.ai.util.Text.clip(e.place, 60)).append(")");
         }
         if (l.size() > 15) b.append("\nE mais ").append(l.size() - 15).append(".");

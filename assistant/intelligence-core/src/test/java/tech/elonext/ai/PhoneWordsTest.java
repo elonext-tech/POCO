@@ -74,6 +74,7 @@ class PhoneWordsTest {
 
     @Test void touchesTheScreenAndConfirmsWhatCannotBeUndone() {
         assertEquals("TOUCH {app=youtube, steps=click:Buscar\ntype:Gatos fofos} yt", ran("abre o YouTube, clica em Buscar e digita Gatos fofos"));
+        assertEquals("TOUCH {app=configuracoes, steps=click:Bateria} role:settings", ran("abre as configurações e clica em Bateria"));
         assertEquals("TOUCH {steps=scroll:down}", ran("rola a tela para baixo"));
         assertEquals("TOUCH {steps=type:bom dia}", ran("digita bom dia"));
         assertEquals("TOUCH {steps=recents:}", ran("abre os aplicativos recentes"));
@@ -153,10 +154,12 @@ class PhoneWordsTest {
     @Test void agendaKeepsAllDayEventsInTheirDay() {
         ZonedDateTime at = ZonedDateTime.of(2026, 12, 27, 10, 0, 0, 0, ZoneId.of("America/Sao_Paulo"));
         long utcToday = LocalDate.of(2026, 12, 27).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(), day = 86_400_000L;
-        List<Agenda.Event> l = Arrays.asList(new Agenda.Event("Dentista", "Centro", at.withHour(15).toInstant().toEpochMilli(), false), new Agenda.Event("Aniversário", null, utcToday, true),
-            new Agenda.Event("Amanhã inteiro", null, utcToday + day, true));
-        assertEquals("Agenda, hoje:\n• o dia todo Aniversário\n• 15:00 Dentista (Centro)", Agenda.describe(l, "today", at));
-        assertTrue(Agenda.describe(l, "tomorrow", at).contains("Amanhã inteiro") && !Agenda.describe(l.subList(1, 3), "tomorrow", at).contains("Aniversário"));
+        long ten = at.toInstant().toEpochMilli(), hour = 3_600_000L;
+        List<Agenda.Event> l = Arrays.asList(new Agenda.Event("Dentista", "Centro", ten + 5 * hour, ten + 6 * hour, false), new Agenda.Event("Aniversário", null, utcToday, utcToday + day, true),
+            new Agenda.Event("Amanhã inteiro", null, utcToday + day, utcToday + 2 * day, true), new Agenda.Event("Treino", null, ten + 13 * hour, ten + 14 * hour, false),
+            new Agenda.Event("Viagem", null, ten + 13 * hour, ten + 30 * hour, false));
+        assertEquals("Agenda, hoje:\n• o dia todo Aniversário\n• 15:00 Dentista (Centro)\n• 23:00 Treino\n• 23:00 Viagem", Agenda.describe(l, "today", at));
+        assertEquals("Agenda, amanhã:\n• desde 27/12 Viagem\n• o dia todo Amanhã inteiro", Agenda.describe(l, "tomorrow", at), "o que acabou à meia-noite não é de amanhã");
         assertEquals("Agenda: nada marcado hoje.", Agenda.describe(Collections.emptyList(), "today", at));
     }
 

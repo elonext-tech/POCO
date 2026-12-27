@@ -103,8 +103,11 @@ final class AndroidDevice implements DeviceCommands.Executor {
         ScreenTouch screen = ScreenTouch.live();
         if (screen == null) return new DeviceCommands.Result(false, "O Android ainda não ligou o toque na tela. Desligue e ligue o ELONEXT em Acessibilidade e peça de novo.");
         if (pkg != null) {
-            Intent i = context.getPackageManager().getLaunchIntentForPackage(pkg);
-            if (i == null) return new DeviceCommands.Result(false, "Não consegui abrir " + c.arg("app") + ".");
+            Intent i = pkg.startsWith("role:") ? null : context.getPackageManager().getLaunchIntentForPackage(pkg);
+            for (Intent r : pkg.startsWith("role:") ? intents(pkg.substring(5)) : new Intent[0]) if (i == null && r.resolveActivity(context.getPackageManager()) != null) i = r;
+            android.content.ComponentName at = i == null ? null : i.resolveActivity(context.getPackageManager());
+            if (at == null || "android".equals(at.getPackageName())) return new DeviceCommands.Result(false, "Não consegui abrir " + c.arg("app") + ". Diga o nome do aplicativo.");   // "android" is the chooser
+            pkg = at.getPackageName();
             start(i);
         }
         try { return new tech.elonext.ai.agent.ScreenAgent(screen, () -> Thread.currentThread().isInterrupted()).run(pkg, context.getPackageName(), java.util.Arrays.asList(c.arg("steps").split("\n"))); }
@@ -112,24 +115,26 @@ final class AndroidDevice implements DeviceCommands.Executor {
     }
 
     /** The app each phone uses for this, whatever its maker calls it. */
-    private DeviceCommands.Result role(DeviceCommands.Command c, String role) {
-        String done = "Abri " + c.arg("app") + ".";
+    private DeviceCommands.Result role(DeviceCommands.Command c, String role) { return first("Abri " + c.arg("app") + ".", c, intents(role)); }
+
+    private static Intent[] intents(String role) {
         switch (role) {
-            case "dialer": return first(done, c, new Intent(Intent.ACTION_DIAL));
-            case "contacts": return first(done, c, new Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI), category(Intent.CATEGORY_APP_CONTACTS));
-            case "browser": return first(done, c, category(Intent.CATEGORY_APP_BROWSER), new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com")));
-            case "calculator": return first(done, c, category(Intent.CATEGORY_APP_CALCULATOR));
-            case "calendar": return first(done, c, category(Intent.CATEGORY_APP_CALENDAR), new Intent(Intent.ACTION_VIEW, Uri.parse("content://com.android.calendar/time/" + System.currentTimeMillis())));
-            case "gallery": return first(done, c, category(Intent.CATEGORY_APP_GALLERY), new Intent(Intent.ACTION_VIEW).setType("image/*"));
-            case "messaging": return first(done, c, category(Intent.CATEGORY_APP_MESSAGING), new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:")));
-            case "email": return first(done, c, category(Intent.CATEGORY_APP_EMAIL), new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")));
-            case "music": return first(done, c, category(Intent.CATEGORY_APP_MUSIC));
-            case "maps": return first(done, c, category(Intent.CATEGORY_APP_MAPS), new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0")));
-            case "market": return first(done, c, category(Intent.CATEGORY_APP_MARKET), new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q=")));
-            case "files": return first(done, c, category("android.intent.category.APP_FILES"), new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS));
-            case "clock": return first(done, c, new Intent(AlarmClock.ACTION_SHOW_ALARMS));
-            case "camera": return first(done, c, new Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA));
-            default: return new DeviceCommands.Result(false, "Não sei abrir isso neste celular.");
+            case "dialer": return new Intent[] {new Intent(Intent.ACTION_DIAL)};
+            case "contacts": return new Intent[] {new Intent(Intent.ACTION_VIEW, android.provider.ContactsContract.Contacts.CONTENT_URI), category(Intent.CATEGORY_APP_CONTACTS)};
+            case "browser": return new Intent[] {category(Intent.CATEGORY_APP_BROWSER), new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com"))};
+            case "calculator": return new Intent[] {category(Intent.CATEGORY_APP_CALCULATOR)};
+            case "calendar": return new Intent[] {category(Intent.CATEGORY_APP_CALENDAR), new Intent(Intent.ACTION_VIEW, Uri.parse("content://com.android.calendar/time/" + System.currentTimeMillis()))};
+            case "gallery": return new Intent[] {category(Intent.CATEGORY_APP_GALLERY), new Intent(Intent.ACTION_VIEW).setType("image/*")};
+            case "messaging": return new Intent[] {category(Intent.CATEGORY_APP_MESSAGING), new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:"))};
+            case "email": return new Intent[] {category(Intent.CATEGORY_APP_EMAIL), new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))};
+            case "music": return new Intent[] {category(Intent.CATEGORY_APP_MUSIC)};
+            case "maps": return new Intent[] {category(Intent.CATEGORY_APP_MAPS), new Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0"))};
+            case "market": return new Intent[] {category(Intent.CATEGORY_APP_MARKET), new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?q="))};
+            case "files": return new Intent[] {category("android.intent.category.APP_FILES"), new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS)};
+            case "clock": return new Intent[] {new Intent(AlarmClock.ACTION_SHOW_ALARMS)};
+            case "camera": return new Intent[] {new Intent(android.provider.MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA)};
+            case "settings": return new Intent[] {new Intent(android.provider.Settings.ACTION_SETTINGS)};
+            default: return new Intent[0];
         }
     }
     private static Intent category(String c) { return Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, c); }

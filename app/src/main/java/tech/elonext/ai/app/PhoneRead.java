@@ -31,9 +31,9 @@ final class PhoneRead {
         ContentUris.appendId(u, from.atStartOfDay(now.getZone()).toInstant().toEpochMilli());
         ContentUris.appendId(u, from.plusDays(Agenda.days(range)).atStartOfDay(now.getZone()).toInstant().toEpochMilli() - 1);
         List<Agenda.Event> all = new ArrayList<>();
-        try (Cursor q = c.getContentResolver().query(u.build(), new String[] {Instances.TITLE, Instances.EVENT_LOCATION, Instances.BEGIN, Instances.ALL_DAY}, Instances.VISIBLE + " = 1", null, Instances.BEGIN + " ASC")) {
+        try (Cursor q = c.getContentResolver().query(u.build(), new String[] {Instances.TITLE, Instances.EVENT_LOCATION, Instances.BEGIN, Instances.ALL_DAY, Instances.END}, Instances.VISIBLE + " = 1", null, Instances.BEGIN + " ASC")) {
             if (q == null) return new DeviceCommands.Result(false, "Este celular não deixou ler a agenda.");
-            while (q.moveToNext()) all.add(new Agenda.Event(q.getString(0), q.getString(1), q.getLong(2), q.getInt(3) == 1));
+            while (q.moveToNext()) all.add(new Agenda.Event(q.getString(0), q.getString(1), q.getLong(2), q.getLong(4), q.getInt(3) == 1));
         } catch (SecurityException e) { return new DeviceCommands.Result(false, "A permissão da agenda foi retirada."); }
         return new DeviceCommands.Result(true, Agenda.describe(all, range, now), true);
     }
