@@ -11,6 +11,7 @@
 - "Joguinho é o Free Fire" ensina um apelido; "seu nome agora é Fênix" troca o nome e a palavra de ativação.
 - Central › Permissões: cada acesso com finalidade, estado e como liberar ou retirar, e orientação de bateria por fabricante.
 - Modelos: "Baixar só no Wi-Fi", ligado de início; o download pausa ao sair do Wi-Fi.
+- O conteúdo lido de notificações e agenda não fica no histórico da conversa.
 - `tools/homologation/app_physical.ps1`: instala a versão de teste, mede e registra a homologação pelo notebook.
 
 ## Aplicativo ELONEXT 0.12.0 (2026-12-27)

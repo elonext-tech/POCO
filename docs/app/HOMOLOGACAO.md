@@ -1,4 +1,4 @@
-# Homologação do aplicativo 0.12.0
+# Homologação do aplicativo 0.13.0
 
 Resultado real de cada cenário pedido. "Emulador" é Android 16 (API 36) x86_64 sem aceleração, sem modelos de IA: prova comportamento, não desempenho de POCO. "Teste" é teste automático no computador. Nada aqui foi visto em aparelho.
 
@@ -28,9 +28,19 @@ Resultado real de cada cenário pedido. "Emulador" é Android 16 (API 36) x86_64
 | Revogação de permissões | passou com microfone e contatos | emulador |
 | Uso com outros aplicativos | **pendente** | aparelho |
 | Estabilidade durante jogos | **pendente** | aparelho |
-| Atualização sem perda de dados | passou entre dois APKs de mesma chave | emulador |
+| Atualização sem perda de dados | passou da 0.12.0 para a 0.13.0 com a mesma chave | emulador |
+| Central de Permissões | passou: cada acesso mostra finalidade, estado e botão | emulador |
+| Agenda | passou: pede a permissão na primeira pergunta; leu hoje e amanhã | emulador |
+| Ler notificações | passou: mostrou quem escreveu, escondeu um código e não guardou o conteúdo no histórico | emulador |
+| Responder notificação | só por teste; **pendente** com um mensageiro real | `PhoneWordsTest` |
+| Tocar em outro aplicativo | passou: abriu o Relógio e foi para o cronômetro. Com uma permissão do Android na frente, parou sem tocar | emulador + `ScreenAgentTest` |
+| Notas, listas e resumo do dia | passou por texto | emulador |
+| Baixar só no Wi-Fi | **pendente** | aparelho |
+| Outras marcas | **pendente**: só o Android padrão do emulador foi usado | aparelho |
 
 ## Roteiro no POCO X8 Pro
+
+Com notebook Windows, `tools/homologation/app_physical.ps1` instala, mede e guarda as respostas de 24 itens num relatório (uso em [app/README.md](../../app/README.md)). Sem notebook, siga a tabela.
 
 Instale como em [app/README.md](../../app/README.md) e baixe os modelos. Anote passou ou falhou, e o que apareceu na tela.
 
