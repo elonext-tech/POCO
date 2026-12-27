@@ -23,6 +23,7 @@ android {
         versionCode = v[0].toInteger() * 10000 + v[1].toInteger() * 100 + v[2].toInteger()
         versionName = appVersion + (lite ? '-lite' : '')
         buildConfigField 'boolean', 'LITE', "${lite}"
+        manifestPlaceholders['appLabel'] = 'ELONEXT ULTRA'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         ndk {
             // x86_64 só entra com -Ppoco.emulator=true, para testar os pilares no emulador; os motores de IA existem só em arm64-v8a.
@@ -44,7 +45,7 @@ android {
     }
     buildTypes {
         // Instala ao lado do aplicativo assinado, sem tocar nos dados dele.
-        debug { applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao' }
+        debug { applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao'; manifestPlaceholders['appLabel'] = 'ELONEXT Teste' }
         release {
             minifyEnabled = false
             if (signRelease) signingConfig = signingConfigs.release
@@ -72,8 +73,7 @@ dependencies {
     implementation project(':thermal')
     implementation project(':memory')
     implementation project(':battery')
-    implementation project(':instant')
-    implementation project(':voice-core')
+    implementation project(':instant-core')
     testImplementation libs.junit
     testImplementation libs.robolectric
     testImplementation libs.androidx.test.ext

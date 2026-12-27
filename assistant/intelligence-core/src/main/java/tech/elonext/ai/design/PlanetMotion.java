@@ -62,7 +62,7 @@ public final class PlanetMotion {
         public float spinDegPerSec;  // current speed (eased between states)
         public float wave;           // 0..1 microphone amplitude (OUVINDO)
         public float pulse;          // 0..1 audio level while answering, or the done pulse
-        public float energy;         // 0..1 emerald emission
+        public float energy;         // 0..1 blue emission
         public float amber;          // 0..1 error tint
         public float progress = -1;  // 0..1 real progress, -1 = unknown (draw no percentage)
         public float sweep = -1;     // 0..1 head of the indeterminate arc, -1 = none (progress known, or not a busy state)

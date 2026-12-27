@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** The manifest shipped in the APK must parse with the same code the app uses and be internally consistent. */
 class ManifestTest {
     @Test void shippedManifestIsValid() throws Exception {
-        Path p = Paths.get("..", "app-android", "src", "main", "assets", "models.json");
+        Path p = Paths.get("..", "..", "app", "src", "main", "assets", "models.json");
         List<ModelSpec> specs = ModelSpec.parseManifest(new String(Files.readAllBytes(p), StandardCharsets.UTF_8));
         assertTrue(specs.size() >= 5);
         Set<String> roles = new HashSet<>();

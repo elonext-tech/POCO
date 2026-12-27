@@ -9,14 +9,14 @@ package tech.elonext.ai.design;
 public final class Palette {
     private Palette() {}
 
-    // Primitives: the six brand colors given by the owner.
+    // Primitives: the brand colors given by the owner (ELONEXT POCO: azul e laranja).
     public static final int OBSIDIAN = 0xFF0C0F12, CARBON = 0xFF181D20, TITANIUM = 0xFF343940,
-        EMERALD = 0xFF328D72, EMERALD_ACTIVE = 0xFF55D6A2, PLATINUM = 0xFFDFE2E5;
-    // Derived primitives (kept few): a raised carbon, a quiet text tone, discreet amber for errors,
-    // a muted coral only for destructive actions, and the light-mode neutrals.
-    public static final int CARBON_RAISED = 0xFF20262A, STEEL = 0xFF9AA2A9, AMBER = 0xFFE3A64B, CORAL = 0xFFE8846E,
-        MIST = 0xFFF1F3F4, WHITE = 0xFFFFFFFF, FOG = 0xFFD3D8DC, GRAPHITE = 0xFF4E565D, EMERALD_DEEP = 0xFF1F6B55,
-        AMBER_DEEP = 0xFF8A5A12, CORAL_DEEP = 0xFFA8432E;
+        BLUE = 0xFF267DFF, BLUE_ACTIVE = 0xFF6FB1FF, PLATINUM = 0xFFDFE2E5;
+    // Derived primitives (kept few): a raised carbon, a quiet text tone, the brand orange for warnings,
+    // a clear red only for destructive actions, and the light-mode neutrals.
+    public static final int CARBON_RAISED = 0xFF20262A, STEEL = 0xFF9AA2A9, ORANGE = 0xFFFF893D, CORAL = 0xFFFF7373,
+        MIST = 0xFFF1F3F4, WHITE = 0xFFFFFFFF, FOG = 0xFFD3D8DC, GRAPHITE = 0xFF4E565D, BLUE_DEEP = 0xFF1450B4,
+        ORANGE_DEEP = 0xFF8F430C, CORAL_DEEP = 0xFFB3261E;
 
     /** Semantic roles. Components never use primitives directly. */
     public static final class Theme {
@@ -32,12 +32,12 @@ public final class Palette {
         }
     }
 
-    /** Default: obsidian background, carbon surfaces, titanium lines, emerald accent, platinum text. */
+    /** Default: obsidian background, carbon surfaces, titanium lines, blue accent, platinum text. */
     public static final Theme DARK = new Theme("escuro", true, OBSIDIAN, CARBON, CARBON_RAISED, TITANIUM, PLATINUM, STEEL,
-        EMERALD, EMERALD_ACTIVE, OBSIDIAN, AMBER, CORAL, 0xCC0C0F12);
-    /** Light: mist background, white surfaces, deep emerald so text and controls keep AA contrast. */
+        BLUE, BLUE_ACTIVE, OBSIDIAN, ORANGE, CORAL, 0xCC0C0F12);
+    /** Light: mist background, white surfaces, deep blue so text and controls keep AA contrast. */
     public static final Theme LIGHT = new Theme("claro", false, MIST, WHITE, 0xFFF7F8F9, FOG, OBSIDIAN, GRAPHITE,
-        EMERALD_DEEP, EMERALD, WHITE, AMBER_DEEP, CORAL_DEEP, 0x990C0F12);
+        BLUE_DEEP, BLUE, WHITE, ORANGE_DEEP, CORAL_DEEP, 0x990C0F12);
 
     /** WCAG 2.x relative luminance of an sRGB color. */
     public static double luminance(int argb) {

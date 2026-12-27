@@ -186,7 +186,7 @@ class KnowledgePackTest {
 
     @Test
     void shippedCatalogParses() throws Exception {
-        String json = new String(Files.readAllBytes(Bench.fixtures().resolve("../app-android/src/main/assets/knowledge-packs.json")), StandardCharsets.UTF_8);
+        String json = new String(Files.readAllBytes(Bench.fixtures().resolve("../../app/src/main/assets/knowledge-packs.json")), StandardCharsets.UTF_8);
         List<KnowledgePackSpec> c = KnowledgePackSpec.parse(json);
         assertEquals(12, c.size());   // T64: + legislação federal
         for (KnowledgePackSpec s : c) { assertFalse(s.license.isEmpty()); assertTrue(s.downloadBytes() > 0 && s.estimatedBytes > 0, s.id); for (String u : s.official) assertTrue(u.startsWith("https://download.kiwix.org/zim/"), u); }

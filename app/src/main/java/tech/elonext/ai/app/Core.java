@@ -61,6 +61,12 @@ final class Core {
         return instance;
     }
 
+    /** Some network is up. Only shown to the owner: the assistant answers the same without it. */
+    boolean online() {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
+        return cm != null && cm.getActiveNetwork() != null;
+    }
+
     /** The core if something already created it; never creates it. */
     static synchronized Core existing() { return instance; }
 
@@ -90,6 +96,7 @@ final class Core {
         ai.plugins.setAppVersion(BuildConfig.VERSION_NAME);
         executor = new AndroidDevice(c);
         ai.setDeviceExecutor(executor);
+        ai.setOtherWords(new InstantWords());
         // The names the owner calls the assistant by, also in typed text ("IT, abre o zap"); kept in step with Voz.
         ai.setWakeNames(prefs.getString("voice_wake", null));
         wakeNamesChanged = (p, key) -> { if ("voice_wake".equals(key)) ai.setWakeNames(p.getString("voice_wake", null)); };

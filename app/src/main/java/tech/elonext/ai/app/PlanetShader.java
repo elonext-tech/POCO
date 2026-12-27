@@ -55,7 +55,7 @@ final class PlanetShader {
         + "  float size = min(uRes.x, uRes.y); float px = 2.0 / size;\n"
         + "  vec2 uv = (gl_FragCoord.xy - uRes * 0.5) * px;\n"
         + "  float u = uv.x, v = uv.y;\n"
-        + "  vec3 em = mix(vec3(0.0908, 0.6724, 0.3613), vec3(0.7681, 0.3813, 0.0704), uAmber);\n"   // linear #55D6A2 → #E3A64B
+        + "  vec3 em = mix(vec3(0.1590, 0.4397, 1.0), vec3(1.0, 0.2502, 0.0467), uAmber);\n"   // linear #6FB1FF → #FF893D
         + "  float d2 = u * u + v * v, d = sqrt(d2);\n"
         + "  float halo = d > R ? exp(-(d - R) * 20.0) * (0.012 + 0.05 * uEnergy + 0.10 * uPulse) : 0.0;\n"
         + "  vec4 pl = vec4(0.0);\n"     // premultiplied planet layer: radiance, coverage
@@ -81,7 +81,7 @@ final class PlanetShader {
         + "    vec2 k = brdf(n, vec3(-0.55, 0.65, 0.52), rough, nDotV);\n"
         + "    vec3 lit = (al * k.x + k.y) * vec3(3.2, 3.1, 3.0);\n"
         + "    vec2 rm = brdf(n, vec3(0.72, -0.18, -0.25), rough, nDotV);\n"
-        + "    lit += (al * rm.x + rm.y) * vec3(0.25, 0.75, 0.55);\n"
+        + "    lit += (al * rm.x + rm.y) * vec3(0.25, 0.50, 0.95);\n"
         + "    float ry = 2.0 * n.z * n.y;\n"
         + "    float env = 0.015 + 0.9 * smoothstep(0.45, 0.95, ry);\n"
         + "    float fr = 0.04 + 0.96 * pow5(1.0 - nDotV);\n"
@@ -105,8 +105,8 @@ final class PlanetShader {
         + "      float phase = mod(ang / 6.2831853 + 1.25, 1.0);\n"
         + "      bool done = uProgress >= 0.0 && phase <= uProgress;\n"
         + "      if (uSweep >= 0.0 && mod(uSweep - phase + 1.0, 1.0) < 0.18) done = true;\n"   // indeterminate arc (PlanetRaster.SWEEP_LEN)
-        + "      float ti = 0.10 + 0.05 * uEnergy;\n"
-        + "      vec3 rc = vec3(ti, ti, ti * 1.05) + em * (done ? 1.4 : 0.18 * uEnergy);\n"
+        + "      float ti = done ? 0.10 : 0.30 + 0.15 * uEnergy;\n"
+        + "      vec3 rc = ti * vec3(1.0, 0.25, 0.047) + em * (done ? 1.4 : 0.0);\n"
         + "      pl = pl * (1.0 - ring) + vec4(rc, 1.0) * ring;\n"
         + "    }\n"
         + "  }\n"

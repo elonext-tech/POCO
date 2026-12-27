@@ -121,7 +121,7 @@ class PluginManagerTest {
     }
 
     @Test void theCatalogShippedWithTheAppValidatesAndAnswersWithoutTheModel() throws Exception {
-        java.nio.file.Path dir = Bench.fixtures().resolveSibling("app-android").resolve("src/main/assets/plugins");
+        java.nio.file.Path dir = Bench.fixtures().resolve("../../app").resolve("src/main/assets/plugins");
         Map<String, String> files = new TreeMap<>();
         try (java.nio.file.DirectoryStream<java.nio.file.Path> ds = java.nio.file.Files.newDirectoryStream(dir, "*.json")) {
             for (java.nio.file.Path f : ds) files.put(f.getFileName().toString(), new String(java.nio.file.Files.readAllBytes(f), StandardCharsets.UTF_8));

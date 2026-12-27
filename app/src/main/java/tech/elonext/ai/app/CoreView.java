@@ -158,10 +158,10 @@ final class CoreView extends View {
         float r = base;
         if (state == State.LISTENING) {
             r = base * (0.85f + 0.35f * level);
-            fill.setColor((speech ? 0x553DDC97 : 0x223DDC97));
+            fill.setColor((speech ? 0x556FB1FF : 0x226FB1FF));
             c.drawCircle(cx, cy, r, fill);
         } else if (state == State.SPEAKING) {
-            fill.setColor(0x443DDC97);
+            fill.setColor(0x446FB1FF);
             c.drawCircle(cx, cy, r, fill);
         }
         c.drawCircle(cx, cy, r, ring);

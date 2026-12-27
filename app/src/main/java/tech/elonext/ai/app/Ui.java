@@ -120,7 +120,7 @@ final class Ui {
         return b;
     }
 
-    /** Primary (filled emerald) when primary is true; secondary (outlined titanium) otherwise. */
+    /** Primary (filled blue) when primary is true; secondary (outlined titanium) otherwise. */
     static Button button(Context c, String s, boolean primary, View.OnClickListener l) {
         return primary ? primary(c, s, l) : secondary(c, s, l);
     }

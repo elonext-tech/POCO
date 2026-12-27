@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Packs of the shipped manifest on the target (8 GB): storage limit, hardware gate and RAM residency. */
 class PacksTest {
     static List<ModelSpec> manifest() throws Exception {
-        return ModelSpec.parseManifest(new String(Files.readAllBytes(Paths.get("..", "app-android", "src", "main", "assets", "models.json")), StandardCharsets.UTF_8));
+        return ModelSpec.parseManifest(new String(Files.readAllBytes(Paths.get("..", "..", "app", "src", "main", "assets", "models.json")), StandardCharsets.UTF_8));
     }
 
     @Test void packsFitStorageAndTheEightGigabyteBudget() throws Exception {

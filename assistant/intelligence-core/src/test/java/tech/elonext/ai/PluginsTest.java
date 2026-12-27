@@ -83,7 +83,7 @@ class PluginsTest {
     }
 
     @Test void documentedExamplePluginInstallsAndRuns() throws Exception {
-        java.nio.file.Path f = Bench.fixtures().resolveSibling("app-android").resolve("src/main/assets/plugins/cozinha.json");
+        java.nio.file.Path f = Bench.fixtures().resolve("../../app").resolve("src/main/assets/plugins/cozinha.json");
         Plugins.Plugin p = ai.plugins.install(new String(java.nio.file.Files.readAllBytes(f), java.nio.charset.StandardCharsets.UTF_8));
         assertEquals(5, p.commandCount());
         ai.plugins.setEnabled(p.id, true);

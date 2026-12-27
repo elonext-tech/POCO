@@ -28,7 +28,7 @@ public final class TitaniumTokens {
     }
 
     public static final Brand ELONEXT = new Brand("ELONEXT ULTRA (escuro)", Palette.OBSIDIAN, Palette.CARBON,
-        Palette.CARBON_RAISED, Palette.TITANIUM, Palette.PLATINUM, Palette.STEEL, Palette.EMERALD, Palette.EMERALD_ACTIVE,
+        Palette.CARBON_RAISED, Palette.TITANIUM, Palette.PLATINUM, Palette.STEEL, Palette.BLUE, Palette.BLUE_ACTIVE,
         Palette.OBSIDIAN);
 
     /** JARVIS 3.1.0 values (Javis- Theme.java at e4d3720): blue fills, orange energy, cyan links. */
@@ -67,7 +67,7 @@ public final class TitaniumTokens {
         num(s, "texto", TEXT_MIN, true); num(s, "secundario", MUTED_MIN, true);
         num(s, "controle", CONTROL_MIN, true); num(s, "textoSobreDestaque", ON_ACCENT_MIN, false);
         s.append("  },\n");
-        brand(s, "elonext", ELONEXT, "esmeralda", "esmeraldaAtiva", true);
+        brand(s, "elonext", ELONEXT, "azul", "azulAtivo", true);
         brand(s, "jarvis", JARVIS, "azul", "laranja", true);
         s.append("  \"movimento\": {\n");
         ms(s, "toque", Motion.PRESS, true); ms(s, "navegacao", Motion.NAV, true); ms(s, "navegacaoSaida", Motion.NAV_EXIT, true);

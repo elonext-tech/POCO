@@ -41,7 +41,7 @@ final class OwnerRequests {
     private static final Pattern EXPORT = Pattern.compile("^export(?:a|e|ar)(?:(?: todas)?(?: as| os)?(?: minhas| meus)? (?:habilidades|comandos)|(?: o| a)? " + ANY + " (.+))$");
     private static final Pattern NEW_SKILL = Pattern.compile("^(?:cria|crie|criar|faz|faca|monta|monte)(?: uma| a| minha)?(?: nova)? habilidade(?: nova)?(?: para mim)?(?: que)?[ :,]+(.+)$");
 
-    private static final Pattern RESUME = Pattern.compile("^(?:(?:entao|agora|pode|por favor) )*(?:continua|continue|continuar|retoma|retome|retomar|termina|termine|terminar)(?: com)?(?: (?:o que|aquilo que) (?:voce |a gente |eu )?(?:estava|tava|ia)(?: (?:fazendo|fazer))?| o que (?:parou|ficou pela metade|faltou)| de onde parou| a tarefa(?: que ficou pela metade)?)(?: antes)?$");
+    private static final Pattern RESUME = Pattern.compile("^(?:(?:entao|agora|pode|por favor) )*(?:continua|continue|continuar|retoma|retome|retomar|termina|termine|terminar)(?: com)?(?: (?:o que|aquilo que) (?:voce |a gente |eu )?(?:estava|tava|ia)(?: (?:fazendo|fazer))?| o que (?:parou|ficou pela metade|faltou)| de onde (?:parou|paramos|a gente parou)| a tarefa(?: que ficou pela metade)?)(?: antes)?$");
     private static final Pattern HALF = Pattern.compile("^(?:o que|que tarefas?|quais tarefas?|alguma coisa|algo|tem (?:algo|alguma coisa|alguma tarefa))(?: que)? (?:voce )?(?:ficou|ficaram|esta|estao|deixou|parou)(?: (?:pela|na) metade| incomplet[oa]s?| sem terminar| parad[oa]s?| por terminar)$");
     private static final Pattern GIVE_UP = Pattern.compile("^(?:cancela|cancele|cancelar|esquece|esqueca|larga|desiste d[aoe]|apaga)(?: a| o| as)? (?:tarefas? (?:que ficou |que ficaram )?(?:pela metade|parada|paradas|interrompida|interrompidas)|que ficou pela metade)$");
 

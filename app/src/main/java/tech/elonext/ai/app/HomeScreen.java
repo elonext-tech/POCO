@@ -20,7 +20,7 @@ final class HomeScreen {
     final LinearLayout view;
     private final MainActivity a;
     private final FrameLayout stage;
-    private final TextView state;
+    private final TextView state, mode;
     private final Button button;
     private AssistantState shown;
 
@@ -35,6 +35,10 @@ final class HomeScreen {
         state.setPadding(Ui.dp(a, 32), Ui.dp(a, 8), Ui.dp(a, 32), 0);
         state.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         view.addView(state, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        mode = Ui.muted(a, "");
+        mode.setGravity(Gravity.CENTER);
+        mode.setVisibility(View.GONE);
+        view.addView(mode, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         button = Ui.secondary(a, "", v -> a.homeAction(shown == null ? AssistantState.Action.ACTIVATE : shown.action));
         button.setTextSize(16);
         button.setMinWidth(Ui.dp(a, 232));
@@ -53,6 +57,11 @@ final class HomeScreen {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         lp.setMargins(Ui.dp(a, 20), 0, Ui.dp(a, 20), 0);
         stage.addView(v, lp);
+    }
+
+    void mode(String text) {
+        mode.setText(text);
+        mode.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     void show(AssistantState s) {

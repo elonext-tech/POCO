@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** The light app: what leaves the phone, and that what stays still works by itself. */
 class EditionTest {
-    static String asset(String name) throws Exception { return new String(Files.readAllBytes(Paths.get("../app-android/src/main/assets/" + name)), StandardCharsets.UTF_8); }
+    static String asset(String name) throws Exception { return new String(Files.readAllBytes(Paths.get("../../app/src/main/assets/" + name)), StandardCharsets.UTF_8); }
 
     @Test void theLiteKeepsVoiceEyesAndOneSmallModel() throws Exception {
         List<ModelSpec> all = ModelSpec.parseManifest(asset("models.json")), lite = Edition.models(all, true, false);

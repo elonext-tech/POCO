@@ -2,10 +2,10 @@
 <resources>
     <!-- Titanium Edition primitives (tech.elonext.ai.design.Palette); the window starts on obsidian, no white flash. -->
     <color name="bg">#FF0C0F12</color>
-    <color name="accent">#FF328D72</color>
-    <!-- Widget (ShortcutWidget): Carbono, Titânio, Branco platinado and Esmeralda ativa from design/Palette. -->
+    <color name="accent">#FF267DFF</color>
+    <!-- Widget (ShortcutWidget): Carbono, Titânio, Branco platinado and Azul ativo from design/Palette. -->
     <color name="surface">#FF181D20</color>
     <color name="line">#FF343940</color>
     <color name="text">#FFDFE2E5</color>
-    <color name="accent_active">#FF55D6A2</color>
+    <color name="accent_active">#FF6FB1FF</color>
 </resources>

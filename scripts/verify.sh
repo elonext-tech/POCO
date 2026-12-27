@@ -32,6 +32,8 @@ step battery-nucleo ./gradlew :battery-core:test -Ppoco.battery.report=build/bat
 step battery-android ./gradlew :battery:testDebugUnitTest
 step voice-nucleo ./gradlew :voice-core:test :voice-onnx:test
 step voice-android ./gradlew :voice:testDebugUnitTest
+step assistente ./gradlew :assistant:intelligence-core:test :assistant:voice-sherpa:test :assistant:onnx-bridge:test :assistant:neural-core:test
+step app ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :thermal:lintRelease :memory:lintRelease :battery:lintRelease :voice:lintRelease :sample:lintRelease
 step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :thermal:assembleRelease :memory:assembleRelease :battery:assembleRelease :voice:assembleRelease :sample:assembleMinified
 step elf-aar python3 tools/native/check_elf.py engine/build/outputs/aar/engine-release.aar
@@ -44,6 +46,7 @@ step thermal-cadeia-suprimentos python3 tools/security/supply_chain.py --thermal
 step memory-cadeia-suprimentos python3 tools/security/supply_chain.py --memory
 step battery-cadeia-suprimentos python3 tools/security/supply_chain.py --battery
 step voice-cadeia-suprimentos python3 tools/security/supply_chain.py --voice
+step app-cadeia-suprimentos python3 tools/security/supply_chain.py --app
 step neural-benchmark python3 tools/report/neural_benchmark.py --check
 step instant-benchmark python3 tools/report/instant_benchmark.py --check
 step testes python3 tools/report/neural_tests.py --check

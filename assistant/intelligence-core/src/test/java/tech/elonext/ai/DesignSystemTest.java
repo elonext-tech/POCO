@@ -18,8 +18,9 @@ class DesignSystemTest {
         assertEquals(0xFF0C0F12, Palette.OBSIDIAN);
         assertEquals(0xFF181D20, Palette.CARBON);
         assertEquals(0xFF343940, Palette.TITANIUM);
-        assertEquals(0xFF328D72, Palette.EMERALD);
-        assertEquals(0xFF55D6A2, Palette.EMERALD_ACTIVE);
+        assertEquals(0xFF267DFF, Palette.BLUE);
+        assertEquals(0xFF6FB1FF, Palette.BLUE_ACTIVE);
+        assertEquals(0xFFFF893D, Palette.ORANGE);
         assertEquals(0xFFDFE2E5, Palette.PLATINUM);
         assertEquals(Palette.OBSIDIAN, Palette.DARK.bg);
         assertEquals(Palette.CARBON, Palette.DARK.surface);
@@ -39,6 +40,13 @@ class DesignSystemTest {
             assertTrue(Palette.contrast(t.onAccent, t.accent) >= 4.5, t.name + " primary button " + Palette.contrast(t.onAccent, t.accent));
         }
         assertEquals(21.0, Palette.contrast(0xFF000000, 0xFFFFFFFF), 0.01);
+    }
+
+    @Test void theHomeSaysWhatHoldsTheAssistantBack() {
+        assertEquals("", tech.elonext.ai.design.AssistantState.mode(tech.elonext.ai.governor.ResourceGovernor.Profile.SMART, true));
+        assertEquals("Offline", tech.elonext.ai.design.AssistantState.mode(tech.elonext.ai.governor.ResourceGovernor.Profile.SMART, false));
+        assertEquals("Modo econômico · Offline", tech.elonext.ai.design.AssistantState.mode(tech.elonext.ai.governor.ResourceGovernor.Profile.ECONOMIC, false));
+        assertEquals("Modo jogo", tech.elonext.ai.design.AssistantState.mode(tech.elonext.ai.governor.ResourceGovernor.Profile.GAMER, true));
     }
 
     @Test void motionTokensStayInTheOwnersRanges() {

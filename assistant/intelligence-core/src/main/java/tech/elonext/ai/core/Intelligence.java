@@ -839,6 +839,8 @@ public final class Intelligence implements AutoCloseable {
                 .with("begin_label", String.format(Locale.ROOT, "em %02d/%02d às %02d:%02d", at.getDayOfMonth(), at.getMonthValue(), at.getHour(), at.getMinute()));
         }
         if (dc != null && dc.arg("vague") == null) return deviceRequest(req, t0, dx, DeviceCommands.asTyped(dc, original));
+        Response said = dc == null && dx != null && req.owner() ? otherWords(req, t0, dx, original) : null;
+        if (said != null) return said;
 
         // 5. Device actions are delegated (ELONEXT has no Android control; an authorized client executes and reports back).
         // "o modo avião desliga o quê" asks what a topic answers; it is not an order.
@@ -1126,6 +1128,23 @@ public final class Intelligence implements AutoCloseable {
 
     /** The app's executor of device commands (§25); null leaves every device request to authorized clients. */
     public void setDeviceExecutor(DeviceCommands.Executor e) { deviceExec = e; }
+
+    private volatile OtherWords otherWords;
+    public void setOtherWords(OtherWords w) { otherWords = w; }
+
+    /** The order in other words, when the reader is sure. What asks for confirmation is never taken from a second reading. */
+    private Response otherWords(Request req, long t0, DeviceCommands.Executor dx, String original) {
+        OtherWords w = otherWords;
+        OtherWords.Reading r = w == null || original.length() > 80 ? null : w.read(original);
+        if (r == null) return null;
+        if (r.kind == OtherWords.Reading.Kind.REFUSED) return reply(req, t0, Response.Route.RULE, "Tudo bem, não vou fazer isso.", Intents.DEVICE, 1, null, null);
+        if (r.kind == OtherWords.Reading.Kind.STOP) {
+            pendingDevice.remove(req.client); pendingForget.remove(req.client);   // as "cancela" does
+            return reply(req, t0, Response.Route.RULE, "Tudo bem, cancelado.", Intents.CANCEL, 1, null, null);
+        }
+        DeviceCommands.Command c = DeviceCommands.parse(normalizer.normalize(r.order));
+        return c == null || c.sensitive ? null : deviceRequest(req, t0, dx, c);
+    }
 
     /** What each client was asked back ("para quem?", "qual deles?"): {start of the request, app choices or null, expiry}. */
     private final Map<String, Object[]> pendingAsk = new HashMap<>();
@@ -2087,6 +2106,10 @@ public final class Intelligence implements AutoCloseable {
         }
         if (what == AboutLast.CONTINUE && (last == null || !Response.Route.GENERATIVE.name().equals(prev.route))) {
             tech.elonext.ai.agent.TaskJournal.Entry cut = req.owner() && !interruptedTasks.isEmpty() ? interruptedTasks.get(interruptedTasks.size() - 1) : null;
+            if (cut == null && last == null && req.owner()) {   // the app was closed: the last thing asked is where it stopped
+                List<Db.Row> before = db.query("SELECT input FROM experiences WHERE route NOT IN ('REFUSE', 'ERROR') AND created < ? ORDER BY created DESC LIMIT 1", t0);
+                if (!before.isEmpty()) return reply(req, t0, Response.Route.MEMORY, "O último pedido foi: \"" + Text.clip(before.get(0).str("input"), 120) + "\". O que você quer fazer agora?", "dialogue", 1, null, null);
+            }
             if (cut == null || last != null) return reply(req, t0, Response.Route.CLARIFY, "Não tem nada pela metade agora. O que você quer fazer?", "dialogue", 1, null, null);
             turn.about = cut.goal.replaceFirst("^(?:procedimento|comando|rotina) ", "");   // "faz de novo" runs it through the normal path, confirmations included
             return reply(req, t0, Response.Route.RULE, "Isto ficou pela metade: " + cut.describe() + ". Para eu refazer, diga \"faz de novo\".", "dialogue", 1, null, null);

@@ -447,7 +447,7 @@ public final class DeviceCommands {
             "wp", "w p", "w p p", "wwp", "wpc", "dablio pe pe", "dabliu pe pe", "dablio p p", "dabliu p p", "what s app", "what s up", "whats up", "whatsup", "what app", "whatsapps",
             "ozap", "o zap", "zaps", "zape", "zapy", "zappy", "zapi zapi", "os api", "usar", "uats app", "uatizapi", "zapi zap", "whatsapp messenger");
         nick("whatsapp business", "zap business", "whats business", "zap comercial");
-        nick("instagram", "insta", "instagran", "ista", "instra");
+        nick("instagram", "insta", "ig", "instagran", "ista", "instra");
         nick("facebook", "face", "feice", "feicebuque", "feisbuque", "fb");
         nick("youtube", "yt", "iutube", "iutubi", "you tube", "iu tube", "youtubi");
         nick("youtube music|yt music", "yt music", "iutube music", "youtube musica");

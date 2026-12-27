@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ELONEXT ULTRA mark (original artwork): an obsidian planet with one emerald vein and a thin titanium orbital ring. -->
+<!-- ELONEXT ULTRA mark (original artwork): an obsidian planet with one blue vein and a thin orange orbital ring. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="48" android:viewportHeight="48">
     <path android:fillColor="#FF0C0F12" android:pathData="M24,0a24,24 0,1 1,0 48a24,24 0,1 1,0 -48z" />
     <group android:rotation="-14" android:pivotX="24" android:pivotY="24">
-        <path android:strokeColor="#FF343940" android:strokeWidth="1.2" android:fillColor="#00000000" android:pathData="M5,24a19,5.2 0,0 1,38 0" />
+        <path android:strokeColor="#FF8F430C" android:strokeWidth="1.2" android:fillColor="#00000000" android:pathData="M5,24a19,5.2 0,0 1,38 0" />
     </group>
     <path android:fillColor="#FF181D20" android:strokeColor="#FF343940" android:strokeWidth="0.8" android:pathData="M24,12a12,12 0,1 1,0 24a12,12 0,1 1,0 -24z" />
     <path android:fillColor="#33DFE2E5" android:pathData="M18.5,16.5a7,5 -30,0 1,6 -2.2a8,8 0,0 0,-7.6 6.2z" />
-    <path android:strokeColor="#FF55D6A2" android:strokeWidth="1" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M15,26c3,-1 4,-4 7,-3.5s3,3.5 6.5,2.5s3.5,-4 6,-4.5" />
+    <path android:strokeColor="#FF6FB1FF" android:strokeWidth="1" android:strokeLineCap="round" android:fillColor="#00000000" android:pathData="M15,26c3,-1 4,-4 7,-3.5s3,3.5 6.5,2.5s3.5,-4 6,-4.5" />
     <group android:rotation="-14" android:pivotX="24" android:pivotY="24">
-        <path android:strokeColor="#FFDFE2E5" android:strokeWidth="1.2" android:fillColor="#00000000" android:pathData="M43,24a19,5.2 0,0 1,-38 0" />
+        <path android:strokeColor="#FFFF893D" android:strokeWidth="1.2" android:fillColor="#00000000" android:pathData="M43,24a19,5.2 0,0 1,-38 0" />
     </group>
 </vector>

@@ -62,4 +62,16 @@ public enum AssistantState {
         if (s.startsWith("ger") || s.startsWith("escrev") || s.startsWith("fal")) return RESPONDENDO;
         return RACIOCINANDO;
     }
+
+    /** What is holding the assistant back right now, for the line under the state; empty when nothing is. */
+    public static String mode(tech.elonext.ai.governor.ResourceGovernor.Profile working, boolean online) {
+        String m;
+        switch (working) {
+            case ECONOMIC: m = "Modo econômico"; break;
+            case GAMER: m = "Modo jogo"; break;
+            case THERMAL: m = "Aparelho quente: respostas mais leves"; break;
+            default: m = "";
+        }
+        return online ? m : m.isEmpty() ? "Offline" : m + " · Offline";
+    }
 }

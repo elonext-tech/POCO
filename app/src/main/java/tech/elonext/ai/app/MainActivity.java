@@ -364,6 +364,10 @@ public final class MainActivity extends Activity {
         tech.elonext.ai.design.AssistantState st = voiceFailed ? tech.elonext.ai.design.AssistantState.ERRO
             : tech.elonext.ai.design.AssistantState.of(core.voice().state().name(), core.voice().sessionOpen(), core.voice().stage());
         home.show(st);
+        core.ioThread.execute(() -> {   // measured off the main thread
+            String m = tech.elonext.ai.design.AssistantState.mode(core.ai.budget().effective, core.online());
+            runOnUiThread(() -> { if (home != null) home.mode(m); });
+        });
         if (planet != null && planet.state() != st.planet && planet.state() != tech.elonext.ai.design.PlanetMotion.State.BAIXANDO_MODELO) planet.state(st.planet);
     }
 

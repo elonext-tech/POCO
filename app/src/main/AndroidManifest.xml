@@ -50,7 +50,7 @@
     <uses-feature android:glEsVersion="0x00030000" android:required="false" />
     <application
         android:name=".ElxApp"
-        android:label="ELONEXT ULTRA"
+        android:label="${appLabel}"
         android:icon="@drawable/ic_mark"
         android:roundIcon="@drawable/ic_mark"
         android:allowBackup="false"

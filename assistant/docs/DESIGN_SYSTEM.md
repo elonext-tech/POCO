@@ -18,7 +18,7 @@ Onde está no código:
 ## 1. Identidade
 
 - Nome: **ELONEXT ULTRA**. O rótulo do app mudou; o pacote `tech.elonext.ai` e a assinatura continuam os mesmos.
-- Marca (`ic_mark.xml`, arte original): um planeta de obsidiana com um veio esmeralda e um anel orbital fino de titânio.
+- Marca (`ic_mark.xml`, arte original): um planeta de obsidiana com um veio azul e um anel orbital fino laranja.
 - Wordmark no topo: "ELONEXT ULTRA" em 13 sp, peso médio, espaçamento de letras 0,22.
 - Evitado de propósito: pixel art, robôs, cérebros, logo metálico, hologramas exagerados, RGB e excesso de partículas.
 
@@ -31,15 +31,15 @@ Há três camadas. As primitivas são as seis cores do dono mais poucas derivada
 | Obsidiana | #0C0F12 | fundo; texto sobre o botão primário |
 | Carbono | #181D20 | superfície (cartões, barra de navegação) |
 | Carbono elevado | #20262A | superfície elevada (campos, botões secundários) |
-| Titânio | #343940 | linhas, bordas, anel do planeta |
-| Esmeralda | #328D72 | destaque (botão primário, seleção) |
-| Esmeralda ativa | #55D6A2 | estado ativo (ícone selecionado, progresso, veios do planeta) |
+| Titânio | #343940 | linhas e bordas |
+| Azul | #267DFF | destaque (botão primário, seleção) |
+| Azul ativo | #6FB1FF | estado ativo (ícone selecionado, progresso, veios do planeta) |
 | Branco platinado | #DFE2E5 | texto |
 | Aço | #9AA2A9 | texto secundário |
-| Âmbar | #E3A64B | erro discreto e aviso |
-| Coral | #E8846E | só para ações destrutivas |
+| Laranja | #FF893D | anel do planeta, erro e aviso |
+| Vermelho | #FF7373 | só para ações destrutivas |
 
-Tema claro: fundo #F1F3F4, superfície #FFFFFF, linha #D3D8DC, texto obsidiana, secundário #4E565D. O destaque fica em esmeralda profunda #1F6B55 (texto branco), aviso em #8A5A12 e perigo em #A8432E.
+Tema claro: fundo #F1F3F4, superfície #FFFFFF, linha #D3D8DC, texto obsidiana, secundário #4E565D. O destaque fica em azul profundo #1450B4 (texto branco), aviso em #8A5A12 e perigo em #A8432E.
 
 Contraste, verificado por teste nos dois temas, sobre fundo, superfície e superfície elevada:
 
@@ -67,9 +67,9 @@ O tema é escolhido em Sistema › Ajustes › Aparência: Escuro (padrão), Cla
 ## 4. Componentes (`Ui.java`)
 
 - **Botões:**
-  - primário: esmeralda preenchida, texto obsidiana;
+  - primário: azul preenchido, texto obsidiana;
   - secundário: carbono elevado com borda de titânio;
-  - terciário: só texto esmeralda;
+  - terciário: só texto azul;
   - perigo: secundário com texto coral;
   - botão de ícone: 48 dp, com nome falado.
 
@@ -87,7 +87,7 @@ O tema é escolhido em Sistema › Ajustes › Aparência: Escuro (padrão), Cla
 - **Onda de áudio** (`WaveView`): mostra os últimos 40 níveis medidos do microfone. Só redesenha quando chega um nível.
 - **Estados:**
   - vazio (`Ui.empty`): o que falta, por quê e a ação que resolve;
-  - erro (`Ui.error`): borda âmbar, o que houve, como recuperar e a ação, anunciado ao TalkBack.
+  - erro (`Ui.error`): borda laranja, o que houve, como recuperar e a ação, anunciado ao TalkBack.
 - **Toast** do app: painel de carbono acima da navegação, entra e sai em 250 ms, anunciado ao TalkBack.
 - **Ícones:** uma família própria em grade de 24 dp, traço de 1,75 dp e pontas arredondadas (`ic_chat`, `ic_memory`, `ic_library`, `ic_system`, `ic_mic`, `ic_back`, `ic_chevron`). São tingidos pelo componente.
 
@@ -121,9 +121,9 @@ Com "Remover animações" ligado no Android, as animações de View somem sozinh
 **Aparência** (`PlanetRaster`, especificação; `PlanetShader`, porte para a GPU):
 
 - Esfera de obsidiana com variação mineral delicada: três oitavas de ruído de valor 3D, sem costura.
-- Veios esmeralda finos que emitem luz conforme a energia do motor.
+- Veios azuis finos que emitem luz conforme a energia do motor.
 - Superfície PBR dielétrica: distribuição GGX, geometria de Smith, Fresnel de Schlick, F0 = 0,04, rugosidade entre 0,26 e 0,52 conforme o mineral.
-- Iluminação: uma luz principal neutra, uma luz de contorno esmeralda e o reflexo de um softbox de estúdio.
+- Iluminação: uma luz principal neutra, uma luz de contorno azul e o reflexo de um softbox de estúdio.
 - Anel orbital fino que passa na frente e atrás da esfera.
 - Halo contido.
 - Tone mapping ACES aplicado uma vez, só à camada do planeta, que é composta sobre a cor exata da página.
@@ -140,7 +140,7 @@ Não há malha: cada pixel intersecta a esfera e o anel analiticamente, um únic
 | Respondendo | `onState("falando")` da voz própria | pulso pelo RMS de cada bloco de 50 ms escrito no alto-falante; com a voz do sistema não há nível, então brilho constante, sem pulso inventado |
 | Executando | download de modelo em andamento | arco do anel aceso até a fração real baixada; sem fração, nenhum número |
 | Concluído | resposta entregue ou download terminado | um pulso de 600 ms, depois repouso |
-| Erro | rota de erro, falha da voz ou do download | âmbar discreto, rotação parada; a explicação e a recuperação aparecem em texto ("veja Sistema › Diagnóstico") |
+| Erro | rota de erro, falha da voz ou do download | laranja, rotação parada; a explicação e a recuperação aparecem em texto ("veja Sistema › Diagnóstico") |
 
 O modelo de movimento não inventa nível, progresso ou pulso sem a entrada (testado). Que a produção só o alimenta com eventos reais, sem temporizador nem demonstração, é revisão de código; a confirmação no aparelho é a sessão 8.
 
@@ -186,7 +186,7 @@ Pendente no aparelho: revisão com TalkBack, fonte 200 % e cada tela nos dois te
 ## 9. Atalhos e widget
 
 - Atalhos do ícone (`res/xml/shortcuts.xml`): Voz, Conversa e Lembretes. Só abrem a tela, pelo `onNewIntent` da atividade `singleTask`.
-- Widget ELONEXT AI (`ShortcutWidget`, `res/layout/widget.xml`): botões Voz e Conversa nas cores Carbono, Titânio, Branco platinado e Esmeralda ativa.
+- Widget ELONEXT AI (`ShortcutWidget`, `res/layout/widget.xml`): botões Voz e Conversa nas cores Carbono, Titânio, Branco platinado e Azul ativo.
   - Não mostra estado ao vivo e não se atualiza sozinho.
   - Nunca liga o microfone.
 - Conferência no aparelho: HOMOLOGACAO, "Atalhos e widget".

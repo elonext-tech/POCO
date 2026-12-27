@@ -119,7 +119,7 @@ public final class ResourceGovernor {
             case GAMER: why = "jogo em primeiro plano: apenas modelos leves e escuta";
                 return new Budget(p, clamp(free, 0, 700), 2, 2048, false, false, free > 400, false, 20_000, why);
             case THERMAL: why = "aparelho aquecido";
-                return new Budget(p, d.thermal >= 5 ? 0 : clamp(free, 0, d.game ? 700 : 900), d.thermal >= 4 ? 1 : 2, 2048, false, false, d.thermal < 5 && free > 400, false, 10_000, why);
+                return new Budget(p, d.thermal >= 5 ? 0 : clamp(free, 0, d.game || chosen == Profile.GAMER ? 700 : 900), d.thermal >= 4 ? 1 : 2, 2048, false, false, d.thermal < 5 && free > 400, false, 10_000, why);
             case WORK: why = "trabalho: contexto longo para documentos, sem efeitos visuais";   // T40
                 return new Budget(p, clamp(free, 0, 3600), Math.min(4, Math.max(2, bigCores)), 8192, d.charging || d.batteryPct > 30, true, free > 400, false, 300_000, why);
             case REST: why = "descanso: só modelos leves, sem efeitos; indexa só carregando";   // T40

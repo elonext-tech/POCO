@@ -6,9 +6,9 @@ package tech.elonext.ai.design;
  * and the performance measurement exercise. The app also uses it directly for still frames (Eco, memory pressure,
  * heat) and when OpenGL ES 3 is not available, so the planet needs no GPU, no network and no asset files.
  * <p>Look ("Titanium Edition"): an obsidian sphere with delicate mineral variation (three octaves of 3D value
- * noise, so there is no seam), thin emerald veins that emit light with the engine's energy, a physically based
+ * noise, so there is no seam), thin blue veins that emit light with the engine's energy, a physically based
  * dielectric surface (GGX distribution, Smith geometry, Schlick Fresnel, F0 = 0.04) lit by one key light and one
- * emerald rim light plus a studio softbox reflection, a thin orbital ring that passes in front of and behind the
+ * blue rim light plus a studio softbox reflection, a thin orbital ring that passes in front of and behind the
  * sphere, a restrained halo, ACES tone mapping applied once, then sRGB. There is no mesh: each pixel intersects
  * the sphere and the ring analytically, which is the cheapest "geometry" there is.</p>
  */
@@ -48,8 +48,8 @@ public final class PlanetRaster {
     /** Final sRGB color (0..1) of one view point. */
     public static void shade(float u, float v, float px, PlanetMotion.Frame f, Look look, float[] out) {
         float bgR = lin((look.background >> 16) & 0xFF), bgG = lin((look.background >> 8) & 0xFF), bgB = lin(look.background & 0xFF);
-        // Emission color: emerald, turning to discreet amber on error.
-        float eR = mixf(lin(0x55), lin(0xE3), f.amber), eG = mixf(lin(0xD6), lin(0xA6), f.amber), eB = mixf(lin(0xA2), lin(0x4B), f.amber);
+        // Emission color: blue, turning to orange on error.
+        float eR = mixf(lin(0x6F), lin(0xFF), f.amber), eG = mixf(lin(0xB1), lin(0x89), f.amber), eB = mixf(lin(0xFF), lin(0x3D), f.amber);
         float energy = f.energy, pulse = f.pulse;
         // The planet is a premultiplied layer (radiance pr/pg/pb, coverage pa) tone-mapped on its own and composited
         // over the page background in linear light, so pixels it does not cover are exactly the page color.
@@ -85,9 +85,9 @@ public final class PlanetRaster {
             // Key light, neutral white, upper left.
             float[] k = brdf(nx, ny, nz, -0.55f, 0.65f, 0.52f, rough, nDotV);
             lr += (alR * k[0] + k[1]) * 3.2f; lg += (alG * k[0] + k[1]) * 3.1f; lb += (alB * k[0] + k[1]) * 3.0f;
-            // Rim light, emerald, from behind on the right.
+            // Rim light, blue, from behind on the right.
             float[] rm = brdf(nx, ny, nz, 0.72f, -0.18f, -0.25f, rough, nDotV);
-            lr += (alR * rm[0] + rm[1]) * 0.25f; lg += (alG * rm[0] + rm[1]) * 0.75f; lb += (alB * rm[0] + rm[1]) * 0.55f;
+            lr += (alR * rm[0] + rm[1]) * 0.25f; lg += (alG * rm[0] + rm[1]) * 0.50f; lb += (alB * rm[0] + rm[1]) * 0.95f;
             // Studio softbox reflection (environment), weighted by Fresnel and smoothness.
             float ry = 2f * nz * ny;                               // reflect(-V, n).y with V = (0,0,1)
             float env = 0.015f + 0.9f * smooth(0.45f, 0.95f, ry);
@@ -119,8 +119,8 @@ public final class PlanetRaster {
                 float phase = (float) ((ang / (2 * Math.PI) + 0.25 + 1.0) % 1.0);   // 0 at the top, clockwise
                 boolean done = f.progress >= 0 && phase <= f.progress;
                 if (f.sweep >= 0 && (f.sweep - phase + 1f) % 1f < SWEEP_LEN) done = true;   // indeterminate arc, no percentage
-                float ti = 0.10f + 0.05f * energy;                     // titanium
-                float rR = ti + eR * (done ? 1.4f : 0.18f * energy), rG = ti + eG * (done ? 1.4f : 0.18f * energy), rB = ti * 1.05f + eB * (done ? 1.4f : 0.18f * energy);
+                float ti = done ? 0.10f : 0.30f + 0.15f * energy;      // orange ring; the progress arc is lit in blue
+                float rR = ti + (done ? 1.4f * eR : 0f), rG = ti * 0.25f + (done ? 1.4f * eG : 0f), rB = ti * 0.047f + (done ? 1.4f * eB : 0f);
                 pr = pr * (1 - ring) + rR * ring; pg = pg * (1 - ring) + rG * ring; pb = pb * (1 - ring) + rB * ring; pa = pa * (1 - ring) + ring;
             }
         }

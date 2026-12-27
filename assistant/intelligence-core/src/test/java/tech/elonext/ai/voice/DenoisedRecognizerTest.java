@@ -56,7 +56,7 @@ class DenoisedRecognizerTest {
      * has no unit tests, so its files are read as text.
      */
     @Test void theAppKeepsTheDenoiserOutOfRecognition() throws IOException {
-        File main = new File("../app-android/src/main");
+        File main = new File("../../app/src/main");
         assertTrue(main.isDirectory(), main.getAbsolutePath());
         List<File> files;
         try (Stream<java.nio.file.Path> w = Files.walk(main.toPath())) {

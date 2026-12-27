@@ -20,7 +20,7 @@ class IntegrationConfigTest {
     private static final Path FILE = Paths.get("..", "integration", "elonext-bridge.json");
 
     private static String version() throws Exception {
-        return new String(Files.readAllBytes(Paths.get("..", "VERSION")), StandardCharsets.UTF_8).trim();
+        return new String(Files.readAllBytes(Paths.get("..", "..", "app", "VERSION")), StandardCharsets.UTF_8).trim();
     }
 
     private static int code(String v) {
