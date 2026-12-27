@@ -6,6 +6,7 @@ import java.util.*;
 /** Language-neutral text helpers: folding (lowercase, no accents), tokenization and similarity. */
 public final class Text {
     private Text() {}
+    private static final java.util.regex.Pattern WORD_END = java.util.regex.Pattern.compile("(?<=\\p{L})[.,:]+(?=\\s|$)"), END = java.util.regex.Pattern.compile("[.,:]+$");
 
     /** Lowercase, accents removed, punctuation turned into spaces, spaces collapsed. "Você, Ação!" → "voce acao". */
     public static String fold(String s) {
@@ -24,7 +25,8 @@ public final class Text {
         while (n > 0 && b.charAt(n - 1) == ' ') n--;
         String out = b.substring(0, n);
         // Sentence punctuation at word ends is not part of the word ("hoje." → "hoje"), decimals stay ("2.5").
-        return out.replaceAll("(?<=\\p{L})[.,:]+(?=\\s|$)", "").replaceAll("[.,:]+$", "");
+        if (out.indexOf('.') < 0 && out.indexOf(',') < 0 && out.indexOf(':') < 0) return out;
+        return END.matcher(WORD_END.matcher(out).replaceAll("")).replaceAll("");
     }
 
     /** Word tokens of the folded text (letters and digits only). */

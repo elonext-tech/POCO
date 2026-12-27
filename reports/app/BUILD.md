@@ -5,7 +5,7 @@
 | Pacote | `tech.elonext.ai.homologacao` | `tech.elonext.ai` |
 | Assinatura | chave de depuração da máquina de build | **sem assinatura**; a chave atual está só com o proprietário |
 | ABI, SDK alvo | arm64-v8a, 35 | arm64-v8a, 35 |
-| Tamanho | 28.720.539 bytes | 25.425.155 bytes |
+| Tamanho | 29.131.261 bytes | 25.425.291 bytes |
 | Alinhamento de 16 KB | conferido | conferido |
 
 Os modelos não vão no APK. Como assinar com a chave existente: [app/README.md](../../app/README.md).

@@ -9,6 +9,7 @@
 - Correção: o app caía ao abrir, porque dois módulos com o mesmo nome tiravam classes do APK.
 - Correção: aparelho quente podia receber mais memória que o modo jogo.
 - Correção: a última resposta da conversa ficava cortada.
+- Abertura e primeira resposta mais leves: treino e leitura de palavras sem repetir a compilação de expressões.
 - Resultado de cada cenário e roteiro para o aparelho: `docs/app/HOMOLOGACAO.md`.
 
 ## Pilar 07, Voice Engine: desenvolvimento antecipado (2026-12-24)

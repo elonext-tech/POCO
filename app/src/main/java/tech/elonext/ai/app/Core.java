@@ -160,6 +160,7 @@ final class Core {
         home.setUnlocked(() -> kg != null && !kg.isKeyguardLocked());
         ai.setHome(home);
         ioThread.execute(home::ready);   // the vault opens here, not at the first request
+        ioThread.execute(() -> { tech.elonext.ai.learning.RealWords.contains("casa"); tech.elonext.ai.agent.DeviceCommands.parse("casa"); });   // word list and patterns, too
         ai.memory.setEmbedder(engines.lazyEmbedder);
         ai.memory.setMinCosine(0.50);   // calibrated for EmbeddingGemma-300M (MEMORY_BENCHMARK.md)
         ai.knowledge.setEmbedder(engines.lazyEmbedder);
