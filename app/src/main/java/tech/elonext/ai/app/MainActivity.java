@@ -517,6 +517,14 @@ public final class MainActivity extends Activity {
         chatList = Ui.column(this);
         chatList.setPadding(Ui.dp(this, 16), Ui.dp(this, 4), Ui.dp(this, 16), Ui.dp(this, 8));
         chatScroll.addView(chatList);
+        // A growing answer and a resized screen (keyboard, rotation) keep the end in view; reading further up is left alone.
+        int near = Ui.dp(this, 48);
+        chatList.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (b - t > ob - ot && chatScroll.getScrollY() + chatScroll.getHeight() >= ob - ot - near) chatScroll.post(() -> chatScroll.scrollTo(0, chatList.getHeight()));
+        });
+        chatScroll.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+            if (b - t < ob - ot && chatScroll.getScrollY() + (ob - ot) >= chatList.getHeight() - near) chatScroll.post(() -> chatScroll.scrollTo(0, chatList.getHeight()));
+        });
         col.addView(chatScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         if (core.engines.installed().isEmpty() && core.ai.conversations.latest() == 0)
             bubble(false, "Olá! Já respondo perguntas gerais, faço contas, guardo o que você pedir e executo comandos. Para uma conversa mais livre, instale um modelo em Central › Modelos.", null);
