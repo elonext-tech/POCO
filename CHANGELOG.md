@@ -1,5 +1,18 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT 0.13.0 (2026-12-27)
+
+- Agenda: lê os compromissos de hoje, de amanhã ou da semana, com a permissão pedida na primeira pergunta.
+- Notificações, se você liberar: lê a barra, diz quem escreveu e que música está tocando, e responde depois do "confirmo" que mostra o nome da pessoa. Códigos, senhas e bancos ficam escondidos.
+- Toque na tela de outros aplicativos, se você ligar a acessibilidade: clicar pelo texto, rolar, voltar e escrever. Tem limite de tentativas e de tempo, confere a tela depois de cada passo, confirma antes de enviar, pagar ou apagar, e recusa senha, banco e jogo.
+- Anotações, listas, tarefas e "resumo do dia".
+- WhatsApp, Telegram e e-mail abrem com o texto pronto; o envio é seu.
+- "Abre o discador", "a calculadora", "o banco": funcionam pelo papel do aplicativo, em qualquer marca.
+- "Joguinho é o Free Fire" ensina um apelido; "seu nome agora é Fênix" troca o nome e a palavra de ativação.
+- Central › Permissões: cada acesso com finalidade, estado e como liberar ou retirar, e orientação de bateria por fabricante.
+- Modelos: "Baixar só no Wi-Fi", ligado de início; o download pausa ao sair do Wi-Fi.
+- `tools/homologation/app_physical.ps1`: instala a versão de teste, mede e registra a homologação pelo notebook.
+
 ## Aplicativo ELONEXT 0.12.0 (2026-12-27)
 
 - O ELONEXT ULTRA 0.11.0 entra em `app/` e `assistant/`, sobre os pilares 01, 04, 05 e 06. Calor, RAM, bateria e jogo só apertam os limites do assistente.
