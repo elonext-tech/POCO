@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT 0.12.0 (2026-12-27)
+
+- O ELONEXT ULTRA 0.11.0 entra em `app/` e `assistant/`, sobre os pilares 01, 04, 05 e 06. Calor, RAM, bateria e jogo só apertam os limites do assistente.
+- O pilar 03 lê o que o assistente não reconheceu; executar e confirmar continuam com o assistente.
+- Identidade azul e laranja, e a tela inicial mostra "Modo econômico", "Modo jogo", "Aparelho quente" ou "Offline".
+- "Repete", "continua de onde paramos" e "abre o IG" passam a funcionar.
+- Correção: o app caía ao abrir, porque dois módulos com o mesmo nome tiravam classes do APK.
+- Correção: aparelho quente podia receber mais memória que o modo jogo.
+- Correção: a última resposta da conversa ficava cortada.
+- Resultado de cada cenário e roteiro para o aparelho: `docs/app/HOMOLOGACAO.md`.
+
 ## Pilar 07, Voice Engine: desenvolvimento antecipado (2026-12-24)
 
 - `voice-core`: turno completo de voz sem Android, detecção de fala, fim de fala que se adapta, eco, interrupção, português informal, dicionário do proprietário, comandos pelo Instant Response, confiança, calibração, voz falada e limites dos seis pilares.

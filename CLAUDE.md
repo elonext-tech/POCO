@@ -32,6 +32,7 @@ Fundação tecnológica do ELONEXT para aparelhos POCO, em 20 pilares. O **pilar
 ./gradlew :memory-core:test :memory:testDebugUnitTest :memory:assembleRelease   # pilar 05
 ./gradlew :battery-core:test :battery:testDebugUnitTest :battery:assembleRelease   # pilar 06
 ./gradlew :voice-core:test :voice-onnx:test :voice:testDebugUnitTest :voice:assembleRelease   # pilar 07
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug   # aplicativo; estado em CHECKPOINT.md
 python3 -m unittest discover -s tests/orchestration
 bash scripts/verify.sh
 python3 -m orchestration --help        # todos os comandos
