@@ -1,6 +1,6 @@
 // Módulos vindos de elonext-tech/ELONEXT-AI-ULTRA (veja ORIGEM.md). Java puro contra a API do Java 8: o próprio javac recusa o que falta no
 // Android 8.1. Os testes rodam na JVM.
-configure([project(':assistant:neural-core'), project(':assistant:intelligence-core'), project(':assistant:voice-sherpa'), project(':assistant:onnx-bridge'), project(':assistant:security'), project(':assistant:sync-engine')]) {
+configure([project(':assistant:neural-contract'), project(':assistant:intelligence-core'), project(':assistant:voice-sherpa'), project(':assistant:onnx-bridge'), project(':assistant:security'), project(':assistant:sync-engine')]) {
     apply plugin: 'java-library'
     java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
     tasks.withType(JavaCompile).configureEach {

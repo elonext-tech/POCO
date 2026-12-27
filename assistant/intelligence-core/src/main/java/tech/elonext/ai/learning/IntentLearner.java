@@ -112,16 +112,16 @@ public final class IntentLearner implements IntentModel {
         for (int i = 0; i < xs.size(); i++) { proto.learn(ys[i], xs.get(i)); knn.learn(ys[i], xs.get(i)); }
         // Order each epoch by a hash of (text, epoch): adding or removing one example only inserts or removes it,
         // the others keep their relative order, so a correction changes the rebuilt model by its own effect only.
-        Integer[] order = new Integer[xs.size()];
-        for (int i = 0; i < order.length; i++) order[i] = i;
+        // The hash goes in the high half of a long and the position in the low half: same order, no text built per comparison.
+        int[] seeds = new int[xs.size()];
+        for (int i = 0; i < seeds.length; i++) seeds[i] = seed(examples.get(i)[1], examples.get(i)[0]);
+        long[] order = new long[seeds.length];
         int epochs = Math.max(members.contains(Member.LR) ? LR_EPOCHS : 0, members.contains(Member.PA) ? PA_EPOCHS : 0);
         for (int e = 0; e < epochs; e++) {
-            final int epoch = e;
-            Arrays.sort(order, (a, b) -> {
-                int c = Integer.compare(mix(examples.get(a)[1], examples.get(a)[0], epoch), mix(examples.get(b)[1], examples.get(b)[0], epoch));
-                return c != 0 ? c : Integer.compare(a, b);
-            });
-            for (int i : order) {
+            for (int i = 0; i < order.length; i++) order[i] = (long) mix(seeds[i], e) << 32 | i;
+            Arrays.sort(order);
+            for (long o : order) {
+                int i = (int) o;
                 if (members.contains(Member.LR) && e < LR_EPOCHS) lr.learn(ys[i], xs.get(i));
                 if (members.contains(Member.PA) && e < PA_EPOCHS) pa.learn(ys[i], xs.get(i));
             }
@@ -129,8 +129,10 @@ public final class IntentLearner implements IntentModel {
         dirty = false;
     }
 
-    static int mix(String text, String label, int epoch) {
-        int h = (text + "\u0000" + label).hashCode() * 0x9E3779B1 + epoch * 0x85EBCA6B;
+    private static int seed(String text, String label) { return (text + "\u0000" + label).hashCode() * 0x9E3779B1; }
+
+    private static int mix(int seed, int epoch) {
+        int h = seed + epoch * 0x85EBCA6B;
         h ^= h >>> 16; h *= 0x7FEB352D; h ^= h >>> 15;
         return h;
     }

@@ -32,7 +32,7 @@ step battery-nucleo ./gradlew :battery-core:test -Ppoco.battery.report=build/bat
 step battery-android ./gradlew :battery:testDebugUnitTest
 step voice-nucleo ./gradlew :voice-core:test :voice-onnx:test
 step voice-android ./gradlew :voice:testDebugUnitTest
-step assistente ./gradlew :assistant:intelligence-core:test :assistant:voice-sherpa:test :assistant:onnx-bridge:test :assistant:neural-core:test
+step assistente ./gradlew :assistant:intelligence-core:test :assistant:voice-sherpa:test :assistant:onnx-bridge:test :assistant:neural-contract:test
 step app ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 step lint ./gradlew :engine:lintRelease :neural:lintRelease :instant:lintRelease :thermal:lintRelease :memory:lintRelease :battery:lintRelease :voice:lintRelease :sample:lintRelease
 step aar ./gradlew :engine:assembleRelease :neural:assembleRelease :instant:assembleRelease :thermal:assembleRelease :memory:assembleRelease :battery:assembleRelease :voice:assembleRelease :sample:assembleMinified
