@@ -113,5 +113,10 @@ final class AudioCapture {
 
     boolean running() { return running; }
 
+    /** Whether this phone is really removing its own voice from the microphone; without it nobody can talk over the answer. */
+    synchronized boolean cancelsEcho() {
+        try { return aec != null && aec.getEnabled(); } catch (IllegalStateException e) { return false; }
+    }
+
     synchronized List<String> effects() { return new ArrayList<>(effects); }
 }

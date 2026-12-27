@@ -183,7 +183,7 @@ public final class DeviceCommands {
     static final Pattern SEARCH = Pattern.compile("^(?:pesquis[ae]|pesquisar|procur[ae]|procurar|busc[ae]|buscar)(?: por| sobre)? (.{2,120}?) (?:na internet|no google|na web|no navegador)$");
     static final Pattern SEARCH2 = Pattern.compile("^(?:pesquis[ae]|pesquisar|procur[ae]|procurar|busc[ae]|buscar) (?:na internet|no google|na web|no navegador)(?: por| sobre)? (.{2,120})$");
     static final Pattern ALARM = Pattern.compile("^(?:cri[ae]|criar|coloqu[ae]|coloca|colocar|defin[ae]|definir|program[ae]|programar|bot[ae]|ativ[ae]|me acord[ae])(?: um)?(?: alarme)? (?:para |pras |pra |as |a )?(?:as )?(\\d{1,2})(?:(?::| e | horas e |h)(\\d{1,2}))?(?: horas?| h)?(?: (?:da|de) (manha|tarde|noite))?(?: minutos?)?$");
-    static final Pattern TIMER = Pattern.compile("^(?:(?:cri[ae]|criar|coloqu[ae]|coloca|colocar|bot[ae]|botar|inici[ae]|iniciar|marc[ae]|marcar|program[ae]|programar)(?: um)? )?(?:timer|temporizador|cronometro)(?: de| para| por)? (\\d{1,4}) (segundos?|minutos?|horas?)$");
+    static final Pattern TIMER = Pattern.compile("^(?:(?:cri[ae]|criar|coloqu[ae]|coloca|colocar|bot[ae]|botar|inici[ae]|iniciar|marc[ae]|marcar|program[ae]|programar)(?: um)? )?(?:timer|time(?= de \\d)|temporizador|cronometro)(?: de| para| por)? (\\d{1,4}) (segundos?|minutos?|horas?)$");
     static final Pattern DIAL = Pattern.compile("^(?:liga|ligue|ligar|disca|disque|discar|telefona|telefone|telefonar) (?:para |pro |pra )?(?:o numero )?(\\+?[0-9][0-9 ()-]{6,19})$");
 
     static final Pattern SMS = Pattern.compile("^(?:mand[ae]|mandar|envi[ae]|enviar|escrev[ae]|escrever)(?: uma)? (?:mensagem|sms|torpedo)(?: de texto)? (?:para |pro |pra )(?:o numero )?(\\+?[0-9][0-9 ()-]{6,19})$");
@@ -212,7 +212,7 @@ public final class DeviceCommands {
         STATUS_WORDS.put("headset", "se há fone conectado"); STATUS_WORDS.put("thermal", "a temperatura do celular");
     }
 
-    static final Pattern ST_BATTERY = Pattern.compile(".*(?:(?:quanto|quanta|qual|como) (?:de |e |esta |ta |tem )?(?:a |o )?(?:minha |meu )?(?:bateria|nivel da bateria|carga da bateria)|bateria (?:do|de) (?:celular|aparelho|telefone)|(?:nivel|porcentagem) da bateria).*");
+    static final Pattern ST_BATTERY = Pattern.compile(".*(?:(?:quanto|quanta|qual|como) (?:tem de |tenho de |ainda tem de |sobrou de |resta de |de |e |esta |ta |tem )?(?:a |o )?(?:minha |meu )?(?:bateria|nivel da bateria|carga da bateria)|bateria (?:do|de) (?:celular|aparelho|telefone)|(?:nivel|porcentagem) da bateria).*");
     static final Pattern ST_MEMORY = Pattern.compile(".*(?:ram (?:livre|disponivel|sobrando|em uso|usada)|(?:quanta|quanto|qual|como) (?:de |e |esta |ta |tem )?(?:a )?(?:memoria )?ram|memoria ram (?:livre|disponivel)).*");
     static final Pattern ST_STORAGE = Pattern.compile(".*(?:espaco livre|espaco (?:no|do|sobrando no) (?:celular|aparelho|telefone)|armazenamento (?:livre|disponivel|sobrando)|(?:quanto|quanta|qual|como) (?:de |e |esta |ta |tem )?(?:o )?armazenamento).*");
     static final Pattern ST_NETWORK = Pattern.compile(".*(?:(?:tem|estou|to|esta|ta|estamos) (?:com )?(?:internet|conectado|conectada|online|wi[ -]?fi)|(?:como|qual) (?:esta |ta |e )?(?:a |o )?(?:minha |meu )?(?:internet|conexao|wi[ -]?fi|rede)(?: agora)?$|(?:wi[ -]?fi|internet) (?:esta|ta) (?:ligad[oa]|conectad[oa]|funcionando)).*");
@@ -247,10 +247,16 @@ public final class DeviceCommands {
     public static Command parse(String normalized) {
         String raw = Text.fold(normalized == null ? "" : normalized).trim().replaceAll("\\s+", " ");
         if (raw.isEmpty() || raw.length() > 4200) return null;
+        raw = spotify(raw);
         Command c = exact(raw);
         String plain = polite(raw);
         if (c == null && !plain.equals(raw)) c = exact(plain);
         return c != null ? c : open(Entities.digits(plain));
+    }
+
+    /** "toca djavan no spotify" is heard as "toca djavanos potife": the ending gives back the "no" the recognizer joined. */
+    static String spotify(String t) {
+        return t.contains("potif") ? t.replaceFirst("^(toc[ae]r?|coloc[ae]r?|bot[ae]r?|poe) (.{2,60}?)(?: no| nos| os|(?<=n)n?os|os) (?:es|s)?potif[a-z]*$", "$1 $2 no spotify") : t;
     }
 
     /** "você pode abrir … pra mim, por favor" → "abrir …": courtesy around a request changes nothing in it. */
@@ -478,7 +484,7 @@ public final class DeviceCommands {
         nick("youtube music|yt music", "yt music", "iutube music", "youtube musica");
         nick("tiktok|tik tok", "tik tok", "tiktok", "tique toque", "tic toc", "tik tock", "teco teco");
         nick("nubank|nu", "nu", "nu bank", "nubanco", "nu banco", "roxinho");
-        nick("spotify", "spotifai", "espotifai", "spotfy", "espotify");
+        nick("spotify", "potife", "potifei", "spotifai", "espotifai", "spotfy", "espotify");
         nick("telegram", "telegran", "telegrama");
         nick("maps|google maps|mapas", "mapa", "mapas", "maps", "google mapas", "google maps", "gps");
         nick("chrome|google chrome", "chrome", "cromo", "google chrome", "crome", "navegador");

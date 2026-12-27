@@ -40,6 +40,10 @@ public final class WakeWord {
         }
     }
 
+    private static final String ELONEXT = key("Elonext");
+    private static final java.util.regex.Pattern EU_NESTE = java.util.regex.Pattern.compile(
+        "^\\W*(?:(?:ei|oi|olá|ola|hey)\\W+)?(?:(?:eunest[ei]?|pelo honeste)\\b|eu (?:nest[ei]?|honest[eo])(?=\\s*,))", java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
+
     private final List<Name> names = new ArrayList<>();
     private boolean it;
     private final int maxStartWord;
@@ -90,6 +94,14 @@ public final class WakeWord {
                     }
                 }
             }
+        }
+        if (bestEnd < 0) {
+            // In pt-BR the l of "Elo" turns into u. Only the default name, and only where the words mean nothing else:
+            // "euneste" and "pelo honeste" do not exist, and "eu neste" is a name only when a comma closes it.
+            java.util.regex.Matcher m = EU_NESTE.matcher(transcript == null ? "" : transcript);
+            boolean ours = false;
+            for (Name n : names) ours |= n.key.equals(ELONEXT);
+            if (ours && m.find()) { best = 0.75; bestEnd = Text.words(m.group()).size() - 1; }
         }
         if (it && best < 1.0) {
             ShortIt.Hit h = ShortIt.find(transcript);

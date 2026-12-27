@@ -1092,6 +1092,9 @@ public final class MainActivity extends Activity {
         Ui.add(col, wake);
         CheckBox aec = Ui.target(new CheckBox(this)); aec.setText("Permitir interromper a fala (usa o cancelamento de eco do aparelho)"); aec.setTextColor(Ui.TEXT);
         aec.setChecked(vs.echoCancel());
+        if (!android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
+            aec.setEnabled(false); aec.setText("Interromper falando não funciona neste celular: ele não oferece cancelamento de eco. Toque em Parar.");
+        }
         Ui.add(col, aec);
         CheckBox ack = Ui.target(new CheckBox(this)); ack.setText("Confirmação curta quando a resposta demora (\"um instante\"), com moderação"); ack.setTextColor(Ui.TEXT);
         ack.setChecked(core.prefs.getBoolean("voice_backchannel", true));

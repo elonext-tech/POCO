@@ -84,4 +84,16 @@ class WakeNamesTest {
         assertFalse(old.find("IT, que horas são").found);
         assertTrue(WakeWord.fromList("IT").find("it, que horas são").found);
     }
+
+    /** What the app's recognizer wrote when a voice said "Elonext, …" (SpokenCommandsIT). */
+    @Test void theNameHeardWithTheLTurnedIntoU() {
+        WakeWord w = WakeWord.fromList(null);
+        assertEquals("abre o WhatsApp.", w.find("Eu Neste, abre o WhatsApp.").command);
+        assertEquals("que dia é hoje?", w.find("Euneste, que dia é hoje?").command);
+        assertEquals("abaixe o som.", w.find("Eu honesto, abaixe o som.").command);
+        assertEquals("me lembra de comprar pão amanhã às 8.", w.find("Pelo honeste, me lembra de comprar pão amanhã às 8.").command);
+        for (String no : new String[] {"Eu neste momento não posso", "Eu, neste caso, ia embora", "É honesto. Manda mensagem para o João", "Eu honestamente não sei", "Eu honesto não faria isso"})
+            assertFalse(w.find(no).found, no);
+        assertFalse(WakeWord.fromList("Aurora").find("Euneste, que dia é hoje?").found, "só vale para o nome Elonext");
+    }
 }

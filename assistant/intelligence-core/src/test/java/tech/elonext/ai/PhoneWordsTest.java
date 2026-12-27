@@ -170,4 +170,13 @@ class PhoneWordsTest {
         for (String[] b : new String[][] {{"Google", "google"}, {"Positivo", "Positivo"}, {null, null}, {"", ""}}) assertEquals(PhoneMaker.GENERIC, PhoneMaker.of(b[0], b[1]));
         for (PhoneMaker m : PhoneMaker.values()) assertFalse(m.guide().isEmpty() || m.system.isEmpty());
     }
+
+    /** Sentences as the recognizer wrote them from speech (SpokenCommandsIT). */
+    @Test void understandsWhatTheRecognizerWrites() {
+        assertEquals("STATUS {what=battery}", ran("quanto tem de bateria?"));
+        assertEquals("TIMER {seconds=300}", ran("bota um time de 5 minutos."));
+        assertEquals("NOTICES {action=playing}", ran("que música era essa?"));
+        assertEquals("MEDIA_SEARCH {app=spotify, play=true, query=de avan}", ran("toca de Avanos Potifei."));
+        assertTrue(ran("monta um time de futebol").startsWith("nada"));
+    }
 }

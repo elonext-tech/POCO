@@ -364,7 +364,8 @@ final class VoiceStack {
 
     // ---------------------------------------------------------------- listening
 
-    boolean echoCancel() { return prefs.getBoolean("voice_aec", true); }
+    /** Wanted by the owner and offered by this phone. Many models do not offer it: there the microphone waits for the answer to end. */
+    boolean echoCancel() { return prefs.getBoolean("voice_aec", true) && android.media.audiofx.AcousticEchoCanceler.isAvailable(); }
 
     /** Starts the microphone: hands-free (wake word) or a single push-to-talk turn. A tap never ends hands-free listening. */
     synchronized void start(boolean handsFree) { yieldDictation(); open(handsFree, handsFree ? null : Listener.Mode.PUSH_TO_TALK); }
@@ -688,7 +689,8 @@ final class VoiceStack {
 
     private void speakingChanged(boolean on) {
         Listener l = listener;
-        if (echoCancel()) { if (l != null) l.setSpeaking(on); }
+        AudioCapture mic = capture;
+        if (mic != null && mic.running() ? mic.cancelsEcho() : echoCancel()) { if (l != null) l.setSpeaking(on); if (muted) mutedUntil = System.currentTimeMillis(); }
         else if (on) { mutedUntil = Long.MAX_VALUE / 2; muted = true; }
         else mutedUntil = System.currentTimeMillis();
         if (on) { if (states.state() != State.STOPPED) states.to(State.SPEAKING, "falando"); view.onState("falando"); return; }
