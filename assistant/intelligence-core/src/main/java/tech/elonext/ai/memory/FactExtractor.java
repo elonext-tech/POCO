@@ -31,6 +31,9 @@ public final class FactExtractor {
     private static final Pattern SECRET = Pattern.compile("\\b(?:senha|password|pins?\\b|token|codigo de seguranca|cvv|numero do cartao|cartao de credito)");
     private static final Pattern HEALTH = Pattern.compile("(alerg|doenca|remedio|medicamento|diabet|pressao|depress|ansiedade|cirurgia|gravid|exame)");
 
+    /** A password, a code or a card number, by its words: nothing in the app keeps these. */
+    public static boolean looksSecret(String text) { return SECRET.matcher(Text.fold(text)).find(); }
+
     /** Content after "lembre que …", or null when the text is not an explicit memory command. */
     public static String commandContent(String original) {
         String f = Text.foldSameLength(original.trim());

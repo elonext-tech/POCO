@@ -19,6 +19,14 @@ public final class DeviceCommands {
         TORCH, CAMERA, NAVIGATE, SHARE, SITE, MEDIA_SEARCH, VISION, SCREEN_LOOK, SOUND,
         /** The house (módulo 69): carried out by {@code home.HomeControl}, not by Android. */
         HOME,
+        /** The phone's calendar, notifications and facts, read only when asked. */
+        CALENDAR, NOTICES, PHONE,
+        /** Answers a notification from the notification itself; always confirmed with the person's name and the text. */
+        REPLY,
+        /** Text ready in the chat or e-mail app; the owner picks who and sends. */
+        CHAT, EMAIL,
+        /** Taps on the app in front, with the accessibility service the owner turned on ({@link ScreenAgent}). */
+        TOUCH,
         /** Nothing to run: one honest sentence (what Android does not allow) or the question that is missing. */
         EXPLAIN }
 
@@ -133,6 +141,13 @@ public final class DeviceCommands {
                 case SCREEN_LOOK: return "ler a sua tela uma vez";
                 case SOUND: return "escutar o ambiente por alguns segundos";
                 case EXPLAIN: return "responder";
+                case CALENDAR: return "ler a sua agenda de " + ("today".equals(arg("range")) ? "hoje" : "tomorrow".equals(arg("range")) ? "amanhã" : "sete dias");
+                case NOTICES: return "playing".equals(arg("action")) ? "ver que música está tocando" : "ler as suas notificações" + (arg("app") == null ? "" : " de " + arg("app"));
+                case PHONE: return "ver os dados do celular";
+                case REPLY: return "responder " + (arg("name") == null ? "a última mensagem" : arg("name")) + (arg("app") == null ? "" : " no " + arg("app")) + " com o texto \"" + arg("text") + "\"";
+                case CHAT: return "abrir o " + ("telegram".equals(arg("app")) ? "Telegram" : "WhatsApp") + " com o texto \"" + arg("text") + "\"";
+                case EMAIL: return "abrir um e-mail" + (arg("to") == null ? "" : " para " + arg("to"));
+                case TOUCH: return ScreenAgent.describe(arg("app"), arg("steps"));
                 case HOME: return tech.elonext.ai.home.HomePhrases.describe(args);
                 case SCREEN: return "Início".equals(arg("screen")) ? "voltar para o início" : "abrir " + arg("screen");
                 default: return "abrir o discador com o número " + arg("number");
@@ -158,6 +173,10 @@ public final class DeviceCommands {
         default String unavailable(Kind k) { return null; }
         /** True while the camera session is open, so "o que é isso?" is about what the camera shows. */
         default boolean seeing() { return false; }
+        /** What the owner has not allowed yet for this kind, or null; running the command is what asks for it. */
+        default String missing(Kind k) { return null; }
+        /** The conversation waiting for an answer: {key, person, app}; {@code name} null for the newest. Null when there is none. */
+        default String[] replyTarget(String name) { return null; }
     }
 
     static final Pattern OPEN = Pattern.compile("^(?:por favor )?(?:abr[ae]|abrir|abre|inici[ae]|iniciar|execut[ae]|executar|entr[ae] n[oa]|entrar n[oa])(?: o| a)?(?: (?:app|aplicativo))?(?: d[oa])? ([a-z0-9][a-z0-9 .+&-]{0,40})$");
@@ -323,6 +342,10 @@ public final class DeviceCommands {
      */
     public static Command asTyped(Command c, String original) {
         if (c == null || original == null) return c;
+        if (c.kind == Kind.TOUCH || c.kind == Kind.REPLY || c.kind == Kind.CHAT || c.kind == Kind.EMAIL) {
+            Command typed = PhoneWords.parse(original);
+            return typed != null && typed.kind == c.kind ? typed : c;
+        }
         String key = c.kind == Kind.NAVIGATE ? "place" : c.kind == Kind.SHARE ? "text" : c.kind == Kind.MEDIA_SEARCH || c.kind == Kind.WEB_SEARCH ? "query" : c.kind == Kind.VISION ? "question" : c.kind == Kind.CONTACT ? "text" : c.kind == Kind.HOME ? "name" : null;
         if (key == null || c.arg(key) == null) return c;
         Command said = parse(original);   // before abbreviations were expanded: "tá" stays "tá" in a message
@@ -352,6 +375,8 @@ public final class DeviceCommands {
                 : "AUTO".equals(p) ? "automático" : "ADVANCED".equals(p) ? "avançado" : "inteligente");
             return new Command(Kind.PROFILE, a, false);
         }
+        Command chat = PhoneWords.chat(raw);   // before the SMS forms, which would take "João no telegram" as the name
+        if (chat != null) return chat;
         Command direct = direct(raw, t);
         if (direct != null) return direct;
         Map<String, String> house = tech.elonext.ai.home.HomePhrases.parse(t, false);
@@ -414,7 +439,7 @@ public final class DeviceCommands {
         if (what != null) return new Command(Kind.STATUS, Collections.singletonMap("what", what), false);
         if ((m = SEARCH.matcher(t)).matches() || (m = SEARCH2.matcher(t)).matches())
             return new Command(Kind.WEB_SEARCH, Collections.singletonMap("query", m.group(1).trim()), false);
-        return null;
+        return PhoneWords.parse(raw);
     }
 
     /** Words that follow "abra" without naming an app ("abra a porta", "abra um lembrete" belong elsewhere). */

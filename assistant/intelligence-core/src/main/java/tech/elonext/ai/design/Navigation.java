@@ -63,6 +63,7 @@ public final class Navigation {
             item("Habilidades", "Comandos ensinados", "Ligar, testar, mudar e levar para outro celular"),
             locked("Casa inteligente", "Casa inteligente", "Luzes, tomadas e cenas da sua casa")),
         new Category("Privacidade",
+            item("Permissões", "Permissões", "O que cada acesso faz, liberar e retirar"),
             item("Privacidade", "Microfone e dados", "Desligar sensores e apagar dados"),
             locked("Proteção", "Bloqueio da central", "Biometria ou senha do celular"),
             locked("Integrações", "Aplicativos conectados", "Quem pode usar o ELONEXT")),

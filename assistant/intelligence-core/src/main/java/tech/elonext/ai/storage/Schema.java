@@ -127,7 +127,11 @@ public final class Schema {
                 + "result TEXT NOT NULL, reason TEXT NOT NULL)",
             "CREATE INDEX IF NOT EXISTS routine_runs_routine ON routine_runs(routine, id)",
         },
-        ownerSkills()
+        ownerSkills(),
+        // 0.13.0: notes and lists the owner keeps ("anota aí", "lista de compras"). New table only.
+        new String[] {
+            "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, list TEXT NOT NULL, text TEXT NOT NULL, created INTEGER NOT NULL)",
+        }
     );
 
     /**

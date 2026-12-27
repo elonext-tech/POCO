@@ -45,7 +45,7 @@ public final class DeviceTools {
     private static final Map<Kind, Info> INFO = new EnumMap<>(Kind.class);
 
     private static void add(Kind k, String name, Risk risk, String description, String example, String permission, boolean automatable, ArgSpec... args) {
-        ToolSpec.Builder b = ToolSpec.builder("device." + k.name().toLowerCase(Locale.ROOT), risk).description(description).timeoutMs(5000).maxAttempts(1);
+        ToolSpec.Builder b = ToolSpec.builder("device." + k.name().toLowerCase(Locale.ROOT), risk).description(description).timeoutMs(k == Kind.TOUCH ? ScreenAgent.LIMIT_MS + 3_000 : 5000).maxAttempts(1);
         for (ArgSpec a : args) b.arg(a);
         if (k == Kind.VISION) b.permission("android.permission.CAMERA");
         if (k == Kind.ALARM || k == Kind.TIMER) b.permission("com.android.alarm.permission.SET_ALARM");
@@ -88,6 +88,17 @@ public final class DeviceTools {
         add(Kind.HOME, "Casa inteligente", Risk.REVERSIBLE, "Luzes, tomadas, ventilador e cenas que você autorizou; portão, fechadura e alarme pedem confirmação", "acende a luz da sala", "", true,
             ArgSpec.oneOf("op", true, "on", "off", "state", "open", "close", "lock", "unlock", "arm", "disarm", "set"), ArgSpec.text("kind", true, 12, "[a-z]+"), ArgSpec.text("noun", false, 40),
             ArgSpec.text("name", false, 60), ArgSpec.bool("all", false), ArgSpec.integer("value", false, 10, 35));
+        add(Kind.CALENDAR, "Ler a agenda", Risk.READ_ONLY, "Diz os compromissos de hoje, de amanhã ou da semana", "o que eu tenho na agenda hoje", "Agenda, pedida só na hora", true, ArgSpec.oneOf("range", true, "today", "tomorrow", "week"));
+        add(Kind.NOTICES, "Ler notificações", Risk.READ_ONLY, "Lê os avisos da barra e a música que está tocando; esconde códigos e bancos", "lê minhas notificações", "Acesso às notificações", false,
+            ArgSpec.oneOf("action", true, "read", "playing"), ArgSpec.text("app", false, 30), ArgSpec.bool("messages", false));
+        add(Kind.REPLY, "Responder mensagem", Risk.SENSITIVE, "Responde pela própria notificação, depois da sua confirmação", "responde a Ana dizendo já estou indo", "Acesso às notificações", false,
+            ArgSpec.text("name", false, 60), ArgSpec.text("text", true, 300), ArgSpec.text("key", false, 400), ArgSpec.text("app", false, 60));
+        add(Kind.CHAT, "WhatsApp e Telegram", Risk.REVERSIBLE, "Abre o aplicativo com o texto pronto; você escolhe a conversa e envia", "manda no whatsapp dizendo cheguei", "", false,
+            ArgSpec.oneOf("app", true, "whatsapp", "telegram"), ArgSpec.text("name", false, 60), ArgSpec.text("text", true, 1000));
+        add(Kind.EMAIL, "E-mail", Risk.REVERSIBLE, "Abre o e-mail preenchido; o envio é seu", "escreve um email dizendo segue o relatório", "", false, ArgSpec.text("to", false, 60), ArgSpec.text("text", false, 1000));
+        add(Kind.PHONE, "Dados do celular", Risk.READ_ONLY, "Modelo, versão do Android e aplicativos instalados", "qual é o meu celular", "", true, ArgSpec.oneOf("what", true, "model", "android", "apps", "games"));
+        add(Kind.TOUCH, "Tocar na tela", Risk.REVERSIBLE, "Clica, rola, volta e escreve no aplicativo da frente; confirma antes de enviar, pagar ou apagar, e não mexe em senha nem banco", "abre o YouTube e clica em buscar", "Acessibilidade, só se você ligar", false,
+            ArgSpec.text("app", false, 60), ArgSpec.text("steps", true, 1200));
         add(Kind.EXPLAIN, "Explicar um limite", Risk.READ_ONLY, "Diz o que o Android não permite ou pergunta o que faltou", "tira um print", "", false, ArgSpec.text("text", true, 300), ArgSpec.text("ask", false, 40));
     }
 
@@ -104,14 +115,15 @@ public final class DeviceTools {
         switch (c.kind) {
             case VOLUME: return !"up".equals(c.arg("direction")) && !"down".equals(c.arg("direction"));
             case MEDIA: return "pause".equals(c.arg("action")) || "play".equals(c.arg("action"));
-            case ALARM: case TIMER: case EVENT: case CONTACT: case DIAL: case SMS: case SHARE: return false;
+            case ALARM: case TIMER: case EVENT: case CONTACT: case DIAL: case SMS: case SHARE: case REPLY: case CHAT: case EMAIL: case TOUCH: return false;
             default: return true;
         }
     }
 
     /** Free text in it ("procura x e y no youtube") belongs to the command, so the request is not split into steps. */
     public static boolean whole(Kind k) {
-        return k == Kind.MEDIA_SEARCH || k == Kind.SHARE || k == Kind.NAVIGATE || k == Kind.VISION || k == Kind.SCREEN_LOOK || k == Kind.SOUND || k == Kind.EXPLAIN;
+        return k == Kind.MEDIA_SEARCH || k == Kind.SHARE || k == Kind.NAVIGATE || k == Kind.VISION || k == Kind.SCREEN_LOOK || k == Kind.SOUND || k == Kind.EXPLAIN
+            || k == Kind.CALENDAR || k == Kind.NOTICES || k == Kind.REPLY || k == Kind.CHAT || k == Kind.EMAIL || k == Kind.PHONE || k == Kind.TOUCH;
     }
 
     private static final ExecutorService RUNNER = Executors.newCachedThreadPool(r -> { Thread t = new Thread(r, "elx-device"); t.setDaemon(true); return t; });

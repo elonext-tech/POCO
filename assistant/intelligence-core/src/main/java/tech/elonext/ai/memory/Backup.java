@@ -22,6 +22,7 @@ public final class Backup {
         LEXICON("lexicon", "form meaning kind cues evidence state source created updated", "form meaning kind", "1 = 1"),
         SKILLS("learned_skills", "kind key payload status source created confidence uses", "kind key", "status IN ('active','paused')"),
         TASKS("tasks", "title due status created source", "title due", "status = 'pending'"),
+        NOTES("notes", "list text created", "list text", "1 = 1"),
         KNOWLEDGE("acquired_knowledge", "concept terms summary source source_kind source_date acquired checked evidence confidence related hits state", "concept source_kind", "state = 'active'");
         final String name, where; final String[] columns, key;
         Table(String name, String columns, String key, String where) { this.name = name; this.columns = columns.split(" "); this.key = key.split(" "); this.where = where; }

@@ -121,6 +121,11 @@ public final class Intelligence implements AutoCloseable {
     /** What the assistant may offer by itself, and how often (module 70). */
     public final Proactive proactive;
     private final OwnerRequests owner = new OwnerRequests(this);
+    private DailyRequests daily;
+    OwnerRequests owner() { return owner; }
+    ZoneId zone() { return zone.get(); }
+    /** Called with the new name when the owner renames the assistant, so the voice also answers to it. */
+    public void setRenamed(java.util.function.Consumer<String> c) { daily.onRename(c); }
     private volatile java.util.function.Consumer<tech.elonext.ai.agent.Routines.Routine> routineSink;
     private volatile Runnable routinesChanged;
     /** The built-in tools the executor runs, for the Ferramentas screen (§17). */
@@ -164,6 +169,7 @@ public final class Intelligence implements AutoCloseable {
 
     public Intelligence(Db db, LongSupplier clock, Supplier<ZoneId> zone) {
         this.db = db; this.clock = clock; this.zone = zone;
+        daily = new DailyRequests(this, new tech.elonext.ai.agent.Notes(db, clock));
         this.answers = new SemanticCache(256, 7L * 24 * 3600 * 1000, SemanticCache.EMBEDDING_THRESHOLD, clock);
         Schema.migrate(db);
         db.query("PRAGMA secure_delete = ON");   // deleted text is overwritten in the file, not just unlinked (§15)
@@ -602,6 +608,8 @@ public final class Intelligence implements AutoCloseable {
         ContextEngine ctx = contextFor(req);
         turn.previous = ctx.frame();
         if (req.owner()) {   // what the owner taught, tasks left halfway, self-diagnosis: exact sentences, before the native ones ("modo jogo")
+            Response day = daily.handle(req, t0, original);   // notes, lists, summary of the day, nicknames of apps
+            if (day != null) { dropPending(req.client, day); return day; }
             Response or = owner.handle(req, t0, original, normalizer.normalize(normalizer.expandKeepingCase(original)), sink);
             if (or != null) { dropPending(req.client, or); return or; }
             Response near = around(req, t0, original);
@@ -1233,8 +1241,19 @@ public final class Intelligence implements AutoCloseable {
     }
 
     /** Asks for the confirmation a sensitive command needs, or runs the command. */
-    private Response deviceRequest(Request req, long t0, DeviceCommands.Executor dx, DeviceCommands.Command c) {
-        if (!c.sensitive) return runDevice(req, t0, dx, c);
+    /** More than one app fits: asks which, and the next words choose it. */
+    Response which(Request req, long t0, Map<String, String> choices) {
+        pendingAsk.put(req.client, new Object[] {"abre o ", new LinkedHashMap<>(choices), clock.getAsLong() + 60_000L});
+        return reply(req, t0, Response.Route.CLARIFY, "Encontrei mais de um: " + String.join(", ", choices.keySet()) + ". Qual deles?", Intents.DEVICE, 1, null, null);
+    }
+
+    Response deviceRequest(Request req, long t0, DeviceCommands.Executor dx, DeviceCommands.Command c) {
+        if (c.kind == DeviceCommands.Kind.REPLY && dx.missing(c.kind) == null) {   // the confirmation names who gets it; that conversation, and no other, is answered
+            String[] who = dx.replyTarget(c.arg("name"));
+            if (who == null) return reply(req, t0, Response.Route.CLARIFY, c.arg("name") == null ? "Não há mensagem na barra de notificações para eu responder." : "Não achei mensagem de " + c.arg("name") + " na barra de notificações para responder.", Intents.DEVICE, 1, null, null);
+            c = c.with("key", who[0]).with("name", who[1]).with("app", who[2]);
+        }
+        if (!c.sensitive || dx != null && dx.missing(c.kind) != null) return runDevice(req, t0, dx, c);
         pendingDevice.put(req.client, new Object[] {c, clock.getAsLong() + 120_000L});
         return reply(req, t0, Response.Route.CLARIFY, "Confirma " + c.describe() + "? Diga \"confirmo\" para seguir.", Intents.DEVICE, 1, null, null);
     }
@@ -1759,14 +1778,15 @@ public final class Intelligence implements AutoCloseable {
             return reply(req, t0, c.arg("ask") != null ? Response.Route.CLARIFY : Response.Route.RULE, c.arg("text"), Intents.DEVICE, 1, null, null);
         }
         String pkg = null, more = "", label = null;
-        if (c.kind == DeviceCommands.Kind.OPEN_APP) {
+        if (c.kind == DeviceCommands.Kind.OPEN_APP || c.kind == DeviceCommands.Kind.TOUCH && c.arg("app") != null) {
             Map<String, String> installed = dx.launchableApps();
             DeviceCommands.AppMatch m = DeviceCommands.matchApp(c.arg("app"), installed);
+            if (!m.found() && c.kind == DeviceCommands.Kind.OPEN_APP) { Response other = daily.notByName(req, t0, dx, c.arg("app"), installed); if (other != null) return other; }
             String[] part = m.found() || !m.alternatives.isEmpty() ? null : DeviceCommands.appInside(c.arg("app"), installed);
             if (part != null) { m = DeviceCommands.matchApp(part[0], installed); more = part[1]; }
             // A nickname the recognizer invented is kept under the app's name, written as the other requests to open it: habits count it once.
             label = m.found() ? m.label.replaceAll("\\p{Cf}", "").trim() : null;
-            if (label != null && !Text.fold(label).equals(Text.fold(c.arg("app")).trim())) c = DeviceCommands.openApp(label.toLowerCase(Locale.ROOT));
+            if (c.kind == DeviceCommands.Kind.OPEN_APP && label != null && !Text.fold(label).equals(Text.fold(c.arg("app")).trim())) c = DeviceCommands.openApp(label.toLowerCase(Locale.ROOT));
             if (!m.found() && !m.alternatives.isEmpty()) {
                 Map<String, String> choices = new LinkedHashMap<>();
                 for (String l : m.alternatives) choices.put(l, installed.get(l));
@@ -3304,7 +3324,9 @@ public final class Intelligence implements AutoCloseable {
     private void saveTurn(String user, Response r, long at) {
         long conv = conversations.forTurn(at);
         String sources = r.sources == null || r.sources.isEmpty() ? null : Text.clip(String.join("; ", r.sources), 1000);
-        conversations.append(conv, Redactor.redact(user), r.text, r.route == null ? null : r.route.name(), sources, at);
+        // Other people's messages and the calendar are read out and not kept: they are the phone's, not the conversation's.
+        boolean passing = r.route != Response.Route.ERROR && ("day".equals(r.intent) || r.tools != null && (r.tools.contains("device:notices") || r.tools.contains("device:calendar")));
+        conversations.append(conv, Redactor.redact(user), passing ? "Li na hora. O conteúdo não fica guardado no histórico." : r.text, r.route == null ? null : r.route.name(), sources, at);
         conversations.expire(at, HISTORY_DAYS);
     }
 

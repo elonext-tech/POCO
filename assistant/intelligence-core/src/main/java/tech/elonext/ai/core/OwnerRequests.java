@@ -441,7 +441,7 @@ final class OwnerRequests {
     private static final Pattern CALL = Pattern.compile("^(?:(?:agora|por favor|bora|vai|vamos|entao|ei) )*(?:(?:ativ[ae]|ativar|lig[ae]|ligue|ligar|inici[ae]|iniciar|comeca|comece|comecar|rod[ae]|rodar|execut[ae]|executar|faz|faca|fazer|entr[ae]|entrar|coloc[ae]|coloque|bot[ae]|poe|us[ae]|usar|mud[ae]|troc[ae]|pass[ae]|volt[ae])"
         + "(?: (?:em|no|na|o|a|para|pro|ao|de|do|meu|minha|esse|essa))*(?: " + NOUN + ")? )?(.+?)(?: (?:agora|ai|por favor|para mim|ja|entao))*$");
 
-    private Response byName(Request req, long t0, String norm, Intelligence.Sink sink) {
+    Response byName(Request req, long t0, String norm, Intelligence.Sink sink) {
         Procedures.Procedure p = ai.procedures.find(norm);
         if (p == null) { Matcher m = CALL.matcher(norm); if (m.matches() && !m.group(1).equals(norm)) p = ai.procedures.find(m.group(1)); }
         if (p == null) return null;

@@ -17,7 +17,7 @@ public final class DataEraser {
         "messages", "conversations", "memory_history", "memory_fts", "memories", "entity_aliases", "relations", "entities",
         "chunk_fts", "document_chunks", "documents", "embeddings", "experiences", "learned_skills", "preferences", "tasks",
         "intent_examples", "learning_candidates", "lexicon", "lexicon_words", "task_journal", "acquired_knowledge", "routine_runs",
-        "skill_versions", "open_task_steps", "open_tasks", "proactive_topics", "proactive_log",
+        "skill_versions", "open_task_steps", "open_tasks", "proactive_topics", "proactive_log", "notes",
     };
 
     /** Erases and compacts; returns the number of rows removed. */
