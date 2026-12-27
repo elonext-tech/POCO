@@ -1,6 +1,6 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-27 23:10 UTC. Versão 0.13.0 (1300).
+- **Atualizado:** 2026-12-27 23:05 UTC. Versão 0.13.0 (1300).
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro como primeiro aparelho homologado.
 - **Branch:** `claude/beautiful-cannon-i7wcnt`. O último commit é o topo do branch.
 - **main:** `4c690bd`, pilares 01 a 06. O proprietário decidiu testar no POCO antes do merge do PR 3.
