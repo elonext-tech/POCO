@@ -1,0 +1,184 @@
+{
+  "format": "elonext-bridge-config",
+  "formatVersion": 1,
+  "note": "Arquivo público: sem chave privada, senha, token ou dado pessoal.",
+  "elonext": {
+    "package": "tech.elonext.ai",
+    "service": "tech.elonext.ai.app.BridgeService",
+    "action": "tech.elonext.ai.action.NEURAL_BRIDGE",
+    "versionName": "0.15.0",
+    "versionCode": 1500,
+    "certSha256": "83d622d4d5dfe863a9df56ed645c404360606044a9af91d621c85b1aa7cf79a5",
+    "certSha256Colons": "83:D6:22:D4:D5:DF:E8:63:A9:DF:56:ED:64:5C:40:43:60:60:60:44:A9:AF:91:D6:21:C8:5B:1A:A7:CF:79:A5"
+  },
+  "authentication": {
+    "method": "identidade do Android (Binder.getCallingUid → pacote + SHA-256 do certificado de assinatura) e aprovação do proprietário",
+    "apiKey": false,
+    "token": false,
+    "clientChecksService": "o cliente só se liga se o tech.elonext.ai instalado tiver o certificado acima (ElonextClient.verifyService)",
+    "serviceChecksClient": "o ELONEXT lê pacote e certificado do chamador pelo Android; app com vários signatários ou uid compartilhado é recusado",
+    "pairing": ["o app chama hello() com as capacidades que pede e fica PENDING, sem nenhuma", "o proprietário aprova em ELONEXT › Ajustes › Privacidade › Aplicativos conectados, conferindo pacote e certificado, e marca capacidade por capacidade", "a aprovação vale para o par pacote + certificado; outro certificado com o mesmo pacote começa de novo como PENDING, e o pacote do JARVIS só é aceito com o certificado oficial dele", "negar ou revogar tira todas as capacidades na hora; o próximo pedido recebe not_approved"],
+    "withoutApproval": "contract(), status() e health() respondem só dados não pessoais; ask(), askImage(), vocabulary(), suggestVocabulary() e currentSubject() são recusados"
+  },
+  "jarvis": {
+    "package": "tech.elonext.chaves",
+    "certSha256": "68cfe2041b0851bb2973f5028bda00c6dd8af5744683af1e170a340bc49ca29d",
+    "certSha256Colons": "68:CF:E2:04:1B:08:51:BB:29:73:F5:02:8B:DA:00:C6:DD:8A:F5:74:46:83:AF:1E:17:0A:34:0B:C4:9C:A2:9D",
+    "certNote": "o ELONEXT lê o certificado do chamador pelo Android a cada chamada; o pacote do JARVIS com outro certificado é negado e não pode ser aprovado, nem com aprovação anterior",
+    "integrationEnabledByDefault": false,
+    "recommended": ["chat", "knowledge.read", "vocabulary.read"],
+    "optional": ["memory.read", "documents.read", "reminders", "vision", "learning.write", "device.delegate", "memory.write", "context.read"],
+    "declareRevision": "rev:5"
+  },
+  "capabilities": {
+    "chat": "conversar com o modelo local do ELONEXT (inclui tradução e raciocínio com o modelo)",
+    "memory.read": "perguntar sobre as memórias do proprietário (\"qual é meu nome?\")",
+    "memory.write": "pedir que o ELONEXT guarde ou apague memórias; um app nunca substitui uma memória do proprietário que contradiz",
+    "knowledge.read": "consultar os pacotes offline (Wikipédia) e o conhecimento adquirido com fonte",
+    "documents.read": "consultar a Biblioteca de documentos do proprietário (junto com knowledge.read)",
+    "reminders": "criar, listar e cancelar lembretes do ELONEXT",
+    "learning.write": "ensinar significados (\"quando eu disser X, quero dizer Y\") e sugerir vocabulário, que espera a confirmação do proprietário",
+    "device.delegate": "receber o pedido de ação no aparelho entendido pelo ELONEXT (rota DELEGATE) para o próprio app executar",
+    "vision": "enviar uma imagem para descrição ou pergunta (askImage); nada é guardado",
+    "vocabulary.read": "ler o vocabulário ativo do proprietário (gírias, abreviações, significados) e as preferências de nome que ele configurou (nome do assistente, como quer ser tratado) por vocabulary()",
+    "context.read": "receber o assunto atual que o proprietário compartilhou com o ELONEXT (texto redigido, vence em 10 minutos ou na troca de assunto) por currentSubject(); só com permissão explícita para este app"
+  },
+  "resources": [
+    {
+      "name": "conversa",
+      "state": "disponível",
+      "via": "ask",
+      "capability": "chat",
+      "note": "modelo local do ELONEXT, com resposta em partes (onPiece)"
+    },
+    {
+      "name": "memória persistente",
+      "state": "disponível",
+      "via": "ask",
+      "capability": "memory.read, memory.write",
+      "note": "em linguagem natural (\"lembre que…\", \"qual é meu…\"); não há listagem estruturada de memórias"
+    },
+    {
+      "name": "contexto",
+      "state": "disponível",
+      "via": "ask com sessionId, currentSubject",
+      "capability": "aprovação; context.read para o assunto",
+      "note": "24 turnos por app e sessão, em memória, separados da conversa do proprietário; somem quando o processo do ELONEXT encerra. currentSubject() entrega o assunto que o proprietário compartilhou com o ELONEXT (Compartilhar ou Perguntar ao ELONEXT), redigido e com prazo, nunca de qual app veio"
+    },
+    {
+      "name": "Wikipédia",
+      "state": "disponível com pacote instalado",
+      "via": "ask",
+      "capability": "knowledge.read",
+      "note": "pacotes offline e conhecimento adquirido com fonte; a pesquisa online é só do proprietário"
+    },
+    {
+      "name": "Biblioteca de documentos",
+      "state": "disponível",
+      "via": "ask",
+      "capability": "knowledge.read + documents.read",
+      "note": "consulta com citação; importar documento pela ponte não existe"
+    },
+    {
+      "name": "aprendizado contínuo",
+      "state": "parcial",
+      "via": "ask, suggestVocabulary",
+      "capability": "learning.write",
+      "note": "o app ensina significados e sugere vocabulário; o aprendizado pelo estilo, pela avaliação e pelos hábitos é só do proprietário"
+    },
+    {
+      "name": "gírias e abreviações",
+      "state": "disponível",
+      "via": "ask, vocabulary",
+      "capability": "aprovação; vocabulary.read para exportar",
+      "note": "o vocabulário do proprietário expande o texto de todo pedido de app aprovado"
+    },
+    {
+      "name": "vocabulário compartilhado",
+      "state": "disponível",
+      "via": "vocabulary, suggestVocabulary",
+      "capability": "vocabulary.read, learning.write",
+      "note": "JSON versionado com as preferências de nome; vale para qualquer app aprovado, não só o JARVIS; o que o app sugere espera a confirmação do proprietário"
+    },
+    {
+      "name": "perfil e preferências",
+      "state": "parcial",
+      "via": "ask",
+      "capability": "memory.read",
+      "note": "fatos do proprietário por pergunta; o estilo de resposta e os ajustes não saem pela ponte"
+    },
+    {
+      "name": "raciocínio",
+      "state": "disponível",
+      "via": "ask",
+      "capability": "aprovação; chat para o modelo",
+      "note": "cálculos, datas e conversões sem modelo; o resto pelo modelo"
+    },
+    {
+      "name": "planejamento",
+      "state": "parcial",
+      "via": "ask",
+      "capability": "a de cada passo",
+      "note": "pedidos compostos (\"X e depois Y\") passo a passo; planos com confirmação, procedimentos, rotinas e automações são só do proprietário"
+    },
+    {
+      "name": "tradução",
+      "state": "disponível",
+      "via": "ask",
+      "capability": "chat",
+      "note": "\"traduz para o inglês: …\"; o modelo traduz sem histórico nem memórias"
+    },
+    {
+      "name": "visão computacional",
+      "state": "disponível com modelo de visão",
+      "via": "askImage",
+      "capability": "vision",
+      "note": "PNG, JPEG ou WebP até 16 MB, por descritor de arquivo"
+    },
+    {
+      "name": "modelos locais",
+      "state": "uso indireto",
+      "via": "ask, health, status",
+      "capability": "nenhuma para health e status",
+      "note": "o app usa o modelo que o ELONEXT carrega; não escolhe, baixa nem carrega modelos; sem API de embeddings"
+    },
+    {
+      "name": "lembretes",
+      "state": "disponível",
+      "via": "ask",
+      "capability": "reminders",
+      "note": "o ELONEXT agenda e notifica"
+    },
+    {
+      "name": "comandos Android",
+      "state": "por delegação",
+      "via": "ask",
+      "capability": "device.delegate",
+      "note": "o ELONEXT entende e devolve route DELEGATE com action; o próprio app executa com a confirmação dele; os comandos que o ELONEXT executa sozinho são só do proprietário"
+    }
+  ],
+  "contract": {
+    "protocol": 1,
+    "revision": 5,
+    "methods": ["protocolVersion", "hello", "ask", "cancel", "status", "contract", "askImage", "health", "capabilities", "sessionStatus", "vocabulary", "suggestVocabulary", "currentSubject"],
+    "callbacks": ["onStage", "onPiece", "onResult", "onError", "onProgress"],
+    "capabilities": ["chat", "memory.read", "memory.write", "knowledge.read", "reminders", "learning.write", "device.delegate", "vision", "documents.read", "vocabulary.read", "context.read"],
+    "features": {
+      "streaming": true,
+      "cancel": true,
+      "timeoutMs": 120000,
+      "vision": false,
+      "progress": true,
+      "errorCodes": ["not_approved", "rate_limited", "invalid", "busy", "timeout", "cancelled", "unavailable", "internal"]
+    },
+    "limits": {
+      "maxText": 4000,
+      "maxTokens": 1024,
+      "requestsPerMinute": 30,
+      "concurrentPerClient": 2,
+      "concurrentTotal": 8,
+      "maxImageBytes": 16777216,
+      "imageTypes": ["image/png", "image/jpeg", "image/webp"]
+    }
+  }
+}

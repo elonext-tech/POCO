@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.14)
+project(elxengine CXX C)
+# LLAMA_DIR: checkout of ggml-org/llama.cpp at the revision pinned in native-runtime/LLAMA_REVISION.
+set(LLAMA_DIR "" CACHE PATH "llama.cpp source")
+set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TOOLS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_COMMON OFF CACHE BOOL "" FORCE)
+# libmtmd only (vision projector for IMG requests): no CLI tools, no video decoding through ffmpeg.
+set(LLAMA_BUILD_MTMD ON CACHE BOOL "" FORCE)
+set(MTMD_VIDEO OFF CACHE BOOL "" FORCE)
+add_subdirectory(${LLAMA_DIR} llama)
+add_executable(elxengine elxengine.cpp)
+target_link_libraries(elxengine PRIVATE llama mtmd)
+target_compile_features(elxengine PRIVATE cxx_std_17)

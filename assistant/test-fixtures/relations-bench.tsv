@@ -1,0 +1,21 @@
+# Problemas de ordem (§11): texto \t resposta esperada (nome, "Sim", "Não", "?" = não dá para saber, "!" = contradição).
+Ana é mais alta que Bia. Bia é mais alta que Carla. Quem é a mais alta?	Ana
+Ana é mais alta que Bia. Bia é mais alta que Carla. Quem é a mais baixa?	Carla
+Pedro é mais velho que João. João é mais velho que Lucas. Quem é o mais novo?	Lucas
+Pedro é mais novo que João e João é mais novo que Lucas. Quem é o mais velho?	Lucas
+O carro é mais rápido que a moto. A moto é mais rápida que a bicicleta. O carro é mais rápido que a bicicleta?	Sim
+O carro é mais rápido que a moto. A moto é mais rápida que a bicicleta. A bicicleta é mais rápida que o carro?	Não
+Marta chegou antes de Paulo. Paulo chegou antes de Rita. Quem chegou primeiro?	Marta
+Marta chegou antes de Paulo. Paulo chegou antes de Rita. Quem chegou por último?	Rita
+Rui nasceu depois de Léo. Léo nasceu depois de Tânia. Quem nasceu primeiro?	Tânia
+A caixa azul é mais pesada que a caixa verde. A caixa verde é mais leve que a caixa amarela. Quem é a mais pesada?	?
+Ana é mais alta que Bia. Carla é mais alta que Bia. Quem é a mais alta?	?
+Ana é mais alta que Bia. Bia é mais alta que Carla. Carla é mais alta que Ana. Quem é a mais alta?	!
+O livro é mais caro que o caderno. O caderno é mais caro que a caneta. Qual é o mais barato?	caneta
+O livro é mais caro que o caderno. O caderno é mais caro que a caneta. Quem é mais barato, o livro ou a caneta?	caneta
+Tiago é mais forte que Davi. Davi é mais forte que Caio. Caio é mais fraco que Tiago?	Sim
+Tiago é mais forte que Davi. Caio é mais forte que Davi. Tiago é mais forte que Caio?	?
+O rio Amazonas é maior que o rio Tietê. O rio Tietê é maior que o córrego. Qual é o menor?	córrego
+Bruno acordou depois de Sara. Sara acordou depois de Igor. Igor acordou antes de Bruno?	Sim
+Luana é menos alta que Nina. Nina é menos alta que Olga. Quem é a mais alta?	Olga
+Fábio é mais velho que Gil. Gil é mais velho que Hugo. Hugo é mais velho que Fábio. Quem é o mais novo?	!

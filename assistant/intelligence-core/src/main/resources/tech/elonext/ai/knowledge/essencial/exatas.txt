@@ -1,0 +1,213 @@
+# fisica | Física
+## Por que o céu é azul
+? cor do céu; céu azul; por que o céu fica azul de dia; o que deixa o céu azul
+A luz do Sol parece branca, mas é a mistura de todas as cores. Quando ela atravessa a atmosfera, bate nas moléculas de ar e se espalha. As cores de onda mais curta, como o azul, se espalham muito mais do que as de onda longa, como o vermelho. Esse azul espalhado chega aos nossos olhos de todas as direções, e por isso o céu inteiro parece azul. O violeta se espalha ainda mais, mas o Sol emite menos dele e o olho humano o percebe pior. O fenômeno se chama dispersão de Rayleigh.
+## Por que o pôr do sol é vermelho
+? céu vermelho; pôr do sol laranja; por que o céu fica laranja no fim da tarde; cor do nascer do sol
+No fim da tarde a luz do Sol chega inclinada e atravessa uma camada de ar muito maior. No caminho, quase todo o azul se espalha para fora da nossa direção, e o que sobra para os olhos são os tons de onda longa: amarelo, laranja e vermelho. Poeira, fumaça e umidade no ar podem deixar as cores ainda mais fortes. Ao nascer do sol acontece a mesma coisa.
+## Como se forma o arco-íris
+? arco iris; o que é arco-íris; cores do arco-íris; por que aparece arco-íris
+O arco-íris aparece quando a luz do Sol entra em gotas de chuva. Ao entrar na gota a luz se desvia, reflete no fundo e se desvia de novo ao sair. Cada cor se desvia num ângulo um pouco diferente, então as cores se separam: vermelho por fora e violeta por dentro. Para ver um, é preciso estar de costas para o Sol e com a chuva à frente.
+## Gravidade
+? o que é gravidade; como funciona a gravidade; por que as coisas caem; força da gravidade; lei da gravitação universal
+Gravidade é a atração entre tudo o que tem massa. Quanto maior a massa e menor a distância, mais forte ela é. É a gravidade da Terra que faz os objetos caírem e mantém a Lua em órbita. Perto do chão, a velocidade de uma queda livre aumenta cerca de 9,8 metros por segundo a cada segundo. Newton descreveu essa força com uma lei matemática, e Einstein explicou depois que a massa curva o espaço e o tempo ao seu redor.
+## Leis de Newton
+? três leis de newton; primeira lei de newton; segunda lei de newton; terceira lei de newton; inércia; ação e reação
+São três leis que explicam o movimento. Primeira, a inércia: um corpo continua parado ou em linha reta com a mesma velocidade se nenhuma força resultante agir sobre ele. Segunda: a força é igual à massa vezes a aceleração (F = m × a). Terceira, ação e reação: quando um corpo empurra outro, recebe de volta uma força igual e em sentido contrário.
+## Velocidade da luz
+? qual a velocidade da luz; quanto tempo a luz do sol demora para chegar; o que é ano-luz; nada é mais rápido que a luz; velocidade da luz em km por segundo; velocidade da luz em metros por segundo
+No vácuo, a luz viaja a 299.792.458 metros por segundo, cerca de 300 mil quilômetros por segundo. A luz do Sol leva pouco mais de 8 minutos para chegar à Terra. Pela relatividade, nada que tenha massa consegue chegar a essa velocidade. Um ano-luz é uma distância: o quanto a luz percorre em um ano, perto de 9,5 trilhões de quilômetros.
+## Velocidade do som
+? qual a velocidade do som; por que vemos o raio antes do trovão; som no vácuo; barreira do som
+No ar, a cerca de 20 °C, o som viaja a aproximadamente 343 metros por segundo, ou 1.235 km/h. Na água ele é mais de quatro vezes mais rápido, e no aço mais ainda. No vácuo não há som, porque ele precisa de um material para se propagar. Como a luz é muito mais rápida, vemos o raio antes de ouvir o trovão: cada 3 segundos de diferença equivalem a cerca de 1 quilômetro.
+## Teoria da relatividade
+? relatividade; relatividade geral; relatividade restrita; e = mc²; teoria de einstein; dilatação do tempo
+Albert Einstein propôs duas teorias. A relatividade restrita, de 1905, diz que a velocidade da luz é a mesma para todos, e por isso o tempo passa mais devagar para quem se move muito rápido. Dela vem E = mc², que mostra que massa e energia são equivalentes. A relatividade geral, de 1915, explica a gravidade como a curvatura do espaço e do tempo causada pela massa. O GPS precisa corrigir esses efeitos para acertar a posição.
+## Energia
+? o que é energia; tipos de energia; conservação da energia; energia cinética; energia potencial
+Energia é a capacidade de realizar trabalho ou provocar mudança. Ela aparece de várias formas: movimento (cinética), posição (potencial), calor, luz, elétrica, química e nuclear. A energia não é criada nem destruída, só passa de uma forma para outra. Numa usina hidrelétrica, por exemplo, a água que cai transforma energia potencial em movimento, e o gerador transforma o movimento em eletricidade.
+## Física quântica
+? mecânica quântica; o que é física quântica; quântica explicada
+A física quântica descreve o comportamento das coisas muito pequenas, como átomos, elétrons e luz. Nessa escala, a energia vem em pacotes, as partículas também se comportam como ondas, e antes de medir só é possível calcular a chance de cada resultado. Parece estranho, mas funciona: transistores, lasers, LEDs e ressonância magnética dependem dela. Ela não comprova curas ou promessas que usam o nome "quântico".
+## Por que o gelo flutua
+? gelo boia; gelo flutua na água; densidade do gelo; por que o gelo não afunda
+A maioria das substâncias encolhe ao congelar, mas a água se expande cerca de 9%. As moléculas se organizam em uma estrutura com mais espaço vazio, e o gelo fica menos denso que a água líquida. Por isso ele flutua, com perto de um décimo do volume para fora. Isso protege a vida nos lagos frios: o gelo se forma em cima e a água embaixo continua líquida.
+## Como o avião voa
+? por que o avião voa; sustentação; como funciona a asa do avião; o que mantém o avião no ar
+A asa do avião desvia o ar para baixo, e o ar empurra a asa para cima com força igual. Ao mesmo tempo, o ar passa mais rápido por cima da asa, onde a pressão fica menor do que embaixo. Essa força para cima se chama sustentação. Os motores empurram o avião para a frente para manter o ar passando pelas asas. Quando a sustentação iguala o peso, o avião se mantém na mesma altura.
+## Como funciona o micro-ondas
+? microondas; forno de micro-ondas; micro-ondas faz mal; por que não pode colocar metal no micro-ondas
+O forno gera ondas eletromagnéticas que fazem as moléculas de água dos alimentos girarem bilhões de vezes por segundo, e essa agitação vira calor. O prato esquenta pouco porque quase não tem água. A radiação é do tipo que aquece, não a que altera o DNA, e fica presa pela blindagem e pela porta. Metal fino ou com pontas pode soltar faíscas, por isso não deve ir ao forno.
+## Calor e temperatura
+? diferença entre calor e temperatura; o que é calor; condução convecção e irradiação; o que é temperatura
+Temperatura mede a agitação das partículas de um corpo. Calor é a energia que passa de um corpo mais quente para um mais frio. Ele se transmite de três jeitos: condução, pelo contato (a colher na panela); convecção, pelo movimento de líquidos e gases (o ar quente que sobe); e irradiação, por ondas (o calor do Sol). O zero absoluto, a menor temperatura possível, é −273,15 °C.
+## Pressão atmosférica
+? o que é pressão atmosférica; por que o ouvido entope; pressão do ar na altitude; por que a água ferve antes na montanha
+É o peso do ar sobre tudo o que está embaixo dele. Ao nível do mar vale cerca de 1.013 hPa, ou 1 atmosfera. Quanto maior a altitude, menos ar há em cima e menor é a pressão. Por isso o ouvido estala em subidas e no avião, e a água ferve abaixo de 100 °C em lugares altos. A diferença de pressão entre regiões é o que cria os ventos.
+
+# quimica | Química
+## Átomo
+? o que é átomo; partes do átomo; próton nêutron e elétron; do que é feita a matéria
+O átomo é a menor parte de um elemento químico que ainda mantém suas propriedades. No centro fica o núcleo, com prótons (carga positiva) e nêutrons (sem carga). Em volta ficam os elétrons (carga negativa). O número de prótons define o elemento: 1 é hidrogênio, 6 é carbono, 8 é oxigênio. Átomos se ligam para formar moléculas, como a água, H₂O.
+## Tabela periódica
+? o que é tabela periódica; elementos químicos; quem criou a tabela periódica; quantos elementos químicos existem
+A tabela periódica organiza os 118 elementos conhecidos pelo número de prótons. As colunas, chamadas grupos, reúnem elementos com comportamento parecido, como os gases nobres, que quase não reagem. As linhas são os períodos. Dmitri Mendeleev publicou a versão que ficou famosa em 1869 e deixou espaços vazios para elementos que só foram descobertos depois.
+## pH
+? o que é ph; escala de ph; ácido e base; ph da água; o que é ácido
+O pH mede o quanto uma solução é ácida ou básica, em uma escala que normalmente vai de 0 a 14. Abaixo de 7 é ácida, como limão e vinagre; 7 é neutra, como a água pura a 25 °C; acima de 7 é básica, como sabão e água sanitária. Cada ponto da escala representa uma diferença de dez vezes. O pH do sangue saudável fica entre 7,35 e 7,45.
+## Água
+? o que é a água; fórmula da água; h2o; do que é feita a água; temperatura que a água ferve; ponto de ebulição da água
+A água é formada por dois átomos de hidrogênio e um de oxigênio, H₂O. Ao nível do mar ela congela a 0 °C e ferve a 100 °C. Ela dissolve muitas substâncias, por isso transporta nutrientes no corpo e nas plantas. Cerca de 71% da superfície da Terra é coberta por água, mas só uns 2,5% dela é doce, e a maior parte dessa está em geleiras e no subsolo.
+## Ferrugem
+? por que o ferro enferruja; o que é ferrugem; como evitar ferrugem; oxidação do ferro
+A ferrugem se forma quando o ferro reage com o oxigênio na presença de água. O resultado é um óxido avermelhado e quebradiço que não protege o metal, então a corrosão continua. O sal acelera o processo, por isso o litoral enferruja mais. Para evitar, mantenha seco, use tinta, óleo ou zinco (galvanização), ou escolha aço inoxidável.
+## Misturar água sanitária com outros produtos
+? misturar produtos de limpeza; água sanitária com vinagre; água sanitária com amônia; pode misturar cloro com desinfetante; água sanitária com álcool; água sanitária com amoníaco
+Não misture. Água sanitária com vinagre ou outro ácido libera gás cloro, e com amônia libera cloraminas; os dois são tóxicos e podem matar em lugar fechado. Com álcool também se formam substâncias perigosas. Use um produto por vez, com janela aberta, e enxágue antes de passar outro. Se alguém respirar o gás, saia para o ar livre e ligue para o SAMU (192) ou para o Disque-Intoxicação (0800 722 6001).
+## Reação química
+? o que é reação química; exemplos de reação química; transformação química e física
+Numa reação química, as ligações entre os átomos se quebram e se formam de outro jeito, criando substâncias novas. Queimar papel, assar um bolo e enferrujar são exemplos. Os átomos não somem: a massa total antes e depois é a mesma. Já numa transformação física a substância continua igual, como o gelo que derrete. Sinais comuns de reação são gás, luz, mudança de cor e variação de temperatura.
+## Fogo e combustão
+? o que é o fogo; triângulo do fogo; como o fogo funciona; por que o fogo queima
+Fogo é uma reação rápida entre um combustível e o oxigênio, que libera calor e luz. Para existir, precisa de três coisas: combustível, oxigênio e calor. Tirando uma delas, ele apaga. Por isso abafar uma panela em chamas funciona. Nunca jogue água em óleo quente: ela vira vapor de repente e espalha o fogo. Desligue o gás e tampe a panela.
+
+# matematica | Matemática
+## Teorema de Pitágoras
+? pitágoras; hipotenusa; como calcular a hipotenusa; cateto; triângulo retângulo
+Em um triângulo com um ângulo de 90 graus, o quadrado do lado maior (a hipotenusa) é igual à soma dos quadrados dos outros dois lados (os catetos): a² = b² + c². Por exemplo, com catetos 3 e 4: 3² + 4² = 9 + 16 = 25, e a raiz de 25 é 5. Serve para achar distâncias e conferir se um canto está no esquadro.
+## Número pi
+? o que é pi; valor de pi; para que serve o pi; 3,14
+Pi é o número que se obtém ao dividir a volta de qualquer círculo pelo seu diâmetro. Vale aproximadamente 3,14159 e tem infinitas casas decimais que não se repetem. Com ele se calcula o comprimento da circunferência (2 × π × raio) e a área do círculo (π × raio²). Um círculo de raio 10 cm, por exemplo, tem área de cerca de 314 cm².
+## Números primos
+? o que é número primo; primeiros números primos; como saber se um número é primo; 1 é primo
+Um número primo é um inteiro maior que 1 que tem só dois divisores: 1 e ele mesmo. Os primeiros são 2, 3, 5, 7, 11, 13, 17, 19, 23 e 29. O 2 é o único primo par, e o 1 não é primo. Para testar um número, basta tentar dividi-lo pelos primos até a sua raiz quadrada. Eles são a base de parte da criptografia usada na internet.
+## Porcentagem
+? como calcular porcentagem; o que é porcentagem; calcular desconto; por cento
+Porcentagem é uma parte de cem: 20% quer dizer 20 de cada 100, ou 0,20. Para achar 20% de 150, multiplique 150 por 0,20 e o resultado é 30. Para dar um desconto de 20%, multiplique por 0,80; para aumentar 20%, por 1,20. Para saber quanto por cento 30 é de 150, divida 30 por 150 e multiplique por 100. Se quiser, me diga os números que eu calculo.
+## Regra de três
+? como fazer regra de três; o que é regra de três; proporção
+A regra de três acha um valor quando duas grandezas crescem juntas na mesma proporção. Se 3 kg custam 24 reais, quanto custam 5 kg? Monte 3 está para 24 assim como 5 está para x, multiplique cruzado (3 × x = 5 × 24) e divida: x = 120 ÷ 3 = 40 reais. Se uma grandeza sobe e a outra desce, como mais pedreiros e menos dias, a regra é inversa: multiplique em linha.
+## Equação do segundo grau
+? bhaskara; fórmula de bhaskara; equação quadrática; como resolver equação do segundo grau; delta
+É uma equação do tipo ax² + bx + c = 0, com a diferente de zero. Primeiro calcule delta: b² − 4ac. Depois x = (−b ± √delta) ÷ 2a. Se delta for positivo há duas raízes reais, se for zero há uma, e se for negativo não há raiz real. Exemplo: x² − 5x + 6 = 0 tem delta 25 − 24 = 1, e as raízes são 3 e 2.
+## Área de figuras
+? como calcular área; área do quadrado; área do triângulo; área do círculo; área do retângulo; metro quadrado
+Quadrado: lado × lado. Retângulo: base × altura. Triângulo: base × altura ÷ 2. Círculo: π × raio². Trapézio: (base maior + base menor) × altura ÷ 2. Se as medidas estão em metros, o resultado sai em metros quadrados. Um quarto de 3 m por 4 m, por exemplo, tem 12 m².
+## Média, mediana e moda
+? diferença entre média e mediana; o que é mediana; o que é moda na estatística; como calcular média
+A média é a soma dos valores dividida pela quantidade. A mediana é o valor do meio quando os números estão em ordem. A moda é o que mais se repete. Em 2, 3, 3, 5 e 17, a média é 6, a mediana é 3 e a moda é 3. Quando há valores muito fora do comum, como salários altíssimos em uma lista, a mediana costuma representar melhor o grupo.
+## Probabilidade
+? o que é probabilidade; como calcular probabilidade; chance de ganhar; chances da mega-sena
+Probabilidade é a chance de algo acontecer, de 0 (impossível) a 1 (certo). Quando todos os resultados têm a mesma chance, ela é o número de casos favoráveis dividido pelo total. Tirar 6 em um dado: 1 em 6, perto de 16,7%. Resultados passados não mudam o próximo sorteio. Na Mega-Sena, uma aposta simples de seis números tem 1 chance em 50.063.860.
+## Juros simples e compostos
+? diferença entre juros simples e compostos; o que é juros compostos; juro sobre juro; como calcular juros
+Nos juros simples, a taxa incide sempre sobre o valor inicial. Nos compostos, incide sobre o total já acumulado, juro sobre juro. Mil reais a 10% ao mês por 3 meses viram 1.300 no simples e 1.331 no composto, porque 1.000 × 1,10³ = 1.331. A fórmula do composto é valor × (1 + taxa)^tempo. É por isso que dívida de cartão cresce tão rápido e que investir cedo faz diferença.
+
+# astronomia | Astronomia
+## Sistema Solar
+? planetas do sistema solar; quantos planetas existem; ordem dos planetas; quais são os planetas; maior planeta
+O Sistema Solar é formado pelo Sol e por tudo que gira em torno dele. São oito planetas, do mais próximo ao mais distante: Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno. Os quatro primeiros são rochosos e os outros são gigantes de gás e gelo. Júpiter é o maior. Há ainda planetas anões, luas, asteroides e cometas. Ele se formou há cerca de 4,6 bilhões de anos.
+## Por que Plutão não é mais planeta
+? plutão; plutão é planeta; planeta anão
+Em 2006 a União Astronômica Internacional definiu que um planeta precisa girar em torno do Sol, ter forma quase esférica e ter limpado a vizinhança da sua órbita. Plutão cumpre as duas primeiras, mas divide a região com muitos outros corpos gelados do Cinturão de Kuiper. Por isso passou a ser classificado como planeta anão, junto com Éris, Ceres e outros.
+## Marés
+? o que causa as marés; a lua causa as marés; por que a maré sobe e desce; maré alta e maré baixa; quantas marés por dia; o que provoca a maré; o que é maré
+A maré é a subida e a descida do mar, causada principalmente pela atração da Lua e, em menor parte, pela do Sol. A água se acumula do lado voltado para a Lua e também do lado oposto; como a Terra gira, a maioria das praias tem duas marés altas e duas baixas por dia, com cerca de 6 horas entre uma e outra. Na lua nova e na cheia, Sol e Lua somam forças e a diferença entre as marés é maior (sizígia); nos quartos ela é menor (quadratura).
+## Lua
+? fases da lua; por que a lua muda de forma; o que é a lua; distância da terra à lua; por que a lua brilha
+A Lua é o único satélite natural da Terra e fica a cerca de 384 mil quilômetros. Ela não tem luz própria: reflete a do Sol. As fases (nova, crescente, cheia e minguante) mudam porque vemos uma parte diferente do lado iluminado enquanto ela dá a volta na Terra, em um ciclo de 29,5 dias. Vemos sempre a mesma face porque ela gira em torno de si no mesmo tempo em que dá a volta.
+## Eclipse
+? o que é eclipse; eclipse solar; eclipse lunar; diferença entre eclipse solar e lunar
+Eclipse é quando um astro entra na sombra de outro. No solar, a Lua passa entre a Terra e o Sol e encobre o Sol. No lunar, a Terra fica entre o Sol e a Lua, e a Lua escurece ou fica avermelhada. Não acontece todo mês porque a órbita da Lua é um pouco inclinada. O lunar pode ser visto a olho nu; para o solar é preciso filtro próprio, porque olhar direto queima a retina.
+## Buraco negro
+? o que é buraco negro; como se forma um buraco negro; horizonte de eventos
+Buraco negro é uma região onde a gravidade é tão forte que nem a luz consegue sair. O limite sem volta se chama horizonte de eventos. Muitos se formam quando uma estrela muito grande acaba o combustível e desaba sobre si mesma. Há também os gigantes, com milhões ou bilhões de vezes a massa do Sol, no centro da maioria das galáxias grandes. A primeira imagem de um, na galáxia M87, foi divulgada em 2019.
+## Sol
+? o que é o sol; o sol é uma estrela; por que o sol brilha; temperatura do sol; quando o sol vai acabar
+O Sol é uma estrela, uma bola de gás quente feita principalmente de hidrogênio e hélio. No centro, a cerca de 15 milhões de graus, o hidrogênio se funde em hélio e libera a energia que nos ilumina. A superfície tem perto de 5.500 °C. Ele fica a cerca de 150 milhões de quilômetros e concentra 99,8% da massa do Sistema Solar. Está na metade da vida e deve brilhar por mais uns 5 bilhões de anos.
+## Big Bang
+? como surgiu o universo; origem do universo; teoria do big bang; idade do universo; quantos anos tem o universo
+O Big Bang é a explicação mais aceita para o começo do universo que observamos. Há cerca de 13,8 bilhões de anos, tudo estava extremamente quente e denso, e desde então o espaço se expande e esfria. Não foi uma explosão em um lugar, e sim a expansão do próprio espaço. As principais evidências são o afastamento das galáxias, a radiação de fundo que vem de todas as direções e a quantidade de hidrogênio e hélio.
+## Marte
+? planeta marte; por que marte é vermelho; tem vida em marte; tem água em marte
+Marte é o quarto planeta a partir do Sol e tem cerca da metade do diâmetro da Terra. É avermelhado por causa do óxido de ferro no solo, parecido com ferrugem. A atmosfera é muito fina, quase toda de gás carbônico, e a temperatura média fica perto de −60 °C. Há gelo de água nos polos e sinais de rios antigos. Até hoje nenhuma missão encontrou prova de vida.
+## Estações do ano
+? por que existem as estações do ano; verão e inverno; o que causa as estações; por que faz frio no inverno
+As estações existem porque o eixo da Terra é inclinado cerca de 23,5 graus. Ao longo do ano, cada hemisfério recebe a luz do Sol mais direta e por mais horas em uma época, e menos na outra. Quando é verão no hemisfério sul, é inverno no norte. Não tem a ver com a distância: a Terra fica mais perto do Sol em janeiro, no verão brasileiro e inverno europeu.
+
+# geologia | Geologia
+## Terremoto
+? o que causa terremoto; por que acontecem terremotos; escala richter; por que o brasil tem poucos terremotos
+A crosta da Terra é dividida em placas que se movem poucos centímetros por ano. Elas prendem umas nas outras, acumulam tensão e, quando se soltam de repente, o chão treme. O tamanho é medido pela magnitude: cada ponto a mais libera cerca de 32 vezes mais energia. O Brasil tem poucos tremores fortes porque fica no meio de uma placa, longe das bordas.
+## Vulcão
+? como funciona um vulcão; o que é lava; por que o vulcão entra em erupção; magma
+Vulcão é uma abertura por onde sai rocha derretida vinda do interior da Terra. Lá embaixo ela se chama magma; na superfície, lava. O magma sobe por ser menos denso e por ter gases presos. Se os gases escapam aos poucos, a lava escorre; se ficam presos, a erupção é explosiva. A maior parte dos vulcões ativos fica nas bordas das placas, como no Círculo de Fogo do Pacífico.
+## Camadas da Terra
+? interior da terra; núcleo da terra; crosta manto e núcleo; do que é feito o centro da terra
+A Terra tem três camadas principais. A crosta é a casca sólida, com cerca de 5 a 70 km. O manto vai até perto de 2.900 km de profundidade e é de rocha quente que se deforma bem devagar. O núcleo é de ferro e níquel: líquido por fora e sólido no centro, com mais de 5.000 °C. O movimento do núcleo líquido cria o campo magnético que nos protege do vento solar.
+## Petróleo
+? como se forma o petróleo; o que é petróleo; pré-sal; de onde vem a gasolina
+O petróleo se formou de restos de plâncton e algas que foram enterrados no fundo de mares e lagos antigos. Com calor, pressão e milhões de anos, essa matéria virou óleo e gás, que ficam presos em rochas porosas. Dele saem gasolina, diesel, gás de cozinha e plásticos. O pré-sal brasileiro é petróleo guardado embaixo de uma camada grossa de sal, no fundo do mar. É um recurso não renovável.
+
+# engenharia-civil | Engenharia civil
+## Traço do concreto
+? como fazer concreto; proporção cimento areia e brita; traço 1 2 3; quanto cimento por metro cúbico
+Traço é a proporção dos materiais. Um traço comum para obras pequenas é 1 parte de cimento, 2 de areia e 3 de brita, com água em torno de metade do peso do cimento. Água demais deixa fácil de espalhar e enfraquece. Mantenha a superfície úmida por pelo menos 7 dias, para curar sem trincar. Laje, viga, pilar e fundação precisam de projeto e de um profissional responsável.
+## Infiltração na parede
+? parede com mofo; como acabar com infiltração; parede úmida; mancha de umidade
+Primeiro ache a origem. Umidade que sobe do rodapé vem do solo; mancha que cresce com chuva vem do telhado, da laje ou da fachada; mancha constante perto de banheiro ou cozinha costuma ser cano. Pintar por cima não resolve. Conserte a causa, deixe secar, raspe o reboco solto, aplique impermeabilizante e só depois pinte. Para o mofo, ventile e limpe usando luvas. Se houver rachadura grande ou parede estufada, chame um engenheiro.
+## Rachadura na parede
+? trinca na parede; quando a rachadura é perigosa; fissura
+Fissuras bem finas no reboco são comuns e quase sempre só estéticas. Preocupam as que passam de cerca de 1 mm, crescem com o tempo, são inclinadas perto de portas e janelas, atravessam a parede ou aparecem em viga, pilar e laje. Um teste simples é marcar as pontas com lápis e data e observar. Se crescer, ou se portas começarem a emperrar, chame um engenheiro. Se ouvir estalos, saia do local e ligue 199 (Defesa Civil).
+
+# engenharia-eletrica | Engenharia elétrica
+## Tensão, corrente e potência
+? diferença entre volt ampere e watt; o que é volt; o que é ampere; o que é watt; lei de ohm
+Pense em água num cano. A tensão, em volts, é a pressão que empurra. A corrente, em amperes, é o quanto passa. A potência, em watts, é o resultado: volts × amperes. Um chuveiro de 5.500 W em 220 V puxa 25 A. A lei de Ohm liga tudo à resistência: tensão = resistência × corrente. Em 127 V, o mesmo aparelho puxa mais corrente e precisa de fio mais grosso.
+## Como calcular o consumo de energia
+? quanto gasta de luz; calcular conta de luz; consumo em kwh; quanto gasta o ar-condicionado; o que é kwh; quanto um aparelho gasta de luz; calcular o gasto de energia de um aparelho; quanto gasta de energia por mês; quanto custa deixar ligado
+Multiplique a potência em watts pelas horas de uso e divida por 1.000: o resultado são quilowatts-hora (kWh). Um chuveiro de 5.500 W usado meia hora por dia gasta 2,75 kWh por dia, ou 82,5 kWh em 30 dias. Depois multiplique pelo preço do kWh que está na sua conta. Chuveiro elétrico, ar-condicionado e geladeira velha costumam ser os que mais pesam.
+## Disjuntor desarmando
+? disjuntor cai toda hora; por que o disjuntor desarma; dr desarmando; queda de energia só em casa
+O disjuntor desliga para proteger a fiação. Se cai quando vários aparelhos ligam juntos, é sobrecarga: distribua ou crie um circuito próprio. Se cai na hora em que um aparelho liga, o problema pode ser o aparelho. Se cai sem nada ligado, pode ser curto. O DR desarma quando há fuga de corrente, que é risco de choque. Não troque por um disjuntor maior sem trocar os fios: isso causa incêndio. Chame um eletricista.
+## 110 ou 220 volts
+? liguei 110 no 220; posso ligar aparelho 220 em 110; o que é bivolt; diferença entre 110 e 220; voltagem
+Confira a etiqueta do aparelho. Bivolt funciona nos dois (carregadores de celular quase sempre dizem 100-240 V). Aparelho de 127 V ligado em 220 V costuma queimar na hora. Aparelho de 220 V ligado em 127 V funciona fraco ou não liga. No Brasil, a tensão varia por cidade, e o "110" é na prática 127 V. O consumo na conta depende da potência, não da voltagem.
+
+# engenharia-mecanica | Engenharia mecânica
+## Como funciona o motor a combustão
+? motor quatro tempos; como funciona o motor do carro; motor a gasolina
+O motor queima combustível dentro de cilindros e usa a expansão dos gases para mover pistões. No ciclo de quatro tempos: admissão (entra ar com combustível), compressão, explosão (a vela dá a faísca) e escape (saem os gases). O virabrequim transforma o sobe e desce em rotação, que vai para as rodas. No diesel não há vela: o ar comprimido fica tão quente que o combustível pega fogo sozinho.
+## Carro superaquecendo
+? temperatura do carro subiu; carro esquentando; o que fazer se o carro ferver; luz de temperatura
+Pare em local seguro, desligue o motor e espere pelo menos 30 minutos. Nunca abra a tampa do radiador quente: a água sai fervendo sob pressão. Depois de frio, veja o nível do reservatório e se há vazamento. As causas comuns são falta de líquido, ventoinha parada, válvula termostática travada e bomba d'água. Se o ponteiro subir de novo, chame um guincho, porque insistir pode empenar o cabeçote.
+## Carro não liga
+? carro não pega; bateria descarregada; como dar chupeta no carro; carro só estala; o carro não dá partida; carro não quer ligar; carro morreu e não liga
+Se as luzes estão fracas ou só se ouve um estalo, costuma ser a bateria. Para a chupeta, com os dois carros desligados: vermelho no positivo da descarregada, vermelho no positivo da boa, preto no negativo da boa e preto em metal do motor do carro parado. Ligue o carro bom, espere uns minutos e tente. Se o motor gira e não pega, pode ser combustível, vela ou sensor. Se a bateria morrer de novo, teste o alternador.
+
+# eletronica | Eletrônica
+## Transistor
+? o que é transistor; para que serve o transistor; como funciona um chip
+O transistor é uma chave eletrônica sem partes móveis: um sinal pequeno controla a passagem de uma corrente maior. Por isso serve para ligar e desligar e para amplificar. Combinados, eles formam as portas lógicas que fazem contas nos processadores. Foi criado em 1947 nos Laboratórios Bell. Um chip de celular moderno tem bilhões deles, cada um menor que um vírus.
+## Resistor, capacitor e diodo
+? o que faz um resistor; o que é capacitor; para que serve o diodo; componentes eletrônicos; o que é led
+O resistor limita a corrente, e as faixas coloridas dizem o valor em ohms. O capacitor guarda carga por pouco tempo e serve para estabilizar a tensão e filtrar ruído; os grandes podem dar choque mesmo com o aparelho desligado. O diodo deixa a corrente passar em um só sentido, e o LED é um diodo que emite luz. Um LED comum em 5 V precisa de um resistor de uns 220 a 330 ohms em série.
+## Arduino
+? o que é arduino; para que serve arduino; esp32; por onde começar em eletrônica
+Arduino é uma placa barata com um microcontrolador que você programa pelo computador para ler sensores e acionar luzes, motores e telas. É o jeito mais comum de começar em eletrônica e robótica. O primeiro projeto costuma ser piscar um LED. O ESP32 é parecido, com Wi-Fi e Bluetooth. Para aparelhos ligados na tomada, use relés isolados e peça ajuda de quem entende, porque a rede elétrica mata.
+
+# robotica | Robótica
+## O que é um robô
+? robô; como funciona um robô; robótica
+Robô é uma máquina que percebe o ambiente com sensores, decide com um programa e age com motores ou outros atuadores. Braços de fábrica, aspiradores automáticos, drones e robôs de cirurgia são exemplos. O ciclo é sempre o mesmo: medir, decidir, agir e medir de novo. Para começar, um carrinho com sensor de distância e um Arduino já ensina o essencial.
+
+# telecomunicacoes | Telecomunicações
+## Diferença entre 4G e 5G
+? o que é 5g; 5g faz mal; 4g ou 5g; velocidade do 5g
+O 5G é a quinta geração da rede de celular. Comparado ao 4G, tem velocidade maior, responde mais rápido e aguenta mais aparelhos ao mesmo tempo. Para usar é preciso ter celular compatível e cobertura no local. As frequências usadas são não ionizantes, ou seja, não têm energia para alterar o DNA, e os limites de exposição seguem normas internacionais. Se o sinal 5G estiver fraco, travar no 4G economiza bateria.
+## Fibra óptica
+? como funciona a fibra óptica; internet de fibra; o que é fibra ótica
+A fibra óptica é um fio de vidro quase tão fino quanto um fio de cabelo, por onde os dados passam como pulsos de luz. A luz fica presa dentro do fio refletindo nas bordas. Ela perde pouco sinal, não sofre interferência elétrica e transporta muito mais dados que o cobre. É assim que a internet cruza oceanos. Em casa, não dobre demais o cabo: o vidro quebra ou a luz escapa.
+## Como funciona o GPS
+? gps; localização do celular; gps funciona sem internet
+O aparelho recebe sinais de vários satélites, cada um dizendo onde está e que horas são. Pela diferença de tempo de chegada, calcula a distância até cada um. Com quatro satélites, descobre a posição e a hora certa. O GPS só recebe sinal, por isso funciona sem internet; o que precisa dela é o mapa, que pode ser baixado antes. Prédios altos, túneis e lugares fechados atrapalham.

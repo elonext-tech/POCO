@@ -1,0 +1,46 @@
+// Módulos vindos de elonext-tech/ELONEXT-AI-ULTRA (veja ORIGEM.md). Java puro contra a API do Java 8: o próprio javac recusa o que falta no
+// Android 8.1. Os testes rodam na JVM.
+configure([project(':assistant:neural-contract'), project(':assistant:intelligence-core'), project(':assistant:voice-sherpa'), project(':assistant:onnx-bridge'), project(':assistant:security'), project(':assistant:sync-engine')]) {
+    apply plugin: 'java-library'
+    java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+    tasks.withType(JavaCompile).configureEach {
+        options.release = name.toLowerCase().contains('test') ? 11 : 8
+        options.encoding = 'UTF-8'
+        // A API Java do sherpa-onnx (Apache-2.0, sem alteração) usa finalize(); só o código próprio trata aviso como erro.
+        options.compilerArgs += project.name == 'voice-sherpa' && !name.toLowerCase().contains('test')
+                ? ['-Xlint:none', '-nowarn'] : ['-Xlint:all,-options,-serial', '-Werror']
+    }
+    dependencies {
+        testImplementation platform('org.junit:junit-bom:5.14.5')
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    }
+    test {
+        useJUnitPlatform()
+        testLogging { events 'failed'; exceptionFormat = 'full' }
+        systemProperty 'elx.models', System.getProperty('elx.models', '')
+        systemProperty 'elx.engine', System.getProperty('elx.engine', '')
+        systemProperty 'elx.gen', System.getProperty('elx.gen', 'qwen35-08b.gguf')
+        systemProperty 'elx.reason', System.getProperty('elx.reason', '')
+        systemProperty 'elx.reason.repeats', System.getProperty('elx.reason.repeats', '1')
+        systemProperty 'elx.threads', System.getProperty('elx.threads', '4')
+        systemProperty 'elx.tools.rules', System.getProperty('elx.tools.rules', 'true')
+        systemProperty 'elx.split', System.getProperty('elx.split', '')
+        systemProperty 'elx.reason.modes', System.getProperty('elx.reason.modes', '0,1,3')
+        systemProperty 'elx.voice', System.getProperty('elx.voice', '')
+        systemProperty 'elx.fleurs', System.getProperty('elx.fleurs', '')
+        systemProperty 'sherpa_onnx.native.path', System.getProperty('sherpa_onnx.native.path', '')
+        systemProperty 'elx.rerank', System.getProperty('elx.rerank', '')
+        systemProperty 'elx.wiki', System.getProperty('elx.wiki', '')
+        ['elx.grounding', 'elx.grounding.cache', 'elx.vision', 'elx.vlm', 'elx.coco', 'elx.scene.n', 'elx.screens', 'elx.screens.n', 'elx.grounding.n', 'elx.set', 'elx.human', 'elx.human.sets', 'elx.human.fresh', 'elx.human.asr',  'elx.bank.out', 'elx.bank.seconds'].each { systemProperty it, System.getProperty(it, '') }
+        systemProperty 'elx.wiki.keep', System.getProperty('elx.wiki.keep', 'false')
+        systemProperty 'elx.packsrc', System.getProperty('elx.packsrc', '')
+        systemProperty 'elx.semantic.budget', System.getProperty('elx.semantic.budget', '40000')
+        systemProperty 'elx.translation', System.getProperty('elx.translation', '')
+        systemProperty 'elx.grounding', System.getProperty('elx.grounding', '')
+        systemProperty 'elx.writeIntegration', System.getProperty('elx.writeIntegration', 'false')
+        systemProperty 'elx.independent', System.getProperty('elx.independent', '')
+        systemProperty 'elx.bank', System.getProperty('elx.bank', '')
+        maxHeapSize = '2g'
+    }
+}

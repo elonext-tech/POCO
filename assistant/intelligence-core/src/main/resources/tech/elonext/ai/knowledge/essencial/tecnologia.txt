@@ -1,0 +1,152 @@
+# informatica | Informática
+## Computador lento
+? pc lento; como deixar o computador mais rápido; computador travando; notebook lento
+Reinicie primeiro: resolve mais do que parece. Abra o Gerenciador de Tarefas (Ctrl+Shift+Esc) e veja se é CPU, memória ou disco que está em 100%. Desative programas que iniciam com o Windows, libere pelo menos 15% do disco e passe o antivírus do próprio sistema. O maior ganho em máquina antiga é trocar o HD por SSD, e depois ir de 4 para 8 GB de RAM ou mais. Evite programas "otimizadores", que costumam piorar.
+## RAM e armazenamento
+? diferença entre memória ram e armazenamento; o que é memória ram; quanto de ram preciso; o que é ssd; diferença entre hd e ssd
+RAM é a mesa de trabalho: rápida e apagada quando desliga; guarda o que está em uso agora. Armazenamento é o armário: guarda fotos, aplicativos e arquivos mesmo sem energia. Faltar RAM faz os apps fecharem e recarregarem; faltar armazenamento impede salvar e atualizar. SSD é um armazenamento sem partes móveis, muito mais rápido que o HD. Para uso comum, 8 GB de RAM no computador é o mínimo confortável.
+## Atalhos do teclado
+? atalhos do windows; ctrl c ctrl v; como tirar print no pc; atalhos úteis
+Copiar: Ctrl+C. Recortar: Ctrl+X. Colar: Ctrl+V. Desfazer: Ctrl+Z. Procurar: Ctrl+F. Salvar: Ctrl+S. Trocar de janela: Alt+Tab. Recorte da tela no Windows: Windows+Shift+S. Histórico de cópias: Windows+V. Bloquear o computador: Windows+L. Reabrir aba fechada no navegador: Ctrl+Shift+T. No Mac, use Command no lugar de Ctrl.
+
+# programacao | Programação
+## Como aprender a programar
+? por onde começar a programar; melhor linguagem para iniciantes; o que é programação; aprender programação; lógica de programação
+Programar é escrever passos exatos que o computador segue. Comece por Python, que tem escrita simples, ou JavaScript, se quer fazer sites. Aprenda nesta ordem: variáveis, condições, repetições, funções e listas. Faça projetos pequenos logo: uma calculadora, um jogo de adivinhar número, uma lista de tarefas. Leia as mensagens de erro com calma, porque elas dizem a linha. Uma hora por dia por três meses já dá uma boa base. Posso explicar códigos e erros.
+## Python
+? o que é python; para que serve python; exemplo de código em python; python é difícil
+Python é uma linguagem de programação criada por Guido van Rossum e lançada em 1991. É conhecida pela escrita clara, em que o recuo das linhas define os blocos. Usa-se em automação, ciência de dados, inteligência artificial e sites. Exemplo: for i in range(3): print(i) mostra 0, 1 e 2. É gratuita. Costuma ser mais lenta que C ou Java em cálculo puro, por isso as bibliotecas pesadas são escritas em C.
+## Algoritmo
+? o que é algoritmo; exemplo de algoritmo; algoritmo das redes sociais
+Algoritmo é uma sequência finita de passos claros para resolver um problema. Uma receita de bolo é um exemplo do dia a dia. No computador, há algoritmos para ordenar listas, achar rotas e comprimir imagens. Bons algoritmos chegam ao mesmo resultado com menos passos: procurar um nome em uma lista ordenada cortando-a ao meio é muito mais rápido que ler um por um. Nas redes sociais, é o que escolhe o que aparece para você.
+## Git
+? o que é git; comandos do git; diferença entre git e github; como desfazer um commit; o que é commit
+Git guarda o histórico de um projeto, para voltar atrás e trabalhar em equipe. O GitHub é um site que hospeda projetos Git. O básico: git clone baixa; git add escolhe as mudanças; git commit -m "mensagem" grava; git push envia; git pull recebe; git switch -c nome cria um ramo. Para desfazer o último commit e manter as mudanças: git reset --soft HEAD~1. Se já enviou para outras pessoas, use git revert, que não apaga histórico.
+## API
+? o que é uma api; para que serve api; api rest; o que é json
+API é a forma combinada de um programa pedir algo a outro, como um garçom entre você e a cozinha. Quando um app mostra o clima, ele chama a API de um serviço e recebe os dados, quase sempre em JSON, um texto com pares de nome e valor. Numa API REST, usa-se GET para ler, POST para criar, PUT ou PATCH para alterar e DELETE para apagar. Chaves de API são segredos: não coloque no código que vai para o GitHub.
+
+# desenvolvimento-android | Desenvolvimento Android
+## Como criar um aplicativo Android
+? fazer um app android; android studio; kotlin ou java; criar aplicativo de celular
+Instale o Android Studio, crie um projeto com Activity vazia e rode no emulador ou no seu celular com depuração USB. A linguagem recomendada hoje é Kotlin, e as telas são feitas com Jetpack Compose. Aprenda o ciclo de vida da Activity, porque o Android recria a tela ao girar o aparelho. O resultado é um APK ou um AAB para a Play Store. Guarde bem a chave de assinatura: sem ela, você não atualiza o app instalado.
+## Activity e Service
+? o que é activity; o que é service no android; ciclo de vida da activity; intent android; foreground service
+Activity é uma tela com a qual a pessoa interage. Passa por onCreate, onStart, onResume, onPause, onStop e onDestroy, e pode ser destruída a qualquer momento, então salve o estado. Service executa trabalho sem tela; se for longo e visível para a pessoa, precisa ser em primeiro plano, com notificação e tipo declarado. Para tarefas adiáveis, use WorkManager. Intent é a mensagem que abre uma tela ou pede uma ação a outro app.
+## APK não instala
+? aplicativo não instalado; erro ao instalar apk; assinatura diferente apk; play protect bloqueou
+As causas mais comuns: já existe uma versão com outra assinatura, a versão nova tem número menor que a instalada, falta espaço, o arquivo baixou incompleto ou o Android do aparelho é antigo demais. Atualize sempre com APK da mesma origem. Desinstalar para trocar a assinatura apaga os dados, então faça cópia antes. Se o Play Protect avisar, leve a sério e só instale o que vier de fonte em que você confia.
+
+# desenvolvimento-web | Desenvolvimento web
+## HTML, CSS e JavaScript
+? diferença entre html e css; o que é html; o que é css; o que é javascript; como fazer um site
+HTML é a estrutura da página: títulos, textos, imagens e links. CSS é a aparência: cores, tamanhos e posição. JavaScript é o comportamento: o que acontece ao clicar, buscar dados, atualizar a tela. Para começar, crie um arquivo index.html, abra no navegador e vá mudando. Aprenda flexbox para posicionar e use as ferramentas do desenvolvedor (F12). Dá para publicar de graça no GitHub Pages.
+## Domínio e hospedagem
+? o que é domínio de site; o que é hospedagem; como colocar um site no ar; o que é https; o que é dns
+Domínio é o endereço, como exemplo.com.br, e hospedagem é o computador onde o site fica. O DNS é a agenda que liga um ao outro. No Brasil, registre domínios .br em registro.br. Depois aponte o domínio para a hospedagem e ative HTTPS, que cifra a conversa entre a pessoa e o site; o certificado costuma ser gratuito. Mudanças de DNS podem levar algumas horas para aparecer.
+
+# banco-de-dados | Banco de dados
+## SQL
+? o que é sql; comandos sql; select join; como fazer um select; banco de dados relacional
+SQL é a linguagem para conversar com bancos de dados em tabelas. Ler: SELECT nome FROM clientes WHERE cidade = 'Recife' ORDER BY nome. Inserir: INSERT INTO. Alterar: UPDATE com WHERE. Apagar: DELETE com WHERE; sem o WHERE, vai a tabela inteira. JOIN junta tabelas pela chave: pedidos JOIN clientes ON clientes.id = pedidos.cliente_id. Crie índice nas colunas usadas em busca e nunca monte o comando colando o texto do usuário, para evitar injeção.
+## SQLite
+? o que é sqlite; quando usar sqlite; banco de dados no android; diferença entre sqlite e mysql
+SQLite é um banco de dados inteiro dentro de um único arquivo, sem servidor. Está no Android, no iPhone e nos navegadores, e é ótimo para um aplicativo local. MySQL e PostgreSQL rodam como servidor e servem para muitos usuários gravando ao mesmo tempo. No SQLite só um grava por vez, e o modo WAL permite ler enquanto se grava. Use transações: agrupam mudanças, evitam dados pela metade e deixam a gravação muito mais rápida.
+
+# redes | Redes
+## Wi-Fi lento
+? internet lenta; como melhorar o wi-fi; wifi caindo; sinal fraco de internet; 2.4 ou 5 ghz
+Teste com cabo direto no roteador: se também estiver lento, o problema é a operadora. Se for só no Wi-Fi, coloque o roteador no alto e no centro da casa, longe de micro-ondas e paredes grossas. A rede de 5 GHz é mais rápida e alcança menos; a de 2,4 GHz vai mais longe e sofre mais interferência. Reinicie o roteador, atualize o firmware e veja quantos aparelhos estão usando. Casa grande pede repetidor ou rede mesh.
+## Endereço IP
+? o que é ip; como saber meu ip; ipv4 e ipv6; o que é roteador; ip público e privado
+IP é o número que identifica um aparelho na rede, para que os dados saibam aonde ir. Em casa, o roteador dá a cada aparelho um IP privado, como 192.168.0.10, e aparece na internet com um IP público só. O IPv4 tem cerca de 4 bilhões de endereços e se esgotou; o IPv6 tem quantidade praticamente ilimitada. O IP indica a operadora e a região aproximada, não o seu endereço exato.
+## Como a internet funciona
+? o que é a internet; quem inventou a internet; como a internet chega; servidor
+A internet é uma rede que liga redes do mundo todo com regras comuns. Quando você abre um site, o DNS descobre o endereço do servidor, seu pedido é quebrado em pacotes, eles passam por vários roteadores e cabos, muitos no fundo do mar, e são remontados na chegada. Ela nasceu da Arpanet, de 1969; Vint Cerf e Bob Kahn criaram o TCP/IP, e Tim Berners-Lee criou a web em 1989.
+
+# seguranca-digital | Segurança digital
+## Como criar uma senha forte
+? senha segura; gerenciador de senhas; verificação em duas etapas; autenticação de dois fatores
+Tamanho vale mais que complicação: use quatro ou cinco palavras sem relação, ou deixe um gerenciador de senhas criar. Uma senha diferente para cada serviço, principalmente e-mail e banco, porque quem invade o e-mail redefine o resto. Ative a verificação em duas etapas, de preferência por aplicativo e não por SMS. Nunca passe o código que chega no celular, nem para quem diz ser do banco ou do WhatsApp.
+## Golpe do WhatsApp clonado
+? whatsapp clonado; invadiram meu whatsapp; golpe do pix; caí em um golpe; como saber se é golpe; clonaram meu whatsapp; roubaram meu whatsapp; perdi o acesso ao whatsapp; hackearam meu whatsapp
+Se clonaram, tente entrar de novo no aplicativo com seu número: o código por SMS derruba o invasor. Avise os contatos por outro meio e ative a confirmação em duas etapas. Se fez um Pix no golpe, fale com o banco imediatamente e peça o MED, o mecanismo de devolução; quanto antes, maior a chance. Registre boletim de ocorrência. Para evitar: confirme por ligação qualquer pedido de dinheiro, desconfie de pressa e não clique em link recebido.
+## Phishing
+? o que é phishing; e-mail falso; link suspeito; como identificar site falso
+Phishing é o golpe da mensagem que finge ser de banco, loja ou governo para roubar dados. Sinais: urgência, prêmio, erro de escrita, endereço parecido mas diferente e pedido de senha ou código. Não clique: abra o site digitando o endereço ou use o aplicativo oficial. O cadeado do navegador só diz que a conexão é cifrada, não que o site é honesto. Se já digitou a senha, troque na hora e avise o banco.
+## Celular roubado
+? roubaram meu celular; perdi meu celular; bloquear celular; o que fazer se roubarem o celular; imei
+Aja nesta ordem. Bloqueie ou apague à distância em google.com/android/find (Android) ou icloud.com/find (iPhone). Ligue para os bancos. Peça à operadora o bloqueio do chip. Se cadastrou o aparelho no Celular Seguro, do governo, acione por lá. Troque a senha do e-mail e saia das sessões abertas. Registre o boletim de ocorrência com o IMEI, que está na caixa. Para prevenir, anote o IMEI hoje (disque *#06#) e use bloqueio de tela forte.
+
+# inteligencia-artificial | Inteligência artificial
+## O que é inteligência artificial
+? inteligência artificial; ia; como funciona a inteligência artificial; machine learning; aprendizado de máquina
+É a área que faz máquinas executarem tarefas que pedem inteligência, como reconhecer imagens, entender fala e tomar decisões. A maior parte hoje usa aprendizado de máquina: em vez de regras escritas à mão, o programa ajusta milhões de números a partir de exemplos. Funciona bem em padrões, mas erra com confiança quando o caso foge do que viu, e pode repetir preconceitos dos dados. Por isso é bom conferir respostas importantes.
+## Modelo de linguagem
+? o que é um llm; como funciona o chatgpt; por que a ia inventa coisas; alucinação de ia; o que são tokens
+É um programa treinado com muito texto para prever a próxima palavra. Repetindo isso, escreve frases, resume e conversa. Ele não consulta uma base de fatos por conta própria: gera o que parece provável, e por isso às vezes inventa, o que se chama alucinação. Dar a ele documentos confiáveis na hora da pergunta reduz o erro. É o que eu faço: primeiro procuro nas fontes guardadas no aparelho, depois respondo.
+## Rede neural
+? o que é rede neural; como uma rede neural aprende; deep learning; aprendizado profundo
+Rede neural artificial é um conjunto de camadas de contas simples inspiradas, de longe, nos neurônios. Cada ligação tem um peso. No treino, a rede dá um palpite, compara com a resposta certa e ajusta um pouco os pesos para errar menos, repetindo isso milhões de vezes. Com muitas camadas, chama-se aprendizado profundo, usado em voz, imagem e tradução. Depois de treinada, só aplicar os pesos exige muito menos do aparelho.
+
+# manuais-tecnicos | Manuais técnicos
+## Bateria do celular acabando rápido
+? bateria viciada; como economizar bateria; celular descarregando rápido; pode deixar carregando a noite toda
+Veja em Configurações › Bateria qual aplicativo gasta mais e restrinja ou atualize esse. Diminua o brilho, use tema escuro em tela AMOLED e desligue localização e 5G quando não precisar. Baterias atuais não viciam, mas envelhecem: duram mais entre 20% e 80% e longe do calor. Deixar à noite na tomada é seguro com carregador bom; ative o carregamento adaptativo se tiver. Se ela estufar, pare de usar e leve à assistência.
+## Celular sem espaço
+? celular cheio; liberar espaço no celular; armazenamento cheio; memória cheia
+Comece pelo que pesa: vídeos e as mídias do WhatsApp (Configurações › Armazenamento e dados › Gerenciar armazenamento). Depois apague downloads antigos e aplicativos que não usa, e esvazie a lixeira da galeria. Limpar o cache de um app é seguro; limpar dados apaga contas e conversas dele, então cuidado. Copie fotos para o computador ou a nuvem antes de apagar. Deixe uns 10% livres, senão o aparelho fica lento.
+## Celular molhou
+? celular caiu na água; celular molhado; arroz no celular; o que fazer se molhar o celular
+Desligue na hora e não tente ligar para testar. Tire capa e chip, seque por fora e deixe a entrada de carga para baixo, em lugar ventilado, por pelo menos 24 a 48 horas. Não use secador quente, não carregue e não ponha no arroz, que ajuda pouco e solta pó. Se foi água do mar ou bebida, leve logo à assistência, porque o sal corrói. A proteção IP68 perde força com o uso e não cobre a garantia.
+## Celular travando
+? celular lento; android travado; como reiniciar celular travado; celular esquentando muito
+Reinicie; se não responder, segure o botão de ligar (em muitos aparelhos, junto com volume para baixo) por 10 a 15 segundos. Libere espaço, atualize o sistema e os aplicativos e remova o último app instalado antes do problema. Se esquenta demais, tire a capa, pare o jogo e não use carregando. O modo de segurança mostra se a culpa é de um app. Restaurar de fábrica é o último passo e apaga tudo: faça cópia antes.
+
+# organizacao-pessoal | Organização pessoal
+## Como organizar a rotina
+? como me organizar; administrar o tempo; lista de tarefas; matriz de eisenhower; como ser mais produtivo
+Tire tudo da cabeça: anote tarefas em um lugar só. A cada noite escolha as três mais importantes de amanhã e dê horário a elas. Separe por urgência e importância: o urgente e importante, faça; o importante sem pressa, agende; o urgente sem importância, delegue; o resto, corte. Junte coisas parecidas e deixe folga entre compromissos. Uma vez por semana, revise. Se quiser, eu crio os lembretes.
+## Como fazer um orçamento pessoal
+? controlar gastos; regra 50 30 20; planilha de gastos; economizar dinheiro; como guardar dinheiro
+Anote por um mês tudo o que entra e sai. Depois divida: uma referência é 50% para necessidades, 30% para desejos e 20% para poupar ou pagar dívidas, adaptando à sua renda. Separe a parte de guardar no dia em que o dinheiro entra, não no fim do mês. Corte primeiro o que você não sentiria falta, como assinaturas esquecidas. Some contas anuais, como IPVA e material escolar, e divida por 12.
+
+# culinaria | Culinária
+## Como fazer arroz soltinho
+? arroz soltinho; quanto de água para o arroz; receita de arroz; arroz empapado; proporção de água para o arroz soltinho
+Para 1 xícara de arroz, use 2 de água quente. Refogue alho em um fio de óleo, junte o arroz e mexa por 2 minutos, até os grãos ficarem brilhantes. Ponha a água e o sal, espere ferver, baixe o fogo e deixe com a tampa entreaberta por 12 a 15 minutos, sem mexer. Quando a água sumir, desligue, tampe e espere 5 minutos. Solte com um garfo. Mexer durante o cozimento solta amido e empapa.
+## Feijão
+? como fazer feijão; quanto tempo o feijão cozinha na pressão; receita de feijão; deixar feijão de molho
+Deixe de molho por 8 a 12 horas e troque a água, o que diminui gases e tempo. Na panela de pressão, cubra com água até uns três dedos acima e cozinhe 20 a 30 minutos depois que pegar pressão, com louro. Só abra depois que toda a pressão sair. Refogue alho, cebola e bacon ou óleo, amasse uma concha de feijão ali e devolva para engrossar. Coloque o sal no fim. Congela bem por até 3 meses.
+## Como fazer café coado
+? café; quanto pó de café por litro; receita de café; café amargo
+Use de 80 a 100 gramas de pó por litro, umas 5 a 6 colheres de sopa bem cheias. Escalde o filtro de papel com água quente. Use a água logo antes da fervura, perto de 93 °C. Molhe o pó, espere 30 segundos e despeje o resto devagar, em círculos. Se ficar amargo, a moagem está fina ou a água quente demais; se ficar ácido e fraco, faltou pó ou tempo. Adoce na xícara, e não requente.
+## Quanto tempo a comida dura na geladeira
+? comida estragada; quanto tempo dura comida na geladeira; pode congelar de novo; como descongelar carne; validade
+Guarde em até 2 horas depois de pronta, em pote fechado. Arroz, feijão e carne cozida duram uns 3 a 4 dias; carne moída e peixe crus, 1 a 2 dias; ovos, até 3 a 5 semanas na geladeira. No freezer, quase tudo aguenta 3 meses. Descongele na geladeira ou no micro-ondas, nunca na pia. Carne crua descongelada só volta ao freezer depois de cozida. Cheiro, cor ou textura estranhos: jogue fora, mas lembre que comida contaminada pode parecer normal.
+## Bolo simples
+? receita de bolo; bolo de cenoura; bolo que não cresce; por que o bolo murcha
+Bata 3 ovos, 2 xícaras de açúcar e 3 colheres de margarina. Junte 3 xícaras de farinha e 1 de leite, alternando, e por último 1 colher de sopa de fermento, sem bater muito. Asse em forma untada a 180 °C, já preaquecido, por 35 a 40 minutos, até o palito sair limpo. Não abra o forno nos primeiros 25 minutos. Se murchar, faltou forno ou sobrou fermento. Para o de cenoura, bata no liquidificador 3 cenouras com os ovos e 1 xícara de óleo, sem o leite e a margarina.
+## Ovo cozido
+? quanto tempo cozinhar ovo; ovo mole; ovo cozido perfeito; como descascar ovo; como saber se o ovo está bom
+Coloque os ovos em água já fervendo e conte: 6 minutos para gema mole, 8 para cremosa e 10 a 12 para dura. Passe na hora para água gelada, o que para o cozimento e facilita descascar. Para saber se o ovo cru está bom, ponha em um copo d'água: no fundo e deitado está fresco, em pé deve ser usado logo, e boiando é melhor descartar.
+
+# problemas-cotidianos | Soluções de problemas cotidianos
+## Pia entupida
+? como desentupir a pia; ralo entupido; desentupir vaso sanitário; cano entupido
+Tire a água parada e use um desentupidor de borracha com o ladrão tampado por um pano. Não resolveu? Ponha um balde embaixo, desenrosque o sifão e limpe: quase sempre está ali. Água quente (não fervendo em cano de PVC) com detergente ajuda na gordura. Evite soda cáustica: queima, estraga o cano e nunca deve ser misturada com outros produtos. No vaso, desentupidor próprio com movimentos firmes. Se voltar em vários pontos da casa, chame um encanador.
+## Torneira pingando
+? consertar torneira; torneira vazando; trocar vedante; torneira não fecha
+Quase sempre é o vedante, uma borrachinha barata. Feche o registro e abra a torneira para esvaziar. Tampe o ralo para não perder peças. Tire a capa e o parafuso do volante, desenrosque o corpo com chave inglesa, troque a borracha por uma igual e monte de volta com fita veda-rosca. Nas de um quarto de volta, troque o cartucho inteiro. Uma torneira pingando pode desperdiçar mais de 40 litros por dia.
+## Como tirar manchas de roupa
+? mancha de vinho; mancha de sangue; mancha de gordura; tirar mancha; caneta na roupa
+Aja rápido e teste em um canto escondido. Sangue: água fria e sabão, nunca quente, que fixa. Gordura: detergente neutro direto na mancha seca, 15 minutos e lave. Vinho e café: absorva sem esfregar, água fria e detergente com um pouco de vinagre branco. Caneta: álcool em um algodão, com papel por baixo. Suor: bicarbonato com água. Só use água sanitária em branco e sozinha. Não ponha na secadora antes de a mancha sair.
+## Cheiro de gás em casa
+? vazamento de gás; botijão vazando; cheiro de gás; o que fazer com vazamento de gás; estou sentindo cheiro de gás em casa; gás vazando
+Não acenda nem apague luzes, não use fósforo e não ligue nenhum aparelho. Feche o registro, abra portas e janelas e tire todos de casa. Lá fora, ligue 193 (Bombeiros) ou para a companhia de gás. Para testar um botijão recém-instalado, passe espuma de sabão na conexão: se fizer bolhas, está vazando. Nunca teste com fogo. Troque a mangueira e o regulador na validade gravada, em geral 5 anos.
+## Como trocar um pneu
+? pneu furado; trocar pneu do carro; macaco do carro; estepe
+Pare em lugar plano e fora da pista, ligue o alerta, puxe o freio de mão e ponha o triângulo a uns 30 metros. Afrouxe os parafusos com o carro no chão. Levante com o macaco no ponto indicado no manual e nunca fique embaixo. Tire a roda, ponha o estepe e aperte os parafusos em cruz. Baixe o carro e dê o aperto final. Confira a calibragem logo. Em rodovia movimentada, fique atrás da mureta e chame a concessionária.
+## Dono do Google
+? quem é o dono do google; de quem é o google; quem criou o google; quem fundou o google; a que empresa pertence o google; o que é a alphabet
+O Google foi criado em 1998 por Larry Page e Sergey Brin. Ele pertence à Alphabet, empresa de capital aberto criada em 2015; Page e Brin ainda têm a maioria dos votos nas decisões.

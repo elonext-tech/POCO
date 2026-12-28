@@ -1,0 +1,5 @@
+dependencies {
+    api project(':assistant:neural-contract')
+    // Real SQLite on the JVM so the same SQL that runs on Android is tested here (test only, never packaged).
+    testImplementation 'org.xerial:sqlite-jdbc:3.50.3.0'
+}

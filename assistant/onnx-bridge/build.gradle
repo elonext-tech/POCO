@@ -1,0 +1,36 @@
+// ONNX models (OCR, orientation, classifiers, rerankers) on the ONNX Runtime the app already ships for
+// sherpa-onnx, through our own thin JNI bridge (native-runtime/ort/elxort_jni.c → libelxort.so, ADR-021).
+dependencies {
+    api project(':assistant:intelligence-core')
+    // RagIT reuses the library benchmark harness (Bench, JdbcDb) of intelligence-core's tests; test only.
+    testImplementation files(rootProject.project(':assistant:intelligence-core').sourceSets.test.output)
+    testImplementation 'org.xerial:sqlite-jdbc:3.50.3.0'
+}
+
+// Host build of libelxort.so for the JVM tests, only when a host libonnxruntime.so is given (-Delx.ort=...).
+def ortLib = System.getProperty('elx.ort', '')
+def hostBridge = layout.buildDirectory.file('host/libelxort.so')
+tasks.register('hostBridge', Exec) {
+    onlyIf { !ortLib.isEmpty() }
+    def src = rootProject.file('assistant/native-runtime/ort/elxort_jni.c')
+    def inc = rootProject.file('assistant/third_party/onnxruntime/include')
+    inputs.file(src)
+    inputs.dir(inc)
+    outputs.file(hostBridge)
+    doFirst { hostBridge.get().asFile.parentFile.mkdirs() }
+    def javaHome = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }.map { it.metadata.installationPath.asFile.absolutePath }
+    commandLine 'gcc', '-shared', '-fPIC', '-O2', '-Wall', '-Wextra', '-Werror',
+            "-I${inc}", "-I${javaHome.get()}/include", "-I${javaHome.get()}/include/linux",
+            src.absolutePath, '-o', hostBridge.get().asFile.absolutePath,
+            "-L${ortLib.isEmpty() ? '.' : new File(ortLib).parent}", '-l:libonnxruntime.so', '-lpthread'
+}
+test {
+    dependsOn 'hostBridge', ':assistant:intelligence-core:testClasses'
+    maxHeapSize = '3g'
+    systemProperty 'elx.ort', ortLib
+    systemProperty 'elx.elxort', ortLib.isEmpty() ? '' : hostBridge.get().asFile.absolutePath
+    systemProperty 'elx.ocr', System.getProperty('elx.ocr', '')
+    // VisionIT: real engine + vision projector; OwnerFaceIT: YuNet + SFace (elx.face) and test faces (elx.face.images).
+    // ObjectsIT, GesturesIT, BodyIT: YOLOX and MediaPipe models (elx.see) and test pictures (elx.see.images).
+    ['elx.engine', 'elx.models', 'elx.vision', 'elx.vlm', 'elx.vision.per', 'elx.rerank', 'elx.face', 'elx.face.images', 'elx.classify.images', 'elx.classify.model', 'elx.classify.calibrateOnly', 'elx.see', 'elx.see.images'].each { systemProperty it, System.getProperty(it, '') }
+}

@@ -1,0 +1,60 @@
+# Conjunto cego 2 de intenções (pt-BR), congelado em 2026-12-20 antes das mudanças seguintes ao commit 0838d46.
+# Nunca usado em treino, nem para escolher modelo, traços ou limiares. Mesmo autor das sementes: independência parcial.
+chat	que esporte é bom para iniciantes
+chat	me sugere um nome para uma loja de doces
+chat	o que você sabe sobre dinossauros
+chat	como surgiu a internet
+chat	me ajuda a planejar uma viagem barata
+math	quanto é 125 dividido por 5
+math	quanto dá 18 mais 27
+math	calcule a raiz quadrada de 81
+math	quanto é 40 por cento de 90
+convert	quantos mililitros tem meio litro
+convert	converta 10 libras para quilos
+convert	quantas horas tem uma semana
+datetime	que dia é depois de amanhã
+datetime	estamos em que ano
+datetime	quantos dias faltam pro fim do mês
+memory_store	lembre que eu tenho consulta toda terça
+memory_store	anota aí que meu gato se chama mingau
+memory_store	guarde que eu não como carne de porco
+memory_recall	como se chama o meu gato
+memory_recall	o que eu não como
+memory_recall	quais informações você tem sobre mim
+memory_forget	esquece o nome do meu gato
+memory_forget	apague o que você sabe sobre minhas consultas
+memory_forget	remove essa lembrança sobre carne
+reminder	me lembra de pagar a internet dia 10
+reminder	cria um lembrete pra amanhã às 7 de levar o carro na oficina
+reminder	me avisa daqui a duas horas para ligar pro pedro
+translate	como se fala bom dia em japonês
+translate	traduza estou com fome para o inglês
+translate	o que significa hola
+summarize	faz um resumo desse texto pra mim
+summarize	resuma em uma frase
+summarize	me dá os pontos principais
+knowledge	procura nos meus documentos o número da apólice
+knowledge	o que diz o contrato sobre multa
+knowledge	pesquise no manual como configurar o roteador
+device_action	abre o aplicativo de mapas
+device_action	desativa o bluetooth
+device_action	põe o celular no modo avião
+device_action	desliga a lanterna
+greeting	bom dia meu amigo
+greeting	olá elonext
+greeting	oii tudo joia
+thanks	obrigado mesmo
+thanks	valeu, ajudou muito
+thanks	muitíssimo obrigado
+feedback_negative	não era isso que eu queria
+feedback_negative	tá incorreto
+feedback_negative	você errou feio
+feedback_positive	muito bom isso
+feedback_positive	acertou em cheio
+feedback_positive	resposta perfeita
+identity	qual é o teu nome
+identity	o que você consegue fazer por mim
+identity	você é humano
+cancel	cancela tudo
+cancel	pare agora
+cancel	deixa quieto

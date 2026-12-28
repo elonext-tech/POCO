@@ -1,0 +1,81 @@
+# Conjunto cego de intenções (pt-BR). Nunca usado em Intents.SEED nem para ajustar regras.
+# Escrito pela mesma equipe que escreveu as regras: independência limitada (ver LEARNING_BENCHMARK.md).
+chat	me fala sobre a historia do brasil
+chat	o que e um buraco negro
+chat	sugira um nome para o meu cachorro
+chat	como eu posso melhorar meu curriculo
+chat	explica o que e inflacao
+chat	qual a melhor forma de aprender ingles
+chat	conta uma piada
+chat	por que as folhas mudam de cor no outono
+chat	me ajuda a planejar uma viagem para o nordeste
+chat	escreve uma mensagem de aniversario para minha tia
+math	quanto e 37 vezes 41
+math	calcula 20 por cento de 150
+math	qual a raiz quadrada de 81
+math	quanto da 1000 dividido por 8
+math	3 elevado ao cubo
+math	soma 15 mais 27 mais 8
+convert	quantos centimetros tem 2 metros
+convert	converte 100 fahrenheit para celsius
+convert	3 milhas em km
+convert	quantos gramas tem um quilo e meio
+convert	500 mb em gb
+datetime	que dia cai o proximo sabado
+datetime	hoje e que dia
+datetime	que horas sao agora
+datetime	quantos dias faltam para o ano novo
+datetime	em que dia da semana cai 7 de setembro
+memory_store	lembra que eu estaciono no subsolo 2
+memory_store	guarda que meu medico se chama doutor paulo
+memory_store	anota ai que a senha do wifi da casa da praia e outra
+memory_store	memoriza que eu prefiro cafe sem acucar
+memory_store	saiba que minha filha estuda de manha
+memory_recall	onde eu estaciono o carro
+memory_recall	como se chama meu medico
+memory_recall	voce sabe como eu gosto do cafe
+memory_recall	o que voce lembra sobre minha filha
+memory_recall	me fala o que voce sabe de mim
+memory_forget	esquece onde eu estaciono
+memory_forget	apaga o que eu falei do medico
+memory_forget	remove a memoria do cafe
+reminder	me lembra de buscar as criancas as 5
+reminder	lembrete de tomar agua daqui a uma hora
+reminder	me avisa amanha de pagar o aluguel
+reminder	quais sao meus lembretes
+reminder	cria lembrete para ligar pro dentista sexta
+translate	como fala bom dia em ingles
+translate	traduz eu te amo para o frances
+translate	o que quer dizer good morning
+translate	traduz essa frase para o espanhol
+summarize	resume isso para mim
+summarize	me da um resumo curto
+summarize	faz um resumo em topicos do documento
+knowledge	procura no manual a parte da garantia
+knowledge	o que tem nos meus documentos sobre contrato
+knowledge	pesquisa na minha biblioteca sobre python
+device_action	abre o instagram
+device_action	liga a lanterna
+device_action	diminui o volume
+device_action	toca uma musica
+device_action	abre o youtube
+device_action	liga pra minha mae
+device_action	coloca um despertador as 6
+greeting	oi tudo bem
+greeting	bom dia elonext
+greeting	opa
+greeting	boa noite
+thanks	valeu demais
+thanks	obrigado viu
+thanks	brigado
+feedback_negative	ta errado isso
+feedback_negative	nao era isso
+feedback_negative	errou feio
+feedback_positive	isso ai
+feedback_positive	perfeito obrigado
+identity	quem e voce afinal
+identity	como voce se chama
+identity	o que voce sabe fazer
+cancel	cancela
+cancel	para
+cancel	deixa pra la

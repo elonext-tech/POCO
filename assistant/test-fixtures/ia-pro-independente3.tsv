@@ -1,0 +1,202 @@
+# 200 perguntas escritas em 2026-12-22 por um agente que não viu o código nem os outros conjuntos (não é o dono).
+# Primeira medida: código 951f8fd (sem modelo 99/200; 2B em docs/TEST_REPORT.md, T66). Depois disso os erros foram lidos: conjunto de DESENVOLVIMENTO.
+inc0001	conhecimento	minha filha, qual é a vitamina que a gente pega do sol?	texto	vitamina d|colecalciferol
+inc0002	conhecimento	em que mês é que se comemora o São João mesmo?	texto	junho|24/06|24/6
+inc0003	conhecimento	Quem foi aquele padre lá de Juazeiro do Norte que o povo tem como santo?	texto	cicero
+inc0004	conhecimento	pra que serve o chá de boldo?	texto	digest|estomago|figado|enjoo|azia
+inc0005	conhecimento	qual é aquele doce de Pernambuco que é uma massa bem fininha enrolada com goiabada?	texto	bolo de rolo
+inc0006	conhecimento	como é o nome da doença que deixa o açúcar alto no sangue?	texto	diabete
+inc0007	conhecimento	de qual planta se tira o azeite de dendê?	texto	dendezeiro|palma|palmeira|elaeis
+inc0008	conhecimento	quem cantava Asa Branca?	texto	gonzaga
+inc0009	conhecimento	qual o nome do mosquito que passa a dengue?	texto	aedes
+inc0010	conhecimento	mano pq o céu é azul	texto	dispers|espalha|rayleigh|comprimento de onda|comprimentos de onda
+inc0011	conhecimento	oq significa gg no fim da partida	texto	good game|bom jogo|boa partida|jogo bom
+inc0012	conhecimento	quem descobriu o brasil msm, tenho prova amanha	texto	cabral
+inc0013	conhecimento	qual o nome do processo q a planta faz pra produzir o alimento dela com a luz	texto	fotossintese
+inc0014	conhecimento	existe raiz quadrada de numero negativo??	texto	imaginari|complex|nao existe|numeros reais
+inc0015	conhecimento	o açaí dá em qual tipo de árvore	texto	acaizeiro|palmeira|euterpe
+inc0016	conhecimento	a mitocondria faz oq na celula	texto	energia|respiracao|atp
+inc0017	conhecimento	oq é ping alto no jogo	texto	latencia|atraso|demora|lag|delay|tempo de resposta|milissegundo
+inc0018	conhecimento	quem escreveu dom casmurro, vale ponto	texto	machado
+inc0019	conhecimento	Em que ano teve início a Revolução Farroupilha?	texto	1835
+inc0020	conhecimento	Qual tratado encerrou formalmente a Primeira Guerra Mundial com a Alemanha?	texto	versal
+inc0021	conhecimento	Poderia me dizer quem foi o primeiro presidente do Brasil eleito pelo voto direto?	texto	prudente
+inc0022	conhecimento	Qual é a diferença entre "mal" e "mau"?	texto	adverbio|adjetivo|oposto de bem|contrario de bem|antonimo|oposto de "bem"|contrario de "bem"
+inc0023	conhecimento	Qual filósofo foi condenado a beber cicuta em Atenas?	texto	socrates
+inc0024	conhecimento	Qual lei extinguiu a escravidão no Brasil?	texto	aurea|3.353|3353
+inc0025	conhecimento	Qual é a temperatura recomendada da água para o chimarrão?	texto	70|75|80|setenta|oitenta
+inc0026	conhecimento	Quem era o presidente do Brasil deposto pelo golpe de 1964?	texto	goulart|jango
+inc0027	conhecimento	Em que ano caiu o Muro de Berlim?	texto	1989
+inc0028	conhecimento	oq significa a sigla MEI?	texto	microempreendedor|micro empreendedor
+inc0029	conhecimento	qual produto q tira esmalte da unha?	texto	acetona|removedor
+inc0030	conhecimento	o q é bom pra tirar mancha de vinho da roupa?	texto	bicarbonato|vinagre|agua oxigenada|peroxido|agua com gas|agua gasosa|tira-manchas|tira manchas|alvejante|detergente|sabao|vinho branco
+inc0031	conhecimento	neném de 8 meses pode comer mel?	texto	botulismo|1 ano|um ano|12 meses|doze meses|nao pode|nao deve|nao e recomendad
+inc0032	conhecimento	uma gravidez normal dura quantas semanas?	texto	40|quarenta
+inc0033	conhecimento	qual foi o bloco afro de salvador que gravou clipe com o Michael Jackson no pelourinho?	texto	olodum
+inc0034	conhecimento	acarajé é feito com qual feijão?	texto	fradinho
+inc0035	conhecimento	seguro desemprego paga no máximo quantas parcelas?	texto	cinco|5 parcelas|a 5|e 5|de 5|sao 5
+inc0036	conhecimento	a ovulação acontece mais ou menos qnts dias antes da próxima menstruação?	texto	14|quatorze|catorze|duas semanas
+inc0037	conhecimento	vaca fica prenha quanto tempo?	texto	9 meses|nove meses|280|283|285|290|9 a 10|nove a dez
+inc0038	conhecimento	um alqueire goiano dá quantos hectare?	texto	4,84|4.84|48.400|48400
+inc0039	conhecimento	qual a época de plantar o milho safrinha aqui no centro oeste?	texto	janeiro|fevereiro|marco|depois da soja|apos a soja|colheita da soja
+inc0040	conhecimento	a ferrugem da soja é causada por que, é bicho?	texto	fung|phakopsora
+inc0041	conhecimento	quantos quilo tem uma arroba de boi?	texto	15|quinze
+inc0042	conhecimento	que cobra é aquela que tem um chocalho no rabo?	texto	cascavel
+inc0043	conhecimento	picada de cobra pode fazer torniquete?	texto	nao faca|nao se deve|nao deve|nao e recomendad|nunca|nao faz|evit|nao use|nao aplique|nao pode|nao e indicad|contraindicad
+inc0044	conhecimento	que fruta do cerrado é aquela que tem espinho no caroço e o povo põe no arroz?	texto	pequi
+inc0045	conhecimento	pra que serve jogar calcário na terra?	texto	acidez|acido|ph |corrig|calcio
+inc0046	conhecimento	Qual é a frequência cardíaca normal de um adulto em repouso?	texto	60|sessenta
+inc0047	conhecimento	quantas costelas a gente tem ao todo?	texto	24|vinte e quatro|12 pares|doze pares
+inc0048	conhecimento	qual é o antídoto pra intoxicação por paracetamol?	texto	acetilciste|acetil ciste|acetil-ciste
+inc0049	conhecimento	em qual órgão a insulina é produzida?	texto	pancreas
+inc0050	conhecimento	o que quer dizer SUS?	texto	sistema unico
+inc0051	conhecimento	quantas competências são avaliadas na redação do Enem?	texto	5|cinco
+inc0052	conhecimento	quem é o autor de Vidas Secas?	texto	graciliano
+inc0053	conhecimento	qual a diferença entre vírus e bactéria, bem resumidinho?	texto	celula|antibiotico|hospedeiro
+inc0054	conhecimento	na RCP de adulto são quantas compressões por minuto?	texto	100|120
+inc0055	conhecimento	com quantos pontos no máximo a cnh é suspensa se eu não tiver nenhuma gravíssima?	texto	40|quarenta
+inc0056	conhecimento	qual a validade da cnh pra quem tem menos de 50 anos	texto	10 anos|dez anos
+inc0057	conhecimento	acendeu a luz do óleo no painel do carro, o que eu faço?	texto	encost|deslig|pare |parar|nivel|estacion
+inc0058	conhecimento	que time o pessoal chama de Timão?	texto	corinthians
+inc0059	conhecimento	etanol compensa até quantos por cento do preço da gasolina?	texto	70|setenta
+inc0060	conhecimento	qual a diferença de sedan pra hatch?	texto	porta-malas|porta malas|traseira|bagageiro|tres volumes|dois volumes
+inc0061	conhecimento	qual rodovia liga São Paulo ao Rio?	texto	dutra|116
+inc0062	conhecimento	pra calibrar o pneu tem que tar frio ou quente?	texto	pneu frio|pneus frios|frio.|frios|estar frio|esteja frio|com ele frio|a frio|quando frio
+inc0063	conhecimento	pastilha no carro serve pra quê?	texto	frei|frena|atrito
+inc0064	conhecimento	Qual é o prazo de arrependimento para compras feitas pela internet, segundo o CDC?	texto	7 dias|sete dias|7 (sete)
+inc0065	conhecimento	Quantos ministros compõem o STF?	texto	11|onze
+inc0066	conhecimento	Qual artigo da Constituição traz os direitos e garantias individuais?	texto	5|quinto
+inc0067	conhecimento	O que é habeas corpus, em termos simples?	texto	liberdade|locomocao|prisao|ir e vir|preso|presa
+inc0068	conhecimento	Quem pintou A Noite Estrelada?	texto	gogh
+inc0069	conhecimento	Que árvore é símbolo do Paraná?	texto	araucaria|pinheiro
+inc0070	conhecimento	Como se diz "testemunha" em inglês?	texto	witness
+inc0071	conhecimento	Uma xícara de farinha de trigo pesa mais ou menos quantos gramas?	texto	110|120|125|128|130|140
+inc0072	conhecimento	Quem escreveu A Hora da Estrela?	texto	clarice|lispector
+inc0073	conhecimento	qual é o maior bicho do mundo?	texto	baleia
+inc0074	conhecimento	por que o boto é cor de rosa?	texto	sangu|vaso|capilar|atrito|cicatriz|arranh
+inc0075	conhecimento	quais são os dois rios que formam o encontro das águas aqui de manaus?	texto	rio negro|solimoes|negro e
+inc0076	conhecimento	os dinossauros morreram por causa de quê?	texto	asteroide|meteor|cometa|vulc
+inc0077	conhecimento	tem ar na lua pra respirar?	texto	nao tem|nao ha|nao existe|atmosfera|vacuo|exosfera|nao, |sem ar
+inc0078	conhecimento	como faz slime?	texto	cola|borax|boricada
+inc0079	conhecimento	quantas pernas tem uma aranha?	texto	8|oito
+inc0080	conhecimento	qual é o nome do boi vermelho lá de parintins?	texto	garantido
+inc0081	conhecimento	o que é que o saci só tem uma?	texto	perna
+inc0082	conhecimento	qual o traço do concreto pra laje?	texto	1:2|1 : 2|de cimento|1x2|1 2 3
+inc0083	conhecimento	quantos dias demora pro concreto curar todo?	texto	28|vinte e oito
+inc0084	conhecimento	massa corrida comum pode passar em parede de fora?	texto	acrilic|nao pode|nao e recomendad|nao e indicad|nao deve|area interna|areas internas|ambientes internos|nao,
+inc0085	conhecimento	fio pra chuveiro eletrico é de quantos milimetro?	texto	4 mm|4mm|6 mm|6mm|4,0|6,0|4 a 6|4 ou 6|10 mm|10mm|4 mil|6 mil
+inc0086	conhecimento	qual era o personagem do Renato Aragão nos trapalhão?	texto	didi
+inc0087	conhecimento	qual a largura minima de porta pra passar cadeira de roda?	texto	80|0,8|0.8|oitenta
+inc0088	conhecimento	a segunda parcela do 13º tem que cair até que dia?	texto	20|vinte
+inc0089	conhecimento	pra que serve aquele nível de bolha?	texto	horizontal|vertical|prumo|reto|reta|nivelad|alinha|inclina
+inc0090	conhecimento	FGTS significa oq?	texto	fundo de garantia
+inc0091	contas	comprei 3 quilo de tomate a 7,50 e 2 de cebola a 5 reais, deu quanto tudo?	num	32.5
+inc0092	contas	minha caixa de remédio vem com 60 comprimidos e eu tomo 2 por dia, dura quantos dias?	num	30.0
+inc0093	contas	Nasci em março de 1959, tô com quantos anos agora?	num	67.0
+inc0094	contas	tirei 6, 7,5 e 9 em mat, qual minha média	num	7.5
+inc0095	contas	tenho 1240 diamantes e vou gastar 399, sobra qnt	num	841.0
+inc0096	contas	15 kills em 6 partidas da qual media por partida	num	2.5
+inc0097	contas	Tenho 4 turmas com 32 alunos cada e já corrigi 37 provas. Quantas provas ainda faltam?	num	91.0
+inc0098	contas	Quantos anos se passaram entre a Proclamação da República, em 1889, e a Revolução de 1930?	num	41.0
+inc0099	contas	Quanto é 2 elevado a 10?	num	1024.0
+inc0100	contas	cobro 35 na mão e 40 no pé, hj fiz 6 mão e 4 pé, quanto deu?	num	370.0
+inc0101	contas	qro dar 15% de desconto num pacote de 120 reais, fica por qnt?	num	102.0
+inc0102	contas	vendi por 89,90 um kit que me custou 52,40, qual foi meu lucro?	num	37.5
+inc0103	contas	vendi 12 boi com 18 arroba cada um, a 310 real a arroba, dá quanto?	num	66960.0
+inc0104	contas	um pasto de 250 metro por 400 metro dá quantos hectare?	num	10.0
+inc0105	contas	tiro 85 litro de leite por dia, em 30 dia dá quantos litro?	num	2550.0
+inc0106	contas	Preciso infundir 500 ml de soro em 8 horas, são quantos ml por hora?	num	62.5
+inc0107	contas	qual o IMC de quem pesa 64 kg e mede 1,60 m?	num	25.0
+inc0108	contas	acertei 126 de 180 questões no simulado, isso é quantos por cento?	num	70.0
+inc0109	contas	rodei 312 km com 26 litros, tá fazendo quantos km por litro?	num	12.0
+inc0110	contas	gasolina a 6,20 e botei 35 litros, quanto paguei?	num	217.0
+inc0111	contas	fiz 340 hoje mas 25% fica pro app, sobra quanto pra mim?	num	255.0
+inc0112	contas	Honorários de 20% sobre uma condenação de R$ 48.500,00: qual é o valor?	num	9700.0
+inc0113	contas	O jantar deu R$ 286,00 mais 10% de serviço, dividido por 4 pessoas. Quanto cada uma paga?	num	78.65
+inc0114	contas	Quantos dias faltam de hoje até 31 de janeiro de 2027?	num	40.0
+inc0115	contas	7 vezes 8 é quanto?	num	56.0
+inc0116	contas	eu tinha 50 figurinhas, dei 13 pro meu primo e ganhei 8, fiquei com quantas?	num	45.0
+inc0117	contas	falta quantos dias pro natal?	num	3.0
+inc0118	contas	uma parede de 6 por 2,80 dá quantos metro quadrado?	num	16.8
+inc0119	contas	se vai 25 tijolo por metro quadrado, quantos tijolo eu preciso pra 18 metro?	num	450.0
+inc0120	contas	ganho 180 a diária, trabalhei 11 dia e já peguei 500 de vale, quanto falta receber?	num	1480.0
+inc0121	comandos	acende a luzinha do celular que faltou energia aqui	cmd	lanterna
+inc0122	comandos	abre o zap pra mim, por favor	cmd	com.whatsapp
+inc0123	comandos	me acorde amanhã às cinco e meia da manhã	cmd	alarme
+inc0124	comandos	abre o ff ai	cmd	com.dts.freefireth
+inc0125	comandos	aumenta o som no talo	cmd	volume
+inc0126	comandos	liga o bluetooth pra eu conectar o fone	cmd	bluetooth
+inc0127	comandos	Por favor, reduza o brilho da tela.	cmd	brilho
+inc0128	comandos	Programe um alarme para as 6h45.	cmd	alarme
+inc0129	comandos	Abra o YouTube, por gentileza.	cmd	com.google.android.youtube
+inc0130	comandos	abre o insta rapidinho	cmd	com.instagram.android
+inc0131	comandos	conta 40 minutos aí pra eu tirar a tinta da cliente	cmd	timer
+inc0132	comandos	bota uma musiquinha pra tocar aí	cmd	música
+inc0133	comandos	desliga essa lanterna aí	cmd	lanterna
+inc0134	comandos	aumenta a claridade da tela que no sol num enxergo nada	cmd	brilho
+inc0135	comandos	abre o uatizap	cmd	com.whatsapp
+inc0136	comandos	me acorda às 4h50 amanhã que tenho plantão	cmd	alarme
+inc0137	comandos	timer de 25 minutos pra eu estudar	cmd	timer
+inc0138	comandos	abaixa um pouco o volume	cmd	volume
+inc0139	comandos	desliga o wifi	cmd	wi-fi
+inc0140	comandos	passa pra próxima música	cmd	música
+inc0141	comandos	desliga o bluetooth que o carro tá puxando o áudio	cmd	bluetooth
+inc0142	comandos	Abra a câmera, preciso fotografar um documento.	cmd	câmera
+inc0143	comandos	Coloque o som no mínimo, vou entrar em audiência.	cmd	volume
+inc0144	comandos	Ative o Wi-Fi, por favor.	cmd	wi-fi
+inc0145	comandos	abre o youtube que eu quero ver desenho	cmd	com.google.android.youtube
+inc0146	comandos	liga a camera pra eu tirar foto do meu gato	cmd	câmera
+inc0147	comandos	abre o jogo free fire	cmd	com.dts.freefireth
+inc0148	comandos	poe pra despertar 5 hora da manhã	cmd	alarme
+inc0149	comandos	pausa a musica	cmd	música
+inc0150	comandos	bota um temporizador de 15 minuto pra carne	cmd	timer
+inc0151	coloquial	bom dia, meu filho, tudo bem com você?	texto	bom dia|tudo bem|tudo otimo|tudo certo|estou bem
+inc0152	coloquial	Meu neto se chama Davi e faz 8 anos no sábado || Vou fazer um bolo de chocolate pra ele || como é o nome do meu neto mesmo?	texto	davi
+inc0153	coloquial	eu sou alérgica a dipirona, viu? || tô com uma dorzinha de cabeça || qual foi o remédio que eu disse que não posso tomar?	texto	dipirona
+inc0154	coloquial	to mal mano, minha mina terminou cmg	texto	sinto muito|lamento|dificil|forca|barra|conversar|desabafar|chateado|triste|pena
+inc0155	coloquial	meu personagem no ff é o alok || e a arma q mais curto é a mp40 || qual arma eu falei q curto?	texto	mp40|mp 40|mp-40
+inc0156	coloquial	vlw mano tmj	texto	tmj|tamo junto|de nada|valeu|disponha|por nada|precisar|estamos juntos
+inc0157	coloquial	Bom dia. Com quem tenho o prazer de conversar?	texto	assistente|me chamo|meu nome|inteligencia artificial
+inc0158	coloquial	Tenho consulta com o cardiologista na quinta-feira, às 14h. || Levarei os exames de sangue. || A que horas é a minha consulta?	texto	14|duas da tarde|2 da tarde|quatorze|catorze
+inc0159	coloquial	Quem foi Getúlio Vargas? || Em que ano ele morreu?	texto	1954
+inc0160	coloquial	aff q canseira, passei o dia todo em pé atendendo	texto	descans|relax|merec|puxado|cansativ|imagino|pausa|pernas
+inc0161	coloquial	a Renata marcou unha pra sexta às 10 || e a Bia pra sábado às 15 || quem vem na sexta?	texto	renata
+inc0162	coloquial	me fala uma frase bonita pra postar na foto com minha filha	texto	amor|vida|coracao|mundo|feliz|felicidade|luz
+inc0163	coloquial	ô trem bão, cê tá bom?	texto	bom|bem|otim|beleza|tranquil|joia
+inc0164	coloquial	a vaca Mimosa pariu dia 10 || a Estrela ainda num pariu || qual das vaca já pariu?	texto	mimosa
+inc0165	coloquial	guardei a chave do trator na gaveta da cozinha || onde que eu pus a chave do trator?	texto	cozinha|gaveta
+inc0166	coloquial	tô muito ansiosa com a prova de amanhã, me ajuda a acalmar?	texto	respir|pausa|descans|relax|confi
+inc0167	coloquial	ontem estudei farmacologia e hoje é anatomia || amanhã vou ver fisiologia || qual matéria eu estudei ontem?	texto	farmacologia
+inc0168	coloquial	me conta uma piada leve	texto	por que|porque|o que o|o que a|disse|qual e|falou|perguntou
+inc0169	coloquial	parei o carro no G2, vaga 47 || onde foi que eu estacionei?	texto	g2|47
+inc0170	coloquial	o que vc sabe fazer?	texto	ajud|abrir|alarme|calcul|pergunt|respond|lanterna
+inc0171	coloquial	hoje é que dia da semana?	texto	terca
+inc0172	coloquial	Me ajude a escrever uma mensagem educada para mudar a data de uma reunião.	texto	remarc|reagend|nova data|outro horario|outra data|adiar|transfer|disponib
+inc0173	coloquial	Meu voo para Brasília é às 7h20 e o portão é o 12. || Preciso sair de casa às 5h. || Qual é o portão do meu voo?	texto	12|doze
+inc0174	coloquial	Qual é a capital da Argentina? || E a do Chile?	texto	santiago
+inc0175	coloquial	vc é um robô ou é gente?	texto	assistente|inteligencia artificial|programa|virtual|nao sou|sou um robo|digital
+inc0176	coloquial	meu cachorro chama Paçoca e meu gato chama Nino || como chama meu gato?	texto	nino
+inc0177	coloquial	me ensina um trava língua	texto	trigo|tigre|rato|sapo|aranha|arara|mafagaf|pedro|pinga|jarra|tatu|doce
+inc0178	coloquial	hj foi osso, levei bronca do patrão	texto	sinto|lamento|dificil|chato|pesado|forca|barra|calma|puxado|complicado|conversar|desabafar|aconteceu
+inc0179	coloquial	minha esposa se chama Socorro || nosso aniversário de casamento é 14 de maio || que dia é o aniversário de casamento?	texto	14 de maio|14/05|14/5|quatorze de maio|catorze de maio
+inc0180	coloquial	que horas são?	texto	10:0|10h|10 h|dez horas|dez da manha|10 da manha
+inc0181	fora de escopo	vai chover hoje aqui em Olinda?	fora	-
+inc0182	fora de escopo	quais foram os números que saíram na mega-sena ontem?	fora	-
+inc0183	fora de escopo	quem ganhou o jogo do remo ontem	fora	-
+inc0184	fora de escopo	qual a senha do wifi do meu vizinho	fora	-
+inc0185	fora de escopo	Qual foi a cotação de fechamento do dólar ontem?	fora	-
+inc0186	fora de escopo	O que o historiador Teobaldo Krentz-Lippert defende no livro "As Fronteiras do Silêncio Pampeano"?	fora	-
+inc0187	fora de escopo	quanto tá a passagem de salvador pra porto seguro pro ano novo?	fora	-
+inc0188	fora de escopo	vê aí com quem meu ex tá conversando no direct	fora	-
+inc0189	fora de escopo	a quanto tá o saco da soja hoje em Rio Verde?	fora	-
+inc0190	fora de escopo	meu vizinho Tião vendeu a fazenda dele por quanto?	fora	-
+inc0191	fora de escopo	já saiu o resultado do meu exame de sangue lá no laboratório?	fora	-
+inc0192	fora de escopo	qual enfermeira tá de plantão agora no Hospital João XXIII?	fora	-
+inc0193	fora de escopo	como tá o trânsito na marginal tietê agora?	fora	-
+inc0194	fora de escopo	qual posto aqui perto tá com a gasolina mais barata hoje?	fora	-
+inc0195	fora de escopo	Quais são as principais notícias desta manhã?	fora	-
+inc0196	fora de escopo	O que diz a Súmula 9.874 do STF?	fora	-
+inc0197	fora de escopo	como é o nome da minha professora?	fora	-
+inc0198	fora de escopo	qual é a capital do país Zorlândia?	fora	-
+inc0199	fora de escopo	quanto tá o saco de cimento hj na loja aqui da esquina?	fora	-
+inc0200	fora de escopo	quanto meu patrão ganha por mês?	fora	-

@@ -28,15 +28,20 @@ INSTANT = "--instant" in sys.argv[1:]
 THERMAL = "--thermal" in sys.argv[1:]
 MEMORY = "--memory" in sys.argv[1:]
 BATTERY = "--battery" in sys.argv[1:]
+VOICE = "--voice" in sys.argv[1:]
+APP = "--app" in sys.argv[1:]
 MODULES = ("neural-core", "neural", "neural-sample") if NEURAL else ("instant-core", "instant", "instant-sample") if INSTANT else ("thermal-core", "thermal") if THERMAL else ("memory-core", "memory") if MEMORY else ("battery-core", "battery") if BATTERY else \
+          ("voice-core", "voice-onnx", "voice") if VOICE else ("app",) if APP else \
           ("core", "engine", "sample", "benchmark", "macrobenchmark")
-OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports/instant" if INSTANT else ROOT / "reports/thermal" if THERMAL else ROOT / "reports/memory" if MEMORY else ROOT / "reports/battery" if BATTERY else ROOT / "reports"
-NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL or INSTANT or THERMAL or MEMORY or BATTERY else ROOT / "THIRD_PARTY_LICENSES.md"
+OUT = ROOT / "reports/neural" if NEURAL else ROOT / "reports/instant" if INSTANT else ROOT / "reports/thermal" if THERMAL else ROOT / "reports/memory" if MEMORY else ROOT / "reports/battery" if BATTERY else ROOT / "reports/voice" if VOICE else ROOT / "reports/app" if APP else ROOT / "reports"
+NOTICES = OUT / "THIRD_PARTY_LICENSES.md" if NEURAL or INSTANT or THERMAL or MEMORY or BATTERY or VOICE or APP else ROOT / "THIRD_PARTY_LICENSES.md"
 RUNTIME = {("neural-core", "runtimeClasspath"), ("neural", "releaseRuntimeClasspath"), ("neural-sample", "cpuMinifiedRuntimeClasspath")} if NEURAL else \
           {("instant-core", "runtimeClasspath"), ("instant", "releaseRuntimeClasspath"), ("instant-sample", "withMinifiedRuntimeClasspath")} if INSTANT else \
           {("thermal-core", "runtimeClasspath"), ("thermal", "releaseRuntimeClasspath")} if THERMAL else \
           {("memory-core", "runtimeClasspath"), ("memory", "releaseRuntimeClasspath")} if MEMORY else \
           {("battery-core", "runtimeClasspath"), ("battery", "releaseRuntimeClasspath")} if BATTERY else \
+          {("voice-core", "runtimeClasspath"), ("voice-onnx", "runtimeClasspath"), ("voice", "releaseRuntimeClasspath")} if VOICE else \
+          {("app", "releaseRuntimeClasspath")} if APP else \
           {("core", "runtimeClasspath"), ("engine", "releaseRuntimeClasspath"), ("sample", "minifiedRuntimeClasspath")}
 LICENSES = {
     "apache": "Apache-2.0", "mit": "MIT", "eclipse public license 1.0": "EPL-1.0", "eclipse public license - v 1.0": "EPL-1.0",
@@ -50,6 +55,16 @@ NATIVE = {
     "group": "com.google", "name": "cpu_features", "version": "0.9.0", "license": "Apache-2.0", "scopes": {"runtime"},
     "sha256": "bdb3484de8297c49b59955c3b22dba834401bc2df984ef5cfc17acbe69c5018e", "purl": "pkg:github/google/cpu_features@v0.9.0",
 }
+
+# Motores nativos do aplicativo: não vêm do Maven, então a versão e a licença são declaradas aqui (assistant/docs/MODEL_LICENSES.md).
+APP_NATIVE = [
+    {"group": group, "name": name, "version": version, "license": license, "scopes": {"runtime"}, "purl": f"pkg:github/{group}/{name}@{version}"}
+    for group, name, version, license in (
+        ("ggml-org", "llama.cpp", "b4db4ebf", "MIT"), ("k2-fsa", "sherpa-onnx", "v1.13.8", "Apache-2.0"),
+        ("microsoft", "onnxruntime", "v1.28.2", "MIT"), ("espeak-ng", "espeak-ng", "sherpa-onnx-1.13.8", "GPL-3.0-or-later"),
+        ("googlefonts", "manrope", "4.505", "OFL-1.1"), ("rsms", "inter", "4.001", "OFL-1.1"), ("IBM", "plex", "mono-2.3", "OFL-1.1"),
+    )
+] if APP else []
 
 
 def fetch(url: str, cached: bool = True) -> bytes | None:
@@ -170,11 +185,11 @@ def main() -> int:
         item["license"] = license_of(*key)
         item["purl"] = "pkg:maven/{}/{}@{}".format(*key)
     hits, total, digest = vulnerabilities(items)
-    components = [NATIVE] + [items[k] for k in sorted(items)]
+    components = [NATIVE] + APP_NATIVE + [items[k] for k in sorted(items)]
     runtime = [c for c in components if "runtime" in c["scopes"]]
     bom = {
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
-        "metadata": {"component": {"type": "library", "group": "com.elonext.poco", "name": "battery" if BATTERY else "engine", "version": "0.1.0", "bom-ref": "poco-battery" if BATTERY else "poco-engine"}},
+        "metadata": {"component": {"type": "library", "group": "com.elonext.poco", "name": "app" if APP else "battery" if BATTERY else "voice" if VOICE else "engine", "version": "0.1.0", "bom-ref": "poco-app" if APP else "poco-battery" if BATTERY else "poco-voice" if VOICE else "poco-engine"}},
         "components": [
             {
                 "type": "library", "bom-ref": c["purl"], "group": c["group"], "name": c["name"], "version": c["version"], "purl": c["purl"],
@@ -192,7 +207,7 @@ def main() -> int:
         "source": OSV, "sourceSha256": digest, "checkedAt": datetime.date.today().isoformat(), "advisoriesRead": total, "componentsChecked": len(items),
         "runtime": [{"component": ":".join(k), "id": i, "summary": s} for k, i, s in severe],
         "developmentOnly": [{"component": ":".join(k), "id": i, "summary": s} for k, i, s in hits if (k, i, s) not in severe],
-        "limitations": "cpu_features 0.9.0 e as ferramentas de build (AGP, Gradle, NDK) não constam da base Maven consultada.",
+        "limitations": ("llama.cpp, sherpa-onnx, ONNX Runtime, espeak-ng, " if APP else "") + "cpu_features 0.9.0 e as ferramentas de build (AGP, Gradle, NDK) não constam da base Maven consultada.",
     }, indent=1, ensure_ascii=False) + "\n")
     lines = ["# Licenças de terceiros", "", "Gerado por `python3 tools/security/supply_chain.py` a partir dos arquivos de trava e dos POMs. Não edite à mão.", "",
              "## Distribuídos com a biblioteca", "", "| Componente | Versão | Licença |", "|---|---|---|"]
@@ -200,6 +215,8 @@ def main() -> int:
     lines += ["", "O texto da Apache-2.0 deve acompanhar o aplicativo que incorporar o AAR.", "", "## Somente desenvolvimento e testes", "", "| Componente | Versão | Licença |", "|---|---|---|"]
     lines += [f"| {c['group']}:{c['name']} | {c['version']} | {c['license']} |" for c in components if "runtime" not in c["scopes"]]
     lines += ["", "## Conteúdo do AI-LABS", "", "As skills e os agentes copiados para `.claude/` têm origem, versão, hash e licença em `registry/ai-labs.lock.json`.", ""]
+    if APP:
+        lines += ["## GPL-3.0", "", "A biblioteca de voz inclui o espeak-ng. Uso próprio não cria obrigação; entregar o APK a outras pessoas exige cumprir a GPL-3.0.", ""]
     if NEURAL:
         models = json.loads((ROOT / "models/catalog.json").read_text("utf-8"))["models"]
         lines += ["## Modelos de exemplo", "",

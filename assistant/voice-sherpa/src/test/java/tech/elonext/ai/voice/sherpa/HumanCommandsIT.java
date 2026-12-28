@@ -1,0 +1,147 @@
+package tech.elonext.ai.voice.sherpa;
+
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.Test;
+import tech.elonext.ai.util.Json;
+import tech.elonext.ai.voice.*;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.*;
+
+/**
+ * Real people (Common Voice, reports/voice/corpus: only the tuning lists) through the listener the app uses, and what is
+ * heard through the assistant itself. A clip is right when what would be asked of Android, or answered, is the same as for
+ * the sentence the person read. Computer, recorded files: no microphone, room or phone here.
+ *   -Delx.voice=… -Dsherpa_onnx.native.path=… -Delx.human=pasta-do-corpus [-Delx.human.sets=comandos-ajuste,…]
+ */
+class HumanCommandsIT {
+    @Test void peopleAreUnderstood() throws IOException {
+        String m = System.getProperty("elx.voice", ""), h = System.getProperty("elx.human", "");
+        Assumptions.assumeTrue(!m.isEmpty() && !h.isEmpty(), "modelos ou corpus ausentes");
+        File models = new File(m), corpus = new File(h);
+        String sets = System.getProperty("elx.human.sets", "");
+        if (sets.isEmpty()) sets = "comandos-ajuste,variantes-comandos-ajuste";
+        File out = new File("build/reports/voice"); out.mkdirs();
+        StringBuilder rep = new StringBuilder("# Voz humana, do áudio à ação (computador)\n\n");
+        for (String set : sets.split(",")) {
+            File cache = new File(out, "ouvido-" + set + (asrDir().isEmpty() ? "" : "-" + new File(asrDir()).getName()) + ".tsv");
+            if (!cache.isFile() || Boolean.getBoolean("elx.human.fresh")) listen(models, corpus, set, cache);
+            score(set, cache, rep);
+        }
+        System.out.println(rep);
+        Files.write(new File(out, "voz-humana" + (asrDir().isEmpty() ? "" : "-" + new File(asrDir()).getName()) + ".md").toPath(), rep.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** People talking near the phone without calling it: how much of it reaches the recognizer, and whether anything answers. */
+    @Test @SuppressWarnings("unchecked") void talkThatIsNotForUsCostsLittle() throws IOException {
+        String m = System.getProperty("elx.voice", ""), h = System.getProperty("elx.human", "");
+        Assumptions.assumeTrue(!m.isEmpty() && !h.isEmpty(), "modelos ou corpus ausentes");
+        List<Object> clips = (List<Object>) Json.parse(new String(Files.readAllBytes(new File(h, "ajuste.json").toPath()), StandardCharsets.UTF_8));
+        long[] sent = {0}, total = {0}; int[] calls = {0}; List<String> answered = new ArrayList<>();
+        try (SpeechEngines.Recognizer real = SherpaVoice.parakeet(new File(m, "parakeet-tdt-0.6b-v3-int8.d"), 4); SpeechEngines.Vad vad = SherpaVoice.silero(new File(m, "silero-vad-v5.bin"), 1)) {
+            SpeechEngines.Recognizer asr = new SpeechEngines.Recognizer() {
+                @Override public String id() { return real.id(); }
+                @Override public String transcribe(float[] p, int r) { sent[0] += p.length; calls[0]++; return real.transcribe(p, r); }
+                @Override public void close() { }
+            };
+            Endpointer.Config cfg = new Endpointer.Config();
+            Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(null), new VoiceDiagnostics(), (t, d) -> answered.add(t), () -> 0L, cfg);
+            l.setWholeOrder(KNOWS::wholeOrder); l.setSettled(KNOWS::knownOrder);
+            int k = 0;
+            for (Object o : clips) {
+                Wav.Audio a;
+                try (InputStream in = Files.newInputStream(new File(h, (String) ((Map<String, Object>) o).get("file")).toPath())) { a = Wav.read(in); }
+                float[] x = a.sampleRate == 16000 ? a.samples : Wav.resample(a.samples, a.sampleRate, 16000);
+                l.feed(x, 0, x.length);
+                float[] gap = new float[++k % 5 == 0 ? 32000 : 3200];    // five sentences in a row, then a real pause
+                l.feed(gap, 0, gap.length);
+                total[0] += x.length;
+            }
+        }
+        String r = String.format(Locale.ROOT, "Conversa humana sem chamar: %.0f s de áudio, %d reconhecimentos, %.0f s enviados ao reconhecedor (%.0f%%), respostas indevidas: %s%n", total[0] / 16000.0, calls[0], sent[0] / 16000.0, 100.0 * sent[0] / total[0], answered);
+        System.out.println(r);
+        Files.write(new File("build/reports/voice/escuta-de-fundo.md").toPath(), r.getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** Another recognizer of the same kind to compare, or empty for the one the app installs. */
+    private static String asrDir() { return System.getProperty("elx.human.asr", ""); }
+
+    private static final tech.elonext.ai.core.Intelligence KNOWS = SpokenCommandsIT.assistant(new ArrayList<>());
+
+    @SuppressWarnings("unchecked")
+    private static void listen(File models, File corpus, String set, File cache) throws IOException {
+        List<Object> clips = (List<Object>) Json.parse(new String(Files.readAllBytes(new File(corpus, set + ".json").toPath()), StandardCharsets.UTF_8));
+        StringBuilder b = new StringBuilder();
+        try (SpeechEngines.Recognizer asr = SherpaVoice.parakeet(asrDir().isEmpty() ? new File(models, "parakeet-tdt-0.6b-v3-int8.d") : new File(asrDir()), 4);
+             SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
+            for (Object o : clips) {
+                Map<String, Object> c = (Map<String, Object>) o;
+                Wav.Audio a;
+                try (InputStream in = Files.newInputStream(new File(corpus, (String) c.get("file")).toPath())) { a = Wav.read(in); }
+                float[] x = a.sampleRate == 16000 ? a.samples : Wav.resample(a.samples, a.sampleRate, 16000);
+                List<String> turns = new ArrayList<>();
+                Endpointer.Config cfg = new Endpointer.Config();
+                vad.reset();
+                Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(null), new VoiceDiagnostics(),
+                    (t, d) -> turns.add(t), () -> 0L, cfg);
+                l.setWholeOrder(KNOWS::wholeOrder);
+                l.setSettled(KNOWS::knownOrder);
+                l.startSession();
+                float[] padded = new float[x.length + 40000];
+                System.arraycopy(x, 0, padded, 8000, x.length);
+                l.feed(padded, 0, padded.length);
+                Object cond = c.get("condicao");
+                b.append(c.get("id")).append('\t').append(cond == null ? "original" : cond).append('\t')
+                 .append((c.get("expect") == null ? "none" : ((Map<String, Object>) c.get("expect")).getOrDefault("command", "none"))).append('\t').append(c.get("text")).append('\t').append(String.join(" / ", turns)).append('\n');
+            }
+        }
+        Files.write(cache.toPath(), b.toString().getBytes(StandardCharsets.UTF_8));
+    }
+
+    private static void score(String set, File cache, StringBuilder rep) throws IOException {
+        Map<String, int[]> by = new TreeMap<>();
+        StringBuilder bad = new StringBuilder();
+        Map<String, String> asked = new HashMap<>();
+        for (String line : Files.readAllLines(cache.toPath(), StandardCharsets.UTF_8)) {
+            String[] f = line.split("\t", -1);
+            boolean command = !"none".equals(f[2]);
+            // turns: total, same result; commands: total, same; others: device action that the sentence does not ask for; words wrong, words; nothing heard
+            int[] n = by.computeIfAbsent(f[1], k -> new int[9]);
+            String want = asked.computeIfAbsent(f[3], SpokenCommandsIT::ask), got = f[4].isEmpty() ? "(nada)" : "";
+            if (got.isEmpty()) for (String t : f[4].split(" / ")) got += (got.isEmpty() ? "" : "; ") + SpokenCommandsIT.ask(t, true);
+            boolean same = command ? got.matches("(?s)" + DOES.get(f[2])) : want.equals(got);
+            boolean asked1 = got.startsWith("Não ouvi bem.");
+            int[] e = Wer.edits(f[3], f[4].replace(" / ", " "));
+            n[0]++; if (same) n[1]++;
+            if (command) { n[2]++; if (same) n[3]++; }
+            boolean wrong = !same && ran(got);
+            if (wrong) n[4]++;
+            n[5] += e[0]; n[6] += e[1]; if (f[4].isEmpty()) n[7]++;
+            if (asked1) n[8]++;
+            if (!same) bad.append("- ").append(command ? "**comando** " : "").append(wrong ? "**AGIU** " : "").append(f[1]).append(" \"").append(f[3]).append("\" → \"").append(f[4]).append("\": ")
+                .append(cut(got)).append(" (esperado ").append(cut(want)).append(")\n");
+        }
+        rep.append("## ").append(set).append("\n\n| Condição | Clipes | Mesmo resultado | Comandos certos | Ação que não foi pedida | Palavras erradas | Nada ouvido | Perguntou |\n|---|---|---|---|---|---|---|---|\n");
+        for (Map.Entry<String, int[]> e : by.entrySet()) {
+            int[] n = e.getValue();
+            rep.append(String.format(Locale.ROOT, "| %s | %d | %d | %d/%d | %d | %.1f%% | %d | %d |%n", e.getKey(), n[0], n[1], n[3], n[2], n[4], 100.0 * n[5] / Math.max(1, n[6]), n[7], n[8]));
+        }
+        rep.append('\n').append(bad).append('\n');
+    }
+
+    /** What each command of the corpus must do; the sentence itself read wrong by the assistant counts as wrong too. */
+    private static final Map<String, String> DOES = new HashMap<>();
+    static {
+        String[][] d = {{"app.open", "(?:OPEN_APP|Não encontrei um aplicativo chamado \"firefox).*"}, {"util.time", "Agora são.*"}, {"util.date", "Hoje é.*"}, {"util.calc", "O resultado é.*"},
+            {"media.next", "MEDIA \\{action=next.*"}, {"media.play", "(?:MEDIA \\{action=play|Não tem nada pela metade).*"}, {"control.cancel", "Tudo bem.*"}, {"volume.up", "VOLUME \\{direction=up.*"},
+            {"volume.set", "VOLUME \\{direction=set.*"}, {"volume.mute", "VOLUME \\{direction=mute.*"}, {"panel.settings", "SCREEN \\{screen=Ajustes.*"}};
+        for (String[] x : d) DOES.put(x[0], x[1]);
+    }
+
+    private static boolean ran(String got) { return got.matches("(?s)(?:.*; )?[A-Z_]{4,}[ :{].*"); }
+    private static String cut(String s) { return s.length() > 70 ? s.substring(0, 70) + "…" : s; }
+}

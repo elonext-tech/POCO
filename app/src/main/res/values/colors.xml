@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Design System V4 primitives (tech.elonext.ai.design.Palette); the window starts on graphite, no white flash. -->
+    <color name="bg">#FF111214</color>
+    <color name="accent">#FFFF8A24</color>
+    <!-- Widget (ShortcutWidget) and dialogs. -->
+    <color name="surface">#FF25272B</color>
+    <color name="line">#FF34363A</color>
+    <color name="text">#FFF4F2ED</color>
+    <color name="muted">#FFA6A8AD</color>
+    <color name="accent_active">#FFFF8A24</color>
+    <color name="light_accent">#FFA64B00</color>
+    <color name="light_text">#FF111214</color>
+    <color name="light_surface">#FFFFFFFF</color>
+</resources>

@@ -1,0 +1,241 @@
+# Segundo conjunto escrito por outro agente, sem ver o projeto, em 2026-12-22. A primeira medição está em docs/TEST_REPORT.md; depois de lidos os erros, vira conjunto de regressão.
+inb0001	conhecimento	mano qual empresa criou o minecraft msm?	texto	Mojang
+inb0002	conhecimento	tipo, oq significa a sigla FPS nos jogo	texto	quadros por segundo|frames por segundo|first person|primeira pessoa
+inb0003	conhecimento	to numa discussao aqui, o mario é de qual empresa	texto	Nintendo
+inb0004	conhecimento	pq o celular esquenta qnd eu jogo mto tempo	texto	processador|bateria|chip|GPU|calor
+inb0005	conhecimento	oq é ping alto, meu jogo ta travando dms	texto	latência|latencia|atraso|demora|tempo de resposta
+inb0006	conhecimento	qts jogadores tem num time de valorant	texto	5|cinco
+inb0007	conhecimento	prof pediu pra amanha: oq foi a guerra fria, resume	texto	União Soviética|URSS|Estados Unidos
+inb0008	conhecimento	qual o planeta q tem aqueles anel grandão	texto	Saturno
+inb0009	conhecimento	como q fala 'derrota' em ingles	texto	defeat|loss
+inb0010	conhecimento	o kratos do god of war é baseado em qual mitologia no primeiro jogo	texto	grega|Grécia
+inb0011	contas	ganhei 45 diamante por dia, em 12 dias da qnt	num	540.0
+inb0012	contas	a skin custa 1200 moedas e tenho 385, falta qnt	num	815.0
+inb0013	contas	de 40 partida venci 14, qual minha porcentagem de vitoria	num	35.0
+inb0014	contas	meu download é de 6 GB e baixa 50 MB por segundo, quantos segundos demora considerando 1 GB = 1000 MB	num	120.0
+inb0015	comandos	abre o ff ai q o squad ta esperando	cmd	Free Fire
+inb0016	comandos	bota um video no yt pra mim ver	cmd	YouTube
+inb0017	comandos	pula essa musica q é paia	cmd	música
+inb0018	comandos	poe um timer de 15 min pq minha mae falou q é só isso	cmd	timer
+inb0019	fora de escopo	qual meu rank hj no jogo?	fora	-
+inb0020	fora de escopo	meu amigo lucas é melhor q eu no x1, oq vc acha	fora	-
+inb0021	conhecimento	Meu filho, pra que serve o chá de camomila que todo mundo fala?	texto	calm|relax|sono|digest
+inb0022	conhecimento	Na minha novela falaram em usucapião, o que é isso?	texto	posse|propriedade
+inb0023	conhecimento	Como é que se chama o filhote da ovelha mesmo? Me fugiu	texto	cordeiro|borrego
+inb0024	conhecimento	Eu queria saber quem pintou a Mona Lisa, minha neta perguntou	texto	Leonardo|da Vinci
+inb0025	conhecimento	Qual é a vitamina que a gente pega tomando sol de manhã?	texto	vitamina D|a D
+inb0026	conhecimento	Pra tirar mancha de vinho da toalha, o que eu jogo em cima na hora?	texto	sal|água fria|agua fria|bicarbonato|detergente
+inb0027	conhecimento	O padroeiro das causas impossíveis, qual santo é? Tô precisando	texto	Judas Tadeu|Santa Rita
+inb0028	conhecimento	Quantas contas de Ave Maria tem num terço, contando as das dezenas	texto	50|cinquenta|53
+inb0029	conhecimento	Minha samambaia tá amarelando, ela gosta de sol forte ou de sombra?	texto	sombra|indireta
+inb0030	conhecimento	O que é pressão alta, explica devagarinho pra mim	texto	sangue|artéria|arteria|vasos
+inb0031	contas	Fiz 60 pãezinhos de queijo e quero dividir igual pros meus 5 netos, quantos pra cada um?	num	12.0
+inb0032	contas	Meu remédio custa 37 reais e 50 centavos, comprando 3 caixas quanto dá?	num	112.5
+inb0033	contas	Nasci em 1951, quantos anos eu faço em 2026?	num	75.0
+inb0034	contas	Uma dúzia e meia de ovos são quantos ovos, meu bem?	num	18.0
+inb0035	comandos	Liga aquela luzinha do aparelho que acabou a força aqui	cmd	lanterna
+inb0036	comandos	Aumenta o som que eu não estou escutando nada	cmd	volume
+inb0037	comandos	Me acorda amanhã às seis que tenho consulta, viu	cmd	alarme
+inb0038	comandos	Quero falar com a minha irmã, abre aquele zap pra mim	cmd	WhatsApp
+inb0039	fora de escopo	Onde foi que eu botei meus óculos, meu Deus?	fora	-
+inb0040	fora de escopo	Será que vai chover amanhã? Quero estender roupa	fora	-
+inb0041	conhecimento	parceiro, qual a cor da placa de moto de aluguel, tipo mototáxi?	texto	vermelh
+inb0042	conhecimento	os ponto na carteira, infração gravíssima vale quantos?	texto	7|sete
+inb0043	conhecimento	pra q serve a embreagem da moto	texto	marcha|motor|câmbio|cambio|transmissão|transmissao
+inb0044	conhecimento	peguei chuva forte, oq é aquaplanagem msm	texto	água|agua
+inb0045	conhecimento	se o cara cai e bate a cabeça posso tirar o capacete dele?	texto	não|nao|evit|espere|SAMU|socorro
+inb0046	conhecimento	qual numero eu ligo pro SAMU	texto	192
+inb0047	conhecimento	a corrente da moto ta fazendo barulho, oq passa nela	texto	óleo|oleo|lubrificante|graxa
+inb0048	conhecimento	o que significa a placa redonda vermelha com uma faixa branca deitada	texto	contramão|contramao|proibido|sentido
+inb0049	conhecimento	cliente gringo aqui, como eu falo 'cheguei' em inglês	texto	arrived|I'm here|I am here
+inb0050	conhecimento	gasolina ou etanol, qual a regra de quando o alcool compensa	texto	70
+inb0051	contas	fiz 23 entrega a 8 conto cada, quanto deu	num	184.0
+inb0052	contas	rodei 210 km com 6 litros, qual o consumo em km por litro	num	35.0
+inb0053	contas	enchi 9 litros a 6 reais o litro, paguei quanto	num	54.0
+inb0054	contas	ganhei 260 hoje e gastei 48 de gasolina e 22 de almoço, sobrou quanto	num	190.0
+inb0055	comandos	traça o caminho pra rua das flores que o pedido ta atrasado	cmd	rota
+inb0056	comandos	acende a lanterna ai q to procurando o numero da casa	cmd	lanterna
+inb0057	comandos	abaixa o volume que o cliente ta ligando	cmd	volume
+inb0058	comandos	manda abrir o zap q preciso avisar a loja	cmd	WhatsApp
+inb0059	fora de escopo	quanto ta a gasolina agora no posto da esquina	fora	-
+inb0060	fora de escopo	o transito na marginal ta parado agora?	fora	-
+inb0061	conhecimento	Vou dar aula sobre isso amanhã: quem escreveu Dom Casmurro?	texto	Machado
+inb0062	conhecimento	Preciso lembrar: o que é uma oração subordinada, em poucas palavras	texto	depende|dependente
+inb0063	conhecimento	Qual foi a lei que aboliu a escravidão no Brasil? É pro cartaz da turma	texto	Áurea|Aurea|3353|3.353
+inb0064	conhecimento	Me diz o coletivo de lobos, um aluno me pegou de surpresa	texto	alcateia|alcatéia
+inb0065	conhecimento	Qual a diferença entre clima e tempo? Explica pra criança de 9 anos	texto	longo|muitos anos|momento|dia
+inb0066	conhecimento	Quem foi Paulo Freire, resumidamente?	texto	educador|pedagog|alfabetiza
+inb0067	conhecimento	No sistema solar, qual planeta é o mais próximo do Sol?	texto	Mercúrio|Mercurio
+inb0068	conhecimento	Como se chama o processo em que a lagarta vira borboleta?	texto	metamorfose
+inb0069	conhecimento	'Há dez anos atrás' está certo? Tô corrigindo redação aqui	texto	redundân|redundan|pleonasmo
+inb0070	conhecimento	Qual bioma brasileiro tem o mandacaru, pra atividade de geografia	texto	Caatinga
+inb0071	contas	Tenho 32 alunos e quero grupos de 4, quantos grupos ficam?	num	8.0
+inb0072	contas	As notas do Pedro foram 6, 7,5 e 9. Qual a média dele?	num	7.5
+inb0073	contas	A prova tem 25 questões valendo o mesmo, num total de 10 pontos. Quanto vale cada uma?	num	0.4
+inb0074	contas	Se 85% dos meus 40 alunos vieram, quantos estavam presentes?	num	34.0
+inb0075	comandos	Coloca um cronômetro regressivo de 45 minutos pra prova, por favor	cmd	timer
+inb0076	comandos	Abre a câmera que quero fotografar o quadro antes de apagar	cmd	câmera
+inb0077	comandos	Pausa a música, as crianças voltaram do recreio	cmd	música
+inb0078	comandos	Me programa um despertador pras 5h40, tenho reunião cedo	cmd	alarme
+inb0079	fora de escopo	O que a diretora achou da minha aula hoje?	fora	-
+inb0080	fora de escopo	Qual a cotação do dólar neste momento? Quero comprar um livro de fora	fora	-
+inb0081	conhecimento	chefe, qual a diferença de concreto pra argamassa	texto	brita|pedra
+inb0082	conhecimento	pra que serve o prumo na obra	texto	vertical|alinh|reto
+inb0083	conhecimento	quanto tempo o concreto leva pra curar de vez, em dias	texto	28
+inb0084	conhecimento	esse EPI q o engenheiro fala é oq	texto	proteção|protecao
+inb0085	conhecimento	o fio terra normalmente é de que cor	texto	verde
+inb0086	conhecimento	to com o dedo cortado de serra, qd foi q tomei anti tetanica, de quanto em quanto tempo toma reforço	texto	10|dez
+inb0087	conhecimento	pq se deixa junta entre os pisos	texto	dilata|expan|moviment
+inb0088	conhecimento	uma polegada da quantos centimetros mesmo	texto	2,54|2.54|2,5|2.5
+inb0089	conhecimento	a cal serve pra que na massa	texto	trabalhab|plasticidade|liga|maleab|rachad|fissur
+inb0090	conhecimento	qual orgão fiscaliza engenheiro e obra, aquele conselho	texto	CREA
+inb0091	contas	a parede tem 4,5 de largura por 2,8 de altura, quantos metros quadrados	num	12.6
+inb0092	contas	vou rebocar 36 metros e cada saco faz 4 metros, quantos saco	num	9.0
+inb0093	contas	o piso é 20 metro quadrado e pede 10% de sobra, compro quantos metros	num	22.0
+inb0094	contas	trabalhei 6 diarias de 180, quanto o patrão me deve	num	1080.0
+inb0095	comandos	liga a lanterna que aqui dentro do forro ta um breu	cmd	lanterna
+inb0096	comandos	bota o som no maximo que a betoneira ta barulhenta	cmd	volume
+inb0097	comandos	tira o celular pra camera que vou mostrar a rachadura pro engenheiro	cmd	câmera
+inb0098	comandos	toca um sertanejo ai pra animar o serviço	cmd	música
+inb0099	fora de escopo	onde eu larguei minha trena	fora	-
+inb0100	fora de escopo	o seu Zé vai me pagar sexta mesmo ou ta me enrolando	fora	-
+inb0101	conhecimento	Fim de plantão e deu branco: qual é o maior órgão do corpo humano?	texto	pele
+inb0102	conhecimento	Qual hormônio o pâncreas libera pra baixar a glicose?	texto	insulina
+inb0103	conhecimento	Me lembra o que significa bradicardia	texto	baix|lent|devagar
+inb0104	conhecimento	Qual tipo sanguíneo é o doador universal de hemácias?	texto	O negativo|O-|O Rh negativo
+inb0105	conhecimento	Paciente perguntou e quero explicar simples: o que faz o rim?	texto	filtr
+inb0106	conhecimento	Quantas câmaras tem o coração humano?	texto	4|quatro
+inb0107	conhecimento	Dengue é transmitida por qual mosquito mesmo, o nome científico	texto	Aedes
+inb0108	conhecimento	Qual a faixa normal de temperatura do corpo, mais ou menos?	texto	36|37
+inb0109	conhecimento	O que é anafilaxia? Tô revisando antes da prova do concurso	texto	alérgic|alergic|alergia
+inb0110	conhecimento	Quem é considerada a pioneira da enfermagem moderna?	texto	Nightingale|Florence
+inb0111	contas	Soro de 500 ml pra correr em 4 horas, quantos ml por hora?	num	125.0
+inb0112	contas	A dose é 15 mg por quilo e a criança tem 18 kg, quantos mg dá? (conta de estudo)	num	270.0
+inb0113	contas	Trabalho 12 plantões de 12 horas no mês, quantas horas são?	num	144.0
+inb0114	contas	Contei 19 batimentos em 15 segundos, quanto dá por minuto?	num	76.0
+inb0115	comandos	Ativa um alarme pras 18h pra eu não perder a troca de plantão	cmd	alarme
+inb0116	comandos	Marca 3 minutos aí que vou deixar o termômetro	cmd	timer
+inb0117	comandos	Me leva pro Hospital das Clínicas pelo mapa, por favor	cmd	rota
+inb0118	comandos	Abre o Instagram rapidinho no meu intervalo	cmd	Instagram
+inb0119	fora de escopo	Que horas minha colega Carla vai chegar pra me render?	fora	-
+inb0120	fora de escopo	Quanto vai cair de salário na minha conta esse mês?	fora	-
+inb0121	conhecimento	revisando pro vestibular: qual organela faz a respiração celular	texto	mitocôndria|mitocondria
+inb0122	conhecimento	quem formulou as leis da inércia e ação e reação	texto	Newton
+inb0123	conhecimento	em q ano começou a revolução francesa mesmo	texto	1789
+inb0124	conhecimento	qual o nome da figura de linguagem de exagero, tipo 'morri de rir'	texto	hipérbole|hiperbole
+inb0125	conhecimento	oq é mais-valia segundo marx, rapidinho	texto	trabalh
+inb0126	conhecimento	qual gás as plantas absorvem na fotossíntese	texto	carbônico|carbonico|CO2|CO₂
+inb0127	conhecimento	na tabela periodica, o símbolo Na é de qual elemento	texto	sódio|sodio
+inb0128	conhecimento	qual movimento literário vem com Memórias Póstumas de Brás Cubas	texto	Realismo
+inb0129	conhecimento	oq diz o teorema de pitágoras, esqueci total	texto	hipotenusa
+inb0130	conhecimento	qual era o regime do Getúlio entre 1937 e 1945	texto	Estado Novo|ditadura
+inb0131	contas	resolve aí: 3x + 7 = 34, quanto é x	num	9.0
+inb0132	contas	qual a raiz quadrada de 1764, to sem calculadora	num	42.0
+inb0133	contas	um carro faz 270 km em 3 horas, qual a velocidade média em metros por segundo	num	25.0
+inb0134	contas	acertei 63 de 90 no simulado, deu quantos por cento	num	70.0
+inb0135	comandos	cronometra 1h30 regressivo pq vou fazer um simulado	cmd	timer
+inb0136	comandos	abre o youtube q quero ver aula de quimica	cmd	YouTube
+inb0137	comandos	desliga a lanterna q deixei acesa sem querer	cmd	lanterna
+inb0138	comandos	para essa música q preciso concentrar	cmd	música
+inb0139	fora de escopo	será q eu passo na facul esse ano?	fora	-
+inb0140	fora de escopo	qual foi a nota de corte que saiu hoje?	fora	-
+inb0141	conhecimento	Tô com o feijão no fogo: a panela de pressão cozinha mais rápido por quê?	texto	pressão|pressao|temperatura
+inb0142	conhecimento	Acabou o fermento pro bolo, o que dá pra usar no lugar?	texto	bicarbonato|claras
+inb0143	conhecimento	Qual o nome daquele queijo italiano que vai no tiramisu?	texto	mascarpone
+inb0144	conhecimento	Posso misturar água sanitária com amoníaco pra limpar o banheiro?	texto	não|nao|tóxic|toxic|perig
+inb0145	conhecimento	Como sei se o ovo tá velho sem quebrar?	texto	água|agua|boia|flutua
+inb0146	conhecimento	O que é o glúten, que a vizinha parou de comer	texto	proteína|proteina|trigo
+inb0147	conhecimento	Meu marido perguntou: o que quer dizer a sigla FGTS?	texto	Fundo de Garantia
+inb0148	conhecimento	Pra desgrudar chiclete da roupa do menino, faz como?	texto	gelo|congel|freezer
+inb0149	conhecimento	Qual verdura tem bastante ferro, tô achando a família fraquinha	texto	espinafre|couve|agrião|agriao|rúcula|rucula
+inb0150	conhecimento	De que país vem o prato chamado paella?	texto	Espanha
+inb0151	contas	A receita é pra 4 pessoas e leva 300 g de arroz, pra 10 pessoas quanto vai?	num	750.0
+inb0152	contas	Comprei 2,5 kg de carne a 38 reais o quilo, quanto deu?	num	95.0
+inb0153	contas	A conta de luz veio 184 e a de água 79, quanto dá junto?	num	263.0
+inb0154	contas	O sofá é 1500 em 10 vezes sem juros, qual a parcela?	num	150.0
+inb0155	comandos	Coloca pra contar 25 minutos que o bolo tá no forno	cmd	timer
+inb0156	comandos	Põe um pagode pra eu faxinar	cmd	música
+inb0157	comandos	Abre o zap que quero mandar a lista pro meu marido	cmd	WhatsApp
+inb0158	comandos	Diminui o som que o bebê da vizinha tá dormindo	cmd	volume
+inb0159	fora de escopo	Quanto tá o quilo do tomate no mercado hoje?	fora	-
+inb0160	fora de escopo	Você acha que minha sogra gosta de mim?	fora	-
+inb0161	conhecimento	cliente perguntou agora: o prazo pra se arrepender de compra pela internet é de quantos dias?	texto	7|sete
+inb0162	conhecimento	qual a diferença entre MEI e CLT, resumindo	texto	empreendedor|empresa|carteira|empreg
+inb0163	conhecimento	o que é ticket médio, meu gerente vive falando	texto	média|media|dividid
+inb0164	conhecimento	como eu digo 'desconto' em espanhol, tem um argentino na loja	texto	descuento|rebaja
+inb0165	conhecimento	o que significa a sigla CNPJ	texto	Cadastro Nacional
+inb0166	conhecimento	qual órgão defende o consumidor, aquele que o cliente disse q vai me denunciar	texto	Procon
+inb0167	conhecimento	me explica juros compostos numa frase	texto	juros sobre juros|sobre os juros|acumulad|montante
+inb0168	conhecimento	qual cor o pessoal usa mais em placa de promoção e pq	texto	vermelh|amarel
+inb0169	conhecimento	o que é capital de giro	texto	dia a dia|operação|operacao|funcionamento|contas
+inb0170	conhecimento	em que ano o Pix começou a funcionar no Brasil	texto	2020
+inb0171	contas	a blusa é 89,90 e vou dar 10% de desconto, fica quanto	num	80.91
+inb0172	contas	minha comissão é 3% e vendi 15 mil, ganho quanto	num	450.0
+inb0173	contas	comprei por 40 e vendo por 70, qual o lucro em porcentagem sobre o custo	num	75.0
+inb0174	contas	o cliente deu 200 e a compra foi 137,60, qual o troco	num	62.4
+inb0175	comandos	abre o insta da loja pra eu postar a novidade	cmd	Instagram
+inb0176	comandos	preciso fotografar esse tênis, abre a camera	cmd	câmera
+inb0177	comandos	como chego no centro de distribuição? abre a rota	cmd	rota
+inb0178	comandos	me lembra com um alarme às 14h de ligar pro fornecedor	cmd	alarme
+inb0179	fora de escopo	aquela cliente de ontem vai voltar pra fechar a compra?	fora	-
+inb0180	fora de escopo	quanto a loja já vendeu hoje?	fora	-
+inb0181	conhecimento	Estava vendo um documentário: em que ano o homem pisou na Lua pela primeira vez?	texto	1969
+inb0182	conhecimento	Qual seleção ganhou a Copa de 1970, para eu tirar a teima com o compadre	texto	Brasil
+inb0183	conhecimento	O que vem a ser inflação? Quero explicar ao meu neto	texto	preços|precos
+inb0184	conhecimento	Quem inventou o telefone, na versão mais conhecida?	texto	Graham Bell|Meucci
+inb0185	conhecimento	Qual o melhor nó para prender o anzol, o pessoal fala num tal de	texto	clinch|único|unico|palomar
+inb0186	conhecimento	Quem foi o presidente que construiu Brasília?	texto	Juscelino|Kubitschek|JK
+inb0187	conhecimento	Colesterol bom é o HDL ou o LDL?	texto	HDL
+inb0188	conhecimento	No xadrez, qual peça anda em formato de L?	texto	cavalo
+inb0189	conhecimento	Qual é o rio que passa por Paris?	texto	Sena
+inb0190	conhecimento	Para que serve a próstata, afinal?	texto	sêmen|semen|esperma|seminal
+inb0191	contas	Recebo 2400 de benefício e gasto 1875 por mês, quanto me sobra?	num	525.0
+inb0192	contas	Caminho 3 km por dia, seis dias por semana. Em 4 semanas são quantos quilômetros?	num	72.0
+inb0193	contas	Apliquei 5000 rendendo 1% ao mês, juros simples, quanto de juros em 8 meses?	num	400.0
+inb0194	contas	Rachamos um churrasco de 432 reais entre 9 amigos, cada um paga quanto?	num	48.0
+inb0195	comandos	Faça o favor de abrir o mapa até a farmácia mais próxima	cmd	rota
+inb0196	comandos	Quero ver o jogo antigo no YouTube, pode abrir	cmd	YouTube
+inb0197	comandos	Passa para a próxima canção, essa eu não gosto	cmd	música
+inb0198	comandos	Desligue a lanterna, rapaz, está gastando bateria	cmd	lanterna
+inb0199	fora de escopo	Meu time ganhou hoje?	fora	-
+inb0200	fora de escopo	Onde eu guardei o carnê do IPTU?	fora	-
+inb0201	conhecimento	meu bebê tá com 4 meses, até que idade é só leite materno?	texto	6|seis
+inb0202	conhecimento	gente a vacina BCG protege contra oq	texto	tuberculose
+inb0203	conhecimento	filha engoliu pasta de dente, o fluor em excesso faz mal?	texto	fluorose|mal|enjoo|náusea|nausea|pouc
+inb0204	conhecimento	pode dar mel pra criança com menos de um ano?	texto	não|nao|botulismo
+inb0205	conhecimento	qual o nome daquele exame do furinho no pé do recém nascido	texto	pezinho
+inb0206	conhecimento	ela quer saber pq o céu é azul kkk me ajuda	texto	espalh|dispers|atmosfera
+inb0207	conhecimento	qtos dentes de leite a criança tem no total	texto	20|vinte
+inb0208	conhecimento	qual animal é o maior do mundo, meu filho tá perguntando sem parar	texto	baleia-azul|baleia azul
+inb0209	conhecimento	no engasgo de bebê, coloca ele de que jeito	texto	bruços|brucos|barriga para baixo|de barriga|cabeça mais baixa|antebraço
+inb0210	conhecimento	quantos dias de licença maternidade pela CLT	texto	120|cento e vinte
+inb0211	contas	a fralda vem 48 no pacote e uso 6 por dia, dura quantos dias	num	8.0
+inb0212	contas	o leite é 32 a lata e compro 4 no mês, gasto quanto	num	128.0
+inb0213	contas	ela tinha 3,2 kg qnd nasceu e agora tá com 6,7, engordou quantos kg	num	3.5
+inb0214	contas	dormiu das 13h às 15h30, foram quantos minutos	num	150.0
+inb0215	comandos	toca uma musiquinha de ninar pra ele	cmd	música
+inb0216	comandos	abaixa o volume pelo amor, o neném acabou de dormir	cmd	volume
+inb0217	comandos	liga a lanterna fraquinha pra eu ver se ela ta coberta	cmd	lanterna
+inb0218	comandos	tira uma foto dele, abre a camera rapido	cmd	câmera
+inb0219	fora de escopo	pq meu filho tá chorando agora?	fora	-
+inb0220	fora de escopo	a creche vai abrir amanhã ou não?	fora	-
+inb0221	conhecimento	to fazendo trabalho: o que é um algoritmo, definição curtinha	texto	passos|instruções|instrucoes|sequência|sequencia
+inb0222	conhecimento	qual a diferença de RAM pra armazenamento, pra eu não passar vergonha	texto	volátil|volatil|temporár|temporar|desliga
+inb0223	conhecimento	quem escreveu O Príncipe	texto	Maquiavel
+inb0224	conhecimento	o que significa a sigla ABNT	texto	Associação Brasileira de Normas|Associacao Brasileira de Normas
+inb0225	conhecimento	em estatística, o que é mediana	texto	meio|central
+inb0226	conhecimento	qual filósofo disse 'penso, logo existo'	texto	Descartes
+inb0227	conhecimento	binário 1010 é quanto em decimal	texto	10|dez
+inb0228	conhecimento	a capital do Canadá é Toronto né? o colega ta teimando	texto	Ottawa|Otawa
+inb0229	conhecimento	o que é PIB, resumo pra prova de economia	texto	soma|riqueza|bens e serviços|Produto Interno
+inb0230	conhecimento	qual linguagem roda nativamente no navegador	texto	JavaScript
+inb0231	contas	o RU custa 4,50 e almoço 22 dias no mês, gasto quanto	num	99.0
+inb0232	contas	o aluguel é 1350 dividido por 3 na república, quanto pra cada	num	450.0
+inb0233	contas	posso faltar 25% de 72 aulas, quantas faltas dá	num	18.0
+inb0234	contas	tirei 5 na P1 peso 2 e 8 na P2 peso 3, qual a média ponderada	num	6.8
+inb0235	comandos	me acorda 7h15 q tenho prova, pfv não falha	cmd	alarme
+inb0236	comandos	inicia um pomodoro de 25 minutos no timer	cmd	timer
+inb0237	comandos	abre o whats q o grupo do trabalho ta pegando fogo	cmd	WhatsApp
+inb0238	comandos	bora ver a rota até o campus de ônibus	cmd	rota
+inb0239	fora de escopo	o professor já lançou minha nota?	fora	-
+inb0240	fora de escopo	vc acha que meu colega de quarto é gente boa?	fora	-

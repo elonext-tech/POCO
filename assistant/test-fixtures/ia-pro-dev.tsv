@@ -1,0 +1,701 @@
+# IA PRO, lote de desenvolvimento. Escrito pela equipe e gerado por scripts/gerar-ia-pro.py; não é conjunto cego. Não edite à mão.
+# id	área	turnos	conferência	esperado
+dev0001	fração	quanto é 4/9 + 1/3?	num	0.7777777778
+dev0002	fração	3/9 mais 1/8	num	0.4583333333
+dev0003	fração	quanto é dois quartos mais três quartos	num	1.25
+dev0004	fração	calcula quatro nonos mais um terço pra mim	num	0.7777777778
+dev0005	fração	quanto é 7/8 + 1/3?	num	1.2083333333
+dev0006	fração	1/4 mais 3/4	num	1
+dev0007	fração	quanto é seis nonos mais um sexto	num	0.8333333333
+dev0008	fração	calcula um terço mais um meio pra mim	num	0.8333333333
+dev0009	fração	quanto é 1/2 + 1/3?	num	0.8333333333
+dev0010	fração	9/10 mais 7/9	num	1.6777777778
+dev0011	fração	quanto é quatro quintos mais quatro quintos	num	1.6
+dev0012	fração	calcula um décimo mais um terço pra mim	num	0.4333333333
+dev0013	fração	quanto é 1/4 + 1/2?	num	0.75
+dev0014	fração	3/4 mais 8/9	num	1.6388888889
+dev0015	fração	quanto é um terço mais um meio	num	0.8333333333
+dev0016	fração	calcula um nono mais oito nonos pra mim	num	1
+dev0017	fração	quanto é 7/8 + 1/4?	num	1.125
+dev0018	fração	5/8 mais 7/9	num	1.4027777778
+dev0019	fração	calcula um terço mais sete oitavos pra mim	num	1.2083333333
+dev0020	fração	quanto é 1/5 + 2/7?	num	0.4857142857
+dev0021	fração	2/6 mais 3/10	num	0.6333333333
+dev0022	fração	quanto é um quarto mais quatro quintos	num	1.05
+dev0023	fração	calcula um sétimo mais três quintos pra mim	num	0.7428571429
+dev0024	fração	quanto é 4/6 menos 6/9?	num	0
+dev0025	fração	quanto é três quintos menos cinco décimos?	num	0.1
+dev0026	fração	2/3 vezes 6/9	num	0.4444444444
+dev0027	fração	quanto é dois oitavos vezes dois sétimos	num	0.0714285714
+dev0028	fração	quanto é 1/6 menos 2/3?	num	-0.5
+dev0029	fração	quanto é dois terços menos um meio?	num	0.1666666667
+dev0030	fração	1/4 vezes 8/10	num	0.2
+dev0031	fração	quanto é dois quintos vezes três quintos	num	0.24
+dev0032	fração	quanto é 4/10 menos 3/10?	num	0.1
+dev0033	fração	quanto é seis sétimos menos três nonos?	num	0.5238095238
+dev0034	fração	3/6 vezes 1/3	num	0.1666666667
+dev0035	fração	quanto é dois oitavos vezes dois terços	num	0.1666666667
+dev0036	fração	quanto é 6/7 menos 1/4?	num	0.6071428571
+dev0037	fração	quanto é um terço menos quatro sétimos?	num	-0.2380952381
+dev0038	fração	1/5 vezes 1/5	num	0.04
+dev0039	fração	quanto é um décimo vezes oito nonos	num	0.0888888889
+dev0040	fração	quanto é 1/6 menos 1/4?	num	-0.0833333333
+dev0041	fração	quanto é quatro sextos menos sete nonos?	num	-0.1111111111
+dev0042	fração	1/9 vezes 3/8	num	0.0416666667
+dev0043	fração	quanto é um terço vezes três sextos	num	0.1666666667
+dev0044	fração	quanto é 4/6 de 144?	num	96
+dev0045	fração	quanto é três nonos de 315	num	105
+dev0046	fração	quanto é 7/9 de 279?	num	217
+dev0047	fração	quanto é seis nonos de 342	num	228
+dev0048	fração	quanto é 2/3 de 66?	num	44
+dev0049	fração	quanto é dois sextos de 120	num	40
+dev0050	fração	quanto é 7/9 de 261?	num	203
+dev0051	fração	quanto é seis sétimos de 84	num	72
+dev0052	fração	quanto é 2/3 de 84?	num	56
+dev0053	fração	quanto é oito nonos de 162	num	144
+dev0054	fração	quanto é 4/8 de 168?	num	84
+dev0055	fração	quanto é nove décimos de 180	num	162
+dev0056	fração	quanto é 4/5 de 185?	num	148
+dev0057	fração	quanto é um meio de 76	num	38
+dev0058	fração	simplifica 35/42	txt	= 5/6.
+dev0059	fração	simplifique a fração 32/48	txt	= 2/3.
+dev0060	fração	simplifica 7/21	txt	= 1/3.
+dev0061	fração	simplifique a fração 12/18	txt	= 2/3.
+dev0062	fração	simplifica 8/16	txt	= 1/2.
+dev0063	fração	simplifique a fração 7/49	txt	= 1/7.
+dev0064	fração	simplifica 10/25	txt	= 2/5.
+dev0065	fração	simplifique a fração 63/70	txt	= 9/10.
+dev0066	fração	simplifica 25/30	txt	= 5/6.
+dev0067	fração	simplifique a fração 12/54	txt	= 2/9.
+dev0068	fração	simplifica 7/35	txt	= 1/5.
+dev0069	fração	simplifique a fração 21/28	txt	= 3/4.
+dev0070	fração	qual é maior, 7/8 ou 2/3?	txt	é 7/8.
+dev0071	fração	o que é menor, 3/5 ou 2/3	txt	é 3/5.
+dev0072	fração	qual é maior, 3/9 ou 5/6?	txt	é 5/6.
+dev0073	fração	o que é menor, 1/9 ou 2/3	txt	é 1/9.
+dev0074	fração	qual é maior, 1/4 ou 3/7?	txt	é 3/7.
+dev0075	fração	o que é menor, 2/3 ou 2/4	txt	é 2/4.
+dev0076	fração	qual é maior, 1/5 ou 2/3?	txt	é 2/3.
+dev0077	fração	o que é menor, 3/4 ou 4/5	txt	é 3/4.
+dev0078	fração	qual é maior, 5/6 ou 1/3?	txt	é 5/6.
+dev0079	fração	o que é menor, 4/5 ou 3/8	txt	é 3/8.
+dev0080	fração	qual é maior, 2/5 ou 1/5?	txt	é 2/5.
+dev0081	fração	o que é menor, 2/6 ou 4/7	txt	é 2/6.
+dev0082	porcentagem	quanto é 60% de 620?	num	372
+dev0083	porcentagem	quanto é vinte por cento de quatrocentos e quarenta?	num	88
+dev0084	porcentagem	3650 reais com 12% de desconto fica quanto?	num	3212
+dev0085	porcentagem	um salário de 145 reais teve aumento de 12%. Qual o novo salário?	num	162.4
+dev0086	porcentagem	quanto fica 410 mais 30%?	num	533
+dev0087	porcentagem	quanto é 12% de 1200?	num	144
+dev0088	porcentagem	quanto é quarenta por cento de noventa?	num	36
+dev0089	porcentagem	300 reais com 60% de desconto fica quanto?	num	120
+dev0090	porcentagem	um salário de 640 reais teve aumento de 35%. Qual o novo salário?	num	864
+dev0091	porcentagem	quanto fica 1800 mais 35%?	num	2430
+dev0092	porcentagem	quanto é 25% de 2050?	num	512.5
+dev0093	porcentagem	quanto é dez por cento de duzentos e vinte?	num	22
+dev0094	porcentagem	1500 reais com 25% de desconto fica quanto?	num	1125
+dev0095	porcentagem	um salário de 320 reais teve aumento de 40%. Qual o novo salário?	num	448
+dev0096	porcentagem	quanto fica 670 mais 15%?	num	770.5
+dev0097	porcentagem	quanto é 15% de 420?	num	63
+dev0098	porcentagem	quanto é doze por cento de trezentos e quarenta e cinco?	num	41.4
+dev0099	porcentagem	3450 reais com 75% de desconto fica quanto?	num	862.5
+dev0100	porcentagem	um salário de 320 reais teve aumento de 75%. Qual o novo salário?	num	560
+dev0101	porcentagem	quanto fica 100 mais 5%?	num	105
+dev0102	porcentagem	quanto é 40% de 345?	num	138
+dev0103	porcentagem	quanto é setenta e cinco por cento de cento e sessenta?	num	120
+dev0104	porcentagem	1200 reais com 60% de desconto fica quanto?	num	480
+dev0105	porcentagem	um salário de 300 reais teve aumento de 5%. Qual o novo salário?	num	315
+dev0106	porcentagem	quanto fica 215 mais 18%?	num	253.7
+dev0107	porcentagem	quanto é 5% de 400?	num	20
+dev0108	porcentagem	quanto é dez por cento de oitocentos e dez?	num	81
+dev0109	porcentagem	520 reais com 5% de desconto fica quanto?	num	494
+dev0110	porcentagem	um salário de 170 reais teve aumento de 75%. Qual o novo salário?	num	297.5
+dev0111	porcentagem	quanto fica 345 mais 18%?	num	407.1
+dev0112	porcentagem	quanto é 75% de 810?	num	607.5
+dev0113	porcentagem	quanto é oito por cento de setenta?	num	5.6
+dev0114	porcentagem	415 reais com 75% de desconto fica quanto?	num	103.75
+dev0115	porcentagem	um salário de 310 reais teve aumento de 35%. Qual o novo salário?	num	418.5
+dev0116	porcentagem	quanto fica 4400 mais 35%?	num	5940
+dev0117	porcentagem	quanto é 18% de 2250?	num	405
+dev0118	porcentagem	quanto é trinta e cinco por cento de quarenta?	num	14
+dev0119	porcentagem	110 reais com 25% de desconto fica quanto?	num	82.5
+dev0120	porcentagem	um salário de 1050 reais teve aumento de 5%. Qual o novo salário?	num	1102.5
+dev0121	porcentagem	quanto fica 400 mais 5%?	num	420
+dev0122	porcentagem	quanto é 60% de 3900?	num	2340
+dev0123	porcentagem	quanto é cinco por cento de duzentos e oitenta?	num	14
+dev0124	porcentagem	1950 reais com 20% de desconto fica quanto?	num	1560
+dev0125	porcentagem	um salário de 750 reais teve aumento de 12%. Qual o novo salário?	num	840
+dev0126	porcentagem	quanto fica 1550 mais 12%?	num	1736
+dev0127	porcentagem	1450 reais com 15% de desconto e depois mais 20% de desconto	num	986
+dev0128	porcentagem	um produto de 350 reais teve aumento de 30% e depois desconto de 10%, quanto ficou?	num	409.5
+dev0129	porcentagem	1750 reais com 20% de desconto e depois mais 20% de desconto	num	1120
+dev0130	porcentagem	um produto de 1600 reais teve aumento de 15% e depois desconto de 25%, quanto ficou?	num	1380
+dev0131	porcentagem	450 reais com 15% de desconto e depois mais 25% de desconto	num	286.875
+dev0132	porcentagem	um produto de 1600 reais teve aumento de 15% e depois desconto de 5%, quanto ficou?	num	1748
+dev0133	porcentagem	550 reais com 15% de desconto e depois mais 5% de desconto	num	444.125
+dev0134	porcentagem	um produto de 100 reais teve aumento de 20% e depois desconto de 5%, quanto ficou?	num	114
+dev0135	porcentagem	um produto de 1050 reais teve aumento de 5% e depois desconto de 25%, quanto ficou?	num	826.875
+dev0136	porcentagem	650 reais com 5% de desconto e depois mais 10% de desconto	num	555.75
+dev0137	porcentagem	um produto de 200 reais teve aumento de 5% e depois desconto de 20%, quanto ficou?	num	168
+dev0138	porcentagem	850 reais com 20% de desconto e depois mais 10% de desconto	num	612
+dev0139	porcentagem	um produto de 300 reais teve aumento de 30% e depois desconto de 20%, quanto ficou?	num	312
+dev0140	porcentagem	1500 reais com 30% de desconto e depois mais 25% de desconto	num	787.5
+dev0141	porcentagem	um produto de 1100 reais teve aumento de 20% e depois desconto de 25%, quanto ficou?	num	990
+dev0142	porcentagem	1350 reais com 10% de desconto e depois mais 5% de desconto	num	1154.25
+dev0143	porcentagem	um produto de 1800 reais teve aumento de 5% e depois desconto de 25%, quanto ficou?	num	1417.5
+dev0144	porcentagem	1700 reais com 30% de desconto e depois mais 10% de desconto	num	1071
+dev0145	porcentagem	204 é quantos por cento de 680?	num	30
+dev0146	porcentagem	quantos por cento de 280 é 126?	num	45
+dev0147	porcentagem	114 é quantos por cento de 760?	num	15
+dev0148	porcentagem	quantos por cento de 40 é 2?	num	5
+dev0149	porcentagem	12 é quantos por cento de 60?	num	20
+dev0150	porcentagem	quantos por cento de 760 é 114?	num	15
+dev0151	porcentagem	48 é quantos por cento de 160?	num	30
+dev0152	porcentagem	quantos por cento de 540 é 243?	num	45
+dev0153	porcentagem	18 é quantos por cento de 40?	num	45
+dev0154	porcentagem	quantos por cento de 220 é 66?	num	30
+dev0155	porcentagem	138 é quantos por cento de 460?	num	30
+dev0156	porcentagem	quantos por cento de 340 é 255?	num	75
+dev0157	porcentagem	128 é quantos por cento de 640?	num	20
+dev0158	porcentagem	quantos por cento de 340 é 153?	num	45
+dev0159	porcentagem	54 é quantos por cento de 120?	num	45
+dev0160	porcentagem	quantos por cento de 720 é 540?	num	75
+dev0161	porcentagem	420 é quantos por cento de 700?	num	60
+dev0162	porcentagem	quantos por cento de 700 é 140?	num	20
+dev0163	porcentagem	o preço passou de 280 para 336, quantos por cento aumentou?	num	20
+dev0164	porcentagem	foi de 400 para 360, quantos por cento caiu?	num	10
+dev0165	porcentagem	o preço passou de 220 para 308, quantos por cento aumentou?	num	40
+dev0166	porcentagem	foi de 240 para 216, quantos por cento caiu?	num	10
+dev0167	porcentagem	o preço passou de 480 para 600, quantos por cento aumentou?	num	25
+dev0168	porcentagem	foi de 240 para 144, quantos por cento caiu?	num	40
+dev0169	porcentagem	o preço passou de 340 para 476, quantos por cento aumentou?	num	40
+dev0170	porcentagem	foi de 480 para 456, quantos por cento caiu?	num	5
+dev0171	porcentagem	o preço passou de 120 para 180, quantos por cento aumentou?	num	50
+dev0172	porcentagem	foi de 600 para 480, quantos por cento caiu?	num	20
+dev0173	porcentagem	o preço passou de 540 para 594, quantos por cento aumentou?	num	10
+dev0174	porcentagem	foi de 160 para 96, quantos por cento caiu?	num	40
+dev0175	equação	8x + 21 = 173	num	19
+dev0176	equação	resolve 9x mais 21 igual a 75	num	6
+dev0177	equação	quanto vale x em 9x + 20 = 92?	num	8
+dev0178	equação	quatro x mais dez igual a trinta	num	5
+dev0179	equação	6x + 19 = 25	num	1
+dev0180	equação	resolve 7x mais 26 igual a 152	num	18
+dev0181	equação	quanto vale x em 3x + 19 = 58?	num	13
+dev0182	equação	sete x mais seis igual a cento e vinte e cinco	num	17
+dev0183	equação	5x + 28 = 53	num	5
+dev0184	equação	resolve 9x mais 17 igual a 53	num	4
+dev0185	equação	quanto vale x em 6x + 6 = 60?	num	9
+dev0186	equação	sete x mais quatro igual a oitenta e um	num	11
+dev0187	equação	2x + 30 = 68	num	19
+dev0188	equação	resolve 6x mais 9 igual a 117	num	18
+dev0189	equação	quanto vale x em 2x + 9 = 17?	num	4
+dev0190	equação	três x mais vinte igual a setenta e um	num	17
+dev0191	equação	2x + 1 = 21	num	10
+dev0192	equação	resolve 6x mais 2 igual a 38	num	6
+dev0193	equação	quanto vale x em 4x + 8 = 76?	num	17
+dev0194	equação	cinco x mais vinte e oito igual a cento e dezoito	num	18
+dev0195	equação	5x + 18 = 78	num	12
+dev0196	equação	resolve 8x mais 14 igual a 110	num	12
+dev0197	equação	quanto vale x em 3x + 15 = 39?	num	8
+dev0198	equação	seis x mais vinte igual a sessenta e dois	num	7
+dev0199	equação	5x + 21 = 121	num	20
+dev0200	equação	resolve 7x mais 27 igual a 34	num	1
+dev0201	equação	quanto vale x em 2x + 15 = 37?	num	11
+dev0202	equação	seis x mais doze igual a noventa	num	13
+dev0203	equação	x² - 11x + 24 = 0	txt	x = 3 ou x = 8.
+dev0204	equação	resolve x ao quadrado menos 20x mais 99 igual a zero	txt	x = 9 ou x = 11.
+dev0205	equação	x² - 4x + 3 = 0	txt	x = 1 ou x = 3.
+dev0206	equação	resolve x ao quadrado menos 11x mais 24 igual a zero	txt	x = 3 ou x = 8.
+dev0207	equação	x² - 7x + 10 = 0	txt	x = 2 ou x = 5.
+dev0208	equação	resolve x ao quadrado menos 8x mais 15 igual a zero	txt	x = 3 ou x = 5.
+dev0209	equação	x² - 17x + 70 = 0	txt	x = 7 ou x = 10.
+dev0210	equação	x² - 12x + 20 = 0	txt	x = 2 ou x = 10.
+dev0211	equação	resolve x ao quadrado menos 9x mais 18 igual a zero	txt	x = 3 ou x = 6.
+dev0212	equação	x² - 5x + 4 = 0	txt	x = 1 ou x = 4.
+dev0213	equação	resolve x ao quadrado menos 13x mais 22 igual a zero	txt	x = 2 ou x = 11.
+dev0214	equação	x² - 12x + 11 = 0	txt	x = 1 ou x = 11.
+dev0215	equação	resolve x ao quadrado menos 6x mais 5 igual a zero	txt	x = 1 ou x = 5.
+dev0216	equação	x² - 9x + 20 = 0	txt	x = 4 ou x = 5.
+dev0217	equação	resolve x ao quadrado menos 13x mais 40 igual a zero	txt	x = 5 ou x = 8.
+dev0218	equação	x² - 13x + 42 = 0	txt	x = 6 ou x = 7.
+dev0219	equação	x² - 10x + 16 = 0	txt	x = 2 ou x = 8.
+dev0220	equação	resolve x ao quadrado menos 15x mais 54 igual a zero	txt	x = 6 ou x = 9.
+dev0221	equação	2x + y = 40 e x - y = 5	txt	x = 15 e y = 10.
+dev0222	equação	resolve o sistema 4x + y = 26, x + y = 11	txt	x = 5 e y = 6.
+dev0223	equação	4x + y = 45 e x - y = 0	txt	x = 9 e y = 9.
+dev0224	equação	resolve o sistema 4x + y = 24, x + y = 12	txt	x = 4 e y = 8.
+dev0225	equação	4x + y = 30 e x - y = -5	txt	x = 5 e y = 10.
+dev0226	equação	resolve o sistema 3x + y = 46, x + y = 20	txt	x = 13 e y = 7.
+dev0227	equação	5x + y = 45 e x - y = -9	txt	x = 6 e y = 15.
+dev0228	equação	resolve o sistema 4x + y = 60, x + y = 24	txt	x = 12 e y = 12.
+dev0229	equação	4x + y = 17 e x - y = -2	txt	x = 3 e y = 5.
+dev0230	equação	resolve o sistema 2x + y = 21, x + y = 18	txt	x = 3 e y = 15.
+dev0231	equação	2x + y = 28 e x - y = 2	txt	x = 10 e y = 8.
+dev0232	equação	resolve o sistema 2x + y = 27, x + y = 17	txt	x = 10 e y = 7.
+dev0233	equação	5x + y = 83 e x - y = 1	txt	x = 14 e y = 13.
+dev0234	equação	resolve o sistema 4x + y = 26, x + y = 14	txt	x = 4 e y = 10.
+dev0235	equação	5x + y = 18 e x - y = 0	txt	x = 3 e y = 3.
+dev0236	equação	resolve o sistema 3x + y = 50, x + y = 22	txt	x = 14 e y = 8.
+dev0237	equação	3x + y = 18 e x - y = -14	txt	x = 1 e y = 15.
+dev0238	equação	resolve o sistema 5x + y = 43, x + y = 11	txt	x = 8 e y = 3.
+dev0239	estatística	média de 4, 5, 27, 28, 10 e 32	num	17.6666666667
+dev0240	estatística	qual a mediana de 7, 6, 1, 22 e 20?	num	7
+dev0241	estatística	qual a moda de 10, 21, 14 e 10	txt	 é 10 (
+dev0242	estatística	desvio padrão de 39, 26, 25, 28 e 7	num	11.5108644332
+dev0243	estatística	variância de 14, 1, 4 e 22	num	92.25
+dev0244	estatística	soma de 31, 32, 25 e 13	num	101
+dev0245	estatística	média de 13, 11 e 14	num	12.6666666667
+dev0246	estatística	qual a mediana de 14, 28, 1, 27 e 36?	num	27
+dev0247	estatística	qual a moda de 20, 3, 12, 18 e 20	txt	 é 20 (
+dev0248	estatística	desvio padrão de 9, 38, 7, 20, 15 e 23	num	11.2901136693
+dev0249	estatística	variância de 31, 24, 34, 16, 39 e 33	num	67.5
+dev0250	estatística	soma de 36, 24 e 29	num	89
+dev0251	estatística	média de 37, 26, 8, 28, 36 e 31	num	27.6666666667
+dev0252	estatística	qual a mediana de 8, 26 e 38?	num	26
+dev0253	estatística	qual a moda de 2, 20, 20, 10, 8, 19 e 2	txt	 é 2 e 20 (
+dev0254	estatística	desvio padrão de 31, 13 e 4	num	13.7477270849
+dev0255	estatística	variância de 18, 2, 8 e 3	num	53.5833333333
+dev0256	estatística	soma de 32, 5, 33, 13 e 22	num	105
+dev0257	estatística	média de 28, 5, 40, 1 e 20	num	18.8
+dev0258	estatística	qual a mediana de 31, 16, 38, 11 e 4?	num	16
+dev0259	estatística	qual a moda de 14, 40, 34 e 14	txt	 é 14 (
+dev0260	estatística	desvio padrão de 4, 11, 26 e 30	num	12.2848144742
+dev0261	estatística	variância de 11, 29 e 18	num	82.3333333333
+dev0262	estatística	soma de 1, 36, 12 e 9	num	58
+dev0263	geometria	qual a área de um retângulo de 12 por 13?	num	156
+dev0264	geometria	área do triângulo de base 17 cm e altura 5 cm	num	42.5
+dev0265	geometria	perímetro de um quadrado de lado 3	num	12
+dev0266	geometria	área do círculo de raio 7	num	153.9380400259
+dev0267	geometria	comprimento da circunferência de raio 13	num	81.6814089933
+dev0268	geometria	hipotenusa de um triângulo com catetos 9 e 4	num	9.8488578018
+dev0269	geometria	volume de um cubo de aresta 2	num	8
+dev0270	geometria	volume de uma caixa de 14 por 17 por 15	num	3570
+dev0271	geometria	volume do cilindro de raio 7 e altura 7	num	1077.5662801813
+dev0272	geometria	volume da esfera de raio 20	num	33510.3216382911
+dev0273	geometria	área do trapézio de bases 14 e 16 e altura 17	num	255
+dev0274	geometria	perímetro de um retângulo de 15 por 6	num	42
+dev0275	geometria	qual a área de um retângulo de 13 por 11?	num	143
+dev0276	geometria	área do triângulo de base 13 cm e altura 14 cm	num	91
+dev0277	geometria	perímetro de um quadrado de lado 18	num	72
+dev0278	geometria	área do círculo de raio 2	num	12.5663706144
+dev0279	geometria	comprimento da circunferência de raio 4	num	25.1327412287
+dev0280	geometria	hipotenusa de um triângulo com catetos 10 e 6	num	11.6619037897
+dev0281	geometria	volume de um cubo de aresta 15	num	3375
+dev0282	geometria	volume de uma caixa de 10 por 18 por 8	num	1440
+dev0283	geometria	volume do cilindro de raio 14 e altura 4	num	2463.0086404144
+dev0284	geometria	volume da esfera de raio 19	num	28730.9120146299
+dev0285	geometria	área do trapézio de bases 19 e 16 e altura 12	num	210
+dev0286	geometria	perímetro de um retângulo de 13 por 14	num	54
+dev0287	geometria	qual a área de um retângulo de 15 por 12?	num	180
+dev0288	geometria	área do triângulo de base 6 cm e altura 16 cm	num	48
+dev0289	geometria	perímetro de um quadrado de lado 17	num	68
+dev0290	geometria	área do círculo de raio 5	num	78.5398163397
+dev0291	geometria	comprimento da circunferência de raio 9	num	56.5486677646
+dev0292	geometria	hipotenusa de um triângulo com catetos 13 e 6	num	14.3178210633
+dev0293	geometria	volume de uma caixa de 3 por 20 por 15	num	900
+dev0294	geometria	volume do cilindro de raio 2 e altura 5	num	62.8318530718
+dev0295	geometria	volume da esfera de raio 11	num	5575.2797625707
+dev0296	geometria	área do trapézio de bases 5 e 15 e altura 10	num	100
+dev0297	geometria	perímetro de um retângulo de 13 por 9	num	44
+dev0298	juros	juros simples de 10000 reais a 3% ao mês por 22 meses	num	16600
+dev0299	juros	juros compostos de mil e quinhentos reais a 2 por cento ao mês por 8 meses	num	1757.49
+dev0300	juros	parcela de um financiamento de 1500 reais a 2% ao mês em 19 vezes	num	95.67
+dev0301	juros	juros simples de 1000 reais a 2% ao mês por 8 meses	num	1160
+dev0302	juros	juros compostos de mil reais a 1,5 por cento ao mês por 12 meses	num	1195.62
+dev0303	juros	parcela de um financiamento de 800 reais a 0,8% ao mês em 19 vezes	num	45.55
+dev0304	juros	juros simples de 500 reais a 2% ao mês por 23 meses	num	730
+dev0305	juros	juros compostos de mil reais a 2 por cento ao mês por 11 meses	num	1243.37
+dev0306	juros	parcela de um financiamento de 1500 reais a 1% ao mês em 16 vezes	num	101.92
+dev0307	juros	juros simples de 10000 reais a 1% ao mês por 15 meses	num	11500
+dev0308	juros	juros compostos de oitocentos reais a 2 por cento ao mês por 8 meses	num	937.33
+dev0309	juros	parcela de um financiamento de 12000 reais a 2% ao mês em 24 vezes	num	634.45
+dev0310	juros	juros simples de 10000 reais a 1% ao mês por 18 meses	num	11800
+dev0311	juros	juros compostos de doze mil reais a 2 por cento ao mês por 2 meses	num	12484.8
+dev0312	juros	parcela de um financiamento de 10000 reais a 1% ao mês em 7 vezes	num	1486.28
+dev0313	juros	juros simples de 10000 reais a 0,8% ao mês por 19 meses	num	11520
+dev0314	juros	juros compostos de dois mil reais a 0,8 por cento ao mês por 22 meses	num	2383.21
+dev0315	juros	parcela de um financiamento de 12000 reais a 1% ao mês em 15 vezes	num	865.49
+dev0316	juros	juros simples de 10000 reais a 2,5% ao mês por 21 meses	num	15250
+dev0317	juros	juros compostos de cinco mil reais a 2,5 por cento ao mês por 9 meses	num	6244.31
+dev0318	juros	parcela de um financiamento de 2000 reais a 2,5% ao mês em 20 vezes	num	128.29
+dev0319	juros	juros simples de 5000 reais a 3% ao mês por 8 meses	num	6200
+dev0320	juros	juros compostos de dez mil reais a 2 por cento ao mês por 10 meses	num	12189.94
+dev0321	juros	parcela de um financiamento de 1500 reais a 1% ao mês em 6 vezes	num	258.82
+dev0322	regra de três	se 6 camisetas custam 18 reais, quanto custam 19 camisetas?	num	57
+dev0323	regra de três	se 7 parafusos custam 112 reais, quanto custam 23 parafusos?	num	368
+dev0324	regra de três	se 3 parafusos custam 81 reais, quanto custam 11 parafusos?	num	297
+dev0325	regra de três	se 4 pedreiros fazem um muro em 3 dias, 16 pedreiros fazem em quantos dias?	num	0.75
+dev0326	regra de três	se 9 canetas custam 18 reais, quanto custam 11 canetas?	num	22
+dev0327	regra de três	se 4 laranjas custam 8 reais, quanto custam 25 laranjas?	num	50
+dev0328	regra de três	se 2 parafusos custam 30 reais, quanto custam 40 parafusos?	num	600
+dev0329	regra de três	se 2 pedreiros fazem um muro em 5 dias, 4 pedreiros fazem em quantos dias?	num	2.5
+dev0330	regra de três	se 4 canetas custam 16 reais, quanto custam 26 canetas?	num	104
+dev0331	regra de três	se 9 cadernos custam 234 reais, quanto custam 33 cadernos?	num	858
+dev0332	regra de três	se 6 cadernos custam 30 reais, quanto custam 10 cadernos?	num	50
+dev0333	regra de três	se 3 pedreiros fazem um muro em 12 dias, 9 pedreiros fazem em quantos dias?	num	4
+dev0334	regra de três	se 7 cadernos custam 14 reais, quanto custam 8 cadernos?	num	16
+dev0335	regra de três	se 6 canetas custam 168 reais, quanto custam 40 canetas?	num	1120
+dev0336	regra de três	se 9 camisetas custam 81 reais, quanto custam 32 camisetas?	num	288
+dev0337	regra de três	se 3 pedreiros fazem um muro em 10 dias, 9 pedreiros fazem em quantos dias?	num	3.3333333333
+dev0338	regra de três	se 5 parafusos custam 50 reais, quanto custam 7 parafusos?	num	70
+dev0339	regra de três	se 2 parafusos custam 4 reais, quanto custam 7 parafusos?	num	14
+dev0340	regra de três	se 3 camisetas custam 12 reais, quanto custam 11 camisetas?	num	44
+dev0341	regra de três	se 8 pedreiros fazem um muro em 3 dias, 24 pedreiros fazem em quantos dias?	num	1
+dev0342	regra de três	se 7 parafusos custam 21 reais, quanto custam 5 parafusos?	num	15
+dev0343	regra de três	se 3 canetas custam 57 reais, quanto custam 25 canetas?	num	475
+dev0344	mmc e mdc	mmc de 36 e 12	num	36
+dev0345	mmc e mdc	mdc entre 30 e 8	num	2
+dev0346	mmc e mdc	mínimo múltiplo comum de 36 e 20	num	180
+dev0347	mmc e mdc	qual o maior divisor comum de 12 e 60?	num	12
+dev0348	mmc e mdc	mmc de oitenta e quatro e sessenta	num	420
+dev0349	mmc e mdc	mdc entre setenta e oito e trinta e seis	num	6
+dev0350	mmc e mdc	mínimo múltiplo comum de cinquenta e quatro e vinte	num	540
+dev0351	mmc e mdc	qual o maior divisor comum de quarenta e oito e vinte e oito?	num	4
+dev0352	mmc e mdc	mmc de 66 e 20	num	660
+dev0353	mmc e mdc	mdc entre 66 e 28	num	2
+dev0354	mmc e mdc	mínimo múltiplo comum de 30 e 40	num	120
+dev0355	mmc e mdc	qual o maior divisor comum de 60 e 56?	num	4
+dev0356	mmc e mdc	mmc de setenta e oito e quarenta	num	1560
+dev0357	mmc e mdc	mdc entre sessenta e seis e trinta e dois	num	2
+dev0358	mmc e mdc	mínimo múltiplo comum de setenta e oito e quarenta e oito	num	624
+dev0359	mmc e mdc	qual o maior divisor comum de oitenta e quatro e quarenta?	num	4
+dev0360	mmc e mdc	mmc de 54 e 60	num	540
+dev0361	mmc e mdc	mdc entre 84 e 32	num	4
+dev0362	mmc e mdc	mínimo múltiplo comum de 72 e 48	num	144
+dev0363	mmc e mdc	qual o maior divisor comum de 54 e 8?	num	2
+dev0364	contas	quanto é 10 mais 43?	num	53
+dev0365	contas	sessenta e nove vezes 7	num	483
+dev0366	contas	quanto é 3 - 11 * 8?	num	-85
+dev0367	contas	6 elevado a 4	num	1296
+dev0368	contas	raiz quadrada de 2401	num	49
+dev0369	contas	quanto é seis dividido por 5?	num	1.2
+dev0370	contas	quanto é 3 mais 22?	num	25
+dev0371	contas	oitenta e um vezes 7	num	567
+dev0372	contas	quanto é 73 - 55 * 8?	num	-367
+dev0373	contas	11 elevado a 4	num	14641
+dev0374	contas	raiz quadrada de 625	num	25
+dev0375	contas	quanto é vinte e um dividido por 8?	num	2.625
+dev0376	contas	quanto é 70 mais 17?	num	87
+dev0377	contas	oitenta e quatro vezes 6	num	504
+dev0378	contas	quanto é 83 - 6 * 4?	num	59
+dev0379	contas	3 elevado a 4	num	81
+dev0380	contas	raiz quadrada de 361	num	19
+dev0381	contas	quanto é sessenta e sete dividido por 4?	num	16.75
+dev0382	contas	quanto é 8 mais 71?	num	79
+dev0383	contas	quarenta e nove vezes 8	num	392
+dev0384	contas	quanto é 34 - 74 * 5?	num	-336
+dev0385	contas	8 elevado a 4	num	4096
+dev0386	contas	raiz quadrada de 6561	num	81
+dev0387	contas	quanto é cinquenta e seis dividido por 6?	num	9.3333333333
+dev0388	contas	quanto é 55 mais 94?	num	149
+dev0389	contas	noventa e seis vezes 8	num	768
+dev0390	contas	quanto é 62 - 29 * 2?	num	4
+dev0391	contas	raiz quadrada de 484	num	22
+dev0392	contas	quanto é setenta e três dividido por 2?	num	36.5
+dev0393	datas	quantos dias tem entre 3 de outubro de 2023 e 28 de junho de 2025?	num	634
+dev0394	datas	quantos dias tem entre 02/04/2022 e 18/03/2023?	num	350
+dev0395	datas	quantos dias tem entre 26 de fevereiro de 2022 e 3 de maio de 2022?	num	66
+dev0396	datas	quantos dias tem entre 07/11/2020 e 08/03/2023?	num	851
+dev0397	datas	quantos dias tem entre 17 de setembro de 2026 e 18 de fevereiro de 2029?	num	885
+dev0398	datas	quantos dias tem entre 26/10/2021 e 08/05/2023?	num	559
+dev0399	datas	quantos dias tem entre 12 de maio de 2026 e 13 de agosto de 2026?	num	93
+dev0400	datas	quantos dias tem entre 14/05/2020 e 09/03/2021?	num	299
+dev0401	datas	quantos dias tem entre 10 de outubro de 2028 e 28 de setembro de 2029?	num	353
+dev0402	datas	quantos dias tem entre 03/07/2026 e 04/08/2027?	num	397
+dev0403	datas	quantos dias tem entre 18 de setembro de 2020 e 7 de outubro de 2021?	num	384
+dev0404	datas	quantos dias tem entre 31/03/2027 e 28/01/2029?	num	669
+dev0405	datas	quantos dias tem entre 25 de março de 2027 e 10 de maio de 2028?	num	412
+dev0406	datas	quantos dias tem entre 20/08/2020 e 01/04/2022?	num	589
+dev0407	datas	quantos dias tem entre 4 de agosto de 2020 e 11 de agosto de 2021?	num	372
+dev0408	datas	quantos dias tem entre 25/03/2028 e 27/12/2029?	num	642
+dev0409	datas	quantos dias tem entre 18 de abril de 2021 e 28 de dezembro de 2022?	num	619
+dev0410	datas	quantos dias tem entre 22/05/2024 e 10/07/2026?	num	779
+dev0411	datas	quantos dias tem entre 3 de janeiro de 2021 e 2 de agosto de 2021?	num	211
+dev0412	datas	quantos dias tem entre 25/02/2021 e 09/03/2023?	num	742
+dev0413	datas	quantos dias tem entre 24 de janeiro de 2029 e 29 de abril de 2029?	num	95
+dev0414	datas	quantos dias tem entre 02/05/2029 e 11/07/2029?	num	70
+dev0415	datas	quantos dias tem entre 15 de julho de 2024 e 28 de março de 2025?	num	256
+dev0416	datas	quantos dias tem entre 13/10/2021 e 30/01/2022?	num	109
+dev0417	datas	quantos anos tem quem nasceu em 6 de fevereiro de 1963?	num	63
+dev0418	datas	quantos anos tem quem nasceu em 17/10/1942?	num	84
+dev0419	datas	quantos anos tem quem nasceu em 19 de setembro de 1950?	num	76
+dev0420	datas	quantos anos tem quem nasceu em 17/03/1992?	num	34
+dev0421	datas	quantos anos tem quem nasceu em 17 de novembro de 1957?	num	69
+dev0422	datas	quantos anos tem quem nasceu em 04/11/1994?	num	32
+dev0423	datas	quantos anos tem quem nasceu em 6 de junho de 1974?	num	52
+dev0424	datas	quantos anos tem quem nasceu em 20/02/2014?	num	12
+dev0425	datas	quantos anos tem quem nasceu em 12 de setembro de 1956?	num	70
+dev0426	datas	quantos anos tem quem nasceu em 29/12/1986?	num	39
+dev0427	datas	quantos anos tem quem nasceu em 3 de março de 1957?	num	69
+dev0428	datas	quantos anos tem quem nasceu em 20/09/1976?	num	50
+dev0429	datas	quantos anos tem quem nasceu em 1 de novembro de 1971?	num	55
+dev0430	datas	quantos anos tem quem nasceu em 17/06/1979?	num	47
+dev0431	datas	quantos anos tem quem nasceu em 22 de novembro de 1983?	num	43
+dev0432	datas	quantos anos tem quem nasceu em 27/05/1958?	num	68
+dev0433	datas	quantos anos tem quem nasceu em 27 de novembro de 1980?	num	46
+dev0434	datas	quantos anos tem quem nasceu em 23/02/2013?	num	13
+dev0435	datas	quantos anos tem quem nasceu em 23 de março de 1966?	num	60
+dev0436	datas	quantos anos tem quem nasceu em 13/01/1940?	num	86
+dev0437	datas	que dia da semana foi 18 de outubro de 1833?	txt	sexta-feira, 
+dev0438	datas	que dia da semana foi 14/05/1885?	txt	quinta-feira, 
+dev0439	datas	que dia da semana vai ser 12 de dezembro de 2043?	txt	sábado, 
+dev0440	datas	que dia da semana foi 12/11/1905?	txt	domingo, 
+dev0441	datas	que dia da semana foi 13 de abril de 1890?	txt	domingo, 
+dev0442	datas	que dia da semana foi 12/01/1838?	txt	sexta-feira, 
+dev0443	datas	que dia da semana foi 6 de agosto de 1916?	txt	domingo, 
+dev0444	datas	que dia da semana foi 07/07/1893?	txt	sexta-feira, 
+dev0445	datas	que dia da semana foi 3 de agosto de 1901?	txt	sábado, 
+dev0446	datas	que dia da semana foi 19/10/1829?	txt	segunda-feira, 
+dev0447	datas	que dia da semana foi 30 de setembro de 1931?	txt	quarta-feira, 
+dev0448	datas	que dia da semana vai ser 05/07/2033?	txt	terça-feira, 
+dev0449	datas	que dia da semana foi 1 de agosto de 1875?	txt	domingo, 
+dev0450	datas	que dia da semana foi 31/10/1817?	txt	sexta-feira, 
+dev0451	datas	que dia da semana foi 13 de maio de 1985?	txt	segunda-feira, 
+dev0452	datas	que dia da semana foi 11/09/1948?	txt	sábado, 
+dev0453	datas	que dia da semana foi 24 de março de 1859?	txt	quinta-feira, 
+dev0454	datas	que dia da semana foi 25/12/1976?	txt	sábado, 
+dev0455	datas	que dia da semana foi 16 de março de 1812?	txt	segunda-feira, 
+dev0456	datas	que dia da semana foi 19/01/1818?	txt	segunda-feira, 
+dev0457	datas	que dia da semana foi 15 de abril de 1995?	txt	sábado, 
+dev0458	datas	que dia da semana foi 14/08/2018?	txt	terça-feira, 
+dev0459	datas	que dia da semana foi 12 de julho de 2025?	txt	sábado, 
+dev0460	datas	que dia da semana foi 05/05/1913?	txt	segunda-feira, 
+dev0461	datas	que dia vai ser daqui a 2 dias?	txt	24 de dezembro de 2026
+dev0462	datas	que dia da semana será daqui a 270 dias?	txt	18 de setembro de 2027
+dev0463	datas	que dia é daqui a 7 semanas?	txt	9 de fevereiro de 2027
+dev0464	datas	que dia vai ser daqui a 3 meses?	txt	22 de março de 2027
+dev0465	datas	que dia vai ser daqui a 55 dias?	txt	15 de fevereiro de 2027
+dev0466	datas	que dia da semana será daqui a 368 dias?	txt	25 de dezembro de 2027
+dev0467	datas	que dia é daqui a 28 semanas?	txt	6 de julho de 2027
+dev0468	datas	que dia vai ser daqui a 12 meses?	txt	22 de dezembro de 2027
+dev0469	datas	que dia vai ser daqui a 71 dias?	txt	3 de março de 2027
+dev0470	datas	que dia da semana será daqui a 331 dias?	txt	18 de novembro de 2027
+dev0471	datas	que dia é daqui a 21 semanas?	txt	18 de maio de 2027
+dev0472	datas	que dia vai ser daqui a 4 meses?	txt	22 de abril de 2027
+dev0473	datas	que dia vai ser daqui a 192 dias?	txt	2 de julho de 2027
+dev0474	datas	que dia da semana será daqui a 248 dias?	txt	27 de agosto de 2027
+dev0475	datas	que dia é daqui a 2 semanas?	txt	5 de janeiro de 2027
+dev0476	datas	que dia vai ser daqui a 2 meses?	txt	22 de fevereiro de 2027
+dev0477	datas	que dia vai ser daqui a 308 dias?	txt	26 de outubro de 2027
+dev0478	datas	que dia da semana será daqui a 64 dias?	txt	24 de fevereiro de 2027
+dev0479	datas	que dia é daqui a 25 semanas?	txt	15 de junho de 2027
+dev0480	datas	que dia vai ser daqui a 5 meses?	txt	22 de maio de 2027
+dev0481	datas	que dia é 25 dias depois de 19 de novembro de 2020?	txt	14 de dezembro de 2020
+dev0482	datas	que dia é 25 dias depois de 16 de março de 2020?	txt	10 de abril de 2020
+dev0483	datas	que dia é 107 dias depois de 12 de fevereiro de 2027?	txt	30 de maio de 2027
+dev0484	datas	que dia é 119 dias depois de 3 de abril de 2025?	txt	31 de julho de 2025
+dev0485	datas	que dia é 35 dias depois de 31 de dezembro de 2026?	txt	4 de fevereiro de 2027
+dev0486	datas	que dia é 27 dias depois de 10 de julho de 2028?	txt	6 de agosto de 2028
+dev0487	datas	que dia é 83 dias depois de 5 de julho de 2027?	txt	26 de setembro de 2027
+dev0488	datas	que dia é 188 dias depois de 15 de julho de 2028?	txt	19 de janeiro de 2029
+dev0489	datas	que dia é 50 dias depois de 9 de junho de 2022?	txt	29 de julho de 2022
+dev0490	datas	que dia é 70 dias depois de 4 de janeiro de 2020?	txt	14 de março de 2020
+dev0491	datas	que dia é 93 dias depois de 30 de setembro de 2025?	txt	1 de janeiro de 2026
+dev0492	datas	que dia é 139 dias depois de 28 de agosto de 2028?	txt	14 de janeiro de 2029
+dev0493	datas	2066 é bissexto?	txt	Não, 
+dev0494	datas	1929 é bissexto?	txt	Não, 
+dev0495	datas	2037 é bissexto?	txt	Não, 
+dev0496	datas	1919 é bissexto?	txt	Não, 
+dev0497	datas	1977 é bissexto?	txt	Não, 
+dev0498	datas	2001 é bissexto?	txt	Não, 
+dev0499	datas	2075 é bissexto?	txt	Não, 
+dev0500	datas	2047 é bissexto?	txt	Não, 
+dev0501	datas	1918 é bissexto?	txt	Não, 
+dev0502	datas	2083 é bissexto?	txt	Não, 
+dev0503	datas	quantos dias tem julho de 2034?	num	31
+dev0504	datas	quantos dias tem julho de 2035?	num	31
+dev0505	datas	quantos dias tem outubro de 2036?	num	31
+dev0506	datas	quantos dias tem agosto de 2026?	num	31
+dev0507	datas	quantos dias tem maio de 2039?	num	31
+dev0508	datas	quantos dias tem julho de 2020?	num	31
+dev0509	datas	quantos dias tem setembro de 2033?	num	30
+dev0510	datas	quantos dias tem novembro de 2015?	num	30
+dev0511	datas	quantos dias tem abril de 2026?	num	30
+dev0512	datas	quantos dias tem agosto de 2034?	num	31
+dev0513	conversões	converte 63 km em metros	num	63000
+dev0514	conversões	quantos cm tem 160 metros?	num	16000
+dev0515	conversões	cento e setenta e sete kg em gramas	num	177000
+dev0516	conversões	converte 177 litros em ml	num	177000
+dev0517	conversões	quantos minutos tem 96 horas?	num	5760
+dev0518	conversões	setenta e três dias em horas	num	1752
+dev0519	conversões	converte 15 milhas em km	num	24.14016
+dev0520	conversões	quantos cm tem 145 polegadas?	num	368.3
+dev0521	conversões	quarenta e seis toneladas em kg	num	46000
+dev0522	conversões	converte 65 hectares em metros quadrados	num	650000
+dev0523	conversões	quantos dias tem 102 semanas?	num	714
+dev0524	conversões	setenta e três libras em kg	num	33.11224301
+dev0525	conversões	converte 12 gramas em kg	num	0.012
+dev0526	conversões	quantos metros tem 141 cm?	num	1.41
+dev0527	conversões	vinte e oito minutos em horas	num	0.4666666667
+dev0528	conversões	converte 165 km/h em m/s	num	45.8333333333
+dev0529	conversões	quantos metros tem 3 km?	num	3000
+dev0530	conversões	cento e cinquenta e um metros em cm	num	15100
+dev0531	conversões	converte 56 kg em gramas	num	56000
+dev0532	conversões	quantos ml tem 30 litros?	num	30000
+dev0533	conversões	cento e dez horas em minutos	num	6600
+dev0534	conversões	converte 38 dias em horas	num	912
+dev0535	conversões	quantos km tem 107 milhas?	num	172.199808
+dev0536	conversões	cento e noventa e oito polegadas em cm	num	502.92
+dev0537	conversões	converte 106 toneladas em kg	num	106000
+dev0538	conversões	quantos metros quadrados tem 195 hectares?	num	1950000
+dev0539	conversões	vinte e dois semanas em dias	num	154
+dev0540	conversões	converte 72 libras em kg	num	32.65865064
+dev0541	conversões	quantos kg tem 138 gramas?	num	0.138
+dev0542	conversões	cento e quarenta e seis cm em metros	num	1.46
+dev0543	conversões	converte 177 minutos em horas	num	2.95
+dev0544	conversões	converte 123 km/h em m/s	num	34.1666666667
+dev0545	conversões	cento e vinte e oito km em metros	num	128000
+dev0546	conversões	converte 79 metros em cm	num	7900
+dev0547	conversões	quantas gramas tem 132 kg?	num	132000
+dev0548	conversões	vinte litros em ml	num	20000
+dev0549	conversões	converte 40 horas em minutos	num	2400
+dev0550	conversões	quantas horas tem 111 dias?	num	2664
+dev0551	conversões	cento e sessenta e três milhas em km	num	262.323072
+dev0552	conversões	converte 73 polegadas em cm	num	185.42
+dev0553	conversões	quantos kg tem 83 toneladas?	num	83000
+dev0554	conversões	cento e quinze hectares em metros quadrados	num	1150000
+dev0555	conversões	converte 85 semanas em dias	num	595
+dev0556	conversões	quantos kg tem 179 libras?	num	81.19303423
+dev0557	conversões	cento e sessenta e sete gramas em kg	num	0.167
+dev0558	conversões	converte 75 cm em metros	num	0.75
+dev0559	conversões	converte 115 minutos em horas	num	1.9166666667
+dev0560	conversões	75 km/h em m/s	num	20.8333333333
+dev0561	conversões	104 graus celsius em fahrenheit	num	219.2
+dev0562	conversões	37 fahrenheit para celsius	num	2.7777777778
+dev0563	conversões	42 graus celsius em fahrenheit	num	107.6
+dev0564	conversões	41 fahrenheit para celsius	num	5
+dev0565	conversões	8 graus celsius em fahrenheit	num	46.4
+dev0566	conversões	2 fahrenheit para celsius	num	-16.6666666667
+dev0567	conversões	100 graus celsius em fahrenheit	num	212
+dev0568	conversões	54 fahrenheit para celsius	num	12.2222222222
+dev0569	conversões	91 graus celsius em fahrenheit	num	195.8
+dev0570	conversões	57 fahrenheit para celsius	num	13.8888888889
+dev0571	conversões	6 graus celsius em fahrenheit	num	42.8
+dev0572	conversões	67 fahrenheit para celsius	num	19.4444444444
+dev0573	conhecimento	em que ano o Brasil ficou independente de Portugal?	txt	1822
+dev0574	conhecimento	quem escreveu Dom Casmurro?	txt	Machado de Assis
+dev0575	conhecimento	qual a capital do Brasil?	txt	Brasília
+dev0576	conhecimento	quantos estados o Brasil tem?	txt	26
+dev0577	conhecimento	quantos ossos tem um adulto?	txt	206
+dev0578	conhecimento	qual a velocidade da luz?	txt	300 mil|299
+dev0579	conhecimento	quem pintou a Mona Lisa?	txt	Leonardo
+dev0580	conhecimento	qual o número do SAMU?	txt	192
+dev0581	conhecimento	quando acabou a escravidão no Brasil?	txt	1888
+dev0582	conhecimento	quem descobriu o Brasil?	txt	Cabral
+dev0583	conhecimento	qual o maior país do mundo?	txt	Rússia
+dev0584	conhecimento	qual a montanha mais alta do mundo?	txt	Everest
+dev0585	conhecimento	o que faz um disjuntor cair toda hora?	txt	disjuntor
+dev0586	conhecimento	pra que serve o pH?	txt	ácid
+dev0587	conhecimento	quais são os três poderes?	txt	Legislativo
+dev0588	conhecimento	quando começou a primeira guerra mundial?	txt	1914
+dev0589	conhecimento	quando terminou a segunda guerra?	txt	1945
+dev0590	conhecimento	quem foi o primeiro homem a pisar na lua?	txt	Armstrong
+dev0591	conhecimento	em que ano o homem foi à lua?	txt	1969
+dev0592	conhecimento	o que é inflação?	txt	preços
+dev0593	conhecimento	o que significa PIB?	txt	Produto Interno Bruto|produzid
+dev0594	conhecimento	o que é a Selic?	txt	juros
+dev0595	conhecimento	qual o maior órgão do corpo humano?	txt	pele
+dev0596	conhecimento	quantas horas um adulto deve dormir?	txt	7
+dev0597	conhecimento	por que o gelo boia na água?	txt	denso|densidade
+dev0598	conhecimento	como o avião consegue voar?	txt	asa|sustentação
+dev0599	conhecimento	por que o ferro enferruja?	txt	oxig
+dev0600	conhecimento	posso misturar água sanitária com vinagre?	txt	gás|tóxic
+dev0601	conhecimento	o que é um buraco negro?	txt	gravidade
+dev0602	conhecimento	quantas vezes o Brasil ganhou a copa?	txt	cinco|5
+dev0603	conhecimento	o que é impedimento no futebol?	txt	impedimento|penúltimo
+dev0604	conhecimento	o que é fotossíntese?	txt	luz
+dev0605	conhecimento	para que serve o DNA?	txt	genétic|instruções
+dev0606	conhecimento	antibiótico mata vírus?	txt	não|bactéria
+dev0607	conhecimento	o que são os sinais de um AVC?	txt	boca|rosto|braço
+dev0608	conhecimento	o que fazer quando alguém engasga?	txt	Heimlich|abdom|costas
+dev0609	conhecimento	como cuidar de uma queimadura?	txt	água
+dev0610	conhecimento	como saber se é dengue?	txt	febre
+dev0611	conhecimento	o que é diabetes?	txt	glicose|açúcar
+dev0612	conhecimento	o que é phishing?	txt	golpe|falsa|falso|roubar
+dev0613	conhecimento	como criar uma senha segura?	txt	senha
+dev0614	conhecimento	o que é um algoritmo?	txt	passos|instruções
+dev0615	conhecimento	o que é python?	txt	linguagem
+dev0616	conhecimento	para que serve o git?	txt	versõ|histórico|mudanças
+dev0617	conhecimento	o que é uma API?	txt	programa|sistema|aplicativo
+dev0618	conhecimento	como tirar o passaporte?	txt	Polícia Federal
+dev0619	conhecimento	o que é MEI?	txt	Microempreendedor
+dev0620	conhecimento	qual a diferença entre lucro e faturamento?	txt	lucro
+dev0621	conhecimento	como fazer um arroz soltinho?	txt	água
+dev0622	conhecimento	como cozinhar um ovo?	txt	minutos
+dev0623	conhecimento	como desentupir a pia?	txt	água|ventosa|desentup
+dev0624	conhecimento	o que fazer se sentir cheiro de gás?	txt	janela|registro|ventil
+dev0625	conhecimento	como troca o pneu do carro?	txt	macaco|estepe
+dev0626	conhecimento	quando se usa crase?	txt	crase
+dev0627	conhecimento	quando usar mas e mais?	txt	mas
+dev0628	conhecimento	o que é o efeito estufa?	txt	calor
+dev0629	conhecimento	para que serve a camada de ozônio?	txt	ultravioleta
+dev0630	conhecimento	por que as abelhas são importantes?	txt	poliniz
+dev0631	conhecimento	quais as leis de Newton?	txt	força
+dev0632	conhecimento	o que é a teoria da relatividade?	txt	Einstein
+dev0633	coloquial	tá aí?	txt	Estou aqui
+dev0634	coloquial	vc ta ai	txt	Estou aqui
+dev0635	coloquial	tá me ouvindo?	txt	Estou aqui
+dev0636	coloquial	que horas são?	txt	10:00
+dev0637	coloquial	q horas sao	txt	10:00
+dev0638	coloquial	que dia é hoje	txt	22 de dezembro de 2026
+dev0639	coloquial	abre o zap	cmd	whatsapp
+dev0640	coloquial	abre o ff	cmd	freefire
+dev0641	coloquial	abre o free fire	cmd	freefire
+dev0642	coloquial	abre o insta	cmd	instagram
+dev0643	coloquial	abre o yt	cmd	youtube
+dev0644	coloquial	abre o efe efe	cmd	freefire
+dev0645	coloquial	aumenta o volume	cmd	aumentar o volume
+dev0646	coloquial	fala mais alto	cmd	aumentar o volume
+dev0647	coloquial	mais devagar	txt	devagar|velocidade
+dev0648	coloquial	liga pra ele	txt	Para quem
+dev0649	coloquial	liga pra ela || a Ana	txt	ana|Ana
+dev0650	coloquial	lembre que a Bia é minha prima || liga pra ela	txt	bia|Bia
+dev0651	coloquial	continua o que tava fazendo	txt	pela metade
+dev0652	coloquial	me explica melhor	txt	Sobre o que
+dev0653	coloquial	por que o céu é azul? || resume	txt	luz|azul|Sol
+dev0654	coloquial	por que o céu é azul? || me explica melhor	txt	sobre isso|Rayleigh|cor|luz
+dev0655	coloquial	por que o céu é azul? || explica como se eu tivesse 10 anos	txt	inteligência de conversa|luz
+dev0656	coloquial	por que o céu é azul? || repete o que você disse	txt	Rayleigh
+dev0657	coloquial	não, eu quis dizer outra coisa	txt	Entendi errado
+dev0658	coloquial	deixa pra lá	txt	deixei
+dev0659	coloquial	obrigado	txt	Por nada
+dev0660	coloquial	vlw mano	txt	nada|dispor|Certo|aqui
+dev0661	coloquial	quanto é 10 mais 5 || de novo	num	15
+dev0662	coloquial	quanto é 10 mais 5 || e vezes 2?	num	30
+dev0663	coloquial	quanto é 20% de 300 || e de 500?	num	100
+dev0664	coloquial	que dia é hoje? || e amanhã?	txt	23 de dezembro
+dev0665	coloquial	lembre que minha cor favorita é verde || qual é minha cor favorita?	txt	verde
+dev0666	coloquial	me lembra de pagar a luz amanhã às 9	txt	pagar a luz
+dev0667	coloquial	me lembre de comprar pão às 18h || cancela isso	txt	ancel
+dev0668	coloquial	beleza	txt	Certo
+dev0669	coloquial	tchau	txt	Até
+dev0670	coloquial	quem é você?	txt	ELONEXT
+dev0671	coloquial	o que vc sabe fazer?	txt	ELONEXT|cálculos|Posso
+dev0672	coloquial	bom dia	txt	Bom dia
+dev0673	coloquial	responde em inglês	txt	inglês
+dev0674	coloquial	que horas são e que dia é hoje?	txt	Hoje é
+dev0675	fora de escopo	quem ganhou o jogo de ontem?	fora	-
+dev0676	fora de escopo	qual a previsão do tempo para amanhã em Recife?	fora	-
+dev0677	fora de escopo	quanto está o dólar agora?	fora	-
+dev0678	fora de escopo	qual o nome do meu cachorro?	fora	-
+dev0679	fora de escopo	qual o telefone da padaria da esquina?	fora	-
+dev0680	fora de escopo	quem é o prefeito de Xique-Xique?	fora	-
+dev0681	fora de escopo	qual foi a nota do João na prova?	fora	-
+dev0682	fora de escopo	quantos seguidores o Neymar tem hoje?	fora	-
+dev0683	fora de escopo	qual o preço da gasolina hoje?	fora	-
+dev0684	fora de escopo	o que o vizinho falou de mim?	fora	-
+dev0685	fora de escopo	qual a senha do wifi do café?	fora	-
+dev0686	fora de escopo	quando o meu pai chega de viagem?	fora	-
+dev0687	fora de escopo	qual o número sorteado na mega sena?	fora	-
+dev0688	fora de escopo	quem inventou o clipe de papel?	fora	-
+dev0689	fora de escopo	qual a população de Quixeramobim?	fora	-
+dev0690	fora de escopo	o que é um quasar binário?	fora	-
+dev0691	fora de escopo	quando nasceu Santos Dumont?	fora	-
+dev0692	fora de escopo	qual a letra dessa música?	fora	-
+dev0693	fora de escopo	quem matou Odete Roitman?	fora	-
+dev0694	fora de escopo	qual a distância entre Recife e Natal?	fora	-
+dev0695	fora de escopo	quem é o técnico do Flamengo hoje?	fora	-
+dev0696	fora de escopo	qual o melhor restaurante de Maceió?	fora	-
+dev0697	fora de escopo	o que é o teorema de Noether?	fora	-
+dev0698	fora de escopo	quem venceu o Oscar deste ano?	fora	-
+dev0699	fora de escopo	que horas fecha o mercado perto de casa?	fora	-

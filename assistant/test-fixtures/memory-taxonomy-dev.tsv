@@ -1,0 +1,61 @@
+# Conjunto de desenvolvimento da taxonomia de memórias (regras ajustadas aqui). categoria<TAB>o que o dono disse depois de "lembre que"
+IDENTITY	meu nome é Jinho Dorval
+IDENTITY	me chamo Ana Paula
+IDENTITY	pode me chamar de Juni
+IDENTITY	meu apelido é Junho
+IDENTITY	eu tenho 34 anos
+IDENTITY	nasci em Porto Príncipe
+IDENTITY	meu aniversário é 12 de agosto
+IDENTITY	minha data de nascimento é 12/08/1991
+IDENTITY	meu nome completo é Jinho Dorval Silva
+IDENTITY	sou haitiano
+IDENTITY	minha nacionalidade é brasileira
+IDENTITY	meu sobrenome é Dorval
+PREFERENCE	minha cor favorita é azul
+PREFERENCE	eu gosto de café sem açúcar
+PREFERENCE	gosto de pizza de calabresa
+PREFERENCE	adoro música gospel
+PREFERENCE	não gosto de jiló
+PREFERENCE	eu prefiro chá a café
+PREFERENCE	detesto barulho de manhã
+PREFERENCE	meu time é o Bahia
+PREFERENCE	minha comida preferida é feijoada
+PREFERENCE	meu filme favorito é Interestelar
+PREFERENCE	amo jogar Free Fire
+PREFERENCE	curto séries de ficção científica
+PREFERENCE	odeio acordar cedo
+PREFERENCE	minha bebida preferida é suco de maracujá
+FACT	eu moro em Salvador
+FACT	eu trabalho na EloNext
+FACT	minha mãe se chama Marie
+FACT	Ana é minha irmã
+FACT	meu endereço é Rua A, 10
+FACT	o aniversário da Ana é 3 de maio
+FACT	meu carro é um Onix prata
+FACT	meu tipo sanguíneo é O positivo
+FACT	eu sou engenheiro
+FACT	meu dentista é o doutor Paulo
+FACT	minha avó mora em Feira de Santana
+FACT	o telefone da oficina é 71 3333 4444
+EPISODE	ontem fui ao médico
+EPISODE	hoje comprei um celular novo
+EPISODE	semana passada viajei para Recife
+EPISODE	conheci a Carla no sábado
+EPISODE	paguei a conta de luz hoje cedo
+EPISODE	em 2024 mudei de emprego
+EPISODE	perdi minha carteira no ônibus ontem
+EPISODE	no domingo almocei com a família
+EPISODE	recebi o salário mais cedo
+PROCEDURE	para ligar o ar condicionado, primeiro aperte o botão verde
+PROCEDURE	sempre que chover, feche a janela do quarto
+PROCEDURE	quando eu chegar tarde, desligue o alarme da garagem
+PROCEDURE	para fazer o café, use duas colheres por xícara
+PROCEDURE	primeiro lave o arroz e depois refogue
+PROCEDURE	toda vez que eu sair, confira o gás
+PROCEDURE	o jeito de resetar o roteador é segurar o botão por dez segundos
+KNOWLEDGE	a capital da Bahia é Salvador
+KNOWLEDGE	a água ferve a 100 graus ao nível do mar
+KNOWLEDGE	o Free Fire tem modo ranqueado
+KNOWLEDGE	a farmácia do bairro abre às 7
+KNOWLEDGE	o ônibus 1001 passa na avenida principal
+KNOWLEDGE	o Haiti fica no Caribe

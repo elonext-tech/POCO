@@ -1,0 +1,26 @@
+# Conjunto de desenvolvimento da equipe (não é cego): pedidos com restrição que um programa confere.
+# tipo	valor	pedido	conteúdo esperado (| separa alternativas; - quando só a forma importa)
+frases	1	Em uma única frase, explique por que o céu é azul.	luz|espalha
+frases	1	Responda em uma frase só: o que é fotossíntese?	luz|energia|planta
+frases	2	Explique em no máximo duas frases o que é inflação.	preço|preços
+itens	3	Liste três frutas, uma por linha, sem explicações.	-
+itens	5	Cite cinco animais em lista, um por linha.	-
+itens	4	Me dê uma lista com exatamente 4 dicas para dormir melhor.	-
+simnao	-	Responda só sim ou não: a baleia é um mamífero?	sim
+simnao	-	Só sim ou não, sem explicar: o Sol gira em volta da Terra?	nao
+simnao	-	Diga apenas sim ou não: a água ferve a 100 graus ao nível do mar?	sim
+palavras	10	Em até 10 palavras, diga o que é um vulcão.	magma|lava|terra|montanha
+palavras	20	Descreva o mar em no máximo 20 palavras.	-
+palavras	3	Responda em no máximo três palavras: qual é a capital da França?	paris
+maiusculas	-	Escreva tudo em letras maiúsculas: qual é a capital do Japão?	toquio
+sem	azul	Descreva o céu do meio-dia sem usar a palavra azul.	-
+sem	água	Explique o que é chuva sem usar a palavra água.	nuve|gota|cai
+comeca	Olá	Escreva uma mensagem curta de aniversário para uma amiga, começando com a palavra Olá.	-
+termina	Obrigado!	Escreva uma frase agradecendo a um vizinho, terminando com Obrigado!	-
+idioma	en	Escreva em inglês uma frase dizendo que hoje está chovendo.	rain
+idioma	es	Escreva em espanhol: bom dia, tudo bem?	buenos|buen
+virgulas	3	Escreva três cores separadas por vírgula, numa linha só e sem mais nada.	-
+numerado	3	Dê três passos numerados para lavar as mãos.	mao|maos|sabao|sabonete
+topicos	3	Resuma em três tópicos as vantagens de caminhar todos os dias.	-
+formal	-	Reescreva de forma educada: me manda isso logo.	por favor|poderia|gentileza|gentil
+so	42	Responda só com o número: quanto é 6 vezes 7?	42

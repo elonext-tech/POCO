@@ -1,0 +1,9 @@
+// sherpa-onnx v1.13.8 Java API (vendored unchanged from k2-fsa/sherpa-onnx, tag v1.13.8 (commit 11afbd009a7f8c08f4bcf2fc1b265d0df4670fbf), Apache-2.0: LICENSE-sherpa-onnx.txt)
+// plus ELONEXT adapters (tech.elonext.ai.voice.sherpa) that implement the engine interfaces of intelligence-core.
+dependencies {
+    api project(':assistant:intelligence-core')
+    // SpokenCommandsIT asks the real assistant, on the in-memory database (JdbcDb) of intelligence-core's tests; test only.
+    testImplementation files(rootProject.project(':assistant:intelligence-core').sourceSets.test.output)
+    testImplementation 'org.xerial:sqlite-jdbc:3.50.3.0'
+}
+test { dependsOn ':assistant:intelligence-core:testClasses'; maxHeapSize = '3g' }

@@ -1,0 +1,34 @@
+Binários ARM64 do motor (app-android/src/main/jniLibs/arm64-v8a)
+fonte: native-runtime/engine/elxengine.cpp (este repositório)
+llama.cpp: b4db4ebf88c515e9d525c4065748741e0912e829
+ndk: 27.3.13750724 · alvo: arm64-v8a, android-26, c++_static, sem OpenMP, sem rede · strip · segmentos LOAD alinhados a 16 KB (-z max-page-size=16384, para aparelhos com páginas de 16 KB)
+libelxengine.so: armv8-a (0 instruções i8mm)
+libelxengine_i8mm.so: armv8.2-a+dotprod+i8mm (260 instruções smmla/ummla/usmmla)
+56dc5a8e18f7f43246cc8de4655b46190ce108d888d442c898fe68a29ffdbd5b  libelxengine.so
+8c85dcd9e2e1e8b7a4d8d783a2f6e6a008f0accf0865f87dc08ab32336094870  libelxengine_i8mm.so
+recompilados em 2026-12-22 com a fonte atual, que tem -spec e o comando SPEC por pedido (ADR-060); os anteriores (bc4d0857…, c085a0fe…) eram de 2026-12-20
+inclui libmtmd (comando IMG, visão com projetor; sem ffmpeg/vídeo no motor) — 2026-12-20
+NEEDED: libm.so libdl.so libc.so (nenhuma biblioteca de terceiros)
+reprodução: native-runtime/build-android.sh <llama.cpp> <ndk>
+
+Validação em emulação (qemu-aarch64, mesma fonte compilada para Linux ARM64 estático; NÃO é teste em aparelho):
+- variante armv8-a em Cortex-A53: EMBED com EmbeddingGemma-300M → 768 dims; GEN Qwen3.5-0.8B "Quanto é 2+2?" → "4" (eos)
+- variante i8mm em CPU "max" (com i8mm): mesmo vetor de embedding, bit a bit nos 3 primeiros componentes
+- variante i8mm em Cortex-A76 (sem i8mm): encerra por instrução ilegal → o app só a usa se /proc/cpuinfo de todos os núcleos tiver i8mm e asimddp
+Pendente: execução no POCO X8 Pro físico (sem acesso a aparelho nesta sessão).
+
+Comando IMG (visão): testado só no binário do host x86-64 (VisionIT); os binários ARM64 com mtmd ainda não foram executados em emulação nem em aparelho.
+
+2026-12-20 (§12): a fonte ganhou speculative decoding por busca no contexto (-spec, SPEC), desligado por padrão (ADR-032).
+Naquela data os binários NÃO foram trocados (foram em 2026-12-22): o app não passava -spec, e com -spec 0 a fonte nova gera texto idêntico ao binário anterior (host, 6 pedidos, temp 0).
+A fonte nova compila para aarch64 (build Linux estático) e roda em qemu-aarch64 Cortex-A76 com -spec 0 e -spec 8 (0.8B, mesmo texto). Emulação, não aparelho.
+
+libelxengine_vk.so (GPU Vulkan, opcional; 0.9.1, 2026-12-22): llama.cpp b4db4ebf, NDK 27.3.13750724, android-28,
+armv8.2-a+dotprod, GGML_VULKAN=ON, Vulkan-Headers v1.3.275 (*.hpp), Shaderc v2026.4 (sources.json do llama.cpp), max-page-size 16384.
+NEEDED: libm, libdl, libvulkan, libc. 15443304 bytes. SHA-256 73b308bea8e6b7248d863b428c454da2e0dabe2e43128fb7d98d944e62a1e07b.
+Nunca executado numa GPU: o ganho e a estabilidade só serão conhecidos no POCO (B1). O app só usa o binário com o interruptor do dono,
+Android 9+, e volta para a CPU em falha ou ganho < 15 %.
+
+2026-12-22: libelxengine.so e libelxengine_i8mm.so recompilados (llama.cpp b4db4ebf, NDK 27.3.13750724). Conferido no arquivo, sem executar:
+ELF AArch64, 0 e 260 instruções i8mm, NEEDED só libm/libdl/libc, segmentos LOAD em 0x4000, SPEC presente. Estes dois arquivos ainda não
+rodaram em emulação (dependem do carregador do Android) nem no POCO.

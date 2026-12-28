@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcuts (long press on the icon). Each only opens a screen: nothing starts listening or runs by itself. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="voz" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_voice_short" android:shortcutLongLabel="@string/shortcut_voice_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="tech.elonext.ai" android:targetClass="tech.elonext.ai.app.MainActivity">
+            <extra android:name="screen" android:value="voz" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="conversa" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_chat_short" android:shortcutLongLabel="@string/shortcut_chat_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="tech.elonext.ai" android:targetClass="tech.elonext.ai.app.MainActivity">
+            <extra android:name="screen" android:value="conversa" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="lembretes" android:enabled="true" android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_reminders_short" android:shortcutLongLabel="@string/shortcut_reminders_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="tech.elonext.ai" android:targetClass="tech.elonext.ai.app.MainActivity">
+            <extra android:name="screen" android:value="lembretes" />
+        </intent>
+    </shortcut>
+</shortcuts>

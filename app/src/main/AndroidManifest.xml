@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Only for model downloads the owner starts in Modelos. Nothing else uses the network. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Voice input (own offline recognizer, or the system one as fallback); asked at first use. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Hands-free listening only while the owner keeps it on (notification with "Parar"). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- T42: exigida pelo Android 14 para o serviço da captura de tela; a captura em si depende do consentimento a cada uso. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- Reminder notifications (asked in Lembretes on Android 13+) and re-scheduling after reboot. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Gamer automático: só funciona se o proprietário ativar "Acesso ao uso" nas configurações do Android
+         (o app abre a tela e nunca concede a si mesmo). Lê apenas qual app está em primeiro plano. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <!-- §25: "crie um alarme para 7h" pede ao relógio do sistema (permissão normal; o relógio mostra o alarme). -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+    <!-- IA PRO: a câmera só abre por pedido do dono ("olha isso"), com a imagem na tela; a permissão é pedida nessa hora. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- T64, objetivo 47: rotinas por lugar. Pedidas só ao salvar um lugar ou criar a primeira rotina por lugar; lidas
+         só enquanto o serviço em primeiro plano está ativo. Sem ACCESS_BACKGROUND_LOCATION, de propósito. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <!-- "o que eu tenho na agenda hoje": só leitura, pedida na primeira pergunta; nada é criado, guardado ou enviado. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- Trava das telas sensíveis com a digital, o rosto ou a senha do próprio Android (OwnerLock). -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <queries>
+        <intent><action android:name="android.speech.RecognitionService" /></intent>
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+        <!-- Categoria (Jogos) do app em primeiro plano, só quando o Acesso ao uso foi concedido. -->
+        <package android:name="com.dts.freefireth" />
+        <package android:name="com.dts.freefiremax" />
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent>
+        <!-- §25: comandos do dono atendidos pelos apps do próprio sistema. -->
+        <intent><action android:name="android.intent.action.WEB_SEARCH" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="https" /></intent>
+        <intent><action android:name="android.intent.action.SET_ALARM" /></intent>
+        <intent><action android:name="android.intent.action.SET_TIMER" /></intent>
+        <intent><action android:name="android.intent.action.DIAL" /></intent>
+        <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="smsto" /></intent>
+        <intent><action android:name="android.intent.action.SENDTO" /><data android:scheme="mailto" /></intent>
+        <intent><action android:name="android.intent.action.INSERT" /><data android:mimeType="vnd.android.cursor.dir/event" /></intent>
+        <intent><action android:name="android.intent.action.PICK" /><data android:mimeType="vnd.android.cursor.dir/phone_v2" /></intent>
+    </queries>
+
+    <uses-feature android:glEsVersion="0x00030000" android:required="false" />
+    <application
+        android:name=".ElxApp"
+        android:label="${appLabel}"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:extractNativeLibs="true"
+        android:theme="@style/Theme.Elonext"
+        android:largeHeap="false"
+        android:supportsRtl="true">
+
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:taskAffinity=""
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Launcher shortcuts: Voz, Conversa, Lembretes (they only open a screen). -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Home-screen widget with two shortcuts; no live state, no periodic updates. -->
+        <receiver android:name=".ShortcutWidget" android:exported="false" android:label="@string/widget_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info" />
+        </receiver>
+
+        <!-- Neural Bridge: any app may bind, but identity is checked from the Binder uid and nothing is
+             granted until the owner approves the package + certificate in Integrações. -->
+        <service android:name=".BridgeService" android:exported="true">
+            <intent-filter><action android:name="tech.elonext.ai.action.NEURAL_BRIDGE" /></intent-filter>
+        </service>
+
+        <service android:name=".VoiceService" android:exported="false" android:foregroundServiceType="microphone" />
+        <!-- Assistente do aparelho: só o Android se conecta a estes serviços, e só se o dono escolher o ELONEXT. -->
+        <service android:name=".AssistantService" android:exported="true" android:label="@string/assistant_label"
+            android:permission="android.permission.BIND_VOICE_INTERACTION">
+            <meta-data android:name="android.voice_interaction" android:resource="@xml/assistant" />
+            <intent-filter><action android:name="android.service.voice.VoiceInteractionService" /></intent-filter>
+        </service>
+        <service android:name=".AssistantSessionService" android:exported="true" android:permission="android.permission.BIND_VOICE_INTERACTION" />
+        <!-- Exigido de um assistente: ditado para teclados e outros apps, com o reconhecedor próprio (o Android confere o microfone de quem pede). -->
+        <service android:name=".Dictate" android:exported="true" android:label="@string/assistant_label">
+            <intent-filter><action android:name="android.speech.RecognitionService" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+            <meta-data android:name="android.speech" android:resource="@xml/dictation" />
+        </service>
+        <!-- Pedido de assistente por outro caminho: só abre o app; o microfone não liga sozinho. -->
+        <activity-alias android:name=".AssistEntry" android:targetActivity=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.ASSIST" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
+        </activity-alias>
+        <!-- Liga a escuta a partir do botão dos ajustes rápidos; não desenha nada e fecha logo. -->
+        <activity android:name=".ListenActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <service android:name=".ListenTile" android:exported="true" android:label="@string/tile_listen" android:icon="@drawable/ic_mic"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="true" />
+        </service>
+        <!-- T42: uma imagem da tela, com o pedido do Android a cada uso; a captura para logo depois e nada é guardado. -->
+        <service android:name=".ScreenCapture" android:exported="false" android:foregroundServiceType="mediaProjection" />
+
+        <!-- Indexação de vetores pendentes só carregando (JobScheduler); o Android decide quando roda. -->
+        <service android:name=".IndexJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Novidades da central do proprietário, uma vez por dia e só no Wi-Fi; não existe antes de o dono conectar a central. -->
+        <service android:name=".Central$SyncJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Rotinas de bateria e carregador com o app fechado: o Android decide quando roda; nenhuma escuta de voz aqui. -->
+        <service android:name=".RoutineJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver android:name=".RoutineRunner" android:exported="false" />
+        <!-- Avisos por iniciativa do assistente: poucos por dia, fora do horário de silêncio; nada roda sem o "Sim" do dono. -->
+        <service android:name=".ProactiveJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".ProactiveJob$Reply" android:exported="false" />
+        <activity android:name=".ProactiveYes" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- T50: seletor de contatos do Android; lê só o número escolhido, uma vez, sem READ_CONTACTS. -->
+        <activity android:name=".ContactPick" android:exported="false" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Objetivo 18: continuidade entre aplicativos iniciada pelo dono, só com APIs oficiais (sem acessibilidade).
+             "Compartilhar" texto ou imagem e "Perguntar ao ELONEXT" no texto selecionado; não desenha nada e fecha logo. -->
+        <activity android:name=".ShareEntry" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
+            android:label="@string/process_text_label" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+            <intent-filter android:label="@string/process_text_label">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <!-- IA PRO: visão sob demanda (uma imagem por pedido, nada em disco) e pedido oficial de leitura da tela. -->
+        <activity android:name=".VisionActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTop"
+            android:screenOrientation="portrait" android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode" />
+        <activity android:name=".ScreenAsk" android:exported="false" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name=".AskPermission" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <receiver android:name=".Reminders" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>

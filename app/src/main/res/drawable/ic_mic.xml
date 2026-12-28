@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ELONEXT, identidade oficial 1.0 (ícone Curva voz). Não redesenhar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M8.7 6A3.3 3.3 0 0 1 15.3 6V12A3.3 3.3 0 0 1 8.7 12Z M4.8 11.5A7.2 7.2 0 0 0 19.2 11.5" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M12 18.7V21 M9.5 21H14.5" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+</vector>

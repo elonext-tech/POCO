@@ -1,0 +1,143 @@
+# Conjunto de recuperação de documentos (RAG) — escrito antes de qualquer ajuste do reranker; não é cego (mesmo autor do código).
+# P <id> <título> <texto>   trecho da biblioteca (vários trechos parecidos de propósito, para medir precisão)
+# Q <id do trecho> <pergunta>   pergunta parafraseada cuja resposta está no trecho
+# N - <pergunta>   pergunta sem resposta na biblioteca (o sistema deve se abster)
+P	p01	Manual da lavadora	Para limpar o filtro da lavadora, desligue o aparelho da tomada, abra a tampa inferior frontal e gire o filtro no sentido anti-horário. Lave em água corrente e recoloque antes de usar. Recomenda-se a limpeza a cada dois meses.
+P	p02	Manual da lavadora	Se a lavadora exibir o código E21, a água não está sendo drenada. Verifique se a mangueira de saída está dobrada ou entupida e se o filtro de drenagem está limpo.
+P	p03	Manual da lavadora	O programa Rápido 30 lava até 3 kg de roupas pouco sujas em 30 minutos, com água fria e centrifugação de 800 rotações por minuto.
+P	p04	Manual do ar-condicionado	O filtro de ar do condicionador deve ser lavado a cada quinze dias com água morna e sabão neutro. Deixe secar à sombra antes de recolocar; nunca use secador de cabelo.
+P	p05	Manual do ar-condicionado	O modo Sleep eleva a temperatura programada em 1 °C após uma hora e em mais 1 °C após duas horas, reduzindo o consumo durante a noite.
+P	p06	Manual do ar-condicionado	O código de erro E1 no visor do ar-condicionado indica falha no sensor de temperatura ambiente; desligue o aparelho e chame a assistência técnica.
+P	p07	Cartão de vacinação	A vacina contra a febre amarela é aplicada em dose única a partir dos 9 meses de idade e deve ser tomada pelo menos dez dias antes de viajar para áreas de risco.
+P	p08	Cartão de vacinação	A vacina contra a gripe (influenza) deve ser repetida todos os anos, de preferência antes do inverno, porque as cepas do vírus mudam.
+P	p09	Cartão de vacinação	O reforço da vacina contra o tétano (dupla adulto) é recomendado a cada dez anos; em caso de ferimento grave, pode ser antecipado após cinco anos.
+P	p10	Receitas da família	Pão de queijo da vó Lúcia: 500 g de polvilho azedo, 250 ml de leite, 120 ml de óleo, 2 ovos, 200 g de queijo meia cura ralado e sal. Asse a 180 °C por cerca de 25 minutos.
+P	p11	Receitas da família	Bolo de cenoura: bata no liquidificador 3 cenouras médias, 3 ovos e 1 xícara de óleo; misture 2 xícaras de açúcar e 2 de farinha de trigo e 1 colher de sopa de fermento. Forno a 180 °C por 40 minutos.
+P	p12	Receitas da família	Calda de chocolate para o bolo: 4 colheres de sopa de chocolate em pó, 1 colher de manteiga, 3 colheres de açúcar e meia xícara de leite, mexendo em fogo baixo até engrossar.
+P	p13	Contrato de aluguel	O valor mensal do aluguel é de R$ 2.300,00, com vencimento todo dia 5. Em caso de atraso, incide multa de 10% e juros de 1% ao mês.
+P	p14	Contrato de aluguel	O reajuste anual do aluguel será feito pelo IPCA acumulado em doze meses, na data de aniversário do contrato, em março.
+P	p15	Contrato de aluguel	A rescisão antecipada pelo locatário antes de 30 meses implica multa proporcional equivalente a três aluguéis, reduzida conforme o tempo já cumprido, com aviso prévio de 30 dias.
+P	p16	Contrato de aluguel	Animais de estimação de pequeno porte são permitidos no imóvel, desde que respeitado o regulamento interno do condomínio.
+P	p17	Plano de saúde	A carência para consultas e exames simples é de 30 dias; para internações e cirurgias, de 180 dias; para parto, de 300 dias.
+P	p18	Plano de saúde	O reembolso de consultas fora da rede credenciada é de até R$ 180,00 por consulta, mediante envio do recibo em até 60 dias pelo aplicativo.
+P	p19	Plano de saúde	Em caso de urgência ou emergência, o atendimento é garantido após 24 horas da contratação, inclusive durante o período de carência.
+P	p20	Garantia do notebook	A garantia do notebook é de 12 meses a partir da data da nota fiscal e cobre defeitos de fabricação. Danos por queda ou líquidos não são cobertos.
+P	p21	Garantia do notebook	Para acionar a garantia, leve o notebook a uma assistência autorizada com a nota fiscal e o número de série, que fica na etiqueta sob o aparelho.
+P	p22	Garantia do notebook	A bateria do notebook tem garantia reduzida de 6 meses, por ser considerada item de desgaste natural.
+P	p23	Viagem a Lisboa	O voo para Lisboa sai de Guarulhos no dia 14 de abril às 22h10, no terminal 3; o check-in fecha uma hora antes da partida.
+P	p24	Viagem a Lisboa	A bagagem despachada inclui uma mala de até 23 kg; a bagagem de mão pode ter até 10 kg e deve caber no compartimento superior.
+P	p25	Viagem a Lisboa	O hotel em Lisboa fica no bairro da Alfama; o check-in é a partir das 15h e o café da manhã é servido das 7h às 10h30.
+P	p26	Viagem a Lisboa	Para entrar em Portugal como turista brasileiro não é preciso visto para estadias de até 90 dias, mas é necessário seguro-viagem com cobertura mínima de 30 mil euros.
+P	p27	Imposto de renda	Estão obrigados a declarar o imposto de renda os contribuintes que receberam rendimentos tributáveis acima de R$ 33.888,00 no ano anterior.
+P	p28	Imposto de renda	Despesas médicas e odontológicas podem ser deduzidas integralmente na declaração completa, sem limite de valor, desde que comprovadas por recibo.
+P	p29	Imposto de renda	A dedução com educação tem limite anual de R$ 3.561,50 por pessoa e não inclui cursos de idiomas nem material escolar.
+P	p30	Cuidados com o cachorro	O Thor deve receber a vacina V10 anualmente e a vacina antirrábica também uma vez por ano, sempre em março.
+P	p31	Cuidados com o cachorro	A ração do Thor é de 250 gramas por dia divididas em duas refeições; petiscos não devem passar de 10% das calorias diárias.
+P	p32	Cuidados com o cachorro	O vermífugo do Thor deve ser dado a cada três meses; o antipulgas, mensalmente, em comprimido mastigável.
+P	p33	Manual do roteador	Para redefinir o roteador às configurações de fábrica, mantenha pressionado o botão Reset na parte traseira por 10 segundos, até as luzes piscarem.
+P	p34	Manual do roteador	A senha padrão da rede Wi-Fi está impressa na etiqueta embaixo do roteador; recomenda-se trocá-la no primeiro acesso pela página 192.168.0.1.
+P	p35	Manual do roteador	A rede de 5 GHz é mais rápida, mas tem alcance menor e atravessa pior paredes; a rede de 2,4 GHz alcança mais longe com velocidade menor.
+P	p36	Horta em casa	O manjericão precisa de pelo menos quatro horas de sol direto por dia e de rega quando a terra estiver seca ao toque; retire as flores para prolongar a colheita.
+P	p37	Horta em casa	O tomate-cereja em vaso exige recipiente de no mínimo 20 litros, tutor para sustentar os galhos e adubação a cada quinze dias.
+P	p38	Horta em casa	A cebolinha pode ser cortada rente ao solo e rebrota em cerca de três semanas; prefere solo úmido e meia-sombra no verão.
+P	p39	Primeiros socorros	Em caso de queimadura leve, resfrie o local com água corrente em temperatura ambiente por 20 minutos; não aplique gelo, pasta de dente nem manteiga.
+P	p40	Primeiros socorros	Para engasgo em adulto consciente, aplique a manobra de Heimlich: abrace a pessoa por trás e faça compressões rápidas para dentro e para cima, acima do umbigo.
+P	p41	Primeiros socorros	Em sangramento nasal, incline a cabeça levemente para a frente e aperte as narinas por 10 minutos; não incline a cabeça para trás.
+P	p42	Carro	A troca de óleo do motor deve ser feita a cada 10 mil quilômetros ou uma vez por ano, o que ocorrer primeiro, com óleo 5W30 sintético.
+P	p43	Carro	A pressão recomendada dos pneus é de 32 libras na dianteira e 30 libras na traseira com o carro vazio; com carga máxima, 35 libras em todos.
+P	p44	Carro	O rodízio dos pneus deve ser feito a cada 10 mil quilômetros, junto com o alinhamento e o balanceamento.
+Q	p01	como eu limpo o filtro da máquina de lavar roupa
+Q	p01	de quanto em quanto tempo devo higienizar o filtro da lavadora
+Q	p02	a lavadora mostrou E21, o que significa
+Q	p02	a máquina de lavar não está escoando a água, o que verifico
+Q	p03	qual ciclo lava roupa em meia hora
+Q	p03	quantos quilos cabem no programa rápido
+Q	p04	com que frequência lavo o filtro do ar-condicionado
+Q	p04	posso secar o filtro do ar com secador
+Q	p05	o que faz o modo noturno do ar-condicionado
+Q	p06	o ar-condicionado está mostrando E1
+Q	p07	com quantos dias de antecedência tomo a vacina de febre amarela antes da viagem
+Q	p07	a vacina da febre amarela precisa de reforço
+Q	p08	preciso tomar vacina da gripe todo ano
+Q	p09	de quanto em quanto tempo é o reforço do tétano
+Q	p09	me cortei feio, preciso antecipar a vacina antitetânica
+Q	p10	quanto polvilho vai no pão de queijo da vó
+Q	p10	em que temperatura asso o pão de queijo
+Q	p11	quantas cenouras uso no bolo
+Q	p11	quanto tempo o bolo de cenoura fica no forno
+Q	p12	como faço a cobertura de chocolate
+Q	p13	qual o dia de vencimento do aluguel
+Q	p13	qual a multa se eu pagar o aluguel atrasado
+Q	p13	quanto pago de aluguel por mês
+Q	p14	qual índice corrige o aluguel
+Q	p14	em que mês o aluguel é reajustado
+Q	p15	quanto pago se sair do apartamento antes do fim do contrato
+Q	p15	com quantos dias de antecedência aviso que vou sair do imóvel
+Q	p16	posso ter cachorro no apartamento alugado
+Q	p17	quanto tempo de carência para fazer uma cirurgia pelo plano
+Q	p17	qual a carência do plano para parto
+Q	p18	quanto o plano devolve de uma consulta particular
+Q	p18	qual o prazo para pedir reembolso
+Q	p19	o plano cobre pronto-socorro mesmo na carência
+Q	p20	por quanto tempo vale a garantia do notebook
+Q	p20	a garantia cobre se o computador cair no chão
+Q	p21	onde encontro o número de série do notebook
+Q	p21	o que preciso levar para usar a garantia
+Q	p22	a bateria do laptop tem a mesma garantia
+Q	p23	a que horas sai o voo para Portugal
+Q	p23	de qual terminal parte o voo de Lisboa
+Q	p24	quanto peso posso levar na mala despachada
+Q	p24	qual o limite da bagagem de mão
+Q	p25	em que bairro fica o hotel de Lisboa
+Q	p25	até que horas tem café da manhã no hotel
+Q	p26	brasileiro precisa de visto para Portugal
+Q	p26	qual a cobertura mínima do seguro-viagem para Portugal
+Q	p27	quem é obrigado a declarar imposto de renda
+Q	p28	gastos com dentista podem ser abatidos no imposto
+Q	p29	qual o teto de dedução com educação
+Q	p29	curso de inglês entra na dedução de educação
+Q	p30	quando o Thor toma a vacina contra raiva
+Q	p30	qual vacina anual o cachorro precisa tomar
+Q	p31	quanto de ração o Thor come por dia
+Q	p31	quantos petiscos posso dar ao cachorro
+Q	p32	de quanto em quanto tempo dou vermífugo ao Thor
+Q	p32	com que frequência aplico o remédio contra pulgas
+Q	p33	como reseto o roteador
+Q	p34	onde está a senha do wifi
+Q	p34	qual o endereço para configurar o roteador
+Q	p35	qual a diferença entre a rede 5 GHz e 2,4 GHz
+Q	p35	qual rede wifi alcança mais longe
+Q	p36	quanto sol o manjericão precisa
+Q	p36	devo tirar as flores do manjericão
+Q	p37	qual o tamanho do vaso para tomate-cereja
+Q	p38	a cebolinha volta a crescer depois de cortada
+Q	p39	o que fazer quando queimo a mão no fogão
+Q	p39	posso passar pasta de dente na queimadura
+Q	p40	como ajudar alguém engasgado
+Q	p41	o que fazer quando o nariz sangra
+Q	p41	devo inclinar a cabeça para trás no sangramento do nariz
+Q	p42	de quantos em quantos quilômetros troco o óleo do carro
+Q	p42	qual óleo uso no motor
+Q	p43	qual a calibragem dos pneus
+Q	p43	quantas libras coloco no pneu traseiro
+Q	p44	quando faço o rodízio dos pneus
+N	-	qual é a senha do meu banco
+N	-	como troco a resistência do chuveiro
+N	-	qual a dose da vacina contra hepatite B
+N	-	como faço pão francês
+N	-	quanto custa o condomínio do apartamento
+N	-	o plano de saúde cobre óculos
+N	-	qual a garantia do celular
+N	-	a que horas volta o voo de Lisboa
+N	-	quanto custa o hotel em Lisboa
+N	-	qual o prazo para entregar a declaração do imposto de renda
+N	-	o Thor pode comer uva
+N	-	como trocar a senha do aplicativo do banco
+N	-	como plantar morango em vaso
+N	-	o que fazer em caso de picada de abelha
+N	-	quando trocar a correia dentada do carro
+N	-	qual a potência do ar-condicionado
+N	-	quanto tempo dura a garantia da lavadora
+N	-	posso fumar no apartamento alugado
+N	-	como faço brigadeiro
+N	-	qual a velocidade da internet contratada

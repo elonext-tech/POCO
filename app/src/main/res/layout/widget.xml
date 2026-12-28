@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home-screen widget: two shortcuts. It shows no live state, so it never claims the assistant is doing anything. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:background="@drawable/widget_bg" android:padding="8dp">
+    <ImageView android:layout_width="40dp" android:layout_height="40dp" android:layout_marginEnd="8dp"
+        android:src="@drawable/robo_avatar" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/widget_voice" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+        android:layout_marginEnd="6dp" android:background="@drawable/widget_button" android:gravity="center"
+        android:text="@string/shortcut_voice_short" android:textColor="@color/accent_active" android:textSize="15sp" android:fontFamily="@font/inter_bold"
+        android:contentDescription="@string/shortcut_voice_long" />
+    <TextView android:id="@+id/widget_chat" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+        android:background="@drawable/widget_button" android:gravity="center"
+        android:text="@string/shortcut_chat_short" android:textColor="@color/text" android:textSize="15sp" android:fontFamily="@font/inter_bold"
+        android:contentDescription="@string/shortcut_chat_long" />
+</LinearLayout>

@@ -1,0 +1,156 @@
+{
+ "VE-01": {
+  "responsible": "poco-master",
+  "dependsOn": []
+ },
+ "VE-02": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-01"
+  ]
+ },
+ "VE-03": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-02"
+  ]
+ },
+ "VE-04": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-03"
+  ]
+ },
+ "VE-05": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-03"
+  ]
+ },
+ "VE-06": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-03"
+  ]
+ },
+ "VE-07": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-01"
+  ]
+ },
+ "VE-08": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-07"
+  ]
+ },
+ "VE-09": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-07"
+  ]
+ },
+ "VE-10": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-07"
+  ]
+ },
+ "VE-11": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-09",
+   "VE-10"
+  ]
+ },
+ "VE-12": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-10"
+  ]
+ },
+ "VE-13": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-12"
+  ]
+ },
+ "VE-14": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-13"
+  ]
+ },
+ "VE-15": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-14"
+  ]
+ },
+ "VE-16": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-07"
+  ]
+ },
+ "VE-17": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-04",
+   "VE-08",
+   "VE-15"
+  ]
+ },
+ "VE-18": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "VE-01",
+   "VE-13"
+  ]
+ },
+ "VE-19": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "VE-18"
+  ]
+ },
+ "VE-20": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-01"
+  ]
+ },
+ "VE-21": {
+  "responsible": "software-engineer",
+  "dependsOn": [
+   "VE-20"
+  ]
+ },
+ "VE-22": {
+  "responsible": "mobile-engineer",
+  "dependsOn": [
+   "VE-06",
+   "VE-20"
+  ]
+ },
+ "VE-23": {
+  "responsible": "poco-master",
+  "dependsOn": [
+   "VE-01"
+  ]
+ },
+ "VE-24": {
+  "responsible": "quality-auditor",
+  "dependsOn": [
+   "VE-10",
+   "VE-18"
+  ]
+ },
+ "VE-25": {
+  "responsible": "quality-auditor",
+  "dependsOn": [
+   "VE-24"
+  ]
+ }
+}

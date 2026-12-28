@@ -1,0 +1,37 @@
+Dados geográficos embutidos no ELONEXT AI ULTRA
+
+municipios.tsv
+  Fonte: https://github.com/kelvins/municipios-brasileiros (ramo main, baixado em 2026-12-22), arquivos csv/municipios.csv e csv/estados.csv.
+  SHA-256 do csv/municipios.csv: 22bd03d004361329f69ddfa3f6c99cd53012aa53972a172e10b141288ad0b1fe
+  Mudanças: só nome, UF, latitude, longitude e a marca de capital; coordenadas com três casas decimais.
+
+  MIT License
+  
+  Copyright (c) 2016 Kelvin S. do Prado
+  
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+  
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+cidades.tsv
+  Fonte: GeoNames, https://www.geonames.org/, licença Creative Commons Atribuição 4.0 (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+  Dados obtidos pelo pacote geonamescache 3.0.2 (PyPI, código sob licença MIT, Copyright (C) 2021 Ramiro Gómez).
+  SHA-256 do cities15000.json: 24e87d89c775305650301618fa434d26e47e1b64ba5e27a5611e0f351908fd11
+  Mudanças: só cidades fora do Brasil com 100 mil habitantes ou mais e capitais; nomes em português quando existem; coordenadas com três casas decimais.
+  Os dados são oferecidos "como estão", sem garantia do GeoNames.
+
+As tabelas são geradas por tools/lugares/build.py.

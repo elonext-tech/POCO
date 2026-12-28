@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ELONEXT, identidade oficial 1.0 (ícone Curva memoria). Não redesenhar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M4 8Q4 4.2 12 4.2Q20 4.2 20 8Q20 11.8 12 11.8Q4 11.8 4 8Z M4 12.5Q4 16.3 12 16.3Q20 16.3 20 12.5" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M4 17Q4 20.8 12 20.8Q20 20.8 20 17" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+</vector>

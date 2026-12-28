@@ -1,0 +1,195 @@
+package tech.elonext.ai.app;
+
+import android.Manifest;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ServiceInfo;
+import android.os.Build;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import tech.elonext.ai.governor.BackgroundEngine.State;
+import tech.elonext.ai.voice.WakeWord;
+
+import java.util.List;
+
+/**
+ * Listening while the app is not on screen: a foreground service of type microphone with one quiet notification
+ * (Android also shows the microphone indicator), where the owner pauses, resumes or turns it off. Android 14+ forbids
+ * starting it from the background; it is started from something visible (the app, {@link ListenActivity}) or while
+ * ELONEXT is the phone's assistant, and the app does not try to get around that. No wake lock is held: AudioRecord
+ * keeps the process scheduled while capturing.
+ */
+public final class VoiceService extends Service {
+    static final String STOP = "tech.elonext.ai.action.STOP_VOICE", SESSION = "tech.elonext.ai.action.VOICE_SESSION";
+    static final String PAUSE = "tech.elonext.ai.action.PAUSE_VOICE", RESUME = "tech.elonext.ai.action.RESUME_VOICE";
+    /** Continuous listening is on by the owner's word; still true with nothing running means Android ended the app (AndroidProbes). */
+    static final String WANTED = "voice_wanted";
+    private static final String CHANNEL = "voice";
+    private static final int ID = 7;
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private String shown = "";
+    private boolean opened, ended;
+    private int last;   // newest start: ending for an older one must not take down a start still on its way
+    private Core core;
+
+    static boolean mayListen(Context c) { return c.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED; }
+
+    /** Opens a conversation (or continuous listening) in this service. Call only from something visible or as the assistant. */
+    static void start(Context c, boolean session) { c.startForegroundService(new Intent(c, VoiceService.class).setAction(session ? SESSION : null)); }
+
+    /** The notification says something else only when the owner has something else to do; every state passes here. */
+    private final VoiceStack.View view = new VoiceStack.View() {
+        @Override public void onState(String st) { main.post(VoiceService.this::refresh); }
+    };
+
+    @Override public int onStartCommand(Intent intent, int flags, int startId) {
+        last = startId;
+        ended = false;
+        // Android ended the app and brings the service back by itself. It may use the microphone again only as the assistant.
+        if (intent == null && !AssistantService.active() && !ElxApp.visible) { ended = true; offer(this); stopSelf(startId); return START_NOT_STICKY; }
+        getSystemService(NotificationManager.class).cancel(OFFER);
+        core = Core.get(this);
+        String action = intent == null ? null : intent.getAction();
+        VoiceStack voice = core.voice();
+        if (STOP.equals(action) || !opened && (PAUSE.equals(action) || RESUME.equals(action))) {
+            if (STOP.equals(action)) core.prefs.edit().putBoolean(WANTED, false).apply();   // the only end that is the owner's
+            voice.control(voice::stop); end(); return START_NOT_STICKY;
+        }
+        if (PAUSE.equals(action)) { voice.pause(); return sticky(); }
+        if (RESUME.equals(action)) { voice.resume(); return sticky(); }
+
+        boolean session = SESSION.equals(action);
+        try {
+            shown = key();
+            if (Build.VERSION.SDK_INT >= 30) startForeground(ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);  // type required from API 30
+            else startForeground(ID, notification());
+        } catch (IllegalStateException | SecurityException e) {
+            // Started from where Android does not allow it: say so instead of ending the app.
+            core.ai.audit.record("voice", "app", "o Android não deixou a escuta ficar aberta: " + e.getClass().getSimpleName());
+            voice.failed("O Android não deixou começar a ouvir agora. Abra o ELONEXT e tente de novo.");
+            end();
+            return START_NOT_STICKY;
+        }
+        PlaceWatcher.serviceForeground = true;
+        PlaceWatcher.sync(this, core);
+        voice.addView(view);
+        // Loading the voice takes seconds: on the main thread it froze the app. The notification is already up.
+        voice.control(() -> {
+            try {
+                if (destroyed) return;
+                if (session) voice.openSession(); else voice.start(true);
+                if (!session) core.prefs.edit().putBoolean(WANTED, true).apply();
+                main.post(() -> { opened = true; refresh(); });
+            } catch (RuntimeException | UnsatisfiedLinkError e) {
+                core.ai.audit.record("voice", "app", "a escuta não começou: " + e.getMessage());
+                voice.failed("A escuta não começou: " + e.getMessage());
+                main.post(this::end);
+            }
+        });
+        return session ? sticky() : START_STICKY;
+    }
+
+    /** Continuous listening comes back if Android ends the app; a conversation opened by a tap does not. */
+    private int sticky() { return core.prefs.getBoolean(WANTED, false) ? START_STICKY : START_NOT_STICKY; }
+
+    private static final int OFFER = 8;
+
+    /**
+     * The owner left the listening on and nothing is running (the app was ended or updated, the phone restarted). Android
+     * allows the microphone again from a screen of the app or while ELONEXT is the phone's assistant; otherwise it takes
+     * one tap, and a quiet notification offers it. It never goes around that, nor around the battery settings.
+     */
+    static void back(Context c) {
+        if (!c.getSharedPreferences("elonext", Context.MODE_PRIVATE).getBoolean(WANTED, false) || !mayListen(c)) return;
+        Core running = Core.existing();
+        if (running != null && running.voice().state() != State.STOPPED) return;
+        if (!ElxApp.visible && !AssistantService.active()) { offer(c); return; }
+        Core core = Core.get(c);
+        core.ioThread.execute(() -> {
+            if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
+            try { start(c.getApplicationContext(), false); }
+            catch (RuntimeException e) { core.ai.audit.record("voice", "app", "a escuta não voltou sozinha: " + e.getClass().getSimpleName()); offer(c); }
+        });
+    }
+
+    private static void offer(Context c) {
+        if (!Reminders.canNotify(c)) return;
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
+        PendingIntent tap = PendingIntent.getActivity(c, 9, new Intent(c, ListenActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        nm.notify(OFFER, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_mark).setContentTitle("A escuta foi interrompida")
+            .setContentText("Toque para voltar a ouvir.").setContentIntent(tap).setAutoCancel(true).setShowWhen(false).build());
+    }
+
+    private String key() {
+        VoiceStack v = core.voice();
+        return v.pausedByOwner() ? "paused" : v.state() == State.PAUSED ? "held" : v.handsFree() || !opened ? "on" : "session";
+    }
+
+    private void refresh() {
+        if (ended || destroyed) return;
+        VoiceStack v = core.voice();
+        if (opened && v.state() == State.STOPPED && !v.inUse()) { end(); return; }   // the conversation is over
+        String k = key();
+        if (k.equals(shown)) return;
+        shown = k;
+        getSystemService(NotificationManager.class).notify(ID, notification());
+    }
+
+    private Notification notification() {
+        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
+        PendingIntent open = PendingIntent.getActivity(this, 5, new Intent(this, MainActivity.class).putExtra("screen", "voz"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Notification.Builder b = new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_mark).setContentIntent(open)
+            .setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setCategory(Notification.CATEGORY_SERVICE);
+        switch (shown) {
+            case "paused": b.setContentTitle("Escuta pausada").addAction(action("Retomar", RESUME, 2)); break;
+            case "held": b.setContentTitle("Escuta em espera").setContentText("Volta sozinha daqui a pouco."); break;
+            case "session": b.setContentTitle("Ouvindo você"); break;
+            default: b.setContentTitle("Pronto para ouvir").setContentText("Diga " + names(core.voice().wakeNames()) + ".").addAction(action("Pausar", PAUSE, 3));
+        }
+        return b.addAction(action("Desligar", STOP, 1)).build();
+    }
+
+    private Notification.Action action(String label, String action, int code) {
+        return new Notification.Action.Builder(null, label, PendingIntent.getService(this, code, new Intent(this, VoiceService.class).setAction(action), PendingIntent.FLAG_IMMUTABLE)).build();
+    }
+
+    /** "Elonext", "IT" ou "Jarvis": the first three are enough for a notification. */
+    static String names(String list) {
+        List<String> n = WakeWord.names(list);
+        StringBuilder b = new StringBuilder();
+        int last = Math.min(3, n.size()) - 1;
+        for (int i = 0; i <= last; i++) b.append(i == 0 ? "" : i == last ? " ou " : ", ").append('“').append(n.get(i)).append('”');
+        return b.toString();
+    }
+
+    private void end() {
+        if (ended) return;
+        ended = true; opened = false;
+        PlaceWatcher.serviceForeground = false;
+        if (core != null) { core.voice().removeView(view); PlaceWatcher.sync(this, core); }
+        stopForeground(STOP_FOREGROUND_REMOVE);
+        stopSelf(last);
+    }
+
+    private volatile boolean destroyed;
+
+    @Override public void onDestroy() {
+        destroyed = true;
+        PlaceWatcher.serviceForeground = false;
+        if (core != null) PlaceWatcher.sync(this, core);
+        // Ended by Android and not by the owner: the microphone goes with the service that announced it.
+        if (!ended && core != null) { VoiceStack v = core.voice(); v.removeView(view); v.control(v::stop); }
+        super.onDestroy();
+    }
+
+    @Override public IBinder onBind(Intent intent) { return null; }
+}

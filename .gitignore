@@ -14,3 +14,5 @@ __pycache__/
 .serena/
 .DS_Store
 reports/verify/*.log
+keystore.properties
+*.p12

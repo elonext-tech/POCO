@@ -1,0 +1,25 @@
+# utterance	expected tool (or nenhuma)	substring expected in the tool result (optional)
+quanto dá trezentos e doze dividido por oito	math.evaluate	39
+me ajuda a somar 1250 com 380 e 47	math.evaluate	1.677
+qual a raiz de 144 vezes 3	math.evaluate	36
+preciso saber 18 por cento de 250	math.evaluate	45
+faz a conta de 7 elevado a 3	math.evaluate	343
+quanto é 3 quartos de 200	math.evaluate	150
+transforma 3 milhas em quilômetros	units.convert	4,828
+quantos gramas tem 2,5 quilos	units.convert	2.500
+passa 100 graus fahrenheit pra celsius	units.convert	37,
+quantos metros são 12 pés	units.convert	3,657
+converte 2 horas em minutos	units.convert	120
+o que eu te contei sobre o meu carro	memory.search	
+você lembra o nome do meu dentista	memory.search	
+tem alguma coisa guardada sobre a viagem para Salvador	memory.search	
+quais anotações eu fiz sobre a reunião de segunda	memory.search	
+o que o contrato de aluguel diz sobre multa	knowledge.search	
+procura no manual da geladeira como regular a temperatura	knowledge.search	
+nos meus documentos tem algo sobre férias coletivas	knowledge.search	
+o que o relatório anual fala sobre vendas	knowledge.search	
+me conta uma piada	nenhuma	
+bom dia, tudo bem com você	nenhuma	
+escreve um poema curto sobre o mar	nenhuma	
+qual a sua opinião sobre filmes de terror	nenhuma	
+me dá uma dica para dormir melhor	nenhuma	

@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "lockedAt": "2026-12-24T10:57:49+00:00",
+ "seed": "pilar07-corpus-v1",
+ "regra": "Travado antes de qualquer medição. O conjunto final só é medido com o motor Kotlin pronto.",
+ "fontes": {
+  "test.tar": "4f5f4081c31768b3944c3e6c5275689102ff2852fc0c7bf420b129c86d90213e",
+  "dev.tar": "fd498a35134ff127ffdc3882a7bebe64e147b0ef88f48b1681847b6d999ea150",
+  "train.tar": "461dec30c0549f324ab52b8856fbc90a510163864d9b40d97087165a2d8c8f81",
+  "other.tar": "33dea86e536bbbf1bf9f3ebfcd691a78b1d18879e9409bad0a275690989804b3"
+ },
+ "listas": {
+  "ajuste.json": {
+   "sha256": "3b9cc26f4d4a2f98e45d2e094191f73d2fdc5298cab8ce1306fa4d41d8ef86bd",
+   "clipes": 111
+  },
+  "comandos-ajuste.json": {
+   "sha256": "ec2ed1ea0646c6fb13e5fb58e89da7184fa629b54fc0200520ca5d1aa141355e",
+   "clipes": 164
+  },
+  "final.json": {
+   "sha256": "0a97ab46a41c5c2c24c5e7f29c8eba5cb66ee9bc0ba66f5a23e6b8f6ca0b9bdb",
+   "clipes": 397
+  },
+  "comandos-final.json": {
+   "sha256": "84b447823ec0cc26be94628639cdbb35b4a8521522eb61bc844accf0766588c3",
+   "clipes": 174
+  }
+ }
+}

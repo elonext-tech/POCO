@@ -1,0 +1,62 @@
+# Conjunto de desenvolvimento do cache semântico (escrito à mão; NÃO é conjunto cego).
+# label: same = mesma resposta serve; diff = resposta diferente. Colunas: label<TAB>pergunta A<TAB>pergunta B
+same	qual é a capital da frança	qual a capital da frança
+same	qual é a capital da frança	me diga a capital da frança
+same	quem escreveu dom casmurro	quem é o autor de dom casmurro
+same	quantos planetas tem o sistema solar	quantos planetas existem no sistema solar
+same	o que é fotossíntese	o que significa fotossíntese
+same	qual é a montanha mais alta do mundo	qual a montanha mais alta do planeta
+same	como funciona uma vacina	como uma vacina funciona
+same	qual a distância da terra até a lua	qual é a distância entre a terra e a lua
+same	quem pintou a mona lisa	quem foi o pintor da mona lisa
+same	o que é inflação	o que significa inflação na economia
+same	qual é o maior oceano do mundo	qual o maior oceano da terra
+same	por que o céu é azul	por que o céu tem cor azul
+same	quando começou a segunda guerra mundial	em que ano começou a segunda guerra mundial
+same	qual a fórmula da água	qual é a fórmula química da água
+same	o que é um vulcão	explique o que é um vulcão
+same	quem descobriu o brasil	quem foi que descobriu o brasil
+same	qual a velocidade da luz	qual é a velocidade da luz no vácuo
+same	quantos ossos tem o corpo humano	quantos ossos existem no corpo humano
+same	o que faz o fígado	qual a função do fígado
+same	qual é o rio mais longo do mundo	qual o maior rio do mundo em comprimento
+same	como se forma o arco-íris	como o arco-íris se forma
+same	qual a língua falada no egito	que língua se fala no egito
+same	quem inventou o telefone	quem foi o inventor do telefone
+same	o que é dna	o que significa dna
+same	qual a moeda do japão	qual é a moeda oficial do japão
+same	quantos continentes existem	quantos continentes há no mundo
+same	o que é energia solar	explique energia solar
+same	qual o planeta mais próximo do sol	que planeta fica mais perto do sol
+same	quem foi santos dumont	quem era santos dumont
+same	por que as folhas caem no outono	por que as árvores perdem folhas no outono
+diff	qual é a capital da frança	qual é a capital da alemanha
+diff	quem escreveu dom casmurro	quem escreveu memórias póstumas de brás cubas
+diff	quantos planetas tem o sistema solar	quantas luas tem o sistema solar
+diff	qual a distância da terra até a lua	qual a distância da terra até o sol
+diff	quem pintou a mona lisa	quem pintou a noite estrelada
+diff	qual é o maior oceano do mundo	qual é o menor oceano do mundo
+diff	quando começou a segunda guerra mundial	quando terminou a segunda guerra mundial
+diff	qual a fórmula da água	qual a fórmula do sal de cozinha
+diff	quem descobriu o brasil	quem descobriu a américa
+diff	qual a velocidade da luz	qual a velocidade do som
+diff	quantos ossos tem o corpo humano	quantos músculos tem o corpo humano
+diff	o que faz o fígado	o que faz o rim
+diff	qual é o rio mais longo do mundo	qual é o rio mais longo do brasil
+diff	qual a língua falada no egito	qual a língua falada no irã
+diff	quem inventou o telefone	quem inventou a lâmpada
+diff	qual a moeda do japão	qual a moeda da china
+diff	qual o planeta mais próximo do sol	qual o planeta mais distante do sol
+diff	quem foi santos dumont	quem foi machado de assis
+diff	quanto é 15 por cento de 200	quanto é 15 por cento de 300
+diff	qual a população de são paulo	qual a população do rio de janeiro
+diff	qual é a capital da austrália	qual é a maior cidade da austrália
+diff	como se forma o arco-íris	como se forma o granizo
+diff	o que é inflação	o que é deflação
+diff	o que é um vulcão	o que é um gêiser
+diff	qual a altura do monte everest	qual a altura do pico da neblina
+diff	quem foi o primeiro presidente do brasil	quem foi o último imperador do brasil
+diff	o que é energia solar	o que é energia eólica
+diff	por que o céu é azul	por que o mar é salgado
+diff	qual a temperatura de ebulição da água	qual a temperatura de fusão do gelo
+diff	o que é dna	o que é rna

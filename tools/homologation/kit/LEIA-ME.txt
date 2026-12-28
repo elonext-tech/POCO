@@ -1,0 +1,46 @@
+ELONEXT 0.13.2 - TESTES NO CELULAR
+
+COMO USAR
+1. Extraia o ZIP inteiro dentro da pasta ELONEXT (a que tem platform-tools).
+2. No celular: Wi-Fi ligado, tela desbloqueada, Depuracao sem fio ligada.
+3. Dois cliques em INICIAR_TESTES.bat.
+   Se o Windows avisar que o arquivo veio da internet: Mais informacoes > Executar assim mesmo.
+4. Aperte Enter para fazer os 24 testes. Em cada um: p = passou, f = falhou, Enter = pulei.
+
+O QUE O ROTEIRO FAZ SOZINHO
+- Acha o ADB e o celular. Se o endereco mudou, tenta achar o novo; se nao achar, pergunta.
+- Confere os arquivos e instala o ELONEXT de TESTE. O aplicativo principal nao e alterado.
+- Digita comandos no ELONEXT (abre o zap, abre o FF...) e confere qual aplicativo abriu.
+- Mede memoria, processador, bateria, temperatura e tempo de abertura.
+Voz, som e o que aparece na tela so voce pode julgar: por isso ele pergunta.
+
+NAO CONECTOU?
+- Abra DIAGNOSTICO_ADB.bat. O endereco fica em: Configuracoes > Configuracoes adicionais >
+  Opcoes do desenvolvedor > Depuracao sem fio.
+- O endereco muda sempre que o Wi-Fi ou a depuracao sem fio religam. Pelo cabo USB isso nao acontece.
+- "Nao deixou o roteiro digitar": ligue tambem "Depuracao USB (configuracoes de seguranca)".
+- "Instalar via USB" expirou: ligue essa opcao nas Opcoes do desenvolvedor e aceite na tela do celular.
+
+O PLAY PROTECT APARECEU?
+- A 0.13.2 nao tem mais leitura de notificacoes nem acessibilidade, que causavam o aviso de dados sensiveis.
+- Se ele pedir para VERIFICAR o aplicativo: toque em Verificar. E uma analise normal do Google.
+- Se ele BLOQUEAR de novo: nao desative o Play Protect, nao force e nao desinstale nada. Envie o relatorio.
+
+TESTES 21 E 24
+Modo aviao e reiniciar derrubam o Wi-Fi. Por isso ficam no fim. Depois deles, religue o Wi-Fi e a
+Depuracao sem fio e digite o endereco novo quando o roteiro pedir.
+O teste 21 precisa de um modelo de conversa ja baixado (teste 3; o aplicativo mostra o tamanho antes).
+
+PAROU NO MEIO?
+Cada resposta e gravada na hora. Abra INICIAR_TESTES.bat de novo e aperte Enter: ele continua do que falta.
+Para repetir alguns, digite os numeros, por exemplo 4,5,7.
+
+SEUS DADOS
+- Nada e enviado para a internet. Tudo fica na pasta "relatorio".
+- O roteiro nao apaga dados, nao desinstala, nao liga e nao manda mensagem. Nao anota numero de serie.
+- Nos testes 15, 16 e 18, nao confirme o envio.
+- O ADB so fala com enderecos da sua rede. Nunca abra a porta dele no roteador.
+
+NO FINAL
+Envie na conversa os arquivos elonext-*.json e elonext-*.log da pasta "relatorio". Leia antes: o .log pode
+ter trechos do que voce falou nos testes; apague o que for pessoal. Quando terminar, desligue a Depuracao sem fio.

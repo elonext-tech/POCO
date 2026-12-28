@@ -1,0 +1,1989 @@
+{
+ "schemaVersion": 1,
+ "pillar": "07",
+ "requiredDocsCount": 12,
+ "components": [
+  {
+   "id": "VE-01",
+   "title": "Voice Engine Core",
+   "ownerCriteria": "Núcleo central de captura, reconhecimento, normalização, encaminhamento, resposta e ciclo de vida, com contratos independentes do Android.",
+   "criteria": [
+    {
+     "id": "VE-01.1",
+     "title": "O núcleo compila e roda sem nenhuma classe do Android e conduz um turno completo: captura, reconhecimento, normalização, encaminhamento e resposta",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+      "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-01.2",
+     "title": "Só existe um turno por vez, com estados declarados, e toda transição inválida é recusada com motivo",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+      "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-01.3",
+     "title": "Encerrar ou cancelar em qualquer estado libera microfone, modelos e fala, inclusive repetidas vezes",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+      "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-01.4",
+     "title": "Falha repetida de captura ou de reconhecimento para com motivo depois de um número fixo de tentativas, sem reinício infinito",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+      "voice-local::com.elonext.poco.voice.JarvisRegressionTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-02",
+   "title": "Audio Hardware Detection",
+   "ownerCriteria": "Capacidades reais do microfone: formatos, canais, taxas e dispositivos, com interno, Bluetooth e acessórios.",
+   "criteria": [
+    {
+     "id": "VE-02.1",
+     "title": "Formatos, canais e taxas são descobertos pelo que o aparelho informa e aceita, sem tabela por modelo",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AudioDevices.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.capture.AudioDevicesCaptureTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-02.2",
+     "title": "Microfone interno, Bluetooth, com fio e USB são distinguidos e a troca de dispositivo é percebida por evento",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AudioDevices.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.capture.AudioDevicesCaptureTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-02.3",
+     "title": "Capacidade não informada fica desconhecida e nunca é tratada como suportada",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AudioDevices.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.capture.AudioDevicesCaptureTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-02.4",
+     "title": "As capacidades foram conferidas em aparelho POCO real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "Homologação em aparelho adiada pelo proprietário.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "VE-03",
+   "title": "Native Microphone Engine",
+   "ownerCriteria": "Captura eficiente com AudioRecord, permissões, inicialização, interrupções, cancelamentos e liberação, sem gravações conflitantes.",
+   "criteria": [
+    {
+     "id": "VE-03.1",
+     "title": "A captura usa AudioRecord em 16 kHz mono e entrega quadros contínuos, com perda contada quando o consumidor atrasa",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest",
+      "voice-local::com.elonext.poco.voice.android.capture.SelectedMicrophoneTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-03.2",
+     "title": "Sem permissão, microfone ocupado, silenciado pelo sistema ou erro de leitura viram estados distintos com motivo",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest",
+      "voice-local::com.elonext.poco.voice.android.capture.SelectedMicrophoneTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-03.3",
+     "title": "Uma segunda captura simultânea é recusada, e parar, cancelar ou falhar libera o microfone sempre",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest",
+      "voice-local::com.elonext.poco.voice.android.capture.SelectedMicrophoneTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-03.4",
+     "title": "Captura contínua foi exercitada em aparelho POCO real sem travar o microfone",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "Homologação em aparelho adiada pelo proprietário.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "VE-04",
+   "title": "Adaptive Audio Gain",
+   "ownerCriteria": "Ganho dentro dos mecanismos suportados, sem saturar nem amplificar ruído em excesso.",
+   "criteria": [
+    {
+     "id": "VE-04.1",
+     "title": "Fala baixa é elevada até o nível alvo com ganho máximo declarado e sem ultrapassar a escala",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/AdaptiveGain.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/Levels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.GainAndResamplerTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-04.2",
+     "title": "Durante silêncio ou ruído o ganho não cresce",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/AdaptiveGain.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/Levels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.GainAndResamplerTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-04.3",
+     "title": "O efeito do ganho sobre o reconhecimento foi medido com voz humana atenuada e modelo real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-04.4",
+     "title": "O alcance de captação foi medido em aparelho POCO; sem essa medição nenhum alcance é declarado",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "Homologação em aparelho adiada pelo proprietário.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "VE-05",
+   "title": "Noise Suppression",
+   "ownerCriteria": "Supressores avaliados com reconhecimento real; o que piora a transcrição fica desligado ou opcional.",
+   "criteria": [
+    {
+     "id": "VE-05.1",
+     "title": "O supressor do Android só é ligado quando o aparelho o oferece, e o estado real é informado",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/AndroidMicrophone.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/capture/Recorder.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.capture.AndroidMicrophoneCaptureTest"
+     ],
+     "result": "Captura simulada informa indisponibilidade, falha ou estado do efeito.",
+     "commit": "51205d4",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-05.2",
+     "title": "Áudio original e tratado foram comparados com modelo real e voz humana com ruído",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-05.3",
+     "title": "Supressor sem ganho comprovado fica desligado por padrão, e a decisão vem da medição",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SuppressorTrial.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-05.4",
+     "title": "Se a comparação no próprio uso mostrar piora, o supressor é desligado sozinho e o motivo fica registrado",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SuppressorTrial.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-06",
+   "title": "Acoustic Echo Cancellation",
+   "ownerCriteria": "Cancelamento de eco quando suportado, sem o ELONEXT interpretar a própria resposta.",
+   "criteria": [
+    {
+     "id": "VE-06.1",
+     "title": "O cancelador do Android é ligado quando existe, e a falta dele aciona a alternativa segura",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-06.2",
+     "title": "A própria resposta falada não vira comando, conferido com áudio real de fala sintetizada e modelo real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-06.3",
+     "title": "Um comando do usuário dito logo depois ou por cima da resposta não é descartado como eco",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-06.4",
+     "title": "O cancelamento foi conferido em aparelho POCO com alto-falante real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "Homologação em aparelho adiada pelo proprietário.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "VE-07",
+   "title": "Voice Activity Detection",
+   "ownerCriteria": "Silero VAD ou alternativa comprovadamente mais eficiente; fala, silêncio e ruído distintos.",
+   "criteria": [
+    {
+     "id": "VE-07.1",
+     "title": "O Silero VAD real roda pelo motor do projeto e foi comparado com a alternativa por energia em voz humana",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-07.2",
+     "title": "Fala, silêncio e ruído são distinguidos, com taxa de erro medida em gravações reais",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-07.3",
+     "title": "Durante silêncio nenhum reconhecimento é executado",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SpeechGate.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EnergyVoiceDetector.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-07.4",
+     "title": "Sem o modelo de VAD instalado há alternativa declarada, e a limitação é informada",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/SpeechGate.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EnergyVoiceDetector.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-08",
+   "title": "Intelligent End-of-Speech",
+   "ownerCriteria": "Fim de fala correto, sem cortar frases por pausas.",
+   "criteria": [
+    {
+     "id": "VE-08.1",
+     "title": "Pausas curtas, hesitações e respirações não encerram a frase",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EndOfSpeech.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-08.2",
+     "title": "O tempo de espera se adapta: frase completa encerra antes, frase incompleta espera mais, sempre com limite máximo",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EndOfSpeech.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-08.3",
+     "title": "Frases humanas com pausas inseridas foram transcritas inteiras com modelo real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-08.4",
+     "title": "Fala que nunca começa, que nunca termina ou que é interrompida encerra com motivo próprio",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EndOfSpeech.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.DetectionAndTurnTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-09",
+   "title": "Streaming ASR",
+   "ownerCriteria": "Reconhecimento incremental com resultados parciais e finais.",
+   "criteria": [
+    {
+     "id": "VE-09.1",
+     "title": "Resultados parciais saem durante a fala e o final sai depois do fim de fala",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Parcial publicada durante captura antes de qualquer ação. Resultado final após o silêncio.",
+     "commit": "51205d4",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-09.2",
+     "title": "O parcial informa o trecho estável, e o que já é estável não muda dentro do mesmo turno",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-onnx/src/main/kotlin/com/elonext/poco/voice/onnx/Beam.kt",
+      "voice-onnx/src/main/kotlin/com/elonext/poco/voice/onnx/ZipformerRecognizer.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.onnx.SearchTest"
+     ],
+     "result": "Prefixo estável preservado a cada atualização e no final do feixe.",
+     "commit": "51205d4",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-09.3",
+     "title": "Quando o aparelho não acompanha, parciais são pulados sem acumular fila nem atrasar o final",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-09.4",
+     "title": "A latência do parcial e do final foi medida com modelo real e publicada com o ambiente",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-10",
+   "title": "Offline Speech Recognition",
+   "ownerCriteria": "Melhor modelo local para português brasileiro, escolhido por comparação real.",
+   "criteria": [
+    {
+     "id": "VE-10.1",
+     "title": "Pelo menos quatro modelos, incluindo Sherpa-ONNX e Whisper.cpp, foram comparados na mesma voz humana brasileira",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-10.2",
+     "title": "O modelo escolhido tem licença que permite o uso, versão fixa e SHA-256 conferido",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0010 — licença comercial não comprovada.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-10.3",
+     "title": "O reconhecimento roda sem rede, e o módulo não declara permissão de internet",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-10.4",
+     "title": "Sem modelo instalado a limitação é informada, e nenhum reconhecimento remoto é usado no lugar",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/model/VoiceModelStore.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+      "voice-local::com.elonext.poco.voice.model.VoiceModelStoreTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-11",
+   "title": "Two-Pass Recognition",
+   "ownerCriteria": "Duas etapas só quando houver benefício comprovado.",
+   "criteria": [
+    {
+     "id": "VE-11.1",
+     "title": "A segunda etapa só é acionada por confiança baixa ou ambiguidade, nunca em todo comando",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/model/TwoPassRecognition.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.model.TwoPassRecognitionTest",
+      "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-11.2",
+     "title": "O ganho e o custo da segunda etapa foram medidos com voz humana, e ela só fica ligada por padrão se houver ganho",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-11.3",
+     "title": "Os dois reconhecedores grandes nunca ficam ativos ao mesmo tempo",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/model/TwoPassRecognition.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.model.TwoPassRecognitionTest",
+      "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-11.4",
+     "title": "Falha ou demora da segunda etapa mantém o resultado da primeira, com o motivo registrado",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/model/TwoPassRecognition.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.model.TwoPassRecognitionTest",
+      "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-12",
+   "title": "Portuguese Intelligence",
+   "ownerCriteria": "Português brasileiro, sotaques, pronúncias informais, fala rápida e lenta e erros comuns de transcrição.",
+   "criteria": [
+    {
+     "id": "VE-12.1",
+     "title": "Erros comuns de transcrição são corrigidos por regras declaradas, sem mudar frase que já está correta",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.SpokenLanguageTest",
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-12.2",
+     "title": "WER e CER foram medidos em gravações humanas brasileiras independentes, por sexo, sotaque declarado e velocidade",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-12.3",
+     "title": "Fala rápida e fala lenta foram medidas com modelo real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-12.4",
+     "title": "Forma informal e forma padrão do mesmo comando chegam à mesma intenção",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.SpokenLanguageTest",
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-13",
+   "title": "Slang & Abbreviation Engine",
+   "ownerCriteria": "Zap, Whats, FF, efe efe, Insta, Tiktok, cê, tá, tô, pra, bora e semelhantes, sem depender só do vocabulário do modelo.",
+   "criteria": [
+    {
+     "id": "VE-13.1",
+     "title": "Todas as 13 expressões do pedido são reconhecidas na normalização, com teste para cada uma",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-13.2",
+     "title": "Grafias que o modelo real produz para FF, efe efe, zap e afins chegam ao aplicativo certo",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-13.3",
+     "title": "A normalização preserva o sentido: gíria que é palavra comum fora do comando não é trocada",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-13.4",
+     "title": "Expressão com mais de um sentido é sinalizada como ambígua, com as alternativas",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/Slang.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/SpokenLanguage.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.SlangEngineTest",
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-14",
+   "title": "Contextual Vocabulary",
+   "ownerCriteria": "Vocabulário de aplicativos, jogos, comandos, nomes autorizados, abreviações e preferências.",
+   "criteria": [
+    {
+     "id": "VE-14.1",
+     "title": "O vocabulário junta aplicativos instalados, jogos, comandos, abreviações e preferências, com tamanho limitado",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/ContextualVocabulary.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-14.2",
+     "title": "O contexto muda o resultado do reconhecedor real, e o ganho e as trocas indevidas foram medidos",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-14.3",
+     "title": "Contatos e nomes de pessoas só entram com autorização explícita, e revogar apaga",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/ContextualVocabulary.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-14.4",
+     "title": "O contexto nunca cria um aplicativo ou comando que não existe no aparelho",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/ContextualVocabulary.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-15",
+   "title": "Custom Pronunciation Dictionary",
+   "ownerCriteria": "Variações fonéticas e aliases, com ELONEXT, IT e nomes do proprietário; interface de ativação pronta para o pilar 08.",
+   "criteria": [
+    {
+     "id": "VE-15.1",
+     "title": "O proprietário cadastra, altera e remove pronúncias e aliases, e elas persistem no aparelho",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-15.2",
+     "title": "ELONEXT e IT têm variações configuráveis, e IT não é confundido com palavra comum",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-15.3",
+     "title": "Alias que colide com comando ou aplicativo existente é recusado com explicação",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.language.DictionaryTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-15.4",
+     "title": "A interface de palavra de ativação existe como contrato, sem escuta permanente implementada",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/language/PronunciationDictionary.kt"
+     ],
+     "tests": [
+      "voice-policy"
+     ],
+     "result": "WakeWordDetector permanece apenas contrato. Política veda escuta permanente.",
+     "commit": "51205d4",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-16",
+   "title": "Speaker Recognition",
+   "ownerCriteria": "Identificação opcional de locutor com consentimento, local e protegida.",
+   "criteria": [
+    {
+     "id": "VE-16.1",
+     "title": "Cadastro, comparação, atualização e exclusão exigem consentimento, e excluir apaga os dados do disco",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/speaker/SpeakerProfiles.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/vault/KeystoreVault.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.speaker.SpeakerProfilesTest",
+      "voice-local::com.elonext.poco.voice.android.vault.KeystoreVaultTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-16.2",
+     "title": "A comparação usa modelo real, com falsa aceitação e falsa rejeição medidas em vozes humanas",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-16.3",
+     "title": "A representação da voz fica só no aparelho, cifrada com chave do Android Keystore",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/speaker/SpeakerProfiles.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/vault/KeystoreVault.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.speaker.SpeakerProfilesTest",
+      "voice-local::com.elonext.poco.voice.android.vault.KeystoreVaultTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-16.4",
+     "title": "Reconhecer a voz nunca basta para autorizar operação sensível",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/speaker/SpeakerProfiles.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/vault/KeystoreVault.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.speaker.SpeakerProfilesTest",
+      "voice-local::com.elonext.poco.voice.android.vault.KeystoreVaultTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-17",
+   "title": "Voice Calibration",
+   "ownerCriteria": "Calibração de timbre, volume, ritmo, pronúncia, sensibilidade e ruído, sem prometer treinamento.",
+   "criteria": [
+    {
+     "id": "VE-17.1",
+     "title": "Volume, ritmo, ruído e sensibilidade medidos na calibração mudam ganho, fim de fala e VAD dentro de limites",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-17.2",
+     "title": "Timbre e pronúncia calibrados alimentam o perfil de locutor e o dicionário, quando autorizados",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-17.3",
+     "title": "Amostra insuficiente ou ruidosa é recusada com motivo, e o padrão continua valendo",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-17.4",
+     "title": "A calibração é declarada como ajuste de parâmetros, nunca como treinamento do modelo, e pode ser desfeita",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/VoiceCalibration.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.SuppressorAndCalibrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-18",
+   "title": "Instant Command Router",
+   "ownerCriteria": "Integração direta com o Instant Response, sem modelo grande para comando local.",
+   "criteria": [
+    {
+     "id": "VE-18.1",
+     "title": "Os nove comandos obrigatórios chegam à ação certa pelo Instant Response real",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-18.2",
+     "title": "Comando local é resolvido sem carregar modelo grande de linguagem",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-18.3",
+     "title": "Só ação suportada, autorizada e segura é executada, e frase negativa não executa nada",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-18.4",
+     "title": "Comandos simples ditos por voz humana foram medidos em conjunto independente, com meta de 98% de acerto",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-19",
+   "title": "Confidence & Ambiguity Management",
+   "ownerCriteria": "Entendido, ambíguo, não reconhecido e indisponível são distintos; nada é descartado em silêncio.",
+   "criteria": [
+    {
+     "id": "VE-19.1",
+     "title": "Comando entendido, ambíguo, não reconhecido e recurso indisponível são resultados distintos",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-19.2",
+     "title": "Todo áudio com fala termina em um resultado com motivo; nenhum erro é descartado em silêncio",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-19.3",
+     "title": "Comando simples e inofensivo não pede confirmação, e a mesma dúvida não é perguntada duas vezes seguidas",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/command/VoiceCommandRouter.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.command.VoiceCommandRouterTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-19.4",
+     "title": "O limiar de confiança foi ajustado em conjunto separado e conferido no conjunto final com modelo real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-20",
+   "title": "Offline Text-to-Speech",
+   "ownerCriteria": "Respostas faladas locais, com licença verificada do motor e de cada modelo.",
+   "criteria": [
+    {
+     "id": "VE-20.1",
+     "title": "A resposta usa voz local, e voz que exige rede é recusada",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/speech/AndroidLocalVoice.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.speech.AndroidLocalVoiceTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-20.2",
+     "title": "Sherpa-ONNX TTS, Piper, VITS e Android TextToSpeech foram avaliados, com licença de motor e de modelo registrada",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0010 — licença comercial não comprovada.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-20.3",
+     "title": "Uma voz neural local gerou fala em português que um reconhecedor real entendeu, com erro medido",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-20.4",
+     "title": "Sem voz disponível o texto continua visível e a falha é informada; a fala nunca é desligada em silêncio",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/speech/AndroidLocalVoice.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.android.speech.AndroidLocalVoiceTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-21",
+   "title": "Natural Speech Output",
+   "ownerCriteria": "Pronúncia de nomes, siglas, números, horários, datas, valores e expressões, com controles de fala.",
+   "criteria": [
+    {
+     "id": "VE-21.1",
+     "title": "Números, horários, datas, valores e porcentagens viram texto falado correto em português",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/SpokenText.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/Numbers.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.speech.SpokenTextTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-21.2",
+     "title": "Siglas e nomes seguem o dicionário de pronúncia",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/SpokenText.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/speech/Numbers.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.speech.SpokenTextTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-21.3",
+     "title": "Velocidade, volume e entonação são ajustados quando a voz suporta, e o limite é informado quando não",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-21.4",
+     "title": "Texto difícil sintetizado por voz real foi conferido por reconhecedor real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  },
+  {
+   "id": "VE-22",
+   "title": "Conversation Interruption",
+   "ownerCriteria": "O usuário interrompe a resposta falada; turnos com prevenção de eco e duplex só onde houver suporte.",
+   "criteria": [
+    {
+     "id": "VE-22.1",
+     "title": "Falar durante a resposta para a síntese e abre um novo turno sem perder o começo da fala",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/BargeIn.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-22.2",
+     "title": "Eco, ruído e a própria voz do ELONEXT não interrompem a resposta",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/BargeIn.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-22.3",
+     "title": "Duplex só é oferecido quando há cancelamento de eco ativo; sem ele vale a conversa em turnos",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/BargeIn.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/audio/EchoGuard.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.audio.EchoAndInterruptionTest",
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-22.4",
+     "title": "A interrupção foi conferida em aparelho POCO com alto-falante real",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "Homologação em aparelho adiada pelo proprietário.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "VE-23",
+   "title": "Voice Resource Governor",
+   "ownerCriteria": "Integração com POCO Engine, Neural Engine, Thermal Control, Smart RAM e Battery Intelligence.",
+   "criteria": [
+    {
+     "id": "VE-23.1",
+     "title": "Modelo, threads, duração e concorrência respeitam o limite mais restritivo dos cinco pilares",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceResourceGovernor.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoicePlan.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest",
+      "voice-local::com.elonext.poco.voice.PillarIntegrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-23.2",
+     "title": "Reconhecimento e síntese pesados não ficam carregados ao mesmo tempo quando a memória não comporta",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceResourceGovernor.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoicePlan.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest",
+      "voice-local::com.elonext.poco.voice.PillarIntegrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-23.3",
+     "title": "Pressão de memória, calor ou bateria crítica reduz ou descarrega modelos sem interromper comandos simples",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceResourceGovernor.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoicePlan.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/governor/VoiceModels.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.governor.VoicePlannerTest",
+      "voice-local::com.elonext.poco.voice.PillarIntegrationTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-23.4",
+     "title": "O uso de memória e processamento da voz foi medido em aparelho POCO",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "Homologação em aparelho adiada pelo proprietário.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "VE-24",
+   "title": "Voice Benchmark & Diagnostics",
+   "ownerCriteria": "WER, CER, precisão, falsas aceitações e rejeições, latência, RAM, processamento, falhas e ruído.",
+   "criteria": [
+    {
+     "id": "VE-24.1",
+     "title": "WER, CER, acerto de comandos, falsas aceitações e falsas rejeições saem de cálculo testado com casos conhecidos",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceMetrics.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnostics.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.benchmark.VoiceMetricsTest",
+      "voice-local::com.elonext.poco.voice.benchmark.VoiceDiagnosticsTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-24.2",
+     "title": "Latência parcial, final e de resposta, memória, processamento e falhas trazem P50, P95 e P99, com o ambiente identificado",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceEngine.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/VoiceTurn.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnostics.kt",
+      "voice/src/main/kotlin/com/elonext/poco/voice/android/VoiceEngineFactory.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.VoiceEngineTest",
+      "voice-local::com.elonext.poco.voice.benchmark.VoiceDiagnosticsTest"
+     ],
+     "result": "Percentis em amostras controladas. CPU do processo e reservas de modelos documentadas, sem medição física.",
+     "commit": "58e5c98",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-24.3",
+     "title": "O diagnóstico não guarda áudio nem texto falado",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceMetrics.kt",
+      "voice-core/src/main/kotlin/com/elonext/poco/voice/benchmark/VoiceDiagnostics.kt"
+     ],
+     "tests": [
+      "voice-local::com.elonext.poco.voice.benchmark.VoiceMetricsTest",
+      "voice-local::com.elonext.poco.voice.benchmark.VoiceDiagnosticsTest"
+     ],
+     "result": "Testes locais aprovados. Revisão independente pendente.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-24.4",
+     "title": "As métricas foram medidas em aparelho POCO e publicadas separadas de computador e emulador",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "Homologação em aparelho adiada pelo proprietário.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": true
+    }
+   ]
+  },
+  {
+   "id": "VE-25",
+   "title": "Independent Voice Validation",
+   "ownerCriteria": "Auditoria independente dos 24 componentes, com modelo real.",
+   "criteria": [
+    {
+     "id": "VE-25.1",
+     "title": "Quem revisou não implementou, e cada um dos 24 componentes tem veredito próprio",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-25.2",
+     "title": "Os conjuntos de ajuste e final são separados por locutor e travados por hash antes da medição final",
+     "mandatory": true,
+     "state": "TESTED",
+     "implementation": [
+      "tools/voice/build_corpus.py",
+      "reports/voice/corpus/trava.json"
+     ],
+     "tests": [
+      "voice-corpus"
+     ],
+     "result": "Testes de hashes, gravações repetidas e separação de locutores passaram. A medição final continua pendente.",
+     "commit": "51205d4",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-25.3",
+     "title": "Cada um dos 11 erros do antigo JARVIS listados no pedido tem teste de regressão específico",
+     "mandatory": true,
+     "state": "NOT_STARTED",
+     "implementation": [],
+     "tests": [],
+     "result": null,
+     "commit": null,
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    },
+    {
+     "id": "VE-25.4",
+     "title": "A qualidade de voz foi conferida com modelo real, e os achados graves e médios foram corrigidos e conferidos de novo",
+     "mandatory": true,
+     "state": "BLOCKED",
+     "implementation": [],
+     "tests": [],
+     "result": "B-0011 — falta evidência com modelos ou corpus real.",
+     "commit": "5c5a144",
+     "evidence": [],
+     "limitations": [],
+     "needsPhysicalDevice": false
+    }
+   ]
+  }
+ ],
+ "gates": [
+  {
+   "id": "VG-001",
+   "title": "Todas as suítes do pilar passam sem falha nem teste pulado",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "VG-002",
+   "title": "A execução instrumentada passa no Android 8.1, 11 e 16 emulados",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "VG-003",
+   "title": "Nenhuma dependência paga, sem licença analisada ou com vulnerabilidade conhecida, e só a permissão de microfone é nova",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "VG-004",
+   "title": "Qualidade e desempenho foram medidos com voz humana e modelo real e estão documentados",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "VG-005",
+   "title": "Nenhum pilar anterior regrediu",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "VG-006",
+   "title": "Auditoria de segurança e privacidade do Voice Engine sem achado grave aberto",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false
+  },
+  {
+   "id": "VG-007",
+   "title": "Revisão independente do pilar aprovada",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "audit"
+  },
+  {
+   "id": "VG-008",
+   "title": "Os documentos obrigatórios estão completos",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": false,
+   "derivedFrom": "documents"
+  },
+  {
+   "id": "VG-009",
+   "title": "Homologação física em ao menos um aparelho de cada família C, M, X e F",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  },
+  {
+   "id": "VG-010",
+   "title": "Pilares 01 a 06 aprovados, com homologação física concluída",
+   "mandatory": true,
+   "state": "NOT_STARTED",
+   "implementation": [],
+   "tests": [],
+   "result": null,
+   "commit": null,
+   "evidence": [],
+   "limitations": [],
+   "needsPhysicalDevice": true
+  }
+ ]
+}

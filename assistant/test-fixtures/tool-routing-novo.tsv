@@ -1,0 +1,31 @@
+# Escrito em 2026-12-22, depois de fechadas as regras de escolha de ferramenta e sem consultá-las; medido uma vez (T66). Autor: agente da própria equipe, não terceiro.
+quanto é novecentos menos trezentos e quarenta e cinco	math.evaluate	555
+divide 2.480 por 16 pra mim	math.evaluate	155
+quanto dá 14 ao quadrado	math.evaluate	196
+me fala 35 por cento de 640	math.evaluate	224
+soma 89, 112 e 47	math.evaluate	248
+qual a raiz quadrada de 625	math.evaluate	25
+o dobro de 387 é quanto	math.evaluate	774
+passa 12 quilômetros para metros	units.convert	12.000
+95 graus fahrenheit dá quanto em celsius	units.convert	35
+5 libras são quantos quilos	units.convert	2,26
+quantos minutos tem em 3 horas e meia	units.convert	210
+converte 2 litros em mililitros	units.convert	2.000
+6 pés equivalem a quantos metros	units.convert	1,82
+o que eu falei sobre a minha alergia	memory.search
+qual era mesmo o nome da professora do meu filho	memory.search
+eu te contei onde guardei o passaporte?	memory.search
+que presente eu disse que ia dar pra minha mãe	memory.search
+procura nas minhas anotações a senha do portão do prédio	memory.search
+qual time eu falei que torço	memory.search
+o que o manual da geladeira diz sobre degelo	knowledge.search
+acha no contrato de aluguel a parte da multa	knowledge.search
+segundo o relatório que eu importei, qual foi a conclusão	knowledge.search
+tem alguma coisa sobre garantia nos meus documentos	knowledge.search
+no guia da impressora, como troca o cartucho	knowledge.search
+me conta uma piada curta	nenhuma
+bom dia, dormiu bem?	nenhuma
+escreve um poema sobre a chuva	nenhuma
+obrigado pela ajuda de ontem	nenhuma
+o que você acha de viajar sozinho	nenhuma
+me dá uma ideia de nome para um gato	nenhuma

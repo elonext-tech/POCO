@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ELONEXT, identidade oficial 1.0 (ícone Curva modulos). Não redesenhar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M3.5 7Q3.5 3.5 7 3.5Q10.5 3.5 10.5 7Q10.5 10.5 7 10.5Q3.5 10.5 3.5 7Z M13.5 7Q13.5 3.5 17 3.5Q20.5 3.5 20.5 7Q20.5 10.5 17 10.5Q13.5 10.5 13.5 7Z M3.5 17Q3.5 13.5 7 13.5Q10.5 13.5 10.5 17Q10.5 20.5 7 20.5Q3.5 20.5 3.5 17Z" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M13.5 17Q13.5 13.5 17 13.5Q20.5 13.5 20.5 17Q20.5 20.5 17 20.5Q13.5 20.5 13.5 17Z" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+</vector>

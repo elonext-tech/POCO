@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ELONEXT, identidade oficial 1.0 (monograma X). Não redesenhar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="100" android:viewportHeight="100">
+    <group android:translateX="9.000" android:translateY="12.000" android:scaleX="0.83000" android:scaleY="0.83000">
+        <path android:pathData="M0 0H20L42 33L31 49Z M58 57L68 42L98 90H77Z M0 90L71 0H96L24 90Z" android:fillColor="#111214" />
+    </group>
+</vector>

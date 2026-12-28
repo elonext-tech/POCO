@@ -1,13 +1,13 @@
 # HANDOFF
 
-Gerado por `python3 -m orchestration handoff` (evento 388, 2026-12-24T10:43:19Z). Não edite à mão.
+Gerado por `python3 -m orchestration handoff` (evento 421, 2026-12-24T21:51:20Z). Não edite à mão.
 
 | Campo | Valor |
 |---|---|
 | Pilar | 01 POCO Engine (IN_PROGRESS) |
-| Branch | `consolidacao-main` |
-| Commit na geração | `d4e088f Consolidação: pilar 02 já contido na sequência; o texto do último commit dele foi substituído por versão mais nova` |
-| Última atividade | 2026-12-24T10:43:19Z |
+| Branch | `claude/pilar-07-voice-engine` |
+| Commit na geração | `58e5c98 Pilar 07: registra percentis de CPU do processo, reservas dos modelos e falhas por turno` |
+| Última atividade | 2026-12-24T21:51:20Z |
 | Implementação | 91.4% (85/93 obrigatórios) |
 | Homologação | 90.3% (84/93 obrigatórios) |
 
@@ -234,6 +234,44 @@ Pendências por componente:
 - BI-24: BLOCKED 4
 - PG: BLOCKED BG-009, BG-010
 
+## Pilar 07 Voice Engine: desenvolvimento antecipado
+
+O proprietário autorizou antecipar o desenvolvimento. A aprovação continua dependendo do pilar 01.
+
+- Implementação: 62.7% (69/110 obrigatórios)
+- Homologação: 0.0% (0/110 obrigatórios)
+- Tarefas em andamento: nenhuma
+- Bloqueios abertos: B-0010 Uso comercial bloqueado até comprovar licença dos pesos Kroko PT e CAM++ e cumprir as obrigações de distribuição dos modelos.; B-0011 Validação independente de voz sem corpus local e pesos ASR. Hugging Face retornou HTTP 403. Faltam precisão final e latência desde o fim da fala.; B-0012 Auditoria atual de dependências bloqueada pelo HTTP 403 para metadados Maven e OSV. Reexecutar tools/security/supply_chain.py --voice.
+
+Pendências por componente:
+
+- VE-01: TESTED 1, 2, 3, 4
+- VE-02: TESTED 1, 2, 3; BLOCKED 4
+- VE-03: TESTED 1, 2, 3; BLOCKED 4
+- VE-04: TESTED 1, 2; BLOCKED 3, 4
+- VE-05: TESTED 1, 3, 4; BLOCKED 2
+- VE-06: TESTED 1, 3; BLOCKED 2, 4
+- VE-07: BLOCKED 1, 2; TESTED 3, 4
+- VE-08: TESTED 1, 2, 4; BLOCKED 3
+- VE-09: TESTED 1, 2, 3; BLOCKED 4
+- VE-10: BLOCKED 1, 2; NOT_STARTED 3; TESTED 4
+- VE-11: TESTED 1, 3, 4; BLOCKED 2
+- VE-12: TESTED 1, 4; BLOCKED 2, 3
+- VE-13: TESTED 1, 2, 3, 4
+- VE-14: TESTED 1, 3, 4; BLOCKED 2
+- VE-15: TESTED 1, 2, 3, 4
+- VE-16: TESTED 1, 3, 4; BLOCKED 2
+- VE-17: TESTED 1, 2, 3, 4
+- VE-18: TESTED 1, 2, 3; BLOCKED 4
+- VE-19: TESTED 1, 2, 3; BLOCKED 4
+- VE-20: TESTED 1, 4; BLOCKED 2, 3
+- VE-21: TESTED 1, 2; NOT_STARTED 3; BLOCKED 4
+- VE-22: TESTED 1, 2, 3; BLOCKED 4
+- VE-23: TESTED 1, 2, 3; BLOCKED 4
+- VE-24: TESTED 1, 2, 3; BLOCKED 4
+- VE-25: NOT_STARTED 1, 3; TESTED 2; BLOCKED 4
+- PG: NOT_STARTED VG-001, VG-002, VG-003, VG-004, VG-005, VG-006, VG-007, VG-008, VG-009, VG-010
+
 ## Testes (última execução registrada)
 
 - core-unit: 321 ok, 0 falhas, 0 pulados (2026-12-23T03:05:26Z)
@@ -330,6 +368,11 @@ Pendências por componente:
 - battery-regression-thermal: 32 ok, 0 falhas, 0 pulados (2026-12-24T04:11:02Z)
 - battery-regression-memory-core: 237 ok, 0 falhas, 0 pulados (2026-12-24T04:11:06Z)
 - battery-regression-memory: 100 ok, 0 falhas, 0 pulados (2026-12-24T04:11:11Z)
+- voice-local: 220 ok, 0 falhas, 2 pulados (2026-12-24T21:50:56Z)
+- voice-python: 40 ok, 1 falhas, 0 pulados (2026-12-24T21:46:42Z)
+- voice-regression: 1728 ok, 0 falhas, 0 pulados (2026-12-24T21:46:59Z)
+- voice-policy: 18 ok, 0 falhas, 0 pulados (2026-12-24T21:47:08Z)
+- voice-corpus: 14 ok, 0 falhas, 0 pulados (2026-12-24T21:48:42Z)
 
 ## Evidências
 
