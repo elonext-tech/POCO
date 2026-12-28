@@ -520,7 +520,7 @@ public final class Intelligence implements AutoCloseable {
         boolean done = r.route != Response.Route.CLARIFY && r.route != Response.Route.REFUSE && r.route != Response.Route.ERROR;
         if (u.kind == Dialogue.Kind.CORRECTION && done) {
             replacedBy(req, turn.previous);
-            r = r.withText("Corrigido. " + r.text);
+            if (!Intents.REMINDER.equals(r.intent) || turn.reminderId != null) r = r.withText("Corrigido. " + r.text);   // listing the reminders corrected nothing
         }
         return u.reply == null && !u.text.equals(req.text.trim()) ? r.withUnderstood(u.text) : r;
     }
@@ -568,6 +568,7 @@ public final class Intelligence implements AutoCloseable {
         // IA PRO 0.8.0: "IT, abre o zap" typed or heard with the name: the name calls the assistant, it is not part of the request.
         String called = withoutName(names, original);
         if (called != null) original = called;
+        if (req.owner()) original = tech.elonext.ai.language.Casual.core(original);
         OutputForm form = OutputForm.of(original);
         if (form != null && form.kind == OutputForm.Kind.WORDS) {   // only a fact of ours is shortened; the model gets the whole request
             String fact = req.can(Request.KNOWLEDGE_READ) ? FactTables.answer(normalizer.normalize(form.core)) : null, brief = fact == null ? null : form.apply(fact);
@@ -619,6 +620,12 @@ public final class Intelligence implements AutoCloseable {
         if (req.owner() && deviceExec != null) {   // IA PRO: the camera, the screen and free-text phone actions, before the text is split or completed
             Response dr = directDevice(req, t0, original);
             if (dr != null) return dr;
+        }
+        Matcher moved = MOVE_IT.matcher(Text.foldSameLength(original));
+        if (req.owner() && moved.matches()) {   // "muda para as 10" right after a reminder says the same as "na verdade, às 10"
+            if (turn.previous != null && turn.previous.reminderId != null) original = "na verdade, " + original.substring(moved.start(1), moved.end(1));
+            else if (!Character.isDigit(moved.group(1).charAt(0)))
+                return reply(req, t0, Response.Route.CLARIFY, "Não sei qual lembrete mudar. Diga o que é junto com o novo horário, por exemplo: \"me lembra de pagar a conta às 10\".", Intents.REMINDER, 1, null, null);
         }
         Dialogue.Understanding understanding = Dialogue.understand(original, ctx, clock.getAsLong());
         turn.understanding = understanding;
@@ -1001,6 +1008,7 @@ public final class Intelligence implements AutoCloseable {
     /** The last turn, while it is recent, was free conversation: "continua" is about that answer. */
     boolean talking() { ContextEngine.Frame f = turn.previous; return f != null && Response.Route.GENERATIVE.name().equals(f.route) && clock.getAsLong() - f.at <= Dialogue.WINDOW_MS; }
     DeviceCommands.Executor deviceExec() { return deviceExec; }
+    LlmProvider llm() { return llm; }
     DocumentSink documentSink() { return documentSink; }
     ZonedDateTime zoned() { return ZonedDateTime.ofInstant(Instant.ofEpochMilli(clock.getAsLong()), zone.get()); }
 
@@ -1878,6 +1886,8 @@ public final class Intelligence implements AutoCloseable {
         return norm.matches("^(me )?(lembr[ae]|avis[ae]) (me )?(de|para) .*") || norm.matches(".*\\blembretes?\\b.*");
     }
 
+    private static final Pattern MOVE_IT = Pattern.compile("^(?:mud[ae]|troc[ae]|troque|pass[ae]|adi[ae]|remarc[ae]|remarque|coloc[ae]|bot[ae])(?: isso| ele| o lembrete| esse lembrete| o horario| a hora)?(?: ai)? (?:para|pra|pras|pro) ((?:as |a )?(?:\\d|uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|meio|meia|amanha|depois|segunda|terca|quarta|quinta|sexta|sabado|domingo).{0,40}?)[ .!]*$");
+    private static final Pattern WEEKDAY = Pattern.compile("(?i)\\s*\\b(?:(?:n[ao]|para|pra|ess[ae]|pr[oó]xim[ao])\\s+)+(?:segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)(?:[- ]feira)?(?:\\s+que vem)?(?=\\s|$)");
     private static final Pattern MEMORY_FIX = Pattern.compile("^(?:(?:nao|errado|ta errado|esta errado|voce errou|na verdade|corrija|corrige|corrigindo|ops|opa)\\s*[,:;.!-]?\\s+)+(?:e que |eh que |e |que )?(.{6,})$");
 
     /** "não, minha irmã se chama X": corrects the memory about the same thing (the old value stays in its history). */
@@ -2100,6 +2110,8 @@ public final class Intelligence implements AutoCloseable {
             Response r = solved(one, t0, q, n, now);
             if (r == null) r = fact(one, t0, q, n);
             if (r == null) r = deterministic(one, t0, q + "?", n, p.intent, p.confidence, now);
+            DeviceCommands.Command state = r == null && req.owner() && deviceExec != null ? DeviceCommands.parse(n) : null;
+            if (state != null && state.kind == DeviceCommands.Kind.STATUS) r = runDevice(one, t0, deviceExec, state);
             if (r == null && req.can(Request.KNOWLEDGE_READ)) {
                 List<KnowledgeBase.Evidence> t = packs.topics(n, 1);
                 if (!t.isEmpty() && t.get(0).direct) r = extractive(one, t0, t, p.intent, p.confidence, "parte da pergunta");
@@ -2322,8 +2334,9 @@ public final class Intelligence implements AutoCloseable {
                 return reply(req, t0, Response.Route.TOOL, b.toString(), Intents.REMINDER, 1, null, Collections.singletonList("reminder.list"));
             }
             ZonedDateTime when = Entities.when(norm, now);
-            String title = original.replaceAll("(?i)^\\s*(por favor[, ]*)?(me\\s+)?(lembr[ae](-me)?|avis[ae](-me)?|crie um lembrete|cria um lembrete|lembrete)\\s*(de|para|pra|que)?\\s*", "").trim();
-            title = title.replaceAll("(?i)\\s*(amanh[ãa]|hoje|depois de amanh[ãa]|(à|a)s?\\s+\\d{1,2}(:\\d{2}|\\s*h(oras?)?(\\s*\\d{2})?\\b)?(\\s*e\\s+meia)?(\\s+da\\s+(manh[ãa]|tarde|noite))?|em\\s+\\d+\\s+\\w+|daqui a\\s+\\d+\\s+\\w+)\\s*", " ").trim();
+            String title = original.replaceAll("(?i)^\\s*(por favor[, ]*)?(me\\s+)?(lembr[ae](-me)?|avis[ae](-me)?|(?:(?:cri[ae]|bot[ae]|coloc[ae]|coloque|p[oõ]e|faz|fa[cç]a|marc[ae]|marque|quero|adicion[ae])\\s+(?:a[ií]\\s+)?(?:um\\s+)?)?lembrete)(?:\\s+(?:a[ií]|pra mim|para mim))*\\s*(?:(de|para|pra|que)\\b)?\\s*", "").trim();
+            title = title.replaceAll("(?i)\\s*(?:\\b(?:para|pra)\\s+)?(amanh[ãa]|hoje|depois de amanh[ãa]|(à|a)s?\\s+\\d{1,2}(:\\d{2}|\\s*h(oras?)?(\\s*\\d{2})?\\b)?(\\s*e\\s+meia)?(\\s+da\\s+(manh[ãa]|tarde|noite))?|em\\s+\\d+\\s+\\w+|daqui a\\s+\\d+\\s+\\w+)\\s*", " ").trim();
+            if (when != null) title = WEEKDAY.matcher(title).replaceAll("");
             title = title.replaceAll("^[\\p{Punct}\\s]+|[\\p{Punct}\\s]+$", "");   // "me lembra amanhã." left a lone "."
             if (title.isEmpty()) return reply(req, t0, Response.Route.CLARIFY, "Do que devo lembrar você?", Intents.REMINDER, conf, null, null);
             Map<String, String> args = new LinkedHashMap<>();

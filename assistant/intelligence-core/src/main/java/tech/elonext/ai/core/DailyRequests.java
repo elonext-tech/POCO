@@ -23,6 +23,10 @@ final class DailyRequests {
     private static final Pattern WAKE_ME = Pattern.compile("^(?:me )?(?:acorda|acorde|desperta|chama)(?: eu| a gente)? ((?:as|a|amanha as|para as) .{1,30})$");
     private static final Pattern CLOSE = Pattern.compile("^(?:fech[ae]|fechar|encerr[ae]|mat[ae])(?: o| a)?(?: app| aplicativo| jogo)? (.{2,40})$");
 
+    private static final Pattern NOTE_AND_REMIND = Pattern.compile("^((?:anot[ae]|toma nota)(?: ai| isso)*(?: que)?[ :,]+(.{2,200}?)),? e (?:depois )?(?:me )?(?:lembr[ae]|avis[ae])(?: me)?(?: disso| dele| dela)?((?: (?:amanha|hoje|depois|daqui|as|a|em|na|no|de|segunda|terca|quarta|quinta|sexta|sabado|domingo)\\b.{0,60}))$");
+    private static final Pattern MODEL = Pattern.compile("^(?:qual|que|quais)(?: e| sao)?(?: o| os)? (?:seu |seus )?modelos?(?: de (?:ia|conversa|linguagem|inteligencia))?(?: (?:que )?(?:voce |vc )?(?:esta |ta |estao |tao |eu )?(?:usando|usa|instalad[oa]s?|tenho(?: instalad[oa]s?)?|tem(?: instalad[oa]s?)?|em uso|ativ[oa]s?|rodando))+(?: agora| ai| aqui| no celular)*$");
+    private static final Pattern PAY = Pattern.compile("^(?:me )?(?:(?:transfer\\w+|transfira) .*(?:\\d|dinheiro|reais|conta).*|(?:faz|faca|fazer|mand[ae]|envi[ae])(?: um| o)? pix\\b.*|(?:pag[ae]|pague|pagar)(?: o| a| meu| minha| esse| essa)* (?:boleto|conta|fatura|pix)\\b.*)$");
+
     private final Intelligence ai;
     final Notes notes;
     private volatile Consumer<String> renamed;
@@ -37,6 +41,16 @@ final class DailyRequests {
 
     Response handle(Request req, long t0, String original) {
         String raw = original.trim().replaceAll("[?!.]+$", "").trim(), t = Text.foldSameLength(raw).replaceAll("^(?:ei|ai|entao|por favor),? ", "");
+        Matcher both = NOTE_AND_REMIND.matcher(t);
+        if (both.matches() && req.can(Request.MEMORY_WRITE) && req.can(Request.REMINDERS)) {
+            String kept = notes.handle(typed(raw, t, both, 1));
+            if (kept != null) {
+                Response r = ai.handle(new Request(req.id, "me lembra de " + typed(raw, t, both, 2) + " " + typed(raw, t, both, 3), req.client, req.session, false, req.maxTokens, req.grants), null);
+                return r.withText(kept + "\n" + r.text);
+            }
+        }
+        if (PAY.matcher(t).matches()) return say(req, t0, "payment", "Eu não faço pagamentos, transferências nem Pix. Se quiser, diga \"abre o banco\" e você mesmo conclui por lá.");
+        if (MODEL.matcher(t).matches()) return say(req, t0, "models", models());
         String note = req.can(Request.MEMORY_WRITE) ? notes.handle(original) : null;
         if (note != null) return say(req, t0, "notes", note);
         Matcher m;
@@ -80,6 +94,14 @@ final class DailyRequests {
         // With its accent: "abre o WhatsApp e o Free Fire" is two apps, "joguinho é o Free Fire" is a name.
         if ((m = IS_APP.matcher(raw.toLowerCase(Locale.ROOT))).matches()) return nickname(req, t0, dx, Text.fold(m.group(1)), Text.fold(m.group(2)));
         return null;
+    }
+
+    private String models() {
+        LlmProvider p = ai.llm();
+        List<String> names = new ArrayList<>();
+        if (p != null) for (tech.elonext.neural.core.Router.Model m : p.installed()) names.add(m.id);
+        if (names.isEmpty()) return "Nenhum modelo de conversa instalado. Contas, datas, lembretes, memórias e comandos do celular já funcionam sem ele. Para instalar, abra Central › Modelos.";
+        return (names.size() == 1 ? "Modelo de conversa instalado: " : "Modelos de conversa instalados: ") + String.join(", ", names) + ". Ele roda no próprio celular, sem internet.";
     }
 
     /** "joguinho é o Free Fire": taught only when the second name is exactly an installed app and the first is not one. */

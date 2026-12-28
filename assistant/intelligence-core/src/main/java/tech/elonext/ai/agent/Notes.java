@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Notes and lists the owner keeps by voice or text ("anota aí…", "adiciona leite na lista de compras"). Stored on the phone. */
 public final class Notes {
     private static final String NOTES = "anotações";
-    private static final Pattern NOTE = Pattern.compile("^(?:(?:faz|faca|cria|crie) uma (?:nota|anotacao)|anot[ae]|anotar|toma nota)(?: ai| isso| isto)*(?: que| dizendo)?[ :,]+(.{2,1000})$");
+    private static final Pattern NOTE = Pattern.compile("^(?:(?:faz|faca|cria|crie) uma (?:nota|anotacao)|anot[ae]|anotar|toma nota)(?: ai| isso| isto| (?:para|pra) mim)*(?: que| dizendo)?[ :,]+(.{2,1000})$");
     private static final Pattern ADD = Pattern.compile("^(?:adicion[ae]|coloc[ae]|coloqu[ae]|bot[ae]|poe|inclui|inclua|acrescent[ae]|anot[ae]) (.{1,200}) (?:na|a|em)(?: minha)? lista(?: d[eao])? ?(.{0,30})$");
     private static final Pattern DROP = Pattern.compile("^(?:tir[ae]|remov[ae]|risc[ae]|apag[ae]|marc[ae] como comprado|ja comprei)(?: o| a)? (.{1,200}?)(?: d[ae](?: minha)? lista(?: d[eao])? ?(.{0,30}))$");
     private static final Pattern SHOW = Pattern.compile("^(?:(?:o )?que (?:tem|falta|ha)|(?:le|leia|mostra|mostre|ver|abre|qual e|como (?:ta|esta)))(?: na| a)?(?: minha)? lista(?: d[eao])? ?(.{0,30})$");

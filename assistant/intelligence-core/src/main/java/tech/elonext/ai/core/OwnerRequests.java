@@ -25,6 +25,7 @@ final class OwnerRequests {
     private static final Pattern NO = Pattern.compile("^(?:nao|cancela|cancelar|cancele|deixa(?: para la| quieto)?|esquece|nao precisa|nao quero|agora nao|melhor nao|para|pare)(?: (?:isso|obrigad[oa]|nao|guarda|guarde|agora|precisa))*$");
     private static final Pattern ALIAS = Pattern.compile("^(?:quando|se|sempre que) eu (?:disser|falar|escrever) \"?(.{1,40}?)\"?,? (?:é|eh)(?: igual a| o mesmo que)?(?: o| a| um| uma)? \"?([^\"]{2,60})\"?$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern ALIASES = Pattern.compile("^(?:quais|que|lista|liste|mostra|mostre)(?: sao)?(?: os| meus| os meus)? apelidos(?: (?:que )?(?:voce|eu) .*)?$");
+    private static final Pattern LEARNED = Pattern.compile("^(?:o )?que (?:voce |vc )?(?:ja )?aprendeu(?: (?:de mim|comigo|ate agora|ate hoje))*$|^(?:o )?que (?:eu )?(?:ja )?te ensinei(?: ate (?:agora|hoje))?$");
     private static final Pattern ALIAS_OFF = Pattern.compile("^(?:esquec[ae]|apag[ae]|remov[ae]|delet[ae]) (?:o )?apelido (.{1,40})$");
     private static final Pattern LIST = Pattern.compile("^(?:(?:quais|que)(?: sao)?(?: as| os)?(?: minhas| meus)? (?:habilidades|comandos|atalhos)(?: (?:que )?(?:eu )?(?:te |lhe |ja )*(?:ensinei|criei|tenho|voce (?:aprendeu|tem|guardou|sabe de mim)))?|(?:lista|liste|listar|mostra|mostre)(?: as| os)? (?:minhas|meus) (?:habilidades|comandos|atalhos)|(?:lista|liste|listar|mostra|mostre)(?: as| os)? (?:habilidades|comandos que (?:eu te ensinei|voce aprendeu))|(?:o )?que (?:foi que )?eu (?:ja )?te ensinei|minhas habilidades|meus comandos)$");
     private static final Pattern RENAME = Pattern.compile("^(?:renomeia|renomeie|renomear|(?:muda|mude|mudar|troca|troque|altera|altere) o nome d[oa])(?: o| a)?(?: " + NOUN + ")? (.+?) (?:para|por|como) (.{2,60})$");
@@ -274,6 +275,12 @@ final class OwnerRequests {
     private Response manage(Request req, long t0, String norm) {
         Matcher m;
         if (LIST.matcher(norm).matches()) return list(req, t0);
+        if (LEARNED.matcher(norm).matches()) {
+            Response commands = ai.skills.list().isEmpty() ? null : list(req, t0), names = alias(req, t0, "quais apelidos", "quais apelidos");
+            boolean taught = names.text.startsWith("Apelidos");
+            if (commands == null && !taught) return list(req, t0);
+            return commands == null ? names : taught ? commands.withText(commands.text + "\n\n" + names.text) : commands;
+        }
         if ((m = EXPORT.matcher(norm)).matches()) return export(req, t0, m.group(1));
         if ((m = TEST.matcher(norm)).matches()) {
             Skills.Skill s = ai.skills.find(first(m));

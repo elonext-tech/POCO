@@ -213,7 +213,7 @@ public final class DeviceCommands {
     }
 
     static final Pattern ST_BATTERY = Pattern.compile(".*(?:(?:quanto|quanta|qual|como) (?:tem de |tenho de |ainda tem de |sobrou de |resta de |de |e |esta |ta |tem )?(?:a |o )?(?:minha |meu )?(?:bateria|nivel da bateria|carga da bateria)|bateria (?:do|de) (?:celular|aparelho|telefone)|(?:nivel|porcentagem) da bateria).*");
-    static final Pattern ST_MEMORY = Pattern.compile(".*(?:ram (?:livre|disponivel|sobrando|em uso|usada)|(?:quanta|quanto|qual|como) (?:de |e |esta |ta |tem )?(?:a )?(?:memoria )?ram|memoria ram (?:livre|disponivel)).*");
+    static final Pattern ST_MEMORY = Pattern.compile(".*(?:ram (?:livre|disponivel|sobrando|em uso|usada)|(?:quanta|quanto|qual|como) (?:de |e |esta |ta |tem )?(?:a )?(?:memoria )?ram|memoria ram (?:livre|disponivel)|quant[oa] (?:de |tem de )?memoria (?:esta |ta |tem |eu tenho )?(?:livre|disponivel|sobrando)).*");
     static final Pattern ST_STORAGE = Pattern.compile(".*(?:espaco livre|espaco (?:no|do|sobrando no) (?:celular|aparelho|telefone)|armazenamento (?:livre|disponivel|sobrando)|(?:quanto|quanta|qual|como) (?:de |e |esta |ta |tem )?(?:o )?armazenamento).*");
     static final Pattern ST_NETWORK = Pattern.compile(".*(?:(?:tem|estou|to|esta|ta|estamos) (?:com )?(?:internet|conectado|conectada|online|wi[ -]?fi)|(?:como|qual) (?:esta |ta |e )?(?:a |o )?(?:minha |meu )?(?:internet|conexao|wi[ -]?fi|rede)(?: agora)?$|(?:wi[ -]?fi|internet) (?:esta|ta) (?:ligad[oa]|conectad[oa]|funcionando)).*");
 
