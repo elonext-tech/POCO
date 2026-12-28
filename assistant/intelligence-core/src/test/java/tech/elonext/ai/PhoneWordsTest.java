@@ -177,6 +177,8 @@ class PhoneWordsTest {
         assertEquals("TIMER {seconds=300}", ran("bota um time de 5 minutos."));
         assertEquals("NOTICES {action=playing}", ran("que música era essa?"));
         assertEquals("MEDIA_SEARCH {app=spotify, play=true, query=de avan}", ran("toca de Avanos Potifei."));
+        assertEquals(ran("quem me mandou mensagem"), ran("quem me mandou uma mensagem?"));
+        assertTrue(ran("quem me mandou uma mensagem?").startsWith("NOTICES"));
         assertTrue(ran("monta um time de futebol").startsWith("nada"));
     }
 }

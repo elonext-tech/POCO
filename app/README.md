@@ -33,10 +33,10 @@ Cada máquina cria a própria chave de depuração. Para trocar um APK de teste 
 
 ## Homologar pelo notebook com Windows
 
-Ligue a depuração USB, conecte o celular e aceite o aviso na tela. O roteiro instala a versão de teste ao lado da principal, mede abertura, memória, bateria e calor, e pergunta o resultado de 24 itens. Não apaga dados e não anota número de série.
+O kit em ZIP leva o APK de teste, os roteiros e um manual. Extraia ao lado de `platform-tools` e abra `INICIAR_TESTES.bat`: ele acha o ADB e o celular (cabo ou Wi-Fi), instala a versão de teste ao lado da principal, mede e faz os 24 testes. Cada resposta é gravada na hora, e abrir de novo continua do que faltou. Não apaga dados e não anota número de série.
 
 ```bash
-powershell -ExecutionPolicy Bypass -File app_physical.ps1 -Apk ELONEXT-Teste-0.13.0-debug-arm64.apk
+tools/homologation/kit/montar.sh app/build/outputs/apk/debug/app-debug.apk <pasta-de-saida>
 ```
 
 ## Gerar e assinar

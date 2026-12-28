@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT 0.13.1 (2026-12-27)
+
+- Correção: em celular sem cancelamento de eco, a própria voz do ELONEXT podia interromper a resposta. Agora o microfone espera a fala terminar, e a tela de voz avisa que interromper falando não funciona ali.
+- Ouve melhor o próprio nome quando o reconhecedor escreve "Euneste" ou "Eu Neste," no lugar de "Elonext".
+- Entende frases como o reconhecedor as escreve: "quanto tem de bateria", "bota um time de 5 minutos", "que música era essa", "quem me mandou uma mensagem", "toca Djavanos Potife".
+- Kit de homologação para o notebook (`tools/homologation/kit`): dois cliques, cabo ou Wi-Fi, endereço novo, gravação a cada resposta e retomada.
+- `app_physical.ps1`: a CPU medida antes era o número do núcleo, não o consumo; corrigido. Avisos do ADB não derrubam mais o roteiro no PowerShell 5.
+
 ## Aplicativo ELONEXT 0.13.0 (2026-12-27)
 
 - Agenda: lê os compromissos de hoje, de amanhã ou da semana, com a permissão pedida na primeira pergunta.

@@ -22,7 +22,7 @@ public final class PhoneWords {
 
     private static final Pattern NOTICES = Pattern.compile("^(?:(?:le|leia|ler|ve|veja|ver|mostra|mostre|quais sao|olha)(?: as| os)?(?: minhas| meus)?(?: ultimas| novas)? (?:notificacoes|mensagens(?: novas)?|avisos)(?: (?:do|da|no|de) (.{2,30}))?"
         + "|(?:eu )?(?:tenho|tem|chegou|chegaram)(?: alguma| algum)?(?: nova| novas)? (?:mensagem|mensagens|notificacao|notificacoes)(?: nova| novas)?(?: (?:do|da|no|de) (.{2,30}))?"
-        + "|quem (?:me )?(?:mandou|escreveu|chamou)(?: mensagem)?(?: para mim| pra mim)?(?: (?:no|do) (.{2,30}))?)$");
+        + "|quem (?:me )?(?:mandou|escreveu|chamou)(?:(?: uma| alguma)? mensage(?:m|ns))?(?: para mim| pra mim)?(?: (?:no|do) (.{2,30}))?)$");
     private static final Pattern PLAYING = Pattern.compile("^(?:que|qual)(?: e)?(?: o nome d| e)?(?: ?a| ?essa| ?esta)? ?(?:musica|faixa|cancao)(?: e| era)?(?: essa| esta)?(?: que)?(?: (?:ta|esta) (?:tocando|rolando))?(?: agora)?$");
     private static final Pattern REPLY = Pattern.compile("^(?:respond[ae]|responder)(?: (?:(?:a|o|para|pra|pro|ao) )*(.{2,40}?))?(?: (?:dizendo|falando|com|que diz)(?: que)?|:) (.{1,300})$");
 

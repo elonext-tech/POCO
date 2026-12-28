@@ -1,3 +1,22 @@
+# Build 0.13.1 (1301)
+
+Só a versão de homologação foi gerada. Ela sai dentro do kit de testes; o release sem assinatura continua sendo o da 0.13.0, abaixo.
+
+| | Homologação |
+|---|---|
+| Pacote | `tech.elonext.ai.homologacao`, arm64-v8a, SDK alvo 35 |
+| Assinatura | mesma chave de depuração da 0.13.0: atualiza sem perder dados |
+| APK | 28.762.365 bytes, SHA-256 `faf11e225e837c99fb7e50eddf966fd11e15634a05001f25d1f05c3a77f0f142` |
+| Kit (ZIP) | 28.604.735 bytes, SHA-256 `78e0d27cf7cd2a0c3d224a05ea1e0df199ad0232f8da78765b0b5a822d917e36` |
+
+Testes de 2026-12-28 no computador: aplicativo 28, núcleo 1.022, 0 falhas, 19 pulados. Lint, regras do repositório, orquestração (43) e registro passaram.
+
+O kit foi exercitado no PowerShell 7 com um ADB falso, e a medição no emulador. Não foi executado no Windows nem no POCO.
+
+Os testes pulados estão sendo rodados com os modelos reais em computador x86-64. Já concluídos, sem falha: fala, pausas, sons do ambiente, locutor e entonação, texto em imagem, gestos, postura e objetos. Comandos informais falados por vozes sintéticas: 115 de 120. Falharam 2 de classificação de imagem: o conjunto de fotos original não está no repositório e a amostra refeita dá outro limiar.
+
+---
+
 # Build 0.13.0 (1300)
 
 | | Homologação | Release |
