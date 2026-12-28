@@ -6,66 +6,91 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
+import android.graphics.SurfaceTexture;
 import android.os.SystemClock;
+import android.view.TextureView;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
+import android.widget.FrameLayout;
+import java.util.function.BooleanSupplier;
 import tech.elonext.ai.design.Motion;
 import tech.elonext.ai.design.RobotState;
 
 /**
- * The ELONEXT character (Motion System V4): the approved picture, decoded once for the whole process, moved with small
- * canvas transforms. The face is never redrawn; the state is told by a mark outside of it ({@link #mark()}) and by a
- * text the screen owns. It opens no microphone and plays nothing: levels arrive already measured.
+ * The ELONEXT character: the official 3D model ({@link Robot3D}) playing the clip of the state, over the still picture of
+ * the same state, which stays when the phone cannot draw 3D or must be spared. The state is also told by a mark
+ * ({@link #mark()}) and by a text the screen owns. It opens no microphone and plays nothing: levels arrive already measured.
  * Nothing runs while it is off the screen, with animations off, saving battery, in a game, hot or short of memory.
  */
-final class RobotView extends View {
-    private static Bitmap face, avatar;
+final class RobotView extends FrameLayout implements TextureView.SurfaceTextureListener {
+    private static final long KEEP = 20_000, CHECK = 15_000;
+    private static final int[] STILL = {R.drawable.robo_idle, R.drawable.robo_listening, R.drawable.robo_thinking, R.drawable.robo_speaking,
+        R.drawable.robo_executing, R.drawable.robo_success, R.drawable.robo_warning, R.drawable.robo_error, R.drawable.robo_silent};   // order of RobotState
+    private static Bitmap picture, avatar;
+    private static RobotState pictured;
+    /** Why 3D is not used in this process, or null. Asked once: a phone that failed is not made to fail on every screen. */
+    private static volatile String refused;
+    private static int failures;   // the first may be a screen that left in the middle of the loading
 
-    /** The picture, shared by every instance and never recycled while the process lives. */
-    static synchronized Bitmap face(Context c, boolean small) {
-        Bitmap b = small ? avatar : face;
-        if (b == null) {
-            BitmapFactory.Options o = new BitmapFactory.Options();
-            o.inScaled = false;
-            b = BitmapFactory.decodeResource(c.getResources(), small ? R.drawable.robo_avatar : R.drawable.robo, o);
-            if (small) avatar = b; else face = b;
-        }
-        return b;
+    /** The small face of the conversation, shared and never recycled while the process lives. */
+    static synchronized Bitmap avatar(Context c) {
+        if (avatar == null) avatar = decode(c, R.drawable.robo_avatar);
+        return avatar;
+    }
+
+    private static synchronized Bitmap still(Context c, RobotState s) {
+        if (picture == null || pictured != s) { picture = decode(c, STILL[s.ordinal()]); pictured = s; }
+        return picture;
+    }
+
+    private static Bitmap decode(Context c, int id) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inScaled = false;
+        return BitmapFactory.decodeResource(c.getResources(), id, o);
     }
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF at = new RectF(), arc = new RectF();
-    private final java.util.function.BooleanSupplier still;
+    private final Rect crop = new Rect();
+    private final BooleanSupplier still;
     private final Mark mark;
+    private final Runnable check = this::check, leave = this::close;
     private RobotState state = RobotState.IDLE;
     private ValueAnimator motion;
-    private float p, level, blend = 1;
-    private boolean played;
+    private TextureView canvas;
+    private Robot3D engine;
+    private float p, level;
+    private boolean played, muted, live, playing;
     private int serial;
     private long lastLevel;
 
     /** @param still asks, when the motion would start, whether the phone can spare it (VisualPolicy). */
-    RobotView(Context c, java.util.function.BooleanSupplier still) {
+    RobotView(Context c, BooleanSupplier still) {
         super(c);
         this.still = still;
         mark = new Mark(c);
-        setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);   // the text beside it says the same, once
+        setWillNotDraw(false);
+        setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);   // the text beside it says the same, once
     }
 
     View mark() { return mark; }
 
     RobotState state() { return state; }
 
-    /** @param event number of the outcome being shown: a second success is a new event, a redraw of the first is not. */
-    void show(RobotState next, int event) {
+    /**
+     * @param event number of the outcome being shown: a second success is a new event, a redraw of the first is not
+     * @param muted answers in text only: where the body goes when an outcome ends
+     */
+    void show(RobotState next, int event, boolean muted) {
         boolean again = next.oneShot() && event != serial;
+        this.muted = muted;
         if (next == state && !again) return;
         serial = event;
-        state = next; level = 0; p = 0; played = false; blend = 0;
+        state = next; level = 0; played = false;
         mark.requestLayout();
         restart();
-        redraw();
     }
 
     /** A real level, 0..1, at most 20 times a second. Ignored in the states that have no sound. */
@@ -75,83 +100,125 @@ final class RobotView extends View {
         if (now - lastLevel < 50) return;
         lastLevel = now;
         level = 0.55f * level + 0.45f * Math.max(0f, Math.min(1f, rms));
-        if (isShown()) mark.postInvalidateOnAnimation();
+        if (!isShown()) return;
+        mark.postInvalidateOnAnimation();
+        if (playing) engine.level(level);
     }
 
     float level() { return level; }
 
-    boolean moving() { return motion != null; }
+    boolean moving() { return playing; }
 
-    private boolean canMove() {
-        return isAttachedToWindow() && isShown() && getWindowVisibility() == VISIBLE && ValueAnimator.areAnimatorsEnabled() && !still.getAsBoolean();
+    /** For the diagnosis screen: how the character is being drawn. */
+    String drawing() { return refused != null ? "imagem parada (" + refused + ")" : live ? "3D" : "imagem parada"; }
+
+    private boolean onScreen() { return isAttachedToWindow() && isShown() && getWindowVisibility() == VISIBLE; }
+
+    private static String support(Context c) {
+        android.app.ActivityManager m = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+        if (m == null || m.isLowRamDevice()) return "aparelho com pouca memória";
+        return m.getDeviceConfigurationInfo().reqGlEsVersion >= 0x30000 ? null : "sem OpenGL ES 3";
     }
 
     private void stop() {
-        if (motion == null) return;
-        motion.removeAllUpdateListeners(); motion.cancel(); motion = null;
+        if (motion != null) { motion.removeAllUpdateListeners(); motion.removeAllListeners(); motion.cancel(); motion = null; }
+        removeCallbacks(check);
+        if (engine != null) engine.pause();
+        playing = false;
+    }
+
+    /** Frees the graphics memory. The next time it is seen it loads again. */
+    void close() {
+        stop();
+        HOLD.removeCallbacks(leave);
+        if (engine != null) engine.close();
+        engine = null; live = false;
+        if (canvas != null) removeView(canvas);
+        canvas = null;
+        invalidate();
     }
 
     /** Call when the screen comes back or the power or animation settings may have changed. */
     void restart() {
         stop();
-        p = 0; blend = 1;
-        boolean once = state.oneShot();
-        if (once && played || state == RobotState.SILENT || !canMove()) {
-            if (once) { p = 1; played = true; }
-            redraw();
-            return;
+        invalidate(); mark.invalidate();
+        if (!onScreen()) return;
+        HOLD.removeCallbacks(leave);
+        boolean once = state.oneShot(), spare = still.getAsBoolean(), animated = ValueAnimator.areAnimatorsEnabled() && !spare, first = !played;
+        p = once ? 1 : 0;
+        played = true;
+        if (refused == null && engine == null && !spare) refused = support(getContext());
+        if (spare || refused != null) { if (engine != null || canvas != null) close(); }   // saving: the still picture costs nothing
+        else {
+            if (engine == null) {
+                engine = new Robot3D(getContext(), why -> HOLD.post(() -> failed(why)));
+                canvas = new TextureView(getContext());
+                canvas.setOpaque(false);
+                canvas.setSurfaceTextureListener(this);
+                addView(canvas, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+            }
+            // An outcome plays once. Coming back to the screen later shows where it ended, not the clip again.
+            RobotState rest = once ? state.after(muted) : state;
+            if (!animated || !once) engine.play(state.clip(), false, null, animated);
+            else if (first) engine.play(state.clip(), true, rest == state ? null : rest.clip(), true);
+            else engine.play(rest.clip(), false, null, rest != state);
+            playing = animated;
+            postDelayed(check, CHECK);
         }
-        if (once) played = true;
-        blend = 0;
+        boolean lively = state == RobotState.THINKING || state == RobotState.EXECUTING || state.audible() || state == RobotState.SUCCESS && first;
+        if (!animated || !lively) return;
         motion = ValueAnimator.ofFloat(0f, 1f);
         motion.setDuration(once ? Motion.ONCE : Motion.LOOP);
         motion.setInterpolator(new LinearInterpolator());
         motion.setRepeatCount(once ? 0 : ValueAnimator.INFINITE);
-        final long born = SystemClock.uptimeMillis();
-        motion.addUpdateListener(a -> {
-            p = (float) a.getAnimatedValue();
-            blend = Math.min(1f, (SystemClock.uptimeMillis() - born) / (float) Motion.STATE);
-            redraw();
-        });
+        motion.addUpdateListener(a -> { p = (float) a.getAnimatedValue(); mark.invalidate(); });
         if (once) motion.addListener(new android.animation.AnimatorListenerAdapter() {
             @Override public void onAnimationEnd(android.animation.Animator a) { motion = null; }
         });
         motion.start();
     }
 
-    private void redraw() { invalidate(); mark.invalidate(); }
+    private void failed(String why) {
+        android.util.Log.w("ELONEXT", "robô 3D: " + why);
+        if (++failures > 1) refused = why;
+        close();
+        restart();
+    }
+
+    /** The phone may get hot or low on battery with the same screen open. */
+    private void check() { if (still.getAsBoolean() || !ValueAnimator.areAnimatorsEnabled()) restart(); else postDelayed(check, CHECK); }
+
+    /** Off the screen: stop at once, and free the graphics memory if it does not come back soon. */
+    private void away() { stop(); level = 0; HOLD.removeCallbacks(leave); HOLD.postDelayed(leave, KEEP); }
+
+    private static final android.os.Handler HOLD = new android.os.Handler(android.os.Looper.getMainLooper());
 
     @Override protected void onAttachedToWindow() { super.onAttachedToWindow(); restart(); }
-    @Override protected void onDetachedFromWindow() { stop(); super.onDetachedFromWindow(); }
-    @Override public void onVisibilityAggregated(boolean visible) { super.onVisibilityAggregated(visible); if (visible) restart(); else { stop(); level = 0; } }
+    @Override protected void onDetachedFromWindow() { away(); super.onDetachedFromWindow(); }
+    @Override public void onVisibilityAggregated(boolean visible) { super.onVisibilityAggregated(visible); if (visible) restart(); else away(); }
 
-    private static float sin(float v) { return (float) Math.sin(2 * Math.PI * v); }
-    private static float pulse(float v) { return 0.5f - 0.5f * (float) Math.cos(2 * Math.PI * v); }
+    @Override public void onSurfaceTextureAvailable(SurfaceTexture st, int w, int h) { if (engine != null) engine.surface(st, w, h); }
+    @Override public void onSurfaceTextureSizeChanged(SurfaceTexture st, int w, int h) { if (engine != null) engine.surface(st, w, h); }
+    @Override public void onSurfaceTextureUpdated(SurfaceTexture st) { if (!live && engine != null) { live = true; invalidate(); } }
+    @Override public boolean onSurfaceTextureDestroyed(SurfaceTexture st) {
+        live = false; invalidate();
+        if (engine == null) return true;
+        engine.gone(st);
+        return false;
+    }
 
     @Override protected void onDraw(Canvas c) {
         float side = Math.min(getWidth(), getHeight());
-        if (side <= 0) return;
-        float unit = getResources().getDisplayMetrics().density, dy = 0, tilt = 0, z = 1, damp = (float) Math.exp(-4 * p);
-        if (motion != null) switch (state) {
-            case IDLE: dy = -2 * sin(p); z = 1 + .006f * pulse(p); break;
-            case LISTENING: dy = -1.6f * sin(p); tilt = -pulse(p); z = 1 + .012f * pulse(p); break;
-            case THINKING: dy = -2 * sin(p); tilt = 1.8f * sin(p); break;
-            case RESPONDING: dy = -1.4f * sin(3 * p); tilt = .8f * sin(2 * p); break;
-            case EXECUTING: dy = -1.5f * sin(2 * p); tilt = 1.5f * sin(p); break;
-            case SUCCESS: dy = -8 * damp * sin(p); z = 1 + .05f * Math.max(0, damp * sin(p)); break;
-            case ATTENTION: tilt = -2.8f * damp * sin(p); break;
-            case ERROR: tilt = 3 * damp * sin(2 * p); break;
-            default: break;
-        }
-        // 4 % of air on each side keeps the largest movement inside the view.
-        float size = side * 0.92f * z, cx = getWidth() / 2f, cy = getHeight() / 2f + dy * unit * blend;
-        c.save();
-        c.rotate(tilt * blend, cx, cy);
-        at.set(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2);
-        paint.setAlpha(255);
-        c.drawBitmap(face(getContext(), false), null, at, paint);
-        c.restore();
+        if (side <= 0 || live) return;
+        Bitmap b = still(getContext(), state);
+        if (b == null) return;
+        int half = Math.round(b.getWidth() / 2f * Robot3D.HALF / 1.525f), mid = b.getWidth() / 2;   // the pictures show 3.05 units of the same camera
+        crop.set(mid - half, mid - half, mid + half, mid + half);
+        at.set((getWidth() - side) / 2, (getHeight() - side) / 2, (getWidth() + side) / 2, (getHeight() + side) / 2);
+        c.drawBitmap(b, crop, at, paint);
     }
+
+    private static float pulse(float v) { return 0.5f - 0.5f * (float) Math.cos(2 * Math.PI * v); }
 
     /** The colour of a state, for the mark and for the text beside it. */
     static int color(RobotState s) {

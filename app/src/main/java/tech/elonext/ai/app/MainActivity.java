@@ -221,6 +221,12 @@ public final class MainActivity extends Activity {
         face();
     }
 
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        if (home != null) home.fit();
+        if (voiceMode != null) voiceMode.fit();
+    }
+
     @Override protected void onPause() { visible = false; PlaceWatcher.asker = null; super.onPause(); }
 
     @Override protected void onDestroy() {
@@ -228,6 +234,7 @@ public final class MainActivity extends Activity {
         // Activity recreated by a theme change (0.6.0 audit).
         core.voice().setView(null);
         if (recognizer != null) recognizer.destroy();
+        if (robot != null) robot.close();
         super.onDestroy();
     }
 
@@ -328,6 +335,7 @@ public final class MainActivity extends Activity {
         if (v.getParent() instanceof ViewGroup) ((ViewGroup) v.getParent()).removeView(v);
         content.removeAllViews();
         content.addView(v);
+        if (v instanceof ScrollView && ((ScrollView) v).getChildCount() == 1 && ((ScrollView) v).getChildAt(0) instanceof LinearLayout) Ui.breathe((LinearLayout) ((ScrollView) v).getChildAt(0));
         showTabs();
         face();
         Integer y = same || returning ? scrolls.get(screen) : null;
@@ -477,7 +485,7 @@ public final class MainActivity extends Activity {
         director.muted(muted);
         director.live(st);
         tech.elonext.ai.design.RobotState s = director.shown(t);
-        robot.show(s, director.serial());
+        robot.show(s, director.serial(), muted);
         long wait = director.pending(t);
         content.removeCallbacks(settle);
         if (wait > 0) content.postDelayed(settle, wait);
@@ -947,7 +955,7 @@ public final class MainActivity extends Activity {
             LinearLayout line = Ui.row(this), say = Ui.column(this);
             line.setGravity(Gravity.TOP);
             ImageView face = new ImageView(this);
-            face.setImageBitmap(RobotView.face(this, true));
+            face.setImageBitmap(RobotView.avatar(this));
             face.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 36), Ui.dp(this, 36));
             fp.setMarginEnd(Ui.dp(this, 12));
@@ -2326,7 +2334,7 @@ public final class MainActivity extends Activity {
             String[] f = s.split("\t");
             long id = Long.parseLong(f[0]);
             boolean active = f.length > 3 && "active".equals(f[3]);
-            Ui.add(col, Ui.card(this, Ui.body(this, f[2]), Ui.muted(this, f[1] + " · " + (active ? "ativo" : "desfeito")), Ui.actions(this,
+            Ui.add(col, Ui.card(this, Ui.body(this, f[2]), Ui.muted(this, kindName(f[1]) + " · " + (active ? "ativo" : "desfeito")), Ui.actions(this,
                 Ui.button(this, "Desfazer", false, v -> { core.ai.learning.rollback(id); refresh(); }),
                 Ui.danger(this, "Apagar", v -> { core.ai.learning.delete(id); refresh(); }))));
         }
@@ -2513,7 +2521,7 @@ public final class MainActivity extends Activity {
         tech.elonext.ai.governor.DeviceSnapshot snap = core.device.snapshot();
         tech.elonext.ai.governor.ModelRouting.Pick route = core.ai.lastRouting;
         if (route != null) b.append("Último modelo escolhido: ").append(route.model.id).append(" · pedido ").append(route.demand).append(" · ").append(route.reason).append('\n');
-        b.append("Personagem: ").append(effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL ? "parado para poupar o aparelho" : robot.moving() ? "animado" : "fora da tela ou em repouso").append('\n');
+        b.append("Personagem: ").append(effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL ? "parado para poupar o aparelho" : robot.moving() ? "animado" : "fora da tela ou em repouso").append(", ").append(robot.drawing()).append('\n');
         b.append("Efeitos visuais: ").append(effects(false)).append(" (").append(tech.elonext.ai.governor.VisualPolicy.why(snap, reduceMotion(), false)).append(")\n");
         b.append("Segurança: ").append(Security.atRest(this)).append(" · auditoria: ").append(core.ai.audit.verify()).append('\n');
         b.append("Proteções (Guardian):\n");
@@ -2543,7 +2551,16 @@ public final class MainActivity extends Activity {
     private View executions() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        Ui.add(col, Ui.card(this, Ui.muted(this, String.join("\n", core.ai.audit.recent(40)))));
+        java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("dd/MM HH:mm", new java.util.Locale("pt", "BR"));
+        LinearLayout list = Ui.card(this);
+        for (String line : core.ai.audit.recent(40)) {   // "time kind actor detail"
+            String[] f = line.split(" ", 4);
+            TextView t = Ui.muted(this, when.format(new java.util.Date(Long.parseLong(f[0]))) + "  " + (f.length > 3 && !f[3].isEmpty() ? f[3].replace("COMPLETED", "concluído") : f[1]));
+            t.setPadding(0, 0, 0, Ui.dp(this, 6));
+            list.addView(t);
+        }
+        if (list.getChildCount() == 0) list.addView(Ui.muted(this, "Nada executado ainda."));
+        Ui.add(col, list);
         Ui.add(col, Ui.card(this, Ui.label(this, "Evidências locais (últimos 30 dias)"), Ui.body(this, evidenceText(core.ai.evidence(30))),
             Ui.muted(this, "Contado só no aparelho, a partir das últimas 2000 respostas; nada é enviado. Para avaliar, toque e segure uma resposta.")));
         return root[0];

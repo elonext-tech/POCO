@@ -1,11 +1,12 @@
 # Design System V4 e identidade oficial 1.0
 
-Vale desde a 0.14.0. Substitui a "Titanium Edition" (planeta, azul). O app continua nativo: Android Views em Java, sem WebView, sem motor 3D e sem rede para desenhar.
+Vale desde a 0.14.0. Substitui a "Titanium Edition" (planeta, azul). O app continua nativo: Android Views em Java, sem WebView, sem biblioteca 3D e sem rede para desenhar.
 
 Fontes de verdade, ambas do proprietário:
 
 - **Identidade oficial 1.0:** logotipo A (Assinatura), ícones C (Curva), X no ícone do aplicativo.
-- **Design System V4:** telas, organização, personagem e comportamento.
+- **Design System V4:** telas, organização e comportamento.
+- **Robô 3D 1.0:** modelo, nove animações e imagens de reserva.
 
 | Camada | Arquivo | Prova no host |
 |---|---|---|
@@ -13,7 +14,8 @@ Fontes de verdade, ambas do proprietário:
 | Navegação: abas, seções e voltar | `design/Navigation.java` | `DesignSystemTest` (nenhuma tela antiga some) |
 | Estado do robô | `design/RobotState.java`, `RobotDirector.java` | `DesignSystemTest` |
 | Componentes | `app/.../Ui.java` | compilação, lint, capturas |
-| Robô | `app/.../RobotView.java` | capturas no emulador |
+| Modelo 3D | `design/GlbModel.java` | `RobotModelTest` |
+| Robô | `app/.../RobotView.java`, `Robot3D.java` | capturas no emulador |
 
 ## Marca
 
@@ -47,9 +49,18 @@ O kit não traz os demais. Eles seguem a mesma grade e o mesmo traço, como apoi
 
 ## Robô
 
-Uma imagem 2D carregada uma vez (`robo.webp`); o movimento é só deslocar, inclinar e escalar. Não há modelo 3D, e nenhum foi inventado: o 3D com rig fica para uma etapa futura.
+O modelo oficial `assets/elonext/robot.glb` (1,36 MB, 52.284 triângulos, sem textura) vai no APK byte a byte igual ao do pacote. Quem desenha é o OpenGL ES 3 do próprio Android, com dois arquivos de sombreamento nossos. Não foi preciso biblioteca: o Filament resolveria o glTF, mas somaria código nativo e mais memória por um único personagem.
 
-| Estado | De onde vem | Sinal |
+- **Animação por nome**, uma de cada vez. O rosto troca de uma vez; só o corpo desliza, em 180 ms.
+- **Fim de um resultado:** concluído e erro tocam uma vez e o robô volta ao estado vigente. Atenção fica, porque a pergunta continua de pé. O texto do resultado permanece mais tempo, para dar para ler.
+- **Onda no rosto:** as barras do clipe sobem com o volume medido. Sem medida, ficam baixas.
+- **Ritmo:** até cerca de 30 quadros por segundo, menos no silencioso. Se um quadro demora, o ritmo cai; acima de 120 ms por quadro, o robô fica parado.
+- **Memória:** um modelo por tela, mantido ao trocar entre Início e Modo de voz e liberado 20 s depois de sair da vista.
+- **Reserva:** as nove imagens WebP do pacote aparecem durante a carga, com "remover animações", ao poupar o aparelho, sem OpenGL ES 3, com pouca memória ou se o desenho falhar duas vezes.
+
+A luz é nossa, porque o modelo não traz luzes: segue a posição das luzes do estúdio do pacote e não fica idêntica ao render do Blender. O robô 2D anterior saiu do app e continua no histórico do Git. A aparência do 3D depende da aprovação do proprietário.
+
+| Estado | De onde vem | Sinal ao lado do texto |
 |---|---|---|
 | Repouso | nada em curso | ponto |
 | Escutando | microfone entregando áudio | onda azul pelo volume real |

@@ -25,7 +25,7 @@ final class HomeScreen {
         col.setPadding(m, Ui.dp(a, 12), m, Ui.dp(a, 16));
         view.addView(col);
         stage = new FrameLayout(a);
-        col.addView(stage, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 192)));
+        col.addView(stage, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.stage(a, 192)));
         hello = Ui.display(a, "");
         hello.setGravity(Gravity.CENTER);
         hello.setPadding(0, Ui.dp(a, 8), 0, 0);
@@ -53,8 +53,16 @@ final class HomeScreen {
         for (String[] r : rows) col.addView(Ui.listRow(a, HubScreen.icon(r[0]), Navigation.find(r[0]).title, r[1], v -> a.show(r[0])));
     }
 
+    /** The phone was turned: the character takes the side that fits. */
+    void fit() {
+        stage.getLayoutParams().height = Ui.stage(a, 192); stage.requestLayout();
+        if (stage.getChildCount() == 0) return;
+        View robot = stage.getChildAt(0);
+        robot.getLayoutParams().width = robot.getLayoutParams().height = Ui.stage(a, 192); robot.requestLayout();
+    }
+
     void mount(RobotView robot, String owner) {
-        Ui.place(robot, stage, new FrameLayout.LayoutParams(Ui.dp(a, 192), Ui.dp(a, 192), Gravity.CENTER));
+        Ui.place(robot, stage, new FrameLayout.LayoutParams(Ui.stage(a, 192), Ui.stage(a, 192), Gravity.CENTER));
         Ui.place(robot.mark(), markSlot, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT));
         hello.setText(owner == null || owner.trim().isEmpty() ? "Olá." : "Olá, " + owner.trim() + ".");
     }

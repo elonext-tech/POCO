@@ -69,7 +69,7 @@ final class HubScreen {
         col.addView(Ui.section(a, "Versão"));
         col.addView(Ui.listRow(a, 0, "Aplicativo", null, Ui.technical(a, BuildConfig.VERSION_NAME), null));
         col.addView(Ui.listRow(a, 0, "Código da versão", null, Ui.technical(a, String.valueOf(BuildConfig.VERSION_CODE)), null));
-        col.addView(Ui.listRow(a, 0, "Pacote", null, Ui.technical(a, a.getPackageName()), null));
+        col.addView(Ui.listRow(a, 0, "Pacote", a.getPackageName(), null, null));
         col.addView(Ui.listRow(a, 0, "Android", null, Ui.technical(a, android.os.Build.VERSION.RELEASE), null));
         if (BuildConfig.DEBUG) Ui.add(col, Ui.muted(a, "Versão de homologação, para teste do proprietário. Não é a versão final."));
         col.addView(Ui.section(a, "Mais informações"));
@@ -83,7 +83,7 @@ final class HubScreen {
         LinearLayout col = Ui.column(a);
         for (tech.elonext.ai.design.RobotState s : tech.elonext.ai.design.RobotState.values()) {
             RobotView r = new RobotView(a, () -> true);
-            r.show(s, 1);
+            r.show(s, 1, false);
             View mark = r.mark();
             mark.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, Ui.dp(a, 24)));
             col.addView(Ui.listRow(a, 0, s.label, s.detail, mark, null));

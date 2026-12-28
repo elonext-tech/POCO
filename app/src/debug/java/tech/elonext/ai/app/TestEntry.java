@@ -41,7 +41,7 @@ public final class TestEntry extends Activity {
             float level = i.getFloatExtra("nivel", 0);
             then = a -> a.robot.postDelayed(() -> {   // depois que a tela pôs o estado real; o próximo acontecimento real o traz de volta
                 if (a.voiceMode != null) a.voiceMode.status(st, st == tech.elonext.ai.design.RobotState.SILENT, null);
-                a.robot.show(st, (int) android.os.SystemClock.uptimeMillis());
+                a.robot.show(st, (int) android.os.SystemClock.uptimeMillis(), true);
                 for (int n = 1; n < 30; n++) a.robot.postDelayed(() -> a.robot.level(level), 60L * n);
             }, 700);
         }

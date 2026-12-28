@@ -577,6 +577,7 @@ try {
                     Read-State "depois de reconhecer a voz" | Out-Null
                     if ($porta) { Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 1; Shell "am start -W -n $Main" 60 | Out-Null }   # sem a tecla Voltar, a janela do resultado ficaria sobre as telas seguintes
                     if ($pl -match "instale o detector") { Add-Result "V1" "Reconhecer fala gravada" "pendente" "reconhecimento de voz nao instalado; baixe em Modulos > Modelos (depende da sua autorizacao)" }
+                    elseif (-not $pl) { Add-Result "V1" "Reconhecer fala gravada" "pendente" "nao consegui ler o resultado na tela em 150 s: $(if ($script:falhaLeitura) { $script:falhaLeitura } else { 'nenhum texto do reconhecimento apareceu' })" }
                     else { Add-Result "V1" "Reconhecer fala gravada (4 comandos sinteticos, 2 frases de pessoas)" $(if ($sim.Count -ge 5) { "aprovado" } else { "reprovado" }) "$($sim.Count) de 6 em $($r.desempenho.voz_ms) ms$(if ($nao.Count) { '; errou: ' + ($nao -join ', ') })" }
                 }
             }
@@ -590,10 +591,20 @@ try {
 
     # latencia medida pelo proprio aplicativo, por tipo de resposta (ultimos 30 dias)
     if (Want "LT") {
-        $lat = Read-Latency; $r.desempenho.latencia_do_aplicativo = $lat
+        Awake; Wait-Free | Out-Null
+        $lat = Read-Latency; if (-not $lat.Count) { Start-Sleep -Seconds 4; $lat = Read-Latency }; $r.desempenho.latencia_do_aplicativo = $lat
         $cmd = @($LatComandos | Where-Object { $lat[$_] } | ForEach-Object { $lat[$_].mediana })
         $pior = ($cmd | Measure-Object -Maximum).Maximum
         Add-Result "LT" "Comandos respondidos em ate 500 ms (mediana do aplicativo)" $(if (-not $cmd.Count) { "pendente" } elseif ($pior -le 500) { "aprovado" } else { "reprovado" }) $(if ($cmd.Count) { "pior mediana: $pior ms; limite escolhido pelo roteiro" } else { "o aplicativo nao mostrou a latencia" })
+    }
+
+    # robo 3D: o aplicativo registra quando o modelo ficou pronto ou por que ficou a imagem parada
+    if (Want "RB") {
+        Shell "am force-stop $Pkg; logcat -c" | Out-Null; Shell "am start -W -n $Main" 60 | Out-Null; $lg = ""
+        foreach ($i in 1..15) { Start-Sleep -Seconds 2; $lg = Shell "logcat -d -s ELONEXT | grep 3D"; if ($lg) { break } }
+        $r.desempenho.robo_3d = "$lg".Trim(); $ms = Num $lg "3D pronto em (\d+) ms"
+        $poupa = (Shell "settings get global low_power") -match "1"
+        Add-Result "RB" "Robo 3D oficial desenhado pelo celular" $(if ($null -ne $ms) { "aprovado" } elseif ($lg) { "reprovado" } else { "pendente" }) $(if ($null -ne $ms) { "pronto em $ms ms" } elseif ($lg) { "ficou a imagem parada: $lg" } elseif ($poupa) { "economia de bateria ligada: o aplicativo usa a imagem parada de proposito" } else { "o aplicativo nao registrou o desenho em 30 s" })
     }
 
     # ------------------------------------------------------------ 8. estabilidade e segundo plano

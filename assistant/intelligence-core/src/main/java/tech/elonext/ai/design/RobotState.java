@@ -15,6 +15,15 @@ public enum RobotState {
     public final String label, detail;
     RobotState(String label, String detail) { this.label = label; this.detail = detail; }
 
+    /** Name of the clip in the official 3D model (contract of ELONEXT_ROBO_3D_V1). Clips are played by name, never by index. */
+    public String clip() { return this == RESPONDING ? "SPEAKING" : this == ATTENTION ? "WARNING" : name(); }
+
+    /**
+     * What the body does once the clip of an outcome ends: success and error go back to the state in force; attention
+     * stays, because the question it stands for is still waiting for the owner.
+     */
+    public RobotState after(boolean muted) { return this == SUCCESS || this == ERROR ? muted ? SILENT : IDLE : this; }
+
     /** Success, attention and error play once and then keep their still icon. */
     public boolean oneShot() { return this == SUCCESS || this == ATTENTION || this == ERROR; }
 

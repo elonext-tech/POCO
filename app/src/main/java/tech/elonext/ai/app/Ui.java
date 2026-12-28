@@ -400,6 +400,24 @@ final class Ui {
         parent.addView(v, lp);
     }
 
+    /** Side of the character: smaller with the phone on its side, so that the field and the microphone stay in sight. */
+    static int stage(Context c, int side) { return dp(c, c.getResources().getConfiguration().screenHeightDp < 480 ? 104 : side); }
+
+    /** Air at the top of a page and below each ruled block, for screens whose first or next piece brings none of its own. */
+    static void breathe(LinearLayout page) {
+        int air = dp(page.getContext(), 12);
+        for (int i = 0; i < page.getChildCount(); i++) {
+            View v = page.getChildAt(i), before = i == 0 ? null : page.getChildAt(i - 1);
+            if (v instanceof Flat && ((Flat) v).getChildCount() > 1 && ((Flat) v).getChildAt(((Flat) v).getChildCount() - 1) instanceof Flat) {   // filled after card(): one line, not two
+                v.setBackground(null); v.setPadding(0, v.getPaddingTop(), 0, 0);
+            }
+            if (v.getVisibility() == View.GONE || before != null && (!(before instanceof Flat) || v instanceof Flat)) continue;
+            LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) v.getLayoutParams();
+            int has = lp.topMargin + (v.getBackground() == null || v instanceof Flat ? v.getPaddingTop() : 0);
+            if (has < air) { lp.topMargin += air - has; v.setLayoutParams(lp); }
+        }
+    }
+
     /** A row of a list: icon, title, one line of explanation and what is at the end (chevron, state or switch). */
     static LinearLayout listRow(Context c, int icon, CharSequence title, CharSequence detail, View end, View.OnClickListener l) {
         LinearLayout r = new Flat(c);

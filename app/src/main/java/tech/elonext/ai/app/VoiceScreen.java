@@ -30,7 +30,7 @@ final class VoiceScreen {
         col.setPadding(m, Ui.dp(a, 12), m, Ui.dp(a, 12));
         view.addView(col);
         stage = new FrameLayout(a);
-        col.addView(stage, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(a, 220)));
+        col.addView(stage, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Ui.stage(a, 220)));
         title = Ui.display(a, "");
         title.setGravity(Gravity.CENTER);
         title.setPadding(0, Ui.dp(a, 8), 0, 0);
@@ -87,9 +87,17 @@ final class VoiceScreen {
         return c;
     }
 
+    /** The phone was turned: the character takes the side that fits. */
+    void fit() {
+        stage.getLayoutParams().height = Ui.stage(a, 220); stage.requestLayout();
+        if (stage.getChildCount() == 0) return;
+        View robot = stage.getChildAt(0);
+        robot.getLayoutParams().width = robot.getLayoutParams().height = Ui.stage(a, 216); robot.requestLayout();
+    }
+
     void mount(RobotView robot) {
         shown = null;
-        Ui.place(robot, stage, new FrameLayout.LayoutParams(Ui.dp(a, 216), Ui.dp(a, 216), Gravity.CENTER));
+        Ui.place(robot, stage, new FrameLayout.LayoutParams(Ui.stage(a, 216), Ui.stage(a, 216), Gravity.CENTER));
         Ui.place(robot.mark(), markSlot, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.CENTER));
     }
 
