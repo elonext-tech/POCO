@@ -25,7 +25,9 @@ android {
         versionCode = v[0].toInteger() * 10000 + v[1].toInteger() * 100 + v[2].toInteger()
         versionName = appVersion + (lite ? '-lite' : '')
         buildConfigField 'boolean', 'LITE', "${lite}"
-        manifestPlaceholders['appLabel'] = 'ELONEXT ULTRA'
+        // Nome público completo nas telas do Android; o curto na tela inicial, onde o completo seria cortado.
+        manifestPlaceholders['appLabel'] = 'ELONEXT AI UNIVERSAL'
+        manifestPlaceholders['homeLabel'] = 'ELONEXT AI'
         // Central ELONEXT NEXUS: só o endereço. Nenhuma chave de provedor entra no aplicativo.
         buildConfigField 'String', 'NEXUS_URL', '"' + providers.gradleProperty('elonextNexus').getOrElse('https://elonext-nexus.junhodorval649.workers.dev') + '"'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
@@ -55,7 +57,7 @@ android {
     buildTypes {
         // Instala ao lado do aplicativo assinado, sem tocar nos dados dele.
         // Não depurável: vai para um celular com dados pessoais, e a medição fica igual à do aplicativo final.
-        debug { debuggable = false; applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao'; manifestPlaceholders['appLabel'] = 'ELONEXT Teste' }
+        debug { debuggable = false; applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao'; manifestPlaceholders['appLabel'] = 'ELONEXT Teste'; manifestPlaceholders['homeLabel'] = 'ELONEXT Teste' }
         release {
             minifyEnabled = false
             if (signRelease) signingConfig = signingConfigs.release
@@ -84,6 +86,9 @@ dependencies {
     implementation project(':memory')
     implementation project(':battery')
     implementation project(':instant-core')
+    implementation libs.credentials
+    implementation libs.credentials.play
+    implementation libs.googleid
     testImplementation libs.junit
     testImplementation libs.robolectric
     testImplementation libs.androidx.test.ext

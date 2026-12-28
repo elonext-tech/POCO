@@ -1,13 +1,14 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-28. Código em 0.16.0 (1600); a última instalação confirmada no celular é a 0.13.2.
-- **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro como primeiro aparelho homologado.
+- **Atualizado:** 2026-12-28. Código em 0.17.0 (1700); a última instalação confirmada no celular é a 0.13.2.
+- **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro só como primeiro aparelho de teste (`docs/app/APARELHOS.md`).
 - **Branch:** `claude/beautiful-cannon-i7wcnt`. O último commit é o topo do branch.
-- **main:** `17d0482`, com a 0.15.0: o PR 3 recebeu merge do proprietário em 28/12/2026. A 0.16.0 está neste branch, em PR novo; novo merge exige outra ordem.
-- **No APK:** ELONEXT ULTRA (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
+- **main:** `8c828b8`, com a 0.16.0 (merge do proprietário em 28/12/2026). A 0.17.0 está neste branch, em PR novo; novo merge exige outra ordem.
+- **No APK:** ELONEXT AI UNIVERSAL (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
 - **Fora do APK:** pilares 02 e 07. O motivo está em `app/README.md`.
-- **Testes:** núcleo 1.072 (22 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
+- **Testes:** núcleo 1.099 (22 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
 - **Corrigido nesta rodada:** notificações e agenda ficavam no histórico; compromisso que acaba à meia-noite aparecia no dia seguinte; mensagem de conversa não era reconhecida como mensagem; última letra de botões cortada.
+- **0.17.0 (issue 5):** perfil por capacidade, captura que abre em qualquer Android, causa do som ruim, login Google nativo, SDK NEXUS `a44a987`. Evidências e lista única de pendências: `reports/app/HOMOLOGACAO-0.17.0.md`. **Não repetir:** Qwen3-ASR, Whisper small e filtro WebRTC foram medidos e recusados.
 - **0.16.0:** central NEXUS (`docs/app/NEXUS.md`, revisão `fdd938b`), voz e achados P2 e P3. Evidências, assinatura, migração e roteiro: `reports/app/HOMOLOGACAO-0.16.0.md`. Ensaio local da central: `tools/nexus/central-local.mjs`. App Check preparado e desligado: `docs/app/APP_CHECK.md`.
 - **0.15.0:** voz, segundo plano e segurança. Evidências e pendências: `reports/app/HOMOLOGACAO-0.15.0.md`; segurança: `docs/app/SEGURANCA.md`. Peças novas: `language/SaidOrders`, `voice/HeardRepair`, `voice/VoiceTrial`, tipo `ouvido` no `Lexicon`, `VoiceService.back/offer`.
 - **Não refazer:** o visual da 0.14.0 foi aprovado; o Parakeet pt-BR foi avaliado e recusado; as listas `final` do corpus de voz são só para a medição final. O NEXUS foi autorizado em 28/12/2026; Firebase App Check espera a prova no aparelho.
@@ -17,7 +18,7 @@
 - **0.13.1:** eco em aparelho sem cancelamento, nome e pedidos falados, kit de homologação. Comparação com os pilares 02 e 07: `docs/app/PILARES_02_07.md`.
 - **Pendente:** homologação no aparelho, assinatura com a chave atual, revisão independente, critérios físicos dos pilares, avaliação do pilar 07 com voz real.
 - **Bloqueios:** o POCO está ligado ao notebook por Wi-Fi, mas a sessão na nuvem não alcança a rede local; os testes físicos rodam no notebook, pelo kit; a chave de assinatura está só com o proprietário.
-- **Próxima ação:** o proprietário roda `ELONEXT-Teste-Automatico-0.16.0.bat` (segunda rodada), lê as frases em Voz › Teste de voz e devolve o `ENVIAR-elonext-auto-*.zip`. Causas da primeira: `reports/app/POCO-2026-12-28.md`.
+- **Próxima ação:** o proprietário roda `ELONEXT-Teste-Automatico-0.17.0.bat` (segunda rodada), lê as frases em Voz › Teste de voz e devolve o `ENVIAR-elonext-auto-*.zip`. Causas da primeira: `reports/app/POCO-2026-12-28.md`.
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug

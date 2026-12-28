@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.17.0 (em homologação)
+
+- Para qualquer Android 8.1 ou mais novo com processador ARM de 64 bits. O aplicativo mede o aparelho e escolhe o perfil (leve, equilibrado, avançado ou recuperação segura); em Modelos › Perfil do aparelho você muda e volta ao automático. Classes e limites: `docs/app/APARELHOS.md`.
+- Entrar com Google dentro do aplicativo, sem convite, código nem senha. Precisa do cadastro do aplicativo no Firebase; sem ele ou sem os serviços do Google, oferece o navegador. Conta feita por convite pode ser vinculada ao Google.
+- Microfone: tenta outros jeitos de abrir quando o aparelho recusa o primeiro, percebe quando o Android silencia o app e acompanha a troca de fone.
+- O app explica por que ouviu mal: baixo, estourado, cortado no começo ou no fim, com ruído ou silenciado. O "Teste de voz" compara os modos de captação.
+- Mais jeitos de falar: "zap" ou "free fire" sozinhos, "liga pro 190" (abre o discador, sem ligar), "q q é…".
+- Sem a voz instalada, o reconhecimento do celular só é usado se não sair do aparelho ou depois do seu "sim".
+- Letra grande em tela estreita não corta mais os nomes das abas nem quebra títulos.
+- "Desconectar" também remove o aparelho da conta. Ao trocar de conta, a sincronização volta desligada.
+- Nome público ELONEXT AI UNIVERSAL ("ELONEXT AI" na tela inicial). Visual, pacote, permissões, assinatura e dados iguais aos da 0.16.0.
+
 ## Aplicativo ELONEXT 0.16.0 (em homologação)
 
 - Central ELONEXT NEXUS, em Conhecimento › Pesquisa online: responde o que o aparelho não sabe, com a fonte. Começa desligada; sem ela ou sem internet, tudo continua funcionando no celular.

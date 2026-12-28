@@ -20,7 +20,8 @@ class AppPolicy(unittest.TestCase):
         self.build = (ROOT / "app/build.gradle").read_text(encoding="utf-8")
 
     def test_only_known_permissions(self):
-        names = {p.get(ANDROID + "name").rsplit(".", 1)[1] for p in self.manifest.iter("uses-permission")}
+        names = {p.get(ANDROID + "name").rsplit(".", 1)[1] for p in self.manifest.iter("uses-permission")
+                 if p.get("{http://schemas.android.com/tools}node") != "remove"}   # tirar uma de biblioteca não é pedir
         self.assertEqual(names, ALLOWED)
 
     def test_no_overlay_no_battery_bypass_no_shared_backup(self):
@@ -76,8 +77,18 @@ class AppPolicy(unittest.TestCase):
         lock = (ROOT / "app/gradle.lockfile").read_text()
         runtime = "\n".join(l for l in lock.splitlines() if "releaseRuntimeClasspath" in l)
         self.assertIn("kotlin-stdlib", runtime, "sem a trava de release não há o que conferir")
-        for word in ("firebase", "crashlytics", "analytics", "play-services", "admob", "sentry", "onnxruntime-android"):
+        for word in ("firebase", "crashlytics", "analytics", "measurement", "play-services-ads", "admob", "sentry", "onnxruntime-android"):
             self.assertNotIn(word, runtime)
+        # Login com Google pedido pelo proprietário (issue 5, P1): só o que o Credential Manager traz.
+        google = {l.split(":")[1] for l in runtime.splitlines() if l.startswith("com.google.android.gms:")}
+        self.assertEqual(google, {"play-services-auth", "play-services-auth-api-phone", "play-services-auth-base", "play-services-auth-blockstore", "play-services-base",
+                                  "play-services-basement", "play-services-fido", "play-services-identity-credentials", "play-services-tasks"})
+
+    def test_google_login_opens_no_door(self):
+        text = (ROOT / "app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+        for name in ("androidx.profileinstaller.ProfileInstallReceiver", "androidx.startup.InitializationProvider",
+                     "com.google.android.gms.auth.api.signin.RevocationBoundService", "android.permission.USE_FINGERPRINT"):
+            self.assertRegex(text, re.escape(name) + r'"[^>]*tools:node="remove"')
 
     def test_phone_test_script_is_silent_and_harmless(self):
         text = (ROOT / "tools/homologation/automatico/auto.ps1").read_text(encoding="ascii")

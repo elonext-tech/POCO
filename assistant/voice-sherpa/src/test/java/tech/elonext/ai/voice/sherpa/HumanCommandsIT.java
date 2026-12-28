@@ -67,8 +67,63 @@ class HumanCommandsIT {
         Files.write(new File("build/reports/voice/escuta-de-fundo.md").toPath(), r.getBytes(StandardCharsets.UTF_8));
     }
 
+    /**
+     * More than an hour of other people reading (FLEURS pt_br dev), as a television or a conversation nearby: how many times
+     * an hour the name is heard where nobody said it. Recordings on a computer; a phone in a room must repeat it.
+     */
+    @Test void falseCallsPerHour() throws IOException {
+        String m = System.getProperty("elx.voice", ""), f = System.getProperty("elx.fleurs", "");
+        Assumptions.assumeTrue(!m.isEmpty() && !f.isEmpty(), "modelos ou FLEURS ausentes");
+        File[] wavs = new File(f, "dev").listFiles((d, n) -> n.endsWith(".wav"));
+        Assumptions.assumeTrue(wavs != null && wavs.length > 0, "FLEURS ausente");
+        Arrays.sort(wavs);
+        long total = 0; List<String> woke = new ArrayList<>();
+        try (SpeechEngines.Recognizer asr = recognizer(new File(m)); SpeechEngines.Vad vad = SherpaVoice.silero(new File(m, "silero-vad-v5.bin"), 1)) {
+            Endpointer.Config cfg = new Endpointer.Config();
+            long[] now = {0};
+            Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(null), new VoiceDiagnostics(), new Listener.Sink() {
+                @Override public void onWake() { woke.add("?"); }
+                @Override public void onTurn(String t, VoiceDiagnostics.Turn d) { woke.add(d.text); }
+            }, () -> now[0], cfg);
+            l.setWholeOrder(KNOWS::wholeOrder); l.setSettled(KNOWS::knownOrder);
+            for (File w : wavs) {
+                Wav.Audio a;
+                try (InputStream in = Files.newInputStream(w.toPath())) { a = Wav.read(in); }
+                float[] x = a.sampleRate == 16000 ? a.samples : Wav.resample(a.samples, a.sampleRate, 16000);
+                l.feed(x, 0, x.length);
+                l.feed(new float[16000], 0, 16000);
+                total += x.length + 16000;
+                now[0] += (x.length + 16000) / 16;
+                l.endSession();     // each false call counts on its own: a session it opened does not hide the next
+            }
+        }
+        long calls = woke.stream().filter("?"::equals).count();
+        woke.removeIf("?"::equals);
+        String r = String.format(Locale.ROOT, "Fala alheia: %.2f h, %d chamadas falsas (%.2f por hora)%s%n", total / 16000. / 3600, calls, calls * 3600 * 16000. / total, woke.isEmpty() ? "" : ": " + woke);
+        System.out.println(r);
+        Files.write(new File("build/reports/voice/chamadas-falsas.md").toPath(), r.getBytes(StandardCharsets.UTF_8));
+    }
+
     /** Another recognizer of the same kind to compare, or empty for the one the app installs. */
     private static String asrDir() { return System.getProperty("elx.human.asr", ""); }
+
+    /** The recognizer under test, chosen by the folder's name; only Parakeet and Whisper base are offered by the app. */
+    private static SpeechEngines.Recognizer recognizer(File models) {
+        if (asrDir().isEmpty()) return SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), 4);
+        File d = new File(asrDir());
+        if (d.getName().contains("whisper")) return SherpaVoice.whisper(d, d.getName().contains("small") ? "small" : "base", 4);
+        if (!d.getName().contains("qwen")) return SherpaVoice.parakeet(d, 4);
+        return SherpaVoice.recognizer("qwen3-asr-0.6b-int8", com.k2fsa.sherpa.onnx.OfflineModelConfig.builder().setQwen3Asr(com.k2fsa.sherpa.onnx.OfflineQwen3AsrModelConfig.builder()
+            .setConvFrontend(new File(d, "conv_frontend.onnx").getPath()).setEncoder(new File(d, "encoder.int8.onnx").getPath()).setDecoder(new File(d, "decoder.int8.onnx").getPath())
+            .setTokenizer(new File(d, "tokenizer").getPath()).build()).setTokens("").setNumThreads(4).setDebug(false).build());
+    }
+
+    /** Resident memory of this process now, in MB (Linux only; 0 elsewhere). */
+    private static long residentMb() {
+        try { for (String l : Files.readAllLines(new File("/proc/self/status").toPath())) if (l.startsWith("VmRSS:")) return Long.parseLong(l.replaceAll("\\D", "")) / 1024; }
+        catch (IOException e) { return 0; }
+        return 0;
+    }
 
     private static final tech.elonext.ai.core.Intelligence KNOWS = SpokenCommandsIT.assistant(new ArrayList<>());
 
@@ -76,7 +131,9 @@ class HumanCommandsIT {
     private static void listen(File models, File corpus, String set, File cache) throws IOException {
         List<Object> clips = (List<Object>) Json.parse(new String(Files.readAllBytes(new File(corpus, set + ".json").toPath()), StandardCharsets.UTF_8));
         StringBuilder b = new StringBuilder();
-        try (SpeechEngines.Recognizer asr = SherpaVoice.parakeet(asrDir().isEmpty() ? new File(models, "parakeet-tdt-0.6b-v3-int8.d") : new File(asrDir()), 4);
+        long before = residentMb(), top = 0;
+        List<Long> took = new ArrayList<>();
+        try (SpeechEngines.Recognizer asr = recognizer(models);
              SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
             for (Object o : clips) {
                 Map<String, Object> c = (Map<String, Object>) o;
@@ -87,19 +144,25 @@ class HumanCommandsIT {
                 Endpointer.Config cfg = new Endpointer.Config();
                 vad.reset();
                 Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(null), new VoiceDiagnostics(),
-                    (t, d) -> turns.add(t), () -> 0L, cfg);
+                    (t, d) -> { turns.add(t); took.add(d.recognizeMs); }, () -> 0L, cfg);
                 l.setWholeOrder(KNOWS::wholeOrder);
                 l.setSettled(KNOWS::knownOrder);
                 l.startSession();
                 float[] padded = new float[x.length + 40000];
                 System.arraycopy(x, 0, padded, 8000, x.length);
                 l.feed(padded, 0, padded.length);
+                top = Math.max(top, residentMb());
                 Object cond = c.get("condicao");
                 b.append(c.get("id")).append('\t').append(cond == null ? "original" : cond).append('\t')
                  .append((c.get("expect") == null ? "none" : ((Map<String, Object>) c.get("expect")).getOrDefault("command", "none"))).append('\t').append(c.get("text")).append('\t').append(String.join(" / ", turns)).append('\n');
             }
         }
         Files.write(cache.toPath(), b.toString().getBytes(StandardCharsets.UTF_8));
+        Collections.sort(took);
+        String cost = took.isEmpty() ? "" : String.format(Locale.ROOT, "%s: %d falas, reconhecimento p50 %d ms, p95 %d ms, memória do processo +%d MB (computador)%n", set, took.size(),
+            took.get(took.size() / 2), took.get(took.size() * 95 / 100), top - before);
+        System.out.print(cost);
+        Files.write(new File(cache.getPath().replace(".tsv", "-custo.txt")).toPath(), cost.getBytes(StandardCharsets.UTF_8));
     }
 
     private static void score(String set, File cache, StringBuilder rep) throws IOException {

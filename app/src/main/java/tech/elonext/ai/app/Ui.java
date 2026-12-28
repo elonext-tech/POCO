@@ -120,8 +120,9 @@ final class Ui {
             t.setTag(name);
             t.addView(glyph(a, OFF[i], MUTED), new LinearLayout.LayoutParams(dp(a, 24), dp(a, 24)));
             TextView l = text(a, name, 12, MUTED, false);
-            l.setSingleLine(true); l.setGravity(Gravity.CENTER); l.setPadding(0, dp(a, 4), 0, 0);
-            t.addView(l);
+            l.setSingleLine(true); l.setGravity(Gravity.CENTER); l.setPadding(dp(a, 2), dp(a, 4), dp(a, 2), 0);
+            t.addView(l, full());
+            fitWords(l, interBold, String.join(" ", tech.elonext.ai.design.Navigation.TABS));   // all four in the same size
             t.setBackground(new RippleDrawable(ColorStateList.valueOf(Palette.alpha(ACCENT, 0x30)), null, round(a, 0xFFFFFFFF, 16, 0)));
             t.setOnClickListener(v -> a.show(name));
             bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -165,7 +166,21 @@ final class Ui {
         return t;
     }
 
-    static TextView display(Context c, CharSequence s) { TextView t = brand(text(c, s, 32, TEXT, true), 32, 37); t.setLetterSpacing(-0.02f); heading(t); return t; }
+    /** Big letters on a narrow screen: the text gets only as small as its longest word needs, so no word is cut or broken. */
+    private static void fitWords(TextView t, android.graphics.Typeface widest, String words) {
+        float full = t.getTextSize();
+        t.addOnLayoutChangeListener((v, l, top, r, b, ol, ot, or, ob) -> {
+            int room = r - l - t.getPaddingLeft() - t.getPaddingRight();
+            if (room <= 0) return;
+            android.text.TextPaint p = new android.text.TextPaint(t.getPaint());
+            p.setTypeface(widest); p.setTextSize(full);
+            float longest = 0;
+            for (String w : (words == null ? t.getText().toString() : words).split("\\s+")) longest = Math.max(longest, p.measureText(w));
+            float size = longest <= room ? full : (float) Math.floor(full * room / longest * 0.96f);
+            if (size != t.getTextSize()) t.post(() -> t.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size));
+        });
+    }
+    static TextView display(Context c, CharSequence s) { TextView t = brand(text(c, s, 32, TEXT, true), 32, 37); t.setLetterSpacing(-0.02f); heading(t); fitWords(t, t.getTypeface(), null); return t; }
     static TextView title(Context c, CharSequence s) { TextView t = brand(text(c, s, 22, TEXT, true), 22, 28); t.setPadding(0, dp(c, 16), 0, dp(c, 8)); heading(t); return t; }
     static TextView label(Context c, CharSequence s) { TextView t = brand(text(c, s, 16, TEXT, true), 16, 22); t.setPadding(0, dp(c, 4), 0, dp(c, 4)); return t; }
     /** Name of a group of rows. */

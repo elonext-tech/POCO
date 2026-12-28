@@ -1,3 +1,11 @@
+# Build 0.17.0 (1700), candidata
+
+APK de teste arm64, 29.051.831 bytes, SHA-256 `e52b364970601de3b2a4a1e84cd2d8208f6184e86a9146eed56c2795a6f485e1`. Mesmo pacote, chave de teste e permissões da 0.16.0. Certificado de teste: SHA-256 `05bd7cec452185f894a6ea91c7c89c3d6493083f0c911cb7ffc578ac1b999eef`, SHA-1 `0d89cfeea4e74d0e4a256d14a3f1d60d8f4b9d6f`.
+
+Release sem assinatura, SHA-256 `10ee9dede33b715d97b1c379554396dcd6e52750566d05eaa349395dc7008221`. Evidências e pendências: [HOMOLOGACAO-0.17.0.md](HOMOLOGACAO-0.17.0.md). Ainda não rodou em celular.
+
+---
+
 # Build 0.16.0 (1600), candidata para a segunda rodada no POCO
 
 APK de teste arm64, 26.405.581 bytes, SHA-256 `5439941ddc3b5790da3279d6d4ff7b16911be1eec2d7a96df405b031841b2d21`, com o mesmo pacote, a mesma chave de teste e as mesmas permissões da 0.15.0. Release sem assinatura, SHA-256 `4f96ed42fa604f33b44f78be74319d6a6306ea8c8232813f7edc84a1d39d230d`.

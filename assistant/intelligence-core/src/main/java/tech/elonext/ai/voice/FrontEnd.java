@@ -70,6 +70,9 @@ public final class FrontEnd {
         return db;
     }
 
+    /** Another microphone took over: what was learned about the last one does not describe it. */
+    public void restart(double gain) { gainDb = clampGain(gain); noiseDb = -70.0; speechDb = Double.NaN; heardFrames = 0; }
+
     private static double clampGain(double g) { return Math.max(0, Math.min(MAX_GAIN_DB, g)); }
 
     public double noiseDb() { return noiseDb; }

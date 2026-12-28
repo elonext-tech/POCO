@@ -15,6 +15,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.EnumSet;
 import java.util.Set;
+import tech.elonext.ai.nexus.GoogleEntry;
 import tech.elonext.ai.nexus.NexusCentral;
 import tech.elonext.ai.nexus.NexusSync;
 import tech.elonext.nexus.AnswerCache;
@@ -62,10 +63,16 @@ final class Nexus {
         String v = typed.trim();
         boolean code = v.toUpperCase(java.util.Locale.ROOT).matches("[A-Z2-9]{5}-[A-Z2-9]{5}");
         client.register(BuildConfig.VERSION_NAME, android.os.Build.MODEL, code ? null : v, code ? v : null);
+        joined("aparelho conectado à conta");
+    }
+
+    private void joined(String how) {
         sync.forget();   // it may be another account: nothing of the previous one is assumed
-        core.prefs.edit().putBoolean(ON, true).putBoolean(JOINED, true).remove(LAST).apply();
+        android.content.SharedPreferences.Editor e = core.prefs.edit().putBoolean(ON, true).putBoolean(JOINED, true).remove(LAST);
+        for (NexusSync.Kind k : NexusSync.Kind.values()) e.remove(allowed(k));   // what one account could receive is not allowed to the next
+        e.apply();
         problem = "";
-        core.ai.audit.record("nexus", "app", "aparelho conectado à conta");
+        core.ai.audit.record("nexus", "app", how);
         schedule();
     }
 
@@ -138,6 +145,7 @@ final class Nexus {
 
     /** What went wrong, in the owner's words; the technical text of a network failure helps nobody. */
     static String words(IOException e) {
+        if (e instanceof GoogleEntry.Refused) return "Não entrei com o Google: " + e.getMessage() + ".";
         if (!(e instanceof NexusException)) return "Sem conexão com a central. O aparelho continua funcionando sozinho.";
         NexusException x = (NexusException) e;
         if (x.status == 401) return "A autorização deste aparelho venceu ou foi retirada. Conecte de novo.";
@@ -154,14 +162,20 @@ final class Nexus {
             boolean lost = core.prefs.getBoolean(JOINED, false);
             Ui.add(col, Ui.card(a, Ui.body(a, lost ? "Conexão perdida" : "Desconectada"),
                 Ui.muted(a, lost ? "A autorização deste aparelho venceu ou foi retirada. Nada foi apagado do celular." : "Responde o que o aparelho não sabe, com a fonte. Os comandos do celular nunca dependem dela."),
-                Ui.actions(a, Ui.button(a, lost ? "Conectar de novo" : "Conectar", true, v -> ask(a)), Ui.button(a, "Entrar com Google", false, v -> google(a)))));
+                Ui.actions(a, Ui.button(a, lost ? "Conectar de novo" : "Conectar", true, v -> ask(a)), Ui.button(a, "Entrar com Google", false, v -> google(a, false)))));
             return;
         }
         long last = core.prefs.getLong(LAST, 0);
         String state = !problem.isEmpty() ? problem : !client.ready() ? "A central falhou há pouco. Volto a tentar sozinho." : last == 0 ? "Conectada." : "Conectada. Sincronizada em " + new java.text.SimpleDateFormat("dd/MM 'às' HH:mm", java.util.Locale.ROOT).format(new java.util.Date(last)) + ".";
         Ui.add(col, Ui.card(a, Ui.body(a, "Conta conectada"), Ui.muted(a, state), Ui.actions(a, Ui.button(a, "Sincronizar", false, v -> now(a)),
+            Ui.button(a, "Vincular ao Google", false, v -> google(a, true)),
             Ui.button(a, "Desconectar", false, v -> Ui.confirm(a, "Desconectar", "O celular para de consultar a central e de sincronizar. O que está no celular e o que está na conta continuam.", "Desconectar",
-                () -> work(a, () -> { leave("desconectado pelo dono"); return "Desconectada."; }))))));
+                () -> work(a, () -> {
+                    boolean told = client.signOut();
+                    leave("desconectado pelo dono");
+                    GoogleSheet.forget(a, a::runOnUiThread);
+                    return told ? "Desconectada." : "Desconectada neste celular. A central não respondeu: remova o aparelho pela página da conta.";
+                }))))));
         col.addView(Ui.switchRow(a, R.drawable.ic_search, "Perguntar à central", on -> on ? "Só quando o aparelho não souber" : "Desligado", core.prefs.getBoolean(ON, false), on -> core.prefs.edit().putBoolean(ON, on).apply()));
         kind(a, col, NexusSync.Kind.NOTES, R.drawable.ic_note, "Notas e listas");
         kind(a, col, NexusSync.Kind.AGENDA, R.drawable.ic_calendar, "Lembretes e tarefas");
@@ -200,8 +214,43 @@ final class Nexus {
         });
     }
 
-    private void google(MainActivity a) {
-        Ui.dialog(a).setTitle("Entrar com Google").setMessage("O login acontece no navegador, na página da central. Depois de entrar, gere lá o código para outro aparelho e digite o código aqui.")
+    /**
+     * Entering with Google inside the app: the account sheet of Android, then the central checks the login and gives this
+     * phone its own credential, so nothing is asked again. Already connected by an invitation, the account is joined to
+     * Google and keeps what was synchronized. Without Google services, the page in the browser stays as the way in.
+     */
+    private void google(MainActivity a, boolean link) {
+        a.toast("Abrindo as contas do Google…");
+        core.ioThread.execute(() -> {
+            GoogleEntry entry = new GoogleEntry(BuildConfig.NEXUS_URL, GoogleSheet.identity(a));
+            GoogleEntry.Project p;
+            try { p = entry.project(); }
+            catch (IOException e) { a.runOnUiThread(() -> page(a, "Não consegui preparar a entrada com Google: " + (e instanceof GoogleEntry.Refused ? e.getMessage() : "sem conexão") + ".")); return; }
+            a.runOnUiThread(() -> {
+                if (a.isFinishing() || a.isDestroyed()) return;
+                GoogleSheet.open(a, p.clientId, a::runOnUiThread, new GoogleSheet.Result() {
+                    @Override public void cancelled() { a.toast("Entrada com Google cancelada."); }
+                    @Override public void unavailable(String why) {
+                        core.ai.audit.record("nexus", "app", "entrada com Google indisponível: " + why);
+                        page(a, "Este aparelho não concluiu a entrada com Google. Pode faltar uma conta Google, os serviços do Google ou o cadastro deste aplicativo no projeto.");
+                    }
+                    @Override public void token(String google) {
+                        work(a, () -> {
+                            String t = entry.token(p, google);
+                            if (link) { client.linkGoogle(t); core.ai.audit.record("nexus", "app", "conta vinculada ao Google"); return "Conta vinculada ao Google."; }
+                            client.registerGoogle(BuildConfig.VERSION_NAME, android.os.Build.MODEL, t);
+                            joined("aparelho conectado com a conta Google");
+                            return "Conectada. Escolha o que sincronizar.";
+                        });
+                    }
+                });
+            });
+        });
+    }
+
+    private void page(MainActivity a, String why) {
+        if (a.isFinishing() || a.isDestroyed()) return;
+        Ui.dialog(a).setTitle("Entrar pelo navegador").setMessage(why + " Você pode entrar na página da central, gerar lá o código para outro aparelho e digitar o código aqui.")
             .setNegativeButton("Cancelar", null).setPositiveButton("Abrir a página", (d, w) -> {
                 try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.NEXUS_URL + "/entrar"))); }
                 catch (android.content.ActivityNotFoundException e) { a.toast("Não achei um navegador neste aparelho."); }

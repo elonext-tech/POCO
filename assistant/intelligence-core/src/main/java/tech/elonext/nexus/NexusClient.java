@@ -24,6 +24,7 @@ public final class NexusClient {
     private volatile int connectMs = 3000, readMs = 25_000;
     private volatile long restUntil;
     private int failures;
+    private volatile java.util.function.Supplier<String> proof;
 
     public NexusClient(String baseUrl, TokenStore tokens, AnswerCache cache, LongSupplier clock) {
         URI u = URI.create(baseUrl);
@@ -31,6 +32,8 @@ public final class NexusClient {
         if (!"https".equals(u.getScheme()) && !("http".equals(u.getScheme()) && here)) throw new IllegalArgumentException("a central exige https");
         base = baseUrl.replaceAll("/+$", ""); this.tokens = tokens; this.cache = cache; this.clock = clock;
     }
+    /** Prova do aplicativo (App Check), sem segredo; null quando o aparelho não consegue uma. Chamada fora da linha da tela. */
+    public NexusClient proof(java.util.function.Supplier<String> p) { proof = p; return this; }
     public NexusClient timeouts(int connect, int read) { connectMs = connect; readMs = read; return this; }
 
     /** Cadastrado e fora do período de descanso. Nunca espera a rede. */
@@ -42,6 +45,21 @@ public final class NexusClient {
         Map<String, Object> m = new LinkedHashMap<>(); m.put("platform", "android"); m.put("app_version", appVersion); m.put("name", deviceName);
         if (invite != null) m.put("invite", invite);
         if (linkCode != null) m.put("link_code", linkCode);
+        enter(m);
+    }
+    /** Entra com o Google sem convite nem código. {@code idToken} é o do Firebase Auth do aplicativo, com até dez minutos; nunca é guardado. */
+    public void registerGoogle(String appVersion, String deviceName, String idToken) throws IOException {
+        Map<String, Object> m = new LinkedHashMap<>(); m.put("platform", "android"); m.put("app_version", appVersion); m.put("name", deviceName); m.put("id_token", idToken); enter(m);
+    }
+    /** Junta a conta deste aparelho à do Google. O que ele já sincronizou vai junto. */
+    public void linkGoogle(String idToken) throws IOException { json("POST", "/v1/account/firebase", Collections.<String, Object>singletonMap("id_token", idToken), null, null); }
+    /** Tira este aparelho da conta e esquece a credencial. Falso quando a central não confirmou: a credencial sai daqui, e o aparelho pode ser removido pela página da conta. */
+    public boolean signOut() {
+        try { String id = MiniJson.text(json("GET", "/v1/devices", null, null, null).get("current")); if (id.isEmpty()) return false; json("DELETE", "/v1/devices/" + id, null, null, null); return true; }
+        catch (IOException e) { return false; }
+        finally { tokens.save(null); if (cache != null) cache.clear(); }
+    }
+    private void enter(Map<String, Object> m) throws IOException {
         String token = MiniJson.text(json("POST", "/v1/devices/register", m, null, null).get("token"));
         if (token.isEmpty()) throw new IOException("a central não enviou a credencial");
         tokens.save(token); restUntil = 0;
@@ -105,6 +123,11 @@ public final class NexusClient {
         c.setRequestProperty("Accept", accept);
         String token = tokens.load(); if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
         if (key != null) c.setRequestProperty("Idempotency-Key", key);
+        java.util.function.Supplier<String> p = proof;
+        if (p != null && (path.equals("/v1/devices/register") || path.startsWith("/v1/ask"))) {   // só onde a central confere
+            String v = null; try { v = p.get(); } catch (RuntimeException e) { /* sem Play Services: segue sem a prova */ }
+            if (v != null && !v.isEmpty()) c.setRequestProperty("X-Firebase-AppCheck", v);
+        }
         if (body != null) {
             byte[] b = MiniJson.write(body).getBytes(StandardCharsets.UTF_8);
             c.setDoOutput(true); c.setRequestProperty("Content-Type", "application/json; charset=utf-8"); c.setFixedLengthStreamingMode(b.length);

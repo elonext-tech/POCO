@@ -22,6 +22,11 @@ public final class VoiceDiagnostics {
         public long at;
         public double speechDb = Levels.FLOOR_DB, noiseDb = Levels.FLOOR_DB, gainDb;
         public int clipped, speechMs, endSilenceMs;
+        /** Before our gain: share of samples at full scale, and speech that began before the microphone or went past the limit. */
+        public double clippedShare;
+        public boolean cutStart, cutEnd, muted;
+        /** Which microphone, source and effects of the phone were in use. */
+        public String capture = "";
         public long recognizeMs;
         /** From the recognized text to the finished answer or action. */
         public long answerMs;
@@ -49,7 +54,7 @@ public final class VoiceDiagnostics {
         public Map<String, Object> toMap() {
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("at", at); m.put("speechDb", r(speechDb)); m.put("noiseDb", r(noiseDb)); m.put("snrDb", r(snrDb()));
-            m.put("gainDb", r(gainDb)); m.put("clipped", (long) clipped); m.put("speechMs", (long) speechMs);
+            m.put("gainDb", r(gainDb)); m.put("clipped", (long) clipped); m.put("captureQuality", CaptureQuality.of(this).name()); m.put("capture", capture); m.put("speechMs", (long) speechMs);
             m.put("endSilenceMs", (long) endSilenceMs); m.put("recognizer", recognizer); m.put("recognizeMs", recognizeMs); m.put("answerMs", answerMs);
             m.put("rtf", r(realTimeFactor())); m.put("text", text); m.put("wakeScore", r(wakeScore));
             m.put("intent", intent); m.put("intentConfidence", r(intentConfidence)); m.put("result", result);

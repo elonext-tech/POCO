@@ -102,6 +102,7 @@ public final class MainActivity extends Activity {
     private String current = "";
     private String pendingModelImport;
     private SpeechRecognizer recognizer;
+    private static final String PHONE_EARS = "phone_ears_allowed";
 
     // Chat state survives screen switches.
     private View chatView;
@@ -635,7 +636,7 @@ public final class MainActivity extends Activity {
     /** What is missing for own offline voice: detector, the best recognizer and the voice, each with what it depends on. */
     List<ModelSpec> voiceParts() {
         List<String> ids = new ArrayList<>();
-        if (!core.voice().recognitionInstalled()) { ids.add(VoiceStack.VAD); ids.add(VoiceStack.ASR_ORDER.get(0)); }
+        if (!core.voice().recognitionInstalled()) { ids.add(VoiceStack.VAD); ids.add(core.voice().recognizers().get(0)); }
         if (!core.voice().speechInstalled()) ids.add(VoiceStack.TTS_ORDER.get(0));
         return ids.isEmpty() ? Collections.emptyList() : ModelPacks.missing(ModelPacks.withDependencies(core.catalog, ids), this::isInstalled);
     }
@@ -645,7 +646,7 @@ public final class MainActivity extends Activity {
         DeviceSnapshot snap = core.device.snapshot();
         ResourceGovernor g = new ResourceGovernor();
         int smart = g.budget(snap, ResourceGovernor.Profile.SMART).maxModelRamMb, advanced = g.budget(snap, ResourceGovernor.Profile.ADVANCED).maxModelRamMb;
-        String fit = ModelPacks.recommended(core.catalog, snap.totalRamMb, smart, advanced), best = fit == null ? "lite" : fit;
+        String fit = ModelPacks.recommended(core.catalog, snap.totalRamMb, smart, advanced, core.tier().largestPack), best = fit == null ? "lite" : fit;
         return ModelPacks.missing(ModelPacks.resolve(core.catalog, best, snap.totalRamMb, ModelPacks.budgetFor(best, smart, advanced)).models, this::isInstalled);
     }
 
@@ -1186,13 +1187,22 @@ public final class MainActivity extends Activity {
         });
     }
 
-    /** Without the own recognizer, the one the phone offers, asked to stay offline. */
+    /**
+     * Without the own recognizer, the one the phone offers. From Android 12 on there is one that never leaves the device;
+     * any other may send the sound to its maker, so it is used only after the owner says yes once.
+     */
     private void phoneRecognizer() {
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+        boolean local = android.os.Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+        if (!local && SpeechRecognizer.isRecognitionAvailable(this) && !core.prefs.getBoolean(PHONE_EARS, false)) {
+            Ui.confirm(this, "Usar o reconhecimento do celular?", "A voz do ELONEXT não está instalada. O reconhecimento deste celular pode enviar o som pela internet ao fabricante ou ao Google. "
+                + "Para ouvir sem internet, baixe a voz em Ajustes › Voz e fala.", "Usar o do celular", () -> { core.prefs.edit().putBoolean(PHONE_EARS, true).apply(); phoneRecognizer(); });
+            return;
+        }
+        if (!local && !SpeechRecognizer.isRecognitionAvailable(this)) {
             ended(tech.elonext.ai.design.RobotState.ERROR, "Falta o reconhecimento de voz. Baixe a voz em Ajustes › Voz e fala, ou escreva em Texto.");
             return;
         }
-        if (recognizer == null) recognizer = SpeechRecognizer.createSpeechRecognizer(this);
+        if (recognizer == null) recognizer = local ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this) : SpeechRecognizer.createSpeechRecognizer(this);
         recognizer.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle b) { phoneEars = "ouvindo"; face(); }
             @Override public void onBeginningOfSpeech() { }
@@ -1319,6 +1329,14 @@ public final class MainActivity extends Activity {
         col.addView(Ui.muted(this, cal == null ? "Sem calibração: o ganho começa em 0 dB e se ajusta à sua voz." :
             String.format(Locale.ROOT, "Calibração: ruído %.0f dBFS, voz %.0f dBFS, ganho inicial %.0f dB.", cal.noiseDb, cal.speechDb, cal.initialGainDb)));
 
+        if (android.media.audiofx.NoiseSuppressor.isAvailable()) {
+            CheckBox ns = Ui.target(new CheckBox(this));
+            ns.setText("Usar a redução de ruído do aparelho (desligue e refaça o teste de voz para comparar)");
+            ns.setTextColor(Ui.TEXT);
+            ns.setChecked(core.prefs.getBoolean(VoiceStack.NOISE_SUPPRESSION, true));
+            ns.setOnCheckedChangeListener((b, on) -> core.prefs.edit().putBoolean(VoiceStack.NOISE_SUPPRESSION, on).apply());
+            Ui.add(col, ns);
+        }
         CheckBox partials = Ui.target(new CheckBox(this));
         partials.setText("Mostrar o que estou ouvindo enquanto você fala (gasta mais bateria)");
         partials.setTextColor(Ui.TEXT);
@@ -1421,10 +1439,10 @@ public final class MainActivity extends Activity {
                 }
                 private void say(String t) { runOnUiThread(() -> last.setText(t)); }
                 private void done(String t) {
-                    tech.elonext.ai.voice.VoiceTrial.Row r = trial.add(where, asked, t, turn.recognizeMs, turn.speechDb, turn.noiseDb);
+                    tech.elonext.ai.voice.VoiceTrial.Row r = trial.add(where, asked, t, turn);
                     String how = r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.RIGHT ? "Entendi certo" : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.ASKED ? "Eu pediria confirmação"
                         : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.SILENT ? "Não ouvi nada" : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.WRONG ? "Entendi outra coisa" : "Não entendi";
-                    runOnUiThread(() -> { last.setText(how + (r.heard.isEmpty() ? "." : ": \u201c" + r.heard + "\u201d" + (r.cause() == tech.elonext.ai.voice.VoiceTrial.Cause.NONE ? "" : ". Erro de " + r.cause().label + "."))); show.run(); });
+                    runOnUiThread(() -> { last.setText(how + (r.heard.isEmpty() ? "." : ": \u201c" + r.heard + "\u201d" + (r.cause() == tech.elonext.ai.voice.VoiceTrial.Cause.NONE ? "" : ". Erro de " + r.cause().label + ".")) + (r.quality == tech.elonext.ai.voice.CaptureQuality.GOOD ? "" : " " + r.quality.advice)); show.run(); });
                 }
             };
             try {
@@ -1456,6 +1474,8 @@ public final class MainActivity extends Activity {
             d.append(String.format(Locale.ROOT, "\n• %s — voz %.0f dBFS, ruído %.0f, ganho %.0f dB, %d ms, reconhecido em %d ms: \"%s\"%s",
                 t.failedAt == VoiceDiagnostics.Stage.OK ? "ok" : stage(t.failedAt.name()), t.speechDb, t.noiseDb, t.gainDb, t.speechMs, t.recognizeMs,
                 Text.clip(t.text, 80), t.reason.isEmpty() ? "" : " (" + t.reason + ")"));
+            tech.elonext.ai.voice.CaptureQuality q = tech.elonext.ai.voice.CaptureQuality.of(t);
+            if (q != tech.elonext.ai.voice.CaptureQuality.GOOD) d.append("\n   som: ").append(q.label).append(". ").append(q.advice);
             if (t.answerMs > 0) d.append("\n   respondido em ").append(t.answerMs).append(" ms");
             if (!t.understood.isEmpty()) d.append("\n   entendido como: \"").append(Text.clip(t.understood, 100)).append('"');
             if (!Double.isNaN(t.speakerScore)) d.append(String.format(Locale.ROOT, "\n   semelhança com a sua voz: %.2f", t.speakerScore));
@@ -1956,7 +1976,7 @@ public final class MainActivity extends Activity {
         DeviceSnapshot snap = core.device.snapshot();
         ResourceGovernor g = new ResourceGovernor();
         int smart = g.budget(snap, ResourceGovernor.Profile.SMART).maxModelRamMb, advanced = g.budget(snap, ResourceGovernor.Profile.ADVANCED).maxModelRamMb;
-        String fit = ModelPacks.recommended(core.catalog, snap.totalRamMb, smart, advanced), recommended = fit == null ? "lite" : fit;   // nothing fits this minute: the lightest set
+        String fit = ModelPacks.recommended(core.catalog, snap.totalRamMb, smart, advanced, core.tier().largestPack), recommended = fit == null ? "lite" : fit;   // nothing fits this minute: the lightest set
         Ui.intro(col, "Inteligência local.", "Gerencie os modelos que rodam neste aparelho.");
         List<ModelSpec> rest = new ArrayList<>(), here = new ArrayList<>(), moving = new ArrayList<>();
         for (ModelSpec s : core.catalog) (isInstalled(s.id) ? here : downloadStatus.containsKey(s.id) || core.installer.state(s.id) == ModelInstaller.State.PAUSED ? moving : rest).add(s);
@@ -1964,6 +1984,7 @@ public final class MainActivity extends Activity {
         col.addView(Ui.section(this, "Recomendado para este aparelho"));
         Ui.add(col, packCard(recommended, snap.totalRamMb, ModelPacks.budgetFor(recommended, smart, advanced), true));
         col.addView(Ui.section(this, "Gerenciamento"));
+        col.addView(Ui.fold(this, R.drawable.ic_gauge, "Perfil do aparelho", tierLine(), this::tierChoice));
         col.addView(Ui.fold(this, R.drawable.ic_download, "Modelos disponíveis", rest.isEmpty() ? "Todos já estão no aparelho" : "Consultar o catálogo", b -> {
             for (String p : ModelPacks.PACKS) if (!p.equals(recommended)) Ui.add(b, packCard(p, snap.totalRamMb, ModelPacks.budgetFor(p, smart, advanced), false));
             for (ModelSpec s : rest) Ui.add(b, modelCard(s));
@@ -1981,6 +2002,27 @@ public final class MainActivity extends Activity {
         foot.setPadding(0, Ui.dp(this, 12), 0, 0);
         col.addView(foot);
         return root[0];
+    }
+
+    private String tierLine() { return tech.elonext.ai.util.Text.capitalize(core.tier().label) + (core.tier() == core.device.tier(core.safeMode) ? " · automático" : " · escolhido por você"); }
+
+    /** The tier starts from what Android reports; the choice only changes what is recommended and which recognizer comes first. */
+    private void tierChoice(LinearLayout col) {
+        final tech.elonext.ai.governor.DeviceTier[] all = {null, tech.elonext.ai.governor.DeviceTier.LIGHT, tech.elonext.ai.governor.DeviceTier.BALANCED, tech.elonext.ai.governor.DeviceTier.ADVANCED};
+        tech.elonext.ai.governor.DeviceTier auto = core.device.tier(core.safeMode);
+        col.addView(Ui.muted(this, core.tier().does + " Memória, calor e bateria continuam sendo medidos antes de abrir qualquer modelo."));
+        if (auto == tech.elonext.ai.governor.DeviceTier.RECOVERY) return;
+        String saved = core.prefs.getString(Core.TIER, "");
+        int now = 0;
+        String[] names = {"Automático (" + auto.label + ")", "Leve", "Equilibrado", "Avançado"};
+        for (int i = 1; i < all.length; i++) if (all[i].name().equals(saved)) now = i;
+        RadioGroup g = choice(names, now);
+        g.setOnCheckedChangeListener((v, id) -> {
+            int i = Math.max(0, checkedIndex(g));
+            (i == 0 ? core.prefs.edit().remove(Core.TIER) : core.prefs.edit().putString(Core.TIER, all[i].name())).apply();
+            later(this::refresh, tech.elonext.ai.design.Motion.STATE);
+        });
+        Ui.add(col, g);
     }
 
     /** Lite: what is heavy and already on the phone. Kept, out of use, and the owner decides: put back to use or free the space. */
@@ -2590,6 +2632,7 @@ public final class MainActivity extends Activity {
         });
         StringBuilder b = new StringBuilder();
         b.append("Versão ").append(BuildConfig.VERSION_NAME).append(" · Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(") · ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
+        b.append("Perfil do aparelho: ").append(tierLine()).append(" · arquitetura ").append(String.join(", ", Build.SUPPORTED_ABIS)).append('\n');
         b.append("Aparelho: ").append(core.device.snapshot()).append('\n');
         b.append(core.device.runtime == null ? "Runtime do aparelho: usando só as leituras do app" : core.device.runtime.describe()).append('\n');
         b.append("Voz: ").append(core.voice().status().replace("\n", " · ")).append('\n');
@@ -2807,7 +2850,7 @@ public final class MainActivity extends Activity {
         GameWatcher games = core.device.games;
         col.addView(Ui.muted(this, games.allowed()
             ? "Acesso ao uso concedido. No perfil Automático, um jogo em primeiro plano (Free Fire, Free Fire MAX, jogos da categoria Jogos do Android ou os da lista abaixo) muda para Gamer: só o modelo leve, 2 threads, sem indexação e escuta leve."
-            : "Para detectar o jogo, conceda \"Acesso ao uso\" ao ELONEXT ULTRA na tela do Android. Sem isso, escolha o perfil Gamer à mão. Só o nome do app em primeiro plano é lido."));
+            : "Para detectar o jogo, conceda \"Acesso ao uso\" ao " + getApplicationInfo().loadLabel(getPackageManager()) + " na tela do Android. Sem isso, escolha o perfil Gamer à mão. Só o nome do app em primeiro plano é lido."));
         Switch detect = Ui.target(new Switch(this));
         detect.setText("Detectar jogos em primeiro plano"); detect.setTextColor(Ui.TEXT);
         detect.setChecked(games.enabled());

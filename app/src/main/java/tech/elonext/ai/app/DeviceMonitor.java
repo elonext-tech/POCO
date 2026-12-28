@@ -21,6 +21,15 @@ final class DeviceMonitor {
     /** Pilares 01, 04, 05 e 06 do POCO; null until they open, and for good when they cannot. */
     volatile PocoRuntime runtime;
 
+    private tech.elonext.ai.governor.DeviceTier tier;
+    /** What this phone holds, from what Android reports; it does not change while the app runs, except in recovery. */
+    synchronized tech.elonext.ai.governor.DeviceTier tier(boolean safeMode) {
+        ActivityManager am = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        if (safeMode) return tech.elonext.ai.governor.DeviceTier.RECOVERY;
+        if (tier == null) tier = tech.elonext.ai.governor.DeviceTier.of(measured(), am.getMemoryClass(), am.isLowRamDevice(), false);
+        return tier;
+    }
+
     DeviceSnapshot snapshot() {
         DeviceSnapshot d = measured().inConversation(conversation.getAsBoolean());
         PocoRuntime r = runtime;

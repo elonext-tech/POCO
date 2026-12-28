@@ -87,7 +87,7 @@ public final class SherpaVoice {
         return recognizer("whisper-" + size + "-int8", m);
     }
 
-    private static SpeechEngines.Recognizer recognizer(final String id, OfflineModelConfig m) {
+    static SpeechEngines.Recognizer recognizer(final String id, OfflineModelConfig m) {
         OfflineRecognizerConfig cfg = OfflineRecognizerConfig.builder()
                 .setFeatureConfig(FeatureConfig.builder().setSampleRate(SpeechEngines.SAMPLE_RATE).setFeatureDim(80).build())
                 .setOfflineModelConfig(m).setDecodingMethod("greedy_search").build();

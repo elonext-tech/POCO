@@ -112,6 +112,19 @@ class NexusClientTest {
         NexusClient c = client(); assertFalse(c.ready()); c.register("0.13.3", "POCO", "convite", null); assertEquals("nxd_novo", store.get("token")); assertTrue(c.ready());
         assertTrue(bodies.get(0).contains("\"platform\":\"android\"")); assertTrue(bodies.get(0).contains("\"invite\":\"convite\"")); assertFalse(bodies.get(0).contains("link_code"));
     }
+    @Test void googleLoginNeedsNoInviteAndProofGoesOnlyWhereItIsChecked() throws Exception {
+        store.clear(); List<String> proofs = new ArrayList<>(); AtomicInteger made = new AtomicInteger();
+        handler = x -> { proofs.add(x.getRequestURI().getPath() + " " + x.getRequestHeaders().getFirst("X-Firebase-AppCheck")); send(x, 200, "application/json", "{\"account_id\":\"ac_1\",\"token\":\"nxd_g\"}"); };
+        NexusClient c = client().proof(() -> { made.incrementAndGet(); return "prova"; }); c.registerGoogle("0.17.0", "Galaxy", "login"); assertEquals("nxd_g", store.get("token"));
+        assertTrue(bodies.get(0).contains("\"id_token\":\"login\"")); assertFalse(bodies.get(0).contains("invite")); c.linkGoogle("login"); c.capabilities();
+        assertEquals(Arrays.asList("/v1/devices/register prova", "/v1/account/firebase null", "/v1/capabilities null"), proofs); assertEquals(1, made.get());
+        handler = x -> send(x, 200, "application/json", "{\"token\":\"nxd_h\"}"); client().proof(() -> { throw new IllegalStateException("sem Play Services"); }).registerGoogle("1", "Moto", "login"); assertEquals("nxd_h", store.get("token"));
+    }
+    @Test void signOutRevokesThisDeviceAndAlwaysForgetsTheToken() throws Exception {
+        List<String> seen = new ArrayList<>(); handler = x -> { seen.add(x.getRequestMethod() + " " + x.getRequestURI().getPath()); send(x, 200, "application/json", "{\"current\":\"dv_1\",\"items\":[]}"); };
+        assertTrue(client().signOut()); assertEquals(Arrays.asList("GET /v1/devices", "DELETE /v1/devices/dv_1"), seen); assertNull(store.get("token"));
+        store.put("token", "nxd_teste"); handler = x -> send(x, 503, "application/problem+json", "{}"); assertFalse(client().signOut()); assertNull(store.get("token"));
+    }
     @Test void syncRepeatsSafely() throws Exception {
         AtomicInteger n = new AtomicInteger(); List<String> keys = new ArrayList<>();
         handler = x -> { keys.add(x.getRequestHeaders().getFirst("Idempotency-Key")); if (n.getAndIncrement() == 0) send(x, 503, "application/problem+json", "{\"title\":\"x\",\"status\":503,\"code\":\"unavailable\"}"); else send(x, 200, "application/json", "{\"rev\":7,\"more\":false,\"items\":[{\"collection\":\"note\",\"id\":\"a\",\"rev\":7,\"deleted\":false,\"data\":{\"text\":\"oi\"}}],\"conflicts\":[],\"rejected\":[]}"); };

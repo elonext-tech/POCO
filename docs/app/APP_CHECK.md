@@ -1,11 +1,11 @@
 # App Check com Play Integrity
 
-**Situação: preparado, não ligado.** O APK não tem biblioteca do Firebase nem do Google Play Services, e a central apenas mede. Nada bloqueia o aplicativo.
+**Situação: preparado, não ligado.** O APK não tem biblioteca do Firebase, e a central apenas mede. Desde a 0.17.0 há as bibliotecas do login Google (Credential Manager), que não fazem App Check. Nada bloqueia o aplicativo.
 
 ## Por que ainda não está no APK
 
 1. Faltam dados que só o proprietário tem: o aplicativo Android cadastrado no projeto Firebase, com o certificado de assinatura.
-2. O SDK do NEXUS não tem onde colocar a prova, e a regra é copiá-lo sem mexer. A mudança proposta está em [`nexus-sdk-app-check.patch`](app-check/nexus-sdk-app-check.patch), para ser aplicada **no repositório do NEXUS**: um método opcional, que envia `X-Firebase-AppCheck` só no cadastro e nas perguntas.
+2. O SDK do NEXUS já aceita a prova (`client.proof(...)`, revisão `a44a987`); o aplicativo ainda não a envia.
 3. Uma regra em `tests/policy` impede biblioteca do Firebase no APK. Mudá-la é decisão do proprietário.
 
 O conector do aplicativo também está pronto: [`AppProof.java`](app-check/AppProof.java). Sem Play Services, sem rede ou sem a prova, devolve vazio e o app segue normalmente.
@@ -26,7 +26,7 @@ Fonte: [documentação do Firebase](https://firebase.google.com/docs/app-check/a
 ## Ordem para ligar
 
 1. Proprietário: cadastrar no Firebase `tech.elonext.ai.homologacao` (certificado de teste) e `tech.elonext.ai` (certificado oficial), com os SHA-256 de `reports/app/BUILD.md`, e aplicar a tabela acima.
-2. NEXUS: aceitar a mudança do SDK. POCO: copiar a nova revisão.
+2. Feito: o SDK aceita a prova e a cópia do aplicativo está atualizada.
 3. POCO: autorizar a biblioteca, acrescentar `firebase-appcheck-playintegrity`, copiar `AppProof.java` e ligar `client.proof(...)` em `Nexus.java`. Só identificadores públicos do projeto entram no app.
 4. Usar no POCO X8 Pro e olhar as contagens `ok`, `missing` e `invalid` da central.
 5. Só com os aparelhos reais em `ok`, o proprietário liga a exigência no painel (`appcheck.android`). Se algo falhar, desligar lá vale na hora.

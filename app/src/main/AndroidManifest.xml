@@ -16,6 +16,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Gamer automático: só funciona se o proprietário ativar "Acesso ao uso" nas configurações do Android
          (o app abre a tela e nunca concede a si mesmo). Lê apenas qual app está em primeiro plano. -->
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
     <!-- §25: "crie um alarme para 7h" pede ao relógio do sistema (permissão normal; o relógio mostra o alarme). -->
     <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
@@ -64,7 +65,7 @@
         android:largeHeap="false"
         android:supportsRtl="true">
 
-        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:taskAffinity=""
+        <activity android:name=".MainActivity" android:label="${homeLabel}" android:exported="true" android:launchMode="singleTask" android:taskAffinity=""
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -164,5 +165,9 @@
         <receiver android:name=".Reminders" android:exported="false">
             <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
         </receiver>
+        <!-- Vêm com a biblioteca do login Google e não são usados: menos portas abertas e menos permissões. -->
+        <receiver android:name="androidx.profileinstaller.ProfileInstallReceiver" tools:node="remove" tools:ignore="MissingClass" />
+        <provider android:name="androidx.startup.InitializationProvider" android:authorities="${applicationId}.androidx-startup" tools:node="remove" tools:ignore="MissingClass" />
+        <service android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" tools:node="remove" tools:ignore="MissingClass" />
     </application>
 </manifest>

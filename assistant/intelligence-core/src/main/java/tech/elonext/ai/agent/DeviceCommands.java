@@ -184,7 +184,7 @@ public final class DeviceCommands {
     static final Pattern SEARCH2 = Pattern.compile("^(?:pesquis[ae]|pesquisar|procur[ae]|procurar|busc[ae]|buscar) (?:na internet|no google|na web|no navegador)(?: por| sobre)? (.{2,120})$");
     static final Pattern ALARM = Pattern.compile("^(?:cri[ae]|criar|coloqu[ae]|coloca|colocar|defin[ae]|definir|program[ae]|programar|bot[ae]|ativ[ae]|me acord[ae])(?: um)?(?: alarme)? (?:para |pras |pra |as |a )?(?:as )?(\\d{1,2})(?:(?::| e | horas e |h)(\\d{1,2}))?(?: horas?| h)?(?: (?:da|de) (manha|tarde|noite))?(?: minutos?)?$");
     static final Pattern TIMER = Pattern.compile("^(?:(?:cri[ae]|criar|coloqu[ae]|coloca|colocar|bot[ae]|botar|inici[ae]|iniciar|marc[ae]|marcar|program[ae]|programar)(?: um)? )?(?:timer|time(?= de \\d)|temporizador|cronometro)(?: de| para| por)? (\\d{1,4}) (segundos?|minutos?|horas?)$");
-    static final Pattern DIAL = Pattern.compile("^(?:liga|ligue|ligar|disca|disque|discar|telefona|telefone|telefonar) (?:para |pro |pra )?(?:o numero )?(\\+?[0-9][0-9 ()-]{6,19})$");
+    static final Pattern DIAL = Pattern.compile("^(?:liga|ligue|ligar|disca|disque|discar|telefona|telefone|telefonar) (?:para o |para |pro |pra )?(?:numero |o numero )?(1[0-9]{2}|\\+?[0-9][0-9 ()-]{6,19})$");
 
     static final Pattern SMS = Pattern.compile("^(?:mand[ae]|mandar|envi[ae]|enviar|escrev[ae]|escrever)(?: uma?)? (?:mensagem|sms|torpedo)(?: de texto)? (?:para |pro |pra )(?:o numero )?(\\+?[0-9][0-9 ()-]{6,19})$");
     static final Pattern SETTINGS = Pattern.compile("^(?:abr[ae]|abrir|abre|mostr[ae]|mostrar|vai para|ir para)(?: as| a| o)? (?:configuracoes|configuracao|ajustes|ajuste)(?: (?:de|do|da|dos|das))?(?: (wi[ -]?fi|internet|bluetooth|bateria|som|sons|tela|brilho|localizacao|gps|aplicativos|apps|armazenamento|rede|dados moveis|notificacoes))?(?: do (?:celular|aparelho|telefone))?$");
@@ -405,7 +405,8 @@ public final class DeviceCommands {
         }
         if ((m = DIAL.matcher(t)).matches()) {
             String number = m.group(1).replaceAll("[^0-9+]", "");
-            if (number.replace("+", "").length() < 7 || number.length() > 16) return null;
+            // 190, 192, 193…: the dialer opens with the number and the person presses call, like any other.
+            if (number.length() != 3 && number.replace("+", "").length() < 7 || number.length() > 16) return null;
             return new Command(Kind.DIAL, Collections.singletonMap("number", number), true);
         }
         if ((m = SMS.matcher(t)).matches()) {

@@ -73,6 +73,23 @@ public final class Listener {
     /** Frames the detector called speech inside the segment: the voice actually available to the speaker check. */
     private int segmentVoicedMs;
     private Boolean lastSpeech;
+    /** Of the raw sound of the turn: samples at full scale, and all of them. */
+    private long rawClipped, rawSamples, openedFrames;
+    private boolean cutStart, tooLong;
+    private volatile String capture = "";
+    private volatile boolean muted;
+
+    /** Which microphone is open and what the phone does to it; called when it opens and when the route changes. */
+    public void setCapture(String description) { capture = description == null ? "" : description; }
+    /** Android is delivering silence (another app records, or the access is off): "nothing heard" gets its real reason. */
+    public void setMuted(boolean on) { muted = on; }
+
+    private VoiceDiagnostics.Turn captured(VoiceDiagnostics.Turn d) {
+        d.capture = capture; d.muted = muted; d.cutStart = cutStart;
+        d.clipped = (int) Math.min(Integer.MAX_VALUE, rawClipped);
+        d.clippedShare = rawSamples == 0 ? 0 : rawClipped / (double) rawSamples;
+        return d;
+    }
     private volatile Mode mode = Mode.WAKE, idleMode = Mode.WAKE;
     private volatile long lastActivity;
     /** Asked by another thread and done by the feeding one, which alone touches the audio of the turn. */
@@ -89,7 +106,7 @@ public final class Listener {
     private String shownStable = "";
     private long partialDecodedSamples; private int maxPartialSamples;
     private int loudRunMs; private double loudLevelDb;
-    private final int preRollSamples;
+    private final int preRollSamples, startFrames;
     private final int holdMs;
     /** A turn ended on silence with open text: waiting {@link #holdMs} for the rest of the sentence. */
     private String heldText;
@@ -201,6 +218,7 @@ public final class Listener {
         ring = new PcmRing(SpeechEngines.SAMPLE_RATE * 2);
         preRollSamples = cfg.preRollMs * SpeechEngines.SAMPLE_RATE / 1000 + cfg.startFrames * frame;
         holdMs = cfg.openTurnExtraMs;
+        startFrames = cfg.startFrames;
     }
 
     private volatile SpeechEngines.SpeakerEmbedder speakerEmbedder;
@@ -268,6 +286,8 @@ public final class Listener {
         if (mode == Mode.PAUSED) return;
         if (mode == Mode.PUSH_TO_TALK && !endpointer.inSpeech() && heldText == null && clock.now() - lastActivity > PUSH_TO_TALK_MS) { nothingHeard(); return; }
         if (mode == Mode.SESSION && !speaking && clock.now() - lastActivity > sessionMs && !endpointer.inSpeech() && heldText == null) setMode(idleMode);
+        int hot = Levels.clipped(f);    // before our gain, whose limiter also reaches full scale
+        openedFrames++;
         double rawDb = frontEnd.process(f, lastSpeech);
         ring.write(f, 0, f.length);
         float p = vad.speechProbability(f);
@@ -286,6 +306,8 @@ public final class Listener {
         } else if (ev == Endpointer.Event.START) {
             float[] pre = ring.last(preRollSamples);
             segmentLen = 0; segmentLevelSum = 0; segmentLevelFrames = 0; segmentVoicedMs = 0;
+            rawClipped = 0; rawSamples = 0;
+            cutStart = openedFrames <= startFrames + 4;    // already talking when the microphone opened (the detector takes about 100 ms more)
             append(pre, pre.length);
             sinceSpeechStartMs = 0; lastPartialAtMs = 0;
             commitAt = 0; pauseRunMs = 0; pauseCut = -1; committed.setLength(0); lastTail = null; shownStable = "";
@@ -305,6 +327,7 @@ public final class Listener {
             if (heldForMs >= holdMs) { heldTotalMs += heldForMs; String t = heldText; VoiceDiagnostics.Turn d = heldTurn; dropHold(); deliver(t, d); }
         }
         if (endpointer.inSpeech() || ev == Endpointer.Event.START) {
+            if (hot > 0 || lastSpeech) { rawClipped += hot; rawSamples += f.length; }    // the voice only: the closing silence would hide it
             if (rawDb > frontEnd.noiseDb() + 6) { segmentLevelSum += Levels.dbToGain(rawDb) * Levels.dbToGain(rawDb); segmentLevelFrames++; }
             sinceSpeechStartMs += ms;
             if (lastSpeech) { segmentVoicedMs += ms; pauseRunMs = 0; }
@@ -327,7 +350,7 @@ public final class Listener {
             if (mode == Mode.PUSH_TO_TALK) { nothingHeard(); return; }
         }
         if (notForUs && ev != Endpointer.Event.NONE && ev != Endpointer.Event.START) { notForUs = false; notCalled(); return; }
-        if (ev == Endpointer.Event.END || ev == Endpointer.Event.TOO_LONG) finishTurn(ev == Endpointer.Event.END);
+        if (ev == Endpointer.Event.END || ev == Endpointer.Event.TOO_LONG) { tooLong = ev == Endpointer.Event.TOO_LONG; finishTurn(!tooLong); tooLong = false; }
     }
 
     private void notCalled() {
@@ -341,7 +364,10 @@ public final class Listener {
         setMode(idleMode);
         VoiceDiagnostics.Turn d = new VoiceDiagnostics.Turn();
         d.at = clock.now(); d.recognizer = asr.id();
-        d.failedAt = VoiceDiagnostics.Stage.RECOGNITION; d.reason = "não ouvi nada";
+        d.capture = capture; d.muted = muted;
+        d.noiseDb = frontEnd.noiseDb(); d.gainDb = frontEnd.gainDb();
+        d.failedAt = muted ? VoiceDiagnostics.Stage.CAPTURE : VoiceDiagnostics.Stage.DETECTION;
+        d.reason = muted ? CaptureQuality.MUTED.label : "não ouvi nada";
         ignore(d);
     }
 
@@ -465,7 +491,7 @@ public final class Listener {
         d.at = clock.now();
         d.noiseDb = frontEnd.noiseDb(); d.gainDb = frontEnd.gainDb();
         d.speechDb = segmentLevelFrames == 0 ? Levels.FLOOR_DB : 10 * Math.log10(segmentLevelSum / segmentLevelFrames);
-        d.clipped = Levels.clipped(pcm);
+        captured(d).cutEnd = tooLong;
         d.speechMs = len * 1000 / SpeechEngines.SAMPLE_RATE;
         d.endSilenceMs = endpointer.lastEndSilenceMs();
         d.recognizer = asr.id();
@@ -509,7 +535,7 @@ public final class Listener {
         heldTotalMs = 0; holds = 0;
         if (closed || mode == Mode.PAUSED) return;   // switched off or paused while this was being recognized
         if (text.isEmpty() && mode == Mode.PUSH_TO_TALK) setMode(idleMode);
-        if (text.isEmpty()) { d.failedAt = VoiceDiagnostics.Stage.RECOGNITION; d.reason = "reconhecimento vazio"; ignore(d); return; }
+        if (text.isEmpty()) { CaptureQuality q = CaptureQuality.of(d); d.failedAt = q == CaptureQuality.GOOD ? VoiceDiagnostics.Stage.RECOGNITION : VoiceDiagnostics.Stage.CAPTURE; d.reason = q == CaptureQuality.GOOD ? "reconhecimento vazio" : q.label; ignore(d); return; }
         if (mode == Mode.SESSION && HeardRepair.noise(text)) { d.failedAt = VoiceDiagnostics.Stage.RECOGNITION; d.reason = "só ruído"; ignore(d); return; }
         if (mode == Mode.WAKE) {
             WakeWord.Match m = wake.find(text);
