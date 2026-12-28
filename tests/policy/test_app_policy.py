@@ -53,6 +53,10 @@ class AppPolicy(unittest.TestCase):
         exported = {c.get(ANDROID + "name") for c in app if c.get(ANDROID + "exported") == "true"}
         self.assertEqual(exported, EXPORTED)
 
+    def test_no_other_app_can_place_itself_in_our_task(self):
+        main = next(a for a in self.manifest.iter("activity") if a.get(ANDROID + "name") == ".MainActivity")
+        self.assertEqual(main.get(ANDROID + "taskAffinity"), "", "singleTask com a afinidade padrão permite sequestro de tarefa")
+
     def test_identity_and_signing_strategy_are_kept(self):
         self.assertIn("applicationId = 'tech.elonext.ai'", self.build)
         self.assertIn("keystore.properties", self.build)
@@ -63,7 +67,7 @@ class AppPolicy(unittest.TestCase):
     def test_no_key_or_credential_in_git(self):
         files = subprocess.run(["git", "ls-files", "app", "assistant"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
         self.assertFalse([f for f in files if re.search(r"\.(jks|keystore|p12|pfx|key)$|keystore\.properties$|google-services\.json$", f)])
-        secret = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[0-9A-Za-z]{36}|AKIA[0-9A-Z]{16}")
+        secret = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[0-9A-Za-z]{36}|AKIA[0-9A-Z]{16}|gsk_[0-9A-Za-z]{40}|sk-or-v1-[0-9a-f]{40}|sb_secret_[0-9A-Za-z_-]{20}")
         for f in files:
             if f.endswith((".java", ".kt", ".gradle", ".json", ".xml", ".md", ".properties", ".pem", ".tsv")):
                 self.assertIsNone(secret.search((ROOT / f).read_text(encoding="utf-8", errors="replace")), f)

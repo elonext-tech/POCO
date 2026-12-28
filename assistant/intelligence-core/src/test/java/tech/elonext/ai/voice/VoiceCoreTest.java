@@ -347,6 +347,56 @@ class VoiceCoreTest {
     }
 
     @Test
+    void otherPeoplesTalkIsRecognizedOnlyAtItsStart() {
+        Script asr = new Script("e aí eu falei para ela que", "Elonext, anota que", "Elonext, anota que a reunião mudou de sala");
+        Rec rec = new Rec();
+        Listener l = listener(asr, rec, new long[] {0}, new VoiceDiagnostics(), new FrontEnd(0));
+        feedSeconds(l, 12.0, 0.2);
+        feedSeconds(l, 1.0, 0);
+        assertEquals(Collections.singletonList(Listener.HEAD_SAMPLES), asr.lengths, "doze segundos de conversa, só três reconhecidos");
+        assertEquals(1, rec.ignored.size());
+        assertEquals(VoiceDiagnostics.Stage.WAKE, rec.ignored.get(0).failedAt);
+        assertTrue(l.skippedSamples() > 8 * 16000);
+        feedSeconds(l, 6.0, 0.2);                 // chamado pelo nome: a frase longa chega inteira
+        feedSeconds(l, 2.0, 0);
+        assertEquals(Collections.singletonList("anota que a reunião mudou de sala"), rec.turns);
+    }
+
+    @Test
+    void shortDoubtfulTurnIsHeardAgainAndOnlyAKnownOrderReplacesIt() {
+        for (String[] c : new String[][] {{"Che gia è", "Que dia é?", "Que dia é?"}, {"Que bom", "Que som", "Que bom"}}) {
+            Script asr = new Script(c[0], c[1]);
+            Rec rec = new Rec();
+            Listener l = listener(asr, rec, new long[] {0}, new VoiceDiagnostics(), new FrontEnd(0));
+            l.setSettled(t -> t.startsWith("Que dia"));
+            l.startSession();
+            feedSeconds(l, 1.0, 0.2);
+            feedSeconds(l, 2.0, 0);
+            assertEquals(Collections.singletonList(c[2]), rec.turns);
+            assertEquals(c[2].equals(c[1]) ? 2 : 3, asr.lengths.size());
+        }
+        Script sure = new Script("Que dia é?");
+        Rec rec = new Rec();
+        Listener l = listener(sure, rec, new long[] {0}, new VoiceDiagnostics(), new FrontEnd(0));
+        l.setSettled(t -> true);
+        l.startSession();
+        feedSeconds(l, 1.0, 0.2);
+        feedSeconds(l, 2.0, 0);
+        assertEquals(1, sure.lengths.size(), "sem dúvida, sem segunda leitura");
+    }
+
+    @Test
+    void aBreathInsideAConversationIsNotARequest() {
+        Rec rec = new Rec();
+        Listener l = listener(new Script("Uh."), rec, new long[] {0}, new VoiceDiagnostics(), new FrontEnd(0));
+        l.startSession();
+        feedSeconds(l, 0.6, 0.2);
+        feedSeconds(l, 2.0, 0);
+        assertTrue(rec.turns.isEmpty());
+        assertEquals(1, rec.ignored.size());
+    }
+
+    @Test
     void backchannelIsRationedAndNeverFollowsTheAnswer() {
         Backchannel.Config c = new Backchannel.Config();
         Backchannel b = new Backchannel(c);

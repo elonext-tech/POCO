@@ -74,6 +74,9 @@ public final class WakeWord {
         return out.isEmpty() ? names(DEFAULT_NAMES) : new ArrayList<>(out.values());
     }
 
+    /** Words from the start that {@link #find} may use (it starts at the third at the latest and joins up to three), with one to spare. */
+    static final int LOOKED_AT = 6;
+
     public Match find(String transcript) {
         List<String> w = Text.words(transcript == null ? "" : transcript);
         double best = 0; int bestEnd = -1;

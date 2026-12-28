@@ -23,6 +23,8 @@ public final class VoiceDiagnostics {
         public double speechDb = Levels.FLOOR_DB, noiseDb = Levels.FLOOR_DB, gainDb;
         public int clipped, speechMs, endSilenceMs;
         public long recognizeMs;
+        /** From the recognized text to the finished answer or action. */
+        public long answerMs;
         /** Recognized during the closing silence (T67), so {@link #recognizeMs} was not waited for after it. */
         public boolean ahead;
         public String recognizer = "", text = "";
@@ -48,7 +50,7 @@ public final class VoiceDiagnostics {
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("at", at); m.put("speechDb", r(speechDb)); m.put("noiseDb", r(noiseDb)); m.put("snrDb", r(snrDb()));
             m.put("gainDb", r(gainDb)); m.put("clipped", (long) clipped); m.put("speechMs", (long) speechMs);
-            m.put("endSilenceMs", (long) endSilenceMs); m.put("recognizer", recognizer); m.put("recognizeMs", recognizeMs);
+            m.put("endSilenceMs", (long) endSilenceMs); m.put("recognizer", recognizer); m.put("recognizeMs", recognizeMs); m.put("answerMs", answerMs);
             m.put("rtf", r(realTimeFactor())); m.put("text", text); m.put("wakeScore", r(wakeScore));
             m.put("intent", intent); m.put("intentConfidence", r(intentConfidence)); m.put("result", result);
             if (!understood.isEmpty()) m.put("understood", understood);

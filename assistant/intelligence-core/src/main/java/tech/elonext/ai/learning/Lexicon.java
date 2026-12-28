@@ -29,6 +29,8 @@ import java.util.regex.*;
  */
 public final class Lexicon {
     public static final String ABBREVIATION = "abreviacao", SLANG = "giria", TYPO = "erro_de_digitacao", NICKNAME = "apelido", EXPRESSION = "expressao";
+    /** A sentence as the recognizer writes this owner's voice, and what was meant. Used only for speech, whole sentence. */
+    public static final String HEARD = "ouvido";
     public static final String CANDIDATE = "candidate", ACTIVE = "active", REJECTED = "rejected";
     /** Independent pieces of evidence before an inferred meaning is used. */
     public static final int CONSOLIDATE = 3;
@@ -64,7 +66,7 @@ public final class Lexicon {
         // Earlier versions could infer a correct word as a typo of a more frequent one ("menor" → "menos"): undone here.
         for (Db.Row r : db.query("SELECT id, form FROM lexicon WHERE kind = ? AND source = 'dono:contexto' AND state != ?", TYPO, REJECTED))
             if (RealWords.contains(r.str("form"))) db.update("UPDATE lexicon SET state = ? WHERE id = ?", REJECTED, r.num("id"));
-        for (Db.Row r : db.query("SELECT form, meaning, cues FROM lexicon WHERE state = ? AND meaning IS NOT NULL ORDER BY id", ACTIVE)) {
+        for (Db.Row r : db.query("SELECT form, meaning, cues FROM lexicon WHERE state = ? AND meaning IS NOT NULL AND kind != ? ORDER BY id", ACTIVE, HEARD)) {
             normalizer.sense(r.str("form"), r.str("meaning"), cues(r.str("cues")));
             n++;
         }
@@ -202,6 +204,38 @@ public final class Lexicon {
         return out;
     }
 
+    /** What the owner confirmed for a sentence heard this way before, or null. */
+    public synchronized String heard(String sentence) {
+        Db.Row r = db.first("SELECT meaning FROM lexicon WHERE form = ? AND kind = ? AND state = ?", heardForm(sentence), HEARD, ACTIVE);
+        return r == null ? null : r.str("meaning");
+    }
+
+    /** The owner answered "sim" (or "não") to "você quis dizer …?". A refused pair is not asked again. */
+    public synchronized void heardAs(String sentence, String meaning, boolean yes) {
+        String f = heardForm(sentence);
+        if (f.isEmpty() || f.length() > 80 || !Redactor.redact(sentence).equals(sentence)) return;
+        long now = clock.getAsLong();
+        db.update("DELETE FROM lexicon WHERE form = ? AND kind = ? AND (meaning = ? OR state = ?)", f, HEARD, meaning, yes ? ACTIVE : "");
+        db.insert("INSERT INTO lexicon(form, meaning, kind, cues, evidence, state, source, created, updated) VALUES (?,?,?,?,?,?,?,?,?)",
+            f, meaning, HEARD, null, CONSOLIDATE, yes ? ACTIVE : REJECTED, "dono:voz", now, now);
+    }
+
+    /**
+     * A sentence nobody understood, and the everyday order said right after it that sounds alike: one piece of evidence that
+     * this voice says the order that way. Used only after {@link #CONSOLIDATE} times, and only for orders of the fixed list.
+     */
+    public synchronized void heardThen(String missed, String order) {
+        String f = heardForm(missed);
+        if (f.isEmpty() || f.length() > 80 || !tech.elonext.ai.voice.HeardRepair.alike(missed, order)) return;
+        evidence(f, order, Collections.<String>emptyList(), HEARD, clock.getAsLong());
+    }
+
+    public synchronized boolean heardRefused(String sentence, String meaning) {
+        return db.first("SELECT id FROM lexicon WHERE form = ? AND kind = ? AND meaning = ? AND state = ?", heardForm(sentence), HEARD, meaning, REJECTED) != null;
+    }
+
+    private static String heardForm(String sentence) { return String.join(" ", Text.words(sentence)); }
+
     /** Owner's correction: that meaning is never used again from inference. Returns rows changed. */
     public synchronized int reject(String form, String meaning) {
         String f = Text.fold(form), mn = Text.fold(meaning);
@@ -262,6 +296,7 @@ public final class Lexicon {
         StringBuilder b = new StringBuilder("{\"format\":\"elonext.lexicon\",\"version\":1,\"entries\":[");
         boolean first = true;
         for (Entry e : active()) {
+            if (HEARD.equals(e.kind)) continue;   // how the owner's voice sounds stays here
             if (!first) b.append(',');
             first = false;
             b.append("{\"form\":").append(Json.quote(e.form)).append(",\"meaning\":").append(Json.quote(e.meaning))
@@ -305,7 +340,7 @@ public final class Lexicon {
     private void apply(String form) {
         String f = Text.fold(form);
         for (String m : normalizer.meanings(f)) if (!Normalizer.builtIn().containsKey(f) || !m.equals(Normalizer.builtIn().get(f))) normalizer.unsense(f, m);
-        for (Db.Row r : db.query("SELECT meaning, cues FROM lexicon WHERE form = ? AND state = ? AND meaning IS NOT NULL", f, ACTIVE))
+        for (Db.Row r : db.query("SELECT meaning, cues FROM lexicon WHERE form = ? AND state = ? AND meaning IS NOT NULL AND kind != ?", f, ACTIVE, HEARD))
             normalizer.sense(f, r.str("meaning"), cues(r.str("cues")));
         // A built-in meaning the owner rejected stays off until the owner teaches a meaning for the form again.
         normalizer.disable(f, db.first("SELECT id FROM lexicon WHERE form = ? AND state = ? AND source = 'dono:correcao'", f, REJECTED) != null

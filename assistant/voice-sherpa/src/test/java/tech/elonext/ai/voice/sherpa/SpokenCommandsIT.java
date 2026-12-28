@@ -54,9 +54,16 @@ class SpokenCommandsIT {
     }
 
     /** One fresh assistant per sentence, so that no question left open changes the next answer. */
-    static String ask(String text) {
-        AtomicLong now = new AtomicLong(1_800_000_000_000L);
+    static String ask(String text) { return ask(text, false); }
+
+    static String ask(String text, boolean spoken) {
         List<String> ran = new ArrayList<>();
+        Response r = assistant(ran).handle(spoken ? Request.spoken(text) : Request.text(text), null);
+        return ran.isEmpty() ? r.text.replace('\n', ' ') : String.join("; ", ran);
+    }
+
+    static Intelligence assistant(List<String> ran) {
+        AtomicLong now = new AtomicLong(1_800_000_000_000L);
         Intelligence ai = new Intelligence(JdbcDb.memory(), now::get, () -> ZoneId.of("America/Sao_Paulo"));
         ai.setDeviceExecutor(new DeviceCommands.Executor() {
             @Override public Map<String, String> launchableApps() { return APPS; }
@@ -65,8 +72,7 @@ class SpokenCommandsIT {
                 return new DeviceCommands.Result(true, "Feito.");
             }
         });
-        Response r = ai.handle(Request.text(text), null);
-        return ran.isEmpty() ? r.text.replace('\n', ' ') : String.join("; ", ran);
+        return ai;
     }
 
     static boolean ok(String want, String got) { return got.matches("(?s)" + want) && !got.contains("não entendi") && !got.contains("inteligência de conversa"); }
@@ -100,7 +106,7 @@ class SpokenCommandsIT {
                 float[] padded = new float[a.length + 48000];
                 System.arraycopy(a, 0, padded, 8000, a.length);
                 l.feed(padded, 0, padded.length);
-                String got = turns.isEmpty() ? "(sem pedido)" : ask(turns.get(0));
+                String got = turns.isEmpty() ? "(sem pedido)" : ask(turns.get(0), true);
                 if (turns.isEmpty()) lost++;
                 if (ok(s[1], got)) right++;
                 else rep.append("- ").append(v[0]).append(" \"").append(s[0]).append("\" → ouvido \"").append(String.join(" | ", heard)).append("\" → ").append(got).append('\n');

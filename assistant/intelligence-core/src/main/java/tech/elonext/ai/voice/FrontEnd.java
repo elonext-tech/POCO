@@ -15,6 +15,9 @@ public final class FrontEnd {
     public static final double MAX_GAIN_DB = 30.0;
     public static final double MAX_NOISE_AFTER_GAIN_DB = -42.0;
     private static final double RISE_DB_PER_FRAME = 0.1;     // 32 ms frames: about 3 dB/s
+    /** Until this voice is known (about two seconds of it) the gain rises quicker, or a first short order would end before it helps. */
+    private static final double FIRST_RISE_DB_PER_FRAME = 0.5;
+    private static final int KNOWN_AFTER_FRAMES = 60;
     private static final double FALL_DB_PER_FRAME = 1.5;
     private static final double SPEECH_OVER_NOISE_DB = 9.0;
 
@@ -23,6 +26,7 @@ public final class FrontEnd {
     private double gainDb;
     private boolean enabled = true;
     private long frames, limited;
+    private int heardFrames;
 
     public FrontEnd(double initialGainDb) { gainDb = clampGain(initialGainDb); }
 
@@ -44,13 +48,14 @@ public final class FrontEnd {
         // well above the noise counts even when the detector said no; a stationary loud noise is absorbed
         // by the rising floor within seconds.
         boolean speechLike = vadSpeech == null || vadSpeech || db > noiseDb + 15;
+        if (loud && speechLike) heardFrames++;
         if (loud && speechLike) speechDb = Double.isNaN(speechDb) ? db : 0.9 * speechDb + 0.1 * db;
         if (!enabled) return db;
         if (!Double.isNaN(speechDb)) {
             double want = clampGain(TARGET_SPEECH_DB - speechDb);
             want = Math.min(want, MAX_NOISE_AFTER_GAIN_DB - noiseDb);   // do not amplify noise into "speech"
             want = Math.max(0, want);
-            if (want > gainDb) gainDb = Math.min(want, gainDb + RISE_DB_PER_FRAME);
+            if (want > gainDb) gainDb = Math.min(want, gainDb + (heardFrames <= KNOWN_AFTER_FRAMES ? FIRST_RISE_DB_PER_FRAME : RISE_DB_PER_FRAME));
             else gainDb = Math.max(want, gainDb - FALL_DB_PER_FRAME);
         }
         double g = Levels.dbToGain(gainDb);

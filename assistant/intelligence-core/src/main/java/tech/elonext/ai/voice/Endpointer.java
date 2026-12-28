@@ -16,7 +16,7 @@ public final class Endpointer {
     public static final class Config {
         public float startThreshold = 0.5f, stopThreshold = 0.35f;
         public int startFrames = 3;              // consecutive speech frames to open (about 96 ms)
-        public int preRollMs = 320;
+        public int preRollMs = 480;
         public int minSpeechMs = 220;            // shorter bursts are clicks or coughs
         public int baseSilenceMs = 640, minSilenceMs = 420, maxSilenceMs = 1600;
         /** Silence that ends a turn whose text already is a whole order (T67): "abre o WhatsApp" needs no more waiting. */

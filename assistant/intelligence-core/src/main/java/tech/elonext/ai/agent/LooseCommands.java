@@ -254,7 +254,7 @@ public final class LooseCommands {
         m = VOL_SET.matcher(t);
         if (m.matches() && t.matches(".*\\b(?:volume|som|audio|talo)\\b.*") && leftover(m.group(5))) {
             int v = m.group(2) != null ? 100 : m.group(3) != null ? 0 : m.group(4) != null ? 50 : Integer.parseInt(m.group(1));
-            return v > 100 ? DeviceCommands.of(Kind.EXPLAIN, "text", "O volume vai de 0 a 100 por cento. Quanto você quer?") : DeviceCommands.of(Kind.VOLUME, "direction", "set", "percent", String.valueOf(v));
+            return v > 100 ? DeviceCommands.of(Kind.EXPLAIN, "text", "O volume vai de 0 a 100 por cento. Quanto você quer?") : DeviceCommands.volumeBy(t, v);
         }
         if ((m = VOL_MUTE.matcher(t)).matches() && leftover(m.group(1)))
             return t.matches("zer[ae].*") ? DeviceCommands.of(Kind.VOLUME, "direction", "set", "percent", "0") : DeviceCommands.of(Kind.VOLUME, "direction", "mute");

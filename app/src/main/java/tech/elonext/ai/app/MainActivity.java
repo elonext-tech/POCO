@@ -214,6 +214,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume(); visible = true;
+        VoiceService.back(this);     // the listening the owner had left on, if Android ended it meanwhile
         // T64: the core asks for location only when the owner saves a place or creates a place routine; the dialog needs this screen.
         PlaceWatcher.asker = () -> runOnUiThread(this::askLocation);
         if (java.util.Arrays.asList("Assistente do Android", PermissionCenter.SCREEN, Navigation.AGENDA, Navigation.TASKS, Navigation.MUSIC).contains(current)) refresh();
@@ -596,6 +597,7 @@ public final class MainActivity extends Activity {
     void sound(boolean on) {
         core.prefs.edit().putBoolean("voice_speak", on).apply();
         if (!on) core.voice().hush();
+        core.voice().soundChanged();
         if (Navigation.SETTINGS.equals(current)) later(this::refresh, tech.elonext.ai.design.Motion.STATE);
         face();
     }
@@ -1290,6 +1292,7 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.fold(this, "Palavra de ativação e tipo de voz", this::voiceSettings));
         Ui.add(col, Ui.fold(this, "Pronúncia", this::pronunciation));
         Ui.add(col, Ui.fold(this, "O que ouvi por último", this::voiceTurns));
+        Ui.add(col, Ui.fold(this, "Teste de voz", this::voiceTrial));
         return root[0];
     }
 
@@ -1319,6 +1322,14 @@ public final class MainActivity extends Activity {
         partials.setChecked(vs.partialsOn());
         partials.setOnCheckedChangeListener((b, on) -> core.voice().setPartials(on));
         Ui.add(col, partials);
+        if (core.device.games.allowed()) {   // without the usage access nobody knows that a game is open
+            CheckBox game = Ui.target(new CheckBox(this));
+            game.setText("Fechar o microfone enquanto um jogo estiver aberto");
+            game.setTextColor(Ui.TEXT);
+            game.setChecked(core.prefs.getBoolean(VoiceStack.GAME_PAUSE, false));
+            game.setOnCheckedChangeListener((b, on) -> core.prefs.edit().putBoolean(VoiceStack.GAME_PAUSE, on).apply());
+            Ui.add(col, game);
+        }
     }
 
     private void voiceSettings(LinearLayout col) {
@@ -1349,6 +1360,76 @@ public final class MainActivity extends Activity {
 
     }
 
+    private tech.elonext.ai.voice.VoiceTrial.Place trialPlace = tech.elonext.ai.voice.VoiceTrial.Place.QUIET;
+
+    /** The owner reads the phrases; each is compared by what it means. The microphone opens only on the button. */
+    private void voiceTrial(LinearLayout col) {
+        final tech.elonext.ai.voice.VoiceTrial trial = core.voice().trial();
+        final tech.elonext.ai.voice.VoiceTrial.Place[] places = tech.elonext.ai.voice.VoiceTrial.Place.values();
+        col.addView(Ui.muted(this, "Leia cada frase com a sua voz normal. Nada é executado e nenhum áudio é guardado."));
+        RadioGroup place = choice(new String[] {places[0].label, places[1].label, places[2].label}, trialPlace.ordinal());
+        Ui.add(col, place);
+        TextView phrase = Ui.label(this, ""), last = Ui.muted(this, ""), sum = Ui.body(this, "");
+        last.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        Ui.add(col, Ui.card(this, phrase, last));
+        final Button[] read = new Button[1];
+        final Runnable show = () -> {
+            int n = trial.count(trialPlace, null), all = tech.elonext.ai.voice.VoiceTrial.PHRASES.size();
+            phrase.setText(n >= all ? "Lista completa." : (n + 1) + " de " + all + ": \u201c" + tech.elonext.ai.voice.VoiceTrial.PHRASES.get(n) + "\u201d");
+            read[0].setEnabled(n < all);
+            StringBuilder b = new StringBuilder();
+            for (tech.elonext.ai.voice.VoiceTrial.Place p : places) b.append(b.length() == 0 ? "" : "\n").append(trial.line(p));
+            sum.setText(b);
+        };
+        place.setOnCheckedChangeListener((g, id) -> { trialPlace = places[Math.max(0, checkedIndex(g))]; last.setText(""); show.run(); });
+        read[0] = Ui.button(this, "Ler a frase", true, v -> withMic(() -> readPhrase(trial, last, read[0], show)));
+        Ui.add(col, Ui.actions(this, read[0], Ui.button(this, "Recomeçar", false, v -> { trial.clear(); last.setText(""); show.run(); }),
+            Ui.button(this, "Compartilhar resultado", false, v -> {
+                if (trial.rows().isEmpty()) { toast("Leia pelo menos uma frase."); return; }
+                startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, trial.report(BuildConfig.VERSION_NAME, android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE)), "Compartilhar"));
+            })));
+        Ui.add(col, sum);
+        show.run();
+    }
+
+    private void readPhrase(tech.elonext.ai.voice.VoiceTrial trial, TextView last, Button read, Runnable show) {
+        final VoiceStack vs = core.voice();
+        final tech.elonext.ai.voice.VoiceTrial.Place where = trialPlace;
+        final int n = trial.count(where, null);
+        if (n >= tech.elonext.ai.voice.VoiceTrial.PHRASES.size()) return;
+        if (!vs.recognitionInstalled()) { toast("Baixe a voz primeiro."); return; }
+        if (vs.handsFree()) { toast("Desligue a escuta contínua antes do teste."); return; }
+        final String asked = tech.elonext.ai.voice.VoiceTrial.PHRASES.get(n);
+        read.setEnabled(false);
+        last.setText("abrindo o microfone…");
+        core.ioThread.execute(() -> {
+            final VoiceStack.Dictation d = new VoiceStack.Dictation() {
+                private VoiceDiagnostics.Turn turn = new VoiceDiagnostics.Turn();
+                @Override public boolean order() { return true; }
+                @Override public void measured(VoiceDiagnostics.Turn t) { turn = t; }
+                @Override public void ready() { say("Pode falar."); }
+                @Override public void speech() { say("Ouvindo…"); }
+                @Override public void recognizing() { say("Reconhecendo…"); }
+                @Override public void text(String t) { done(t); }
+                @Override public void failed(boolean nothing) {
+                    if (nothing) done("");
+                    else runOnUiThread(() -> { last.setText("O microfone não abriu. Tente de novo."); show.run(); });
+                }
+                private void say(String t) { runOnUiThread(() -> last.setText(t)); }
+                private void done(String t) {
+                    tech.elonext.ai.voice.VoiceTrial.Row r = trial.add(where, asked, t, turn.recognizeMs, turn.speechDb, turn.noiseDb);
+                    String how = r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.RIGHT ? "Entendi certo" : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.ASKED ? "Eu pediria confirmação"
+                        : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.SILENT ? "Não ouvi nada" : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.WRONG ? "Entendi outra coisa" : "Não entendi";
+                    runOnUiThread(() -> { last.setText(how + (r.heard.isEmpty() ? "." : ": \u201c" + r.heard + "\u201d")); show.run(); });
+                }
+            };
+            try {
+                if (!vs.dictate(d)) runOnUiThread(() -> { last.setText("O microfone está em uso. Espere e tente de novo."); show.run(); });
+            } catch (RuntimeException | UnsatisfiedLinkError e) { runOnUiThread(() -> { last.setText("O microfone não abriu. Tente de novo."); show.run(); }); }
+        });
+    }
+
     private void pronunciation(LinearLayout col) {
         VoiceStack vs = core.voice();
         EditText word = Ui.input(this, "Palavra escrita (ex.: Thor)", false), spoken = Ui.input(this, "Como falar (ex.: Tór); vazio apaga", false);
@@ -1372,6 +1453,7 @@ public final class MainActivity extends Activity {
             d.append(String.format(Locale.ROOT, "\n• %s — voz %.0f dBFS, ruído %.0f, ganho %.0f dB, %d ms, reconhecido em %d ms: \"%s\"%s",
                 t.failedAt == VoiceDiagnostics.Stage.OK ? "ok" : stage(t.failedAt.name()), t.speechDb, t.noiseDb, t.gainDb, t.speechMs, t.recognizeMs,
                 Text.clip(t.text, 80), t.reason.isEmpty() ? "" : " (" + t.reason + ")"));
+            if (t.answerMs > 0) d.append("\n   respondido em ").append(t.answerMs).append(" ms");
             if (!t.understood.isEmpty()) d.append("\n   entendido como: \"").append(Text.clip(t.understood, 100)).append('"');
             if (!Double.isNaN(t.speakerScore)) d.append(String.format(Locale.ROOT, "\n   semelhança com a sua voz: %.2f", t.speakerScore));
             if (t.heldMs > 0) d.append("\n   esperou mais ").append(t.heldMs).append(" ms: a frase parecia inacabada");

@@ -49,5 +49,9 @@ public final class Request {
     public boolean can(String capability) { return grants.contains(capability); }
     public boolean owner() { return "app".equals(client); }
 
+    /** Heard by the microphone: the words may have been written wrong, so doubt is asked about. */
+    public static Request spoken(String text) { return new Request("voz-" + java.util.UUID.randomUUID(), text, "app", "default", true, 512); }
+    public boolean spoken() { return owner() && id != null && id.startsWith("voz-"); }
+
     public static Request text(String text) { return new Request(java.util.UUID.randomUUID().toString(), text, "app", "default", true, 512); }
 }

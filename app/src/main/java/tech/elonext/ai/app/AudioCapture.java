@@ -33,7 +33,8 @@ final class AudioCapture {
     /** The capture that holds the microphone. */
     private static final java.util.concurrent.atomic.AtomicReference<AudioCapture> OWNER = new java.util.concurrent.atomic.AtomicReference<>();
 
-    private final boolean echoCancel, platformAgc;
+    final boolean echoCancel;
+    private final boolean platformAgc;
     private AudioRecord rec;
     private volatile boolean running;
     private final List<String> effects = new ArrayList<>();

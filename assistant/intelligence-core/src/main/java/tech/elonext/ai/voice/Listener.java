@@ -107,6 +107,8 @@ public final class Listener {
     static final int AHEAD_MS = 256, AHEAD_MAX = 3, AHEAD_MAX_SAMPLES = SpeechEngines.SAMPLE_RATE * 12;
     private boolean aheadOn = true;
     private volatile java.util.function.Predicate<String> wholeOrder = t -> false;
+    /** Text already good enough to act on; anything else that is short is recognized once more ({@link #hear}). */
+    private volatile java.util.function.Predicate<String> settled;
     private String aheadText;
     private long aheadMs;
     /** Voice print taken with the recognition ahead (same audio), so the end of the turn does not compute it again. */
@@ -117,6 +119,78 @@ public final class Listener {
     public void setAhead(boolean on) { aheadOn = on; }
     /** Tells whether a text already is a whole order that runs without the model: its turn ends sooner. Must be fast. */
     public void setWholeOrder(java.util.function.Predicate<String> p) { wholeOrder = p == null ? t -> false : p; }
+
+    /** Turns on the second look at short sentences nobody would understand; null (default) keeps one recognition per turn. */
+    public void setSettled(java.util.function.Predicate<String> p) { settled = p; }
+
+    /** Longest turn heard twice: an everyday order is short, and a long one is not worth a second wait. */
+    static final int SECOND_LOOK_MAX_SAMPLES = SpeechEngines.SAMPLE_RATE * 3;
+    static final int ROOM_SAMPLES = SpeechEngines.SAMPLE_RATE;
+    private int secondLooks;
+    public int secondLooks() { return secondLooks; }
+
+    /**
+     * Recognizes a turn. The recognizer is multilingual and picks the language from very little audio, so "que dia é?" may
+     * come out as Italian; given the same words at an even level with a second of near silence on each side it often does
+     * not. The second text is taken only when it is something the assistant knows and the first was not.
+     */
+    private String hear(float[] pcm) {
+        String text = asr.transcribe(withTail(pcm), SpeechEngines.SAMPLE_RATE).trim();
+        java.util.function.Predicate<String> ok = settled;
+        if (ok == null || pcm.length > SECOND_LOOK_MAX_SAMPLES || segmentVoicedMs < 200) return text;
+        WakeWord.Match m = wake.find(text);
+        if (mode == Mode.WAKE && !m.found) return text;
+        String order = m.found ? m.command : text;
+        if (m.found && order.isEmpty() || order.split("\\s+").length > 9 || ok.test(order)) return text;
+        // The third look only for a couple of words, where the language is hardest to tell.
+        for (int room : pcm.length <= SpeechEngines.SAMPLE_RATE * 2 ? new int[] {ROOM_SAMPLES, ROOM_SAMPLES / 3} : new int[] {ROOM_SAMPLES}) {
+            secondLooks++;
+            String again = asr.transcribe(withRoom(pcm, room), SpeechEngines.SAMPLE_RATE).trim();
+            WakeWord.Match n = wake.find(again);
+            if (!again.isEmpty() && (mode != Mode.WAKE || n.found) && ok.test(n.found ? n.command : again)) return again;
+        }
+        return text;
+    }
+
+    /** A little quiet after the last word: without it the recognizer may leave the word unfinished ("trinta por c"). */
+    static final int TAIL_SAMPLES = SpeechEngines.SAMPLE_RATE * 2 / 5;
+    static float[] withTail(float[] pcm) { return Arrays.copyOf(pcm, pcm.length + TAIL_SAMPLES); }
+
+    /** The voice brought to a usual level, with quiet room on both sides. */
+    static float[] withRoom(float[] pcm, int room) {
+        double top = 0;
+        int f = SpeechEngines.SAMPLE_RATE / 50;
+        for (int i = 0; i + f <= pcm.length; i += f) { double e = 0; for (int k = i; k < i + f; k++) e += pcm[k] * pcm[k]; top = Math.max(top, e / f); }
+        double g = top <= 0 ? 1 : Math.max(0.2, Math.min(30, 0.2 / Math.sqrt(top)));
+        float[] y = new float[pcm.length + 2 * room];
+        java.util.Random r = new java.util.Random(1);
+        for (int i = 0; i < y.length; i++) y[i] = (float) (r.nextGaussian() * 0.0005);
+        for (int i = 0; i < pcm.length; i++) y[room + i] = (float) Math.max(-1, Math.min(1, pcm[i] * g));
+        return y;
+    }
+
+    /**
+     * Waiting for the name costs little even with a television on: the name comes at the start, so only the first seconds of
+     * a turn are recognized, and when it is not there the rest is not stored nor recognized.
+     */
+    static final int HEAD_SAMPLES = SpeechEngines.SAMPLE_RATE * 3;
+    private volatile boolean light;
+    /** With a game in front: nothing is recognized before the sentence ends or its head is complete. */
+    public void setLight(boolean on) { light = on; }
+    private boolean headChecked, notForUs;
+    private long skippedSamples;
+    /** Audio of other people's talk that was never sent to the recognizer, since this listener started. */
+    public long skippedSamples() { return skippedSamples; }
+
+    private void checkHead() {
+        headChecked = true;
+        SpeechEngines.SpeakerEmbedder e = speakerEmbedder;
+        SpeakerGate g = speakerGate;
+        float[] head = Arrays.copyOf(segment, HEAD_SAMPLES);
+        if (e != null && g != null && g.enrolled()) return;      // the owner's voice is checked first, on the whole turn
+        notForUs = !wake.find(asr.transcribe(head, SpeechEngines.SAMPLE_RATE)).found;
+        if (notForUs) { segmentLen = 0; forgetAhead(); }
+    }
 
     public Listener(SpeechEngines.Vad vad, SpeechEngines.Recognizer asr, FrontEnd frontEnd, Endpointer endpointer,
                     WakeWord wake, VoiceDiagnostics diagnostics, Sink sink, Clock clock, Endpointer.Config cfg) {
@@ -215,11 +289,14 @@ public final class Listener {
             append(pre, pre.length);
             sinceSpeechStartMs = 0; lastPartialAtMs = 0;
             commitAt = 0; pauseRunMs = 0; pauseCut = -1; committed.setLength(0); lastTail = null; shownStable = "";
-            holds = 0; heldTotalMs = 0; aheadTries = 0; forgetAhead();
+            holds = 0; heldTotalMs = 0; aheadTries = 0; forgetAhead(); headChecked = notForUs = false;
             if (speaking) { setSpeaking(false); lastActivity = clock.now(); if (mode == Mode.WAKE) setMode(Mode.SESSION); sink.onBargeIn(); }
             sink.onSpeechStart();
+        } else if (notForUs && (was || endpointer.inSpeech())) {
+            skippedSamples += f.length;
         } else if (endpointer.inSpeech()) {
             append(f, f.length);
+            if (mode == Mode.WAKE && !headChecked && segmentLen >= HEAD_SAMPLES && asr.ready()) checkHead();
         } else if (was) {
             append(f, f.length);
         } else if (heldText != null) {
@@ -233,23 +310,31 @@ public final class Listener {
             if (lastSpeech) { segmentVoicedMs += ms; pauseRunMs = 0; }
             else if ((pauseRunMs += ms) >= COMMIT_PAUSE_MS && pauseCut < 0)
                 pauseCut = Math.max(0, segmentLen - (pauseRunMs / 2) * SpeechEngines.SAMPLE_RATE / 1000);   // middle of the pause
-            if (partialEveryMs > 0 && sinceSpeechStartMs - lastPartialAtMs >= partialEveryMs) {
+            if (partialEveryMs > 0 && !light && !notForUs && sinceSpeechStartMs - lastPartialAtMs >= partialEveryMs) {
                 lastPartialAtMs = sinceSpeechStartMs;
                 partial();
             }
         }
         if (endpointer.inSpeech()) {
             if (endpointer.silenceMs() == 0) forgetAhead();
-            else if (aheadOn && partialEveryMs == 0 && !aheadDone && endpointer.silenceMs() >= AHEAD_MS && aheadTries < AHEAD_MAX && segmentLen <= AHEAD_MAX_SAMPLES
+            else if (aheadOn && !light && !notForUs && partialEveryMs == 0 && !aheadDone && endpointer.silenceMs() >= AHEAD_MS && aheadTries < AHEAD_MAX && segmentLen <= AHEAD_MAX_SAMPLES
                 && segmentVoicedMs >= 200 && asr.ready()) recognizeAhead();
         }
         if (endNow) {
             endNow = false;
-            if (endpointer.inSpeech()) { endpointer.reset(); finishTurn(false); return; }
+            if (endpointer.inSpeech()) { endpointer.reset(); if (notForUs) { notForUs = false; notCalled(); } else finishTurn(false); return; }
             if (heldText != null) { String t = heldText; VoiceDiagnostics.Turn d = heldTurn; dropHold(); deliver(t, d); return; }
             if (mode == Mode.PUSH_TO_TALK) { nothingHeard(); return; }
         }
+        if (notForUs && ev != Endpointer.Event.NONE && ev != Endpointer.Event.START) { notForUs = false; notCalled(); return; }
         if (ev == Endpointer.Event.END || ev == Endpointer.Event.TOO_LONG) finishTurn(ev == Endpointer.Event.END);
+    }
+
+    private void notCalled() {
+        VoiceDiagnostics.Turn d = new VoiceDiagnostics.Turn();
+        d.at = clock.now(); d.recognizer = asr.id(); d.noiseDb = frontEnd.noiseDb(); d.gainDb = frontEnd.gainDb(); d.speechMs = sinceSpeechStartMs;
+        d.failedAt = VoiceDiagnostics.Stage.WAKE; d.reason = "sem palavra de ativação";
+        ignore(d);
     }
 
     private void nothingHeard() {
@@ -348,12 +433,18 @@ public final class Listener {
             if (aheadVoice.length == 0 || g.score(aheadVoice) < g.threshold()) return;
         }
         long t0 = System.nanoTime();
-        String text = asr.transcribe(turnAudio(), SpeechEngines.SAMPLE_RATE).trim();
+        String text = hear(turnAudio());
         aheadMs = (System.nanoTime() - t0) / 1_000_000;
         aheadText = text;
-        if (text.isEmpty() || TurnCompleteness.isOpen(text)) return;
+        if (text.isEmpty()) return;
         WakeWord.Match m = wake.find(text);
-        if (mode == Mode.WAKE && !m.found) return;
+        if (mode == Mode.WAKE && !m.found) {
+            // The name is looked for in the first words only: with that many said, the rest of the turn cannot bring it.
+            if (!headChecked && tech.elonext.ai.util.Text.words(text).size() >= WakeWord.LOOKED_AT) { headChecked = notForUs = true; segmentLen = 0; forgetAhead(); }
+            return;
+        }
+        headChecked = true;
+        if (TurnCompleteness.isOpen(text)) return;
         endpointer.setQuick(wholeOrder.test(m.found && (mode == Mode.WAKE || m.score >= 0.85) ? m.command : text));
     }
 
@@ -395,7 +486,7 @@ public final class Listener {
             }
         }
         long t0 = System.nanoTime();
-        String text = ahead != null ? ahead : asr.transcribe(pcm, SpeechEngines.SAMPLE_RATE).trim();
+        String text = ahead != null ? ahead : hear(pcm);
         d.ahead = ahead != null;
         d.recognizeMs = ahead != null ? aheadMs : (System.nanoTime() - t0) / 1_000_000;
         d.text = text;
@@ -403,6 +494,7 @@ public final class Listener {
                 && (mode != Mode.WAKE || wake.find(text).found)) {
             // Keep the whole segment (trailing pause included): a continuation is recognized with it.
             holds++;
+            headChecked = true;   // already known to be for us
             heldText = text; heldTurn = d; heldForMs = 0;
             return;
         }
@@ -418,6 +510,7 @@ public final class Listener {
         if (closed || mode == Mode.PAUSED) return;   // switched off or paused while this was being recognized
         if (text.isEmpty() && mode == Mode.PUSH_TO_TALK) setMode(idleMode);
         if (text.isEmpty()) { d.failedAt = VoiceDiagnostics.Stage.RECOGNITION; d.reason = "reconhecimento vazio"; ignore(d); return; }
+        if (mode == Mode.SESSION && HeardRepair.noise(text)) { d.failedAt = VoiceDiagnostics.Stage.RECOGNITION; d.reason = "só ruído"; ignore(d); return; }
         if (mode == Mode.WAKE) {
             WakeWord.Match m = wake.find(text);
             d.wakeScore = m.score;

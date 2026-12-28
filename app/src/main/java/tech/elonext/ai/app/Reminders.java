@@ -35,7 +35,7 @@ public final class Reminders extends BroadcastReceiver {
     }
 
     @Override public void onReceive(Context c, Intent intent) {
-        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) { schedule(c); Core.get(c).ai.events.publish(tech.elonext.ai.core.EventBus.DEVICE_BOOTED, "boot"); return; }
+        if (Intent.ACTION_BOOT_COMPLETED.equals(intent.getAction())) { schedule(c); VoiceService.back(c); Core.get(c).ai.events.publish(tech.elonext.ai.core.EventBus.DEVICE_BOOTED, "boot"); return; }
         PendingResult pr = goAsync();
         Core core = Core.get(c);
         core.ioThread.execute(() -> {

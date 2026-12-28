@@ -38,8 +38,16 @@ public final class ShareEntry extends Activity {
         startActivity(new Intent(this, MainActivity.class).putExtra("screen", "conversa").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
     }
 
+    /** Only a document another app lends: a path ("file:") could name a file of this app, which that app cannot read itself. */
+    private Uri stream(Intent i) {
+        Uri u = extra(i);
+        String owner = u == null || !"content".equals(u.getScheme()) ? null : u.getAuthority();
+        if (owner != null) owner = owner.substring(owner.lastIndexOf('@') + 1);   // "10@…": another space of the same phone
+        return owner == null || owner.startsWith(getPackageName()) ? null : u;
+    }
+
     @SuppressWarnings("deprecation")
-    private static Uri stream(Intent i) {
+    private static Uri extra(Intent i) {
         return Build.VERSION.SDK_INT >= 33 ? i.getParcelableExtra(Intent.EXTRA_STREAM, Uri.class) : (Uri) i.getParcelableExtra(Intent.EXTRA_STREAM);
     }
 

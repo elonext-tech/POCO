@@ -489,6 +489,11 @@ final class AndroidDevice implements DeviceCommands.Executor {
         if (am == null) return new DeviceCommands.Result(false, "O serviço de áudio não está disponível.");
         String d = c.arg("direction");
         if (d.equals("set")) return volumeTo(am, Integer.parseInt(c.arg("percent")));
+        if (c.arg("percent") != null && !d.equals("mute")) {
+            int top = Math.max(1, am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC));
+            int is = Math.round(am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC) * 100f / top), by = Integer.parseInt(c.arg("percent"));
+            return volumeTo(am, Math.max(0, Math.min(100, d.equals("up") ? is + by : is - by)));
+        }
         int dir = d.equals("up") ? android.media.AudioManager.ADJUST_RAISE : d.equals("down") ? android.media.AudioManager.ADJUST_LOWER : android.media.AudioManager.ADJUST_MUTE;
         try {
             am.adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, dir, android.media.AudioManager.FLAG_SHOW_UI);

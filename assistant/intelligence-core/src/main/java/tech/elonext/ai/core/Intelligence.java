@@ -163,6 +163,8 @@ public final class Intelligence implements AutoCloseable {
         /** The team's dispatch of this turn's plan, if the turn ran one (agent/Team.Dispatch). */
         tech.elonext.ai.agent.Team.Dispatch dispatch;
         String result;
+        /** The sentence from the microphone as it was meant, when it was heard differently. */
+        String heardAs;
         /** What this turn was about, when the words said only pointed to it ("me explica melhor"). */
         String about;
         /** Extra system instruction for this turn only (programming requests). */
@@ -465,6 +467,7 @@ public final class Intelligence implements AutoCloseable {
                 guardian.failure("orchestrator", e.toString());
                 r = unable(req, t0, Answers.Unable.FAILED, "erro no processamento: " + e, normalizer.normalize(req.text), null, 0);
             }
+            askedBack = req.owner() && r.route == Response.Route.CLARIFY && pendingHeard == null && r.text.contains("?") && !r.text.endsWith("O que você quer fazer?");
             record(req, r);
             team.record(clock.getAsLong(), r, turn.dispatch);
             return r;
@@ -491,6 +494,7 @@ public final class Intelligence implements AutoCloseable {
         DeviceCommands.Executor dx = deviceExec;
         if (said == null || said.trim().isEmpty() || said.length() > 60) return false;
         String named = withoutName(names, said), t = named == null ? said : named;
+        t = tech.elonext.ai.language.SaidOrders.canonical(t);
         String norm = normalizer.normalize(normalizer.expandKeepingCase(t));
         if (CLOCK.matcher(Text.fold(norm).trim()).matches()) return true;
         if (dx == null) return false;
@@ -501,6 +505,91 @@ public final class Intelligence implements AutoCloseable {
         }
         return c != null && !c.sensitive && COMPLETE.contains(c.kind);
     }
+
+    private static final Pattern HEARD_YES = Pattern.compile("^(?:sim|e|isso|isso mesmo|isso ai|e isso|e isso mesmo|exato|certo|correto|foi isso|quis sim)$");
+    private static final Pattern HEARD_NO = Pattern.compile("^(?:nao|nao foi isso|nao e isso|nada disso|errado|negativo)$");
+    /** "Você quis dizer …?": {what was heard, the order, expiry}. */
+    private Object[] pendingHeard;
+    /** The last answer was a question back: whatever comes next may answer it, so it is not doubted. */
+    private boolean askedBack;
+    /** The last sentence not understood and when: said again right after in a way that is, it is how this voice sounds. */
+    private String missed; private long missedAt;
+
+    /**
+     * A sentence from the microphone that nothing here understands but sounds like an everyday order: the same sounds are
+     * that order, similar ones are asked about once and the answer is learned. Null when there is nothing to ask.
+     */
+    private Response heardWrong(Request req, long t0, String original) {
+        Object[] p = pendingHeard;
+        pendingHeard = null;
+        boolean answering = askedBack;
+        askedBack = false;
+        String t = tech.elonext.ai.language.SaidOrders.key(original);
+        if (p != null && clock.getAsLong() <= (Long) p[2] && (HEARD_YES.matcher(t).matches() || HEARD_NO.matcher(t).matches())) {
+            boolean yes = HEARD_YES.matcher(t).matches();
+            if (!learning.paused()) lexicon.heardAs((String) p[0], (String) p[1], yes);
+            if (!yes) return reply(req, t0, Response.Route.CLARIFY, "Tudo bem, não fiz nada. Pode repetir?", "dialogue", 1, null, null);
+            turn.heardAs = (String) p[1];
+            return null;
+        }
+        if (!req.spoken() || answering) return null;
+        if (p != null) { missed = (String) p[0]; missedAt = clock.getAsLong(); }   // said again instead of answering
+        String said = tech.elonext.ai.voice.HeardRepair.trimmed(original);
+        if (!said.isEmpty() && !said.equals(original)) turn.heardAs = said;
+        if (said.isEmpty()) return null;
+        String whole = tech.elonext.ai.language.SaidOrders.heard(said);
+        if (whole != null && !tech.elonext.ai.language.SaidOrders.skips(said)) turn.heardAs = whole;
+        String before = clock.getAsLong() - missedAt <= 20_000L ? missed : null;
+        missed = null;
+        if (knownOrder(said)) {
+            if (before != null && !learning.paused()) lexicon.heardThen(before, tech.elonext.ai.language.SaidOrders.canonical(said));
+            return null;
+        }
+        String taught = lexicon.heard(said);
+        if (taught != null) { turn.heardAs = taught; return null; }
+        tech.elonext.ai.voice.HeardRepair.Guess g = tech.elonext.ai.voice.HeardRepair.guess(said);
+        if (g == null || lexicon.heardRefused(said, g.order)) { missed = said; missedAt = clock.getAsLong(); return null; }
+        if (g.sure) { turn.heardAs = g.order; return null; }
+        pendingHeard = new Object[] {said, g.order, clock.getAsLong() + 60_000L};
+        return reply(req, t0, Response.Route.CLARIFY, "Não ouvi bem. Você quis dizer \"" + g.order + "\"?", "dialogue", 0.5, null, null);
+    }
+
+    /**
+     * What a sentence heard by the microphone would do, without doing it (the owner's voice test): the command and its
+     * values, or the quick question; "?" in front when it would be asked about first. Null when nothing is understood.
+     */
+    public String meaning(String heard) {
+        String said = tech.elonext.ai.voice.HeardRepair.trimmed(heard);
+        if (said.isEmpty()) return null;
+        String doubt = "";
+        if (!knownOrder(said)) {
+            String taught = lexicon.heard(said);
+            tech.elonext.ai.voice.HeardRepair.Guess g = taught != null ? null : tech.elonext.ai.voice.HeardRepair.guess(said);
+            if (taught == null && (g == null || lexicon.heardRefused(said, g.order))) return null;
+            said = taught != null ? taught : g.order;
+            doubt = g != null && !g.sure ? "?" : "";
+        }
+        String named = withoutName(names, said), t = tech.elonext.ai.language.SaidOrders.canonical(tech.elonext.ai.language.Casual.core(named == null ? said : named));
+        String norm = normalizer.normalize(normalizer.expandKeepingCase(t));
+        DeviceCommands.Command c = DeviceCommands.parse(norm);
+        if (c == null) return doubt + tech.elonext.ai.language.SaidOrders.key(t);
+        String app = c.kind != DeviceCommands.Kind.OPEN_APP || deviceExec == null ? null : DeviceCommands.matchApp(c.arg("app"), deviceExec.launchableApps()).pkg;
+        return doubt + c.kind + (app != null ? ":" + app : new TreeMap<>(c.args).toString());
+    }
+
+    /** Whether a text is, as it stands, an order or a quick question answered here without the model. Fast: also asked by the microphone. */
+    public boolean knownOrder(String said) {
+        if (said == null || said.trim().isEmpty() || said.length() > 120) return false;
+        String named = withoutName(names, said), t = tech.elonext.ai.language.SaidOrders.canonical(tech.elonext.ai.language.Casual.core(named == null ? said : named));
+        if (tech.elonext.ai.language.SaidOrders.forms().containsKey(tech.elonext.ai.language.SaidOrders.key(t))) return true;
+        if (wholeOrder(t)) return true;
+        String norm = normalizer.normalize(normalizer.expandKeepingCase(t));
+        DeviceCommands.Command c = DeviceCommands.parse(norm);
+        if (c != null) return c.kind != DeviceCommands.Kind.OPEN_APP || deviceExec == null || DeviceCommands.matchApp(c.arg("app"), deviceExec.launchableApps()).found();
+        return CONFIRM.matcher(norm).matches() || SHORT_REPLY.matcher(tech.elonext.ai.language.SaidOrders.key(t)).matches();
+    }
+    /** One-word answers that already mean something here: never doubted. */
+    private static final Pattern SHORT_REPLY = Pattern.compile("^(?:sim|nao|para|pare|parar|chega|deixa|esquece|obrigad[oa]|valeu|oi|ola|bom dia|boa tarde|boa noite|ok|beleza|isso|certo|exato)$");
 
     /**
      * The request without the name it was called by ("IT, abre o zap" → "abre o zap"), or null when the text does not
@@ -572,7 +661,15 @@ public final class Intelligence implements AutoCloseable {
         // IA PRO 0.8.0: "IT, abre o zap" typed or heard with the name: the name calls the assistant, it is not part of the request.
         String called = withoutName(names, original);
         if (called != null) original = called;
-        if (req.owner()) original = tech.elonext.ai.language.Casual.core(original);
+        if (req.owner()) {
+            Response doubt = heardWrong(req, t0, original);
+            if (doubt != null) return doubt;
+            if (turn.heardAs != null) original = turn.heardAs;
+        }
+        if (req.owner()) {
+            original = tech.elonext.ai.language.Casual.core(original);
+            if (!tech.elonext.ai.language.SaidOrders.skips(original) || openTasks.unfinished().isEmpty()) original = tech.elonext.ai.language.SaidOrders.canonical(original);
+        }
         OutputForm form = OutputForm.of(original);
         if (form != null && form.kind == OutputForm.Kind.WORDS) {   // only a fact of ours is shortened; the model gets the whole request
             String fact = req.can(Request.KNOWLEDGE_READ) ? FactTables.answer(normalizer.normalize(form.core)) : null, brief = fact == null ? null : form.apply(fact);

@@ -625,8 +625,10 @@ try {
     Add-Result "H2" "4 minutos em segundo plano no HyperOS" $(if ($noFundo -and $pidF -and $pidF -eq $pidG) { "aprovado" } else { "pendente" }) "$(if (-not $noFundo) { 'o aplicativo nao saiu da frente; ' })o processo $($r.hyperos.processo_depois_da_espera); lembretes nao dependem dele (H1)"
     $trava = Shell "dumpsys power | grep -A30 'Wake Locks:' | grep '$Pkg'"
     $r.desempenho.trava_de_energia = [bool]$trava
-    $ok = $null -ne $fundo.cpu_soma_nucleos -and $fundo.cpu_soma_nucleos -le 5 -and -not $trava
-    Add-Result "E2" "Segundo plano: quase sem CPU e sem segurar o celular acordado" $(if ($null -eq $fundo.cpu_soma_nucleos -or -not $noFundo) { "pendente" } elseif ($ok) { "aprovado" } else { "reprovado" }) "CPU $($fundo.cpu_soma_nucleos)% de um nucleo"
+    $escuta = (Shell "dumpsys activity services $Pkg | grep -A25 VoiceService | grep isForeground=true") -match "true"   # so se o proprietario deixou ligada; o roteiro nao abre o microfone
+    $r.desempenho.escuta_ligada = [bool]$escuta; $limite = if ($escuta) { 15 } else { 5 }
+    $ok = $null -ne $fundo.cpu_soma_nucleos -and $fundo.cpu_soma_nucleos -le $limite -and ($escuta -or -not $trava)
+    Add-Result "E2" "Segundo plano: quase sem CPU e sem segurar o celular acordado" $(if ($null -eq $fundo.cpu_soma_nucleos -or -not $noFundo) { "pendente" } elseif ($ok) { "aprovado" } else { "reprovado" }) "CPU $($fundo.cpu_soma_nucleos)% de um nucleo$(if ($escuta) { ', com a escuta continua ligada' }); limite $limite%"
     $g = Shell "dumpsys gfxinfo $Pkg"
     $r.desempenho.quadros = [ordered]@{ total = (Num $g "Total frames rendered: (\d+)"); lentos_pct = (Num $g "Janky frames: \d+ \(([\d.]+)%\)"); p50_ms = (Num $g "50th percentile: (\d+)ms"); p90_ms = (Num $g "90th percentile: (\d+)ms"); p99_ms = (Num $g "99th percentile: (\d+)ms") }
 

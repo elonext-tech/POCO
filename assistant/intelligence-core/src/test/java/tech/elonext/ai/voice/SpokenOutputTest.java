@@ -233,7 +233,7 @@ class SpokenOutputTest {
         l.feed(new float[16000], 0, 16000);
         VoiceCoreTest.say(l, clock, 1.0, 0.2);
         assertEquals(1, h.turns.size());
-        assertTrue(length[0] < 16000 * 2, "segmento " + length[0]);
+        assertTrue(length[0] < 16000 * 2.2, "segmento " + length[0]);
     }
 
     @Test

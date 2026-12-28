@@ -125,7 +125,7 @@ public final class DeviceCommands {
                 case SETTINGS: return arg("state") != null ? "abrir o painel " + SWITCH_NAMES.get(arg("panel"))[1] + " para você " + ("on".equals(arg("state")) ? "ligar" : "desligar")
                     : "abrir as configurações" + (arg("panel").equals("geral") ? "" : " de " + arg("panel"));
                 case MEDIA: return MEDIA_WORDS.get(arg("action"));
-                case VOLUME: return arg("direction").equals("set") ? "deixar o volume em " + arg("percent") + "%" : arg("direction").equals("mute") ? "silenciar o som" : (arg("direction").equals("up") ? "aumentar" : "diminuir") + " o volume";
+                case VOLUME: return arg("direction").equals("set") ? "deixar o volume em " + arg("percent") + "%" : arg("direction").equals("mute") ? "silenciar o som" : (arg("direction").equals("up") ? "aumentar" : "diminuir") + " o volume" + (arg("percent") == null ? "" : " em " + arg("percent") + "%");
                 case STATUS: return "ver " + STATUS_WORDS.get(arg("what"));
                 case PROFILE: return "mudar para o perfil " + arg("label");
                 case EVENT: return "abrir a agenda com o evento \"" + arg("title") + "\"" + (arg("begin_label") == null ? "" : " " + arg("begin_label"));
@@ -319,7 +319,7 @@ public final class DeviceCommands {
         if ((m = VOLUME_TO.matcher(t)).matches()) {
             int v = m.group(2) != null ? 100 : m.group(3) != null ? 0 : m.group(4) != null ? 50 : Integer.parseInt(m.group(1));
             if (v > 100) return of(Kind.EXPLAIN, "text", "O volume vai de 0 a 100 por cento. Quanto você quer?");
-            return of(Kind.VOLUME, "direction", "set", "percent", String.valueOf(v));
+            return volumeBy(t, v);
         }
         if (BRIGHTNESS.matcher(t).matches() && !t.equals("brilho")) return of(Kind.SETTINGS, "panel", "brilho");
         if ((m = MEDIA_SEARCH.matcher(raw)).matches()) return media(m.group(3), m.group(2), m.group(1) != null);
@@ -561,6 +561,12 @@ public final class DeviceCommands {
         for (String w : new String[] {"abaixou", "abaixo"}) HEARD_VERB.put(w, "abaixa");
         for (String w : new String[] {"desligou", "desligo"}) HEARD_VERB.put(w, "desliga");
         for (String w : new String[] {"pausou", "pauso"}) HEARD_VERB.put(w, "pausa");
+    }
+
+    /** "aumenta o volume em 25%" adds to what there is; "aumenta para 25%" and "volume em 25%" set it. */
+    static Command volumeBy(String t, int v) {
+        Matcher m = Pattern.compile("^(?:(aument|sob|sub)|(?:abaix|baix|diminu|reduz))\\S* .*\\bem \\d{1,3}\\b.*").matcher(t);
+        return m.matches() ? of(Kind.VOLUME, "direction", m.group(1) != null ? "up" : "down", "percent", String.valueOf(v)) : of(Kind.VOLUME, "direction", "set", "percent", String.valueOf(v));
     }
 
     /**

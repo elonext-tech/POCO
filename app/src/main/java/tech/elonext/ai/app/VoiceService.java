@@ -53,12 +53,18 @@ public final class VoiceService extends Service {
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         last = startId;
         ended = false;
+        // Android ended the app and brings the service back by itself. It may use the microphone again only as the assistant.
+        if (intent == null && !AssistantService.active() && !ElxApp.visible) { ended = true; offer(this); stopSelf(startId); return START_NOT_STICKY; }
+        getSystemService(NotificationManager.class).cancel(OFFER);
         core = Core.get(this);
         String action = intent == null ? null : intent.getAction();
         VoiceStack voice = core.voice();
-        if (STOP.equals(action) || !opened && (PAUSE.equals(action) || RESUME.equals(action))) { voice.control(voice::stop); end(); return START_NOT_STICKY; }
-        if (PAUSE.equals(action)) { voice.pause(); return START_NOT_STICKY; }
-        if (RESUME.equals(action)) { voice.resume(); return START_NOT_STICKY; }
+        if (STOP.equals(action) || !opened && (PAUSE.equals(action) || RESUME.equals(action))) {
+            if (STOP.equals(action)) core.prefs.edit().putBoolean(WANTED, false).apply();   // the only end that is the owner's
+            voice.control(voice::stop); end(); return START_NOT_STICKY;
+        }
+        if (PAUSE.equals(action)) { voice.pause(); return sticky(); }
+        if (RESUME.equals(action)) { voice.resume(); return sticky(); }
 
         boolean session = SESSION.equals(action);
         try {
@@ -88,7 +94,39 @@ public final class VoiceService extends Service {
                 main.post(this::end);
             }
         });
-        return START_NOT_STICKY;
+        return session ? sticky() : START_STICKY;
+    }
+
+    /** Continuous listening comes back if Android ends the app; a conversation opened by a tap does not. */
+    private int sticky() { return core.prefs.getBoolean(WANTED, false) ? START_STICKY : START_NOT_STICKY; }
+
+    private static final int OFFER = 8;
+
+    /**
+     * The owner left the listening on and nothing is running (the app was ended or updated, the phone restarted). Android
+     * allows the microphone again from a screen of the app or while ELONEXT is the phone's assistant; otherwise it takes
+     * one tap, and a quiet notification offers it. It never goes around that, nor around the battery settings.
+     */
+    static void back(Context c) {
+        if (!c.getSharedPreferences("elonext", Context.MODE_PRIVATE).getBoolean(WANTED, false) || !mayListen(c)) return;
+        Core running = Core.existing();
+        if (running != null && running.voice().state() != State.STOPPED) return;
+        if (!ElxApp.visible && !AssistantService.active()) { offer(c); return; }
+        Core core = Core.get(c);
+        core.ioThread.execute(() -> {
+            if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
+            try { start(c.getApplicationContext(), false); }
+            catch (RuntimeException e) { core.ai.audit.record("voice", "app", "a escuta não voltou sozinha: " + e.getClass().getSimpleName()); offer(c); }
+        });
+    }
+
+    private static void offer(Context c) {
+        if (!Reminders.canNotify(c)) return;
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
+        PendingIntent tap = PendingIntent.getActivity(c, 9, new Intent(c, ListenActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        nm.notify(OFFER, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_mark).setContentTitle("A escuta foi interrompida")
+            .setContentText("Toque para voltar a ouvir.").setContentIntent(tap).setAutoCancel(true).setShowWhen(false).build());
     }
 
     private String key() {
@@ -137,7 +175,6 @@ public final class VoiceService extends Service {
         if (ended) return;
         ended = true; opened = false;
         PlaceWatcher.serviceForeground = false;
-        if (core != null) core.prefs.edit().putBoolean(WANTED, false).apply();
         if (core != null) { core.voice().removeView(view); PlaceWatcher.sync(this, core); }
         stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf(last);

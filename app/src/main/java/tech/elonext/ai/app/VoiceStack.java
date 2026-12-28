@@ -60,6 +60,10 @@ final class VoiceStack {
         void recognizing();
         void text(String text);
         void failed(boolean nothingHeard);
+        /** An everyday request read for the voice test: heard with the same care as a request to the assistant. */
+        default boolean order() { return false; }
+        /** Levels and times of that text, before {@link #text}. */
+        default void measured(VoiceDiagnostics.Turn d) {}
     }
 
     static final String VAD = "silero-vad-v5", ESPEAK = "espeak-ng-data-pt";
@@ -125,7 +129,6 @@ final class VoiceStack {
     /** A tap to talk during a pause: one turn, and the pause comes back. */
     private boolean pauseAfterTurn;
     private boolean watching;
-    private double lastGainDb = Double.NaN;
     /** Loads, opens, pauses and resumes, one thing at a time and never on the main thread. */
     private final java.util.concurrent.ScheduledExecutorService control = java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "elx-voice"); t.setDaemon(true); return t; });
@@ -369,6 +372,51 @@ final class VoiceStack {
     /** Wanted by the owner and offered by this phone. Many models do not offer it: there the microphone waits for the answer to end. */
     boolean echoCancel() { return prefs.getBoolean("voice_aec", true) && android.media.audiofx.AcousticEchoCanceler.isAvailable(); }
 
+    /**
+     * Whether the microphone has to remove the assistant's own voice now. The source that does it (VOICE_COMMUNICATION) is
+     * tuned for a mouth next to the phone and makes who speaks from a distance quieter, so it is used only when answers
+     * are spoken; with them off, which is the default, the microphone is the one made for recognizing speech.
+     */
+    private boolean removesOwnVoice() { return echoCancel() && spokenAnswers(); }
+
+    /** The sound of the answers was turned on or off: the open microphone changes to the source that fits. */
+    void soundChanged() {
+        control(() -> {
+            synchronized (this) {
+                AudioCapture c = capture;
+                if (c == null || !c.running() || c.echoCancel == removesOwnVoice() || busy || speaking() || dictation != null || states.state() == State.PAUSED) return;
+                Listener.Mode m = sessionOpen() ? Listener.Mode.SESSION : null;
+                if (m == null && !handsFree) return;
+                closeMicrophone();
+                try { openMicrophone(m); } catch (RuntimeException e) { capture = new AudioCapture(false, false); microphoneLost(capture, String.valueOf(e.getMessage())); }
+            }
+        });
+    }
+
+    /** What was learned about how loud this owner arrives, kept between uses: the first word is already heard well. */
+    private String gainKey() { return removesOwnVoice() ? "voice_gain_call" : "voice_gain"; }
+    private void keepGain(Listener l) {
+        if (!Double.isNaN(l.frontEnd().speechDb())) prefs.edit().putFloat(gainKey(), (float) l.frontEnd().gainDb()).apply();
+    }
+
+    /** A game is in front (known only with the usage access the owner gave): lighter listening, or none if the owner chose so. */
+    static final String GAME_PAUSE = "voice_game_pause";
+    private volatile boolean game;
+    void gameInFront(boolean on) {
+        if (on != game) {
+            game = on;
+            Listener l = listener;
+            if (l != null) l.setLight(on);
+            if (vad != null && on && !inUse()) unloadIfIdle();
+        }
+        boolean stop = on && prefs.getBoolean(GAME_PAUSE, false);
+        if (stop && handsFree && !busy && !states.paused(PauseReason.GAME)) control(() -> { if (!sessionOpen()) pauseFor(PauseReason.GAME); });
+        else if (!stop && states.paused(PauseReason.GAME)) control(() -> resumeFrom(PauseReason.GAME));
+    }
+
+    /** The phone is short of memory and nobody is talking: the recognizer (the largest part) leaves and loads again on the next voice. */
+    void lighten() { if (states.state() == State.IDLE && !busy && !recording && !speaking()) asr.release(); }
+
     /** Starts the microphone: hands-free (wake word) or a single push-to-talk turn. A tap never ends hands-free listening. */
     synchronized void start(boolean handsFree) { yieldDictation(); open(handsFree, handsFree ? null : Listener.Mode.PUSH_TO_TALK); }
 
@@ -475,11 +523,14 @@ final class VoiceStack {
             if (cal != null) cfg.startThreshold = cal.startThreshold;
             Endpointer ep = new Endpointer(cfg, 512, 16000);
             ep.restoreAdaptiveSilenceMs(prefs.getInt("voice_silence_ms", cfg.baseSilenceMs));
-            FrontEnd fe = new FrontEnd(!Double.isNaN(lastGainDb) ? lastGainDb : cal == null ? 0 : cal.initialGainDb);
+            FrontEnd fe = new FrontEnd(prefs.getFloat(gainKey(), cal == null ? 0 : (float) cal.initialGainDb));
             listener = new Listener(vad, asr, fe, ep, WakeWord.fromList(prefs.getString("voice_wake", null)), diagnostics, sink, System::currentTimeMillis, cfg);
             listener.setSessionMs(prefs.getInt("voice_session_s", 25) * 1000L);
             listener.setWholeOrder(core.ai::wholeOrder);
         }
+        Dictation asked = dictation;
+        listener.setSettled(asked == null || asked.order() ? core.ai::knownOrder : null);   // dictated text is not an order
+        listener.setLight(game);
         if (!asr.loaded()) asr.preload();
         listener.setPartialEveryMs(partialsOn() ? PARTIAL_MS : 0);
         SpeakerGate gate = speakerFilterOn() ? speakerGate() : null;
@@ -489,7 +540,7 @@ final class VoiceStack {
         if (first == Listener.Mode.PUSH_TO_TALK) listener.pushToTalk();
         else if (first == Listener.Mode.SESSION) listener.startSession();
         if (capture == null || !capture.running()) {
-            final AudioCapture mic = new AudioCapture(echoCancel(), prefs.getBoolean("voice_platform_agc", false));
+            final AudioCapture mic = new AudioCapture(removesOwnVoice(), prefs.getBoolean("voice_platform_agc", false));
             final Listener feeding = listener;   // never the field: it changes on other threads
             capture = mic;
             mic.start(new AudioCapture.Sink() {
@@ -518,6 +569,13 @@ final class VoiceStack {
         if (busy) core.ai.cancel();
         dictationFailed(false);
         stopped("microfone desligado");
+    }
+
+    /** The voice test: phrases read by the owner, compared by meaning. Nothing is executed, no audio is kept. */
+    private VoiceTrial trial;
+    synchronized VoiceTrial trial() {
+        if (trial == null) trial = new VoiceTrial(core.ai::meaning, WakeWord.fromList(prefs.getString("voice_wake", null)));
+        return trial;
     }
 
     private void stopped(String text) {
@@ -593,7 +651,7 @@ final class VoiceStack {
         if (l == null) return;
         l.close();
         listener = null;
-        lastGainDb = l.frontEnd().gainDb();
+        keepGain(l);
         prefs.edit().putInt("voice_silence_ms", l.endpointer().adaptiveSilenceMs()).apply();
     }
 
@@ -607,7 +665,7 @@ final class VoiceStack {
     }
 
     private static String pauseText(java.util.Set<PauseReason> why) {
-        return why.contains(PauseReason.CALL) ? "chamada em andamento" : why.contains(PauseReason.THERMAL) ? "aparelho muito quente" : "você pausou";
+        return why.contains(PauseReason.CALL) ? "chamada em andamento" : why.contains(PauseReason.THERMAL) ? "aparelho muito quente" : why.contains(PauseReason.GAME) ? "jogo aberto" : "você pausou";
     }
 
     /** Closes the microphone and stops speaking; the state machine remembers how to come back. */
@@ -729,7 +787,9 @@ final class VoiceStack {
         }
         @Override public void onTurn(String text, VoiceDiagnostics.Turn d) {
             Dictation t = dictation;
-            if (t != null) { dictation = null; t.text(text); }
+            Listener l = listener;
+            if (l != null) keepGain(l);     // Android may end the app without telling it
+            if (t != null) { dictation = null; t.measured(d); t.text(text); }
             else answer(text, d);
             control(() -> { closeAfterTurn(); settleNow("turno entregue"); });
         }
@@ -768,7 +828,8 @@ final class VoiceStack {
             SpokenAnswer spoken = new SpokenAnswer();
             try {
                 StringBuilder streamed = new StringBuilder();
-                r = core.ai.handle(Request.text(text), new Intelligence.Sink() {
+                final long began = android.os.SystemClock.elapsedRealtime();
+                r = core.ai.handle(Request.spoken(text), new Intelligence.Sink() {
                     @Override public void stage(String s) {
                         boolean acting = "executando".equals(s);
                         spoken.acting(acting);
@@ -783,6 +844,7 @@ final class VoiceStack {
                         for (String sentence : spoken.piece(t)) say(out, gen, planner.plan(sentence));
                     }
                 });
+                d.answerMs = android.os.SystemClock.elapsedRealtime() - began;
                 d.intent = r.intent == null ? "" : r.intent;
                 d.intentConfidence = r.confidence;
                 d.result = r.route.name();
@@ -993,7 +1055,7 @@ final class VoiceStack {
             c = Calibration.measure(noise, speech);
         } finally { if (wasListening && c != null) recording = false; else recorded(); }
         prefs.edit().putString("voice_calibration", c.toJson()).apply();
-        lastGainDb = Double.NaN;     // the next listener starts from the new gain and threshold
+        prefs.edit().remove("voice_gain").remove("voice_gain_call").apply();     // the next listener starts from the new gain and threshold
         ui.onDone(c);
         if (wasListening) start(true);
     }
@@ -1029,7 +1091,7 @@ final class VoiceStack {
         ui.show(instruction);
         float[] buf = new float[16000 * seconds];
         int[] pos = {0};
-        AudioCapture cap = new AudioCapture(echoCancel(), prefs.getBoolean("voice_platform_agc", false));
+        AudioCapture cap = new AudioCapture(removesOwnVoice(), prefs.getBoolean("voice_platform_agc", false));
         cap.start((f, n) -> { synchronized (pos) { int k = Math.min(n, buf.length - pos[0]); System.arraycopy(f, 0, buf, pos[0], k); pos[0] += k; } });
         try { Thread.sleep(seconds * 1000L + 300); } finally { cap.stop(); }
         synchronized (pos) { return buf; }
