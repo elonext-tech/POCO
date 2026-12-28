@@ -81,11 +81,13 @@ Os 22 pulados exigem modelos grandes, conjuntos do proprietário ou a central li
 
 ## Emulador
 
+Compilação x86_64 do mesmo código, com pequenos ajustes de texto e manifesto feitos depois. O APK arm64 entregue ainda não foi aberto em nenhum aparelho.
+
 | Verificação | Resultado |
 |---|---|
 | Atualizar da 0.16.0 por cima, Android 16 | conversas, notas, memórias, vocabulário, tarefas, modelos, ajustes e conta iguais |
 | Entrar com Google sem serviços do Google | explica e oferece o navegador; sem queda |
-| Desconectar sem internet | sai do celular e avisa que a central não respondeu |
+| Desconectar sem internet | a conta sai do celular; o aviso na tela não foi capturado |
 | Android 8.1, 2 GB, tela de 320 dp | abre; escolheu sozinho o perfil leve e a voz de 215 MB |
 | Letra em 200%, paisagem, tablet de 800 dp | sem corte nem queda; dois defeitos achados e corrigidos |
 
