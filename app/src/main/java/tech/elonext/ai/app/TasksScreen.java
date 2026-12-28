@@ -62,7 +62,7 @@ final class TasksScreen {
         for (Item i : done) {
             View check = Ui.glyph(a, R.drawable.ic_check, Ui.theme.success);
             check.setLayoutParams(new LinearLayout.LayoutParams(Ui.dp(a, 22), Ui.dp(a, 22)));
-            LinearLayout r = Ui.listRow(a, R.drawable.ic_note, i.title, "Concluída", check, v -> Ui.dialog(a).setTitle(i.title)
+            LinearLayout r = Ui.listRow(a, R.drawable.ic_task, i.title, "Concluída", check, v -> Ui.dialog(a).setTitle(i.title)
                 .setPositiveButton("Reabrir", (d, w) -> { core.ai.reminders.reopen(i.id); Reminders.schedule(a); a.refresh(); }).setNegativeButton("Fechar", null).show());
             col.addView(r);
         }
@@ -71,7 +71,7 @@ final class TasksScreen {
     private static void group(MainActivity a, Core core, LinearLayout col, String name, List<Item> items) {
         if (items.isEmpty()) return;
         col.addView(Ui.section(a, name));
-        for (Item i : items) col.addView(Ui.listRow(a, i.due == null ? R.drawable.ic_note : R.drawable.ic_bell, i.title, when(i.due), v -> Ui.dialog(a).setTitle(i.title).setItems(new String[] {"Concluir", "Editar", "Excluir"}, (d, w) -> {
+        for (Item i : items) col.addView(Ui.listRow(a, i.due == null ? R.drawable.ic_task : R.drawable.ic_bell, i.title, when(i.due), v -> Ui.dialog(a).setTitle(i.title).setItems(new String[] {"Concluir", "Editar", "Excluir"}, (d, w) -> {
             if (w == 1) { edit(a, core, i, null); return; }
             if (w == 0) { core.ai.reminders.complete(i.id); Reminders.schedule(a); a.refresh(); a.toast("Tarefa concluída."); return; }
             Ui.confirm(a, "Excluir a tarefa?", "\"" + i.title + "\" sai da lista e o aviso é cancelado.", "Excluir", () -> { core.ai.reminders.cancel(i.id); Reminders.schedule(a); a.refresh(); });

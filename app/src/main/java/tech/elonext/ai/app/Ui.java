@@ -44,17 +44,17 @@ final class Ui {
 
     private Ui() {}
 
-    private static Typeface manrope, manropeSemi, inter, interSemi, mono;
+    private static Typeface manrope, inter, interBold, mono;
 
     private static void fonts(Context c) {
         if (inter != null) return;
         android.content.res.Resources r = c.getResources();
-        manrope = r.getFont(R.font.manrope_bold); manropeSemi = r.getFont(R.font.manrope_semibold);
-        interSemi = r.getFont(R.font.inter_semibold); mono = r.getFont(R.font.mono); inter = r.getFont(R.font.inter_regular);
+        manrope = r.getFont(R.font.manrope_bold);
+        interBold = r.getFont(R.font.inter_bold); mono = r.getFont(R.font.mono); inter = r.getFont(R.font.inter_regular);
     }
 
-    private static TextView brand(TextView t, boolean bold, float sp, float line) {
-        t.setTypeface(bold ? manrope : manropeSemi); t.setTextSize(sp); t.setIncludeFontPadding(false);
+    private static TextView brand(TextView t, float sp, float line) {
+        t.setTypeface(manrope); t.setTextSize(sp); t.setIncludeFontPadding(false);
         t.setLineSpacing(0, line / (sp * 1.366f));   // Manrope's own line is 1.366 em
         return t;
     }
@@ -101,21 +101,24 @@ final class Ui {
 
     // ------------------------------------------------------------------ tabs
 
+    private static final int[] OFF = {R.drawable.ic_home, R.drawable.ic_chat, R.drawable.ic_modules, R.drawable.ic_settings},
+        ON = {R.drawable.ic_home_on, R.drawable.ic_chat_on, R.drawable.ic_modules_on, R.drawable.ic_settings_on},
+        ON_LIGHT = {R.drawable.ic_home_on_light, R.drawable.ic_chat_on_light, R.drawable.ic_modules_on_light, R.drawable.ic_settings_on_light};
+
     static LinearLayout tabBar(MainActivity a) {
         LinearLayout bar = row(a), all = column(a);
         View rule = new View(a);
         rule.setBackgroundColor(LINE);
         all.addView(rule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, dp(a, 1))));
-        int[] icons = {R.drawable.ic_home, R.drawable.ic_chat, R.drawable.ic_modules, R.drawable.ic_settings};
-        for (int i = 0; i < icons.length; i++) {
+        for (int i = 0; i < OFF.length; i++) {
             String name = tech.elonext.ai.design.Navigation.TABS.get(i);
             LinearLayout t = column(a);
             t.setGravity(Gravity.CENTER);
             t.setMinimumHeight(dp(a, 64));
             t.setTag(name);
-            t.addView(glyph(a, icons[i], MUTED), new LinearLayout.LayoutParams(dp(a, 24), dp(a, 24)));
+            t.addView(glyph(a, OFF[i], MUTED), new LinearLayout.LayoutParams(dp(a, 24), dp(a, 24)));
             TextView l = text(a, name, 12, MUTED, false);
-            l.setSingleLine(true); l.setPadding(0, dp(a, 4), 0, 0);
+            l.setSingleLine(true); l.setGravity(Gravity.CENTER); l.setPadding(0, dp(a, 4), 0, 0);
             t.addView(l);
             t.setBackground(new RippleDrawable(ColorStateList.valueOf(Palette.alpha(ACCENT, 0x30)), null, round(a, 0xFFFFFFFF, 16, 0)));
             t.setOnClickListener(v -> a.show(name));
@@ -130,9 +133,11 @@ final class Ui {
         for (int i = 0; i < bar.getChildCount(); i++) {
             ViewGroup t = (ViewGroup) bar.getChildAt(i);
             boolean on = name.equals(t.getTag());
-            ((ImageView) t.getChildAt(0)).setImageTintList(ColorStateList.valueOf(on ? ACCENT : MUTED));
+            ImageView icon = (ImageView) t.getChildAt(0);
+            icon.setImageResource(on ? (theme.dark ? ON : ON_LIGHT)[i] : OFF[i]);   // the official active drawing already carries its two colours
+            icon.setImageTintList(on ? null : ColorStateList.valueOf(MUTED));
             ((TextView) t.getChildAt(1)).setTextColor(on ? ACCENT : MUTED);
-            ((TextView) t.getChildAt(1)).setTypeface(on ? interSemi : inter);
+            ((TextView) t.getChildAt(1)).setTypeface(on ? interBold : inter);
             t.setSelected(on);
             t.setContentDescription(t.getTag() + (on ? ", aba atual" : ", aba"));
         }
@@ -154,13 +159,13 @@ final class Ui {
         t.setText(s); t.setTextSize(sp); t.setTextColor(color);
         fonts(c);
         t.setLineSpacing(0, 1.18f);
-        t.setTypeface(bold ? interSemi : inter);
+        t.setTypeface(bold ? interBold : inter);
         return t;
     }
 
-    static TextView display(Context c, CharSequence s) { TextView t = brand(text(c, s, 32, TEXT, true), true, 32, 37); t.setLetterSpacing(-0.02f); heading(t); return t; }
-    static TextView title(Context c, CharSequence s) { TextView t = brand(text(c, s, 22, TEXT, true), true, 22, 28); t.setPadding(0, dp(c, 16), 0, dp(c, 8)); heading(t); return t; }
-    static TextView label(Context c, CharSequence s) { TextView t = brand(text(c, s, 16, TEXT, true), false, 16, 22); t.setPadding(0, dp(c, 4), 0, dp(c, 4)); return t; }
+    static TextView display(Context c, CharSequence s) { TextView t = brand(text(c, s, 32, TEXT, true), 32, 37); t.setLetterSpacing(-0.02f); heading(t); return t; }
+    static TextView title(Context c, CharSequence s) { TextView t = brand(text(c, s, 22, TEXT, true), 22, 28); t.setPadding(0, dp(c, 16), 0, dp(c, 8)); heading(t); return t; }
+    static TextView label(Context c, CharSequence s) { TextView t = brand(text(c, s, 16, TEXT, true), 16, 22); t.setPadding(0, dp(c, 4), 0, dp(c, 4)); return t; }
     /** Name of a group of rows. */
     static TextView section(Context c, CharSequence s) { TextView t = text(c, s, 13, MUTED, true); t.setPadding(0, dp(c, 22), 0, dp(c, 4)); heading(t); return t; }
     /** Opening of a screen: one short sentence and what the screen is for. */
@@ -194,7 +199,7 @@ final class Ui {
     private static Button base(Context c, String s, View.OnClickListener l) {
         Button b = new Button(c);
         b.setText(s); b.setAllCaps(false); b.setTextSize(15);
-        fonts(c); b.setTypeface(interSemi);
+        fonts(c); b.setTypeface(interBold);
         b.setMinHeight(dp(c, 48)); b.setMinimumHeight(dp(c, 48)); b.setMinWidth(dp(c, 48)); b.setMinimumWidth(dp(c, 48));
         b.setPadding(dp(c, 16), 0, dp(c, 16), 0);
         b.setStateListAnimator(press(b));
@@ -287,7 +292,7 @@ final class Ui {
         }
         LinearLayout words = column(c);
         words.setPadding(0, dp(c, 11), 0, dp(c, 12));
-        words.addView(brand(text(c, title, 16, TEXT, true), false, 16, 21));
+        words.addView(brand(text(c, title, 16, TEXT, true), 16, 21));
         if (detail != null) { TextView d = muted(c, detail); d.setPadding(0, dp(c, 1), 0, 0); words.addView(d); }
         head.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         head.addView(arrow, new LinearLayout.LayoutParams(dp(c, 20), dp(c, 20)));
@@ -334,6 +339,11 @@ final class Ui {
         int[][] on = {{android.R.attr.state_checked}, {}};
         if (b instanceof android.widget.Switch) {
             android.widget.Switch w = (android.widget.Switch) b;
+            GradientDrawable thumb = round(b.getContext(), 0xFFFFFFFF, 14, 0), track = round(b.getContext(), 0xFFFFFFFF, 14, 0);
+            thumb.setSize(dp(b.getContext(), 28), dp(b.getContext(), 28)); thumb.setStroke(dp(b.getContext(), 8), 0);   // the clear stroke is the gap to the track
+            track.setSize(dp(b.getContext(), 48), dp(b.getContext(), 28));
+            w.setThumbDrawable(thumb);
+            w.setTrackDrawable(track); w.setSwitchMinWidth(dp(b.getContext(), 48)); w.setShowText(false);
             w.setThumbTintList(new ColorStateList(on, new int[] {ON_ACCENT, MUTED}));
             w.setTrackTintList(new ColorStateList(on, new int[] {ACCENT, theme.dark ? 0xFF5A5D63 : 0xFF9A9CA1}));
             w.setTrackTintMode(android.graphics.PorterDuff.Mode.SRC_IN);
@@ -368,6 +378,8 @@ final class Ui {
         LinearLayout l = ruled(new Flat(c));
         l.setPadding(0, dp(c, 14), 0, dp(c, 16));
         for (View v : children) if (v != null) l.addView(v);
+        // A list row at the end already closes with its own line.
+        if (l.getChildCount() > 0 && l.getChildAt(l.getChildCount() - 1) instanceof Flat) { l.setBackground(null); l.setPadding(0, dp(c, 14), 0, 0); }
         return l;
     }
 
@@ -401,7 +413,7 @@ final class Ui {
             r.addView(glyph(c, icon, MUTED), ip);
         }
         LinearLayout texts = column(c);
-        texts.addView(brand(text(c, title, 16, TEXT, true), false, 16, 21));
+        texts.addView(brand(text(c, title, 16, TEXT, true), 16, 21));
         if (detail != null && detail.length() > 0) { TextView d = muted(c, detail); d.setPadding(0, dp(c, 1), 0, 0); texts.addView(d); }
         r.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         if (end != null) {
@@ -452,8 +464,8 @@ final class Ui {
             TextView t = text(c, s, 14, on ? ON_ACCENT : MUTED, on);
             t.setGravity(Gravity.CENTER);
             t.setMinHeight(dp(c, 48)); t.setMinWidth(dp(c, 56));
-            t.setPadding(dp(c, 16), 0, dp(c, 16), 0);
             t.setBackground(new android.graphics.drawable.InsetDrawable(on ? round(c, ACCENT, 12, 0) : round(c, BG, 12, LINE), 0, dp(c, 4), 0, dp(c, 4)));
+            t.setPadding(dp(c, 18), 0, dp(c, 18), 0);   // after the background, which brings its own
             t.setSelected(on);
             t.setContentDescription(s + (on ? ", selecionado" : ""));
             t.setOnClickListener(v -> { if (!on) onPick.accept(s); });
@@ -510,7 +522,7 @@ final class Ui {
         LinearLayout l = column(c);
         l.setGravity(Gravity.CENTER_HORIZONTAL);
         l.setPadding(dp(c, 20), dp(c, 28), dp(c, 20), dp(c, 28));
-        TextView t = brand(text(c, title, 18, TEXT, true), false, 18, 24); t.setGravity(Gravity.CENTER);
+        TextView t = brand(text(c, title, 18, TEXT, true), 18, 24); t.setGravity(Gravity.CENTER);
         TextView w = text(c, why, 14, MUTED, false); w.setGravity(Gravity.CENTER); w.setPadding(0, dp(c, 6), 0, dp(c, 4));
         l.addView(t); l.addView(w);
         if (action != null) { LinearLayout a = actions(c, action); a.setGravity(Gravity.CENTER); l.addView(a); }

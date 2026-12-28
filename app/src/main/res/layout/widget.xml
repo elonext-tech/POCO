@@ -8,10 +8,10 @@
         android:src="@drawable/robo_avatar" android:importantForAccessibility="no" />
     <TextView android:id="@+id/widget_voice" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
         android:layout_marginEnd="6dp" android:background="@drawable/widget_button" android:gravity="center"
-        android:text="@string/shortcut_voice_short" android:textColor="@color/accent_active" android:textSize="15sp" android:fontFamily="@font/inter_semibold"
+        android:text="@string/shortcut_voice_short" android:textColor="@color/accent_active" android:textSize="15sp" android:fontFamily="@font/inter_bold"
         android:contentDescription="@string/shortcut_voice_long" />
     <TextView android:id="@+id/widget_chat" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
         android:background="@drawable/widget_button" android:gravity="center"
-        android:text="@string/shortcut_chat_short" android:textColor="@color/text" android:textSize="15sp" android:fontFamily="@font/inter_semibold"
+        android:text="@string/shortcut_chat_short" android:textColor="@color/text" android:textSize="15sp" android:fontFamily="@font/inter_bold"
         android:contentDescription="@string/shortcut_chat_long" />
 </LinearLayout>

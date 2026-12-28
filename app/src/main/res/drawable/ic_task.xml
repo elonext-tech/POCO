@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ELONEXT, identidade oficial 1.0 (ícone Curva tarefas). Não redesenhar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M4 7Q4 4 7 4H17Q20 4 20 7V17Q20 20 17 20H7Q4 20 4 17Z M8 9H15" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+    <path android:pathData="M8 14L11 17L16 12" android:strokeColor="#F4F2ED" android:strokeWidth="1.65" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
+</vector>

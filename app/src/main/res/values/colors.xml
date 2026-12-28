@@ -9,7 +9,7 @@
     <color name="text">#FFF4F2ED</color>
     <color name="muted">#FFA6A8AD</color>
     <color name="accent_active">#FFFF8A24</color>
-    <color name="light_accent">#FFA34A00</color>
+    <color name="light_accent">#FFA64B00</color>
     <color name="light_text">#FF111214</color>
     <color name="light_surface">#FFFFFFFF</color>
 </resources>

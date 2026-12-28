@@ -90,11 +90,11 @@ public final class MainActivity extends Activity {
     private View back;
     private TextView heading;
     private HomeScreen home;
-    private VoiceScreen voiceMode;
+    VoiceScreen voiceMode;
     private AgendaScreen agenda;
     private FrameLayout overlay;
     /** The one character of the app: it moves between the home and the voice screen, never two at once. */
-    private RobotView robot;
+    RobotView robot;
     private final tech.elonext.ai.design.RobotDirector director = new tech.elonext.ai.design.RobotDirector();
     /** Screens behind the one shown, nearest first. */
     private final java.util.ArrayDeque<String> trail = new java.util.ArrayDeque<>();
@@ -320,7 +320,9 @@ public final class MainActivity extends Activity {
         // A locked screen does not stay readable in the list of recent apps.
         getWindow().setFlags(item != null && item.sensitive && OwnerLock.on(core.prefs) ? WindowManager.LayoutParams.FLAG_SECURE : 0, WindowManager.LayoutParams.FLAG_SECURE);
         back.setVisibility(Navigation.TABS.contains(screen) || Navigation.SETUP.equals(screen) && trail.isEmpty() ? View.GONE : View.VISIBLE);
-        heading.setText(atHome ? wordmark() : item == null ? screen : item.title);
+        heading.setText(atHome ? "" : item == null ? screen : item.title);
+        heading.setContentDescription(atHome ? "ELONEXT" : null);
+        heading.setCompoundDrawablesRelativeWithIntrinsicBounds(!atHome ? 0 : Ui.theme.dark ? R.drawable.wordmark : R.drawable.wordmark_light, 0, 0, 0);
         headerEnd.removeAllViews();
         View v = build(screen);
         if (v.getParent() instanceof ViewGroup) ((ViewGroup) v.getParent()).removeView(v);
@@ -346,13 +348,6 @@ public final class MainActivity extends Activity {
         return null;
     }
 
-    /** The name, with its X in the accent colour. */
-    private CharSequence wordmark() {
-        android.text.SpannableString s = new android.text.SpannableString("ELONEXT");
-        s.setSpan(new android.text.style.ForegroundColorSpan(Ui.ACCENT), 5, 6, 0);
-        return s;
-    }
-
     /** An action of the screen being built, at the end of the header. */
     private void headerAction(int icon, String name, View.OnClickListener l) {
         headerEnd.addView(Ui.plainIcon(this, icon, name, l), new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
@@ -364,8 +359,10 @@ public final class MainActivity extends Activity {
     private void showTabs() {
         tabs.setVisibility(keyboard || Navigation.SETUP.equals(current) ? View.GONE : View.VISIBLE);
         String from = trail.peekLast();
-        String on = Navigation.VOICE.equals(current) || from == null || Navigation.HOME.equals(from) || !Navigation.TABS.contains(from) ? Navigation.tabOf(current) : from;
-        Ui.selectTab(tabs, on);
+        // Permissions and models live in two tabs: the one it was opened from stays lit.
+        boolean there = false;
+        if (from != null) for (Navigation.Section s : Navigation.of(from)) for (Navigation.Item i : s.items) there |= i.screen.equals(current);
+        Ui.selectTab(tabs, there && Navigation.TABS.contains(from) ? from : Navigation.tabOf(current));
     }
 
     private View build(String screen) {
@@ -489,6 +486,7 @@ public final class MainActivity extends Activity {
         if (s == tech.elonext.ai.design.RobotState.ERROR) { home.status(s, problem == null ? s.detail : problem); return; }
         if (s != tech.elonext.ai.design.RobotState.IDLE && s != tech.elonext.ai.design.RobotState.SILENT) { home.status(s, s.oneShot() ? s.detail : st.text); return; }
         String lead = st == tech.elonext.ai.design.AssistantState.AGUARDANDO ? "Pronto. É só chamar" : st == tech.elonext.ai.design.AssistantState.PAUSADO ? "Escuta em pausa" : "";
+        home.status(s, join(lead, muted ? "som desligado" : ""));
         core.ioThread.execute(() -> {   // measured off the main thread
             String m = tech.elonext.ai.design.AssistantState.mode(core.ai.budget().effective, core.ai.onlineSearch() && core.online());
             runOnUiThread(() -> { if (home != null && robot.state() == s) home.status(s, join(lead, m, muted ? "som desligado" : "")); });
@@ -795,6 +793,13 @@ public final class MainActivity extends Activity {
                         meta[0].setText(cited ? "Fontes: " + m.sources : "");
                         meta[0].setVisibility(cited ? View.VISIBLE : View.GONE);
                     }
+                }
+                // The question still open keeps its two buttons when the list is drawn again.
+                if (confirmation != null) {
+                    if (!ms.isEmpty() && ms.get(ms.size() - 1).text.contains("\"confirmo\"")) {
+                        chatList.addView(confirmation);
+                        chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
+                    } else confirmation = null;
                 }
             });
         });
@@ -1261,7 +1266,7 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.actions(this,
             paused ? Ui.button(this, "Continuar", true, v -> { core.voice().resume(); content.postDelayed(this::refresh, 400); })
                 : running ? Ui.button(this, "Pausar", true, v -> { core.voice().pause(); content.postDelayed(this::refresh, 400); }) : null,
-            Ui.button(this, running ? "Desligar assistente" : "Ativar assistente", !running, v -> {
+            Ui.button(this, running ? "Desligar assistente" : "Ativar assistente", !running && parts.isEmpty(), v -> {
                 if (core.voice().handsFree()) { startService(new Intent(this, VoiceService.class).setAction(VoiceService.STOP)); content.postDelayed(this::refresh, 400); return; }
                 withMic(() -> {
                     if (!core.voice().recognitionInstalled()) { toast("Baixe a voz primeiro."); return; }
@@ -1448,7 +1453,7 @@ public final class MainActivity extends Activity {
         }
         rest.addView(Ui.section(this, "Categorias"));
         if (total == 0) Ui.add(rest, Ui.muted(this, "Nada guardado ainda. Diga \"lembre que\" e o que quer guardar."));
-        else rest.addView(Ui.listRow(this, R.drawable.ic_layers, "Tudo o que guardei", count(total), v -> openMemories(null)));
+        else rest.addView(Ui.listRow(this, R.drawable.ic_memory, "Tudo o que guardei", count(total), v -> openMemories(null)));
         java.util.Map<tech.elonext.ai.memory.MemoryTaxonomy.Category, Integer> counts = core.ai.memory.categoryCounts();
         for (tech.elonext.ai.memory.MemoryTaxonomy.Category c : tech.elonext.ai.memory.MemoryTaxonomy.Category.values())
             if (counts.get(c) != null) rest.addView(Ui.listRow(this, R.drawable.ic_note, c.label, count(counts.get(c)), v -> openMemories(c)));
@@ -1870,7 +1875,7 @@ public final class MainActivity extends Activity {
             for (String p : ModelPacks.PACKS) if (!p.equals(recommended)) Ui.add(b, packCard(p, snap.totalRamMb, ModelPacks.budgetFor(p, smart, advanced), false));
             for (ModelSpec s : rest) Ui.add(b, modelCard(s));
         }));
-        col.addView(Ui.fold(this, R.drawable.ic_layers, "Modelos instalados", here.isEmpty() ? "Nenhum ainda" : here.size() + (here.size() == 1 ? " modelo · conferir ou remover" : " modelos · conferir ou remover"), b -> {
+        col.addView(Ui.fold(this, R.drawable.ic_model, "Modelos instalados", here.isEmpty() ? "Nenhum ainda" : here.size() + (here.size() == 1 ? " modelo · conferir ou remover" : " modelos · conferir ou remover"), b -> {
             if (here.isEmpty()) b.addView(Ui.muted(this, "Sem modelo instalado eu respondo com regras, memórias e documentos."));
             for (ModelSpec s : here) Ui.add(b, modelCard(s));
         }));

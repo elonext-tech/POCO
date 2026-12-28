@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ELONEXT mark: the orange X in its ring, taken from the character's ear. It reads as a silhouette in the status bar. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="M2.6,12a9.4,9.4 0,1 0 18.8,0a9.4,9.4 0,1 0 -18.8,0M8.4,8.4l7.2,7.2M15.6,8.4l-7.2,7.2" android:strokeColor="#FFFF8A24" android:strokeWidth="2.2" android:strokeLineCap="round" android:fillColor="#00000000"/>
+<!-- ELONEXT, identidade oficial 1.0 (monograma X). Não redesenhar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="100" android:viewportHeight="100">
+    <group android:translateX="9.000" android:translateY="12.000" android:scaleX="0.83000" android:scaleY="0.83000">
+        <path android:pathData="M0 0H20L42 33L31 49Z M58 57L68 42L98 90H77Z M0 90L71 0H96L24 90Z" android:fillColor="#111214" />
+    </group>
 </vector>

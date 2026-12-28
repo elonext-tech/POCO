@@ -36,6 +36,15 @@ public final class TestEntry extends Activity {
                 else Ui.info(a, "Transcrição local", "Instale o detector de voz e um reconhecedor na tela Modelos.");
             };
         }
+        else if (i.getStringExtra("estado") != null) {   // só para fotografar cada estado do robô; não aciona o assistente
+            tech.elonext.ai.design.RobotState st = tech.elonext.ai.design.RobotState.valueOf(i.getStringExtra("estado"));
+            float level = i.getFloatExtra("nivel", 0);
+            then = a -> a.robot.postDelayed(() -> {   // depois que a tela pôs o estado real; o próximo acontecimento real o traz de volta
+                if (a.voiceMode != null) a.voiceMode.status(st, st == tech.elonext.ai.design.RobotState.SILENT, null);
+                a.robot.show(st, (int) android.os.SystemClock.uptimeMillis());
+                for (int n = 1; n < 30; n++) a.robot.postDelayed(() -> a.robot.level(level), 60L * n);
+            }, 700);
+        }
         else if (i.getBooleanExtra("rolar", false)) then = a -> { ScrollView s = scroll(a.getWindow().getDecorView()); if (s != null) s.scrollBy(0, s.getHeight() * 2 / 5); };
         else then = a -> { };
         MainActivity.onFront = a -> { a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); then.accept(a); };

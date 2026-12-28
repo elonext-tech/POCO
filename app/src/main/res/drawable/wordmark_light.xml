@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ELONEXT, identidade oficial 1.0 (logotipo A, Assinatura; o quadro só perde a margem vazia). Não redesenhar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="121.4dp" android:height="22dp" android:viewportWidth="541" android:viewportHeight="98">
+<group android:translateX="-16" android:translateY="-44">
+    <group android:translateX="10.000" android:translateY="48.000" android:scaleX="1.00000" android:scaleY="1.00000">
+        <group android:translateX="0.0000" android:translateY="90" android:scaleX="0.0625000" android:scaleY="-0.0625000"><path android:pathData="M140 0V1440H1070V1214H381V859H950V633H381V226H1070V0Z" android:fillColor="#111214" /></group>
+        <group android:translateX="71.8250" android:translateY="90" android:scaleX="0.0625000" android:scaleY="-0.0625000"><path android:pathData="M160 0V1440H401V226H1037V0Z" android:fillColor="#111214" /></group>
+        <group android:translateX="137.2125" android:translateY="90" android:scaleX="0.0625000" android:scaleY="-0.0625000"><path android:pathData="M749 -30Q533 -30 379.0 64.5Q225 159 142.5 328.0Q60 497 60 720Q60 943 142.5 1112.0Q225 1281 379.0 1375.5Q533 1470 749 1470Q965 1470 1119.5 1375.5Q1274 1281 1356.5 1112.0Q1439 943 1439 720Q1439 497 1356.5 328.0Q1274 159 1119.5 64.5Q965 -30 749 -30ZM749 197Q894 196 990.5 261.0Q1087 326 1135.5 444.0Q1184 562 1184 720Q1184 878 1135.5 994.5Q1087 1111 990.5 1176.0Q894 1241 749 1243Q604 1244 508.0 1179.0Q412 1114 363.5 996.0Q315 878 315 720Q315 562 363.0 445.5Q411 329 507.5 264.0Q604 199 749 197Z" android:fillColor="#111214" /></group>
+        <group android:translateX="229.6000" android:translateY="90" android:scaleX="0.0625000" android:scaleY="-0.0625000"><path android:pathData="M140 0V1440H384L1052 425V1440H1296V0H1052L384 1015V0Z" android:fillColor="#111214" /></group>
+        <group android:translateX="318.0500" android:translateY="90" android:scaleX="0.0625000" android:scaleY="-0.0625000"><path android:pathData="M140 0V1440H1070V1214H381V859H950V633H381V226H1070V0Z" android:fillColor="#111214" /></group>
+        <group android:translateX="391.8750" android:translateY="0" android:scaleX="0.80331" android:scaleY="1">
+            <path android:pathData="M0 0H20L42 33L31 49Z M58 57L68 42L98 90H77Z M0 90L71 0H96L24 90Z" android:fillColor="#FF8A24" />
+        </group>
+        <group android:translateX="470.5125" android:translateY="90" android:scaleX="0.0625000" android:scaleY="-0.0625000"><path android:pathData="M486 0V1214H20V1440H1193V1214H727V0Z" android:fillColor="#111214" /></group>
+    </group>
+</group>
+</vector>

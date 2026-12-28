@@ -13,7 +13,7 @@ public final class Palette {
         ORANGE = 0xFFFF8A24, BLUE = 0xFF426B9A, SAGE = 0xFF8CC7A0, ROSE = 0xFFF29999;
     // Derived, kept few: a pressed graphite, the readable blue of the Motion System and the light-mode tones with AA contrast.
     public static final int GRAPHITE_RAISED = 0xFF2B2D32, BLUE_SOFT = 0xFF81A5CF, WHITE = 0xFFFFFFFF, SAND = 0xFFEAE7E0, SAND_RULE = 0xFFD3CFC6,
-        SLATE = 0xFF55585E, ORANGE_DEEP = 0xFFA34A00, BLUE_DEEP = 0xFF2F5A8C, SAGE_DEEP = 0xFF256B3C, ROSE_DEEP = 0xFFB3261E;
+        SLATE = 0xFF50545A, ORANGE_DEEP = 0xFFA64B00, BLUE_DEEP = 0xFF2F5A8C, SAGE_DEEP = 0xFF256B3C, ROSE_DEEP = 0xFFB3261E;
 
     /** Semantic roles. Components never use primitives directly. */
     public static final class Theme {

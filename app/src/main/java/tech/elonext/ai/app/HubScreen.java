@@ -12,10 +12,11 @@ final class HubScreen {
         switch (screen) {
             case Navigation.AGENDA: return R.drawable.ic_calendar;
             case Navigation.TASKS: case "Biblioteca": case "Execuções": return R.drawable.ic_note;
-            case Navigation.MEMORY: case "Pacotes": return R.drawable.ic_layers;
+            case Navigation.MEMORY: case "Pacotes": return R.drawable.ic_memory;
             case Navigation.APPS: case "Ferramentas": return R.drawable.ic_modules;
             case Navigation.MUSIC: return R.drawable.ic_music;
-            case "Modelos": case "Cópias": return R.drawable.ic_download;
+            case "Modelos": return R.drawable.ic_model;
+            case "Cópias": return R.drawable.ic_download;
             case "Permissões": return R.drawable.ic_shield;
             case "Assistente": case "Personalidade": return R.drawable.ic_chat;
             case "Conhecimento": return R.drawable.ic_library;
@@ -60,7 +61,11 @@ final class HubScreen {
     static View about(MainActivity a) {
         View[] root = new View[1];
         LinearLayout col = a.page(root);
-        Ui.intro(col, "ELONEXT", "Assistente pessoal que funciona neste aparelho.");
+        android.widget.ImageView name = new android.widget.ImageView(a);
+        name.setImageResource(Ui.theme.dark ? R.drawable.wordmark : R.drawable.wordmark_light);
+        name.setContentDescription("ELONEXT"); name.setAdjustViewBounds(true); name.setPadding(0, Ui.dp(a, 24), 0, Ui.dp(a, 8));
+        col.addView(name, new LinearLayout.LayoutParams(Ui.dp(a, 176), LinearLayout.LayoutParams.WRAP_CONTENT));
+        col.addView(Ui.muted(a, "Assistente pessoal que funciona neste aparelho."));
         col.addView(Ui.section(a, "Versão"));
         col.addView(Ui.listRow(a, 0, "Aplicativo", null, Ui.technical(a, BuildConfig.VERSION_NAME), null));
         col.addView(Ui.listRow(a, 0, "Código da versão", null, Ui.technical(a, String.valueOf(BuildConfig.VERSION_CODE)), null));
