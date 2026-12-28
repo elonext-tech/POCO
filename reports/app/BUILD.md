@@ -1,6 +1,6 @@
 # Build 0.13.3 (1303), compilada e não entregue
 
-APK de homologação, SHA-256 `cfe9454146071343297e18c2fd70829f906694b2790a1597783fc7e880015398`, mesma chave de teste, sem acesso bloqueado pelo Play Protect. Núcleo: 1.024 testes, 0 falhas, 19 pulados. Aplicativo: 29, 0 falhas. Lint passou. Espera o relatório do POCO para juntar as correções.
+APK de homologação, SHA-256 `308f3c9256aa3409eae1960324dca882e1ed5869c3e7d7a7dd15f55058472815`, mesma chave de teste, sem acesso bloqueado pelo Play Protect. Núcleo: 1.029 testes, 0 falhas, 19 pulados. Aplicativo: 29, 0 falhas. Lint passou. Espera o relatório do POCO para juntar as correções.
 
 Teste automático (BAT, 0.13.2), SHA-256 `989eebbdd3a61f218609fa7d36aa3f997589e8cbda678d427398943a222c2fdd`. Ensaiado no emulador; ainda não executado no Windows nem no POCO.
 

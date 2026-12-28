@@ -8,7 +8,7 @@
 - **Fora do APK:** pilares 02 e 07. O motivo está em `app/README.md`.
 - **Testes:** 1.102 no computador, 0 falhas, 51 pulados (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
 - **Corrigido nesta rodada:** notificações e agenda ficavam no histórico; compromisso que acaba à meia-noite aparecia no dia seguinte; mensagem de conversa não era reconhecida como mensagem; última letra de botões cortada.
-- **0.13.3:** esquecer pelo assunto e listar rotinas corrigidos; teste automático num BAT (`tools/homologation/automatico`). APK compilado, não entregue: espera o relatório do POCO para juntar as correções.
+- **0.13.3:** português informal, mudança de horário de lembrete, esquecer pelo assunto, rotinas, modelo em uso e recusa de pagamento corrigidos; teste automático dos 30 módulos num BAT (`tools/homologation/automatico`). APK compilado, não entregue: espera o relatório do POCO para juntar as correções.
 - **0.13.2:** sem leitura de notificações nem acessibilidade, que faziam o Play Protect bloquear a instalação no POCO. Correção ainda não confirmada no aparelho (`docs/app/PLAY_PROTECT.md`).
 - **0.13.1:** eco em aparelho sem cancelamento, nome e pedidos falados, kit de homologação. Comparação com os pilares 02 e 07: `docs/app/PILARES_02_07.md`.
 - **Pendente:** homologação no aparelho, assinatura com a chave atual, revisão independente, critérios físicos dos pilares, avaliação do pilar 07 com voz real.

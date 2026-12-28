@@ -19,12 +19,14 @@ class AutomaticScriptTest {
 
     @Test fun `as frases do roteiro automatico casam com as respostas`() {
         val app = RuntimeEnvironment.getApplication()
+        org.robolectric.Shadows.shadowOf(app.getSystemService(android.os.BatteryManager::class.java))
+            .setIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY, 80)
         var now = 1_800_000_000_000L
         val ai = Intelligence(AndroidDb(java.io.File(app.cacheDir, "roteiro.db")), { now }, { ZoneId.of("America/Sao_Paulo") }).apply {
             setOtherWords(InstantWords()); setDeviceExecutor(AndroidDevice(app))
         }
         val script = generateSequence(java.io.File("").absoluteFile) { it.parentFile }.map { java.io.File(it, "tools/homologation/automatico/auto.ps1") }.first { it.isFile }.readText()
-        val steps = Regex("""Test-Reply "([^"]+)" "[^"]*" "([^"]+)" (?:"([^"]*)"|(\${'$'}\w+))|(?<!function )\bAsk "([^"]+)"""").findAll(script)
+        val steps = Regex("""Test-Reply "([^"]+)" "[^"]*" "([^"]+)" (?:"([^"]*)"|(\${'$'}\w+))|(?<!function )\bAsk "([^"]+)"(?! \d+ -SemLer)""").findAll(script)
         val wrong = mutableListOf<String>()
         var seen = 0
         var said = ""
@@ -40,7 +42,7 @@ class AutomaticScriptTest {
             seen++
             if (!Regex(wanted).containsMatchIn(plain(said))) wrong += "$id: $text -> $said"
         }
-        assertTrue("poucas frases lidas: $seen", seen >= 25)
+        assertTrue("poucas frases lidas: $seen", seen >= 50)
         assertTrue(wrong.joinToString("\n"), wrong.isEmpty())
     }
 }

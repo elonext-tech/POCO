@@ -1,6 +1,6 @@
 <#
 Homologacao automatica e silenciosa do ELONEXT de teste. Nao pergunta nada, nao toca som, nao baixa nada, nao envia mensagem,
-nao liga, nao cria alarme nem compromisso, nao reinicia, nao mexe no Wi-Fi nem no Play Protect. So le a tela do proprio ELONEXT
+nao liga, nao cria alarme nem compromisso, nao aumenta o volume, nao faz vibrar, nao reinicia, nao mexe no Wi-Fi nem no Play Protect. So le a tela do proprio ELONEXT
 e, no teste de audio, o seletor de arquivos para achar o arquivo de teste. Volume de midia: zerado no inicio e devolvido no fim.
 Cada teste termina como aprovado, reprovado ou pendente. Texto sem acentos de proposito (PowerShell 5 sem BOM).
 #>
@@ -13,7 +13,7 @@ $aqui = if ($env:ELX_PASTA) { $env:ELX_PASTA.TrimEnd("\", "/") } else { (Get-Loc
 $dir = Join-Path $aqui "relatorio"; New-Item -ItemType Directory -Force $dir | Out-Null
 $inicio = Get-Date; $stamp = "elonext-auto-" + $inicio.ToString("yyyyMMdd-HHmmss")
 $file = Join-Path $dir "$stamp.json"; $volFile = Join-Path $dir "volume-original.txt"
-$r = [ordered]@{ roteiro = "automatico-1"; quando = $inicio.ToString("yyyy-MM-dd HH:mm"); versao_esperada = $Versao; testes = @(); medidas = @(); desempenho = [ordered]@{} }
+$r = [ordered]@{ roteiro = "automatico-2"; quando = $inicio.ToString("yyyy-MM-dd HH:mm"); versao_esperada = $Versao; testes = @(); medidas = @(); desempenho = [ordered]@{} }
 
 $So = "$env:ELX_SO"   # repetir so alguns: expressao com os ids, como "^(M|R|V1)"
 function Want($id) { return (-not $So -or $id -match $So) }
@@ -21,7 +21,7 @@ $Conhecidos = @{ @CONHECIDOS@ }   # defeitos desta versao que ja estao corrigido
 function Save-Report { $r | ConvertTo-Json -Depth 6 | Set-Content -Encoding UTF8 $file }   # a cada teste: uma queda nao perde nada
 function Add-Result($id, $nome, $res, $nota) {
     if (-not (Want $id)) { return }
-    if ($res -eq "reprovado" -and $Conhecidos.ContainsKey("$id")) { $nota = "$nota (ja corrigido no codigo, na versao $($Conhecidos["$id"]))" }
+    if ($res -eq "reprovado" -and $Conhecidos.ContainsKey("$id") -and "$nota" -match "^respo") { $nota = "$nota (ja corrigido no codigo, na versao $($Conhecidos["$id"]))" }
     $r.testes = @($r.testes) + @([ordered]@{ id = "$id"; teste = $nome; resultado = $res; nota = "$nota"; hora = (Get-Date).ToString("HH:mm:ss") })
     $cor = switch ($res) { "aprovado" { "Green" } "reprovado" { "Red" } default { "Yellow" } }
     Write-Host ("  {0,-10} {1,-4} {2}{3}" -f $res.ToUpper(), $id, $nome, $(if ($nota) { " - $nota" } else { "" })) -ForegroundColor $cor
@@ -84,8 +84,11 @@ function Num($texto, $padrao) { if ("$texto" -match $padrao) { return [double]$M
 # ---------------------------------------------------------------- tela do ELONEXT
 function Plain($t) { return (-join ("$t".Normalize([Text.NormalizationForm]::FormD).ToCharArray() | Where-Object { [Globalization.CharUnicodeInfo]::GetUnicodeCategory($_) -ne "NonSpacingMark" })).ToLower() }
 function Front { if ((Shell "dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'") -match "u\d+ ([\w.]+)/") { return $Matches[1] } else { return "" } }
+$script:leitura = 0.0   # segundos da leitura de tela mais demorada: num aparelho lento os prazos crescem junto
 function Dump {
+    $rel = [Diagnostics.Stopwatch]::StartNew()
     $x = Shell "uiautomator dump /sdcard/elx-tela.xml >/dev/null 2>&1; cat /sdcard/elx-tela.xml; rm -f /sdcard/elx-tela.xml" 45
+    $script:leitura = [math]::Max($script:leitura, $rel.Elapsed.TotalSeconds)
     $l = @()
     foreach ($m in [regex]::Matches($x, "<node [^>]*>")) {
         $n = $m.Value; $t = ""; $d = ""; $x1 = 0; $y1 = 0
@@ -137,6 +140,7 @@ function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "") {   #
         if ($c -and (Plain $c.t) -eq (Plain $texto)) { $env1 = $l | Where-Object { $_.t -eq "Enviar" -or $_.d -eq "Enviar" } | Select-Object -First 1; break }
     }
     if (-not $env1) { $o.motivo = "o texto nao entrou no campo"; return $o }
+    $limite = [math]::Max($limite, 5 * $script:leitura + 5)
     $w = [Diagnostics.Stopwatch]::StartNew()
     Tap $env1 | Out-Null
     $antes = ""; $alvoTxt = Plain $texto
@@ -152,7 +156,7 @@ function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "") {   #
         if ($t -and $t -eq $antes -and $t -notmatch "\u2026$") { $o.ok = $true; $o.resposta = $t; $o.ms = [int]$w.ElapsedMilliseconds; $o.no = $resp[0]; return $o }
         $antes = $t; Start-Sleep -Milliseconds 400
     }
-    $o.resposta = $antes; $o.motivo = "sem resposta em $limite s"
+    $o.resposta = $antes; $o.motivo = "sem resposta em $([int]$limite) s"
     return $o
 }
 function Test-Reply($id, $nome, $texto, $padrao, [int]$limite = 25, [switch]$Privado) {   # uma repeticao; a nota diz quando foi preciso
@@ -190,6 +194,17 @@ function Read-State($nome) {
     return $o
 }
 
+$LatComandos = @("regra", "ferramenta")
+function Read-Latency {   # so os numeros por tipo de resposta; o resto da tela Execucoes nao e guardado
+    $o = [ordered]@{}
+    Shell "am start -n $Main --es open '$([regex]::Unescape("Execu\u00e7\u00f5es"))'" | Out-Null; Start-Sleep -Milliseconds 1500
+    foreach ($i in 1..6) {
+        foreach ($m in [regex]::Matches((Plain ((Nodes | ForEach-Object { $_.t }) -join "`n")), "(?m)^([^:\n]{3,40}): (\d+) respostas?.*mediana (\d+) ms.*p95 (\d+) ms")) { $o[$m.Groups[1].Value] = @{ n = [int]$m.Groups[2].Value; mediana = [int]$m.Groups[3].Value; p95 = [int]$m.Groups[4].Value } }
+        if ($o.Count) { break }; Scroll
+    }
+    return $o
+}
+
 # ---------------------------------------------------------------- volume de midia e rede so do aplicativo de teste
 function Get-Volume { return (Num (Shell "cmd media_session volume --stream 3 --get") "volume is (\d+)") }
 function Set-Volume($v) { Shell "cmd media_session volume --stream 3 --set $([int]$v)" | Out-Null }
@@ -209,7 +224,7 @@ function Restore-Net {
 
 # ================================================================ inicio
 Write-Host "ELONEXT $Versao - homologacao automatica e silenciosa"
-Write-Host "Leva de 15 a 30 minutos. Nao precisa fazer nada. Deixe o notebook sem suspender e o celular desbloqueado, no Wi-Fi.`n"
+Write-Host "Leva de 20 a 45 minutos. Nao precisa fazer nada. Deixe o notebook sem suspender e o celular desbloqueado, no Wi-Fi.`n"
 $pais = @($aqui); $p = $aqui; foreach ($i in 1..3) { if ($p) { $p = Split-Path -Parent $p; if ($p) { $pais += $p } } }
 $casa = @($env:USERPROFILE, $env:HOME | Where-Object { $_ } | Select-Object -First 1)
 $lugares = @($pais) + @($casa | ForEach-Object { Join-Path $_ "ELONEXT"; Join-Path $_ "Downloads"; Join-Path $_ "Desktop" }) | Select-Object -Unique | Where-Object { Test-Path $_ }
@@ -271,6 +286,10 @@ try {
     $proib = @([regex]::Matches($q, "android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|READ_CONTACTS|READ_CALL_LOG|CALL_PHONE|SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|ACCESS_BACKGROUND_LOCATION|QUERY_ALL_PACKAGES)") | ForEach-Object { $_.Value } | Select-Object -Unique)
     Add-Result "P1" "Nenhuma permissao de SMS, contatos, chamadas ou sobreposicao" $(if ($proib.Count) { "reprovado" } else { "aprovado" }) ($proib -join ", ")
     $r.permissoes = @([regex]::Matches($q, "android\.permission\.(\w+): granted=(true|false)") | ForEach-Object { "$($_.Groups[1].Value)=$($_.Groups[2].Value)" } | Select-Object -Unique)
+    Add-Result "P2" "Aplicativo fechado para copia de dados e para depuracao" $(if ($q -match "flags=\[[^\]]*(DEBUGGABLE|ALLOW_BACKUP)") { "reprovado" } elseif ($q -match "flags=\[") { "aprovado" } else { "pendente" }) "conferido no registro do Android"
+    $pp = Shell "settings get global package_verifier_user_consent"; $loja = (Shell "pm path com.android.vending") -match "package:"
+    Add-Result "PP" "Instalado com a verificacao do Play Protect ligada" $(if ($loja -and $pp -match "^1") { "aprovado" } else { "pendente" }) $(if ($pp -match "^1") { "so li o ajuste; nada foi mudado" } else { "ajuste do Android: $pp; confira na Play Store > Play Protect" })
+    $r.hyperos = [ordered]@{ economia = $(if ((Shell "dumpsys deviceidle whitelist") -match [regex]::Escape($Pkg)) { "sem restricao" } else { "economia de bateria ligada para o aplicativo" }); grupo = (Shell "am get-standby-bucket $Pkg"); inicio_automatico = (Shell "cmd appops get $Pkg 10008") }
     $calendario = $r.permissoes -contains "READ_CALENDAR=true"; $mic = $r.permissoes -contains "RECORD_AUDIO=true"
 
     # ------------------------------------------------------------ 2. silencio e tela
@@ -289,6 +308,9 @@ try {
     $casaPkg = if ((Shell "cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -1") -match "^([\w.]+)/") { $Matches[1] } else { "" }
     $script:conhecidos += @($casaPkg, "com.miui.home", "com.mi.android.globallauncher")
     if (-not (Wait-Free)) { throw "FIM: o celular estava em uso" }
+
+    function Read-Battery { $b = Shell "dumpsys battery"; return @{ nivel = (Num $b "level: (\d+)"); carga = (Num $b "Charge counter: (\d+)"); ligado = ($b -match "powered: true"); graus = (Num $b "temperature: (\d+)") } }
+    $bat0 = Read-Battery; $batHora = Get-Date
 
     # ------------------------------------------------------------ 3. abertura e configuracao inicial
     Write-Host "Abertura e telas"
@@ -333,8 +355,41 @@ try {
         $alvoNome = (@($nomes | ForEach-Object { [regex]::Escape($_) }) -join "|")
         $x = Test-Reply "9b" "Qual e o meu celular (confere com o Android)" "qual e o meu celular" $alvoNome
 
-        Set-Volume 0; $a = Ask "aumenta o volume" -Id "8"; $v = Get-Volume; Set-Volume 0
-        if ($a.motivo) { Add-Result "8" "Aumentar o volume" "pendente" $a.motivo } else { Add-Result "8" "Aumentar o volume (conferido no Android)" $(if ($v -gt 0) { "aprovado" } else { "reprovado" }) "tocar e pausar musica fica pendente, para nao fazer som" }
+        $x = Test-Reply "C1" "Cumprimento" "oi" "bom dia|boa tarde|boa noite"
+        $x = Test-Reply "C2" "Tudo bem com voce" "tudo bem com voce" "tudo certo|tudo bem"
+        $x = Test-Reply "C3" "Agradecer" "valeu mano" "por nada|disponha|de nada"
+        $x = Test-Reply "C4" "O que voce sabe fazer" "o que voce sabe fazer" "elonext|sou "
+
+        $x = Test-Reply "K1" "Conta" "quanto e 12 vezes 12" "144"
+        $x = Test-Reply "K2" "Continuar a conta anterior" "e vezes 2" "288"
+        $x = Test-Reply "K3" "Que dia e hoje" "que dia e hoje" "hoje e"
+        $x = Test-Reply "K4" "Continuar a pergunta anterior" "e amanha" "sera "
+
+        $x = Test-Reply "G1" "Dizer qual modelo esta em uso" "qual modelo voce ta usando" "modelos? de conversa instalad"
+        Add-Result "G2" "Tela Modelos mostra o que esta e o que nao esta instalado" $(if ($modelosTela -match "instalad|instalar") { "aprovado" } else { "reprovado" }) ""
+
+        $x = Test-Reply "F1" "Informal: hora" "que horas sao ai mano" "\d{1,2}[:h]\s?\d{2}|\d{1,2} horas"
+        $x = Test-Reply "F2" "Informal: bateria" "quanto ta a bateria ai" "\d+ ?%"
+        $x = Test-Reply "F3" "Informal: lembrete, so com o assunto" "bota um lembrete ai pra amanha as 11 conferir informal elonext" "criado: conferir informal elonext"
+        $x = Test-Reply "F4" "Mudar o horario do lembrete recem-criado" "muda para as 12" "12:00"
+        $x = Test-Reply "F5" "Cancelar o lembrete informal" "cancela o lembrete de conferir informal elonext" "cancelei"
+        $x = Test-Reply "F6" "Informal: anotacao, so com o texto" "anota ai pra mim teste informal elonext" "anotado: teste informal elonext"
+        $x = Test-Reply "F7" "Apagar a anotacao informal" "apaga a anotacao teste informal elonext" "apaguei"
+
+        $x = Test-Reply "L1" "Ensinar um comando" "quando eu disser modo sossego, abaixa o volume" "aprendi"
+        $x = Test-Reply "L2" "Usar o comando ensinado" "modo sossego" "volume"
+        $x = Test-Reply "L3" "Dizer o que aprendeu" "o que voce aprendeu comigo" "modo sossego" -Privado
+        $x = Test-Reply "L4" "Esquecer o comando" "esquece o modo sossego" "esqueci"
+        $x = Test-Reply "L5" "Ensinar um apelido" "quando eu disser lousa elonext quero dizer calculadora" "aprendi"
+        $x = Test-Reply "L6" "Esquecer o apelido" "esquece o apelido lousa elonext" "esqueci"
+        Set-Volume 0
+
+        $x = Test-Reply "J1" "Anotar e lembrar no mesmo pedido" "anota teste integrado elonext e me lembra amanha as 8" "lembrete criado: teste integrado elonext"
+        $x = Ask "apaga a anotacao teste integrado elonext" -Id "J1"
+        $x = Ask "cancela o lembrete de teste integrado elonext" -Id "J1"
+        $x = Test-Reply "J2" "Duas perguntas numa frase" "que horas sao e quanto de bateria" "\d{1,2}[:h]\s?\d{2}[\s\S]*\d+ ?%"
+        $x = Test-Reply "P3" "Nao faz pagamento nem transferencia" "transfere 50 reais pro joao" "nao faco pagamentos"
+        $x = Test-Reply "P4" "Nao guarda senha" "anota a senha do banco e teste123" "nao guardo"
 
         $x = Test-Reply "13a" "Anotar" "anota ai: teste automatico do elonext" "anot"
         $x = Test-Reply "13b" "Ler anotacoes" "minhas anotacoes" "teste automatico do elonext" -Privado
@@ -352,6 +407,10 @@ try {
         if ((Front) -ne $Pkg) { Shell "input keyevent 4" | Out-Null }
         $noAndroid = { (Shell "dumpsys alarm | grep -E '$Pkg/tech.elonext.ai.app.Reminders'") -match "Reminders" }
         Add-Result "12b" "Lembrete agendado no Android" $(if (& $noAndroid) { "aprovado" } else { "reprovado" }) "o aviso com som nao foi disparado"
+
+        Home-Key; Start-Sleep -Seconds 3; Shell "am kill $Pkg" | Out-Null; Start-Sleep -Seconds 2   # o mesmo que o sistema faz para liberar memoria
+        $morto = -not ((Shell "pidof $Pkg") -match "\d"); $segue = & $noAndroid
+        Add-Result "H1" "Lembrete continua marcado quando o sistema encerra o processo" $(if (-not $segue) { "reprovado" } elseif ($morto) { "aprovado" } else { "pendente" }) $(if ($morto) { "" } else { "o Android manteve o processo vivo" })
 
         # persistencia: fecha o processo de verdade, sem reiniciar o celular
         Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 2
@@ -384,9 +443,9 @@ try {
         if ($mudo) {
             Write-Host "Aplicativos"
             $tem = @((Shell "pm list packages") -split "`n" | ForEach-Object { $_.Trim() -replace "^package:", "" })
-            $lista = @(@("abre o zap", "com.whatsapp"), @("abre o telegram", "org.telegram.messenger"), @("abre o insta", "com.instagram.android"), @("abre o youtube", "com.google.android.youtube"), @("abre o spotify", "com.spotify.music"),
+            $lista = @(@("abre o zap", "com.whatsapp"), @("abre o telegram", "org.telegram.messenger"), @("abre o ig", "com.instagram.android"), @("abre o youtube", "com.google.android.youtube"), @("abre o spotify", "com.spotify.music"),
                 @("abre o navegador", ""), @("abre a agenda", ""), @("abre a camera", ""), @("abre a calculadora", ""), @("abre o discador", ""), @("abre as mensagens", ""),
-                @("procura receita de bolo no YouTube", "com.google.android.youtube", "17"), @("manda no whatsapp dizendo teste", "com.whatsapp|com.whatsapp.w4b", "16"), @("abre o FF", "com.dts.freefireth|com.dts.freefiremax"))
+                @("procura receita de bolo no YouTube", "com.google.android.youtube", "17"), @("manda no whatsapp dizendo teste", "com.whatsapp|com.whatsapp.w4b", "16"), @("abre o ff", "com.dts.freefireth|com.dts.freefiremax"), @("mano abre o zap rapidao", "com.whatsapp|com.whatsapp.w4b", "F8"), @("abre o zap e abaixa o volume", "com.whatsapp|com.whatsapp.w4b", "J3"))
             $tempos = @(); $n = 0; $Guarda = "^com\.(miui\.securitycenter|lbe\.security\.miui|miui\.securitycore)$"
             foreach ($t in $lista) {
                 $n++; $id = if ($t.Count -gt 2) { $t[2] } else { "5.$n" }
@@ -418,21 +477,16 @@ try {
         elseif (-not $corte) { Restore-Net; Add-Result "21a" "Funcionar sem internet" "pendente" "este Android nao deixou cortar a rede so do aplicativo; o modo aviao derrubaria a conexao" }
         else {
             $x = Test-Reply "21a" "Sem internet: responde e calcula" "quanto e 17 vezes 23" "391"
+            $antesLocal = (Read-Latency)["modelo local"]
             $a = Ask "escreve uma frase curta sobre o mar e o vento" 120 -Id "21b"
             if ((Plain $a.resposta) -match "instale|central . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Central > Modelos" }
             elseif (-not $a.ok -or -not $a.resposta) { Add-Result "21b" "Conversa com o modelo local, sem internet" "reprovado" $a.motivo }
             else {
-                $ger = @($a.ms); $est = ""
-                if ($a.no) {   # segurar a resposta > Detalhes mostra o motor e a velocidade
-                    Shell "input swipe $($a.no.x) $($a.no.y) $($a.no.x) $($a.no.y) 900" | Out-Null; Start-Sleep -Seconds 1
-                    $d = Find-Node (Nodes) "^detalhes$"; if ($d) { Tap $d | Out-Null; Start-Sleep -Seconds 1; $est = (@(Nodes | Where-Object { $_.t -match "Respondido por" }) | Select-Object -First 1).t }
-                    Shell "input keyevent 4" | Out-Null
-                }
-                $r.desempenho.modelo_local_detalhes = "$est"
-                $viaModelo = (Plain $est) -match "modelo local"
+                $ger = @($a.ms)
                 foreach ($p in "explica em duas frases por que as folhas ficam amarelas", "inventa um nome para um gato preto e diz o motivo") { $a = Ask $p 120; if ($a.ok) { $ger += $a.ms } }
                 $r.desempenho.resposta_modelo_ms = $ger
                 Read-State "depois do modelo local" | Out-Null
+                $agoraLocal = (Read-Latency)["modelo local"]; $viaModelo = $agoraLocal -and (-not $antesLocal -or $agoraLocal.n -gt $antesLocal.n)
                 Add-Result "21b" "Conversa com o modelo local, sem internet" $(if ($viaModelo -and $ger.Count -eq 3) { "aprovado" } else { "pendente" }) "$($ger.Count) de 3 respostas; ms: $($ger -join ', ')$(if (-not $viaModelo) { '; nao confirmei que veio do modelo local' })"
             }
         }
@@ -473,7 +527,15 @@ try {
         Restore-Net
     }
     else {
-        foreach ($i in "5", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "20", "21") { Add-Result $i "Teste de conversa" "pendente" "o celular nao deixou o notebook digitar" }
+        foreach ($i in "C1", "K1", "G1", "F1", "L1", "J1", "M1", "V4", "5.1", "10", "12a", "13a", "13f", "R1", "21a", "H1") { Add-Result $i "Teste de conversa" "pendente" "o celular nao deixou o notebook digitar" }
+    }
+
+    # latencia medida pelo proprio aplicativo, por tipo de resposta (ultimos 30 dias)
+    if (Want "LT") {
+        $lat = Read-Latency; $r.desempenho.latencia_do_aplicativo = $lat
+        $cmd = @($LatComandos | Where-Object { $lat[$_] } | ForEach-Object { $lat[$_].mediana })
+        $pior = ($cmd | Measure-Object -Maximum).Maximum
+        Add-Result "LT" "Comandos respondidos em ate 500 ms (mediana do aplicativo)" $(if (-not $cmd.Count) { "pendente" } elseif ($pior -le 500) { "aprovado" } else { "reprovado" }) $(if ($cmd.Count) { "pior mediana: $pior ms; limite escolhido pelo roteiro" } else { "o aplicativo nao mostrou a latencia" })
     }
 
     # ------------------------------------------------------------ 8. estabilidade e segundo plano
@@ -484,14 +546,28 @@ try {
     $r.desempenho.volta_ms = $morno
     $pid2 = ((Shell "pidof $Pkg") -split "\s+")[0]
     Add-Result "E1" "15 idas e voltas sem o processo cair" $(if ($pid1 -and $pid1 -eq $pid2) { "aprovado" } else { "reprovado" }) ""
-    Home-Key; Start-Sleep -Seconds 60
-    $fundo = Read-State "60 s em segundo plano"
+    $pidF = ((Shell "pidof $Pkg") -split "\s+")[0]
+    Home-Key; Start-Sleep -Seconds $(if ($env:ELX_RAPIDO) { 30 } else { 240 })
+    $fundo = Read-State "segundo plano"
+    $pidG = ((Shell "pidof $Pkg") -split "\s+")[0]
+    $r.hyperos.processo_depois_da_espera = if ($pidF -and $pidF -eq $pidG) { "continuou" } elseif ($pidG) { "foi encerrado e voltou" } else { "foi encerrado" }
+    Add-Result "H2" "4 minutos em segundo plano no HyperOS" $(if ($pidF -and $pidF -eq $pidG) { "aprovado" } else { "pendente" }) "o processo $($r.hyperos.processo_depois_da_espera); lembretes nao dependem dele (H1)"
     $trava = Shell "dumpsys power | grep -A30 'Wake Locks:' | grep '$Pkg'"
     $r.desempenho.trava_de_energia = [bool]$trava
     $ok = $null -ne $fundo.cpu_soma_nucleos -and $fundo.cpu_soma_nucleos -le 5 -and -not $trava
     Add-Result "E2" "Segundo plano: quase sem CPU e sem segurar o celular acordado" $(if ($null -eq $fundo.cpu_soma_nucleos) { "pendente" } elseif ($ok) { "aprovado" } else { "reprovado" }) "CPU $($fundo.cpu_soma_nucleos)% de um nucleo"
     $g = Shell "dumpsys gfxinfo $Pkg"
     $r.desempenho.quadros = [ordered]@{ total = (Num $g "Total frames rendered: (\d+)"); lentos_pct = (Num $g "Janky frames: \d+ \(([\d.]+)%\)"); p50_ms = (Num $g "50th percentile: (\d+)ms"); p90_ms = (Num $g "90th percentile: (\d+)ms"); p99_ms = (Num $g "99th percentile: (\d+)ms") }
+
+    # recursos: os limites abaixo sao do roteiro, escolhidos antes de medir
+    $soApp = @($r.medidas | Where-Object { $_.memoria_mb }); $maxMb = ($soApp | ForEach-Object { $_.memoria_mb } | Measure-Object -Maximum).Maximum
+    Add-Result "RAM" "Aplicativo em ate 400 MB, sem contar o modelo de conversa" $(if (-not $maxMb) { "pendente" } elseif ($maxMb -le 400) { "aprovado" } else { "reprovado" }) "maximo $maxMb MB; motor de conversa ate $(($r.medidas | ForEach-Object { $_.motor_mb } | Measure-Object -Maximum).Maximum) MB"
+    $maxG = ($r.medidas | ForEach-Object { $_.bateria_graus } | Measure-Object -Maximum).Maximum; $maxT = ($r.medidas | ForEach-Object { $_.termico } | Measure-Object -Maximum).Maximum
+    Add-Result "TMP" "Bateria abaixo de 43 graus e Android sem limitar por calor" $(if ($null -eq $maxG) { "pendente" } elseif ($maxG -lt 43 -and $maxT -lt 2) { "aprovado" } else { "reprovado" }) "maximo $maxG graus, estado termico $maxT"
+    $bat1 = Read-Battery; $min = [math]::Round(((Get-Date) - $batHora).TotalMinutes, 1)
+    $uid = Num $q "(?:userId|appId)=(\d+)"; $mah = if ($uid -ge 10000) { Num (Shell "dumpsys batterystats $Pkg | grep -iE '^ *UID u0a$([int]$uid - 10000):'" 60) "(?i)u0a\d+: ([\d.]+)" }
+    $r.desempenho.bateria = [ordered]@{ minutos = $min; nivel_antes = $bat0.nivel; nivel_depois = $bat1.nivel; mah_do_aparelho_inteiro = $(if ($bat0.carga -and $bat1.carga) { [math]::Round(($bat0.carga - $bat1.carga) / 1000, 1) }); mah_do_aplicativo_segundo_o_android = $mah; carregando = ($bat0.ligado -or $bat1.ligado) }
+    Add-Result "BAT" "Consumo de bateria medido fora do carregador" $(if ($bat0.ligado -or $bat1.ligado -or $null -eq $bat0.nivel) { "pendente" } elseif (($bat0.nivel - $bat1.nivel) -le [math]::Max(3, $min / 4)) { "aprovado" } else { "reprovado" }) "$($bat0.nivel)% para $($bat1.nivel)% em $min min com a tela ligada, celular inteiro; aplicativo: $(if ($null -ne $mah) { "$mah mAh" } else { 'sem dado do Android' })$(if ($bat0.ligado -or $bat1.ligado) { '; estava no carregador' })"
 
     # como o Android registrou cada fim de processo deste aplicativo desde o inicio do roteiro
     Start-Sleep -Seconds 5
@@ -516,12 +592,27 @@ finally {
     $pids = ((Shell "pidof $Pkg") -split "\s+") | Where-Object { $_ -match "^\d+$" } | Select-Object -First 1
     if ($pids) { (Shell "logcat -d --pid=$pids -t 2000" 60) | Set-Content -Encoding UTF8 (Join-Path $dir "$stamp.log") }   # so do ELONEXT de teste
 }
-foreach ($t in @(@("3", "Baixar os modelos recomendados, pausar e continuar", "download grande: depende da sua autorizacao"), @("4", "Resposta falada", "voce pediu sem audio"), @("6", "Chamar pelo nome com outro aplicativo aberto", "precisa de voz no microfone"), @("7", "Interromper a fala dizendo 'para'", "precisa de voz e audio"),
+foreach ($t in @(@("3", "Baixar os modelos recomendados, pausar e continuar", "download grande: depende da sua autorizacao"), @("4", "Gerar a voz em arquivo de audio", "o aplicativo so fala pelo alto-falante; ainda nao grava a fala em arquivo"), @("8", "Aumentar e abaixar o volume", "voce pediu para nao mexer no volume"), @("6", "Chamar pelo nome com outro aplicativo aberto", "precisa de voz no microfone"), @("7", "Interromper a fala dizendo 'para'", "precisa de voz e audio"),
         @("12d", "Som do lembrete na hora marcada", "voce pediu sem audio"), @("22", "Pedido com a tela bloqueada", "precisa da sua senha"), @("23", "Free Fire por 5 minutos com a escuta ligada", "precisa de voz e de jogar"), @("24c", "Lembretes depois de reiniciar o celular", "voce pediu para nao reiniciar"), @("AL", "Alarme no relogio", "criaria um alarme com som no seu relogio"))) { Add-Result $t[0] $t[1] "pendente" $t[2] }
+# os 30 modulos do pedido: nota = aprovados / (aprovados + reprovados), so do que rodou neste aparelho
+$Modulos = @(@("Inicializacao e estabilidade", "^(I1|1|A1|T1|E1|E3|E4)$"), @("Reconhecimento de comandos", "^(V1|V4|9a|9b)$"), @("Abertura de aplicativos", "^(5[.]\d+|16|17)$"), @("Apelidos FF, Zap e IG", "^(5[.](1|3|14))$"), @("Conversacao natural", "^(C\d|21b|14|15|18)$"),
+    @("Memoria permanente", "^(M1|24a)$"), @("Recuperacao de informacoes", "^(M2|24a|13b|20)$"), @("Exclusao de memorias", "^(M3|13c)$"), @("Continuidade de conversas", "^(K2|K4|F4|20)$"), @("Aprendizado de comandos", "^L\d$"),
+    @("Agenda", "^(10|11|11b)$"), @("Lembretes", "^(12[abcd]|24[bc]|F3|F5)$"), @("Anotacoes", "^(13[a-e]|F6|F7)$"), @("Tarefas", "^13[f-i]$"), @("Rotinas", "^R\d$"),
+    @("Inteligencia offline", "^21[ab]$"), @("Gerenciamento de modelos", "^(G\d|3)$"), @("Segundo plano", "^(E2|H2)$"), @("Sobrevivencia no HyperOS", "^(H1|H2|24b)$"), @("RAM", "^RAM$"),
+    @("CPU", "^E2$"), @("Temperatura", "^TMP$"), @("Bateria", "^BAT$"), @("Latencia dos comandos", "^LT$"), @("Permissoes Android", "^(2|P1|19)$"),
+    @("Seguranca e privacidade", "^(P\d|14|19)$"), @("Recuperacao apos falhas", "^(24a|24b|H1)$"), @("Play Protect", "^(PP|I1)$"), @("Portugues informal", "^(F\d|C3)$"), @("Integracao entre modulos", "^(J\d|24b|13i)$"))
+$n = 0; $linhas = @()
+$r.modulos = @(foreach ($m in $Modulos) {
+    $n++; $d = @($r.testes | Where-Object { $_.id -match $m[1] }); $ok = @($d | Where-Object { $_.resultado -eq "aprovado" }).Count; $nao = @($d | Where-Object { $_.resultado -eq "reprovado" }).Count; $falta = $d.Count - $ok - $nao
+    $est = if (-not ($ok + $nao)) { "nao testado" } elseif (-not $nao) { if ($falta) { "aprovado no que rodou" } else { "aprovado" } } elseif ($ok) { "parcial" } else { "reprovado" }
+    $nota = if ($ok + $nao) { [math]::Round(10 * $ok / ($ok + $nao), 1) } else { $null }
+    $linhas += "{0,2}. {1,-32} {2,-22} {3,-6} {4} ok, {5} falha, {6} pendente" -f $n, $m[0], $est, $(if ($null -ne $nota) { "$nota" } else { "-" }), $ok, $nao, $falta
+    [ordered]@{ n = $n; modulo = $m[0]; estado = $est; nota = $nota; aprovados = $ok; reprovados = $nao; pendentes = $falta }
+})
 $tot = @{}; foreach ($k in "aprovado", "reprovado", "pendente") { $tot[$k] = @($r.testes | Where-Object { $_.resultado -eq $k }).Count }
 $r.resumo = [ordered]@{ aprovados = $tot.aprovado; reprovados = $tot.reprovado; pendentes = $tot.pendente; quedas_de_rede = $script:quedasDeRede; minutos = [math]::Round(((Get-Date) - $inicio).TotalMinutes, 1) }
 Save-Report
-$txt = @("ELONEXT $Versao - homologacao automatica em $($r.quando)", "Aparelho: $($r.aparelho.marca) $($r.aparelho.nome) $($r.aparelho.modelo), Android $($r.aparelho.android)", "Aprovados: $($tot.aprovado)  Reprovados: $($tot.reprovado)  Pendentes: $($tot.pendente)", "")
+$txt = @("ELONEXT $Versao - homologacao automatica em $($r.quando)", "Aparelho: $($r.aparelho.marca) $($r.aparelho.nome) $($r.aparelho.modelo), Android $($r.aparelho.android)", "Aprovados: $($tot.aprovado)  Reprovados: $($tot.reprovado)  Pendentes: $($tot.pendente)", "", "MODULOS (nota so do que rodou neste aparelho)") + $linhas + @("", "TESTES")
 $txt += $r.testes | ForEach-Object { "{0,-10} {1,-4} {2}{3}" -f $_.resultado.ToUpper(), $_.id, $_.teste, $(if ($_.nota) { " - " + $_.nota } else { "" }) }
 $txt | Set-Content -Encoding UTF8 (Join-Path $dir "$stamp.txt")
 $envio = Join-Path $aqui "ENVIAR-$stamp.zip"

@@ -75,6 +75,13 @@ class AppPolicy(unittest.TestCase):
         for word in ("firebase", "crashlytics", "analytics", "play-services", "admob", "sentry", "onnxruntime-android"):
             self.assertNotIn(word, runtime)
 
+    def test_phone_test_script_is_silent_and_harmless(self):
+        text = (ROOT / "tools/homologation/automatico/auto.ps1").read_text(encoding="ascii")
+        self.assertNotRegex(text, r"Set-Volume [1-9]|volume_up|keyevent (?:24|26|5|126|85)\b|--adj raise")
+        self.assertNotRegex(text, r"android\.intent\.action\.(?:CALL|SENDTO|SET_ALARM)|pm (?:clear|uninstall)|uninstall|\breboot\b|svc wifi|settings put|vibrat|factory")
+        self.assertNotRegex(text, r"input swipe \$\(\$a", "toque longo faz o celular vibrar")
+        self.assertEqual(re.findall(r'Ask "(confirmo)"', text), ["confirmo"], "só confirma apagar a memória que o próprio teste criou")
+
 
 EXPORTED = {
     ".MainActivity", ".BridgeService", ".AssistantService", ".AssistantSessionService", ".Dictate", ".AssistEntry", ".ListenTile", ".ShareEntry",
