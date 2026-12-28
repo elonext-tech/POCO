@@ -4,7 +4,7 @@
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro como primeiro aparelho homologado.
 - **Branch:** `claude/beautiful-cannon-i7wcnt`. O último commit é o topo do branch.
 - **main:** `17d0482`, com a 0.15.0: o PR 3 recebeu merge do proprietário em 28/12/2026. A 0.16.0 está neste branch, em PR novo; novo merge exige outra ordem.
-- **No APK:** ELONEXT ULTRA (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
+- **No APK:** ELONEXT AI UNIVERSAL (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
 - **Fora do APK:** pilares 02 e 07. O motivo está em `app/README.md`.
 - **Testes:** núcleo 1.072 (22 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
 - **Corrigido nesta rodada:** notificações e agenda ficavam no histórico; compromisso que acaba à meia-noite aparecia no dia seguinte; mensagem de conversa não era reconhecida como mensagem; última letra de botões cortada.

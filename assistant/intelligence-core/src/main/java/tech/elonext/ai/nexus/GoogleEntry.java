@@ -37,6 +37,11 @@ public final class GoogleEntry {
         return u.replaceAll("/+$", "");
     }
 
+    /** Said to the owner as it is; a network failure is a plain IOException, whose text is technical. */
+    public static final class Refused extends IOException {
+        Refused(String m) { super(m); }
+    }
+
     /** What the account sheet needs: the project's public client name; and the key that goes with it. */
     public static final class Project {
         public final String clientId;
@@ -48,12 +53,12 @@ public final class GoogleEntry {
     public Project project() throws IOException {
         Map<String, Object> f = Json.map(call("GET", central + "/v1/config", null, Collections.<String, String>emptyMap()), "firebase");
         String key = Json.str(f, "apiKey", null), domain = Json.str(f, "authDomain", null);
-        if (key == null || domain == null || !domain.matches("[a-z0-9.-]+")) throw new IOException("a central ainda não aceita entrada com Google");
+        if (key == null || domain == null || !domain.matches("[a-z0-9.-]+")) throw new Refused("a central ainda não aceita entrada com Google");
         Map<String, Object> ask = new LinkedHashMap<>();
         ask.put("providerId", "google.com"); ask.put("continueUri", "https://" + domain + "/__/auth/handler");
         String uri = Json.str(call("POST", at("accounts:createAuthUri", key), ask, app), "authUri", "");
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("[?&]client_id=([0-9]+-[a-z0-9]+\\.apps\\.googleusercontent\\.com)(?:&|$)").matcher(uri);
-        if (!m.find()) throw new IOException("a entrada com Google está desligada no projeto da central");
+        if (!m.find()) throw new Refused("a entrada com Google está desligada no projeto da central");
         return new Project(m.group(1), key, domain);
     }
 
@@ -63,7 +68,7 @@ public final class GoogleEntry {
         ask.put("postBody", "id_token=" + URLEncoder.encode(googleIdToken, "UTF-8") + "&providerId=google.com");
         ask.put("requestUri", "https://" + p.domain); ask.put("returnSecureToken", true); ask.put("returnIdpCredential", false);
         String t = Json.str(call("POST", at("accounts:signInWithIdp", p.key), ask, app), "idToken", "");
-        if (t.isEmpty()) throw new IOException("o Google não confirmou a conta");
+        if (t.isEmpty()) throw new Refused("o Google não confirmou a conta");
         return t;
     }
 
@@ -82,9 +87,9 @@ public final class GoogleEntry {
             }
             int s = c.getResponseCode();
             String text = read(s < 400 ? c.getInputStream() : c.getErrorStream());
-            if (s == 429) throw new IOException("muitas tentativas de entrada; espere alguns minutos");
-            if (s >= 300) throw new IOException("a entrada com Google foi recusada (" + s + ")");   // never the body: it may repeat the token
-            try { return Json.object(text); } catch (RuntimeException e) { throw new IOException("resposta inesperada na entrada com Google"); }
+            if (s == 429) throw new Refused("muitas tentativas de entrada; espere alguns minutos");
+            if (s >= 300) throw new Refused("a entrada com Google foi recusada (" + s + ")");   // never the body: it may repeat the token
+            try { return Json.object(text); } catch (RuntimeException e) { throw new Refused("resposta inesperada na entrada com Google"); }
         } finally { c.disconnect(); }
     }
 
@@ -92,7 +97,7 @@ public final class GoogleEntry {
         if (in == null) return "";
         ByteArrayOutputStream o = new ByteArrayOutputStream();
         byte[] b = new byte[8192];
-        for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > LIMIT) throw new IOException("resposta grande demais"); }
+        for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > LIMIT) throw new Refused("resposta grande demais"); }
         return new String(o.toByteArray(), StandardCharsets.UTF_8);
     }
 }

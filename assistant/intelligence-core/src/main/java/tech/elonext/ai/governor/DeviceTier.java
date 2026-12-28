@@ -9,7 +9,7 @@ import java.util.List;
  * the heat and the battery before anything loads, and the owner may pick another tier and go back to automatic.
  */
 public enum DeviceTier {
-    LIGHT("leve", "lite", "Comandos, voz leve e respostas curtas."),
+    LIGHT("leve", "lite", "Comandos, voz leve e respostas curtas. A voz leve ocupa menos memória e erra mais: se o celular aguentar, escolha Equilibrado."),
     BALANCED("equilibrado", "pro", "Voz completa e conversa sem internet."),
     ADVANCED("avançado", "ultra", "Modelos maiores quando houver memória livre."),
     /** The app closed by itself too often: nothing heavy opens until it runs well again. */

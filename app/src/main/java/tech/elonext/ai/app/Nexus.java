@@ -145,6 +145,7 @@ final class Nexus {
 
     /** What went wrong, in the owner's words; the technical text of a network failure helps nobody. */
     static String words(IOException e) {
+        if (e instanceof GoogleEntry.Refused) return "Não entrei com o Google: " + e.getMessage() + ".";
         if (!(e instanceof NexusException)) return "Sem conexão com a central. O aparelho continua funcionando sozinho.";
         NexusException x = (NexusException) e;
         if (x.status == 401) return "A autorização deste aparelho venceu ou foi retirada. Conecte de novo.";
@@ -224,7 +225,7 @@ final class Nexus {
             GoogleEntry entry = new GoogleEntry(BuildConfig.NEXUS_URL, GoogleSheet.identity(a));
             GoogleEntry.Project p;
             try { p = entry.project(); }
-            catch (IOException e) { a.runOnUiThread(() -> page(a, "Não consegui preparar a entrada com Google: " + e.getMessage() + ".")); return; }
+            catch (IOException e) { a.runOnUiThread(() -> page(a, "Não consegui preparar a entrada com Google: " + (e instanceof GoogleEntry.Refused ? e.getMessage() : "sem conexão") + ".")); return; }
             a.runOnUiThread(() -> {
                 if (a.isFinishing() || a.isDestroyed()) return;
                 GoogleSheet.open(a, p.clientId, a::runOnUiThread, new GoogleSheet.Result() {
