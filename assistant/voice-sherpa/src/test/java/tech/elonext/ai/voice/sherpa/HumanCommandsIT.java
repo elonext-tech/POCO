@@ -67,6 +67,43 @@ class HumanCommandsIT {
         Files.write(new File("build/reports/voice/escuta-de-fundo.md").toPath(), r.getBytes(StandardCharsets.UTF_8));
     }
 
+    /**
+     * More than an hour of other people reading (FLEURS pt_br dev), as a television or a conversation nearby: how many times
+     * an hour the name is heard where nobody said it. Recordings on a computer; a phone in a room must repeat it.
+     */
+    @Test void falseCallsPerHour() throws IOException {
+        String m = System.getProperty("elx.voice", ""), f = System.getProperty("elx.fleurs", "");
+        Assumptions.assumeTrue(!m.isEmpty() && !f.isEmpty(), "modelos ou FLEURS ausentes");
+        File[] wavs = new File(f, "dev").listFiles((d, n) -> n.endsWith(".wav"));
+        Assumptions.assumeTrue(wavs != null && wavs.length > 0, "FLEURS ausente");
+        Arrays.sort(wavs);
+        long total = 0; List<String> woke = new ArrayList<>();
+        try (SpeechEngines.Recognizer asr = recognizer(new File(m)); SpeechEngines.Vad vad = SherpaVoice.silero(new File(m, "silero-vad-v5.bin"), 1)) {
+            Endpointer.Config cfg = new Endpointer.Config();
+            long[] now = {0};
+            Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(null), new VoiceDiagnostics(), new Listener.Sink() {
+                @Override public void onWake() { woke.add("?"); }
+                @Override public void onTurn(String t, VoiceDiagnostics.Turn d) { woke.add(d.text); }
+            }, () -> now[0], cfg);
+            l.setWholeOrder(KNOWS::wholeOrder); l.setSettled(KNOWS::knownOrder);
+            for (File w : wavs) {
+                Wav.Audio a;
+                try (InputStream in = Files.newInputStream(w.toPath())) { a = Wav.read(in); }
+                float[] x = a.sampleRate == 16000 ? a.samples : Wav.resample(a.samples, a.sampleRate, 16000);
+                l.feed(x, 0, x.length);
+                l.feed(new float[16000], 0, 16000);
+                total += x.length + 16000;
+                now[0] += (x.length + 16000) / 16;
+                l.endSession();     // each false call counts on its own: a session it opened does not hide the next
+            }
+        }
+        long calls = woke.stream().filter("?"::equals).count();
+        woke.removeIf("?"::equals);
+        String r = String.format(Locale.ROOT, "Fala alheia: %.2f h, %d chamadas falsas (%.2f por hora)%s%n", total / 16000. / 3600, calls, calls * 3600 * 16000. / total, woke.isEmpty() ? "" : ": " + woke);
+        System.out.println(r);
+        Files.write(new File("build/reports/voice/chamadas-falsas.md").toPath(), r.getBytes(StandardCharsets.UTF_8));
+    }
+
     /** Another recognizer of the same kind to compare, or empty for the one the app installs. */
     private static String asrDir() { return System.getProperty("elx.human.asr", ""); }
 
