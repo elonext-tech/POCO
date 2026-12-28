@@ -45,7 +45,7 @@ Manrope 700 nos títulos, Inter 400 e 700 no resto, mono só em dado técnico. A
 
 Doze oficiais, grade de 24 dp e traço de 1,65 dp: início, conversa, módulos, agenda, voz, música, memória, ajustes, permissões, notas, modelos e tarefas. A aba atual usa o desenho ativo de duas cores, e também muda o rótulo e a descrição falada.
 
-O kit não traz os demais. Eles seguem a mesma grade e o mesmo traço, como apoio, e esperam desenho oficial: voltar, seta, mais, fechar, enviar, parar, buscar, anexar, câmera, trocar câmera, sino, relógio, cadeado, informação, download, som ligado e desligado, tocar, pausar, próxima, anterior, repetir, pessoa, lugar, Wi-Fi, medidor, confirmar, biblioteca, histórico e mão.
+O kit não traz os demais. Eles seguem a mesma grade e o mesmo traço, como apoio, e esperam desenho oficial: voltar, seta, mais, opções, fechar, enviar, parar, buscar, anexar, câmera, trocar câmera, sino, relógio, cadeado, informação, download, som ligado e desligado, tocar, pausar, próxima, anterior, repetir, pessoa, lugar, Wi-Fi, medidor, confirmar, biblioteca, histórico e mão.
 
 ## Robô
 

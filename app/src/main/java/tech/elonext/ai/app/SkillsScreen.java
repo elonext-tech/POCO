@@ -85,7 +85,7 @@ final class SkillsScreen {
                         case "Testar sem executar": show(a, core, "Teste sem executar", () -> String.join("\n", core.ai.skills.dryRun(s, core.executor))); break;
                         case "Histórico": show(a, core, "Histórico", () -> {
                             StringBuilder b = new StringBuilder();
-                            DateFormat df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT);
+                            DateFormat df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Ui.PT);
                             for (Routines.Run r : core.ai.skills.history(s, 20)) b.append(df.format(new Date(r.at))).append(": ").append(r.outcome()).append('\n');
                             return b.length() == 0 ? "Ainda não rodou." : b.toString().trim();
                         }); break;

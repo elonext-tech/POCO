@@ -327,7 +327,7 @@ public final class MainActivity extends Activity {
         // A locked screen does not stay readable in the list of recent apps.
         getWindow().setFlags(item != null && item.sensitive && OwnerLock.on(core.prefs) ? WindowManager.LayoutParams.FLAG_SECURE : 0, WindowManager.LayoutParams.FLAG_SECURE);
         back.setVisibility(Navigation.TABS.contains(screen) || Navigation.SETUP.equals(screen) && trail.isEmpty() ? View.GONE : View.VISIBLE);
-        heading.setText(atHome ? "" : item == null ? screen : item.title);
+        heading.setText(atHome ? "" : item == null || Navigation.SETUP.equals(screen) && !core.prefs.getBoolean("setup_done", false) ? screen : item.title);
         heading.setContentDescription(atHome ? "ELONEXT" : null);
         heading.setCompoundDrawablesRelativeWithIntrinsicBounds(!atHome ? 0 : Ui.theme.dark ? R.drawable.wordmark : R.drawable.wordmark_light, 0, 0, 0);
         headerEnd.removeAllViews();
@@ -1493,7 +1493,7 @@ public final class MainActivity extends Activity {
                 tech.elonext.ai.memory.Snapshots.Restored r = core.snapshots.latest();
                 if (r == null) { toast("Ainda não há cópia local."); return; }
                 if (r.data == null) { toast("Nenhuma cópia local pôde ser aberta (" + r.skipped + " danificadas)."); return; }
-                String when = java.text.DateFormat.getDateTimeInstance().format(new java.util.Date(r.takenAt));
+                String when = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT, Ui.PT).format(new java.util.Date(r.takenAt));
                 runOnUiThread(() -> Ui.dialog(this).setTitle("Restaurar cópia")
                     .setMessage("Restaurar a cópia de " + when + "? Volta o que falta: memórias, vocabulário, procedimentos, rotinas, lembretes e conhecimento. O que você tem hoje fica como está." + (r.skipped > 0 ? " (" + r.skipped + " cópias mais novas estavam danificadas.)" : ""))
                     .setNegativeButton("Cancelar", null)
@@ -1555,7 +1555,7 @@ public final class MainActivity extends Activity {
             col.addView(Ui.muted(this, "Nada ainda. Na conversa: \"estou trabalhando no projeto …\", \"me lembre de …\", \"lembre que minha irmã se chama …\", \"quando eu disser modo foco, silencia o som e abre o Spotify\" ou \"todo dia às 7h abre o Spotify\"."));
             return;
         }
-        java.text.DateFormat df = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT);
+        java.text.DateFormat df = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT, Ui.PT);
         if (!o.projects.isEmpty()) Ui.add(col, Ui.card(this, Ui.muted(this, "Projetos"), Ui.body(this, "• " + String.join("\n• ", o.projects))));
         if (!o.tasks.isEmpty()) {
             StringBuilder b = new StringBuilder();
@@ -1606,14 +1606,14 @@ public final class MainActivity extends Activity {
     private String routineLog(tech.elonext.ai.agent.Routines.Routine r) {
         List<tech.elonext.ai.agent.Routines.Run> runs = core.ai.routines.history(r.id, 3);
         if (runs.isEmpty()) return "\n\nAinda não rodou. " + core.ai.routines.whyNot(r);
-        java.text.DateFormat df = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT);
+        java.text.DateFormat df = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT, Ui.PT);
         StringBuilder b = new StringBuilder("\n");
         for (tech.elonext.ai.agent.Routines.Run x : runs) b.append("\n").append(df.format(new java.util.Date(x.at))).append(": ").append(x.outcome());
         return b.toString();
     }
 
     private View memoryCard(Memory m, String extra) {
-        java.text.DateFormat df = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT);
+        java.text.DateFormat df = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT, java.text.DateFormat.SHORT, Ui.PT);
         String evidence = (m.confirmations == Math.rint(m.confirmations) ? String.valueOf((long) m.confirmations) : String.valueOf(m.confirmations))
             + (m.confirmations <= 1 ? " afirmação" : " afirmações") + (m.contradictions > 0 ? ", " + m.contradictions + " mudança" + (m.contradictions > 1 ? "s" : "") : "");
         String meta = m.category.label + (m.categoryLocked ? " (escolhida por você)" : "") + " · confiança " + Math.round(m.confidence * 100) + "% (" + evidence + ") · v" + m.version
@@ -2299,12 +2299,13 @@ public final class MainActivity extends Activity {
     private View learning() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        col.addView(Ui.muted(this, "Só aprendo o que você ensina explicitamente (\"quando eu disser X, quero dizer Y\", ou \"não, isso era um lembrete\" logo após um pedido) e padrões de uso para sugestões. Correções que contradizem o que eu sabia pedem confirmação; as que me fariam errar frases de verificação são recusadas. Nada aprendido executa ações sozinho; tudo pode ser desfeito."));
+        Ui.intro(col, "Aprendo com você.", "Só o que você ensina, e tudo pode ser desfeito.");
         Switch pause = Ui.target(new Switch(this));
         pause.setText("Pausar aprendizado"); pause.setTextColor(Ui.TEXT);
         pause.setChecked(core.ai.learning.paused());
         pause.setOnCheckedChangeListener((CompoundButton b, boolean on) -> { core.ai.learning.setPaused(on); core.prefs.edit().putBoolean("learning_paused", on).apply(); });
         Ui.add(col, pause);
+        Ui.add(col, Ui.fold(this, "Como funciona", d -> d.addView(Ui.muted(this, "Só aprendo o que você ensina explicitamente (\"quando eu disser X, quero dizer Y\", ou \"não, isso era um lembrete\" logo após um pedido) e padrões de uso para sugestões. Correções que contradizem o que eu sabia pedem confirmação; as que me fariam errar frases de verificação são recusadas. Nada aprendido executa ações sozinho; tudo pode ser desfeito."))));
         learningDiagnostics(col);
         learnedVocabulary(col);
         acquiredKnowledge(col);
@@ -2350,9 +2351,10 @@ public final class MainActivity extends Activity {
         try { own = ElonextClient.certSha256(getPackageManager(), getPackageName()); } catch (PackageManager.NameNotFoundException e) { own = ""; }
         TextView cert = Ui.body(this, own == null || own.isEmpty() ? "não foi possível ler agora" : own);
         cert.setTypeface(Typeface.MONOSPACE);
-        Ui.add(col, Ui.card(this, Ui.label(this, "Certificado deste app (SHA-256)"), cert, Ui.muted(this, "Apps clientes conferem este valor antes de se conectar (SDK: ElonextClient).")));
+        Ui.intro(col, "Quem conversa comigo.", "Nenhum aplicativo se conecta sem a sua aprovação.");
         List<ClientRegistry.Client> list = core.clients.list();
-        if (list.isEmpty()) col.addView(Ui.muted(this, "Nenhum aplicativo pediu acesso ainda."));
+        if (list.isEmpty()) Ui.add(col, Ui.body(this, "Nenhum aplicativo pediu acesso ainda."));
+        Ui.add(col, Ui.fold(this, "Certificado deste app", d -> { d.addView(cert); d.addView(Ui.muted(this, "SHA-256. Aplicativos conferem este valor antes de se conectar (SDK: ElonextClient).")); }));
         for (ClientRegistry.Client c : list) {
             boolean jarvis = tech.elonext.ai.bridge.IntegrationConfig.JARVIS_PACKAGE.equals(c.pkg);
             LinearLayout card = Ui.card(this, Ui.label(this, jarvis ? "JARVIS" : c.pkg), Ui.body(this, clientState(c.state)),
@@ -2370,8 +2372,9 @@ public final class MainActivity extends Activity {
             Ui.add(col, card);
         }
         // Plugins (§16): declarative manifests only; nothing in a plugin is executable code.
-        col.addView(Ui.title(this, "Plugins"));
-        col.addView(Ui.muted(this, "Um plugin é um arquivo de texto (JSON) com frases ligadas às ferramentas que o ELONEXT já tem. Não contém código. Fica desativado até você ativar, e volta a desativado se uma atualização pedir permissões novas."));
+        col.addView(Ui.section(this, "Plugins"));
+        col.addView(Ui.body(this, "Frases novas para o que o ELONEXT já sabe fazer."));
+        Ui.add(col, Ui.fold(this, "O que é um plugin", d -> d.addView(Ui.muted(this, "Um arquivo de texto (JSON) com frases ligadas às ferramentas que o ELONEXT já tem. Não contém código. Fica desativado até você ativar, e volta a desativado se uma atualização pedir permissões novas."))));
         Ui.add(col, Ui.button(this, "Instalar plugin de arquivo", false, v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), REQ_PLUGIN)));
         for (tech.elonext.ai.agent.Plugins.Plugin p : core.ai.plugins.list()) {
             // Lifecycle changes are audited inside Plugins; the screen only shows the real state and its reason.
@@ -2405,7 +2408,7 @@ public final class MainActivity extends Activity {
             tech.elonext.ai.agent.Plugins.Plugin p = e.offered;
             String state = e.updatable() ? "instalado " + e.installedVersion + " · atualização " + p.version : e.installed() ? "instalado" : "não instalado";
             LinearLayout card = Ui.card(this, Ui.label(this, p.name + " " + p.version + " · " + state),
-                Ui.muted(this, p.description + "\nusa: " + tools(p.permissions) + (p.signer == null ? "\nsem assinatura do autor" : "\nassinado por " + p.signer.substring(0, 16) + "…")));
+                Ui.muted(this, p.description), Ui.fold(this, "O que ele usa", d -> d.addView(Ui.muted(this, tools(p.permissions) + (p.signer == null ? "\nsem assinatura do autor" : "\nassinado por " + p.signer.substring(0, 16) + "…")))));
             if (!e.installed() || e.updatable())
                 card.addView(Ui.actions(this, Ui.button(this, e.updatable() ? "Atualizar" : "Instalar", false, v -> {
                     pluginAction(() -> {
@@ -2533,13 +2536,14 @@ public final class MainActivity extends Activity {
         java.text.SimpleDateFormat hm = new java.text.SimpleDateFormat("HH:mm:ss", java.util.Locale.ROOT);
         for (tech.elonext.ai.core.EventBus.Event ev : core.ai.events.recent(6))
             b.append("  ").append(hm.format(new java.util.Date(ev.time))).append(' ').append(ev.topic).append(' ').append(ev.data).append('\n');
-        Ui.add(col, Ui.card(this, Ui.body(this, b.toString().trim())));
+        String measured = b.toString().trim();
+        Ui.add(col, Ui.fold(this, "Dados técnicos", d -> d.addView(Ui.body(this, measured))));
         List<tech.elonext.ai.diagnostics.InstallReport.Item> inst = InstallCheck.run(this, core);
         StringBuilder ib = new StringBuilder();
         for (tech.elonext.ai.diagnostics.InstallReport.Item it : inst) ib.append(it).append('\n');
         tech.elonext.ai.diagnostics.InstallReport.Verdict iv = tech.elonext.ai.diagnostics.InstallReport.overall(inst);
-        Ui.add(col, Ui.card(this, Ui.label(this, "Instalação e migração: " + (iv == tech.elonext.ai.diagnostics.InstallReport.Verdict.OK ? "tudo certo" : iv == tech.elonext.ai.diagnostics.InstallReport.Verdict.WARN ? "com avisos" : "com problema")),
-            Ui.body(this, ib.toString().trim())));
+        String checks = ib.toString().trim();
+        Ui.add(col, Ui.fold(this, "Instalação e migração: " + (iv == tech.elonext.ai.diagnostics.InstallReport.Verdict.OK ? "tudo certo" : iv == tech.elonext.ai.diagnostics.InstallReport.Verdict.WARN ? "com avisos" : "com problema"), d -> d.addView(Ui.body(this, checks))));
         Ui.add(col, Ui.actions(this,
             Ui.button(this, "Atualizar", false, v -> refresh()),
             Ui.button(this, "Liberar RAM", false, v -> { core.engines.unloadAll(); refresh(); }),
@@ -2551,17 +2555,21 @@ public final class MainActivity extends Activity {
     private View executions() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("dd/MM HH:mm", new java.util.Locale("pt", "BR"));
-        LinearLayout list = Ui.card(this);
+        java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("dd/MM HH:mm", Ui.PT);
+        List<TextView> done = new ArrayList<>();
         for (String line : core.ai.audit.recent(40)) {   // "time kind actor detail"
             String[] f = line.split(" ", 4);
             TextView t = Ui.muted(this, when.format(new java.util.Date(Long.parseLong(f[0]))) + "  " + (f.length > 3 && !f[3].isEmpty() ? f[3].replace("COMPLETED", "concluído") : f[1]));
             t.setPadding(0, 0, 0, Ui.dp(this, 6));
-            list.addView(t);
+            done.add(t);
         }
-        if (list.getChildCount() == 0) list.addView(Ui.muted(this, "Nada executado ainda."));
+        int first = Math.min(12, done.size());
+        LinearLayout list = Ui.card(this, Ui.label(this, "Últimas ações"));
+        for (TextView t : done.subList(0, first)) list.addView(t);
+        if (done.isEmpty()) list.addView(Ui.muted(this, "Nada executado ainda."));
         Ui.add(col, list);
-        Ui.add(col, Ui.card(this, Ui.label(this, "Evidências locais (últimos 30 dias)"), Ui.body(this, evidenceText(core.ai.evidence(30))),
+        if (done.size() > first) Ui.add(col, Ui.fold(this, "Ações anteriores", d -> { for (TextView t : done.subList(first, done.size())) { if (t.getParent() != null) ((ViewGroup) t.getParent()).removeView(t); d.addView(t); } }));
+        Ui.add(col, Ui.card(this, Ui.label(this, "Tempo de resposta (últimos 30 dias)"), Ui.body(this, evidenceText(core.ai.evidence(30))),
             Ui.muted(this, "Contado só no aparelho, a partir das últimas 2000 respostas; nada é enviado. Para avaliar, toque e segure uma resposta.")));
         return root[0];
     }
@@ -2633,7 +2641,7 @@ public final class MainActivity extends Activity {
         List<tech.elonext.ai.agent.Team.Run> runs = core.ai.team.recent(12);
         col.addView(Ui.label(this, "Últimos pedidos"));
         if (runs.isEmpty()) col.addView(Ui.muted(this, "Nenhum desde que o aplicativo abriu."));
-        java.text.DateFormat hm = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT);
+        java.text.DateFormat hm = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, Ui.PT);
         for (tech.elonext.ai.agent.Team.Run r : runs) {
             col.addView(Ui.muted(this, hm.format(new java.util.Date(r.time)) + "  " + r.names()));
             for (tech.elonext.ai.agent.Team.Assignment a : r.steps)   // a plan: who did each step and how it ended

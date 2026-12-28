@@ -124,13 +124,13 @@ function Back { if ($script:modo -eq "toque") { Shell "input keyevent 4" | Out-N
 function Lit { return ((Shell "dumpsys power | grep mWakefulness=") -match "mWakefulness=Awake") }
 function Locked { return ((Shell "dumpsys window | grep -E 'KeyguardShowing|mDreamingLockscreen'; dumpsys activity activities | grep -E 'KeyguardShowing='") -match "(KeyguardShowing|mDreamingLockscreen)=true") }
 function Awake { if ($script:modo -eq "porta") { if (-not (Lit)) { Shell "am start -n $Porta" | Out-Null } } else { Shell "input keyevent 224" | Out-Null } }
-$script:conhecidos = @($Pkg, "")
+$script:telasSeguras = @($Pkg, "")
 function Wait-Free {   # se voce pegar o celular, o roteiro espera
     foreach ($i in 1..40) {
         $lig = Shell "dumpsys telephony.registry | grep -E 'mCallState=[12]'"
         if (-not (Lit)) { Awake; Start-Sleep -Milliseconds 800 }
         $f = Front; $tela = (Lit) -and -not (Locked)
-        if ($tela -and $lig -notmatch "mCallState=[12]" -and $script:conhecidos -contains $f) { return $true }
+        if ($tela -and $lig -notmatch "mCallState=[12]" -and $script:telasSeguras -contains $f) { return $true }
         if ($script:caiu) { return $false }
         if ($i -eq 1) { Write-Host $(if ($tela) { "  Celular em uso: esperando voce terminar (ate 10 minutos)..." } else { "  A tela apagou ou bloqueou: esperando voce desbloquear (ate 10 minutos)..." }) }
         Start-Sleep -Seconds 15
@@ -342,7 +342,7 @@ try {
         if ((Locked) -or -not (Lit)) { throw "FIM: a tela ficou apagada ou bloqueada; so os testes sem tela foram feitos" }
     }
     $casaPkg = if ((Shell "cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -1") -match "^([\w.]+)/") { $Matches[1] } else { "" }
-    $script:conhecidos += @($casaPkg, "com.miui.home", "com.mi.android.globallauncher")
+    $script:telasSeguras += @($casaPkg, "com.miui.home", "com.mi.android.globallauncher")
     if (-not (Wait-Free)) { throw "FIM: o celular estava em uso" }
 
     function Read-Battery { $b = Shell "dumpsys battery"; return @{ nivel = (Num $b "level: (\d+)"); carga = (Num $b "Charge counter: (\d+)"); ligado = ($b -match "powered: true"); graus = (Num $b "temperature: (\d+)") } }
@@ -461,9 +461,10 @@ try {
         $noAndroid = { (Shell "dumpsys alarm | grep -E '$Pkg/tech.elonext.ai.app.Reminders'") -match "Reminders" }
         Add-Result "12b" "Lembrete agendado no Android" $(if (& $noAndroid) { "aprovado" } else { "reprovado" }) "o aviso com som nao foi disparado"
 
+        $havia = & $noAndroid
         Home-Key; Start-Sleep -Seconds 3; Shell "am kill $Pkg" | Out-Null; Start-Sleep -Seconds 2   # o mesmo que o sistema faz para liberar memoria
         $morto = -not ((Shell "pidof $Pkg") -match "\d"); $segue = & $noAndroid
-        Add-Result "H1" "Lembrete continua marcado quando o sistema encerra o processo" $(if (-not $segue) { "reprovado" } elseif ($morto) { "aprovado" } else { "pendente" }) $(if ($morto) { "" } else { "o Android manteve o processo vivo" })
+        Add-Result "H1" "Lembrete continua marcado quando o sistema encerra o processo" $(if (-not $havia) { "pendente" } elseif (-not $segue) { "reprovado" } elseif ($morto) { "aprovado" } else { "pendente" }) $(if (-not $havia) { "nao havia lembrete marcado antes (ver 12b)" } elseif ($morto) { "" } else { "o Android manteve o processo vivo" })
 
         # persistencia: fecha o processo de verdade, sem reiniciar o celular
         Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 2
@@ -548,34 +549,34 @@ try {
         Write-Host "Reconhecimento de voz por arquivo"
         $ogg = Join-Path $dir "elx-teste-voz.ogg"; [IO.File]::WriteAllBytes($ogg, [Convert]::FromBase64String($AudioTeste))
         Shell "am start -n $Main --es open Imagens" | Out-Null; Start-Sleep -Seconds 2
-        $b = Find-Node (Nodes) "^transcrever audio$"; $porta = $script:modo -eq "porta"; $achou = $null
-        foreach ($i in 1..3) { if ($b -or $porta) { break }; Scroll; $b = Find-Node (Nodes) "^transcrever audio$" }
-        if (-not $b -and -not $porta) { Add-Result "V1" "Reconhecer fala gravada" "reprovado" "nao achei o botao Transcrever audio" }
+        $b = Find-Node (Nodes) "^transcrever audio$"; $semToque = $script:modo -eq "porta"; $achou = $null
+        foreach ($i in 1..3) { if ($b -or $semToque) { break }; Scroll; $b = Find-Node (Nodes) "^transcrever audio$" }
+        if (-not $b -and -not $semToque) { Add-Result "V1" "Reconhecer fala gravada" "reprovado" "nao achei o botao Transcrever audio" }
         else {
             $naPasta = "/sdcard/Android/data/$Pkg/files/elx-teste-voz.ogg"
-            Adb @("push", $ogg, $(if ($porta) { $naPasta } else { "/sdcard/Download/elx-teste-voz.ogg" })) 60 | Out-Null; Start-Sleep -Seconds 2
-            $semArquivo = $porta -and (Shell "ls $naPasta") -match "No such|denied"
-            if (-not $porta) { Tap $b | Out-Null; Start-Sleep -Seconds 3 }
+            Adb @("push", $ogg, $(if ($semToque) { $naPasta } else { "/sdcard/Download/elx-teste-voz.ogg" })) 60 | Out-Null; Start-Sleep -Seconds 2
+            $semArquivo = $semToque -and (Shell "ls $naPasta") -match "No such|denied"
+            if (-not $semToque) { Tap $b | Out-Null; Start-Sleep -Seconds 3 }
             if ($semArquivo) { Add-Result "V1" "Reconhecer fala gravada" "pendente" "o Android nao aceitou o arquivo de teste na pasta do aplicativo" }
-            elseif (-not $porta -and (Front) -eq $Pkg) {
+            elseif (-not $semToque -and (Front) -eq $Pkg) {
                 $falta = Plain ((Nodes | ForEach-Object { $_.t }) -join " "); Back
                 Add-Result "V1" "Reconhecer fala gravada" "pendente" $(if ($falta -match "instale o detector") { "reconhecimento de voz nao instalado; baixe em Modulos > Modelos (depende da sua autorizacao)" } else { "o seletor de arquivos nao abriu" })
             }
             else {
-                if (-not $porta) { $l = @(Dump); $achou = Find-Node $l "elx-teste-voz" }
-                if (-not $achou -and -not $porta) { foreach ($i in 1..2) { Scroll; $achou = Find-Node (Dump) "elx-teste-voz"; if ($achou) { break } } }
+                if (-not $semToque) { $l = @(Dump); $achou = Find-Node $l "elx-teste-voz" }
+                if (-not $achou -and -not $semToque) { foreach ($i in 1..2) { Scroll; $achou = Find-Node (Dump) "elx-teste-voz"; if ($achou) { break } } }
                 $l = $null
-                if (-not $achou -and -not $porta) { Back; if ((Front) -ne $Pkg) { Home-Key }; Add-Result "V1" "Reconhecer fala gravada" "pendente" "nao achei o arquivo de teste no seletor deste aparelho" }
+                if (-not $achou -and -not $semToque) { Back; if ((Front) -ne $Pkg) { Home-Key }; Add-Result "V1" "Reconhecer fala gravada" "pendente" "nao achei o arquivo de teste no seletor deste aparelho" }
                 else {
-                    if ($porta) { Shell "am start -n $Porta --es audio elx-teste-voz.ogg" | Out-Null } else { Tap $achou | Out-Null }; $w = [Diagnostics.Stopwatch]::StartNew(); $ouviu = ""
+                    if ($semToque) { Shell "am start -n $Porta --es audio elx-teste-voz.ogg" | Out-Null } else { Tap $achou | Out-Null }; $w = [Diagnostics.Stopwatch]::StartNew(); $ouviu = ""
                     while ($w.Elapsed.TotalSeconds -lt 150) { Start-Sleep -Seconds 2; $ouviu = (@(Nodes | Where-Object { $_.t -match "trechos \u00b7|transcrevi|encontrei fala|instale o detector" }) | Select-Object -First 1).t; if ($ouviu) { break } }
                     $pl = Plain $ouviu
                     $partes = [ordered]@{ "comando: abre o WhatsApp" = "abre o what?s?app|abre o zap"; "comando: que horas sao" = "que horas sao"; "comando: lembrete de beber agua" = "beber agua amanha"; "comando: receita de bolo" = "receita de bolo"; "pessoa real 1" = "tomou a frente"; "pessoa real 2" = "cristianismo ortodoxo" }
                     $sim = @($partes.Keys | Where-Object { $pl -match $partes[$_] }); $nao = @($partes.Keys | Where-Object { $sim -notcontains $_ })
                     $r.desempenho.voz_transcricao = "$ouviu"; $r.desempenho.voz_ms = [int]$w.ElapsedMilliseconds; $r.desempenho.voz_audio_ms = 34800
-                    if (-not $porta) { Back }
+                    if (-not $semToque) { Back }
                     Read-State "depois de reconhecer a voz" | Out-Null
-                    if ($porta) { Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 1; Shell "am start -W -n $Main" 60 | Out-Null }   # sem a tecla Voltar, a janela do resultado ficaria sobre as telas seguintes
+                    if ($semToque) { Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 1; Shell "am start -W -n $Main" 60 | Out-Null }   # sem a tecla Voltar, a janela do resultado ficaria sobre as telas seguintes
                     if ($pl -match "instale o detector") { Add-Result "V1" "Reconhecer fala gravada" "pendente" "reconhecimento de voz nao instalado; baixe em Modulos > Modelos (depende da sua autorizacao)" }
                     elseif (-not $pl) { Add-Result "V1" "Reconhecer fala gravada" "pendente" "nao consegui ler o resultado na tela em 150 s: $(if ($script:falhaLeitura) { $script:falhaLeitura } else { 'nenhum texto do reconhecimento apareceu' })" }
                     else { Add-Result "V1" "Reconhecer fala gravada (4 comandos sinteticos, 2 frases de pessoas)" $(if ($sim.Count -ge 5) { "aprovado" } else { "reprovado" }) "$($sim.Count) de 6 em $($r.desempenho.voz_ms) ms$(if ($nao.Count) { '; errou: ' + ($nao -join ', ') })" }

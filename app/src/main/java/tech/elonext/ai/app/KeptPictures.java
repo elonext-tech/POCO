@@ -75,7 +75,7 @@ final class KeptPictures implements VisualMemory.Pictures {
         Ui.add(col, Ui.label(a, "Guardado do que eu vi"));
         if (kept.isEmpty()) { Ui.add(col, Ui.muted(a, "Nada guardado. Depois de eu olhar algo, diga \"guarda isso\" para a descrição ou \"guarda essa foto\" para a imagem.")); return; }
         for (Memory m : kept) {
-            LinearLayout card = Ui.card(a, Ui.body(a, m.text), Ui.muted(a, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(new Date(m.created))));
+            LinearLayout card = Ui.card(a, Ui.body(a, m.text), Ui.muted(a, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Ui.PT).format(new Date(m.created))));
             android.view.View drop = Ui.button(a, "Apagar", false, v -> Ui.confirm(a, "Apagar", "Apaga a descrição" + (has(m.id) ? " e a foto" : "") + ". Não dá para desfazer.", "Apagar", () ->
                 core.aiThread.execute(() -> { core.ai.memory.forget(m.id); core.ai.audit.record("memory", "app", "memória visual #" + m.id + " apagada"); a.runOnUiThread(() -> a.show(screen)); })));
             card.addView(has(m.id) ? Ui.actions(a, Ui.button(a, "Ver foto", false, v -> show(a, m)), drop) : Ui.actions(a, drop));

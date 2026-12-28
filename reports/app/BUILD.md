@@ -1,3 +1,11 @@
+# Build 0.14.0 (1400), candidata para a segunda rodada no POCO
+
+APK de teste arm64, 26.363.361 bytes, SHA-256 `c629ef76558d2894e166cfd75b37db77f645b7a06c90dd8becffdaabf7f3c522`, assinado com a mesma chave de teste da 0.13.2, com as mesmas permissões da 0.13.3 e não depurável. São 898 KB a mais que a 0.13.3; o modelo 3D é idêntico byte a byte ao do pacote.
+
+Testes, matriz por módulo e notas: [HOMOLOGACAO-0.14.0.md](HOMOLOGACAO-0.14.0.md). Ainda não rodou no POCO.
+
+---
+
 # Build 0.13.3 (1303), entregue para a segunda rodada no POCO
 
 APK de teste arm64, SHA-256 `585bdd604ebd11577cfed94225f058cdacd49f0494e87e91db3efc84e4db2d82`, assinado com a mesma chave de teste da 0.13.2. BAT, SHA-256 `12869f5458703bbf30f2e0ed1a9964a762fb8963592becfaad95c8212e625a93`.

@@ -37,6 +37,8 @@ import tech.elonext.ai.design.Palette;
  * filled panels are only for fields, bubbles and confirmations. Touch targets 48 dp, radius 12 to 16.</p>
  */
 final class Ui {
+    /** Dates read in Portuguese whatever the language of the phone. */
+    static final java.util.Locale PT = new java.util.Locale("pt", "BR");
     // Semantic roles of the current theme (set by apply()); the names predate the redesign and every screen uses them.
     static int BG, SURFACE, SURFACE_2, LINE, TEXT, MUTED, ACCENT, ACCENT_ACTIVE, ON_ACCENT, DANGER, WARN, SCRIM;
     static Palette.Theme theme;
