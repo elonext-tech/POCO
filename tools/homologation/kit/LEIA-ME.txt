@@ -1,4 +1,4 @@
-ELONEXT 0.13.1 - TESTES NO CELULAR
+ELONEXT 0.13.2 - TESTES NO CELULAR
 
 COMO USAR
 1. Extraia o ZIP inteiro dentro da pasta ELONEXT (a que tem platform-tools).
@@ -19,7 +19,12 @@ NAO CONECTOU?
   Opcoes do desenvolvedor > Depuracao sem fio.
 - O endereco muda sempre que o Wi-Fi ou a depuracao sem fio religam. Pelo cabo USB isso nao acontece.
 - "Nao deixou o roteiro digitar": ligue tambem "Depuracao USB (configuracoes de seguranca)".
-- "Instalacao falhou": ligue "Instalar via USB" e aceite na tela do celular. Nao desinstale nada.
+- "Instalar via USB" expirou: ligue essa opcao nas Opcoes do desenvolvedor e aceite na tela do celular.
+
+O PLAY PROTECT APARECEU?
+- A 0.13.2 nao tem mais leitura de notificacoes nem acessibilidade, que causavam o aviso de dados sensiveis.
+- Se ele pedir para VERIFICAR o aplicativo: toque em Verificar. E uma analise normal do Google.
+- Se ele BLOQUEAR de novo: nao desative o Play Protect, nao force e nao desinstale nada. Envie o relatorio.
 
 TESTES 21 E 24
 Modo aviao e reiniciar derrubam o Wi-Fi. Por isso ficam no fim. Depois deles, religue o Wi-Fi e a

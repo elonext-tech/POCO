@@ -71,9 +71,27 @@ if ($r.abi -ne "arm64-v8a") { Write-Host "Este APK so funciona em celulares arm6
 
 Write-Host "Instalando a versao de teste (a principal continua como esta)..."
 $inst = Phone install -r $Apk
-$r.instalacao = if ($inst -match "Success") { "passou" } else { "falhou: " + ($inst -split "`r?`n" | Select-Object -Last 1) }
+$code = if ($inst -match "(INSTALL_[A-Z_]+)") { $Matches[1] } else { "" }
+$r.instalacao = if ($inst -match "Success") { "passou" } else { "falhou: " + $(if ($code) { $code } else { ($inst -split "`r?`n" | Select-Object -Last 1) }) }
 Write-Host "Instalacao: $($r.instalacao)"
-if ($r.instalacao -ne "passou") { Write-Host "Se o Android pediu confirmacao na tela, aceite 'Instalar via USB' e rode de novo. Nao desinstale nada."; }
+if ($r.instalacao -ne "passou") {
+    $r.aviso_na_tela = ""
+    if ($code -match "USER_RESTRICTED|VERIFICATION|ABORTED") {
+        Write-Host "`
+O celular recusou a instalacao. O que apareceu na tela dele?"
+        Write-Host "  1 = pedido 'Instalar via USB' que expirou ou foi negado"
+        Write-Host "  2 = aviso do Google Play Protect sobre dados sensiveis"
+        Write-Host "  3 = Play Protect pedindo para verificar um aplicativo desconhecido"
+        Write-Host "  4 = nada"
+        $w = (Read-Host "Numero").Trim()
+        $r.aviso_na_tela = switch ($w) { "1" { "instalar via USB" } "2" { "Play Protect: dados sensiveis" } "3" { "Play Protect: aplicativo nao verificado" } "4" { "nada" } default { "nao informado" } }
+        if ($w -eq "1") { Write-Host "Ligue 'Instalar via USB' nas Opcoes do desenvolvedor, rode de novo e aceite na tela em ate 10 segundos." }
+        elseif ($w -eq "3") { Write-Host "Toque em 'Verificar app' e espere o resultado do Google. Se ele aprovar, rode de novo." }
+        elseif ($w -eq "2") { Write-Host "NAO desative o Play Protect e nao force a instalacao. Envie o relatorio: o bloqueio ainda precisa ser corrigido." }
+        else { Write-Host "Envie o relatorio na conversa." }
+    }
+    else { Write-Host "Nao desinstale nada e nao desative protecoes. Envie o relatorio na conversa." }
+}
 else {
     Phone logcat -b crash -c | Out-Null
     $r.abertura_ms = @()
@@ -161,10 +179,10 @@ else {
     $steps = @(
         "Configuracao inicial: concluir os passos; o modelo do celular aparece certo", "Central > Permissoes: abrir, liberar o microfone e ver o estado mudar", "Central > Modelos: baixar o conjunto recomendado, pausar e continuar",
         "Voz: falar 'que horas sao' e ouvir a resposta", "Voz: 'IT, abre o zap' e 'IT, abre o FF' com a tela no ELONEXT", "Escuta ligada: chamar pelo nome com outro aplicativo aberto", "Interromper a resposta falando 'para'",
-        "'aumenta o volume', 'pausa a musica', 'coloca musica', 'que musica e essa'", "'quanto de bateria' e 'qual e o meu celular'", "'o que eu tenho na agenda hoje' (o Android pede a permissao na primeira vez)",
+        "'aumenta o volume', 'pausa a musica', 'coloca musica'", "'quanto de bateria' e 'qual e o meu celular'", "'o que eu tenho na agenda hoje' (o Android pede a permissao na primeira vez)",
         "'marca um compromisso amanha as nove' e 'confirmo': a agenda abre preenchida; NAO precisa salvar", "'me lembra de beber agua em 2 minutos': o aviso chega", "'anota ai: comprar pao', 'minhas anotacoes', 'resumo do dia'",
-        "'quem me mandou mensagem' com o acesso liberado; codigos e bancos escondidos", "'responde a Ana dizendo teste': tem que pedir confirmacao com o nome certo. Diga 'cancela'", "'manda no whatsapp dizendo teste': abre com o texto; NAO envie",
-        "'abre o YouTube e clica em pesquisar' com a acessibilidade liberada", "'clica em enviar' em qualquer tela: tem que pedir confirmacao. Diga 'cancela'", "Aplicativo do banco aberto: pedir 'clica em continuar'; tem que recusar",
+        "'quem me mandou mensagem': tem que dizer que esta versao nao le notificacoes, sem pedir acesso nenhum", "'responde a Ana dizendo teste': tem que sugerir a mensagem pronta no WhatsApp; nada e enviado", "'manda no whatsapp dizendo teste': abre com o texto; NAO envie",
+        "'procura receita de bolo no YouTube': abre o YouTube ja com a busca", "'clica em enviar': tem que dizer que esta versao nao toca na tela de outros aplicativos", "Configuracoes do Android > Acessibilidade e > Acesso a notificacoes: o ELONEXT Teste NAO pode aparecer nas listas",
         "'o que eu te falei ontem' e 'continua de onde paramos'", "Modo aviao: fazer 3 perguntas de conversa; anotar em Central > Diagnostico o tempo ate a primeira palavra", "Tela bloqueada: pedir para abrir um aplicativo; tem que pedir o desbloqueio", "Free Fire aberto por 5 minutos com a escuta ligada: sem travar nem esquentar demais",
         "Reiniciar o celular: lembretes e memorias continuam")
     $r.itens = @()

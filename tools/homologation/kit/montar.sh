@@ -2,6 +2,11 @@
 # Monta o ZIP de homologação: montar.sh <apk debug> <pasta de saída> [IP:PORTA inicial]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); root=$(cd "$here/../../.." && pwd); v=$(cat "$root/app/VERSION")
+# Trava: um APK para instalar por arquivo não pode declarar o que o Play Protect bloqueia.
+aapt=$(ls -d "${ANDROID_HOME:-/opt/android-sdk}"/build-tools/*/aapt2 | tail -1)
+if "$aapt" dump xmltree --file AndroidManifest.xml "$1" | grep -E 'BIND_ACCESSIBILITY_SERVICE|BIND_NOTIFICATION_LISTENER|(READ|RECEIVE|SEND)_SMS|debuggable.*=true'; then
+  echo "APK recusado: acesso restrito ou depurável no manifesto" >&2; exit 1
+fi
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 cp "$1" "$tmp/ELONEXT-Teste-$v-debug-arm64.apk"
 cp "$here/../app_physical.ps1" "$here"/{iniciar.ps1,INICIAR_TESTES.bat,DIAGNOSTICO_ADB.bat,LEIA-ME.txt} "$tmp/"

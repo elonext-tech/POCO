@@ -109,8 +109,11 @@ if ($Diagnostico) {
     exit 0
 }
 
-$apk = @(Get-ChildItem $aqui -Filter "ELONEXT-Teste-*.apk")
-if ($apk.Count -ne 1) { Write-Host "Deixe um unico APK de teste nesta pasta. Encontrei $($apk.Count)."; exit 2 }
+# O APK deste kit e o que esta na lista conferida; um APK de kit anterior na mesma pasta e ignorado.
+$nomes = @(Get-Content (Join-Path $aqui "SHA256SUMS.txt") | ForEach-Object { if ($_ -match "\s\*?(ELONEXT-Teste-\S+\.apk)\s*$") { $Matches[1] } })
+$apk = @($nomes | ForEach-Object { Get-Item (Join-Path $aqui $_) })
+if ($apk.Count -ne 1) { Write-Host "A lista de arquivos nao tem um APK de teste. Extraia o ZIP de novo."; exit 2 }
+Write-Host "APK: $($apk[0].Name)"
 $pedido = @{ Apk = $apk[0].FullName; Adb = $Adb }
 if (-not $cabo) { $pedido.Endereco = $endereco }
 
