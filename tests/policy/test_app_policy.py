@@ -28,14 +28,22 @@ class AppPolicy(unittest.TestCase):
         for word in ("SYSTEM_ALERT_WINDOW", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "QUERY_ALL_PACKAGES", "usesCleartextTraffic=\"true\"", "sharedUserId"):
             self.assertNotIn(word, text)
 
+    def test_file_installed_app_declares_nothing_play_protect_blocks(self):
+        """O manifesto normal não declara notificações, acessibilidade nem SMS, e a variante com eles é desligada de início."""
+        text = (ROOT / "app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+        for word in ("BIND_ACCESSIBILITY_SERVICE", "BIND_NOTIFICATION_LISTENER_SERVICE", "READ_SMS", "RECEIVE_SMS", "SEND_SMS"):
+            self.assertNotIn(word, text)
+        self.assertIn("gradleProperty('elonextRestrito').orNull == 'true'", self.build)
+        self.assertNotIn("elonextRestrito", (ROOT / "gradle.properties").read_text(encoding="utf-8"))
+
     def test_special_access_services_are_closed_and_minimal(self):
-        """Notificações e acessibilidade: só o Android se conecta, sem gestos, sem captura e sem se dizer ferramenta de acessibilidade."""
-        services = {s.get(ANDROID + "name"): s for s in self.manifest.iter("service")}
-        self.assertEqual(services[".NoticeReader"].get(ANDROID + "permission"), "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE")
-        self.assertEqual(services[".ScreenTouch"].get(ANDROID + "permission"), "android.permission.BIND_ACCESSIBILITY_SERVICE")
-        for name in (".NoticeReader", ".ScreenTouch"):
+        """Na variante restrita: só o Android se conecta, sem gestos, sem captura e sem se dizer ferramenta de acessibilidade."""
+        services = {s.get(ANDROID + "name").rsplit(".", 1)[1]: s for s in ET.parse(ROOT / "app/src/restrito/AndroidManifest.xml").getroot().iter("service")}
+        self.assertEqual(services["NoticeReader"].get(ANDROID + "permission"), "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE")
+        self.assertEqual(services["ScreenTouch"].get(ANDROID + "permission"), "android.permission.BIND_ACCESSIBILITY_SERVICE")
+        for name in ("NoticeReader", "ScreenTouch"):
             self.assertEqual(services[name].get(ANDROID + "exported"), "false")
-        config = ET.parse(ROOT / "app/src/main/res/xml/screen_touch.xml").getroot()
+        config = ET.parse(ROOT / "app/src/restrito/res/xml/screen_touch.xml").getroot()
         self.assertEqual(config.get(ANDROID + "isAccessibilityTool"), "false")
         for power in ("canPerformGestures", "canTakeScreenshot", "canRequestFilterKeyEvents", "canRequestTouchExplorationMode"):
             self.assertIsNone(config.get(ANDROID + power), power)
