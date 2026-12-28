@@ -6,6 +6,7 @@
 - "Quais são minhas rotinas" mostra a lista. Antes podia repetir a frase usada para criar uma rotina.
 - Português informal: "que horas são aí mano", "baixa o volume aí fi" e "bota um lembrete aí pra amanhã" funcionam, e o lembrete ou a anotação guarda só o assunto.
 - "Muda para as 10" logo depois de criar um lembrete troca o horário, sem duplicar.
+- Lembretes iguais são cancelados juntos, em vez de o app perguntar qual deles.
 - "Anota X e me lembra amanhã" faz as duas coisas; "que horas são e quanto de bateria" responde as duas.
 - "Qual modelo você está usando", "quanto de memória livre" e "o que você aprendeu comigo" respondem sem o modelo de conversa.
 - Pedido de Pix, transferência ou pagamento recebe um não claro.

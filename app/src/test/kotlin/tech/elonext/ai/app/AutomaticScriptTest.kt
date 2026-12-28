@@ -25,6 +25,8 @@ class AutomaticScriptTest {
         val ai = Intelligence(AndroidDb(java.io.File(app.cacheDir, "roteiro.db")), { now }, { ZoneId.of("America/Sao_Paulo") }).apply {
             setOtherWords(InstantWords()); setDeviceExecutor(AndroidDevice(app))
         }
+        // como no aplicativo: um tema do acervo não pode responder no lugar do celular
+        tech.elonext.ai.knowledge.packs.EssentialPack.install(java.io.File(app.cacheDir, "essencial"), { AndroidDb(it) }, ai.packs)
         val script = generateSequence(java.io.File("").absoluteFile) { it.parentFile }.map { java.io.File(it, "tools/homologation/automatico/auto.ps1") }.first { it.isFile }.readText()
         val steps = Regex("""Test-Reply "([^"]+)" "[^"]*" "([^"]+)" (?:"([^"]*)"|(\${'$'}\w+))|(?<!function )\bAsk "([^"]+)"(?! \d+ -SemLer)""").findAll(script)
         val wrong = mutableListOf<String>()

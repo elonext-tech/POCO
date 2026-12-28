@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class CasualRequestsTest {
     @Test void talkAroundTheRequestIsLeftOutAndContentIsKept() {
         for (String[] c : new String[][]{{"que horas são aí mano", "que horas são"}, {"baixa o volume aí fi", "baixa o volume"}, {"mano, abre o zap", "abre o zap"},
-                {"me diz a bateria rapidão pfv", "me diz a bateria"}, {"que horas são mano?", "que horas são?"}})
+                {"me diz a bateria rapidão pfv", "me diz a bateria"}, {"que horas são mano?", "que horas são?"}, {"bateria", "quanto de bateria"}, {"minha agenda", "o que eu tenho na agenda hoje"}, {"o que tenho hoje?", "o que eu tenho na agenda hoje"}})
             assertEquals(c[1], Casual.core(c[0]));
         for (String kept : new String[]{"valeu mano", "e aí mano", "liga para o mano", "manda mensagem para a Ana dizendo valeu mano", "anota aí: falar com o velho",
                 "quem é o cara", "me lembra de ligar para meu parceiro", "abre o zap aí", "o cara mais rico do mundo é quem"})
@@ -31,6 +31,18 @@ class CasualRequestsTest {
         e.say("muda para as 10");
         assertEquals(1, e.ai.reminders.pending().size());
         assertTrue(e.say("meus lembretes").text.contains("10:00"));
+    }
+
+    @Test void identicalRemindersAreCancelledTogetherAndDifferentOnesAreAsked() {
+        RoutinesTest.Env e = new RoutinesTest.Env();
+        e.say("me lembra de pagar a luz amanhã às 9");
+        e.say("me lembra de pagar a luz amanhã às 9");
+        assertTrue(e.say("cancela o lembrete de pagar a luz").text.startsWith("Cancelei os 2 lembretes iguais"));
+        assertTrue(e.ai.reminders.pending().isEmpty());
+        e.say("me lembra de pagar a luz amanhã às 9");
+        e.say("me lembra de pagar a luz amanhã às 15");
+        assertTrue(e.say("cancela o lembrete de pagar a luz").text.startsWith("Qual lembrete"));
+        assertEquals(2, e.ai.reminders.pending().size());
     }
 
     @Test void questionsAboutTheAppAnswerWithoutTheModelAndMoneyIsRefused() {

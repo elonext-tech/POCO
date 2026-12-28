@@ -27,6 +27,8 @@ public final class Casual {
             if (before.split(" ").length >= 3 && !CONTENT.matcher(before).matches()) out = said.substring(0, t.start()).trim() + (f.trim().endsWith("?") ? "?" : "");
         }
         Matcher h = HEAD.matcher(Text.foldSameLength(out));
-        return h.find() ? out.substring(h.end()) : out;
+        if (h.find()) out = out.substring(h.end());
+        String t2 = Text.foldSameLength(out).replaceAll("[ ?!.]+$", "").trim();   // asked in one or two words
+        return t2.equals("bateria") ? "quanto de bateria" : t2.matches("(?:a )?minha agenda(?: de hoje| hoje)?|(?:o )?que (?:eu )?tenho (?:para |pra )?hoje") ? "o que eu tenho na agenda hoje" : out;
     }
 }

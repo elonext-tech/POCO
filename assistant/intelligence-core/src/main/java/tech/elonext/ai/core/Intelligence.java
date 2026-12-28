@@ -2634,7 +2634,9 @@ public final class Intelligence implements AutoCloseable {
             if (!words.isEmpty()) return reply(req, t0, Response.Route.TOOL, "Não encontrei um lembrete pendente com \"" + words + "\".", Intents.REMINDER, 1, null, null);
             matches = pending;
         }
-        if (matches.size() > 1) {
+        int same = 0;   // the same title at the same time: nobody could tell them apart, so they go together
+        for (Reminders.Item i : matches) if (i.title.equals(matches.get(0).title) && Objects.equals(i.due, matches.get(0).due)) same++;
+        if (matches.size() > 1 && (words.isEmpty() || same < matches.size())) {
             StringBuilder b = new StringBuilder("Qual lembrete devo cancelar?");
             for (Reminders.Item i : matches.subList(0, Math.min(5, matches.size()))) b.append("\n• ").append(i.title).append(i.due == null ? "" : " — " + fmt(i.due));
             return reply(req, t0, Response.Route.CLARIFY, b.toString(), Intents.REMINDER, 1, null, null);
@@ -2643,7 +2645,10 @@ public final class Intelligence implements AutoCloseable {
         Outcome o = executor.execute(new ToolCall("reminder.cancel", Collections.singletonMap("id", Long.toString(target.id)), req.id, ToolCall.Origin.USER_RULE), (s, a) -> false);
         if (!o.ok()) return reply(req, t0, Response.Route.TOOL, "Não consegui cancelar o lembrete (" + o + ").", Intents.REMINDER, 1, null, Collections.singletonList("reminder.cancel: " + o));
         audit.record("reminder", req.client, "lembrete #" + target.id + " cancelado");
-        return reply(req, t0, Response.Route.TOOL, "Cancelei o lembrete: " + target.title + (target.due == null ? "" : " — " + fmt(target.due)) + ".",
+        int gone = 1;
+        for (Reminders.Item i : matches.subList(1, matches.size()))
+            if (executor.execute(new ToolCall("reminder.cancel", Collections.singletonMap("id", Long.toString(i.id)), req.id + ":" + i.id, ToolCall.Origin.USER_RULE), (s, a) -> false).ok()) gone++;
+        return reply(req, t0, Response.Route.TOOL, (gone == 1 ? "Cancelei o lembrete: " : "Cancelei os " + gone + " lembretes iguais: ") + target.title + (target.due == null ? "" : " — " + fmt(target.due)) + ".",
             Intents.REMINDER, 1, null, Collections.singletonList("reminder.cancel: " + o));
     }
 
