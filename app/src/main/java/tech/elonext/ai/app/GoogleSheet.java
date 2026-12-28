@@ -17,6 +17,7 @@ import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.ClearCredentialException;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
 
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
@@ -53,7 +54,8 @@ final class GoogleSheet {
                 r.token(t);
             }
             @Override public void onError(GetCredentialException e) {
-                if (e instanceof GetCredentialCancellationException) r.cancelled(); else r.unavailable(e.getClass().getSimpleName());
+                if (e instanceof GetCredentialCancellationException) r.cancelled();
+                else r.unavailable(e instanceof NoCredentialException ? "nenhuma conta do Google disponível para este aplicativo" : e.getClass().getSimpleName());
             }
         });
     }
