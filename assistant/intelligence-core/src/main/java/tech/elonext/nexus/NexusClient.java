@@ -80,7 +80,13 @@ public final class NexusClient {
         return json("POST", "/v1/sync", m, null, key);
     }
     /** verdict: good, wrong, outdated ou unsafe. */
-    public void feedback(String answerId, String verdict) throws IOException { Map<String, Object> m = new LinkedHashMap<>(); m.put("answer_id", answerId); m.put("verdict", verdict); json("POST", "/v1/feedback", m, null, null); }
+    public void feedback(String answerId, String verdict) throws IOException { feedback(answerId, verdict, null, null); }
+    /** Com a pergunta e o texto, a resposta contestada vai para revisão mesmo quando a central não a guardou, e sai do cache do aparelho. A central descarta o que tiver dado pessoal. */
+    public void feedback(String answerId, String verdict, String question, String text) throws IOException {
+        Map<String, Object> m = new LinkedHashMap<>(); m.put("answer_id", answerId); m.put("verdict", verdict); if (question != null) m.put("question", question); if (text != null) m.put("text", text);
+        if (question != null && cache != null && !"good".equals(verdict)) cache.remove(question);
+        json("POST", "/v1/feedback", m, null, null);
+    }
     public Map<String, Object> capabilities() throws IOException { return json("GET", "/v1/capabilities", null, null, null); }
     public void setConsent(String setting, boolean on) throws IOException { json("PATCH", "/v1/account", Collections.<String, Object>singletonMap(setting, on), null, null); }
     /** Apaga a conta e tudo o que foi sincronizado, e esquece a credencial. */

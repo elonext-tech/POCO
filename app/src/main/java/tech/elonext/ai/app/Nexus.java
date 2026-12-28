@@ -78,6 +78,14 @@ final class Nexus {
         core.ai.audit.record("nexus", "app", why);
     }
 
+    /** "Não foi útil" on an answer that came from the central: only with a yes the question and the answer go there for review. */
+    void contest(MainActivity a, String responseId, tech.elonext.ai.core.Intelligence.Contest c) {
+        Ui.confirm(a, "A resposta está errada?", "Ela sai deste celular e vai para revisão na central, com a sua pergunta: \"" + c.question + "\".", "Enviar para revisão", () -> {
+            core.aiThread.execute(() -> core.ai.contested(responseId));
+            work(a, () -> { client.feedback(c.ref, "wrong", c.question, c.text); return "Enviada para revisão."; });
+        });
+    }
+
     // ------------------------------------------------------------------ keeping in step
 
     /** Nothing happens while the owner allowed nothing. One round at a time. */

@@ -1055,15 +1055,22 @@ public final class Intelligence implements AutoCloseable {
             try { far = askCentral(original, sink); }
             catch (java.util.concurrent.CancellationException e) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", Intents.KNOWLEDGE, 1, null, null); }
             if (far != null) {
+                if ("ask".equals(far.doubt)) return new Response(req.id, Response.Route.CLARIFY, Text.clip(far.text, 600), Intents.KNOWLEDGE, pred.confidence, null, Collections.singletonList("central"), null, null, clock.getAsLong() - t0, "pergunta de volta da central");
                 evidence = centralEvidence(far);
-                acquired.consolidate(norm, evidence, tech.elonext.ai.knowledge.AcquiredKnowledge.ONLINE);   // the next time, without the central
+                // Kept for the next time, without the central; what is in doubt is shown once, with the warning, and never learned.
+                long kept = far.doubt.isEmpty() ? acquired.consolidate(norm, evidence, tech.elonext.ai.knowledge.AcquiredKnowledge.ONLINE) : 0;
+                if (!evidence.isEmpty() && !far.ref.isEmpty())
+                    contestable.put(req.id, new Contest(far.ref, forCentral(original), Text.clip(far.text.isEmpty() ? evidence.get(0).text : far.text, 1500), kept));
                 if (!far.text.isEmpty() && !evidence.isEmpty()) {
                     List<String> from = new ArrayList<>();
                     for (KnowledgeBase.Evidence e : evidence) from.add(e.citation());
-                    return new Response(req.id, Response.Route.KNOWLEDGE, far.text, Intents.KNOWLEDGE, pred.confidence, from, Collections.singletonList("central"), null, null, clock.getAsLong() - t0, "resposta da central");
+                    return new Response(req.id, Response.Route.KNOWLEDGE, doubt(far.doubt) + far.text, Intents.KNOWLEDGE, pred.confidence, from, Collections.singletonList("central"), null, null, clock.getAsLong() - t0, "resposta da central");
                 }
                 // The passage itself, at once: having the small model rewrite three pages would take many seconds and add nothing true.
-                if (!evidence.isEmpty()) return extractive(req, t0, far.direct ? evidence.subList(0, 1) : evidence, intent, pred.confidence, "central");
+                if (!evidence.isEmpty()) {
+                    Response r = extractive(req, t0, far.direct ? evidence.subList(0, 1) : evidence, intent, pred.confidence, "central");
+                    return r.withText(doubt(far.doubt) + r.text);
+                }
             }
         }
         // 6c. Optional online lookup (etapa 53): owner only, turned on by the owner, only the question's content words.
@@ -2539,9 +2546,42 @@ public final class Intelligence implements AutoCloseable {
     static final long CENTRAL_MS = 15_000;
     private volatile java.util.concurrent.Future<?> asking;
 
+    /** What leaves the phone of a question: redacted and short. The same words name it in the client's cache. */
+    private static String forCentral(String original) { return Text.clip(Redactor.redact(original), 400); }
+
+    private static String doubt(String why) {
+        switch (why) {
+            case "": return "";
+            case "stale": return "Atenção: isto pode estar desatualizado. ";
+            case "under_review": return "Atenção: esta resposta foi contestada e está em revisão. ";
+            default: return "Não tenho certeza; isto é o mais próximo que encontrei. ";
+        }
+    }
+
+    /** An answer that came from the central and can still be contested there. */
+    public static final class Contest {
+        public final String ref, question, text;
+        private final long kept;
+        Contest(String ref, String question, String text, long kept) { this.ref = ref; this.question = question; this.text = text; this.kept = kept; }
+    }
+    private final Map<String, Contest> contestable = Collections.synchronizedMap(new java.util.LinkedHashMap<String, Contest>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, Contest> e) { return size() > 50; }
+    });
+
+    /** Null when the answer did not come from the central in this run of the app. */
+    public Contest contestable(String responseId) { return responseId == null ? null : contestable.get(responseId); }
+
+    /** The owner said the answer is wrong: what was learned from it goes away. Telling the central is the app's part. */
+    public void contested(String responseId) {
+        Contest c = responseId == null ? null : contestable.remove(responseId);
+        if (c == null) return;
+        if (c.kept > 0) acquired.forget(c.kept);
+        audit.record("central", "app", "resposta contestada pelo dono");
+    }
+
     /** Null when the central did not answer in time or has nothing: the phone goes on with what it has. */
     private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(String original, Sink sink) {
-        String q = Text.clip(Redactor.redact(original), 400);
+        String q = forCentral(original);
         if (q.contains("[removido]")) return null;   // a question about somebody's number or password stays on the phone
         sink.stage("consultando a central");
         // In its own thread: "cancela" must not wait for the network, and an answer that takes too long is no answer.
@@ -2558,7 +2598,8 @@ public final class Intelligence implements AutoCloseable {
             catch (InterruptedException e) { f.cancel(true); Thread.currentThread().interrupt(); throw new java.util.concurrent.CancellationException(); }
             catch (java.util.concurrent.ExecutionException e) { throw e.getCause() instanceof java.io.IOException ? (java.io.IOException) e.getCause() : new java.io.IOException(e.getCause()); }
             audit.record("central", "app", a.pages.isEmpty() ? "consultada: nada encontrado" : "consultada: " + a.pages.get(0).title);
-            return a.pages.isEmpty() ? null : a;
+            boolean back = "ask".equals(a.doubt) && !a.text.isEmpty() && !tech.elonext.ai.security.InjectionGuard.suspicious(a.text);
+            return back || !a.pages.isEmpty() && !"ask".equals(a.doubt) ? a : null;
         } catch (java.io.IOException e) {
             audit.record("central", "app", "sem resposta: " + Text.clip(Redactor.redact(String.valueOf(e.getMessage())), 80));
             return null;

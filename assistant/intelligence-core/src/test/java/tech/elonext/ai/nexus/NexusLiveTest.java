@@ -47,6 +47,17 @@ class NexusLiveTest {
         assertTrue(NexusSyncTest.say(phone, "O que é a ponte Zelandir?").contains("1932"), "guardado no aparelho");
         control("{\"down\":false}");
 
+        // Contested: it goes for review there and leaves the phone here.
+        Intelligence asker = NexusSyncTest.phone();
+        asker.setCentral(new CentralChain(new NexusCentral(a, () -> true)));
+        Response r = asker.handle(Request.text("O que é a ponte Zelandir?"), null);
+        Intelligence.Contest c = asker.contestable(r.requestId);
+        assertNotNull(c, r.text);
+        a.feedback(c.ref, "wrong", c.question, c.text);
+        asker.contested(r.requestId);
+        Response again = asker.handle(Request.text("O que é a ponte Zelandir?"), null);
+        assertFalse(again.text.contains("1932") && !again.text.startsWith("Atenção") && !again.text.startsWith("Não tenho certeza"), again.text);
+
         phone.notes().write("nota do celular"); phone.reminders.create("consulta", NexusSyncTest.NOW + 9_000_000L, "voz");
         assertEquals(2, new NexusSync(phone).run(a::sync, NexusSyncTest.ALL, () -> false).sent);
         assertTrue(new NexusSync(phone).run(a::sync, NexusSyncTest.ALL, () -> false).nothing());

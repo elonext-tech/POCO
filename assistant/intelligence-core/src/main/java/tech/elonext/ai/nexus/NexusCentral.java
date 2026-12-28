@@ -26,6 +26,9 @@ public final class NexusCentral implements CentralSource {
         NexusAnswer a = client.ask(new NexusQuestion(question).language("pt"), null);
         List<OnlineSource.Page> pages = new ArrayList<>();
         if (a.answered()) for (NexusAnswer.Citation c : a.citations) pages.add(new OnlineSource.Page(c.title, c.excerpt, c.url, c.date, c.license));
-        return new Answer(a.verified && !pages.isEmpty() ? a.text : "", a.direct, pages);
+        // POCO: a dúvida e o nome da resposta seguem junto, para avisar a pessoa e poder contestar (INTEGRATION_POCO.md, passo 6).
+        if (a.answered() && ("clarify".equals(a.notice) || "ambiguous".equals(a.notice))) return new Answer(a.text, false, pages, "", "ask");
+        String doubt = "stale".equals(a.notice) || "under_review".equals(a.notice) ? a.notice : a.verified ? "" : "unverified";
+        return new Answer(a.verified && !pages.isEmpty() ? a.text : "", a.direct, pages, a.id, doubt);
     }
 }

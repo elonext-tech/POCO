@@ -6,7 +6,7 @@ De 28/12/2026. **Nada aqui é homologação física.** A versão ainda não rodo
 
 | Área | Resultado |
 |---|---|
-| Central NEXUS | SDK Java e adaptador oficiais, da revisão `d8fe53cde5eca40043ee52784bb5cdac18c17920`, sem alteração. Conta, reconexão, cancelamento, limites, cache e sincronização autorizada: [NEXUS.md](../../docs/app/NEXUS.md) |
+| Central NEXUS | SDK Java e adaptador oficiais, da revisão `fdd938b`. Conta, reconexão, cancelamento, limites, cache e sincronização autorizada: [NEXUS.md](../../docs/app/NEXUS.md) |
 | Voz | erro de captação, transcrição e interpretação separados; frase em outra língua pede para repetir; o que foi ouvido aparece quando o app não entende; mais fala informal e regional |
 | Achados do NEXUS sobre o Android | P2 e P3 corrigidos; P1 (R8) mantido desligado, com o motivo em [SEGURANCA.md](../../docs/app/SEGURANCA.md) |
 | App Check | preparado, não ligado: [APP_CHECK.md](../../docs/app/APP_CHECK.md) |
@@ -16,11 +16,11 @@ De 28/12/2026. **Nada aqui é homologação física.** A versão ainda não rodo
 
 | Conjunto | Resultado |
 |---|---|
-| Núcleo, `:assistant:intelligence-core:test` | 1.068 testes, 0 falhas, 22 pulados (exigem modelos ou a central ligada; os 3 da central rodaram à parte) |
+| Núcleo, `:assistant:intelligence-core:test` | 1.072 testes, 0 falhas, 22 pulados (exigem modelos ou a central ligada; os 3 da central rodaram à parte) |
 | Aplicativo, `:app:testDebugUnitTest :app:lintDebug` | 36 testes, 0 falhas; lint sem erros, 17 avisos |
 | `tests/policy` e `tests/orchestration` | 29 e 43 passaram; registro válido |
 | Contrato do NEXUS (`integration/poco/check.sh`) | compatível |
-| Integração com o código real da central, rodando neste computador (`NexusLiveTest`) | passou: convite errado e certo, pergunta com fonte, resposta sem conexão, sincronização, segundo aparelho por código, credencial recusada, cancelamento em menos de 2 s e apagar conta |
+| Integração com o código real da central, rodando neste computador (`NexusLiveTest`) | passou: convite errado e certo, pergunta com fonte, resposta sem conexão, sincronização, segundo aparelho por código, resposta contestada, credencial recusada, cancelamento em menos de 2 s e apagar conta |
 | Central publicada | respondeu: saúde e versão do contrato 1.0.0 em cerca de 0,3 s; perguntar sem credencial ou com credencial falsa dá 401. **Conta real não testada:** exige o convite do proprietário |
 
 ## Voz
@@ -43,7 +43,7 @@ As mesmas gravações humanas de ajuste da 0.15.0, no computador. O reconhecedor
 
 ## Emulador (Android 16, x86_64)
 
-Feito com o mesmo código, compilado para x86_64. A central foi o código real do NEXUS neste computador, por uma compilação de ensaio que libera HTTP só para `127.0.0.1`; a versão entregue só aceita HTTPS.
+Feito com a compilação anterior à contestação e aos avisos de dúvida, que foram testados só no computador. Compilada para x86_64. A central foi o código real do NEXUS neste computador, por uma compilação de ensaio que libera HTTP só para `127.0.0.1`; a versão entregue só aceita HTTPS.
 
 | Verificação | Resultado |
 |---|---|
@@ -82,8 +82,8 @@ O emulador prova comportamento, não desempenho, e não tem a biblioteca de voz.
 | Arquivo | `ELONEXT-Teste-0.16.0-debug-arm64.apk` | `ELONEXT-0.16.0-release-unsigned-arm64.apk` |
 | Pacote | `tech.elonext.ai.homologacao` | `tech.elonext.ai` |
 | versionCode / versionName | 1600 / 0.16.0-homologacao | 1600 / 0.16.0 |
-| Tamanho | 26.404.233 bytes | 26.395.901 bytes |
-| SHA-256 | `79543bdd8710b047bb715f470dcc156d0a0ce8514a2b682deb7e7a115834b33f` | `60bc57254e581a2650c156b2b3b4bc42fbbac7620c42675949e183f078f24df1` |
+| Tamanho | 26.405.581 bytes | 26.397.689 bytes |
+| SHA-256 | `5439941ddc3b5790da3279d6d4ff7b16911be1eec2d7a96df405b031841b2d21` | `4f96ed42fa604f33b44f78be74319d6a6306ea8c8232813f7edc84a1d39d230d` |
 | Certificado, SHA-256 | `05bd7cec452185f894a6ea91c7c89c3d6493083f0c911cb7ffc578ac1b999eef`, o mesmo da 0.13.2 instalada | **sem assinatura; não instala** |
 
 A busca por segredos (gitleaks) no código e no conteúdo do release não achou nada.

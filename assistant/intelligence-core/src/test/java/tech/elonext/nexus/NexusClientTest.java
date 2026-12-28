@@ -61,6 +61,12 @@ class NexusClientTest {
         clock += 40L * 86_400_000;
         assertThrows(IOException.class, () -> client().ask(new NexusQuestion("o que é fotossíntese"), null));
     }
+    @Test void wrongAnswerLeavesTheDeviceAndGoesToReview() throws Exception {
+        handler = x -> send(x, 200, "application/json", x.getRequestURI().getPath().equals("/v1/feedback") ? "{\"accepted\":true}" : fixture("ask-knowledge"));
+        NexusClient c = client(); NexusAnswer a = c.ask(new NexusQuestion("O que é fotossíntese?"), null); assertEquals(1, dir.toFile().list().length);
+        c.feedback(a.id, "wrong", "o que é fotossíntese", a.text); assertEquals(0, dir.toFile().list().length);
+        assertTrue(bodies.get(1).contains("\"question\":\"o que é fotossíntese\"")); c.feedback(a.id, "good"); assertFalse(bodies.get(2).contains("question"));
+    }
     @Test void privateQuestionsAreNotKept() throws Exception {
         handler = x -> send(x, 200, "application/json", fixture("ask-knowledge").replace("\"verified\":true", "\"verified\":false"));
         client().ask(new NexusQuestion("pergunta"), null);

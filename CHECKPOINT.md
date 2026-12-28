@@ -3,12 +3,12 @@
 - **Atualizado:** 2026-12-28. Código em 0.16.0 (1600); a última instalação confirmada no celular é a 0.13.2.
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro como primeiro aparelho homologado.
 - **Branch:** `claude/beautiful-cannon-i7wcnt`. O último commit é o topo do branch.
-- **main:** `4c690bd`, pilares 01 a 06. O proprietário decidiu testar no POCO antes do merge do PR 3.
+- **main:** `17d0482`, com a 0.15.0: o PR 3 recebeu merge do proprietário em 28/12/2026. A 0.16.0 está neste branch, em PR novo; novo merge exige outra ordem.
 - **No APK:** ELONEXT ULTRA (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
 - **Fora do APK:** pilares 02 e 07. O motivo está em `app/README.md`.
-- **Testes:** núcleo 1.068 (22 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
+- **Testes:** núcleo 1.072 (22 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
 - **Corrigido nesta rodada:** notificações e agenda ficavam no histórico; compromisso que acaba à meia-noite aparecia no dia seguinte; mensagem de conversa não era reconhecida como mensagem; última letra de botões cortada.
-- **0.16.0:** central NEXUS (`docs/app/NEXUS.md`, revisão `d8fe53c`), voz e achados P2 e P3. Evidências, assinatura, migração e roteiro: `reports/app/HOMOLOGACAO-0.16.0.md`. Ensaio local da central: `tools/nexus/central-local.mjs`. App Check preparado e desligado: `docs/app/APP_CHECK.md`.
+- **0.16.0:** central NEXUS (`docs/app/NEXUS.md`, revisão `fdd938b`), voz e achados P2 e P3. Evidências, assinatura, migração e roteiro: `reports/app/HOMOLOGACAO-0.16.0.md`. Ensaio local da central: `tools/nexus/central-local.mjs`. App Check preparado e desligado: `docs/app/APP_CHECK.md`.
 - **0.15.0:** voz, segundo plano e segurança. Evidências e pendências: `reports/app/HOMOLOGACAO-0.15.0.md`; segurança: `docs/app/SEGURANCA.md`. Peças novas: `language/SaidOrders`, `voice/HeardRepair`, `voice/VoiceTrial`, tipo `ouvido` no `Lexicon`, `VoiceService.back/offer`.
 - **Não refazer:** o visual da 0.14.0 foi aprovado; o Parakeet pt-BR foi avaliado e recusado; as listas `final` do corpus de voz são só para a medição final. O NEXUS foi autorizado em 28/12/2026; Firebase App Check espera a prova no aparelho.
 - **0.14.0:** Design System V4, identidade oficial V1 e robô 3D V1.0; roteiro corrigido (V1 e LT). Matriz, notas e pendências: `reports/app/HOMOLOGACAO-0.14.0.md`.

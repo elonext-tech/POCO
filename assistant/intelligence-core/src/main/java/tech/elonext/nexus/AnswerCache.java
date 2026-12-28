@@ -37,6 +37,7 @@ public final class AnswerCache {
             f.setLastModified(System.currentTimeMillis()); return s.substring(nl + 1);
         } catch (IOException | RuntimeException e) { f.delete(); size = -1; return null; }
     }
+    synchronized void remove(String question) { new File(dir, key(question) + ".json").delete(); size = -1; }
     private File[] files() { File[] f = dir.listFiles(); return f == null ? new File[0] : f; }
     public synchronized long size() { if (size < 0) { size = 0; for (File f : files()) size += f.length(); } return size; }
     private void trim() {

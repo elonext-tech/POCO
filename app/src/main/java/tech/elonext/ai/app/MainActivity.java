@@ -1079,6 +1079,8 @@ public final class MainActivity extends Activity {
             if ("Detalhes".equals(items.get(which))) { Ui.info(this, "Detalhes da resposta", info); return; }
             if (which >= 2) {
                 boolean useful = which == 2;
+                tech.elonext.ai.core.Intelligence.Contest wrong = useful ? null : core.ai.contestable(responseId);
+                if (wrong != null) core.nexus.contest(this, responseId, wrong);
                 core.aiThread.execute(() -> toast(!core.ai.rate(responseId, useful) ? "Essa resposta já é antiga demais para avaliar."
                     : useful ? "Marcada como útil. O retorno fica só no aparelho." : "Marcada como não útil. Ela entra em Aprendizado como dúvida para revisar; nada é aprendido sozinho."));
             } else if (which == 0) {
