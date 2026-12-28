@@ -42,7 +42,7 @@ public final class WakeWord {
 
     private static final String ELONEXT = key("Elonext");
     private static final java.util.regex.Pattern EU_NESTE = java.util.regex.Pattern.compile(
-        "^\\W*(?:(?:ei|oi|olá|ola|hey)\\W+)?(?:(?:eunest[ei]?|pelo honeste)\\b|eu (?:nest[ei]?|honest[eo])(?=\\s*,))", java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
+        "^\\W*(?:(?:ei|oi|olá|ola|hey)\\W+)?(?:(?:eunest[ei]?|pelo honeste?)\\b|eu (?:nest[ei]?|honest[eo])(?=\\s*,))", java.util.regex.Pattern.CASE_INSENSITIVE | java.util.regex.Pattern.UNICODE_CASE);
 
     private final List<Name> names = new ArrayList<>();
     private boolean it;
@@ -77,6 +77,27 @@ public final class WakeWord {
     /** Words from the start that {@link #find} may use (it starts at the third at the latest and joins up to three), with one to spare. */
     static final int LOOKED_AT = 6;
 
+    /**
+     * Whether the first words could still be the name badly written ("É honesto", "Pelo Neste"). Never enough to answer:
+     * it only keeps a turn from being thrown away before the whole of it was heard.
+     */
+    boolean maybe(String transcript) {
+        if (find(transcript).found) return true;
+        List<String> w = Text.words(transcript == null ? "" : transcript);
+        if (w.size() < 2) return true;
+        for (int s = 0; s < w.size() && s <= maxStartWord; s++) {
+            StringBuilder joined = new StringBuilder();
+            for (int e = s; e < Math.min(w.size(), s + 3); e++) {
+                String k = key(joined.append(w.get(e)).toString());
+                for (Name n : names) {
+                    int far = n.key.length() / 2;
+                    if (!k.isEmpty() && Math.abs(k.length() - n.key.length()) <= far && Text.distance(k, n.key, far) <= far) return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public Match find(String transcript) {
         List<String> w = Text.words(transcript == null ? "" : transcript);
         double best = 0; int bestEnd = -1;
@@ -100,7 +121,7 @@ public final class WakeWord {
         }
         if (bestEnd < 0) {
             // In pt-BR the l of "Elo" turns into u. Only the default name, and only where the words mean nothing else:
-            // "euneste" and "pelo honeste" do not exist, and "eu neste" is a name only when a comma closes it.
+            // "euneste" and "pelo honest(e)" do not exist, and "eu neste" is a name only when a comma closes it.
             java.util.regex.Matcher m = EU_NESTE.matcher(transcript == null ? "" : transcript);
             boolean ours = false;
             for (Name n : names) ours |= n.key.equals(ELONEXT);

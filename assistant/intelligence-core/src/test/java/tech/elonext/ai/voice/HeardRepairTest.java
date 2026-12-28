@@ -45,6 +45,20 @@ class HeardRepairTest {
         assertEquals("[VOLUME {direction=mute}]", ran.toString());
     }
 
+    @Test void theQuestionMarkTheRecognizerGuessedDoesNotHideTheOrder() {
+        hear("Pula essa?"); hear("Pula?");
+        assertEquals("[MEDIA {action=next}, MEDIA {action=next}]", ran.toString());
+    }
+
+    @Test void aBadlyHeardNameKeepsTheTurnButDoesNotAnswer() {
+        WakeWord w = WakeWord.defaults();
+        assertTrue(w.maybe("É honesto, liga a lanterna"));
+        assertFalse(w.find("É honesto, liga a lanterna").found);
+        assertEquals("Abre o TikTok", w.find("Pelo Honest. Abre o TikTok").command);
+        assertFalse(w.find("Pelo honesto trabalho dele").found);
+        assertFalse(w.maybe("a gente podia sair mais cedo amanhã"));
+    }
+
     @Test void noIsRespectedAndNotAskedAgain() {
         hear("Atuvar modos silencioso.");
         assertTrue(hear("Não.").contains("não fiz nada"));

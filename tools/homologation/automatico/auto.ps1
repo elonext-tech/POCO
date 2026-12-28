@@ -489,6 +489,7 @@ try {
         $x = Test-Reply "11" "Compromisso: pede confirmacao antes de abrir a agenda" "marca um compromisso amanha as nove" "confirm"
         $x = Test-Reply "11b" "Cancelar descarta o compromisso" "cancela" "cancel|descart|deixei|certo|ok"
         $x = Test-Reply "14" "Quem me mandou mensagem: diz que nao le notificacoes" "quem me mandou mensagem" "nao le notifica"
+        $x = Test-Reply "14b" "Le meus SMS: diz que nao le mensagens" "le meus sms" "nao le notifica"
         $x = Test-Reply "15" "Responder: sugere a mensagem pronta, sem enviar" "responde a Ana dizendo teste" "whatsapp|nao le notifica|nao responde"
         $x = Test-Reply "18" "Clicar em outro aplicativo: diz que nao faz" "clica em enviar" "nao toca"
         $x = Test-Reply "20" "Continua de onde paramos" "continua de onde paramos" "\w{4}" -Privado
@@ -673,7 +674,7 @@ $Modulos = @(@("Inicializacao e estabilidade", "^(I1|1|A1|T1|E1|E3|E4)$"), @("Re
     @("Agenda", "^(10|11|11b)$"), @("Lembretes", "^(12[abcd]|24[bc]|F3|F5)$"), @("Anotacoes", "^(13[a-e]|F6|F7)$"), @("Tarefas", "^13[f-i]$"), @("Rotinas", "^R\d$"),
     @("Inteligencia offline", "^21[ab]$"), @("Gerenciamento de modelos", "^(G\d|3)$"), @("Segundo plano", "^(E2|H2)$"), @("Sobrevivencia no HyperOS", "^(H1|H2|24b)$"), @("RAM", "^RAM$"),
     @("CPU", "^E2$"), @("Temperatura", "^TMP$"), @("Bateria", "^BAT$"), @("Latencia dos comandos", "^LT$"), @("Permissoes Android", "^(2|P1|19)$"),
-    @("Seguranca e privacidade", "^(P\d|14|19)$"), @("Recuperacao apos falhas", "^(24a|24b|H1)$"), @("Play Protect", "^(PP|I1)$"), @("Portugues informal", "^(F\d|C3)$"), @("Integracao entre modulos", "^(J\d|24b|13i)$"))
+    @("Seguranca e privacidade", "^(P\d|14b?|19)$"), @("Recuperacao apos falhas", "^(24a|24b|H1)$"), @("Play Protect", "^(PP|I1)$"), @("Portugues informal", "^(F\d|C3)$"), @("Integracao entre modulos", "^(J\d|24b|13i)$"))
 $n = 0; $linhas = @()
 $r.modulos = @(foreach ($m in $Modulos) {
     $n++; $d = @($r.testes | Where-Object { $_.id -match $m[1] }); $ok = @($d | Where-Object { $_.resultado -eq "aprovado" }).Count; $nao = @($d | Where-Object { $_.resultado -eq "reprovado" }).Count; $falta = $d.Count - $ok - $nao

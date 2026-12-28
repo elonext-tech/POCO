@@ -83,7 +83,7 @@ class SpokenCommandsIT {
         File models = new File(m), esp = new File(models, "espeak-ng-data-pt.d");
         Pronunciation pronunciation = new Pronunciation();
         StringBuilder rep = new StringBuilder("# Comandos falados, do áudio à ação (vozes sintéticas, computador)\n\n");
-        int typed = 0, all = 0, right = 0, lost = 0;
+        int typed = 0, all = 0, right = 0, lost = 0, dropped = 0;
         for (String[] s : SAID) { String got = ask(s[0]); if (ok(s[1], got)) typed++; else rep.append("- ESCRITO \"").append(s[0]).append("\" → ").append(got).append('\n'); }
         try (SpeechEngines.Synthesizer cadu = SherpaVoice.piper(new File(models, "piper-pt-br-cadu-medium.d"), esp, 4);
              SpeechEngines.Synthesizer faber = SherpaVoice.piper(new File(models, "piper-pt-br-faber-medium.d"), esp, 4);
@@ -108,6 +108,7 @@ class SpokenCommandsIT {
                 l.feed(padded, 0, padded.length);
                 String got = turns.isEmpty() ? "(sem pedido)" : ask(turns.get(0), true);
                 if (turns.isEmpty()) lost++;
+                if (heard.isEmpty() || String.join("", heard).isEmpty()) dropped++;
                 if (ok(s[1], got)) right++;
                 else rep.append("- ").append(v[0]).append(" \"").append(s[0]).append("\" → ouvido \"").append(String.join(" | ", heard)).append("\" → ").append(got).append('\n');
             }
@@ -117,6 +118,7 @@ class SpokenCommandsIT {
         File out = new File("build/reports/voice/comandos-falados.md"); out.getParentFile().mkdirs();
         Files.write(out.toPath(), rep.toString().getBytes(StandardCharsets.UTF_8));
         assertTrue(typed >= SAID.length - 1, rep.toString());
-        assertTrue(right >= all * 0.8, rep.toString());
+        assertTrue(right >= all * 0.85, rep.toString());   // these voices change at each run: the last ones gave 109 to 115 of 120
+        assertTrue(dropped <= 1, "chamado descartado sem ser ouvido até o fim: " + rep);
     }
 }

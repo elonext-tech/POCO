@@ -70,6 +70,20 @@ class DeviceCommandsMissionTest {
         assertEquals(Kind.MEDIA_SEARCH, p("toca uma música no spotify").kind);
     }
 
+    @Test void shortNamesOfPhoneThings() {
+        for (String[] w : new String[][] {{"liga o gps", "localização", "on"}, {"desliga o GPS", "localização", "off"}, {"ativa a localização", "localização", "on"}, {"liga o bt", "bluetooth", "on"}}) {
+            DeviceCommands.Command c = p(w[0]);
+            assertNotNull(c, w[0]); assertEquals(Kind.SETTINGS, c.kind, w[0]);
+            assertEquals(w[1], c.arg("panel"), w[0]); assertEquals(w[2], c.arg("state"), w[0]);
+        }
+        for (String s : Arrays.asList("lê meus sms", "tem sms novo", "mostra meus últimos SMS")) {
+            DeviceCommands.Command c = p(s);
+            assertNotNull(c, s); assertEquals(Kind.NOTICES, c.kind, s); assertEquals("true", c.arg("messages"), s);
+        }
+        DeviceCommands.Command c = p("manda um sms pra Ana dizendo cheguei");
+        assertEquals(Kind.CONTACT, c.kind); assertEquals("cheguei", c.arg("text")); assertTrue(c.sensitive);
+    }
+
     @Test void aMessageToAContactCarriesItsText() {
         for (String s : Arrays.asList("manda mensagem pra Ana dizendo que chego às 8", "manda uma mensagem para a Ana dizendo que chego às 8", "envia mensagem pra Ana falando que chego às 8")) {
             DeviceCommands.Command c = p(s);

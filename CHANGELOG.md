@@ -1,5 +1,18 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT 0.15.0 (em homologação)
+
+- Voz: entende melhor fala baixa, distante ou com ruído. O começo da frase não se perde mais, e um trecho curto que saiu estranho é ouvido de novo antes de responder.
+- Na dúvida, pergunta: "Você quis dizer…?". Só age depois do "sim".
+- Aprende o seu jeito de falar: depois de três confirmações iguais, deixa de perguntar. Guarda só texto, no próprio celular, e nunca o áudio.
+- Mais jeitos de pedir: "pula essa", "para com isso", "manda um zap pra Ana dizendo…", "lê meus SMS", "liga o GPS", "liga o BT". "Aumenta em 25%" soma ao volume atual.
+- A escuta contínua volta sozinha quando você abre o app. Depois de reiniciar o celular, volta se o ELONEXT for o assistente padrão; senão, um aviso silencioso oferece ligar com um toque.
+- Conversa que não é com o ELONEXT gasta menos processamento: ele ouve o começo da frase e para se o nome não veio.
+- Escuta mais leve durante jogos, com a opção de pausar. Precisa do acesso ao uso de aplicativos.
+- Em Voz, "Teste de voz": você lê 24 frases em silêncio, com ruído e a dois metros, e o app mede os acertos. Nada é executado nem gravado.
+- Segurança: outro aplicativo não consegue mais se colocar na mesma tarefa do ELONEXT, e o compartilhamento de imagem recusa caminhos de arquivo (`docs/app/SEGURANCA.md`).
+- Visual, permissões, pacote e assinatura de teste iguais aos da 0.14.0.
+
 ## Aplicativo ELONEXT 0.14.0 (em homologação)
 
 - Visual novo em todas as telas (Design System V4): quatro abas (Início, Conversa, Módulos e Ajustes), fundo grafite, laranja só na ação principal, Manrope nos títulos e Inter no texto.

@@ -188,7 +188,7 @@ public final class Listener {
         SpeakerGate g = speakerGate;
         float[] head = Arrays.copyOf(segment, HEAD_SAMPLES);
         if (e != null && g != null && g.enrolled()) return;      // the owner's voice is checked first, on the whole turn
-        notForUs = !wake.find(asr.transcribe(head, SpeechEngines.SAMPLE_RATE)).found;
+        notForUs = !wake.maybe(asr.transcribe(head, SpeechEngines.SAMPLE_RATE));
         if (notForUs) { segmentLen = 0; forgetAhead(); }
     }
 
@@ -440,7 +440,7 @@ public final class Listener {
         WakeWord.Match m = wake.find(text);
         if (mode == Mode.WAKE && !m.found) {
             // The name is looked for in the first words only: with that many said, the rest of the turn cannot bring it.
-            if (!headChecked && tech.elonext.ai.util.Text.words(text).size() >= WakeWord.LOOKED_AT) { headChecked = notForUs = true; segmentLen = 0; forgetAhead(); }
+            if (!headChecked && tech.elonext.ai.util.Text.words(text).size() >= WakeWord.LOOKED_AT && !wake.maybe(text)) { headChecked = notForUs = true; segmentLen = 0; forgetAhead(); }
             return;
         }
         headChecked = true;

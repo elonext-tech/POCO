@@ -538,7 +538,7 @@ public final class Intelligence implements AutoCloseable {
         if (!said.isEmpty() && !said.equals(original)) turn.heardAs = said;
         if (said.isEmpty()) return null;
         String whole = tech.elonext.ai.language.SaidOrders.heard(said);
-        if (whole != null && !tech.elonext.ai.language.SaidOrders.skips(said)) turn.heardAs = whole;
+        if (whole != null && (!tech.elonext.ai.language.SaidOrders.skips(said) || openTasks.unfinished().isEmpty())) turn.heardAs = whole;
         String before = clock.getAsLong() - missedAt <= 20_000L ? missed : null;
         missed = null;
         if (knownOrder(said)) {

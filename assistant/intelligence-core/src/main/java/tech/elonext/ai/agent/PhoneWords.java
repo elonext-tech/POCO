@@ -20,8 +20,8 @@ public final class PhoneWords {
         + "|(?:le|leia|ler|consulta|consulte|consultar|ve|veja|ver|mostra|mostre|olha|olhe) (?:a )?(?:minha )?agenda(?: (?:de |para |pra )?" + DAY + ")?"
         + "|(?:minha )?agenda (?:de |para |pra )?" + DAY + ")$");
 
-    private static final Pattern NOTICES = Pattern.compile("^(?:(?:le|leia|ler|ve|veja|ver|mostra|mostre|quais sao|olha)(?: as| os)?(?: minhas| meus)?(?: ultimas| novas)? (?:notificacoes|mensagens(?: novas)?|avisos)(?: (?:do|da|no|de) (.{2,30}))?"
-        + "|(?:eu )?(?:tenho|tem|chegou|chegaram)(?: alguma| algum)?(?: nova| novas)? (?:mensagem|mensagens|notificacao|notificacoes)(?: nova| novas)?(?: (?:do|da|no|de) (.{2,30}))?"
+    private static final Pattern NOTICES = Pattern.compile("^(?:(?:le|leia|ler|ve|veja|ver|mostra|mostre|quais sao|olha)(?: as| os)?(?: minhas| meus)?(?: ultimas| ultimos| novas| novos)? (?:notificacoes|mensagens(?: novas)?|avisos|sms)(?: (?:do|da|no|de) (.{2,30}))?"
+        + "|(?:eu )?(?:tenho|tem|chegou|chegaram)(?: alguma| algum)?(?: nova| novas| novo)? (?:mensagem|mensagens|notificacao|notificacoes|sms)(?: nova| novas| novo| novos)?(?: (?:do|da|no|de) (.{2,30}))?"
         + "|quem (?:me )?(?:mandou|escreveu|chamou)(?:(?: uma| alguma)? mensage(?:m|ns))?(?: para mim| pra mim)?(?: (?:no|do) (.{2,30}))?)$");
     private static final Pattern PLAYING = Pattern.compile("^(?:que|qual)(?: e)?(?: o nome d| e)?(?: ?a| ?essa| ?esta)? ?(?:musica|faixa|cancao)(?: e| era)?(?: essa| esta)?(?: que)?(?: (?:ta|esta) (?:tocando|rolando))?(?: agora)?$");
     private static final Pattern REPLY = Pattern.compile("^(?:respond[ae]|responder)(?: (?:(?:a|o|para|pra|pro|ao) )*(.{2,40}?))?(?: (?:dizendo|falando|com|que diz)(?: que)?|:) (.{1,300})$");
@@ -67,7 +67,7 @@ public final class PhoneWords {
             return DeviceCommands.of(Kind.CALENDAR, "range", d == null || d.equals("hoje") ? "today" : d.equals("amanha") ? "tomorrow" : "week");
         }
         if (PLAYING.matcher(t).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "playing");
-        if ((m = NOTICES.matcher(t)).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "read", "app", firstOf(m), "messages", String.valueOf(t.contains("mensage") || t.startsWith("quem")));
+        if ((m = NOTICES.matcher(t)).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "read", "app", firstOf(m), "messages", String.valueOf(t.contains("mensage") || t.contains("sms") || t.startsWith("quem")));
         if ((m = APPS.matcher(t)).matches()) return DeviceCommands.of(Kind.PHONE, "what", m.group(1).equals("jogos") ? "games" : "apps");
         if ((m = INFO.matcher(t)).matches()) return DeviceCommands.of(Kind.PHONE, "what", m.group(2) != null ? "android" : "model");
         if ((m = EMAIL.matcher(t)).matches()) return DeviceCommands.of(Kind.EMAIL, "to", asSaid(raw, m.group(1)), "text", asSaid(raw, m.group(2)));
