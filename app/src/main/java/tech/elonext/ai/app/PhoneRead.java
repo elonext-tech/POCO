@@ -24,18 +24,26 @@ final class PhoneRead {
 
     static boolean calendar(Context c) { return c.checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED; }
 
-    static DeviceCommands.Result agenda(Context c, String range) {
-        ZonedDateTime now = ZonedDateTime.now();
-        LocalDate from = Agenda.first(range, now.toLocalDate());
+    /** Events that touch these days; null when the phone has no calendar to read. */
+    static List<Agenda.Event> events(Context c, LocalDate from, int days) {
+        java.time.ZoneId zone = java.time.ZoneId.systemDefault();
         Uri.Builder u = Instances.CONTENT_URI.buildUpon();
-        ContentUris.appendId(u, from.atStartOfDay(now.getZone()).toInstant().toEpochMilli());
-        ContentUris.appendId(u, from.plusDays(Agenda.days(range)).atStartOfDay(now.getZone()).toInstant().toEpochMilli() - 1);
+        ContentUris.appendId(u, from.atStartOfDay(zone).toInstant().toEpochMilli());
+        ContentUris.appendId(u, from.plusDays(days).atStartOfDay(zone).toInstant().toEpochMilli() - 1);
         List<Agenda.Event> all = new ArrayList<>();
         try (Cursor q = c.getContentResolver().query(u.build(), new String[] {Instances.TITLE, Instances.EVENT_LOCATION, Instances.BEGIN, Instances.ALL_DAY, Instances.END}, Instances.VISIBLE + " = 1", null, Instances.BEGIN + " ASC")) {
-            if (q == null) return new DeviceCommands.Result(false, "Este celular não deixou ler a agenda.");
+            if (q == null) return null;
             while (q.moveToNext()) all.add(new Agenda.Event(q.getString(0), q.getString(1), q.getLong(2), q.getLong(4), q.getInt(3) == 1));
+        }
+        return all;
+    }
+
+    static DeviceCommands.Result agenda(Context c, String range) {
+        ZonedDateTime now = ZonedDateTime.now();
+        try {
+            List<Agenda.Event> all = events(c, Agenda.first(range, now.toLocalDate()), Agenda.days(range));
+            return all == null ? new DeviceCommands.Result(false, "Este celular não deixou ler a agenda.") : new DeviceCommands.Result(true, Agenda.describe(all, range, now), true);
         } catch (SecurityException e) { return new DeviceCommands.Result(false, "A permissão da agenda foi retirada."); }
-        return new DeviceCommands.Result(true, Agenda.describe(all, range, now), true);
     }
 
     static PhoneMaker maker() { return PhoneMaker.of(Build.MANUFACTURER, Build.BRAND); }

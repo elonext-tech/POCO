@@ -76,8 +76,8 @@ public final class Answers {
         switch (why) {
             case NO_MODEL:
                 return question
-                    ? "Ainda não sei responder isso. Para eu conversar sobre qualquer assunto, instale a inteligência de conversa em Central › Modelos; depois de baixada, ela funciona sem internet."
-                    : "Para isso eu preciso da inteligência de conversa, que você instala em Central › Modelos; depois de baixada, ela funciona sem internet. Contas, datas, lembretes, memórias e comandos do celular já funcionam.";
+                    ? "Ainda não sei responder isso. Para eu conversar sobre qualquer assunto, instale a inteligência de conversa em Módulos › Modelos; depois de baixada, ela funciona sem internet."
+                    : "Para isso eu preciso da inteligência de conversa, que você instala em Módulos › Modelos; depois de baixada, ela funciona sem internet. Contas, datas, lembretes, memórias e comandos do celular já funcionam.";
             case HOT:
                 return "O celular está quente, então prefiro não forçar agora. Pergunte de novo quando ele esfriar um pouco; contas, lembretes e comandos do celular continuam funcionando.";
             case BUSY:
@@ -102,7 +102,7 @@ public final class Answers {
         for (int i = 0; i < all.length; i++) all[i] = Text.fold(all[i]).trim();
         if (all.length == 0 || !DOUBT.matcher(all[0]).matches()) return null;
         for (String x : all) { if (!x.isEmpty() && (!DOUBT.matcher(x).matches() && !EXCUSE.matcher(x).matches() || x.matches(".*\\b(?:mas|porem|geralmente|costuma\\w*|em geral|normalmente)\\b.*"))) return null; }
-        return "Isso eu não sei com certeza, e prefiro não chutar." + (encyclopedia ? "" : " Com a Wikipédia instalada em Central › Conhecimento, eu procuro a resposta sem internet.");
+        return "Isso eu não sei com certeza, e prefiro não chutar." + (encyclopedia ? "" : " Com a Wikipédia instalada em Módulos › Conhecimento, eu procuro a resposta sem internet.");
     }
 
     private static final Pattern OWN_DOCUMENT = Pattern.compile(

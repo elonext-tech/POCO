@@ -57,7 +57,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case TOUCH: return ScreenTouch.PRESENT ? null : "Esta versão do ELONEXT não toca na tela de outros aplicativos. Eu abro o aplicativo ou procuro nele: diga \"procura receita de bolo no YouTube\".";
             case SOUND: {
                 Core core = Core.existing();
-                return core == null || core.voice().soundsInstalled() ? null : "Para reconhecer sons, instale \"Sons do ambiente\" em Central, Inteligência, Modelos.";
+                return core == null || core.voice().soundsInstalled() ? null : "Para reconhecer sons, instale \"Sons do ambiente\" em Módulos › Modelos.";
             }
             case HOME: { Core core = Core.existing(); return core != null && core.ai.home().ready() ? null : tech.elonext.ai.home.HomeControl.SETUP; }
             default: return null;
@@ -90,7 +90,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
         try {
             start(k == DeviceCommands.Kind.CALENDAR ? AskPermission.of(context, android.Manifest.permission.READ_CALENDAR)
                 : new Intent(context, MainActivity.class).putExtra("open", PermissionCenter.SCREEN).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));
-        } catch (ActivityNotFoundException | SecurityException e) { return new DeviceCommands.Result(false, why.replace(" na tela que abri", " em Central, Privacidade, Permissões")); }
+        } catch (ActivityNotFoundException | SecurityException e) { return new DeviceCommands.Result(false, why.replace(" na tela que abri", " em Ajustes › Permissões")); }
         return new DeviceCommands.Result(false, why);
     }
 
@@ -119,6 +119,15 @@ final class AndroidDevice implements DeviceCommands.Executor {
 
     /** The app each phone uses for this, whatever its maker calls it. */
     private DeviceCommands.Result role(DeviceCommands.Command c, String role) { return first("Abri " + c.arg("app") + ".", c, intents(role)); }
+
+    /** The app this phone opens for a role, or null when there is none or Android would ask which. */
+    static String packageFor(Context c, String role) {
+        for (Intent i : intents(role)) {
+            ResolveInfo r = c.getPackageManager().resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY);
+            if (r != null && !"android".equals(r.activityInfo.packageName)) return r.activityInfo.packageName;
+        }
+        return null;
+    }
 
     private static Intent[] intents(String role) {
         switch (role) {

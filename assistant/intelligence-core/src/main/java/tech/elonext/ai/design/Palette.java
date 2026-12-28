@@ -1,43 +1,41 @@
 package tech.elonext.ai.design;
 
 /**
- * ELONEXT ULTRA design tokens, "Neural Planet 3D — Titanium Edition" (docs/DESIGN_SYSTEM.md).
- * Three layers, as in the AI-LABS design-system skill: primitives (the six brand colors and a few derived ones),
- * a semantic {@link Theme} per mode (the only layer a theme swaps), and the components in the Android app, which
- * read only the semantic roles. Colors are ARGB ints so the same values serve Android and the host tests.
+ * ELONEXT Design System V4 tokens (assistant/docs/DESIGN_SYSTEM.md). Three layers: primitives, a semantic {@link Theme}
+ * per mode (the only layer a theme swaps), and the components in the Android app, which read only the semantic roles.
+ * Colors are ARGB ints so the same values serve Android and the host tests.
  */
 public final class Palette {
     private Palette() {}
 
-    // Primitives: the brand colors given by the owner (ELONEXT POCO: azul e laranja).
-    public static final int OBSIDIAN = 0xFF0C0F12, CARBON = 0xFF181D20, TITANIUM = 0xFF343940,
-        BLUE = 0xFF267DFF, BLUE_ACTIVE = 0xFF6FB1FF, PLATINUM = 0xFFDFE2E5;
-    // Derived primitives (kept few): a raised carbon, a quiet text tone, the brand orange for warnings,
-    // a clear red only for destructive actions, and the light-mode neutrals.
-    public static final int CARBON_RAISED = 0xFF20262A, STEEL = 0xFF9AA2A9, ORANGE = 0xFFFF893D, CORAL = 0xFFFF7373,
-        MIST = 0xFFF1F3F4, WHITE = 0xFFFFFFFF, FOG = 0xFFD3D8DC, GRAPHITE = 0xFF4E565D, BLUE_DEEP = 0xFF1450B4,
-        ORANGE_DEEP = 0xFF8F430C, CORAL_DEEP = 0xFFB3261E;
+    // Primitives: the owner's V4 tokens (TOKENS.json).
+    public static final int INK = 0xFF111214, GRAPHITE = 0xFF25272B, RULE = 0xFF34363A, IVORY = 0xFFF4F2ED, ASH = 0xFFA6A8AD,
+        ORANGE = 0xFFFF8A24, BLUE = 0xFF426B9A, SAGE = 0xFF8CC7A0, ROSE = 0xFFF29999;
+    // Derived, kept few: a pressed graphite, the readable blue of the Motion System and the light-mode tones with AA contrast.
+    public static final int GRAPHITE_RAISED = 0xFF2B2D32, BLUE_SOFT = 0xFF81A5CF, WHITE = 0xFFFFFFFF, SAND = 0xFFEAE7E0, SAND_RULE = 0xFFD3CFC6,
+        SLATE = 0xFF55585E, ORANGE_DEEP = 0xFFA34A00, BLUE_DEEP = 0xFF2F5A8C, SAGE_DEEP = 0xFF256B3C, ROSE_DEEP = 0xFFB3261E;
 
     /** Semantic roles. Components never use primitives directly. */
     public static final class Theme {
         public final String name;
-        public final int bg, surface, surfaceRaised, line, text, textMuted, accent, accentActive, onAccent, warn, danger, scrim;
+        /** info is for shapes (rules, waves); infoText is the same blue when it has to be read. */
+        public final int bg, surface, surfaceRaised, line, text, textMuted, accent, accentActive, onAccent, warn, danger, success, info, infoText, scrim;
         public final boolean dark;
 
         Theme(String name, boolean dark, int bg, int surface, int surfaceRaised, int line, int text, int textMuted,
-              int accent, int accentActive, int onAccent, int warn, int danger, int scrim) {
+              int accent, int onAccent, int danger, int success, int info, int infoText, int scrim) {
             this.name = name; this.dark = dark; this.bg = bg; this.surface = surface; this.surfaceRaised = surfaceRaised;
-            this.line = line; this.text = text; this.textMuted = textMuted; this.accent = accent; this.accentActive = accentActive;
-            this.onAccent = onAccent; this.warn = warn; this.danger = danger; this.scrim = scrim;
+            this.line = line; this.text = text; this.textMuted = textMuted; this.accent = accent; this.accentActive = accent;
+            this.onAccent = onAccent; this.warn = accent; this.danger = danger; this.success = success; this.info = info; this.infoText = infoText; this.scrim = scrim;
         }
     }
 
-    /** Default: obsidian background, carbon surfaces, titanium lines, blue accent, platinum text. */
-    public static final Theme DARK = new Theme("escuro", true, OBSIDIAN, CARBON, CARBON_RAISED, TITANIUM, PLATINUM, STEEL,
-        BLUE, BLUE_ACTIVE, OBSIDIAN, ORANGE, CORAL, 0xCC0C0F12);
-    /** Light: mist background, white surfaces, deep blue so text and controls keep AA contrast. */
-    public static final Theme LIGHT = new Theme("claro", false, MIST, WHITE, 0xFFF7F8F9, FOG, OBSIDIAN, GRAPHITE,
-        BLUE_DEEP, BLUE, WHITE, ORANGE_DEEP, CORAL_DEEP, 0x990C0F12);
+    /** Default: the V4 boards. */
+    public static final Theme DARK = new Theme("escuro", true, INK, GRAPHITE, GRAPHITE_RAISED, RULE, IVORY, ASH,
+        ORANGE, INK, ROSE, SAGE, BLUE, BLUE_SOFT, 0xCC111214);
+    /** Light: ivory background and the same hues, deep enough to keep AA contrast. */
+    public static final Theme LIGHT = new Theme("claro", false, IVORY, WHITE, SAND, SAND_RULE, INK, SLATE,
+        ORANGE_DEEP, WHITE, ROSE_DEEP, SAGE_DEEP, BLUE_DEEP, BLUE_DEEP, 0x99111214);
 
     /** WCAG 2.x relative luminance of an sRGB color. */
     public static double luminance(int argb) {

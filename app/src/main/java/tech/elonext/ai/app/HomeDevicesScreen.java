@@ -12,7 +12,7 @@ import tech.elonext.ai.home.HomeDevice;
 import tech.elonext.ai.home.HomeStore;
 
 /**
- * Central › Casa inteligente: turning the house on, where it is, its key, and which devices may be used. Off by default;
+ * Módulos › Casa inteligente: turning the house on, where it is, its key, and which devices may be used. Off by default;
  * the key is written once, kept sealed and never shown again. Belongs behind the Control Center lock.
  */
 final class HomeDevicesScreen {

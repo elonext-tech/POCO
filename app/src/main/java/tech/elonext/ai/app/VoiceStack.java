@@ -179,8 +179,10 @@ final class VoiceStack {
     boolean pausedByOwner() { return states.paused(PauseReason.OWNER); }
     /** The names that wake it, as the owner reads them ("Elonext, IT, Jarvis, Javis"). */
     String wakeNames() { return String.join(", ", WakeWord.names(prefs.getString("voice_wake", null))); }
-    /** Answers are spoken when the voice was used; on unless the owner turned it off. */
-    boolean spokenAnswers() { return prefs.getBoolean("voice_speak", true); }
+    /** Answers are spoken only after the owner turned the sound on (Motion System V4: silent by default). */
+    boolean spokenAnswers() { return prefs.getBoolean("voice_speak", false); }
+    /** Ends what is being said; the work behind it goes on. */
+    void hush() { silence(); }
 
     /** The owner closes the microphone without turning the listening off. */
     void pause() { control(() -> pauseFor(PauseReason.OWNER)); }
@@ -927,7 +929,7 @@ final class VoiceStack {
      * is kept (sealed in the Keystore), never the audio.
      */
     void enrollSpeaker(EnrollStep ui) throws InterruptedException {
-        if (!speakerInstalled()) { ui.onProblem("Falta o modelo de locutor (CAM++). Instale em Central › Modelos e volte aqui.", null); return; }
+        if (!speakerInstalled()) { ui.onProblem("Falta o modelo de locutor (CAM++). Instale em Módulos › Modelos e volte aqui.", null); return; }
         boolean wasListening = listening() && handsFree;
         recording = true;
         try {

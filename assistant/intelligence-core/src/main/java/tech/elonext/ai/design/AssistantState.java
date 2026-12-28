@@ -7,21 +7,21 @@ import java.util.Locale;
  * Built only from facts of the engine (voice state, stage, session, camera); there is no state for show.
  */
 public enum AssistantState {
-    DESATIVADO("Assistente desligado", PlanetMotion.State.REPOUSO, Action.ACTIVATE),
-    INICIALIZANDO("Preparando a voz", PlanetMotion.State.PROCESSANDO, Action.PAUSE),
-    AGUARDANDO("Pronto. É só chamar", PlanetMotion.State.REPOUSO, Action.PAUSE),
-    ESCUTANDO("Escutando", PlanetMotion.State.OUVINDO, Action.END_SESSION),
-    INTERPRETANDO("Entendendo", PlanetMotion.State.INTERPRETANDO, Action.INTERRUPT),
-    PESQUISANDO("Pesquisando", PlanetMotion.State.PESQUISANDO, Action.INTERRUPT),
-    RACIOCINANDO("Pensando", PlanetMotion.State.PROCESSANDO, Action.INTERRUPT),
-    PLANEJANDO("Planejando", PlanetMotion.State.PROCESSANDO, Action.INTERRUPT),
-    EXECUTANDO("Executando", PlanetMotion.State.EXECUTANDO_TAREFA, Action.INTERRUPT),
-    RESPONDENDO("Respondendo", PlanetMotion.State.FALANDO, Action.INTERRUPT),
-    CONFIRMANDO("Esperando você confirmar", PlanetMotion.State.AGUARDANDO_CONFIRMACAO, Action.END_SESSION),
-    RECUPERANDO("Voltando a ouvir", PlanetMotion.State.PROCESSANDO, Action.PAUSE),
-    PAUSADO("Em pausa", PlanetMotion.State.REPOUSO, Action.ACTIVATE),
-    VISAO("Olhando com você", PlanetMotion.State.OUVINDO, Action.END_SESSION),
-    ERRO("Não consegui ouvir", PlanetMotion.State.ERRO, Action.ACTIVATE);
+    DESATIVADO("Assistente desligado", RobotState.IDLE, Action.ACTIVATE),
+    INICIALIZANDO("Preparando a voz", RobotState.THINKING, Action.PAUSE),
+    AGUARDANDO("Pronto. É só chamar", RobotState.IDLE, Action.PAUSE),
+    ESCUTANDO("Escutando", RobotState.LISTENING, Action.END_SESSION),
+    INTERPRETANDO("Entendendo", RobotState.THINKING, Action.INTERRUPT),
+    PESQUISANDO("Pesquisando", RobotState.THINKING, Action.INTERRUPT),
+    RACIOCINANDO("Pensando", RobotState.THINKING, Action.INTERRUPT),
+    PLANEJANDO("Planejando", RobotState.THINKING, Action.INTERRUPT),
+    EXECUTANDO("Executando", RobotState.EXECUTING, Action.INTERRUPT),
+    RESPONDENDO("Respondendo", RobotState.RESPONDING, Action.INTERRUPT),
+    CONFIRMANDO("Esperando você confirmar", RobotState.ATTENTION, Action.END_SESSION),
+    RECUPERANDO("Voltando a ouvir", RobotState.THINKING, Action.PAUSE),
+    PAUSADO("Em pausa", RobotState.IDLE, Action.ACTIVATE),
+    VISAO("Olhando com você", RobotState.EXECUTING, Action.END_SESSION),
+    ERRO("Não consegui ouvir", RobotState.ERROR, Action.ACTIVATE);
 
     public enum Action {
         ACTIVATE("Ativar assistente"), PAUSE("Pausar assistente"), INTERRUPT("Interromper resposta"), END_SESSION("Encerrar sessão");
@@ -29,8 +29,8 @@ public enum AssistantState {
         Action(String label) { this.label = label; }
     }
 
-    public final String text; public final PlanetMotion.State planet; public final Action action;
-    AssistantState(String text, PlanetMotion.State planet, Action action) { this.text = text; this.planet = planet; this.action = action; }
+    public final String text; public final RobotState robot; public final Action action;
+    AssistantState(String text, RobotState robot, Action action) { this.text = text; this.robot = robot; this.action = action; }
 
     /**
      * @param voice name of the voice state machine's state (voice.VoiceState.State)
@@ -72,6 +72,6 @@ public enum AssistantState {
             case THERMAL: m = "Aparelho quente: respostas mais leves"; break;
             default: m = "";
         }
-        return online ? m : m.isEmpty() ? "Offline" : m + " · Offline";
+        return online ? m : m.isEmpty() ? "Modo local" : m + " · Modo local";
     }
 }

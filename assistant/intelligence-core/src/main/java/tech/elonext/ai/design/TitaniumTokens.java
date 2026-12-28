@@ -27,9 +27,9 @@ public final class TitaniumTokens {
         }
     }
 
-    public static final Brand ELONEXT = new Brand("ELONEXT ULTRA (escuro)", Palette.OBSIDIAN, Palette.CARBON,
-        Palette.CARBON_RAISED, Palette.TITANIUM, Palette.PLATINUM, Palette.STEEL, Palette.BLUE, Palette.BLUE_ACTIVE,
-        Palette.OBSIDIAN);
+    public static final Brand ELONEXT = new Brand("ELONEXT V4 (escuro)", Palette.INK, Palette.GRAPHITE,
+        Palette.GRAPHITE_RAISED, Palette.RULE, Palette.IVORY, Palette.ASH, Palette.ORANGE, Palette.BLUE_SOFT,
+        Palette.INK);
 
     /** JARVIS 3.1.0 values (Javis- Theme.java at e4d3720): blue fills, orange energy, cyan links. */
     public static final Brand JARVIS = new Brand("JARVIS Blue Orange Titanium", 0xFF080D15, 0xFF101B2A, 0xFF182638,
@@ -67,12 +67,12 @@ public final class TitaniumTokens {
         num(s, "texto", TEXT_MIN, true); num(s, "secundario", MUTED_MIN, true);
         num(s, "controle", CONTROL_MIN, true); num(s, "textoSobreDestaque", ON_ACCENT_MIN, false);
         s.append("  },\n");
-        brand(s, "elonext", ELONEXT, "azul", "azulAtivo", true);
+        brand(s, "elonext", ELONEXT, "laranja", "azul", true);
         brand(s, "jarvis", JARVIS, "azul", "laranja", true);
         s.append("  \"movimento\": {\n");
         ms(s, "toque", Motion.PRESS, true); ms(s, "navegacao", Motion.NAV, true); ms(s, "navegacaoSaida", Motion.NAV_EXIT, true);
         ms(s, "painel", Motion.PANEL, true); ms(s, "painelSaida", Motion.PANEL_EXIT, true);
-        ms(s, "estadoDoNucleo", Motion.PLANET_STATE, true); ms(s, "abertura", Motion.INTRO, false);
+        ms(s, "estadoDoPersonagem", Motion.STATE, true); ms(s, "eventoUnico", Motion.ONCE, false);
         s.append("  },\n");
         s.append("  \"forma\": {\n");
         s.append("    \"alvoDeToque\": {\"$type\": \"dimension\", \"$value\": \"48dp\"}\n");

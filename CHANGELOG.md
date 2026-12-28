@@ -1,6 +1,17 @@
 # Histórico de versões
 
-## Aplicativo ELONEXT 0.13.3 (em preparo)
+## Aplicativo ELONEXT 0.14.0 (em homologação)
+
+- Visual novo em todas as telas (Design System V4): quatro abas (Início, Conversa, Módulos e Ajustes), fundo grafite, laranja só na ação principal, Manrope nos títulos e Inter no texto.
+- O robô do ELONEXT toma o lugar do planeta. Ele tem nove estados: disponível, ouvindo, pensando, respondendo, executando, concluído, atenção, erro e silencioso. Cada um vem do que o assistente está fazendo de verdade.
+- A onda de voz só se mexe com som real: microfone aberto ou fala com amplitude medida. Sem isso, fica parada.
+- As animações param com o app em segundo plano, com a economia de bateria e com "remover animações" do Android.
+- Telas novas: Modo de voz, Agenda, Música, Aplicativos, Notas e tarefas.
+- As respostas faladas começam desligadas. Quem já tinha escolhido continua com a própria escolha.
+- Pedidos que precisam de "confirmo" mostram um cartão com Confirmar e Cancelar.
+- Voltar segue o caminho percorrido, e a tela volta na mesma posição. O rascunho da conversa sobrevive ao app ser encerrado pelo sistema.
+
+## Aplicativo ELONEXT 0.13.3 (não distribuída; tudo está na 0.14.0)
 
 - "Esquece a cor do carro" apaga a memória que tem todas essas palavras. Antes pedia o modelo de conversa.
 - "Quais são minhas rotinas" mostra a lista. Antes podia repetir a frase usada para criar uma rotina.

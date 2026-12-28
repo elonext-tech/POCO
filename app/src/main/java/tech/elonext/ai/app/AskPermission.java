@@ -20,7 +20,7 @@ public final class AskPermission extends Activity {
 
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
         boolean ok = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
-        if (results.length > 0) Toast.makeText(this, ok ? "Liberado. Pode pedir de novo." : "Sem essa permissão eu não consigo fazer isso. Você pode mudar em Central, Privacidade, Permissões.", Toast.LENGTH_LONG).show();
+        if (results.length > 0) Toast.makeText(this, ok ? "Liberado. Pode pedir de novo." : "Sem essa permissão eu não consigo fazer isso. Você pode mudar em Ajustes › Permissões.", Toast.LENGTH_LONG).show();
         finish();
     }
 }

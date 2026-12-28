@@ -22,8 +22,8 @@ final class VisionAnswer {
     static String missing(Core core, String action) {
         boolean read = "read".equals(action), reads = core.vision().ocrModel() != null;
         if (core.vision().understandingAvailable() || (read ? reads : SceneEyes.installed(core, "objects") != null)) return null;
-        return "read".equals(action) ? "Para eu ler o que está escrito, instale a leitura de textos em Central › Modelos."
-            : "Para eu entender o que vejo, instale a visão em Central › Modelos.";
+        return "read".equals(action) ? "Para eu ler o que está escrito, instale a leitura de textos em Módulos › Modelos."
+            : "Para eu entender o que vejo, instale a visão em Módulos › Modelos.";
     }
 
     /**
@@ -46,7 +46,7 @@ final class VisionAnswer {
         boolean identify = q != null && q.kind == tech.elonext.ai.vision.scene.SceneQuestion.Kind.IDENTIFY;
         String owner = front ? new OwnerRecognition(core).verifyLine(image) : null;
         String seen = identify && no == null && !core.vision().understandingAvailable()
-            ? tech.elonext.ai.vision.scene.PointedObject.UNSURE + " Para eu descrever melhor o que vejo, instale a visão em Central › Modelos."
+            ? tech.elonext.ai.vision.scene.PointedObject.UNSURE + " Para eu descrever melhor o que vejo, instale a visão em Módulos › Modelos."
             : see(core, image, front, identify ? null : question, no, owner != null);
         return owner == null ? seen : seen.isEmpty() ? owner : owner + " " + seen;
     }
@@ -56,7 +56,7 @@ final class VisionAnswer {
             tech.elonext.ai.vision.scene.SceneQuestion q = SceneEyes.parse(question);
             String quick = question == null ? SceneEyes.answer(core, image, null, front, SceneEyes.parse("o que tem aqui")) : null;
             return quick != null ? quick : (question == null || q != null && q.a < 0 && q.word == null ? "Não reconheci nada com clareza." : "Isso eu ainda não sei responder só olhando.")
-                + " Para eu descrever melhor o que vejo, instale a visão em Central › Modelos.";
+                + " Para eu descrever melhor o que vejo, instale a visão em Módulos › Modelos.";
         }
         if (no != null) return !front || ownerSaid ? no : (facePresent(image) ? "Tem alguém na frente da câmera." : "Não achei um rosto de frente na imagem.") + " " + no;
         VisualAssistant.Result r = question != null

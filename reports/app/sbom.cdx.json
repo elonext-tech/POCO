@@ -100,6 +100,54 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:github/googlefonts/manrope@4.505",
+   "group": "googlefonts",
+   "name": "manrope",
+   "version": "4.505",
+   "purl": "pkg:github/googlefonts/manrope@4.505",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "name": "OFL-1.1"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:github/rsms/inter@4.001",
+   "group": "rsms",
+   "name": "inter",
+   "version": "4.001",
+   "purl": "pkg:github/rsms/inter@4.001",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "name": "OFL-1.1"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:github/IBM/plex@mono-2.3",
+   "group": "IBM",
+   "name": "plex",
+   "version": "mono-2.3",
+   "purl": "pkg:github/IBM/plex@mono-2.3",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "name": "OFL-1.1"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:maven/androidx.annotation/annotation@1.7.0",
    "group": "androidx.annotation",
    "name": "annotation",

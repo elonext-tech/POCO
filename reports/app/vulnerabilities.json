@@ -1,7 +1,7 @@
 {
  "source": "https://osv-vulnerabilities.storage.googleapis.com/Maven/all.zip",
  "sourceSha256": "0080c510e80a17d663dc990a553f9de436f150209f856df776015c986c93bbb0",
- "checkedAt": "2026-12-27",
+ "checkedAt": "2026-12-28",
  "advisoriesRead": 7427,
  "componentsChecked": 137,
  "runtime": [],

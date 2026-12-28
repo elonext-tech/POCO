@@ -57,7 +57,7 @@ final class AudioPlayer implements SpeechOutput.Player {
     interface Levels { void onLevel(float rms); }
     private volatile Levels levels;
 
-    /** Receives the RMS of each block as it is written (the planet pulses with the voice actually played). */
+    /** Receives the RMS of each block as it is written (the character shows the voice actually played). */
     void setLevels(Levels l) { levels = l; }
 
     @Override public void arm() { stopped = false; }

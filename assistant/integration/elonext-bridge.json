@@ -17,7 +17,7 @@
     "token": false,
     "clientChecksService": "o cliente só se liga se o tech.elonext.ai instalado tiver o certificado acima (ElonextClient.verifyService)",
     "serviceChecksClient": "o ELONEXT lê pacote e certificado do chamador pelo Android; app com vários signatários ou uid compartilhado é recusado",
-    "pairing": ["o app chama hello() com as capacidades que pede e fica PENDING, sem nenhuma", "o proprietário aprova em ELONEXT › Central › Privacidade › Aplicativos conectados, conferindo pacote e certificado, e marca capacidade por capacidade", "a aprovação vale para o par pacote + certificado; outro certificado com o mesmo pacote começa de novo como PENDING, e o pacote do JARVIS só é aceito com o certificado oficial dele", "negar ou revogar tira todas as capacidades na hora; o próximo pedido recebe not_approved"],
+    "pairing": ["o app chama hello() com as capacidades que pede e fica PENDING, sem nenhuma", "o proprietário aprova em ELONEXT › Ajustes › Privacidade › Aplicativos conectados, conferindo pacote e certificado, e marca capacidade por capacidade", "a aprovação vale para o par pacote + certificado; outro certificado com o mesmo pacote começa de novo como PENDING, e o pacote do JARVIS só é aceito com o certificado oficial dele", "negar ou revogar tira todas as capacidades na hora; o próximo pedido recebe not_approved"],
     "withoutApproval": "contract(), status() e health() respondem só dados não pessoais; ask(), askImage(), vocabulary(), suggestVocabulary() e currentSubject() são recusados"
   },
   "jarvis": {

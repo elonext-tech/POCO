@@ -177,13 +177,13 @@ else {
     Save-Report
 
     $steps = @(
-        "Configuracao inicial: concluir os passos; o modelo do celular aparece certo", "Central > Permissoes: abrir, liberar o microfone e ver o estado mudar", "Central > Modelos: baixar o conjunto recomendado, pausar e continuar",
+        "Configuracao inicial: concluir os passos; o modelo do celular aparece certo", "Ajustes > Permissoes: abrir, liberar o microfone e ver o estado mudar", "Modulos > Modelos: baixar o conjunto recomendado, pausar e continuar",
         "Voz: falar 'que horas sao' e ouvir a resposta", "Voz: 'IT, abre o zap' e 'IT, abre o FF' com a tela no ELONEXT", "Escuta ligada: chamar pelo nome com outro aplicativo aberto", "Interromper a resposta falando 'para'",
         "'aumenta o volume', 'pausa a musica', 'coloca musica'", "'quanto de bateria' e 'qual e o meu celular'", "'o que eu tenho na agenda hoje' (o Android pede a permissao na primeira vez)",
         "'marca um compromisso amanha as nove' e 'confirmo': a agenda abre preenchida; NAO precisa salvar", "'me lembra de beber agua em 2 minutos': o aviso chega", "'anota ai: comprar pao', 'minhas anotacoes', 'resumo do dia'",
         "'quem me mandou mensagem': tem que dizer que esta versao nao le notificacoes, sem pedir acesso nenhum", "'responde a Ana dizendo teste': tem que sugerir a mensagem pronta no WhatsApp; nada e enviado", "'manda no whatsapp dizendo teste': abre com o texto; NAO envie",
         "'procura receita de bolo no YouTube': abre o YouTube ja com a busca", "'clica em enviar': tem que dizer que esta versao nao toca na tela de outros aplicativos", "Configuracoes do Android > Acessibilidade e > Acesso a notificacoes: o ELONEXT Teste NAO pode aparecer nas listas",
-        "'o que eu te falei ontem' e 'continua de onde paramos'", "Modo aviao: fazer 3 perguntas de conversa; anotar em Central > Diagnostico o tempo ate a primeira palavra", "Tela bloqueada: pedir para abrir um aplicativo; tem que pedir o desbloqueio", "Free Fire aberto por 5 minutos com a escuta ligada: sem travar nem esquentar demais",
+        "'o que eu te falei ontem' e 'continua de onde paramos'", "Modo aviao: fazer 3 perguntas de conversa; anotar em Ajustes > Avancado > Diagnostico o tempo ate a primeira palavra", "Tela bloqueada: pedir para abrir um aplicativo; tem que pedir o desbloqueio", "Free Fire aberto por 5 minutos com a escuta ligada: sem travar nem esquentar demais",
         "Reiniciar o celular: lembretes e memorias continuam")
     $r.itens = @()
     if (-not $SomenteMedir) {

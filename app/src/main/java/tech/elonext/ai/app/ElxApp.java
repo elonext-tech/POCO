@@ -70,7 +70,7 @@ public final class ElxApp extends Application {
 
     private static volatile long pressureUntil;
 
-    /** True for a minute after Android reported memory pressure: the planet falls back to still frames meanwhile. */
+    /** True for a minute after Android reported memory pressure: the character stands still meanwhile. */
     static boolean memoryPressure() { return android.os.SystemClock.uptimeMillis() < pressureUntil; }
 
     @Override public void onTrimMemory(int level) {

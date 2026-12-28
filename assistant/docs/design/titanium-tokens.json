@@ -7,15 +7,15 @@
     "textoSobreDestaque": {"$type": "number", "$value": 4.5}
   },
   "elonext": {
-    "fundo": {"$type": "color", "$value": "#0C0F12"},
-    "superficie": {"$type": "color", "$value": "#181D20"},
-    "superficieElevada": {"$type": "color", "$value": "#20262A"},
-    "linha": {"$type": "color", "$value": "#343940"},
-    "texto": {"$type": "color", "$value": "#DFE2E5"},
-    "secundario": {"$type": "color", "$value": "#9AA2A9"},
-    "azul": {"$type": "color", "$value": "#267DFF"},
-    "azulAtivo": {"$type": "color", "$value": "#6FB1FF"},
-    "textoSobreDestaque": {"$type": "color", "$value": "#0C0F12"}
+    "fundo": {"$type": "color", "$value": "#111214"},
+    "superficie": {"$type": "color", "$value": "#25272B"},
+    "superficieElevada": {"$type": "color", "$value": "#2B2D32"},
+    "linha": {"$type": "color", "$value": "#34363A"},
+    "texto": {"$type": "color", "$value": "#F4F2ED"},
+    "secundario": {"$type": "color", "$value": "#A6A8AD"},
+    "laranja": {"$type": "color", "$value": "#FF8A24"},
+    "azul": {"$type": "color", "$value": "#81A5CF"},
+    "textoSobreDestaque": {"$type": "color", "$value": "#111214"}
   },
   "jarvis": {
     "fundo": {"$type": "color", "$value": "#080D15"},
@@ -34,8 +34,8 @@
     "navegacaoSaida": {"$type": "duration", "$value": "200ms"},
     "painel": {"$type": "duration", "$value": "300ms"},
     "painelSaida": {"$type": "duration", "$value": "250ms"},
-    "estadoDoNucleo": {"$type": "duration", "$value": "550ms"},
-    "abertura": {"$type": "duration", "$value": "900ms"}
+    "estadoDoPersonagem": {"$type": "duration", "$value": "180ms"},
+    "eventoUnico": {"$type": "duration", "$value": "900ms"}
   },
   "forma": {
     "alvoDeToque": {"$type": "dimension", "$value": "48dp"}

@@ -11,6 +11,9 @@ Gerado por `python3 tools/security/supply_chain.py` a partir dos arquivos de tra
 | k2-fsa:sherpa-onnx | v1.13.8 | Apache-2.0 |
 | microsoft:onnxruntime | v1.28.2 | MIT |
 | espeak-ng:espeak-ng | sherpa-onnx-1.13.8 | GPL-3.0-or-later |
+| googlefonts:manrope | 4.505 | OFL-1.1 |
+| rsms:inter | 4.001 | OFL-1.1 |
+| IBM:plex | mono-2.3 | OFL-1.1 |
 | org.jetbrains:annotations | 23.0.0 | Apache-2.0 |
 | org.jetbrains.kotlin:kotlin-stdlib | 2.4.21 | Apache-2.0 |
 | org.jetbrains.kotlinx:kotlinx-coroutines-android | 1.11.0 | Apache-2.0 |

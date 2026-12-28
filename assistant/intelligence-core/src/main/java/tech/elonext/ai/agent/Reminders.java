@@ -21,9 +21,18 @@ public final class Reminders {
     }
 
     public boolean complete(long id) { return db.update("UPDATE tasks SET status = 'done' WHERE id = ? AND status = 'pending'", id) > 0; }
+    /** Undoes a completion touched by mistake. */
+    public boolean reopen(long id) { return db.update("UPDATE tasks SET status = 'pending' WHERE id = ? AND status = 'done'", id) > 0; }
+    public boolean edit(long id, String title, Long due) {
+        if (title == null || title.trim().isEmpty()) return false;
+        return db.update("UPDATE tasks SET title = ?, due = ? WHERE id = ? AND status = 'pending'", title.trim(), due, id) > 0;
+    }
     public boolean cancel(long id) { return db.update("UPDATE tasks SET status = 'cancelled' WHERE id = ? AND status = 'pending'", id) > 0; }
 
     public List<Item> pending() { return query("SELECT * FROM tasks WHERE status = 'pending' ORDER BY due IS NULL, due, id"); }
+
+    /** The most recently created of the finished ones. */
+    public List<Item> done(int limit) { return query("SELECT * FROM tasks WHERE status = 'done' ORDER BY id DESC LIMIT ?", limit); }
 
     /** Pending items due up to now (to notify). */
     public List<Item> due() { return query("SELECT * FROM tasks WHERE status = 'pending' AND due IS NOT NULL AND due <= ? ORDER BY due", clock.getAsLong()); }

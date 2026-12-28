@@ -22,8 +22,8 @@ public final class OwnerMatcher {
         NO_FACE("Não vejo um rosto de frente para confirmar."),
         MULTIPLE_FACES("Vejo mais de um rosto; assim eu não confirmo."),
         POOR_QUALITY("Não deu para confirmar."),
-        NOT_ENROLLED("Seu rosto não está cadastrado. Se quiser, cadastre em Central › Identidade e memória › Meu rosto."),
-        MODEL_CHANGED("O modelo de rosto mudou; cadastre seu rosto de novo em Central › Identidade e memória › Meu rosto.");
+        NOT_ENROLLED("Seu rosto não está cadastrado. Se quiser, cadastre em Módulos › Identidade › Meu rosto."),
+        MODEL_CHANGED("O modelo de rosto mudou; cadastre seu rosto de novo em Módulos › Identidade › Meu rosto.");
 
         public final String message;
 

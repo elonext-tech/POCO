@@ -148,7 +148,7 @@ function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "", [swit
     foreach ($i in 1..8) { Start-Sleep -Milliseconds 700; $campo = Nodes | Where-Object { $_.edit } | Select-Object -First 1; if ($campo) { break } }
     if (-not $campo) { $o.motivo = "nao achei o campo da conversa"; return $o }
     Tap $campo | Out-Null; Start-Sleep -Milliseconds 800
-    if ($campo.t -and $campo.t -ne "Mensagem") { Shell "input keycombination 113 29; input keyevent 67" | Out-Null }
+    if ($campo.t -and $campo.t -notmatch "^(Mensagem|Digite uma mensagem)$") { Shell "input keycombination 113 29; input keyevent 67" | Out-Null }
     $e = Shell "input text '$($texto -replace ' ', '%s')'"
     if ($e -match "INJECT_EVENTS|SecurityException") { $o.motivo = "digitacao bloqueada"; return $o }
     $env1 = $null
@@ -170,10 +170,10 @@ function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "", [swit
         if ($f -and $f -ne $Pkg) { $o.ok = $true; $o.abriu = $f; $o.ms = [int]$w.ElapsedMilliseconds; return $o }
         if ($SemLer) { Start-Sleep -Milliseconds 200; continue }
         $l = @(Nodes | Where-Object { -not $_.edit -and $_.t.Length -gt 1 })
-        if (@($l | Where-Object { $_.t -eq "Parar" }).Count) { $antes = ""; Start-Sleep -Milliseconds 400; continue }   # ainda respondendo
+        if (@($l | Where-Object { $_.t -eq "Parar" -or $_.d -eq "Parar" }).Count) { $antes = ""; Start-Sleep -Milliseconds 400; continue }   # ainda respondendo
         $k = -1; for ($j = 0; $j -lt $l.Count; $j++) { if ((Plain $l[$j].t) -eq $alvoTxt) { $k = $j } }
         $resto = @(if ($k -ge 0) { $l | Select-Object -Skip ($k + 1) } else { $l })
-        $resp = @($resto | Where-Object { $_.t -notmatch "^(Enviar|Mensagem|Falar|Anexar)$" -and $_.t -notmatch "^\W+$" })
+        $resp = @($resto | Where-Object { $_.t -notmatch "^(Enviar|Mensagem|Digite uma mensagem|Falar|Anexar|In.cio|Conversa|M.dulos|Ajustes|Confirmar|Cancelar|Copiar . A..es)$" -and $_.t -notmatch "^\W+$" })
         $t = if ($resp.Count) { if ($k -ge 0) { ($resp | ForEach-Object { $_.t }) -join " " } else { $resp[-1].t } } else { "" }
         if ($t -and $t -eq $antes -and $t -notmatch "\u2026$") { $o.ok = $true; $o.resposta = $t; $o.ms = [int]$w.ElapsedMilliseconds; $o.no = $resp[0]; return $o }
         $antes = $t; Start-Sleep -Milliseconds 400
@@ -380,9 +380,8 @@ try {
     }
     elseif (-not $passo) { Add-Result "1" "Configuracao inicial" "pendente" "ja tinha sido concluida antes; o modelo do celular e conferido no item 9" }
 
-    $telas = @("Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Lembretes", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia") | ForEach-Object { [regex]::Unescape($_) }
+    $telas = @("In\u00edcio", "Conversa", "M\u00f3dulos", "Ajustes", "Modo de voz", "Agenda", "M\u00fasica", "Aplicativos", "Notas e tarefas", "Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia", "Sobre") | ForEach-Object { [regex]::Unescape($_) }
     $ruins = @(); $semLer = @(); $permTela = ""; $modelosTela = ""
-    $telas = $telas | Where-Object { (Plain $_) -match "^(voz|assistente do android|modelos|permissoes)$" }   # as outras 17 foram aprovadas no POCO em 28/12
     if (-not (Want "T1")) { $telas = $telas | Where-Object { (Plain $_) -eq "permissoes" } }
     foreach ($t in $telas) {
         if (-not (Wait-Free)) { break }
@@ -394,7 +393,7 @@ try {
         if ((Plain $t) -eq "permissoes") { $permTela = Plain (($l | ForEach-Object { $_.t }) -join " ") }
         if ((Plain $t) -eq "modelos") { $modelosTela = Plain (($l | ForEach-Object { $_.t }) -join " ") }
     }
-    Add-Result "T1" "Telas Voz e Assistente do Android abrem com conteudo (as outras 17 passaram em 28/12)" $(if ($ruins.Count) { "reprovado" } elseif ($semLer.Count) { "pendente" } else { "aprovado" }) ((@($ruins) + @($semLer)) -join "; ")
+    Add-Result "T1" "As $(@($telas).Count) telas do visual novo abrem com conteudo" $(if ($ruins.Count) { "reprovado" } elseif ($semLer.Count) { "pendente" } else { "aprovado" }) ((@($ruins) + @($semLer)) -join "; ")
     Add-Result "2" "Tela Permissoes explica os acessos" $(if ($permTela -match "microfone") { "aprovado" } else { "reprovado" }) "conceder e retirar pela tela do Android depende de voce; microfone $(if ($mic) { 'ja liberado' } else { 'ainda nao liberado' })"
 
     if ($script:digita) {
@@ -533,7 +532,7 @@ try {
             $x = Test-Reply "21a" "Sem internet: responde e calcula" "quanto e 17 vezes 23" "391"
             $antesLocal = (Read-Latency)["modelo local"]
             $a = Ask "escreve uma frase curta sobre o mar e o vento" 120 -Id "21b"
-            if ((Plain $a.resposta) -match "instale|central . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Central > Modelos" }
+            if ((Plain $a.resposta) -match "instale|(modulos|ajustes) . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Modulos > Modelos" }
             elseif (-not $a.ok -or -not $a.resposta) { Add-Result "21b" "Conversa com o modelo local, sem internet" "reprovado" $a.motivo }
             else {
                 $ger = @($a.ms)
@@ -560,7 +559,7 @@ try {
             if ($semArquivo) { Add-Result "V1" "Reconhecer fala gravada" "pendente" "o Android nao aceitou o arquivo de teste na pasta do aplicativo" }
             elseif (-not $porta -and (Front) -eq $Pkg) {
                 $falta = Plain ((Nodes | ForEach-Object { $_.t }) -join " "); Back
-                Add-Result "V1" "Reconhecer fala gravada" "pendente" $(if ($falta -match "instale o detector") { "reconhecimento de voz nao instalado; baixe em Central > Modelos (depende da sua autorizacao)" } else { "o seletor de arquivos nao abriu" })
+                Add-Result "V1" "Reconhecer fala gravada" "pendente" $(if ($falta -match "instale o detector") { "reconhecimento de voz nao instalado; baixe em Modulos > Modelos (depende da sua autorizacao)" } else { "o seletor de arquivos nao abriu" })
             }
             else {
                 if (-not $porta) { $l = @(Dump); $achou = Find-Node $l "elx-teste-voz" }
@@ -577,7 +576,7 @@ try {
                     if (-not $porta) { Back }
                     Read-State "depois de reconhecer a voz" | Out-Null
                     if ($porta) { Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 1; Shell "am start -W -n $Main" 60 | Out-Null }   # sem a tecla Voltar, a janela do resultado ficaria sobre as telas seguintes
-                    if ($pl -match "instale o detector") { Add-Result "V1" "Reconhecer fala gravada" "pendente" "reconhecimento de voz nao instalado; baixe em Central > Modelos (depende da sua autorizacao)" }
+                    if ($pl -match "instale o detector") { Add-Result "V1" "Reconhecer fala gravada" "pendente" "reconhecimento de voz nao instalado; baixe em Modulos > Modelos (depende da sua autorizacao)" }
                     else { Add-Result "V1" "Reconhecer fala gravada (4 comandos sinteticos, 2 frases de pessoas)" $(if ($sim.Count -ge 5) { "aprovado" } else { "reprovado" }) "$($sim.Count) de 6 em $($r.desempenho.voz_ms) ms$(if ($nao.Count) { '; errou: ' + ($nao -join ', ') })" }
                 }
             }

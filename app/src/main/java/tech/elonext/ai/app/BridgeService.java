@@ -59,7 +59,7 @@ public final class BridgeService extends Service {
     /** One notice per process: JARVIS repeats hello while it waits. */
     private boolean announced;
 
-    /** The official JARVIS is waiting for the owner: say so instead of leaving the request hidden in Central › Aplicativos conectados. */
+    /** The official JARVIS is waiting for the owner: say so instead of leaving the request hidden in Ajustes › Privacidade › Aplicativos conectados. */
     private synchronized void announceRequest(String pkg) {
         if (announced || !Reminders.canNotify(this)) return;
         announced = true;
@@ -333,9 +333,9 @@ public final class BridgeService extends Service {
 
     private static String message(String code) {
         switch (code) {
-            case "not_approved": return "Cliente ainda não aprovado pelo proprietário em ELONEXT › Central › Privacidade › Aplicativos conectados.";
+            case "not_approved": return "Cliente ainda não aprovado pelo proprietário em ELONEXT › Ajustes › Privacidade › Aplicativos conectados.";
             case "rate_limited": return "Muitas solicitações; tente em um minuto.";
-            case "unavailable": return "Visão indisponível: instale o modelo de visão em ELONEXT › Central › Modelos.";
+            case "unavailable": return "Visão indisponível: instale o modelo de visão em ELONEXT › Módulos › Modelos.";
             default: return "Pedido inválido (texto vazio, longo demais ou sessão inválida).";
         }
     }

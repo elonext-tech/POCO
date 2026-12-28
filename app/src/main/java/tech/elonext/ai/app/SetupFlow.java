@@ -41,7 +41,7 @@ final class SetupFlow {
 
     private void go(int to) {
         step = to;
-        if (step >= STEPS) { core.prefs.edit().putBoolean("setup_done", true).remove("setup_step").apply(); a.show("Início"); return; }
+        if (step >= STEPS) { core.prefs.edit().putBoolean("setup_done", true).remove("setup_step").apply(); a.show(tech.elonext.ai.design.Navigation.HOME); return; }
         core.prefs.edit().putInt("setup_step", step).apply();
         draw();
     }
@@ -84,10 +84,10 @@ final class SetupFlow {
                 break;
             }
             case 2: {
-                question("Respondo em voz alta?", "Com a voz ligada, eu falo as respostas e confirmo o que fiz.");
+                question("Respondo em voz alta?", "Começo só por texto. Se você ligar, eu falo as respostas quando usar a voz.");
                 Switch speak = Ui.target(new Switch(a));
                 speak.setText("Respostas faladas"); speak.setTextColor(Ui.TEXT); speak.setTextSize(16);
-                speak.setChecked(core.prefs.getBoolean("voice_speak", true));
+                speak.setChecked(core.prefs.getBoolean("voice_speak", false));
                 Ui.add(box, speak);
                 save = () -> core.prefs.edit().putBoolean("voice_speak", speak.isChecked()).apply();
                 break;

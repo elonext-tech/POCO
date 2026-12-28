@@ -29,6 +29,40 @@ public final class Notes {
         return out;
     }
 
+    public static final class Note {
+        public final long id, created; public final String list, text;
+        Note(long id, String list, String text, long created) { this.id = id; this.list = list; this.text = text; this.created = created; }
+        /** A note written on its own, not an item of a list. */
+        public boolean free() { return NOTES.equals(list); }
+    }
+
+    /** Everything kept, the newest first. */
+    public List<Note> all() {
+        List<Note> out = new ArrayList<>();
+        for (Db.Row r : db.query("SELECT id, list, text, created FROM notes ORDER BY id DESC")) out.add(new Note(r.num("id"), r.str("list"), r.str("text"), r.num("created")));
+        return out;
+    }
+
+    /** Written on the screen. Null when it was kept; otherwise why it was not. The rule against secrets is the one of the voice. */
+    public String write(String text) {
+        String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) return "Escreva a nota antes de salvar.";
+        if (tech.elonext.ai.memory.FactExtractor.looksSecret(t)) return SECRET;
+        add(NOTES, t);
+        return null;
+    }
+
+    public String edit(long id, String text) {
+        String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) return "Escreva a nota antes de salvar.";
+        if (tech.elonext.ai.memory.FactExtractor.looksSecret(t)) return SECRET;
+        return db.update("UPDATE notes SET text = ? WHERE id = ?", t, id) > 0 ? null : "Essa nota não existe mais.";
+    }
+
+    public boolean delete(long id) { return db.update("DELETE FROM notes WHERE id = ?", id) > 0; }
+
+    private static final String SECRET = "Isso parece senha ou código, e eu não guardo esse tipo de coisa.";
+
     /** The answer, or null when the words are not about notes or lists. */
     public String handle(String said) {
         String raw = said.trim().replaceAll("[?!.]+$", "").trim(), t = Text.foldSameLength(raw);
@@ -56,7 +90,7 @@ public final class Notes {
         }
         if ((m = NOTE.matcher(t)).matches()) {
             String text = raw.substring(m.start(1), m.end(1)).trim();
-            if (tech.elonext.ai.memory.FactExtractor.looksSecret(text)) return "Isso parece senha ou código, e eu não guardo esse tipo de coisa.";
+            if (tech.elonext.ai.memory.FactExtractor.looksSecret(text)) return SECRET;
             add(NOTES, text);
             return "Anotado: " + text + ".";
         }

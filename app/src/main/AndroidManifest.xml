@@ -54,8 +54,8 @@
     <application
         android:name=".ElxApp"
         android:label="${appLabel}"
-        android:icon="@drawable/ic_mark"
-        android:roundIcon="@drawable/ic_mark"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"

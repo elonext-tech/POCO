@@ -85,7 +85,7 @@ final class OwnerRecognition {
     String verifyLine(byte[] jpeg) {
         if (!store.exists()) return null;
         ModelSpec s = model();
-        if (s == null) return "Para eu reconhecer você, instale o reconhecimento do dono em Central › Modelos.";
+        if (s == null) return "Para eu reconhecer você, instale o reconhecimento do dono em Módulos › Modelos.";
         OwnerProfile p = null;
         OwnerFace.Observation o = null;
         try {

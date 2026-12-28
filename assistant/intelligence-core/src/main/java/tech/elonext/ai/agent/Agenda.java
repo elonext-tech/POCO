@@ -20,6 +20,18 @@ public final class Agenda {
     public static LocalDate first(String range, LocalDate today) { return "tomorrow".equals(range) ? today.plusDays(1) : today; }
     public static int days(String range) { return "week".equals(range) ? 7 : 1; }
 
+    /** What happens on one day, all-day events first; an event that crosses midnight belongs to each day it touches. */
+    public static List<Event> on(List<Event> events, LocalDate day, ZoneId zone) {
+        List<Event> l = new ArrayList<>();
+        for (Event e : events) {
+            ZoneId z = e.allDay ? ZoneOffset.UTC : zone;
+            long from = day.atStartOfDay(z).toInstant().toEpochMilli(), to = day.plusDays(1).atStartOfDay(z).toInstant().toEpochMilli();
+            if (e.begin < to && (e.begin >= from || e.end > from)) l.add(e);
+        }
+        l.sort(Comparator.comparing((Event e) -> !e.allDay).thenComparingLong(e -> e.begin));
+        return l;
+    }
+
     public static String describe(List<Event> events, String range, ZonedDateTime now) {
         LocalDate from = first(range, now.toLocalDate()), to = from.plusDays(days(range));
         String when = "today".equals(range) ? "hoje" : "tomorrow".equals(range) ? "amanhã" : "nos próximos sete dias";

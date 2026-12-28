@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Titanium Edition primitives (tech.elonext.ai.design.Palette); the window starts on obsidian, no white flash. -->
-    <color name="bg">#FF0C0F12</color>
-    <color name="accent">#FF267DFF</color>
-    <!-- Widget (ShortcutWidget): Carbono, Titânio, Branco platinado and Azul ativo from design/Palette. -->
-    <color name="surface">#FF181D20</color>
-    <color name="line">#FF343940</color>
-    <color name="text">#FFDFE2E5</color>
-    <color name="accent_active">#FF6FB1FF</color>
+    <!-- Design System V4 primitives (tech.elonext.ai.design.Palette); the window starts on graphite, no white flash. -->
+    <color name="bg">#FF111214</color>
+    <color name="accent">#FFFF8A24</color>
+    <!-- Widget (ShortcutWidget) and dialogs. -->
+    <color name="surface">#FF25272B</color>
+    <color name="line">#FF34363A</color>
+    <color name="text">#FFF4F2ED</color>
+    <color name="muted">#FFA6A8AD</color>
+    <color name="accent_active">#FFFF8A24</color>
+    <color name="light_accent">#FFA34A00</color>
+    <color name="light_text">#FF111214</color>
+    <color name="light_surface">#FFFFFFFF</color>
 </resources>
