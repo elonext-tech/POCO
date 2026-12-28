@@ -5,7 +5,6 @@ import android.app.Application
 import android.content.ComponentName
 import android.content.Intent
 import android.content.IntentFilter
-import android.provider.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -38,26 +37,6 @@ class PhoneAccessTest {
         assertEquals(Manifest.permission.READ_CALENDAR, asked.getStringExtra("permission"))
         shadowOf(app).grantPermissions(Manifest.permission.READ_CALENDAR)
         assertNull(device.missing(Kind.CALENDAR))
-    }
-
-    @Test fun specialAccessesOpenTheirExplanationFirst() {
-        for (said in listOf("lê minhas notificações", "rola a tela para baixo")) {
-            assertFalse(said, run(said).ok)
-            val opened = shadowOf(app).nextStartedActivity
-            assertEquals(MainActivity::class.java.name, opened.component?.className)
-            assertEquals(PermissionCenter.SCREEN, MainActivity.screenFor(opened))
-        }
-    }
-
-    @Test fun anotherAppsServiceIsNotMistakenForOurs() {
-        val c = app.contentResolver
-        Settings.Secure.putString(c, "enabled_notification_listeners", "com.outro/com.outro.Leitor:null")
-        Settings.Secure.putString(c, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, "com.outro/tech.elonext.ai.app.ScreenTouch")
-        assertFalse(NoticeReader.allowed(app)); assertFalse(ScreenTouch.allowed(app))
-        Settings.Secure.putString(c, "enabled_notification_listeners", "com.outro/com.outro.Leitor:" + NoticeReader.name(app).flattenToString())
-        Settings.Secure.putString(c, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, ComponentName(app, ScreenTouch::class.java).flattenToShortString())
-        assertTrue(NoticeReader.allowed(app)); assertTrue(ScreenTouch.allowed(app))
-        assertTrue("ligado, mas o Android ainda não conectou", run("rola a tela para baixo").text.contains("ainda não ligou"))
     }
 
     @Test fun rolesOpenWhateverAppThePhoneHas() {

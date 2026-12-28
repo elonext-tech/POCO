@@ -23,6 +23,8 @@ import java.util.List;
  * while the owner keeps "Acesso às notificações" on in Android, and an answer goes out only after the confirmation.
  */
 public final class NoticeReader extends NotificationListenerService {
+    static final boolean PRESENT = true;
+    static final String WHY = "";
     private static volatile NoticeReader live;
 
     @Override public void onListenerConnected() { live = this; }
@@ -30,6 +32,12 @@ public final class NoticeReader extends NotificationListenerService {
     @Override public void onDestroy() { live = null; super.onDestroy(); }
 
     static ComponentName name(Context c) { return new ComponentName(c, NoticeReader.class); }
+
+    /** Android's screen that gives or takes back the access. */
+    static Intent screen(Context c) {
+        return android.os.Build.VERSION.SDK_INT >= 30 ? new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+            .putExtra(android.provider.Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, name(c).flattenToString()) : new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
+    }
 
     static boolean allowed(Context c) {
         String on = android.provider.Settings.Secure.getString(c.getContentResolver(), "enabled_notification_listeners");

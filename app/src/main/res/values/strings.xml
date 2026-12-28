@@ -11,5 +11,4 @@
     <string name="tile_listen">Ouvir</string>
     <string name="assistant_label">ELONEXT</string>
     <string name="process_text_label">Perguntar ao ELONEXT</string>
-    <string name="screen_touch_description">Toca, rola e escreve em outros aplicativos quando você pede ao ELONEXT, como "abre o YouTube e clica em buscar". A tela só é lida durante o pedido; nada é guardado nem enviado. Não mexe em senhas, bancos nem jogos.</string>
 </resources>

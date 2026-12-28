@@ -18,6 +18,7 @@ import java.util.List;
  * one request, password fields come without their text, and games are left alone.
  */
 public final class ScreenTouch extends AccessibilityService implements ScreenAgent.Screen {
+    static final boolean PRESENT = true;
     private static volatile ScreenTouch live;
     private static final int MAX_NODES = 700, MAX_DEPTH = 45;
 

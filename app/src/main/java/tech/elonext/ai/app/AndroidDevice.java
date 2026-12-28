@@ -52,6 +52,9 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case CAMERA: return pm.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) ? null : "Este celular não tem câmera.";
             case VISION: return !pm.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) ? "Este celular não tem câmera." : missingEyes("look");
             case SCREEN_LOOK: return missingEyes("read");
+            case NOTICES: return NoticeReader.PRESENT ? null : NoticeReader.WHY + "Eu abro o aplicativo de mensagens ou de música para você: diga \"abre o WhatsApp\".";
+            case REPLY: return NoticeReader.PRESENT ? null : NoticeReader.WHY + "Para responder, diga \"manda no WhatsApp dizendo\" e a mensagem: eu deixo o texto pronto e você envia.";
+            case TOUCH: return ScreenTouch.PRESENT ? null : "Esta versão do ELONEXT não toca na tela de outros aplicativos. Eu abro o aplicativo ou procuro nele: diga \"procura receita de bolo no YouTube\".";
             case SOUND: {
                 Core core = Core.existing();
                 return core == null || core.voice().soundsInstalled() ? null : "Para reconhecer sons, instale \"Sons do ambiente\" em Central, Inteligência, Modelos.";
@@ -100,7 +103,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
     }
 
     private DeviceCommands.Result touch(DeviceCommands.Command c, String pkg) {
-        ScreenTouch screen = ScreenTouch.live();
+        tech.elonext.ai.agent.ScreenAgent.Screen screen = ScreenTouch.live();
         if (screen == null) return new DeviceCommands.Result(false, "O Android ainda não ligou o toque na tela. Desligue e ligue o ELONEXT em Acessibilidade e peça de novo.");
         if (pkg != null) {
             Intent i = pkg.startsWith("role:") ? null : context.getPackageManager().getLaunchIntentForPackage(pkg);
@@ -187,6 +190,10 @@ final class AndroidDevice implements DeviceCommands.Executor {
     }
 
     private DeviceCommands.Result perform(DeviceCommands.Command c, String pkg) {
+        if (c.kind == DeviceCommands.Kind.NOTICES || c.kind == DeviceCommands.Kind.REPLY || c.kind == DeviceCommands.Kind.TOUCH) {
+            String no = unavailable(c.kind);
+            if (no != null) return new DeviceCommands.Result(false, no);
+        }
         // Voice is not authentication (§27): with the screen locked nothing is opened on the owner's behalf.
         // Media keys, volume and status readings open nothing, so they also work with the screen locked.
         switch (c.kind) {

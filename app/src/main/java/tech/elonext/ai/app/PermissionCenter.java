@@ -36,12 +36,12 @@ final class PermissionCenter {
         runtime(a, core, col, "Câmera", Manifest.permission.CAMERA, "Olhar algo quando você pede. A imagem não é guardada.", "\"Olha isso\", ler placas e textos");
 
         boolean notices = NoticeReader.allowed(a);
-        card(a, col, "Ler notificações", notices, "Ler a barra de notificações quando você pergunta. Códigos, senhas e bancos ficam escondidos. Só respondo depois do seu \"confirmo\".",
+        if (NoticeReader.PRESENT) card(a, col, "Ler notificações", notices, "Ler a barra de notificações quando você pergunta. Códigos, senhas e bancos ficam escondidos. Só respondo depois do seu \"confirmo\".",
             "\"Quem me mandou mensagem\", responder e \"que música é essa\"", notices ? "Mudar" : "Liberar", v -> special(a, notices, "Acesso às notificações",
-                "O Android vai mostrar a lista de aplicativos com acesso às notificações. Com o acesso ligado, o ELONEXT pode ver o texto dos avisos. Ele só olha quando você pergunta, não guarda e não envia nada.", noticeScreen(a)));
+                "O Android vai mostrar a lista de aplicativos com acesso às notificações. Com o acesso ligado, o ELONEXT pode ver o texto dos avisos. Ele só olha quando você pergunta, não guarda e não envia nada.", NoticeReader.screen(a)));
 
         boolean touch = ScreenTouch.allowed(a);
-        card(a, col, "Tocar na tela (acessibilidade)", touch, "Clicar, rolar e escrever em outros aplicativos quando você pede. Não mexo em senha, banco, pagamento nem jogo, e confirmo antes de enviar ou apagar.",
+        if (ScreenTouch.PRESENT) card(a, col, "Tocar na tela (acessibilidade)", touch, "Clicar, rolar e escrever em outros aplicativos quando você pede. Não mexo em senha, banco, pagamento nem jogo, e confirmo antes de enviar ou apagar.",
             "\"Abre o YouTube e clica em buscar\", rolar, voltar e abrir recentes", touch ? "Mudar" : "Liberar", v -> special(a, touch, "Acessibilidade",
                 "Com a acessibilidade ligada, o ELONEXT consegue ler e tocar na tela dos outros aplicativos. Ele só faz isso durante um pedido seu, não guarda o que lê e não envia nada. Escolha ELONEXT em \"Apps instalados\".",
                 new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
@@ -56,8 +56,9 @@ final class PermissionCenter {
         card(a, col, "Funcionar em segundo plano", free, "Alguns celulares encerram o assistente para economizar bateria. Este usa " + m.system + ". " + m.guide(), "Escuta contínua e lembretes na hora", "Abrir a tela do aplicativo", v -> open(a, app(a)));
 
         Ui.add(col, Ui.title(a, "O que eu não peço"));
-        Ui.add(col, Ui.card(a, Ui.body(a, "Contatos: você escolhe a pessoa na lista do Android.\nChamadas: eu abro o discador; quem liga é você.\nArquivos: você escolhe cada arquivo.\nSobreposição de tela: não uso.")));
-        if (Build.VERSION.SDK_INT >= 33) Ui.add(col, Ui.card(a, Ui.label(a, "O Android bloqueou a chave?"), Ui.body(a, "Em aplicativo instalado por arquivo, o Android protege notificações e acessibilidade. Se você confia nesta instalação: tela do aplicativo › menu ⋮ › \"Permitir configurações restritas\". Depois volte aqui."),
+        Ui.add(col, Ui.card(a, Ui.body(a, "Contatos: você escolhe a pessoa na lista do Android.\nChamadas: eu abro o discador; quem liga é você.\nArquivos: você escolhe cada arquivo.\nSobreposição de tela: não uso.\nSMS: não leio nem recebo; abro a mensagem pronta e você envia."
+            + (NoticeReader.PRESENT ? "" : "\nNotificações e toque na tela: esta versão não tem esses acessos."))));
+        if (NoticeReader.PRESENT && Build.VERSION.SDK_INT >= 33) Ui.add(col, Ui.card(a, Ui.label(a, "O Android bloqueou a chave?"), Ui.body(a, "Em aplicativo instalado por arquivo, o Android protege notificações e acessibilidade. Se você confia nesta instalação: tela do aplicativo › menu ⋮ › \"Permitir configurações restritas\". Depois volte aqui."),
             Ui.actions(a, Ui.button(a, "Abrir a tela do aplicativo", false, v -> open(a, app(a))))));
         return sv;
     }
@@ -82,11 +83,6 @@ final class PermissionCenter {
     /** Says what the access allows before Android's own screen; taking it back needs no warning. */
     private static void special(MainActivity a, boolean on, String title, String what, Intent screen) {
         if (on) open(a, screen, app(a)); else Ui.confirm(a, title, what, "Abrir o Android", () -> open(a, screen, app(a)));
-    }
-
-    private static Intent noticeScreen(MainActivity a) {
-        return Build.VERSION.SDK_INT >= 30 ? new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, NoticeReader.name(a).flattenToString())
-            : new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
     }
 
     static Intent app(android.content.Context c) { return new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", c.getPackageName(), null)); }

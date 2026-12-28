@@ -1,5 +1,7 @@
 # Homologação do aplicativo 0.13.0
 
+> **0.13.2:** a instalação da 0.13.1 no POCO foi bloqueada pelo Play Protect. Leitura de notificações e toque na tela saíram do APK; as linhas abaixo sobre eles valem só para a 0.13.0. Os 24 testes físicos atuais estão em `tools/homologation/app_physical.ps1`. Veja [PLAY_PROTECT.md](PLAY_PROTECT.md).
+
 Resultado real de cada cenário pedido. "Emulador" é Android 16 (API 36) x86_64 sem aceleração, sem modelos de IA: prova comportamento, não desempenho de POCO. "Teste" é teste automático no computador. Nada aqui foi visto em aparelho.
 
 | Cenário | Resultado | Onde |

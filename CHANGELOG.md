@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT 0.13.2 (2026-12-28)
+
+- O Play Protect bloqueou a 0.13.1 no POCO porque o APK declarava leitura de notificações e acessibilidade. Os dois serviços saíram do manifesto e do código. Falta confirmar a instalação no aparelho.
+- Quem pede uma função retirada ouve que esta versão não faz isso e qual é o caminho: abrir o aplicativo, texto pronto no WhatsApp ou busca no YouTube.
+- O APK de teste não é mais depurável.
+- Um teste e o montador do kit recusam APK com acesso bloqueado. O roteiro registra qual aviso o celular mostrou, e 6 dos 24 testes foram ajustados.
+- Causa, permissões e caminho pela Google Play: `docs/app/PLAY_PROTECT.md`.
+
 ## Aplicativo ELONEXT 0.13.1 (2026-12-27)
 
 - Correção: em celular sem cancelamento de eco, a própria voz do ELONEXT podia interromper a resposta. Agora o microfone espera a fala terminar, e a tela de voz avisa que interromper falando não funciona ali.

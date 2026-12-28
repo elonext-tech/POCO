@@ -8,7 +8,7 @@ O assistente do ELONEXT sobre os pilares do POCO. Voz, memória, automação, vi
 | Voice & Interaction | `assistant/voice-sherpa`, `VoiceStack`, `VoiceService`, papel de assistente do Android |
 | Android Agent | `DeviceCommands` (entende) e `AndroidDevice` (pede ao Android por Intents públicos) |
 | Memory & Learning | SQLite local com auditoria encadeada, lembretes, rotinas, biblioteca e pacotes offline |
-| Acesso ao aparelho | `PhoneRead` (agenda e dados), `NoticeReader` (notificações), `ScreenTouch` + `ScreenAgent` (toque na tela), `PermissionCenter`; cada um só funciona depois que o dono libera |
+| Acesso ao aparelho | `PhoneRead` (agenda e dados), `PermissionCenter`; notificações e toque na tela ficam em `src/restrito`, fora do APK ([por quê](../docs/app/PLAY_PROTECT.md)); cada um só funciona depois que o dono libera |
 | Notas e dia | `Notes` e `DailyRequests`: anotações, listas, tarefas e resumo do dia |
 | Runtime do aparelho | `PocoRuntime.kt`: pilares 01, 04, 05 e 06 apertam o orçamento do assistente e nunca o afrouxam. Aparelho fora do catálogo POCO recebe o perfil conservador |
 | Outras marcas | `PhoneMaker` orienta bateria e início automático; `AppRoles` abre discador, calculadora etc. pelo papel. Marca desconhecida segue o caminho do Android padrão. Exige arm64-v8a e Android 8.1 ou mais novo |
@@ -24,7 +24,7 @@ O APK `-homologacao` usa o pacote `tech.elonext.ai.homologacao` e o nome **ELONE
 2. Abra o **ELONEXT Teste** e siga a configuração. As permissões são pedidas no uso; negar uma não trava o resto.
 3. Em Central › Inteligência › Modelos, instale o conjunto indicado para o aparelho, de preferência no Wi-Fi e carregando. Cada arquivo é conferido por SHA-256.
 4. Para chamar com a tela apagada, ative a escuta em Central › Assistente › Voz. A notificação fixa mostra quando o microfone está ligado e tem os botões de pausar e parar.
-5. Central › Permissões mostra o que cada acesso faz e como liberar. Se o Android bloquear notificações ou acessibilidade, siga o aviso no fim dessa tela.
+5. Central › Permissões mostra o que cada acesso faz e como liberar.
 6. No HyperOS, em Configurações › Apps › ELONEXT Teste, ligue o início automático e escolha "Sem restrições" na bateria. O app não faz isso sozinho.
 
 Sem nenhum modelo já funcionam: comandos do celular, contas, datas, lembretes, memórias, rotinas e os fatos que vêm no app. Conversa livre e voz própria dependem dos modelos.

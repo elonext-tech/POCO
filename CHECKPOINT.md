@@ -1,13 +1,14 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-28 00:05 UTC. Versão 0.13.1 (1301).
+- **Atualizado:** 2026-12-28. Versão 0.13.2 (1302).
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro como primeiro aparelho homologado.
 - **Branch:** `claude/beautiful-cannon-i7wcnt`. O último commit é o topo do branch.
 - **main:** `4c690bd`, pilares 01 a 06. O proprietário decidiu testar no POCO antes do merge do PR 3.
-- **No APK:** ELONEXT ULTRA (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notificações, toque na tela, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
+- **No APK:** ELONEXT ULTRA (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
 - **Fora do APK:** pilares 02 e 07. O motivo está em `app/README.md`.
 - **Testes:** 1.102 no computador, 0 falhas, 51 pulados (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
 - **Corrigido nesta rodada:** notificações e agenda ficavam no histórico; compromisso que acaba à meia-noite aparecia no dia seguinte; mensagem de conversa não era reconhecida como mensagem; última letra de botões cortada.
+- **0.13.2:** sem leitura de notificações nem acessibilidade, que faziam o Play Protect bloquear a instalação no POCO. Correção ainda não confirmada no aparelho (`docs/app/PLAY_PROTECT.md`).
 - **0.13.1:** eco em aparelho sem cancelamento, nome e pedidos falados, kit de homologação. Comparação com os pilares 02 e 07: `docs/app/PILARES_02_07.md`.
 - **Pendente:** homologação no aparelho, assinatura com a chave atual, revisão independente, critérios físicos dos pilares, avaliação do pilar 07 com voz real.
 - **Bloqueios:** o POCO está ligado ao notebook por Wi-Fi, mas a sessão na nuvem não alcança a rede local; os testes físicos rodam no notebook, pelo kit; a chave de assinatura está só com o proprietário.

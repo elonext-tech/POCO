@@ -9,6 +9,8 @@ if (signRelease) signingFile.withInputStream { signing.load(it) }
 // -PelonextLite: mesmo pacote e mesmo código, sem o motor de GPU e sem o motor de processadores antigos.
 def lite = project.hasProperty('elonextLite')
 def appVersion = file('VERSION').text.trim()
+// Leitura de notificações e acessibilidade ficam fora do APK: o Play Protect bloqueia arquivo que as declare (docs/app/PLAY_PROTECT.md).
+def restricted = providers.gradleProperty('elonextRestrito').orNull == 'true'
 android {
     namespace = 'tech.elonext.ai.app'
     compileSdk = libs.versions.compileSdk.get().toInteger()
@@ -43,9 +45,15 @@ android {
             }
         }
     }
+    sourceSets {
+        main { java.directories.add(restricted ? 'src/restrito/java' : 'src/direto/java'); if (restricted) res.directories.add('src/restrito/res') }
+        if (restricted) ['debug', 'release'].each { t -> named(t) { manifest.srcFile 'src/restrito/AndroidManifest.xml' } }
+        test { kotlin.directories.add(restricted ? 'src/testRestrito/kotlin' : 'src/testDireto/kotlin') }
+    }
     buildTypes {
         // Instala ao lado do aplicativo assinado, sem tocar nos dados dele.
-        debug { applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao'; manifestPlaceholders['appLabel'] = 'ELONEXT Teste' }
+        // Não depurável: vai para um celular com dados pessoais, e a medição fica igual à do aplicativo final.
+        debug { debuggable = false; applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao'; manifestPlaceholders['appLabel'] = 'ELONEXT Teste' }
         release {
             minifyEnabled = false
             if (signRelease) signingConfig = signingConfigs.release

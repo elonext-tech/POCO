@@ -1,3 +1,18 @@
+# Build 0.13.2 (1302), candidata
+
+| | Homologação |
+|---|---|
+| Pacote | `tech.elonext.ai.homologacao`, arm64-v8a, SDK alvo 35, não depurável |
+| Assinatura | mesma chave de depuração da 0.13.0 e da 0.13.1 |
+| APK, SHA-256 | `098e87a99ebb84eb3e527bb5708673a471d8a1078da3f9c11ba273488461f5a0` |
+| Kit (25.353.652 bytes), SHA-256 | `3a359ce3cdf1ddc5428eb811593479d64c5076ce2820bb56f37ffa0606cfe8d8` |
+
+Verificado: 28 testes do aplicativo e lint, sem falhas; nenhum acesso bloqueado no manifesto nem no código; atualização da 0.13.0 no emulador sem desinstalar, com o histórico mantido e sem queda. O emulador não desenhou a tela de nenhum aplicativo, então as respostas foram conferidas pelo texto. O núcleo não mudou desde a 0.13.1 e não foi repetido.
+
+**Instalação no POCO: pendente.** Causa e correção: [PLAY_PROTECT.md](../../docs/app/PLAY_PROTECT.md).
+
+---
+
 # Build 0.13.1 (1301)
 
 Só a versão de homologação foi gerada. Ela sai dentro do kit de testes; o release sem assinatura continua sendo o da 0.13.0, abaixo.
