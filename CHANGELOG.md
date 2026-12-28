@@ -11,6 +11,7 @@
 - "Qual modelo você está usando", "quanto de memória livre" e "o que você aprendeu comigo" respondem sem o modelo de conversa.
 - Pedido de Pix, transferência ou pagamento recebe um não claro.
 - Teste automático e silencioso no celular, num arquivo BAT só: `tools/homologation/automatico`.
+- Só no APK de teste: uma entrada para o ADB (`TestEntry`), protegida pela permissão DUMP, porque o HyperOS recusa toques do ADB. As respostas a esses pedidos nunca são faladas.
 
 ## Aplicativo ELONEXT 0.13.2 (2026-12-28)
 

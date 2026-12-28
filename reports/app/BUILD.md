@@ -1,12 +1,10 @@
-# Build 0.13.3 (1303), compilada e não entregue
+# Build 0.13.3 (1303), entregue para a segunda rodada no POCO
 
-APK de homologação, SHA-256 `2c11b6a70c54dfa98951a853b2e67ab7d4aaa4a1e20f89d0e254b71280c47a51`, mesma chave de teste, sem acesso bloqueado pelo Play Protect. Núcleo: 1.030 testes, 0 falhas, 19 pulados. Aplicativo: 29, 0 falhas. Lint passou. Espera o relatório do POCO para juntar as correções.
+APK de teste arm64, SHA-256 `585bdd604ebd11577cfed94225f058cdacd49f0494e87e91db3efc84e4db2d82`, assinado com a mesma chave de teste da 0.13.2. BAT, SHA-256 `12869f5458703bbf30f2e0ed1a9964a762fb8963592becfaad95c8212e625a93`.
 
-Teste automático (BAT, 0.13.2), SHA-256 `8427db3918b68a8ab5d24e4276ad814e1ab1c08532db4e537df839633d827721`. Ensaiado por partes no emulador; ainda não executado no Windows nem no POCO.
+Núcleo: 1.030 testes, 0 falhas, 19 pulados. Aplicativo: 31 testes, 0 falhas. Lint e 28 regras de `tests/policy` passaram. Roteiro ensaiado por partes no emulador com `input` recusado e tela apagada, como no HyperOS. Esta versão ainda não rodou no POCO.
 
-As frases do BAT, rodadas no núcleo com o acervo do aplicativo: 11 falham na 0.13.2 (G1, F1, F3, F4, F6, L3, J1, J2, P3, M3 e R2) e nenhuma na 0.13.3.
-
----
+As frases do roteiro: 11 falham na 0.13.2 (G1, F1, F3, F4, F6, L3, J1, J2, P3, M3 e R2) e nenhuma na 0.13.3.
 
 # Build 0.13.2 (1302), candidata
 

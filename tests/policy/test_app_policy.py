@@ -82,6 +82,13 @@ class AppPolicy(unittest.TestCase):
         self.assertNotRegex(text, r"input swipe \$\(\$a", "toque longo faz o celular vibrar")
         self.assertEqual(re.findall(r'Ask "(confirmo)"', text), ["confirmo"], "só confirma apagar a memória que o próprio teste criou")
 
+    def test_adb_entry_exists_only_in_the_test_build_and_only_for_adb(self):
+        self.assertNotIn("TestEntry", (ROOT / "app/src/main/AndroidManifest.xml").read_text(encoding="utf-8"))
+        extra = (ROOT / "app/src/debug/AndroidManifest.xml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'android:name="(\.\w+)"', extra), [".TestEntry"])
+        self.assertIn('android:permission="android.permission.DUMP"', extra)
+        self.assertNotIn("uses-permission", extra)
+
 
 EXPORTED = {
     ".MainActivity", ".BridgeService", ".AssistantService", ".AssistantSessionService", ".Dictate", ".AssistEntry", ".ListenTile", ".ShareEntry",

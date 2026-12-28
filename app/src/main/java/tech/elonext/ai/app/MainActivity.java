@@ -75,8 +75,8 @@ import java.util.Set;
  * nothing is decorative. Work runs on Core's threads and results are posted back to the UI thread.
  */
 public final class MainActivity extends Activity {
-    private static final int REQ_DOC = 10, REQ_MODEL = 11, REQ_EXPORT = 12, REQ_IMPORT_MEM = 13, REQ_MIC = 14, REQ_NOTIF = 15, REQ_READ_IMAGE = 16, REQ_UNDERSTAND = 17, REQ_VIDEO = 18, REQ_PLUGIN = 19, REQ_SAVE_DOC = 20, REQ_ATTACH = 21, REQ_ENROLL = 22, REQ_AUDIO = 23, REQ_SCREEN = 24, REQ_ORGANIZE = 25;
-    static final int REQ_PACK = 26, REQ_SKILLS_IN = 27, REQ_LOCATION = 28;
+    private static final int REQ_DOC = 10, REQ_MODEL = 11, REQ_EXPORT = 12, REQ_IMPORT_MEM = 13, REQ_MIC = 14, REQ_NOTIF = 15, REQ_READ_IMAGE = 16, REQ_UNDERSTAND = 17, REQ_VIDEO = 18, REQ_PLUGIN = 19, REQ_SAVE_DOC = 20, REQ_ATTACH = 21, REQ_ENROLL = 22, REQ_SCREEN = 24, REQ_ORGANIZE = 25;
+    static final int REQ_AUDIO = 23, REQ_PACK = 26, REQ_SKILLS_IN = 27, REQ_LOCATION = 28;
     /** Set while a picker opened from the chat is open: its result is answered in the chat instead of a dialog. */
     private boolean attachFromChat;
     private volatile byte[] pendingDocBytes;
@@ -170,6 +170,7 @@ public final class MainActivity extends Activity {
         screenResultFrom(getIntent());
         if (saved == null) approvalFrom(getIntent());
         maybeShowTask();
+        arrived();
         core.ioThread.execute(() -> { core.ai.memory.consolidate(); core.indexPending(); Reminders.schedule(this); });
     }
 
@@ -214,6 +215,16 @@ public final class MainActivity extends Activity {
         runRoutineFrom(intent);
         screenResultFrom(intent);
         approvalFrom(intent);
+        arrived();
+    }
+
+    /** Left by another screen of this app, never by an intent: runs once when this one gets to the front. */
+    static java.util.function.Consumer<MainActivity> onFront;
+
+    private void arrived() {
+        java.util.function.Consumer<MainActivity> then = onFront;
+        onFront = null;
+        if (then != null) then.accept(this);
     }
 
     /**
@@ -795,8 +806,15 @@ public final class MainActivity extends Activity {
         ask(text);
     }
 
+    /** The same as writing in the field and touching Enviar. */
+    void typed(String text) { chatInput.setText(text); quiet = true; send(); quiet = false; }
+
+    /** A request from a test on a phone in use: the answer is written and never spoken. */
+    private boolean quiet;
+
     private void ask(String text) {
         busy = true;
+        final boolean silent = quiet;
         chatButtons.run();
         bubble(true, text, null);
         TextView[] meta = new TextView[1];
@@ -843,7 +861,7 @@ public final class MainActivity extends Activity {
                 busy = false;
                 core.warm(false);
                 chatButtons.run();
-                if (core.prefs.getBoolean("speak", false)) speakText(r.text);
+                if (!silent && core.prefs.getBoolean("speak", false)) speakText(r.text);
             });
         });
     }

@@ -7,6 +7,8 @@ tools/homologation/automatico/montar_bat.sh <apk debug> <áudio .ogg> <pasta de 
 ```
 
 - **Resultado:** `aprovado`, `reprovado` ou `pendente` para cada teste, com o motivo. O que exige voz, som, senha ou reinício sai sempre como pendente.
+- **HyperOS sem toques:** se o celular recusa `input` do ADB, o pedido entra por `TestEntry`, que só existe no APK de teste e exige a permissão DUMP (sistema e ADB). Passa pelas mesmas regras do botão Enviar. O relatório diz qual caminho foi usado; por ela, o teclado do celular não é testado.
+- **Tela:** só testa com a tela acesa e desbloqueada; apagada ou bloqueada, espera.
 - **Privacidade:** lê só a tela do ELONEXT. A exceção é o seletor de arquivos, no teste de voz. Não grava o conteúdo da agenda, de anotações nem de conversas, nem o IP ou o número de série.
 - **Volta atrás:** devolve o volume de mídia e a rede do aplicativo no fim, mesmo com erro. Se a janela for fechada no meio, a próxima execução devolve o volume.
 - **Sem internet:** corta a rede só do aplicativo de teste. O Wi-Fi do celular continua ligado.

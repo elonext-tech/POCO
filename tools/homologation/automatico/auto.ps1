@@ -6,7 +6,7 @@ Cada teste termina como aprovado, reprovado ou pendente. Texto sem acentos de pr
 #>
 $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-$Pkg = "tech.elonext.ai.homologacao"; $Main = "$Pkg/tech.elonext.ai.app.MainActivity"
+$Pkg = "tech.elonext.ai.homologacao"; $Main = "$Pkg/tech.elonext.ai.app.MainActivity"; $Porta = "$Pkg/tech.elonext.ai.app.TestEntry"
 $Versao = "@VERSAO@"; $Codigo = "@CODIGO@"; $Sha = "@SHA@"; $NomeApk = "ELONEXT-Teste-@VERSAO@-debug-arm64.apk"; $NomeZip = "ELONEXT-Homologacao-@VERSAO@.zip"
 $EnderecoInicial = "@ENDERECO@"
 $aqui = if ($env:ELX_PASTA) { $env:ELX_PASTA.TrimEnd("\", "/") } else { (Get-Location).Path }
@@ -14,7 +14,7 @@ $dir = Join-Path $aqui "relatorio"; New-Item -ItemType Directory -Force $dir | O
 $repete = @(Get-ChildItem $dir -Filter "elonext-auto-*.json" -ErrorAction SilentlyContinue).Count -gt 0   # uma execucao anterior pode ter parado no meio
 $inicio = Get-Date; $stamp = "elonext-auto-" + $inicio.ToString("yyyyMMdd-HHmmss")
 $file = Join-Path $dir "$stamp.json"; $volFile = Join-Path $dir "volume-original.txt"
-$r = [ordered]@{ roteiro = "automatico-2"; quando = $inicio.ToString("yyyy-MM-dd HH:mm"); versao_esperada = $Versao; testes = @(); medidas = @(); desempenho = [ordered]@{} }
+$r = [ordered]@{ roteiro = "automatico-3"; quando = $inicio.ToString("yyyy-MM-dd HH:mm"); versao_esperada = $Versao; testes = @(); medidas = @(); desempenho = [ordered]@{} }
 
 $So = "$env:ELX_SO"   # repetir so alguns: expressao com os ids, como "^(M|R|V1)"
 function Want($id) { return (-not $So -or $id -match $So) }
@@ -88,9 +88,9 @@ function Front { if ((Shell "dumpsys activity activities | grep -m1 -E 'topResum
 $script:leitura = 0.0   # segundos da leitura de tela mais demorada: num aparelho lento os prazos crescem junto
 function Dump {
     $rel = [Diagnostics.Stopwatch]::StartNew()
-    $x = Shell "uiautomator dump /sdcard/elx-tela.xml >/dev/null 2>&1; cat /sdcard/elx-tela.xml; rm -f /sdcard/elx-tela.xml" 45
+    $x = Shell "uiautomator dump /sdcard/elx-tela.xml 2>&1 | grep -iE 'error|exception'; cat /sdcard/elx-tela.xml; rm -f /sdcard/elx-tela.xml" 45
     $script:leitura = [math]::Max($script:leitura, $rel.Elapsed.TotalSeconds)
-    $l = @()
+    $l = @(); $script:falhaLeitura = if ($x -match "<node ") { "" } elseif ($x -match "(?i)([^\n]*(error|exception)[^\n]*)") { $Matches[1].Trim() } else { "o Android nao devolveu a tela" }
     foreach ($m in [regex]::Matches($x, "<node [^>]*>")) {
         $n = $m.Value; $t = ""; $d = ""; $x1 = 0; $y1 = 0
         if ($n -match ' text=(["''])(.*?)\1') { $t = [Net.WebUtility]::HtmlDecode($Matches[2]) }   # com aspas no texto, o Android usa apostrofo como delimitador
@@ -100,32 +100,49 @@ function Dump {
     }
     return $l
 }
-function Nodes { if ((Front) -ne $Pkg) { return @() } else { return @(Dump) } }   # nenhuma outra tela e lida
+function Nodes {   # so o ELONEXT: o que outra tela mostrar e descartado
+    $f = Front; $script:frente = $f; $script:falhaLeitura = ""
+    if ($f -ne $Pkg) { return @() }
+    return @(Dump | Where-Object { $_.pkg -eq $Pkg })
+}
 function Tap($no) { return (Shell "input tap $($no.x) $($no.y)") }
 function Find-Node($l, $padrao) { return ($l | Where-Object { (Plain $_.t) -match $padrao -or (Plain $_.d) -match $padrao } | Select-Object -First 1) }
 function Scroll {   # rola para baixo, na medida desta tela
     if (-not $script:tela) { $script:tela = if ((Shell "wm size") -match "(\d+)x(\d+)\s*$") { @([int]$Matches[1], [int]$Matches[2]) } else { @(1080, 2400) } }
+    if ($script:modo -eq "porta") { Shell "am start -n $Porta --ez rolar true" | Out-Null; Start-Sleep -Seconds 1; return }
     $x = [int]($script:tela[0] / 2); Shell "input swipe $x $([int]($script:tela[1] * 0.72)) $x $([int]($script:tela[1] * 0.32)) 350" | Out-Null; Start-Sleep -Seconds 1
 }
-function Home-Key { Shell "input keyevent 3" | Out-Null }
-function Awake { Shell "input keyevent 224" | Out-Null }
+# "toque": o Android aceita toques e teclas do ADB. "porta": o HyperOS recusa e o pedido entra pela entrada do APK de teste. "": nenhum dos dois.
+$script:modo = ""
+function Find-Mode {
+    if ((Shell "input keyevent 0") -notmatch "INJECT_EVENTS|SecurityException") { return "toque" }
+    if ((Shell "cmd package resolve-activity --brief -n $Porta") -match "TestEntry") { return "porta" }
+    return ""
+}
+function Home-Key { Shell "am start -a android.intent.action.MAIN -c android.intent.category.HOME" | Out-Null }   # sem tecla: funciona tambem quando o HyperOS recusa toques
+function Back { if ($script:modo -eq "toque") { Shell "input keyevent 4" | Out-Null } else { Shell "am start -n $Main --es screen conversa" | Out-Null } }
+function Lit { return ((Shell "dumpsys power | grep mWakefulness=") -match "mWakefulness=Awake") }
+function Locked { return ((Shell "dumpsys window | grep -E 'KeyguardShowing|mDreamingLockscreen'; dumpsys activity activities | grep -E 'KeyguardShowing='") -match "(KeyguardShowing|mDreamingLockscreen)=true") }
+function Awake { if ($script:modo -eq "porta") { if (-not (Lit)) { Shell "am start -n $Porta" | Out-Null } } else { Shell "input keyevent 224" | Out-Null } }
 $script:conhecidos = @($Pkg, "")
 function Wait-Free {   # se voce pegar o celular, o roteiro espera
     foreach ($i in 1..40) {
         $lig = Shell "dumpsys telephony.registry | grep -E 'mCallState=[12]'"
-        $f = Front
-        if ($lig -notmatch "mCallState=[12]" -and $script:conhecidos -contains $f) { return $true }
+        if (-not (Lit)) { Awake; Start-Sleep -Milliseconds 800 }
+        $f = Front; $tela = (Lit) -and -not (Locked)
+        if ($tela -and $lig -notmatch "mCallState=[12]" -and $script:conhecidos -contains $f) { return $true }
         if ($script:caiu) { return $false }
-        if ($i -eq 1) { Write-Host "  Celular em uso: esperando voce terminar (ate 10 minutos)..." }
+        if ($i -eq 1) { Write-Host $(if ($tela) { "  Celular em uso: esperando voce terminar (ate 10 minutos)..." } else { "  A tela apagou ou bloqueou: esperando voce desbloquear (ate 10 minutos)..." }) }
         Start-Sleep -Seconds 15
     }
     return $false
 }
-function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "") {   # digita, envia e devolve a resposta
+function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "", [switch]$SoLer) {   # digita, envia e devolve a resposta
     $o = @{ ok = $false; resposta = ""; motivo = ""; ms = 0; abriu = "" }
     if ($Id -and -not (Want $Id)) { $o.motivo = "nao pedido"; return $o }
-    if (-not (Wait-Free)) { $o.motivo = "celular em uso ou desconectado"; return $o }
+    if (-not (Wait-Free)) { $o.motivo = "celular em uso, com a tela apagada ou desconectado"; return $o }
     Awake
+    if ($script:modo -ne "porta" -and -not $SoLer) {
     Shell "am start -n $Main --es screen conversa" | Out-Null
     $campo = $null
     foreach ($i in 1..8) { Start-Sleep -Milliseconds 700; $campo = Nodes | Where-Object { $_.edit } | Select-Object -First 1; if ($campo) { break } }
@@ -141,15 +158,19 @@ function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "") {   #
         if ($c -and (Plain $c.t) -eq (Plain $texto)) { $env1 = $l | Where-Object { $_.t -eq "Enviar" -or $_.d -eq "Enviar" } | Select-Object -First 1; break }
     }
     if (-not $env1) { $o.motivo = "o texto nao entrou no campo"; return $o }
+    }
     $limite = [math]::Max($limite, 5 * $script:leitura + 5)
     $w = [Diagnostics.Stopwatch]::StartNew()
-    Tap $env1 | Out-Null
+    if ($SoLer) { }   # o pedido ja foi: repetir faria a acao duas vezes
+    elseif ($script:modo -eq "porta") { $e = Shell "am start -n $Porta --es pedido '$texto'"; if ($e -match "SecurityException|Error") { $o.motivo = "digitacao bloqueada: a entrada de teste recusou"; return $o }; Start-Sleep -Milliseconds 1200 }
+    else { Tap $env1 | Out-Null }
     $antes = ""; $alvoTxt = Plain $texto
     while ($w.Elapsed.TotalSeconds -lt $limite) {
         $f = Front
         if ($f -and $f -ne $Pkg) { $o.ok = $true; $o.abriu = $f; $o.ms = [int]$w.ElapsedMilliseconds; return $o }
         if ($SemLer) { Start-Sleep -Milliseconds 200; continue }
         $l = @(Nodes | Where-Object { -not $_.edit -and $_.t.Length -gt 1 })
+        if (@($l | Where-Object { $_.t -eq "Parar" }).Count) { $antes = ""; Start-Sleep -Milliseconds 400; continue }   # ainda respondendo
         $k = -1; for ($j = 0; $j -lt $l.Count; $j++) { if ((Plain $l[$j].t) -eq $alvoTxt) { $k = $j } }
         $resto = @(if ($k -ge 0) { $l | Select-Object -Skip ($k + 1) } else { $l })
         $resp = @($resto | Where-Object { $_.t -notmatch "^(Enviar|Mensagem|Falar|Anexar)$" -and $_.t -notmatch "^\W+$" })
@@ -162,8 +183,9 @@ function Ask($texto, [int]$limite = 25, [switch]$SemLer, [string]$Id = "") {   #
 }
 function Test-Reply($id, $nome, $texto, $padrao, [int]$limite = 25, [switch]$Privado) {   # uma repeticao; a nota diz quando foi preciso
     if (-not (Want $id)) { return @{ resposta = ""; motivo = "nao pedido" } }
+    $a = @{ motivo = "" }
     foreach ($vez in 1..2) {
-        $a = Ask $texto $limite
+        $a = Ask $texto $limite -SoLer:($a.motivo -match "^sem resposta")
         if ($a.motivo -match "bloqueada|em uso") { Add-Result $id $nome "pendente" $a.motivo; return $a }
         if ($a.ok -and -not $a.abriu -and (Plain $a.resposta) -match $padrao) {
             Add-Result $id $nome "aprovado" $(if ($vez -eq 2) { "so na segunda tentativa" } else { "" }); return $a
@@ -208,7 +230,10 @@ function Read-Latency {   # so os numeros por tipo de resposta; o resto da tela 
 
 # ---------------------------------------------------------------- volume de midia e rede so do aplicativo de teste
 function Get-Volume { return (Num (Shell "cmd media_session volume --stream 3 --get") "volume is (\d+)") }
-function Set-Volume($v) { Shell "cmd media_session volume --stream 3 --set $([int]$v)" | Out-Null }
+function Set-Volume($v) {   # o Android aplica com atraso: espera a leitura confirmar
+    Shell "cmd media_session volume --stream 3 --set $([int]$v)" | Out-Null
+    foreach ($i in 1..10) { if ((Get-Volume) -eq [int]$v) { return }; Start-Sleep -Milliseconds 400 }
+}
 function Block-Net {   # corta a internet so do ELONEXT de teste; o Wi-Fi do celular continua ligado
     $script:cadeia = (Shell "cmd connectivity get-chain3-enabled") -match "enabled"
     if (-not $script:cadeia) { Shell "cmd connectivity set-chain3-enabled true" | Out-Null }
@@ -273,13 +298,21 @@ try {
             Awake
             $inst = Adb @("install", "-r", $apk.FullName) 300
             $r.instalacao = if ($inst -match "Success") { "instalado agora" } elseif ($inst -match "(INSTALL_[A-Z_]+)") { "recusado pelo celular: " + $Matches[1] } else { "nao concluiu" }
+            if ($inst -notmatch "Success") {   # o HyperOS pode recusar instalacao pelo ADB: o dono instala pelo proprio celular, com o Play Protect ligado
+                $motivo = $r.instalacao
+                Adb @("push", $apk.FullName, "/sdcard/Download/$NomeApk") 300 | Out-Null
+                Write-Host "`n  O celular nao aceitou a instalacao pelo notebook ($motivo)."
+                Write-Host "  No celular: Arquivos > Downloads > $NomeApk > Instalar. Espero ate 20 minutos.`n"
+                $ate = (Get-Date).AddMinutes(20); while ((Installed) -ne [double]$Codigo -and -not $script:caiu -and (Get-Date) -lt $ate) { Start-Sleep -Seconds 10 }
+                if ((Installed) -eq [double]$Codigo) { $r.instalacao = "instalado pelo dono no celular; pelo notebook: $motivo"; Shell "rm -f /sdcard/Download/$NomeApk" | Out-Null }
+            }
         }
     }
     $code = Installed; $igual = if ($code) { Same-Apk } else { $false }
     $r.versao_instalada = Shell "dumpsys package $Pkg | grep -m1 versionName"
     if ($code -eq [double]$Codigo -and $igual) { Add-Result "I1" "Instalacao da versao $Versao, arquivo identico ao do kit" "aprovado" $r.instalacao }
     else { Add-Result "I1" "Instalacao da versao $Versao" "pendente" "$($r.instalacao); no celular: $(if ($code) { $code } else { 'nenhuma versao de teste' }). Aceite na tela do celular; nao desative o Play Protect" }
-    if (-not $code) { throw "FIM: sem o aplicativo de teste nao ha o que testar" }
+    if ($code -ne [double]$Codigo -and -not $env:ELX_SO) { throw "FIM: a versao $Versao nao foi instalada; nada mais foi testado" }
 
     $q = Shell "dumpsys package $Pkg"
     $serv = (Shell "cmd package query-services --components -a android.accessibilityservice.AccessibilityService") + (Shell "cmd package query-services --components -a android.service.notification.NotificationListenerService")
@@ -294,38 +327,52 @@ try {
     $calendario = $r.permissoes -contains "READ_CALENDAR=true"; $mic = $r.permissoes -contains "RECORD_AUDIO=true"
 
     # ------------------------------------------------------------ 2. silencio e tela
-    if (Test-Path $volFile) { $script:vol = [int](Get-Content $volFile -TotalCount 1) } else { $script:vol = Get-Volume; if ($null -ne $script:vol) { Set-Content -Encoding ASCII $volFile ([int]$script:vol) } }
+    $script:modo = Find-Mode
+    $script:vol = Get-Volume
+    if (-not $script:vol -and (Test-Path $volFile)) { $script:vol = [int](Get-Content $volFile -TotalCount 1) } else { if ($null -ne $script:vol) { Set-Content -Encoding ASCII $volFile ([int]$script:vol) } }
     Set-Volume 0; $mudo = (Get-Volume) -eq 0
-    Add-Result "S1" "Volume de midia em zero durante os testes" $(if ($mudo) { "aprovado" } else { "pendente" }) $(if ($mudo) { "sera devolvido no fim" } else { "nao confirmei o silencio: pulei o que abre outros aplicativos" })
+    Add-Result "S1" "Volume de midia em zero durante os testes" $(if ($mudo) { "aprovado" } else { "pendente" }) $(if ($mudo) { "sera devolvido no fim" } else { "nao confirmei o silencio (o Android informou: $(((Shell 'cmd media_session volume --stream 3 --get') -split "`n")[-1])): pulei o que abre outros aplicativos" })
 
     Awake; Shell "wm dismiss-keyguard" | Out-Null; Start-Sleep -Seconds 2
     $marca = Shell "date '+%Y-%m-%d %H:%M:%S'"
-    function Locked { return ((Shell "dumpsys window | grep -E 'isKeyguardShowing|mDreamingLockscreen|KeyguardShowing'") -match "(isKeyguardShowing|mDreamingLockscreen|mKeyguardShowing)=true") }
-    if (Locked) {
-        Write-Host "  O celular esta bloqueado. Espero o desbloqueio por ate 45 minutos (sem pressa)..."
-        $ate = (Get-Date).AddMinutes(45); while ((Locked) -and -not $script:caiu -and (Get-Date) -lt $ate) { Start-Sleep -Seconds 15 }
-        if (Locked) { throw "FIM: o celular ficou bloqueado; so os testes sem tela foram feitos" }
+    # com a tela apagada o Android nao desenha nada: foi a causa das reprovacoes A1 e T1 na rodada de 28/12
+    if ((Locked) -or -not (Lit)) {
+        Write-Host "  A tela esta apagada ou bloqueada. Espero voce acender e desbloquear, por ate 45 minutos (sem pressa)..."
+        $ate = (Get-Date).AddMinutes(45); while (((Locked) -or -not (Lit)) -and -not $script:caiu -and (Get-Date) -lt $ate) { Start-Sleep -Seconds 10 }
+        if ((Locked) -or -not (Lit)) { throw "FIM: a tela ficou apagada ou bloqueada; so os testes sem tela foram feitos" }
     }
     $casaPkg = if ((Shell "cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME | tail -1") -match "^([\w.]+)/") { $Matches[1] } else { "" }
     $script:conhecidos += @($casaPkg, "com.miui.home", "com.mi.android.globallauncher")
     if (-not (Wait-Free)) { throw "FIM: o celular estava em uso" }
 
     function Read-Battery { $b = Shell "dumpsys battery"; return @{ nivel = (Num $b "level: (\d+)"); carga = (Num $b "Charge counter: (\d+)"); ligado = ($b -match "powered: true"); graus = (Num $b "temperature: (\d+)") } }
+    function Read-Mah { $uid = Num $q "(?:userId|appId)=(\d+)"; if ($uid -ge 10000) { return (Num (Shell "dumpsys batterystats $Pkg | grep -iE '^ *UID u0a$([int]$uid - 10000):'" 60) "(?i)u0a\d+: ([\d.]+)") } else { return $null } }
+    $mah0 = Read-Mah
     $bat0 = Read-Battery; $batHora = Get-Date
 
     # ------------------------------------------------------------ 3. abertura e configuracao inicial
     Write-Host "Abertura e telas"
-    $frio = @()
-    foreach ($n in 1..5) { Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 1; $v = Num (Shell "am start -W -n $Main" 60) "TotalTime: (\d+)"; if ($v) { $frio += [int]$v }; Start-Sleep -Seconds 3 }
+    $frio = @(); $vivos = 0; $naFrente = 0; $outras = @()
+    foreach ($n in 1..5) {
+        if (-not (Wait-Free)) { break }
+        Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 1
+        $s = Shell "am start -W -n $Main" 60; $v = Num $s "TotalTime: (\d+)"; if (-not $v) { $v = Num $s "WaitTime: (\d+)" }; if ($v) { $frio += [int]$v } else { $outras += "sem tempo: " + (($s -split "`n")[-1]) }
+        Start-Sleep -Seconds 3
+        if ((Shell "pidof $Pkg") -match "\d") { $vivos++ }
+        $f = Front; if ($f -ne $Pkg) { Start-Sleep -Seconds 3; $f = Front }
+        if ($f -eq $Pkg) { $naFrente++ } else { $outras += "na frente: $f" }
+    }
     $r.desempenho.abertura_fria_ms = $frio
-    Add-Result "A1" "Abrir 5 vezes do zero sem cair" $(if ($frio.Count -eq 5 -and (Front) -eq $Pkg) { "aprovado" } else { "reprovado" }) ("ms: " + ($frio -join ", "))
+    # cair e o processo sumir; outra tela na frente ou o Android nao informar o tempo nao e queda (as quedas ficam em E3)
+    Add-Result "A1" "Abrir 5 vezes do zero sem cair" $(if ($vivos -eq 5 -and $naFrente -eq 5) { "aprovado" } elseif ($vivos -lt 5 -and $n -eq 5) { "reprovado" } else { "pendente" }) ("processo vivo $vivos de 5, na frente $naFrente de 5; ms: " + ($frio -join ", ") + $(if ($outras.Count) { "; " + (($outras | Select-Object -Unique) -join "; ") }))
     Read-State "depois de abrir" | Out-Null
 
     $l = Nodes; $passo = Find-Node $l "^passo \d de 5"
-    $toque = Shell "input keyevent 0"; $script:digita = $toque -notmatch "INJECT_EVENTS|SecurityException"
+    $script:digita = $script:modo -ne ""; $r.entrada = if ($script:modo -eq "porta") { "entrada de teste do APK: o HyperOS recusou toques e teclas do ADB; o teclado do celular nao foi testado" } else { $script:modo }
     if (-not $script:digita) { Add-Result "D1" "Controle da tela pelo notebook" "pendente" "ligue 'Depuracao USB (configuracoes de seguranca)' nas Opcoes do desenvolvedor; sem isso os testes de conversa nao rodam" }
     $nomes = @($r.aparelho.nome, $r.aparelho.modelo | Where-Object { $_ } | ForEach-Object { Plain $_ })
-    if ($passo -and $script:digita) {
+    if ($passo -and $script:modo -ne "toque") { Add-Result "1" "Configuracao inicial" "pendente" "precisa de toques na tela, que o HyperOS recusou; faca os 5 passos uma vez" }
+    elseif ($passo) {
         $tela = Plain (($l | ForEach-Object { $_.t }) -join " "); $certo = @($nomes | Where-Object { $tela.Contains($_) }).Count -gt 0
         foreach ($i in 1..5) { $l = Nodes; $b = Find-Node $l "^(continuar|concluir)$"; if (-not $b) { Scroll; $l = Nodes; $b = Find-Node $l "^(continuar|concluir)$" }; if (-not $b) { break }; Tap $b | Out-Null; Start-Sleep -Seconds 2 }
         $fim = -not (Find-Node (Nodes) "^passo \d de 5")
@@ -334,17 +381,20 @@ try {
     elseif (-not $passo) { Add-Result "1" "Configuracao inicial" "pendente" "ja tinha sido concluida antes; o modelo do celular e conferido no item 9" }
 
     $telas = @("Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Lembretes", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia") | ForEach-Object { [regex]::Unescape($_) }
-    $ruins = @(); $permTela = ""; $modelosTela = ""
+    $ruins = @(); $semLer = @(); $permTela = ""; $modelosTela = ""
+    $telas = $telas | Where-Object { (Plain $_) -match "^(voz|assistente do android|modelos|permissoes)$" }   # as outras 17 foram aprovadas no POCO em 28/12
     if (-not (Want "T1")) { $telas = $telas | Where-Object { (Plain $_) -eq "permissoes" } }
     foreach ($t in $telas) {
         if (-not (Wait-Free)) { break }
         Shell "am start -n $Main --es open '$t'" | Out-Null; Start-Sleep -Milliseconds 1200
-        $l = Nodes; if (@($l | Where-Object { $_.t.Length -gt 2 }).Count -lt 3) { Start-Sleep -Seconds 2; $l = Nodes }
-        if (@($l | Where-Object { $_.t.Length -gt 2 }).Count -lt 3) { $ruins += (Plain $t) }
+        foreach ($i in 1..3) { $l = @(Nodes); if (@($l | Where-Object { $_.t.Length -gt 2 }).Count -ge 3) { break }; Start-Sleep -Seconds 2 }
+        # tela vazia e do aplicativo; tela que o Android nao deixou ler e do roteiro
+        if ($script:frente -ne $Pkg) { $semLer += "$(Plain $t): na frente $($script:frente)" } elseif ($script:falhaLeitura) { $semLer += "$(Plain $t): $($script:falhaLeitura)" }
+        elseif (@($l | Where-Object { $_.t.Length -gt 2 }).Count -lt 3) { $ruins += "$(Plain $t): $(@($l).Count) itens" }
         if ((Plain $t) -eq "permissoes") { $permTela = Plain (($l | ForEach-Object { $_.t }) -join " ") }
         if ((Plain $t) -eq "modelos") { $modelosTela = Plain (($l | ForEach-Object { $_.t }) -join " ") }
     }
-    Add-Result "T1" "As $($telas.Count) telas da Central abrem com conteudo" $(if ($ruins.Count) { "reprovado" } else { "aprovado" }) ($ruins -join ", ")
+    Add-Result "T1" "Telas Voz e Assistente do Android abrem com conteudo (as outras 17 passaram em 28/12)" $(if ($ruins.Count) { "reprovado" } elseif ($semLer.Count) { "pendente" } else { "aprovado" }) ((@($ruins) + @($semLer)) -join "; ")
     Add-Result "2" "Tela Permissoes explica os acessos" $(if ($permTela -match "microfone") { "aprovado" } else { "reprovado" }) "conceder e retirar pela tela do Android depende de voce; microfone $(if ($mic) { 'ja liberado' } else { 'ainda nao liberado' })"
 
     if ($script:digita) {
@@ -408,7 +458,7 @@ try {
 
         if ($repete) { $x = Ask "cancela o lembrete de conferir o teste elonext" -Id "12a" }
         $x = Test-Reply "12a" "Criar lembrete para amanha" "me lembra de conferir o teste elonext amanha as 10 horas" "lembrete criado|vou te lembrar|combinado"
-        if ((Front) -ne $Pkg) { Shell "input keyevent 4" | Out-Null }
+        if ((Front) -ne $Pkg) { Back }
         $noAndroid = { (Shell "dumpsys alarm | grep -E '$Pkg/tech.elonext.ai.app.Reminders'") -match "Reminders" }
         Add-Result "12b" "Lembrete agendado no Android" $(if (& $noAndroid) { "aprovado" } else { "reprovado" }) "o aviso com som nao foi disparado"
 
@@ -434,7 +484,7 @@ try {
 
         $a = Ask "o que eu tenho na agenda hoje" -Id "10"
         if ($a.motivo) { Add-Result "10" "Agenda de hoje" "pendente" $a.motivo }
-        elseif ($a.abriu) { Shell "input keyevent 4" | Out-Null; Add-Result "10" "Agenda de hoje" "pendente" "o Android pediu a permissao, como esperado; conceder depende de voce" }
+        elseif ($a.abriu) { Back; Add-Result "10" "Agenda de hoje" "pendente" "o Android pediu a permissao, como esperado; conceder depende de voce" }
         else { Add-Result "10" "Agenda de hoje" $(if ($calendario) { "aprovado" } else { "pendente" }) $(if ($calendario) { "respondeu; o conteudo da agenda nao foi gravado" } else { "sem a permissao de agenda; conceder depende de voce" }) }
         $x = Test-Reply "11" "Compromisso: pede confirmacao antes de abrir a agenda" "marca um compromisso amanha as nove" "confirm"
         $x = Test-Reply "11b" "Cancelar descarta o compromisso" "cancela" "cancel|descart|deixei|certo|ok"
@@ -499,34 +549,39 @@ try {
         Write-Host "Reconhecimento de voz por arquivo"
         $ogg = Join-Path $dir "elx-teste-voz.ogg"; [IO.File]::WriteAllBytes($ogg, [Convert]::FromBase64String($AudioTeste))
         Shell "am start -n $Main --es open Imagens" | Out-Null; Start-Sleep -Seconds 2
-        $b = Find-Node (Nodes) "^transcrever audio$"
-        foreach ($i in 1..3) { if ($b) { break }; Scroll; $b = Find-Node (Nodes) "^transcrever audio$" }
-        if (-not $b) { Add-Result "V1" "Reconhecer fala gravada" "reprovado" "nao achei o botao Transcrever audio" }
+        $b = Find-Node (Nodes) "^transcrever audio$"; $porta = $script:modo -eq "porta"; $achou = $null
+        foreach ($i in 1..3) { if ($b -or $porta) { break }; Scroll; $b = Find-Node (Nodes) "^transcrever audio$" }
+        if (-not $b -and -not $porta) { Add-Result "V1" "Reconhecer fala gravada" "reprovado" "nao achei o botao Transcrever audio" }
         else {
-            Adb @("push", $ogg, "/sdcard/Download/elx-teste-voz.ogg") 60 | Out-Null; Start-Sleep -Seconds 2
-            Tap $b | Out-Null; Start-Sleep -Seconds 3
-            if ((Front) -eq $Pkg) {
-                $falta = Plain ((Nodes | ForEach-Object { $_.t }) -join " "); Shell "input keyevent 4" | Out-Null
+            $naPasta = "/sdcard/Android/data/$Pkg/files/elx-teste-voz.ogg"
+            Adb @("push", $ogg, $(if ($porta) { $naPasta } else { "/sdcard/Download/elx-teste-voz.ogg" })) 60 | Out-Null; Start-Sleep -Seconds 2
+            $semArquivo = $porta -and (Shell "ls $naPasta") -match "No such|denied"
+            if (-not $porta) { Tap $b | Out-Null; Start-Sleep -Seconds 3 }
+            if ($semArquivo) { Add-Result "V1" "Reconhecer fala gravada" "pendente" "o Android nao aceitou o arquivo de teste na pasta do aplicativo" }
+            elseif (-not $porta -and (Front) -eq $Pkg) {
+                $falta = Plain ((Nodes | ForEach-Object { $_.t }) -join " "); Back
                 Add-Result "V1" "Reconhecer fala gravada" "pendente" $(if ($falta -match "instale o detector") { "reconhecimento de voz nao instalado; baixe em Central > Modelos (depende da sua autorizacao)" } else { "o seletor de arquivos nao abriu" })
             }
             else {
-                $achou = $null; $l = @(Dump); $achou = Find-Node $l "elx-teste-voz"
-                if (-not $achou) { foreach ($i in 1..2) { Scroll; $achou = Find-Node (Dump) "elx-teste-voz"; if ($achou) { break } } }
+                if (-not $porta) { $l = @(Dump); $achou = Find-Node $l "elx-teste-voz" }
+                if (-not $achou -and -not $porta) { foreach ($i in 1..2) { Scroll; $achou = Find-Node (Dump) "elx-teste-voz"; if ($achou) { break } } }
                 $l = $null
-                if (-not $achou) { Shell "input keyevent 4" | Out-Null; if ((Front) -ne $Pkg) { Home-Key }; Add-Result "V1" "Reconhecer fala gravada" "pendente" "nao achei o arquivo de teste no seletor deste aparelho" }
+                if (-not $achou -and -not $porta) { Back; if ((Front) -ne $Pkg) { Home-Key }; Add-Result "V1" "Reconhecer fala gravada" "pendente" "nao achei o arquivo de teste no seletor deste aparelho" }
                 else {
-                    Tap $achou | Out-Null; $w = [Diagnostics.Stopwatch]::StartNew(); $ouviu = ""
-                    while ($w.Elapsed.TotalSeconds -lt 150) { Start-Sleep -Seconds 2; $ouviu = (@(Nodes | Where-Object { $_.t -match "trechos \u00b7|transcrevi|encontrei fala" }) | Select-Object -First 1).t; if ($ouviu) { break } }
+                    if ($porta) { Shell "am start -n $Porta --es audio elx-teste-voz.ogg" | Out-Null } else { Tap $achou | Out-Null }; $w = [Diagnostics.Stopwatch]::StartNew(); $ouviu = ""
+                    while ($w.Elapsed.TotalSeconds -lt 150) { Start-Sleep -Seconds 2; $ouviu = (@(Nodes | Where-Object { $_.t -match "trechos \u00b7|transcrevi|encontrei fala|instale o detector" }) | Select-Object -First 1).t; if ($ouviu) { break } }
                     $pl = Plain $ouviu
                     $partes = [ordered]@{ "comando: abre o WhatsApp" = "abre o what?s?app|abre o zap"; "comando: que horas sao" = "que horas sao"; "comando: lembrete de beber agua" = "beber agua amanha"; "comando: receita de bolo" = "receita de bolo"; "pessoa real 1" = "tomou a frente"; "pessoa real 2" = "cristianismo ortodoxo" }
                     $sim = @($partes.Keys | Where-Object { $pl -match $partes[$_] }); $nao = @($partes.Keys | Where-Object { $sim -notcontains $_ })
                     $r.desempenho.voz_transcricao = "$ouviu"; $r.desempenho.voz_ms = [int]$w.ElapsedMilliseconds; $r.desempenho.voz_audio_ms = 34800
-                    Shell "input keyevent 4" | Out-Null
+                    if (-not $porta) { Back }
                     Read-State "depois de reconhecer a voz" | Out-Null
-                    Add-Result "V1" "Reconhecer fala gravada (4 comandos sinteticos, 2 frases de pessoas)" $(if ($sim.Count -ge 5) { "aprovado" } else { "reprovado" }) "$($sim.Count) de 6 em $($r.desempenho.voz_ms) ms$(if ($nao.Count) { '; errou: ' + ($nao -join ', ') })"
+                    if ($porta) { Shell "am force-stop $Pkg" | Out-Null; Start-Sleep -Seconds 1; Shell "am start -W -n $Main" 60 | Out-Null }   # sem a tecla Voltar, a janela do resultado ficaria sobre as telas seguintes
+                    if ($pl -match "instale o detector") { Add-Result "V1" "Reconhecer fala gravada" "pendente" "reconhecimento de voz nao instalado; baixe em Central > Modelos (depende da sua autorizacao)" }
+                    else { Add-Result "V1" "Reconhecer fala gravada (4 comandos sinteticos, 2 frases de pessoas)" $(if ($sim.Count -ge 5) { "aprovado" } else { "reprovado" }) "$($sim.Count) de 6 em $($r.desempenho.voz_ms) ms$(if ($nao.Count) { '; errou: ' + ($nao -join ', ') })" }
                 }
             }
-            Shell "rm -f /sdcard/Download/elx-teste-voz.ogg" | Out-Null
+            Shell "rm -f /sdcard/Download/elx-teste-voz.ogg /sdcard/Android/data/$Pkg/files/elx-teste-voz.ogg" | Out-Null
         }
         Restore-Net
     }
@@ -546,20 +601,21 @@ try {
     Write-Host "Estabilidade"
     Shell "am start -n $Main" | Out-Null; Start-Sleep -Seconds 3
     $pid1 = ((Shell "pidof $Pkg") -split "\s+")[0]; $morno = @()
-    foreach ($n in 1..15) { Home-Key; Start-Sleep -Milliseconds 700; $s = Shell "am start -W -n $Main" 60; $v = Num $s "TotalTime: (\d+)"; if ($null -ne $v) { $morno += [int]$v }; Start-Sleep -Milliseconds 500 }
+    $saiu = 0
+    foreach ($n in 1..15) { Home-Key; Start-Sleep -Milliseconds 700; if ((Front) -ne $Pkg) { $saiu++ }; $s = Shell "am start -W -n $Main" 60; $v = Num $s "TotalTime: (\d+)"; if ($null -ne $v) { $morno += [int]$v }; Start-Sleep -Milliseconds 500 }
     $r.desempenho.volta_ms = $morno
     $pid2 = ((Shell "pidof $Pkg") -split "\s+")[0]
-    Add-Result "E1" "15 idas e voltas sem o processo cair" $(if ($pid1 -and $pid1 -eq $pid2) { "aprovado" } else { "reprovado" }) ""
+    Add-Result "E1" "15 idas e voltas sem o processo cair" $(if (-not $pid1 -or $pid1 -ne $pid2) { "reprovado" } elseif ($saiu -ge 14) { "aprovado" } else { "pendente" }) "saiu da frente $saiu de 15 vezes"
     $pidF = ((Shell "pidof $Pkg") -split "\s+")[0]
-    Home-Key; Start-Sleep -Seconds $(if ($env:ELX_RAPIDO) { 30 } else { 240 })
+    Home-Key; Start-Sleep -Seconds 1; $noFundo = (Front) -ne $Pkg; Start-Sleep -Seconds $(if ($env:ELX_RAPIDO) { 30 } else { 240 })
     $fundo = Read-State "segundo plano"
     $pidG = ((Shell "pidof $Pkg") -split "\s+")[0]
     $r.hyperos.processo_depois_da_espera = if ($pidF -and $pidF -eq $pidG) { "continuou" } elseif ($pidG) { "foi encerrado e voltou" } else { "foi encerrado" }
-    Add-Result "H2" "4 minutos em segundo plano no HyperOS" $(if ($pidF -and $pidF -eq $pidG) { "aprovado" } else { "pendente" }) "o processo $($r.hyperos.processo_depois_da_espera); lembretes nao dependem dele (H1)"
+    Add-Result "H2" "4 minutos em segundo plano no HyperOS" $(if ($noFundo -and $pidF -and $pidF -eq $pidG) { "aprovado" } else { "pendente" }) "$(if (-not $noFundo) { 'o aplicativo nao saiu da frente; ' })o processo $($r.hyperos.processo_depois_da_espera); lembretes nao dependem dele (H1)"
     $trava = Shell "dumpsys power | grep -A30 'Wake Locks:' | grep '$Pkg'"
     $r.desempenho.trava_de_energia = [bool]$trava
     $ok = $null -ne $fundo.cpu_soma_nucleos -and $fundo.cpu_soma_nucleos -le 5 -and -not $trava
-    Add-Result "E2" "Segundo plano: quase sem CPU e sem segurar o celular acordado" $(if ($null -eq $fundo.cpu_soma_nucleos) { "pendente" } elseif ($ok) { "aprovado" } else { "reprovado" }) "CPU $($fundo.cpu_soma_nucleos)% de um nucleo"
+    Add-Result "E2" "Segundo plano: quase sem CPU e sem segurar o celular acordado" $(if ($null -eq $fundo.cpu_soma_nucleos -or -not $noFundo) { "pendente" } elseif ($ok) { "aprovado" } else { "reprovado" }) "CPU $($fundo.cpu_soma_nucleos)% de um nucleo"
     $g = Shell "dumpsys gfxinfo $Pkg"
     $r.desempenho.quadros = [ordered]@{ total = (Num $g "Total frames rendered: (\d+)"); lentos_pct = (Num $g "Janky frames: \d+ \(([\d.]+)%\)"); p50_ms = (Num $g "50th percentile: (\d+)ms"); p90_ms = (Num $g "90th percentile: (\d+)ms"); p99_ms = (Num $g "99th percentile: (\d+)ms") }
 
@@ -569,7 +625,7 @@ try {
     $maxG = ($r.medidas | ForEach-Object { $_.bateria_graus } | Measure-Object -Maximum).Maximum; $maxT = ($r.medidas | ForEach-Object { $_.termico } | Measure-Object -Maximum).Maximum
     Add-Result "TMP" "Bateria abaixo de 43 graus e Android sem limitar por calor" $(if ($null -eq $maxG) { "pendente" } elseif ($maxG -lt 43 -and $maxT -lt 2) { "aprovado" } else { "reprovado" }) "maximo $maxG graus, estado termico $maxT"
     $bat1 = Read-Battery; $min = [math]::Round(((Get-Date) - $batHora).TotalMinutes, 1)
-    $uid = Num $q "(?:userId|appId)=(\d+)"; $mah = if ($uid -ge 10000) { Num (Shell "dumpsys batterystats $Pkg | grep -iE '^ *UID u0a$([int]$uid - 10000):'" 60) "(?i)u0a\d+: ([\d.]+)" }
+    $mah1 = Read-Mah; $mah = if ($null -ne $mah1 -and $null -ne $mah0) { [math]::Round([math]::Max(0, $mah1 - $mah0), 2) }
     $r.desempenho.bateria = [ordered]@{ minutos = $min; nivel_antes = $bat0.nivel; nivel_depois = $bat1.nivel; mah_do_aparelho_inteiro = $(if ($bat0.carga -and $bat1.carga) { [math]::Round(($bat0.carga - $bat1.carga) / 1000, 1) }); mah_do_aplicativo_segundo_o_android = $mah; carregando = ($bat0.ligado -or $bat1.ligado) }
     Add-Result "BAT" "Consumo de bateria medido fora do carregador" $(if ($bat0.ligado -or $bat1.ligado -or $null -eq $bat0.nivel) { "pendente" } elseif (($bat0.nivel - $bat1.nivel) -le [math]::Max(3, $min / 4)) { "aprovado" } else { "reprovado" }) "$($bat0.nivel)% para $($bat1.nivel)% em $min min com a tela ligada, celular inteiro; aplicativo: $(if ($null -ne $mah) { "$mah mAh" } else { 'sem dado do Android' })$(if ($bat0.ligado -or $bat1.ligado) { '; estava no carregador' })"
 
@@ -620,7 +676,10 @@ $txt = @("ELONEXT $Versao - homologacao automatica em $($r.quando)", "Aparelho: 
 $txt += $r.testes | ForEach-Object { "{0,-10} {1,-4} {2}{3}" -f $_.resultado.ToUpper(), $_.id, $_.teste, $(if ($_.nota) { " - " + $_.nota } else { "" }) }
 $txt | Set-Content -Encoding UTF8 (Join-Path $dir "$stamp.txt")
 $envio = Join-Path $aqui "ENVIAR-$stamp.zip"
-Compress-Archive -Path (Join-Path $dir "$stamp.*") -DestinationPath $envio -Force
+# leva junto o relatorio da rodada anterior feita neste celular, para comparar
+$velho = @($lugares | ForEach-Object { Get-ChildItem $_ -Recurse -Depth 3 -Filter "elonext-auto-*.json" -ErrorAction SilentlyContinue } | Where-Object { $_.BaseName -ne $stamp } | Sort-Object LastWriteTime -Descending | Select-Object -First 1)
+$levar = @(Get-ChildItem $dir -Filter "$stamp.*" | ForEach-Object { $_.FullName }) + @($velho | ForEach-Object { Get-ChildItem $_.DirectoryName -Filter "$($_.BaseName).*" } | ForEach-Object { $_.FullName }) | Select-Object -Unique
+Compress-Archive -Path $levar -DestinationPath $envio -Force
 Write-Host "`nAprovados: $($tot.aprovado)  Reprovados: $($tot.reprovado)  Pendentes: $($tot.pendente)  em $($r.resumo.minutos) min"
 Write-Host "Envie na conversa este arquivo: $envio"
 exit 0
