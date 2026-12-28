@@ -1,0 +1,1 @@
+{"id":"an_01","kind":"command","text":"Alarme para 07:30.","language":"pt","route":"local","confidence":1,"verified":false,"direct":false,"citations":[],"command":{"name":"set_alarm","args":{"time":"07:30"},"confirm":false},"learned":false,"latency_ms":2}

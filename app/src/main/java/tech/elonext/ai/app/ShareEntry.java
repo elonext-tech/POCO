@@ -11,28 +11,35 @@ import android.widget.Toast;
  * Objetivo 18: continuidade entre aplicativos iniciada pelo proprietário, só com APIs oficiais do Android (nenhum
  * serviço de acessibilidade). Recebe "Compartilhar" de texto ou imagem e "Perguntar ao ELONEXT" no menu do texto
  * selecionado (ACTION_PROCESS_TEXT). O texto vira o assunto da conversa ({@code Intelligence.noteShared}: limitado,
- * segredos redigidos, só na conversa); a imagem abre a visão sem câmera. Não desenha nada e fecha logo.
+ * segredos redigidos, só na conversa); a imagem abre a visão sem câmera. O texto só entra
+ * depois que o dono o vê e confirma: outro aplicativo em primeiro plano pode abrir esta tela sozinho.
  */
 public final class ShareEntry extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        if (saved == null) take(getIntent());
-        finish();
+        if (saved != null || !take(getIntent())) finish();
     }
 
-    private void take(Intent i) {
-        if (i == null) return;
+    /** True while the owner is being asked: another app in front can open this screen by itself, so nothing enters the conversation unseen. */
+    private boolean take(Intent i) {
+        if (i == null) return false;
         String type = i.getType() == null ? "" : i.getType();
         Uri image = Intent.ACTION_SEND.equals(i.getAction()) && type.startsWith("image/") ? stream(i) : null;
         if (image != null) {   // the vision flow with this picture, no camera
             startActivity(VisionActivity.picture(this, image, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
-            return;
+            return false;
         }
         CharSequence text = Intent.ACTION_PROCESS_TEXT.equals(i.getAction()) ? i.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
             : Intent.ACTION_SEND.equals(i.getAction()) ? i.getCharSequenceExtra(Intent.EXTRA_TEXT) : null;
-        if (text == null || text.toString().trim().isEmpty()) { Toast.makeText(this, "Não chegou nenhum texto.", Toast.LENGTH_SHORT).show(); return; }
-        Core core = Core.get(this);
+        if (text == null || text.toString().trim().isEmpty()) { Toast.makeText(this, "Não chegou nenhum texto.", Toast.LENGTH_SHORT).show(); return false; }
         String from = source(), said = text.toString();
+        Ui.dialog(this).setTitle("Usar este texto na conversa?").setMessage(tech.elonext.ai.util.Text.clip(said.trim(), 400))
+            .setPositiveButton("Usar", (d, w) -> use(from, said)).setNegativeButton("Descartar", null).setOnDismissListener(d -> finish()).show();
+        return true;
+    }
+
+    private void use(String from, String said) {
+        Core core = Core.get(this);
         core.aiThread.execute(() -> core.ai.noteShared(from, said));
         Toast.makeText(this, "Recebi o texto. Pergunte: \"resume isso\", \"traduz isso\", \"o que você sabe sobre isso\" ou \"me lembra disso amanhã\".", Toast.LENGTH_LONG).show();
         startActivity(new Intent(this, MainActivity.class).putExtra("screen", "conversa").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));

@@ -570,7 +570,10 @@ final class Ui {
         return theme.dark ? R.style.Dialog_Elonext : R.style.Dialog_Elonext_Light;
     }
 
-    static AlertDialog.Builder dialog(Activity a) { return new AlertDialog.Builder(a, dialogTheme()); }
+    static AlertDialog.Builder dialog(Activity a) {
+        if (theme == null) apply(choose(a, Core.get(a).prefs.getString("theme", "escuro")));   // the process started here, not in the main screen
+        return new AlertDialog.Builder(a, dialogTheme());
+    }
 
     static void confirm(Activity a, String title, String message, String yes, Runnable onYes) {
         dialog(a).setTitle(title).setMessage(message)

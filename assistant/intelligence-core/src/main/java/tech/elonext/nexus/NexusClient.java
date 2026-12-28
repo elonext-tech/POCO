@@ -1,0 +1,161 @@
+package tech.elonext.nexus;
+
+import java.io.*;
+import java.net.*;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import java.util.function.LongSupplier;
+
+/**
+ * Cliente da central ELONEXT NEXUS. Bloqueia: chame fora da linha de execução da tela. Nenhum comando do aparelho depende
+ * dele; sem conexão, o aplicativo segue com o que tem. Depois de uma falha, descansa um pouco em vez de insistir.
+ */
+public final class NexusClient {
+    /** Onde a credencial fica. No Android: arquivo cifrado com chave do Android Keystore, fora do backup. */
+    public interface TokenStore { String load(); void save(String tokenOrNull); }
+    public interface Listener { default void status(String s) { } default void piece(String s) { } /** Troca tudo o que já foi mostrado. */ default void replace(String s) { } }
+
+    private static final int MAX_REPLY = 2 << 20;
+    private static final long REST_MS = 30_000, MAX_REST_MS = 3_600_000, KEEP_MS = 30L * 86_400_000;
+    private final String base;
+    private final TokenStore tokens;
+    private final AnswerCache cache;
+    private final LongSupplier clock;
+    private volatile int connectMs = 3000, readMs = 25_000;
+    private volatile long restUntil;
+    private int failures;
+
+    public NexusClient(String baseUrl, TokenStore tokens, AnswerCache cache, LongSupplier clock) {
+        URI u = URI.create(baseUrl);
+        boolean here = "127.0.0.1".equals(u.getHost()) || "localhost".equals(u.getHost());
+        if (!"https".equals(u.getScheme()) && !("http".equals(u.getScheme()) && here)) throw new IllegalArgumentException("a central exige https");
+        base = baseUrl.replaceAll("/+$", ""); this.tokens = tokens; this.cache = cache; this.clock = clock;
+    }
+    public NexusClient timeouts(int connect, int read) { connectMs = connect; readMs = read; return this; }
+
+    /** Cadastrado e fora do período de descanso. Nunca espera a rede. */
+    public boolean ready() { return tokens.load() != null && clock.getAsLong() >= restUntil; }
+    public boolean registered() { return tokens.load() != null; }
+
+    /** Usa o convite, ou o código mostrado em outro aparelho para entrar na mesma conta. */
+    public void register(String appVersion, String deviceName, String invite, String linkCode) throws IOException {
+        Map<String, Object> m = new LinkedHashMap<>(); m.put("platform", "android"); m.put("app_version", appVersion); m.put("name", deviceName);
+        if (invite != null) m.put("invite", invite);
+        if (linkCode != null) m.put("link_code", linkCode);
+        String token = MiniJson.text(json("POST", "/v1/devices/register", m, null, null).get("token"));
+        if (token.isEmpty()) throw new IOException("a central não enviou a credencial");
+        tokens.save(token); restUntil = 0;
+    }
+
+    /** Pergunta. Com {@code listener}, as partes chegam enquanto são escritas. Sem conexão, devolve o que o aparelho guardou. */
+    public NexusAnswer ask(NexusQuestion q, Listener listener) throws IOException {
+        try {
+            requireReady();
+            Map<String, Object> m = listener == null ? json("POST", "/v1/ask", q.body(), q, null) : stream(q, listener);
+            NexusAnswer a = new NexusAnswer(m, false);
+            if (cache != null && a.answered() && a.verified && q.history.isEmpty()) cache.put(q.text, MiniJson.write(m), clock.getAsLong() + KEEP_MS);
+            return a;
+        } catch (IOException e) {
+            if (q.cancelled()) { InterruptedIOException x = new InterruptedIOException("cancelado"); x.initCause(e); throw x; }
+            String kept = cache == null || !q.history.isEmpty() ? null : cache.get(q.text, clock.getAsLong());
+            if (kept == null) throw e;
+            NexusAnswer a = new NexusAnswer(MiniJson.object(kept), true);
+            if (listener != null) listener.piece(a.text);
+            return a;
+        }
+    }
+
+    public static Map<String, Object> change(String collection, String id, long baseRev, Map<String, ?> dataOrNullToDelete) {
+        Map<String, Object> m = new LinkedHashMap<>(); m.put("collection", collection); m.put("id", id); m.put("base_rev", baseRev);
+        if (dataOrNullToDelete == null) m.put("deleted", true); else m.put("data", dataOrNullToDelete);
+        return m;
+    }
+    /** Envia até 100 mudanças e recebe as novidades desde {@code since}. Conflitos voltam em "conflicts", com a cópia do servidor. */
+    public Map<String, Object> sync(long since, List<Map<String, Object>> changes) throws IOException {
+        Map<String, Object> m = new LinkedHashMap<>(); m.put("since", since); if (changes != null && !changes.isEmpty()) m.put("changes", changes);
+        String key = UUID.randomUUID().toString();
+        try { return json("POST", "/v1/sync", m, null, key); }
+        catch (NexusException e) { if (e.status < 500) throw e; }
+        catch (IOException e) { /* a resposta pode ter se perdido: a mesma chave não repete o efeito */ }
+        return json("POST", "/v1/sync", m, null, key);
+    }
+    /** verdict: good, wrong, outdated ou unsafe. */
+    public void feedback(String answerId, String verdict) throws IOException { Map<String, Object> m = new LinkedHashMap<>(); m.put("answer_id", answerId); m.put("verdict", verdict); json("POST", "/v1/feedback", m, null, null); }
+    public Map<String, Object> capabilities() throws IOException { return json("GET", "/v1/capabilities", null, null, null); }
+    public void setConsent(String setting, boolean on) throws IOException { json("PATCH", "/v1/account", Collections.<String, Object>singletonMap(setting, on), null, null); }
+    /** Apaga a conta e tudo o que foi sincronizado, e esquece a credencial. */
+    public void deleteAccount() throws IOException { json("DELETE", "/v1/account", null, null, null); tokens.save(null); if (cache != null) cache.clear(); }
+
+    private void requireReady() throws IOException {
+        if (tokens.load() == null) throw new IOException("aparelho não cadastrado na central");
+        if (clock.getAsLong() < restUntil) throw new IOException("a central está em descanso depois de uma falha");
+    }
+    private HttpURLConnection open(String method, String path, Map<String, ?> body, NexusQuestion q, String key, String accept) throws IOException {
+        HttpURLConnection c = (HttpURLConnection) URI.create(base + path).toURL().openConnection();
+        if (q != null) q.using(c);
+        c.setConnectTimeout(connectMs); c.setReadTimeout(readMs); c.setUseCaches(false); c.setInstanceFollowRedirects(false);
+        // HttpURLConnection não conhece PATCH; a central aceita o método pelo cabeçalho.
+        if ("PATCH".equals(method)) { c.setRequestMethod("POST"); c.setRequestProperty("X-HTTP-Method-Override", "PATCH"); } else c.setRequestMethod(method);
+        c.setRequestProperty("Accept", accept);
+        String token = tokens.load(); if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
+        if (key != null) c.setRequestProperty("Idempotency-Key", key);
+        if (body != null) {
+            byte[] b = MiniJson.write(body).getBytes(StandardCharsets.UTF_8);
+            c.setDoOutput(true); c.setRequestProperty("Content-Type", "application/json; charset=utf-8"); c.setFixedLengthStreamingMode(b.length);
+            try (OutputStream o = c.getOutputStream()) { o.write(b); }
+        }
+        return c;
+    }
+    private Map<String, Object> json(String method, String path, Map<String, ?> body, NexusQuestion q, String key) throws IOException {
+        HttpURLConnection c = null;
+        try { c = open(method, path, body, q, key, "application/json"); check(c); Map<String, Object> m = MiniJson.object(all(c.getInputStream())); worked(); return m; }
+        catch (IOException e) { failed(e, q); throw e; }
+        finally { if (q != null) q.using(null); if (c != null && q != null && q.cancelled()) c.disconnect(); }
+    }
+    private Map<String, Object> stream(NexusQuestion q, Listener l) throws IOException {
+        HttpURLConnection c = null;
+        try {
+            c = open("POST", "/v1/ask/stream", q.body(), q, null, "text/event-stream"); check(c);
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(c.getInputStream(), StandardCharsets.UTF_8))) {
+                String event = "", line; int n = 0;
+                while ((line = r.readLine()) != null) {
+                    if ((n += line.length()) > MAX_REPLY) throw new IOException("resposta grande demais");
+                    if (line.startsWith("event: ")) { event = line.substring(7); continue; }
+                    if (!line.startsWith("data: ")) continue;
+                    Map<String, Object> m = MiniJson.object(line.substring(6));
+                    switch (event) {
+                        case "status": l.status(MiniJson.text(m.get("text"))); break;
+                        case "delta": l.piece(MiniJson.text(m.get("text"))); break;
+                        case "replace": l.replace(MiniJson.text(m.get("text"))); break;
+                        case "done": worked(); return m;
+                        case "error": throw new NexusException(500, MiniJson.text(m.get("code")), MiniJson.text(m.get("title")), 0);
+                        default: break;   // evento novo de uma versão futura
+                    }
+                }
+            }
+            throw new EOFException("a resposta parou antes do fim");
+        } catch (IOException e) { failed(e, q); throw e; }
+        finally { q.using(null); if (c != null) c.disconnect(); }
+    }
+    private void check(HttpURLConnection c) throws IOException {
+        int s = c.getResponseCode(); if (s / 100 == 2) return;
+        Map<String, Object> m = Collections.emptyMap();
+        try (InputStream in = c.getErrorStream()) { if (in != null) m = MiniJson.object(all(in)); } catch (IOException e) { /* erro sem corpo legível */ }
+        int retry = 0; try { String h = c.getHeaderField("Retry-After"); if (h != null) retry = Integer.parseInt(h.trim()); } catch (NumberFormatException e) { /* data: ignorada */ }
+        String code = MiniJson.text(m.get("code")), title = MiniJson.text(m.get("title"));
+        if (s == 401) tokens.save(null);
+        throw new NexusException(s, code.isEmpty() ? "http_" + s : code, title.isEmpty() ? "a central respondeu " + s : title, retry);
+    }
+    private static String all(InputStream in) throws IOException {
+        ByteArrayOutputStream o = new ByteArrayOutputStream(); byte[] b = new byte[8192];
+        for (int n; (n = in.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > MAX_REPLY) throw new IOException("resposta grande demais"); }
+        return new String(o.toByteArray(), StandardCharsets.UTF_8);
+    }
+    private synchronized void worked() { failures = 0; restUntil = 0; }
+    /** Pedido errado ou cancelado não é falha da central. O descanso dobra a cada falha seguida, até uma hora. */
+    private synchronized void failed(IOException e, NexusQuestion q) {
+        if (q != null && q.cancelled()) return;
+        if (e instanceof NexusException) { NexusException x = (NexusException) e; if (x.status != 429 && x.status < 500) return; if (x.retryAfter > 0) { restUntil = clock.getAsLong() + Math.min(MAX_REST_MS, x.retryAfter * 1000L); return; } }
+        restUntil = clock.getAsLong() + Math.min(MAX_REST_MS, REST_MS << Math.min(7, failures++));
+    }
+}

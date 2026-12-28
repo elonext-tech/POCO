@@ -452,6 +452,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case "wifi": return panels ? android.provider.Settings.Panel.ACTION_WIFI : android.provider.Settings.ACTION_WIFI_SETTINGS;
             case "internet": return panels ? android.provider.Settings.Panel.ACTION_INTERNET_CONNECTIVITY : android.provider.Settings.ACTION_WIRELESS_SETTINGS;
             case "modo avião": return android.provider.Settings.ACTION_AIRPLANE_MODE_SETTINGS;
+            case "não perturbe": return android.provider.Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS;
             case "bluetooth": return android.provider.Settings.ACTION_BLUETOOTH_SETTINGS;
             case "bateria": return Intent.ACTION_POWER_USAGE_SUMMARY;
             case "som": return android.provider.Settings.ACTION_SOUND_SETTINGS;

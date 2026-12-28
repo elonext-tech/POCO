@@ -34,6 +34,10 @@ class VoiceTrialTest {
         assertEquals(VoiceTrial.Outcome.NOT_UNDERSTOOD, t.add(q, "Cancela", "Batata frita com queijo", 0, 0, 0).outcome);
         assertEquals(VoiceTrial.Outcome.ASKED, t.add(q, "Modo silencioso", "Atuvar modos silencioso", 0, 0, 0).outcome);
         assertEquals(20, t.percent(q));
+        assertEquals(VoiceTrial.Cause.TRANSCRIPTION, t.rows().get(1).cause());
+        assertEquals(VoiceTrial.Cause.CAPTURE, t.rows().get(2).cause());
+        assertEquals(VoiceTrial.Cause.INTERPRETATION, new VoiceTrial(x -> x.equals("Cancela") ? "a" : "b", WakeWord.fromList(null)).add(q, "Cancela", "cancela.", 0, 0, 0).cause());
+        assertTrue(t.report("x", "y").contains("captação: 1; de transcrição: 3; de interpretação: 0"), t.report("x", "y"));
         assertTrue(t.line(q).contains("Faltam") && !t.line(q).contains("atingida"), "lista incompleta não atinge meta");
         assertTrue(t.report("x", "y").contains("outra ação"));
     }

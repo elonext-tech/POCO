@@ -1,0 +1,31 @@
+diff --git a/sdk/java/src/main/java/tech/elonext/nexus/NexusClient.java b/sdk/java/src/main/java/tech/elonext/nexus/NexusClient.java
+index 6ac0f00..91406a6 100644
+--- a/sdk/java/src/main/java/tech/elonext/nexus/NexusClient.java
++++ b/sdk/java/src/main/java/tech/elonext/nexus/NexusClient.java
+@@ -24,6 +24,7 @@ public final class NexusClient {
+     private volatile int connectMs = 3000, readMs = 25_000;
+     private volatile long restUntil;
+     private int failures;
++    private volatile java.util.function.Supplier<String> proof;
+ 
+     public NexusClient(String baseUrl, TokenStore tokens, AnswerCache cache, LongSupplier clock) {
+         URI u = URI.create(baseUrl);
+@@ -31,6 +32,8 @@ public final class NexusClient {
+         if (!"https".equals(u.getScheme()) && !("http".equals(u.getScheme()) && here)) throw new IllegalArgumentException("a central exige https");
+         base = baseUrl.replaceAll("/+$", ""); this.tokens = tokens; this.cache = cache; this.clock = clock;
+     }
++    /** Prova do aplicativo (App Check), sem segredo; null quando o aparelho não consegue uma. Chamada fora da linha da tela. */
++    public NexusClient proof(java.util.function.Supplier<String> p) { proof = p; return this; }
+     public NexusClient timeouts(int connect, int read) { connectMs = connect; readMs = read; return this; }
+ 
+     /** Cadastrado e fora do período de descanso. Nunca espera a rede. */
+@@ -99,6 +102,9 @@ public final class NexusClient {
+         c.setRequestProperty("Accept", accept);
+         String token = tokens.load(); if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
+         if (key != null) c.setRequestProperty("Idempotency-Key", key);
++        if (proof != null && (path.startsWith("/v1/devices/") || path.startsWith("/v1/ask"))) {   // só no cadastro e nas perguntas
++            String p = proof.get(); if (p != null && !p.isEmpty()) c.setRequestProperty("X-Firebase-AppCheck", p);
++        }
+         if (body != null) {
+             byte[] b = MiniJson.write(body).getBytes(StandardCharsets.UTF_8);
+             c.setDoOutput(true); c.setRequestProperty("Content-Type", "application/json; charset=utf-8"); c.setFixedLengthStreamingMode(b.length);

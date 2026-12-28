@@ -78,6 +78,7 @@ final class Core {
 
     final AndroidDevice executor;
     final Central central;
+    final Nexus nexus;
     /** Only the pictures the owner asked to keep. */
     final KeptPictures pictures;
 
@@ -119,7 +120,8 @@ final class Core {
         ai.setPictures(pictures);
         ai.setDocumentSink(new DocumentFolder(c));   // "faz uma planilha …" goes to Download/ELONEXT
         central = new Central(this, c);   // nothing leaves the phone before the owner connects it
-        ai.setCentral(central.client);
+        nexus = new Nexus(this, c);       // the same: off until the owner enters an account
+        ai.setCentral(new tech.elonext.ai.nexus.CentralChain(central.client, nexus.central()));
         ai.setOnlineSource(new WikipediaOnline(c));   // used only if the owner turns online search on (off by default)
         fullCatalog = Central.models(c, asset(c, "models.json"));
         catalog = new Edition.Live<>(Edition.models(fullCatalog, BuildConfig.LITE, heavyToo()));

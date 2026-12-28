@@ -849,7 +849,8 @@ final class VoiceStack {
                 d.intentConfidence = r.confidence;
                 d.result = r.route.name();
                 if (r.understood != null) d.understood = r.understood;
-                if (r.route == Response.Route.CLARIFY) { d.failedAt = VoiceDiagnostics.Stage.INTERPRETATION; d.reason = "intenção incerta: pediu esclarecimento"; }
+                if (r.text.startsWith("Não ouvi bem")) { d.failedAt = VoiceDiagnostics.Stage.RECOGNITION; d.reason = "transcrição duvidosa: pediu confirmação"; }
+                else if (r.route == Response.Route.CLARIFY) { d.failedAt = VoiceDiagnostics.Stage.INTERPRETATION; d.reason = "intenção incerta: pediu esclarecimento"; }
                 else if (r.route == Response.Route.ERROR) { d.failedAt = VoiceDiagnostics.Stage.EXECUTION; d.reason = r.text; }
                 // T35: the grounding note (or correction) came after the streamed sentences; it is said too.
                 boolean grounded = false;

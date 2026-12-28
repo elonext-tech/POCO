@@ -89,6 +89,12 @@ public final class BridgeService extends Service {
         }
     }
 
+    /** What this phone has installed and is doing is told only to an app the owner approved; the others learn only the protocol. */
+    private boolean approved(Caller c) {
+        ClientRegistry.Client cl = Core.get(this).clients.get(c.pkg, c.cert);
+        return cl != null && cl.state == ClientRegistry.State.APPROVED;
+    }
+
     private final IElonextBridge.Stub binder = new IElonextBridge.Stub() {
         @Override public int protocolVersion() { return ElonextClient.PROTOCOL; }
 
@@ -150,8 +156,8 @@ public final class BridgeService extends Service {
         }
 
         @Override public String contract() {
-            caller();
-            return BridgeContract.json(Core.get(BridgeService.this).engines.visionAvailable());
+            boolean known = approved(caller());
+            return BridgeContract.json(known && Core.get(BridgeService.this).engines.visionAvailable());
         }
 
         @Override public String askImage(String sessionId, String question, ParcelFileDescriptor image, String mime, int maxTokens, IElonextCallback cb) {
@@ -220,7 +226,7 @@ public final class BridgeService extends Service {
         }
 
         @Override public String health() {
-            caller();
+            if (!approved(caller())) return "{\"ok\":true,\"available\":false,\"reason\":\"not_approved\"}";
             Core core = Core.get(BridgeService.this);
             java.util.List<String> installed = new java.util.ArrayList<>();
             for (Router.Model x : core.engines.installed()) installed.add(x.id);
@@ -274,11 +280,12 @@ public final class BridgeService extends Service {
         }
 
         @Override public String status() {
-            caller();
+            boolean known = approved(caller());
             Core core = Core.get(BridgeService.this);
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("protocol", ElonextClient.PROTOCOL);
             m.put("version", BuildConfig.VERSION_NAME.replace("-lite", ""));
+            if (!known) { m.put("models", new java.util.ArrayList<>()); m.put("state", "not_approved"); return Json.write(m); }
             java.util.List<Object> models = new java.util.ArrayList<>();
             for (Router.Model x : core.engines.installed()) models.add(x.id);
             m.put("models", models);

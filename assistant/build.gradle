@@ -18,6 +18,8 @@ configure([project(':assistant:neural-contract'), project(':assistant:intelligen
     test {
         useJUnitPlatform()
         testLogging { events 'failed'; exceptionFormat = 'full' }
+        systemProperty 'fixtures', file('src/test/resources/nexus').path   // exemplos do contrato do NEXUS
+        systemProperty 'elx.nexus', System.getProperty('elx.nexus', '')
         systemProperty 'elx.models', System.getProperty('elx.models', '')
         systemProperty 'elx.engine', System.getProperty('elx.engine', '')
         systemProperty 'elx.gen', System.getProperty('elx.gen', 'qwen35-08b.gguf')

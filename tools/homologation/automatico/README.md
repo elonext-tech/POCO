@@ -14,6 +14,7 @@ tools/homologation/automatico/montar_bat.sh <apk debug> <áudio .ogg> <pasta de 
 - **Sem internet:** corta a rede só do aplicativo de teste. O Wi-Fi do celular continua ligado.
 - **Voz:** transcreve um arquivo gravado com quatro comandos sintéticos (Piper) e duas frases de pessoas do conjunto [FLEURS](https://huggingface.co/datasets/google/fleurs) (Google, CC BY 4.0). No computador, o Parakeet acertou as 6.
 - **Repetir só alguns:** defina `ELX_SO` com uma expressão dos ids, como `^(M|R|V1)`.
+- **Uso real:** `ELONEXT-Medir-Uso-Real-<versão>.bat`, ao lado do outro, observa por 15 minutos enquanto você joga ou deixa a tela apagada: processo, escuta ligada, calor, CPU e memória. Não toca em nada no celular e não guarda o nome dos outros aplicativos. Quem prova que a voz foi entendida é o "Teste de voz" do aplicativo.
 - **Módulos:** o resumo dá estado e nota de 0 a 10 para os 30 módulos: aprovados ÷ (aprovados + reprovados), só do que rodou no aparelho. Módulo sem teste fica "nao testado", sem nota.
 - **Limites escolhidos antes de medir:** 400 MB sem o modelo, bateria abaixo de 43 °C, comandos em até 500 ms (mediana do próprio aplicativo), CPU em segundo plano até 5% de um núcleo.
 - **Silêncio:** não aumenta o volume e não faz toque longo, que vibra. Uma regra em `tests/policy` confere isso.
