@@ -60,7 +60,7 @@ class PocoRuntime private constructor(
 
     private fun name(s: EngineSnapshot): String {
         val name = s.device.commercialName.value ?: s.device.modelCode.value ?: "sem nome informado"
-        return if (s.device.isPoco == true) "$name (catálogo POCO)" else name
+        return name
     }
 
     companion object {
@@ -70,7 +70,7 @@ class PocoRuntime private constructor(
             val engine = try {
                 PocoEngineFactory.create(context)
             } catch (e: RuntimeException) {
-                failed.accept("POCO Engine: ${e.message}")
+                failed.accept("leitura do aparelho: ${e.message}")
                 return null
             }
             return try {
@@ -89,7 +89,7 @@ class PocoRuntime private constructor(
                 }
                 PocoRuntime({ engine.snapshot.value }, thermal, memory, battery)
             } catch (e: RuntimeException) {
-                failed.accept("runtime POCO: ${e.message}")
+                failed.accept("modelos do aparelho: ${e.message}")
                 null
             }
         }

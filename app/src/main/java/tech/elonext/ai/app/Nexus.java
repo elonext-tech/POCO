@@ -68,7 +68,9 @@ final class Nexus {
 
     private void joined(String how) {
         sync.forget();   // it may be another account: nothing of the previous one is assumed
-        core.prefs.edit().putBoolean(ON, true).putBoolean(JOINED, true).remove(LAST).apply();
+        android.content.SharedPreferences.Editor e = core.prefs.edit().putBoolean(ON, true).putBoolean(JOINED, true).remove(LAST);
+        for (NexusSync.Kind k : NexusSync.Kind.values()) e.remove(allowed(k));   // what one account could receive is not allowed to the next
+        e.apply();
         problem = "";
         core.ai.audit.record("nexus", "app", how);
         schedule();

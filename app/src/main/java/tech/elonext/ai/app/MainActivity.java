@@ -102,6 +102,7 @@ public final class MainActivity extends Activity {
     private String current = "";
     private String pendingModelImport;
     private SpeechRecognizer recognizer;
+    private static final String PHONE_EARS = "phone_ears_allowed";
 
     // Chat state survives screen switches.
     private View chatView;
@@ -1186,13 +1187,22 @@ public final class MainActivity extends Activity {
         });
     }
 
-    /** Without the own recognizer, the one the phone offers, asked to stay offline. */
+    /**
+     * Without the own recognizer, the one the phone offers. From Android 12 on there is one that never leaves the device;
+     * any other may send the sound to its maker, so it is used only after the owner says yes once.
+     */
     private void phoneRecognizer() {
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+        boolean local = android.os.Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
+        if (!local && SpeechRecognizer.isRecognitionAvailable(this) && !core.prefs.getBoolean(PHONE_EARS, false)) {
+            Ui.confirm(this, "Usar o reconhecimento do celular?", "A voz do ELONEXT não está instalada. O reconhecimento deste celular pode enviar o som pela internet ao fabricante ou ao Google. "
+                + "Para ouvir sem internet, baixe a voz em Ajustes › Voz e fala.", "Usar o do celular", () -> { core.prefs.edit().putBoolean(PHONE_EARS, true).apply(); phoneRecognizer(); });
+            return;
+        }
+        if (!local && !SpeechRecognizer.isRecognitionAvailable(this)) {
             ended(tech.elonext.ai.design.RobotState.ERROR, "Falta o reconhecimento de voz. Baixe a voz em Ajustes › Voz e fala, ou escreva em Texto.");
             return;
         }
-        if (recognizer == null) recognizer = SpeechRecognizer.createSpeechRecognizer(this);
+        if (recognizer == null) recognizer = local ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this) : SpeechRecognizer.createSpeechRecognizer(this);
         recognizer.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle b) { phoneEars = "ouvindo"; face(); }
             @Override public void onBeginningOfSpeech() { }
@@ -2840,7 +2850,7 @@ public final class MainActivity extends Activity {
         GameWatcher games = core.device.games;
         col.addView(Ui.muted(this, games.allowed()
             ? "Acesso ao uso concedido. No perfil Automático, um jogo em primeiro plano (Free Fire, Free Fire MAX, jogos da categoria Jogos do Android ou os da lista abaixo) muda para Gamer: só o modelo leve, 2 threads, sem indexação e escuta leve."
-            : "Para detectar o jogo, conceda \"Acesso ao uso\" ao ELONEXT ULTRA na tela do Android. Sem isso, escolha o perfil Gamer à mão. Só o nome do app em primeiro plano é lido."));
+            : "Para detectar o jogo, conceda \"Acesso ao uso\" ao " + getApplicationInfo().loadLabel(getPackageManager()) + " na tela do Android. Sem isso, escolha o perfil Gamer à mão. Só o nome do app em primeiro plano é lido."));
         Switch detect = Ui.target(new Switch(this));
         detect.setText("Detectar jogos em primeiro plano"); detect.setTextColor(Ui.TEXT);
         detect.setChecked(games.enabled());
