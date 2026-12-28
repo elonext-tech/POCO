@@ -1,3 +1,13 @@
+# Build 0.16.0 (1600), candidata para a segunda rodada no POCO
+
+APK de teste arm64, 26.404.233 bytes, SHA-256 `79543bdd8710b047bb715f470dcc156d0a0ce8514a2b682deb7e7a115834b33f`, com o mesmo pacote, a mesma chave de teste e as mesmas permissões da 0.15.0. Release sem assinatura, SHA-256 `60bc57254e581a2650c156b2b3b4bc42fbbac7620c42675949e183f078f24df1`.
+
+BAT, SHA-256 `5db9aec6a08ca372fc1d5401b5ea447fd269c237d3f80ddb2bec9504cfa40441`. ZIP do kit, SHA-256 `7831c8ac6e7a1c6c58cee9c048f5ef43e6ae84d98e501c7ee6c8733d3209d594`.
+
+Testes, voz, assinatura, migração e roteiro físico: [HOMOLOGACAO-0.16.0.md](HOMOLOGACAO-0.16.0.md). Ainda não rodou no POCO.
+
+---
+
 # Build 0.15.0 (1500), candidata para a segunda rodada no POCO
 
 APK de teste arm64, 26.379.877 bytes, SHA-256 `594824bffcc1b3db4578be6d99d7ddc7d07a8a92aaaf3bb0ab9094d96012c268`, com o mesmo pacote, a mesma chave de teste e as mesmas permissões da 0.14.0, e não depurável. São 16,5 KB a mais.

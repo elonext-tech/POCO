@@ -59,7 +59,7 @@ class SpokenCommandsIT {
     static String ask(String text, boolean spoken) {
         List<String> ran = new ArrayList<>();
         Response r = assistant(ran).handle(spoken ? Request.spoken(text) : Request.text(text), null);
-        return ran.isEmpty() ? r.text.replace('\n', ' ') : String.join("; ", ran);
+        return ran.isEmpty() ? r.text.replace('\n', ' ').replaceFirst("^Ouvi \"[^\"]*\"\\. ", "") : String.join("; ", ran);
     }
 
     static Intelligence assistant(List<String> ran) {

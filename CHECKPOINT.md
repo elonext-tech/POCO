@@ -1,22 +1,23 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-28. Código em 0.15.0 (1500); a última instalação confirmada no celular é a 0.13.2.
+- **Atualizado:** 2026-12-28. Código em 0.16.0 (1600); a última instalação confirmada no celular é a 0.13.2.
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro como primeiro aparelho homologado.
 - **Branch:** `claude/beautiful-cannon-i7wcnt`. O último commit é o topo do branch.
 - **main:** `4c690bd`, pilares 01 a 06. O proprietário decidiu testar no POCO antes do merge do PR 3.
 - **No APK:** ELONEXT ULTRA (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
 - **Fora do APK:** pilares 02 e 07. O motivo está em `app/README.md`.
-- **Testes:** núcleo 1.036 (19 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
+- **Testes:** núcleo 1.068 (22 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.
 - **Corrigido nesta rodada:** notificações e agenda ficavam no histórico; compromisso que acaba à meia-noite aparecia no dia seguinte; mensagem de conversa não era reconhecida como mensagem; última letra de botões cortada.
+- **0.16.0:** central NEXUS (`docs/app/NEXUS.md`, revisão `d8fe53c`), voz e achados P2 e P3. Evidências, assinatura, migração e roteiro: `reports/app/HOMOLOGACAO-0.16.0.md`. Ensaio local da central: `tools/nexus/central-local.mjs`. App Check preparado e desligado: `docs/app/APP_CHECK.md`.
 - **0.15.0:** voz, segundo plano e segurança. Evidências e pendências: `reports/app/HOMOLOGACAO-0.15.0.md`; segurança: `docs/app/SEGURANCA.md`. Peças novas: `language/SaidOrders`, `voice/HeardRepair`, `voice/VoiceTrial`, tipo `ouvido` no `Lexicon`, `VoiceService.back/offer`.
-- **Não refazer:** o visual da 0.14.0 foi aprovado; o Parakeet pt-BR foi avaliado e recusado; as listas `final` do corpus de voz são só para a medição final. NEXUS e Firebase esperam autorização.
+- **Não refazer:** o visual da 0.14.0 foi aprovado; o Parakeet pt-BR foi avaliado e recusado; as listas `final` do corpus de voz são só para a medição final. O NEXUS foi autorizado em 28/12/2026; Firebase App Check espera a prova no aparelho.
 - **0.14.0:** Design System V4, identidade oficial V1 e robô 3D V1.0; roteiro corrigido (V1 e LT). Matriz, notas e pendências: `reports/app/HOMOLOGACAO-0.14.0.md`.
 - **0.13.3:** português informal, mudança de horário de lembrete, esquecer pelo assunto, rotinas, modelo em uso e recusa de pagamento corrigidos; teste automático dos 30 módulos num BAT (`tools/homologation/automatico`). Entregue para a segunda rodada, com a entrada de teste que dispensa toques do ADB.
 - **0.13.2:** sem leitura de notificações nem acessibilidade, que faziam o Play Protect bloquear a instalação no POCO. Instalada no POCO em 28/12 com a verificação do Play Protect ligada (`reports/app/POCO-2026-12-28.md`).
 - **0.13.1:** eco em aparelho sem cancelamento, nome e pedidos falados, kit de homologação. Comparação com os pilares 02 e 07: `docs/app/PILARES_02_07.md`.
 - **Pendente:** homologação no aparelho, assinatura com a chave atual, revisão independente, critérios físicos dos pilares, avaliação do pilar 07 com voz real.
 - **Bloqueios:** o POCO está ligado ao notebook por Wi-Fi, mas a sessão na nuvem não alcança a rede local; os testes físicos rodam no notebook, pelo kit; a chave de assinatura está só com o proprietário.
-- **Próxima ação:** o proprietário roda `ELONEXT-Teste-Automatico-0.15.0.bat` (segunda rodada), lê as frases em Voz › Teste de voz e devolve o `ENVIAR-elonext-auto-*.zip`. Causas da primeira: `reports/app/POCO-2026-12-28.md`.
+- **Próxima ação:** o proprietário roda `ELONEXT-Teste-Automatico-0.16.0.bat` (segunda rodada), lê as frases em Voz › Teste de voz e devolve o `ENVIAR-elonext-auto-*.zip`. Causas da primeira: `reports/app/POCO-2026-12-28.md`.
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug

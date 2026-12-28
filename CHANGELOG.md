@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT 0.16.0 (em homologação)
+
+- Central ELONEXT NEXUS, em Conhecimento › Pesquisa online: responde o que o aparelho não sabe, com a fonte. Começa desligada; sem ela ou sem internet, tudo continua funcionando no celular.
+- Conta da central por convite, por código de outro aparelho ou pelo Google, no navegador. Se a autorização vencer, o app avisa e oferece conectar de novo, sem apagar nada.
+- Sincronização, só do que você ligar: notas e listas, lembretes e tarefas, e o que você ensinou. Conversas, documentos, gravações e itens com senha, documento, telefone ou e-mail nunca saem.
+- "Cancela" interrompe na hora uma pergunta que esperava a internet.
+- Voz: quando não entende, mostra o que ouviu. Se a frase chega em outra língua, pede para repetir em vez de responder. O "Teste de voz" diz se o erro foi de captação, de transcrição ou de interpretação.
+- Mais jeitos de falar: "oxe, abre o zap", "tá quantos de bateria", "desliga o wi fi", "abaixa isso", "cala a boca", "bota uma música do Djavan", "toca Marília Mendonça", "chama um uber", "ativa o não perturbe".
+- Segurança: texto enviado por outro aplicativo aparece antes e só entra na conversa com "Usar"; aplicativo ainda não aprovado não fica sabendo quais modelos estão instalados.
+- Visual, permissões, pacote e assinatura de teste iguais aos da 0.15.0.
+
 ## Aplicativo ELONEXT 0.15.0 (em homologação)
 
 - Voz: entende melhor fala baixa, distante ou com ruído. O começo da frase não se perde mais, e um trecho curto que saiu estranho é ouvido de novo antes de responder.

@@ -347,10 +347,12 @@ try {
         $onde = "$($q0.total) leituras: $($q0.jogo) no Free Fire, $($q0.apagada) com a tela apagada ou bloqueada"
         $cpuM = @($cpus | Sort-Object); $cpuM = if ($cpuM.Count) { $cpuM[[int][math]::Floor(($cpuM.Count - 1) / 2)] } else { $null }
         $gMax = ($graus | Measure-Object -Maximum).Maximum; $tMax = ($term | Measure-Object -Maximum).Maximum; $rMax = ($ram | Measure-Object -Maximum).Maximum
-        Add-Result "JG1" "Processo continua durante o uso real" $(if (-not $q0.total) { "pendente" } elseif ($q0.vivo -eq $q0.total -and -not $trocas) { "aprovado" } else { "reprovado" }) $onde
-        Add-Result "JG2" "Escuta continua segue ligada fora do ELONEXT" $(if (-not $escutouAntes -or -not ($q0.jogo + $q0.apagada + $q0.outro)) { "pendente" } elseif ($r.escuta_parou_em) { "reprovado" } else { "aprovado" }) $(if (-not $escutouAntes) { "a escuta nao estava ligada" } elseif ($r.escuta_parou_em) { "parou em: $($r.escuta_parou_em); se a pausa em jogos estiver ligada, e o esperado no Free Fire" } else { "ligada em $($q0.escuta) de $($q0.total); isto nao prova que ela entendeu a sua voz" })
-        Add-Result "JG3" "Bateria abaixo de 43 graus e Android sem limitar por calor no uso real" $(if ($null -eq $gMax) { "pendente" } elseif ($gMax -lt 43 -and $tMax -lt 2) { "aprovado" } else { "reprovado" }) "maximo $gMax graus, estado termico $tMax; o jogo tambem esquenta"
-        Add-Result "JG4" "ELONEXT leve durante o uso real: ate 15% de um nucleo e 400 MB" $(if ($null -eq $cpuM) { "pendente" } elseif ($cpuM -le 15 -and $rMax -le 400) { "aprovado" } else { "reprovado" }) "CPU mediana $cpuM%, memoria maxima $rMax MB"
+        $pouco = $q0.total -lt 6 -or -not ($q0.jogo + $q0.apagada)   # sem jogo nem tela apagada, ou com poucas leituras, nada e aprovado
+        if ($pouco) { $onde += "; pouco para aprovar: jogue e deixe a tela apagada" }
+        Add-Result "JG1" "Processo continua durante o uso real" $(if ($q0.total -and ($q0.vivo -ne $q0.total -or $trocas)) { "reprovado" } elseif ($pouco) { "pendente" } elseif ($q0.vivo -eq $q0.total -and -not $trocas) { "aprovado" } else { "reprovado" }) $onde
+        Add-Result "JG2" "Escuta continua segue ligada fora do ELONEXT" $(if (-not $escutouAntes -or -not ($q0.jogo + $q0.apagada + $q0.outro)) { "pendente" } elseif ($r.escuta_parou_em) { "reprovado" } elseif ($pouco) { "pendente" } else { "aprovado" }) $(if (-not $escutouAntes) { "a escuta nao estava ligada" } elseif ($r.escuta_parou_em) { "parou em: $($r.escuta_parou_em); se a pausa em jogos estiver ligada, e o esperado no Free Fire" } else { "ligada em $($q0.escuta) de $($q0.total); isto nao prova que ela entendeu a sua voz" })
+        Add-Result "JG3" "Bateria abaixo de 43 graus e Android sem limitar por calor no uso real" $(if ($null -eq $gMax) { "pendente" } elseif ($gMax -ge 43 -or $tMax -ge 2) { "reprovado" } elseif ($pouco) { "pendente" } else { "aprovado" }) "maximo $gMax graus, estado termico $tMax; o jogo tambem esquenta"
+        Add-Result "JG4" "ELONEXT leve durante o uso real: ate 15% de um nucleo e 400 MB" $(if ($null -eq $cpuM) { "pendente" } elseif ($cpuM -gt 15 -or $rMax -gt 400) { "reprovado" } elseif ($pouco) { "pendente" } else { "aprovado" }) "CPU mediana $cpuM%, memoria maxima $rMax MB"
         throw "FIM: uso real medido"
     }
 
