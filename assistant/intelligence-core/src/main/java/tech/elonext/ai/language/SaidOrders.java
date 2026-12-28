@@ -40,6 +40,11 @@ public final class SaidOrders {
         add("quanto de ram", "quanto tem de ram", "quanta ram tem", "quanto tem de memoria ram", "como ta a ram");
         add("abre o uber", "chama um uber", "chama o uber", "pede um uber", "pedir um uber");
         add("o que eu tenho na agenda hoje", "qual a minha agenda de hoje", "quais os meus compromissos de hoje");
+        // Only the name of the app, said as an order; the owner's own nicknames stay with DeviceCommands.
+        add("abre o whatsapp", "whatsapp", "zap", "zapzap", "o zap");
+        add("abre o free fire", "free fire", "ff", "efe efe");
+        add("abre o youtube", "youtube");
+        add("abre o instagram", "instagram", "insta");
         add("continua");
         add("volta");
     }

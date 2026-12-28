@@ -67,7 +67,9 @@ final class VoiceStack {
     }
 
     static final String VAD = "silero-vad-v5", ESPEAK = "espeak-ng-data-pt";
+    /** Every recognizer the app offers; which one comes first is up to what this phone holds ({@link #recognizers}). */
     static final List<String> ASR_ORDER = Arrays.asList("parakeet-tdt-0.6b-v3-int8", "whisper-base-int8");
+    List<String> recognizers() { return core.tier().recognizers(ASR_ORDER.get(0), ASR_ORDER.get(1)); }
     /** Speaker model and the values measured for it (SpeakerIT, FLEURS pt_br dev, host x86_64; not the phone). */
     static final String SPEAKER = "campplus-sv-en-16k";
     static final double SPEAKER_THRESHOLD = 0.50;   // 5th percentile of the owner's 1.5 s scores: owner refused 2.2 %
@@ -221,12 +223,12 @@ final class VoiceStack {
     }
 
     /** Own recognition needs the detector and one recognizer; speech needs a voice and the phoneme data. */
-    boolean recognitionInstalled() { return installed(VAD) != null && firstInstalled(ASR_ORDER, null) != null && core.ai.guardian.allow("asr"); }
+    boolean recognitionInstalled() { return installed(VAD) != null && firstInstalled(recognizers(), null) != null && core.ai.guardian.allow("asr"); }
     boolean speechInstalled() { return installed(ESPEAK) != null && firstInstalled(TTS_ORDER, null) != null && core.ai.guardian.allow("tts"); }
 
     String status() {
         StringBuilder b = new StringBuilder();
-        b.append("reconhecimento: ").append(recognitionInstalled() ? firstInstalled(ASR_ORDER, prefs.getString("voice_asr", null)) : "modelos próprios não instalados (usa o do sistema)");
+        b.append("reconhecimento: ").append(recognitionInstalled() ? firstInstalled(recognizers(), prefs.getString("voice_asr", null)) : "modelos próprios não instalados (usa o do sistema)");
         AudioCapture capture = this.capture; Listener listener = this.listener;
         b.append("\nvoz: ").append(speechInstalled() ? firstInstalled(TTS_ORDER, prefs.getString("voice_tts", null)) : "voz neural não instalada (usa a do sistema)");
         if (capture != null) b.append("\nmicrofone: ").append(String.join(", ", capture.effects()));
@@ -247,7 +249,7 @@ final class VoiceStack {
             if (v == null) throw new IllegalStateException("falta o detector de voz");
             vad = new tech.elonext.ai.voice.GuardedVad(SherpaVoice.silero(new File(v), 1));
         }
-        String a = firstInstalled(ASR_ORDER, prefs.getString("voice_asr", null));
+        String a = firstInstalled(recognizers(), prefs.getString("voice_asr", null));
         if (a == null) throw new IllegalStateException("nenhum reconhecedor instalado");
         final String den = USE_DENOISER ? installed(DENOISER) : null;
         String key = den == null ? a : a + "+" + DENOISER;
@@ -388,13 +390,33 @@ final class VoiceStack {
                 Listener.Mode m = sessionOpen() ? Listener.Mode.SESSION : null;
                 if (m == null && !handsFree) return;
                 closeMicrophone();
-                try { openMicrophone(m); } catch (RuntimeException e) { capture = new AudioCapture(false, false); microphoneLost(capture, String.valueOf(e.getMessage())); }
+                try { openMicrophone(m); } catch (RuntimeException e) { capture = new AudioCapture(false, false, false); microphoneLost(capture, String.valueOf(e.getMessage())); }
             }
         });
     }
 
     /** What was learned about how loud this owner arrives, kept between uses: the first word is already heard well. */
-    private String gainKey() { return removesOwnVoice() ? "voice_gain_call" : "voice_gain"; }
+    private String gainKey() { return CapturePlan.gainKey(removesOwnVoice(), microphone); }
+    /** Microphone in use, as {@link AudioCapture} names it. */
+    private volatile String microphone = "";
+    static final String NOISE_SUPPRESSION = "voice_ns";
+    private AudioCapture newCapture() { return new AudioCapture(removesOwnVoice(), prefs.getBoolean("voice_platform_agc", false), prefs.getBoolean(NOISE_SUPPRESSION, true)); }
+
+    /** Android moved to another microphone (headset in or out): each one has its own learned gain. Capture thread, the one that feeds. */
+    private void routed(AudioCapture mic, Listener l, String now) {
+        String before = microphone;
+        boolean changed = !now.equals(before.isEmpty() ? "celular" : before);
+        if (changed) { keepGain(l); microphone = now; l.frontEnd().restart(prefs.getFloat(gainKey(), 0)); }
+        else microphone = now;
+        l.setCapture("microfone: " + now + ", " + String.join(", ", mic.effects()));
+        if (changed && !before.isEmpty()) { core.ai.audit.record("voice", "app", "microfone em uso: " + now); if (!busy && !speaking()) view.onState("ouvindo pelo microfone: " + now); }
+    }
+
+    private void silencedByAndroid(Listener l, boolean on) {
+        l.setMuted(on);
+        core.ai.audit.record("voice", "app", on ? "microfone mudo pelo Android" : "microfone voltou a ter som");
+        view.onState(on ? "microfone mudo: outro aplicativo está gravando ou o acesso está desligado" : handsFree && !sessionOpen() ? "escutando a palavra de ativação" : "ouvindo");
+    }
     private void keepGain(Listener l) {
         if (!Double.isNaN(l.frontEnd().speechDb())) prefs.edit().putFloat(gainKey(), (float) l.frontEnd().gainDb()).apply();
     }
@@ -540,7 +562,7 @@ final class VoiceStack {
         if (first == Listener.Mode.PUSH_TO_TALK) listener.pushToTalk();
         else if (first == Listener.Mode.SESSION) listener.startSession();
         if (capture == null || !capture.running()) {
-            final AudioCapture mic = new AudioCapture(removesOwnVoice(), prefs.getBoolean("voice_platform_agc", false));
+            final AudioCapture mic = newCapture();
             final Listener feeding = listener;   // never the field: it changes on other threads
             capture = mic;
             mic.start(new AudioCapture.Sink() {
@@ -550,6 +572,8 @@ final class VoiceStack {
                     feeding.feed(f, 0, n);
                 }
                 @Override public void onLost(String why) { control(() -> microphoneLost(mic, why)); }
+                @Override public void onRoute(String now) { routed(mic, feeding, now); }
+                @Override public void onMuted(boolean on) { silencedByAndroid(feeding, on); }
             });
             control.schedule(() -> { if (mic.running()) micRetries = 0; }, 30, java.util.concurrent.TimeUnit.SECONDS);
         }
@@ -618,6 +642,13 @@ final class VoiceStack {
         core.ai.audit.record("voice", "app", "microfone perdido: " + why);
         mic.stop(); capture = null; dropListener();
         if (dictation != null) { dictationFailed(false); stop(); return; }
+        if (!VoiceService.mayListen(core.context)) {      // taken back in the settings: trying again would only fail again
+            micRetries = 0;
+            stop();
+            view.onState("sem acesso ao microfone");
+            view.onError("O acesso ao microfone foi retirado. Libere em Central de permissões › Microfone para eu voltar a ouvir.");
+            return;
+        }
         if (++micRetries > 3) {
             micRetries = 0;
             stop();
@@ -634,7 +665,7 @@ final class VoiceStack {
         if (capture != null || states.state() != State.RECOVERING) return;
         try { loadRecognizer(); openMicrophone(handsFree ? null : Listener.Mode.PUSH_TO_TALK); }
         catch (RuntimeException | UnsatisfiedLinkError e) {
-            if (capture == null) capture = new AudioCapture(false, false);
+            if (capture == null) capture = new AudioCapture(false, false, false);
             microphoneLost(capture, String.valueOf(e.getMessage()));
         }
     }
@@ -779,7 +810,8 @@ final class VoiceStack {
         @Override public void onBargeIn() { interrupt(); states.to(State.LISTENING, "interrompido"); view.onState("interrompido: ouvindo"); }
         @Override public void onIgnored(VoiceDiagnostics.Turn d) {
             // Homologação 0.3.0: ignored speech left no trace on screen. Say why, and what was heard.
-            if (dictation != null) dictationFailed(true);
+            Dictation asked = dictation;
+            if (asked != null) { asked.measured(d); dictationFailed(true); }
             if (!busy && !speaking()) states.to(restingState(), "fala ignorada");
             String heard = d.text == null || d.text.isEmpty() ? "" : " (ouvi: \u201c" + (d.text.length() > 40 ? d.text.substring(0, 40) + "…" : d.text) + "\u201d)";
             view.onState("não respondi: " + d.reason + heard);
@@ -1015,7 +1047,7 @@ final class VoiceStack {
         ui.onStep("Fique em silêncio um instante…");
         // Echo cancellation and platform AGC stay off (no playback during the take, and the gain must not pump);
         // the platform noise suppressor, where it exists, stays on exactly as in listening, so both hear the same.
-        AudioCapture cap = new AudioCapture(false, false);
+        AudioCapture cap = new AudioCapture(false, false, false);
         cap.start((f, n) -> { synchronized (pos) { int k = Math.min(n, buf.length - pos[0]); System.arraycopy(f, 0, buf, pos[0], k); pos[0] += k; } });
         try {
             Thread.sleep(VoiceEnrollment.LEAD_MS);
@@ -1056,7 +1088,9 @@ final class VoiceStack {
             c = Calibration.measure(noise, speech);
         } finally { if (wasListening && c != null) recording = false; else recorded(); }
         prefs.edit().putString("voice_calibration", c.toJson()).apply();
-        prefs.edit().remove("voice_gain").remove("voice_gain_call").apply();     // the next listener starts from the new gain and threshold
+        android.content.SharedPreferences.Editor e = prefs.edit();     // the next listener starts from the new gain and threshold, on any microphone
+        for (String k : prefs.getAll().keySet()) if (k.startsWith("voice_gain")) e.remove(k);
+        e.apply();
         ui.onDone(c);
         if (wasListening) start(true);
     }
@@ -1092,7 +1126,7 @@ final class VoiceStack {
         ui.show(instruction);
         float[] buf = new float[16000 * seconds];
         int[] pos = {0};
-        AudioCapture cap = new AudioCapture(removesOwnVoice(), prefs.getBoolean("voice_platform_agc", false));
+        AudioCapture cap = newCapture();
         cap.start((f, n) -> { synchronized (pos) { int k = Math.min(n, buf.length - pos[0]); System.arraycopy(f, 0, buf, pos[0], k); pos[0] += k; } });
         try { Thread.sleep(seconds * 1000L + 300); } finally { cap.stop(); }
         synchronized (pos) { return buf; }

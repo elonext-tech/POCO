@@ -89,10 +89,16 @@ public final class ModelPacks {
      * RAM than the device has) is not preferred over the smaller one. Null when none fits.
      */
     public static String recommended(List<ModelSpec> all, int deviceRamMb, int smartBudgetMb, int advancedBudgetMb) {
+        return recommended(all, deviceRamMb, smartBudgetMb, advancedBudgetMb, PACKS.get(PACKS.size() - 1));
+    }
+
+    /** @param largest the largest pack this kind of phone is offered by itself, however much is free this minute */
+    public static String recommended(List<ModelSpec> all, int deviceRamMb, int smartBudgetMb, int advancedBudgetMb, String largest) {
         String best = null;
         List<String> bestIds = null;
         for (String p : PACKS) {
             Pack k = resolve(all, p, deviceRamMb, budgetFor(p, smartBudgetMb, advancedBudgetMb));
+            if (PACKS.indexOf(p) > PACKS.indexOf(largest)) break;
             if (!k.fitsStorage || !k.plan.feasible) continue;
             if (bestIds != null && new HashSet<>(bestIds).equals(new HashSet<>(k.ids()))) continue;
             best = p; bestIds = k.ids();

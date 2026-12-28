@@ -157,6 +157,7 @@ public final class Normalizer {
         for (Map.Entry<String, String> e : phrases.entrySet())
             if (e.getKey().indexOf(' ') > 0) f = (" " + f + " ").replace(" " + e.getKey() + " ", " " + e.getValue() + " ").trim();
         f = f.replaceAll("^(abre|abra|liga|desliga|toca|coloca|bota|mostra|manda|fala|diz|me diz|me fala) ai (?=[a-z0-9])", "$1 ");   // "abre aí o zap"
+        f = f.replaceFirst("^(?:(?:o )?(?:que|q) (?:que|q)|oq (?:que|q)) (?:e|eh) (?=[a-z0-9])", "o que e ");   // "q q é ia"
         for (String[] p : SPOKEN) if (f.contains(p[0])) f = (" " + f + " ").replace(" " + p[0] + " ", " " + p[1] + " ").trim();
         Map<String, List<Sense>> ambiguous;
         Set<String> off;

@@ -254,6 +254,10 @@ final class Core {
         }
     }
 
+    static final String TIER = "device_tier";
+    /** The phone's own tier, or the one the owner picked in Modelos. */
+    tech.elonext.ai.governor.DeviceTier tier() { return tech.elonext.ai.governor.DeviceTier.chosen(prefs.getString(TIER, ""), device.tier(safeMode)); }
+
     /** The owner leaves safe mode: crash history cleared, the skipped startup work runs now. */
     void leaveSafeMode() {
         crashes.clear();

@@ -31,14 +31,17 @@ public final class VoiceTrial {
     public static final class Row {
         public final Place place; public final String asked, heard; public final Outcome outcome; public final boolean named, nameHeard;
         public final long recognizeMs; public final double speechDb, noiseDb;
+        public final CaptureQuality quality;
+        /** Microphone, source and effects used: two settings read with the same phrases can be compared. */
+        public final String capture;
         /** A number in digits is not a writing error. */
         public Cause cause() {
             if (outcome == Outcome.RIGHT) return Cause.NONE;
             if (outcome == Outcome.SILENT) return Cause.CAPTURE;
             return Wer.edits(asked, heard)[0] == 0 ? Cause.INTERPRETATION : Cause.TRANSCRIPTION;
         }
-        Row(Place p, String asked, String heard, Outcome o, boolean named, boolean nameHeard, long ms, double speechDb, double noiseDb) {
-            place = p; this.asked = asked; this.heard = heard; outcome = o; this.named = named; this.nameHeard = nameHeard; recognizeMs = ms; this.speechDb = speechDb; this.noiseDb = noiseDb;
+        Row(Place p, String asked, String heard, Outcome o, boolean named, boolean nameHeard, VoiceDiagnostics.Turn d) {
+            place = p; this.asked = asked; this.heard = heard; outcome = o; this.named = named; this.nameHeard = nameHeard; recognizeMs = d.recognizeMs; speechDb = d.speechDb; noiseDb = d.noiseDb; quality = CaptureQuality.of(d); capture = d.capture;
         }
     }
 
@@ -52,13 +55,13 @@ public final class VoiceTrial {
     public VoiceTrial(Meaning meaning, WakeWord wake) { this.meaning = meaning; this.wake = wake; }
 
     /** One phrase read; heard is null or empty when the microphone caught nothing. */
-    public synchronized Row add(Place place, String phrase, String heard, long recognizeMs, double speechDb, double noiseDb) {
+    public synchronized Row add(Place place, String phrase, String heard, VoiceDiagnostics.Turn turn) {
         String h = heard == null ? "" : heard.trim();
         String want = meaning.of(phrase), got = h.isEmpty() ? null : meaning.of(h);
         if (want == null) { want = phrase; if (got == null && tech.elonext.ai.util.Text.words(h).equals(tech.elonext.ai.util.Text.words(phrase))) got = phrase; }   // an app this phone does not have
         boolean ask = got != null && got.startsWith("?");
         Outcome o = h.isEmpty() ? Outcome.SILENT : got == null ? Outcome.NOT_UNDERSTOOD : ask ? Outcome.ASKED : got.equals(want) ? Outcome.RIGHT : Outcome.WRONG;
-        Row r = new Row(place, phrase, h, o, wake.find(phrase).found, wake.find(h).found, recognizeMs, speechDb, noiseDb);
+        Row r = new Row(place, phrase, h, o, wake.find(phrase).found, wake.find(h).found, turn);
         rows.add(r);
         return r;
     }
@@ -103,6 +106,14 @@ public final class VoiceTrial {
         if (named > 0) b.append("Nome reconhecido: ").append(caught).append(" de ").append(named).append(".\n");
         Collections.sort(ms);
         if (!ms.isEmpty()) b.append("Tempo de reconhecimento: mediana ").append(ms.get((ms.size() - 1) / 2)).append(" ms, maior ").append(ms.get(ms.size() - 1)).append(" ms.\n");
+        Map<CaptureQuality, Integer> sound = new EnumMap<>(CaptureQuality.class);
+        Map<String, int[]> by = new LinkedHashMap<>();
+        for (Row r : rows) {
+            if (r.quality != CaptureQuality.GOOD) sound.merge(r.quality, 1, Integer::sum);
+            if (!r.capture.isEmpty()) { int[] n = by.computeIfAbsent(r.capture, k -> new int[2]); n[1]++; if (r.outcome == Outcome.RIGHT) n[0]++; }
+        }
+        for (Map.Entry<CaptureQuality, Integer> e : sound.entrySet()) b.append("Som: ").append(e.getKey().label).append(" em ").append(e.getValue()).append(e.getValue() == 1 ? " frase.\n" : " frases.\n");
+        for (Map.Entry<String, int[]> e : by.entrySet()) b.append("Captação (").append(e.getKey()).append("): ").append(e.getValue()[0]).append(" de ").append(e.getValue()[1]).append(" certas.\n");
         for (Row r : rows)
             b.append(String.format(Locale.ROOT, "%n[%s] %s | pedido: %s | ouvido: %s | voz %.0f dBFS, ruído %.0f, %d ms", r.place.label, word(r.outcome) + (r.cause() == Cause.NONE ? "" : " (" + r.cause().label + ")"), r.asked, r.heard.isEmpty() ? "-" : r.heard, r.speechDb, r.noiseDb, r.recognizeMs));
         return b.append('\n').toString();
