@@ -784,6 +784,7 @@ public final class Intelligence implements AutoCloseable {
         double confidence = pred.confidence;
         // The inverse of "lembre que …" is just as explicit: "esqueça que …" is a forget command.
         if (FORGET_COMMAND.matcher(norm).matches()) { intent = Intents.FORGET; confidence = 1; }
+        else if (forgetsKept(norm)) { intent = Intents.FORGET; confidence = 1; }
 
         // 2a. Distances and cities from the tables in the app, before the sums: "quantos km de Campinas a Santos".
         Response where = places(req, t0, original, norm);
@@ -1984,7 +1985,7 @@ public final class Intelligence implements AutoCloseable {
             return reply(req, t0, Response.Route.RULE, (h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite") + (personality.ownerTreatment.isEmpty() ? "" : ", " + personality.ownerTreatment) + "! Tudo certo por aqui. E com você?", Intents.GREETING, 1, null, null);
         }
         if (Feelings.withWhom(norm)) return reply(req, t0, Response.Route.RULE, assistantProfile().description, Intents.IDENTITY, 1, null, null);
-        if (req.owner()) {
+        if (req.owner() && !tech.elonext.ai.agent.Routines.isList(norm)) {   // the list itself answers, not the sentence that created one
             List<String> before = new ArrayList<>();
             for (ContextEngine.Turn t : contextFor(req).recent(1500)) if ("user".equals(t.role)) {
                 if (Text.fold(t.text).matches("(?:.*\\b)?(?:esquec\\w*|apag(?:a|ue|ar)|delet\\w*)\\b.*")) before.clear();   // what was forgotten is not quoted back
@@ -2584,6 +2585,14 @@ public final class Intelligence implements AutoCloseable {
 
     private static final Pattern CANCEL_REMINDER = Pattern.compile("^(?:cancel[ae]r?|apag[ae]r?|remov[ae]r?|exclu[ai]r?|delet[ae]r?|desmarc[ae]r?)"
         + "(?: o| a| esse| este| aquele| meu|( os| meus| esses| estes| todos os| todos os meus))? lembretes?\\b(?: (?:de|do|da|para|pra|sobre|que)\\b)? ?(.*)$");
+    private static final Pattern FORGET_KEPT = Pattern.compile("^(?:esqueca|esquece|esquecer)\\s+(?:a |o |as |os |meu |minha |meus |minhas )?(.{4,80})$");
+    /** "esquece a cor do carro": only when a kept memory has every word of it, so anything else goes on as before. */
+    private boolean forgetsKept(String norm) {
+        Matcher m = FORGET_KEPT.matcher(norm);
+        if (!m.matches()) return false;
+        List<MemoryStore.Hit> hits = memory.search(m.group(1), 1);
+        return !hits.isEmpty() && contentWords(m.group(1)) > 0 && uncovered(m.group(1), hits.get(0).memory.text) == 0;
+    }
     private static final Pattern FORGET_COMMAND = Pattern.compile("^(?:esqueca|esquece|esquecer)\\s+(?:que|de que|o que eu (?:disse|falei) (?:sobre|de)|a informacao de que|a memoria (?:de que|sobre))\\s+.+$");
     /** Without one of these, a sentence the classifier mistook ("meu carro está esquentando") never touches the memory. */
     private static final Pattern FORGET_VERB = Pattern.compile("\\b(?:esquec|apag|remov|delet|exclu|desconsider|limp|tir[ae]|risc|elimin|desaprend|nao (?:guard|lembr|salv))\\w*");

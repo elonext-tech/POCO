@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT 0.13.3 (em preparo)
+
+- "Esquece a cor do carro" apaga a memória que tem todas essas palavras. Antes pedia o modelo de conversa.
+- "Quais são minhas rotinas" mostra a lista. Antes podia repetir a frase usada para criar uma rotina.
+- Teste automático e silencioso no celular, num arquivo BAT só: `tools/homologation/automatico`.
+
 ## Aplicativo ELONEXT 0.13.2 (2026-12-28)
 
 - O Play Protect bloqueou a 0.13.1 no POCO porque o APK declarava leitura de notificações e acessibilidade. Os dois serviços saíram do manifesto e do código. Falta confirmar a instalação no aparelho.

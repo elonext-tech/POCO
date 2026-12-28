@@ -70,6 +70,24 @@ class RoutinesTest {
         assertTrue(e.fired.get(0).describe().startsWith("no fim de semana"));
     }
 
+    @Test void askingForTheRoutinesNeverQuotesTheSentenceThatTriedToCreateOne() {
+        Env e = new Env();
+        e.say("cria uma rotina: todo dia às 4h abre o aplicativo que não existe");
+        assertTrue(e.say("quais são minhas rotinas").text.startsWith("Você ainda não tem rotinas"));
+        e.say("todo dia às 4h abaixa o volume");
+        assertTrue(e.say("quais são minhas rotinas").text.startsWith("Suas rotinas"));
+    }
+
+    @Test void forgettingByTheSubjectErasesOnlyTheMemoryThatHasEveryWord() {
+        Env e = new Env();
+        e.say("lembra que a cor do portão é turquesa");
+        e.say("esquece a cor do telhado");
+        assertTrue(e.say("qual é a cor do portão").text.contains("turquesa"));
+        String t = e.say("esquece a cor do portão").text;
+        assertTrue(t.startsWith("Pronto, esqueci"), t);
+        assertFalse(e.say("qual é a cor do portão").text.contains("turquesa"));
+    }
+
     @Test void batteryFiresOnceOnTheWayDownAndRearmsOnTheCharger() {
         Env e = new Env();
         assertEquals(Response.Route.RULE, e.say("quando a bateria ficar abaixo de 20% abaixa o volume").route);
