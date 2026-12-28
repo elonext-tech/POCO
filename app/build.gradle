@@ -26,6 +26,8 @@ android {
         versionName = appVersion + (lite ? '-lite' : '')
         buildConfigField 'boolean', 'LITE', "${lite}"
         manifestPlaceholders['appLabel'] = 'ELONEXT ULTRA'
+        // Central ELONEXT NEXUS: só o endereço. Nenhuma chave de provedor entra no aplicativo.
+        buildConfigField 'String', 'NEXUS_URL', '"' + providers.gradleProperty('elonextNexus').getOrElse('https://elonext-nexus.junhodorval649.workers.dev') + '"'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         ndk {
             // x86_64 só entra com -Ppoco.emulator=true, para testar os pilares no emulador; os motores de IA existem só em arm64-v8a.

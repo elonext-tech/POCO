@@ -1,8 +1,18 @@
 # Segurança do aplicativo
 
-Revisão de 28/12/2026 sobre a 0.15.0. Feita por quem escreveu o código: uma auditoria independente continua pendente.
+Revisão de 28/12/2026, até a 0.16.0. Feita por quem escreveu o código: uma auditoria independente continua pendente.
 
-## Corrigido nesta versão
+## Achados do NEXUS sobre o aplicativo (0.16.0)
+
+| Achado | Decisão | Prova |
+|---|---|---|
+| P1: R8 desligado | **mantido desligado.** Encolher o código não protege segredo, e não há segredo no APK. Ligar o R8 muda reflexão, JNI e serialização de um app que ainda não rodou inteiro no POCO: o risco é maior que o ganho. Rever depois da homologação física | — |
+| P2: outro app podia pôr texto na conversa por `ShareEntry` | corrigido: o texto aparece e só entra com "Usar" | emulador, em `reports/app/HOMOLOGACAO-0.16.0.md` |
+| P3: a ponte contava os modelos instalados a app não aprovado | corrigido: `health()`, `status()` e `contract()` só dizem que falta aprovação | compila; **sem teste automático próprio** |
+
+Na integração com o NEXUS: credencial do aparelho cifrada no Keystore e fora do backup, só HTTPS, sem redirecionamento, resposta com tamanho limitado e nada recebido vira ação. Detalhes: [NEXUS.md](NEXUS.md).
+
+## Corrigido na 0.15.0
 
 | Achado | Risco | Correção | Prova |
 |---|---|---|---|
@@ -34,9 +44,9 @@ O semgrep deu 23 avisos e o mobsfscan, 2 erros. Os 2 erros são o sequestro de t
 
 | Item | Por que ainda não |
 |---|---|
-| Firebase Authentication e App Check | exigem o projeto Firebase do proprietário e a integração com o NEXUS, que ele ainda não autorizou. Hoje o app não tem conta nem servidor próprio |
+| App Check | preparado e só em medição: [APP_CHECK.md](APP_CHECK.md). O login com Google acontece na página da central, sem Firebase no APK |
 | Play Integrity | só vale com um servidor que confira a resposta. Num APK instalado fora da Play, `appRecognitionVerdict` tende a vir como não reconhecido: exigir esse sinal bloquearia o APK legítimo. Começar só observando |
-| Chaves de Groq, Gemini, OpenRouter e Supabase | ficam no servidor do NEXUS; o app deve receber só um acesso curto e revogável |
+| Chaves de Groq, Gemini, OpenRouter e Supabase | ficam no servidor do NEXUS; o app recebe só a credencial do próprio aparelho |
 | Chave oficial de assinatura | está só com o proprietário; o APK de teste usa a chave de teste |
 
 Por decisão, o app não bloqueia aparelho com root, captura de tela nem emulador: isso impediria a homologação e não protege segredo nenhum, porque não há segredo no APK.

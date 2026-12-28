@@ -35,6 +35,26 @@ public final class HeardRepair {
         return true;
     }
 
+    private static final Set<String> FOREIGN = new HashSet<>(Arrays.asList(("the you your are is this that what with can get he she we they there here have has was will would things thing five wife finally "
+        + "hello please thank thanks yes and but not all my his her how why who when where et les des est une dans avec depuis pas vous nous und der das ist nicht ich ein eine il lo los las una pero muy usted gracias").split(" ")));
+    private static final Set<String> SHORT_PT = new HashSet<>(Arrays.asList(("o a os as e de do da dos das que um uma no na nos nas em eu me se te ele ela eles elas por pra pro com sem mais ja la ai ali sim nao ou ao aos meu teu seu sua tua "
+        + "ver ler dar ir vai vou foi ser era sou tem ta to tu voce qual quem faz fiz diz som zap voz").split(" ")));
+
+    /**
+     * A short sentence written entirely in another language ("Can you get it so?" for "Que horas são?"): the recognizer is
+     * multilingual and falls into another one when the voice is weak or noisy. Any Portuguese word in it answers no.
+     */
+    public static boolean otherLanguage(String heard) {
+        List<String> w = Text.words(heard == null ? "" : heard);
+        if (w.isEmpty() || w.size() > MAX_WORDS) return false;
+        boolean foreign = false;
+        for (String x : w) {
+            if (FOREIGN.contains(x) && !SHORT_PT.contains(x)) { foreign = true; continue; }
+            if (SHORT_PT.contains(x) && x.length() > 1 || x.length() >= 4 && tech.elonext.ai.learning.RealWords.contains(x)) return false;
+        }
+        return foreign;
+    }
+
     /** Without the hesitations around it: "Uh. Que dia é hoje?" → "Que dia é hoje?". */
     public static String trimmed(String heard) {
         String[] raw = heard.trim().split("\\s+");

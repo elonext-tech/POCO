@@ -1,0 +1,36 @@
+package tech.elonext.nexus;
+
+import java.net.HttpURLConnection;
+import java.util.*;
+
+/** Uma pergunta e o que ela permite. Pode ser cancelada de outra linha de execução. */
+public final class NexusQuestion {
+    final String text;
+    boolean storedOnly, share;
+    String language;
+    final List<Map<String, Object>> history = new ArrayList<>();
+    private volatile boolean cancelled;
+    private volatile HttpURLConnection connection;
+
+    /** O texto já deve vir sem senhas, documentos e outros dados privados. A central confere de novo. */
+    public NexusQuestion(String text) { this.text = text; }
+    /** Só conhecimento já guardado: rápido, sem pesquisa externa nem modelo. */
+    public NexusQuestion storedOnly() { storedOnly = true; return this; }
+    /** A pessoa autorizou reaproveitar esta pergunta, sem dado pessoal, no conhecimento coletivo. */
+    public NexusQuestion share() { share = true; return this; }
+    public NexusQuestion language(String l) { language = l; return this; }
+    public NexusQuestion after(String role, String said) { Map<String, Object> m = new LinkedHashMap<>(); m.put("role", role); m.put("text", said); history.add(m); return this; }
+
+    public void cancel() { cancelled = true; HttpURLConnection c = connection; if (c != null) c.disconnect(); }
+    public boolean cancelled() { return cancelled; }
+    void using(HttpURLConnection c) { connection = c; if (cancelled && c != null) c.disconnect(); }
+
+    Map<String, Object> body() {
+        Map<String, Object> m = new LinkedHashMap<>(); m.put("question", text);
+        if (language != null) m.put("language", language);
+        if (!history.isEmpty()) m.put("history", history.size() > 12 ? history.subList(history.size() - 12, history.size()) : history);
+        if (storedOnly) m.put("mode", "stored_only");
+        if (share) m.put("share", true);
+        return m;
+    }
+}

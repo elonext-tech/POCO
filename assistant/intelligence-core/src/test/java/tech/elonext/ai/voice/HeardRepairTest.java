@@ -74,6 +74,30 @@ class HeardRepairTest {
         assertTrue(ran.isEmpty(), ran.toString());
     }
 
+    /** What the recognizer wrote for "Que horas são?" and "Pula essa" under noise as loud as the voice. */
+    @Test void aSentenceInAnotherLanguageIsAskedAgainOnce() {
+        assertTrue(hear("Can you get it so?").startsWith("Não ouvi bem: chegou"));
+        assertFalse(hear("Can you get it so?").startsWith("Não ouvi bem"), "insistir vale");
+        assertTrue(ran.isEmpty());
+        for (String pt : new String[] {"Abre o zap", "toca the wall", "Free Fire", "it", "abre o prime video", "o que é", "Sim", "Djavan"}) assertFalse(HeardRepair.otherLanguage(pt), pt);
+        for (String x : new String[] {"The wife", "Five things.", "Finally."}) assertTrue(HeardRepair.otherLanguage(x), x);
+    }
+
+    @Test void whatWasHeardComesWithTheAnswerThatNothingWasUnderstood() {
+        assertTrue(hear("Minha tartaruga quer xadrez").startsWith("Ouvi \"Minha tartaruga quer xadrez\". "));
+        assertFalse(ai.handle(Request.text("Minha tartaruga quer xadrez"), null).text.startsWith("Ouvi"));
+    }
+
+    @Test void regionalAndInformalRequests() {
+        String[][] all = {{"Oxe, abre o zap aí", "OPEN_APP:com.whatsapp"}, {"Desliga o wi fi", "SETTINGS"}, {"Abaixa esse trem", "VOLUME {direction=down}"}, {"Ativa o não perturbe", "SETTINGS {panel=não perturbe"},
+            {"Bota uma música do Djavan", "MEDIA_SEARCH {app=youtube_music, query=Djavan"}, {"Toca Marília Mendonça", "MEDIA_SEARCH {app=youtube_music, query=Marília Mendonça"}, {"Tá quantos de bateria?", "STATUS {what=battery}"},
+            {"Quanto tem de RAM?", "STATUS {what=memory}"}};
+        for (String[] x : all) { ran.clear(); String a = hear(x[0]); assertTrue(ran.size() == 1 && ran.get(0).startsWith(x[1]), x[0] + " → " + ran + " " + a); }
+        ran.clear();
+        assertEquals("Tudo bem, cancelado.", hear("Cala a boca!"));
+        for (String no : new String[] {"toca aqui", "toca fogo no mato", "toca de novo o assunto", "não toca Marília Mendonça"}) { hear(no); assertTrue(ran.isEmpty(), no + " → " + ran); }
+    }
+
     @Test void typedTextIsNeverDoubted() { assertFalse(ai.handle(Request.text("Atuvar modos silencioso."), null).text.startsWith("Não ouvi bem")); }
 
     @Test void breathsAreNotSpeech() {

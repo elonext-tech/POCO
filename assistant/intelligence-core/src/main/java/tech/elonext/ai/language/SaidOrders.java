@@ -22,10 +22,10 @@ public final class SaidOrders {
         add("música anterior", "volta a musica", "volta essa musica", "volta uma musica", "volta para a musica anterior", "a anterior");
         add("para a música", "parar a musica", "pausa", "pausar", "pausa a musica", "pausa ai");
         add("toca a música", "continua a musica", "continuar a musica", "volta a tocar", "volta a tocar a musica", "solta o som");
-        add("cancela", "para com isso", "para isso", "para ai", "pode parar", "cancelar", "cancela isso", "para tudo");
+        add("cancela", "para com isso", "para isso", "para ai", "cala a boca", "cala boca", "cale a boca", "fica quieto", "fica quieta", "fica calado", "fica calada", "pode parar", "cancelar", "cancela isso", "para tudo");
         add("não precisa", "nao precisa mais", "nao quero mais");
-        add("aumenta o volume", "aumentar volume", "sobe o som", "ta muito baixo", "esta muito baixo", "o som ta baixo", "ta baixo demais", "aumenta o som");
-        add("abaixa o volume", "abaixar volume", "diminui o som", "ta muito alto", "esta muito alto", "o som ta alto", "ta alto demais", "abaixa o som");
+        add("aumenta o volume", "aumentar volume", "sobe o som", "ta muito baixo", "esta muito baixo", "o som ta baixo", "ta baixo demais", "aumenta o som", "aumenta ai", "aumenta isso", "aumenta esse som");
+        add("abaixa o volume", "abaixar volume", "diminui o som", "ta muito alto", "esta muito alto", "o som ta alto", "ta alto demais", "abaixa o som", "abaixa ai", "abaixa isso", "baixa isso", "abaixa esse som", "abaixa esse trem", "baixa esse trem");
         add("silencia", "silencioso", "modo silencioso", "ativar modo silencioso", "ativa o modo silencioso", "ativa modo silencioso", "coloca no silencioso", "bota no silencioso", "fica mudo", "tira o som");
         add("abre as configurações", "ajustes", "configuracoes", "abre os ajustes", "abrir ajustes", "abrir configuracoes");
         add("tela inicial", "fecha tudo", "feche tudo", "fechar tudo", "vai para a tela inicial", "volta para o inicio");
@@ -35,7 +35,10 @@ public final class SaidOrders {
         add("liga a lanterna", "ligar a lanterna", "acende a lanterna", "lanterna");
         add("desliga a lanterna", "desligar a lanterna", "apaga a lanterna");
         add("abre a câmera", "abrir a camera", "abre a camera ai");
-        add("quanto de bateria", "como ta a bateria", "quanto tem de bateria", "quanto de bateria eu tenho");
+        add("quanto de bateria", "como ta a bateria", "quanto tem de bateria", "quanto de bateria eu tenho", "quantos por cento ta a bateria", "quantos por cento de bateria", "quantos por cento tem de bateria",
+            "ta com quanto de bateria", "ta quanto de bateria", "ta quantos de bateria", "ta quanto a bateria", "a bateria ta quanto", "a bateria ta em quanto");
+        add("quanto de ram", "quanto tem de ram", "quanta ram tem", "quanto tem de memoria ram", "como ta a ram");
+        add("abre o uber", "chama um uber", "chama o uber", "pede um uber", "pedir um uber");
         add("o que eu tenho na agenda hoje", "qual a minha agenda de hoje", "quais os meus compromissos de hoje");
         add("continua");
         add("volta");

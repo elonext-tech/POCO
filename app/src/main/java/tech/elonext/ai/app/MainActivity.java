@@ -214,6 +214,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume(); visible = true;
+        core.nexus.opened();
         VoiceService.back(this);     // the listening the owner had left on, if Android ended it meanwhile
         // T64: the core asks for location only when the owner saves a place or creates a place routine; the dialog needs this screen.
         PlaceWatcher.asker = () -> runOnUiThread(this::askLocation);
@@ -659,7 +660,7 @@ public final class MainActivity extends Activity {
     /** Asked while the question is already on the screen: one answer is worth for all, a second prompt would cancel the first. */
     private final List<Runnable> granted = new ArrayList<>(), denied = new ArrayList<>();
 
-    private void guarded(String why, Runnable then) { guarded(why, then, null); }
+    void guarded(String why, Runnable then) { guarded(why, then, null); }
 
     /** Runs at once unless the owner turned the lock on ("Bloqueio da central"). Voice and daily use never pass here. */
     private void guarded(String why, Runnable then, Runnable refused) {
@@ -1078,6 +1079,8 @@ public final class MainActivity extends Activity {
             if ("Detalhes".equals(items.get(which))) { Ui.info(this, "Detalhes da resposta", info); return; }
             if (which >= 2) {
                 boolean useful = which == 2;
+                tech.elonext.ai.core.Intelligence.Contest wrong = useful ? null : core.ai.contestable(responseId);
+                if (wrong != null) core.nexus.contest(this, responseId, wrong);
                 core.aiThread.execute(() -> toast(!core.ai.rate(responseId, useful) ? "Essa resposta já é antiga demais para avaliar."
                     : useful ? "Marcada como útil. O retorno fica só no aparelho." : "Marcada como não útil. Ela entra em Aprendizado como dúvida para revisar; nada é aprendido sozinho."));
             } else if (which == 0) {
@@ -1421,7 +1424,7 @@ public final class MainActivity extends Activity {
                     tech.elonext.ai.voice.VoiceTrial.Row r = trial.add(where, asked, t, turn.recognizeMs, turn.speechDb, turn.noiseDb);
                     String how = r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.RIGHT ? "Entendi certo" : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.ASKED ? "Eu pediria confirmação"
                         : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.SILENT ? "Não ouvi nada" : r.outcome == tech.elonext.ai.voice.VoiceTrial.Outcome.WRONG ? "Entendi outra coisa" : "Não entendi";
-                    runOnUiThread(() -> { last.setText(how + (r.heard.isEmpty() ? "." : ": \u201c" + r.heard + "\u201d")); show.run(); });
+                    runOnUiThread(() -> { last.setText(how + (r.heard.isEmpty() ? "." : ": \u201c" + r.heard + "\u201d" + (r.cause() == tech.elonext.ai.voice.VoiceTrial.Cause.NONE ? "" : ". Erro de " + r.cause().label + "."))); show.run(); });
                 }
             };
             try {
@@ -2899,6 +2902,7 @@ public final class MainActivity extends Activity {
         Ui.add(col, web);
         col.addView(Ui.muted(this, "Desligada por padrão. Mesmo ligada, cada pesquisa pergunta antes e mostra as palavras que vão sair; só segue com \"pode pesquisar\". Só com internet, só para você (nunca para outros apps), e só as palavras da pergunta saem do aparelho: memórias, documentos e conversas não. A página é conferida antes de ser usada, a resposta cita a fonte e a data, e o trecho fica guardado para responder depois sem internet."));
 
+        core.nexus.show(this, col);
         return root[0];
     }
 
@@ -2922,7 +2926,7 @@ public final class MainActivity extends Activity {
 
         Ui.add(col, Ui.danger(this, "Apagar todos os meus dados", v -> guarded("Apagar todos os seus dados", () -> Ui.confirm(this, "Apagar todos os meus dados",
             "Apaga conversas, memórias e o histórico delas, documentos da biblioteca, aprendizados, lembretes, os cadastros da sua voz e do seu rosto e as cópias locais cifradas. "
-                + "Ficam: modelos instalados, apps conectados, ajustes e a auditoria, que registra este apagamento. Arquivos que você exportou para fora do app não são tocados. Não dá para desfazer.",
+                + "Ficam: modelos instalados, apps conectados, ajustes e a auditoria, que registra este apagamento. Arquivos que você exportou para fora do app não são tocados" + (core.nexus.client.registered() ? ", nem a sua conta na central NEXUS, que se apaga em Pesquisa online" : "") + ". Não dá para desfazer.",
             "Apagar tudo", () -> core.aiThread.execute(() -> {
                 int n = core.ai.eraseAllPersonalData("dono");
                 PlaceWatcher.sync(this, core);   // T64: no place routine left, the location updates stop

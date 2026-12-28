@@ -103,7 +103,7 @@
         <activity-alias android:name=".AssistEntry" android:targetActivity=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.ASSIST" /><category android:name="android.intent.category.DEFAULT" /></intent-filter>
         </activity-alias>
-        <!-- Liga a escuta a partir do botão dos ajustes rápidos; não desenha nada e fecha logo. -->
+        <!-- Liga a escuta a partir do botão dos ajustes rápidos; o texto só entra depois da confirmação do dono. -->
         <activity android:name=".ListenActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <service android:name=".ListenTile" android:exported="true" android:label="@string/tile_listen" android:icon="@drawable/ic_mic"
@@ -119,6 +119,8 @@
 
         <!-- Novidades da central do proprietário, uma vez por dia e só no Wi-Fi; não existe antes de o dono conectar a central. -->
         <service android:name=".Central$SyncJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Conta ELONEXT NEXUS: só o que o proprietário autorizou, com rede e bateria; sem conta conectada não é agendado. -->
+        <service android:name=".Nexus$SyncJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Rotinas de bateria e carregador com o app fechado: o Android decide quando roda; nenhuma escuta de voz aqui. -->
         <service android:name=".RoutineJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
@@ -133,7 +135,7 @@
         <activity android:name=".ContactPick" android:exported="false" android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <!-- Objetivo 18: continuidade entre aplicativos iniciada pelo dono, só com APIs oficiais (sem acessibilidade).
-             "Compartilhar" texto ou imagem e "Perguntar ao ELONEXT" no texto selecionado; não desenha nada e fecha logo. -->
+             "Compartilhar" texto ou imagem e "Perguntar ao ELONEXT" no texto selecionado; o texto só entra depois da confirmação do dono. -->
         <activity android:name=".ShareEntry" android:exported="true" android:excludeFromRecents="true" android:taskAffinity=""
             android:label="@string/process_text_label" android:theme="@android:style/Theme.Translucent.NoTitleBar">
             <intent-filter>

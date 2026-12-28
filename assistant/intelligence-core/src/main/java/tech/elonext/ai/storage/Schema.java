@@ -131,6 +131,10 @@ public final class Schema {
         // 0.13.0: notes and lists the owner keeps ("anota aí", "lista de compras"). New table only.
         new String[] {
             "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, list TEXT NOT NULL, text TEXT NOT NULL, created INTEGER NOT NULL)",
+        },
+        // 0.16.0: which item of the owner's NEXUS account each local row is, with its revision there. New table only.
+        new String[] {
+            "CREATE TABLE IF NOT EXISTS nexus_items (collection TEXT NOT NULL, id TEXT NOT NULL, local INTEGER NOT NULL, rev INTEGER NOT NULL, hash TEXT NOT NULL, PRIMARY KEY(collection, id))",
         }
     );
 

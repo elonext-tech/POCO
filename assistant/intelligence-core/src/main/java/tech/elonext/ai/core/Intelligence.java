@@ -333,6 +333,8 @@ public final class Intelligence implements AutoCloseable {
 
     public void cancel() {
         tasks.cancelAll();
+        java.util.concurrent.Future<?> f = asking;
+        if (f != null) f.cancel(true);
         LlmEngine e = active;
         if (e != null) e.cancel();
     }
@@ -514,6 +516,8 @@ public final class Intelligence implements AutoCloseable {
     private boolean askedBack;
     /** The last sentence not understood and when: said again right after in a way that is, it is how this voice sounds. */
     private String missed; private long missedAt;
+    /** When a sentence in another language was doubted: insisting means it was really said in that language. */
+    private long foreignAt = Long.MIN_VALUE / 2;
 
     /**
      * A sentence from the microphone that nothing here understands but sounds like an everyday order: the same sounds are
@@ -547,6 +551,11 @@ public final class Intelligence implements AutoCloseable {
         }
         String taught = lexicon.heard(said);
         if (taught != null) { turn.heardAs = taught; return null; }
+        if (tech.elonext.ai.voice.HeardRepair.otherLanguage(said) && contextFor(req).language() == null) {
+            boolean insisted = clock.getAsLong() - foreignAt <= 60_000L;
+            foreignAt = clock.getAsLong();
+            if (!insisted) return reply(req, t0, Response.Route.CLARIFY, "Não ouvi bem: chegou \"" + said + "\". Pode repetir?", "dialogue", 0.3, null, null);
+        }
         tech.elonext.ai.voice.HeardRepair.Guess g = tech.elonext.ai.voice.HeardRepair.guess(said);
         if (g == null || lexicon.heardRefused(said, g.order)) { missed = said; missedAt = clock.getAsLong(); return null; }
         if (g.sure) { turn.heardAs = g.order; return null; }
@@ -968,7 +977,7 @@ public final class Intelligence implements AutoCloseable {
             action.put("type", "device_action"); action.put("utterance", original); action.put("normalized", norm);
             action.put("confidence", pred.confidence);
             String text = "client".equals(req.client) || req.client.equals("app")
-                ? "Ainda não sei fazer isso no celular. Sei abrir aplicativos, criar alarme e timer, mexer no volume e na música, abrir configurações, preparar ligação, mensagem e evento, e pesquisar na internet."
+                ? heardWas(req) + "Ainda não sei fazer isso no celular. Sei abrir aplicativos, criar alarme e timer, mexer no volume e na música, abrir configurações, preparar ligação, mensagem e evento, e pesquisar na internet."
                 : "Ação encaminhada ao aplicativo cliente para execução e confirmação.";
             return new Response(req.id, Response.Route.DELEGATE, text, intent, pred.confidence, null, null, action, null, clock.getAsLong() - t0, null);
         }
@@ -1042,17 +1051,26 @@ public final class Intelligence implements AutoCloseable {
         }
         // 6c0. The owner's central, connected once by the owner: no question again for each lookup. Only the question goes, redacted.
         if (evidence.isEmpty() && asks && req.owner() && req.can(Request.KNOWLEDGE_READ) && central != null && central.ready() && !Answers.aboutOwnDocuments(norm)) {
-            tech.elonext.ai.knowledge.CentralSource.Answer far = askCentral(original, sink);
+            tech.elonext.ai.knowledge.CentralSource.Answer far;
+            try { far = askCentral(original, sink); }
+            catch (java.util.concurrent.CancellationException e) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", Intents.KNOWLEDGE, 1, null, null); }
             if (far != null) {
+                if ("ask".equals(far.doubt)) return new Response(req.id, Response.Route.CLARIFY, Text.clip(far.text, 600), Intents.KNOWLEDGE, pred.confidence, null, Collections.singletonList("central"), null, null, clock.getAsLong() - t0, "pergunta de volta da central");
                 evidence = centralEvidence(far);
-                acquired.consolidate(norm, evidence, tech.elonext.ai.knowledge.AcquiredKnowledge.ONLINE);   // the next time, without the central
+                // Kept for the next time, without the central; what is in doubt is shown once, with the warning, and never learned.
+                long kept = far.doubt.isEmpty() ? acquired.consolidate(norm, evidence, tech.elonext.ai.knowledge.AcquiredKnowledge.ONLINE) : 0;
+                if (!evidence.isEmpty() && !far.ref.isEmpty())
+                    contestable.put(req.id, new Contest(far.ref, forCentral(original), Text.clip(far.text.isEmpty() ? evidence.get(0).text : far.text, 1500), kept));
                 if (!far.text.isEmpty() && !evidence.isEmpty()) {
                     List<String> from = new ArrayList<>();
                     for (KnowledgeBase.Evidence e : evidence) from.add(e.citation());
-                    return new Response(req.id, Response.Route.KNOWLEDGE, far.text, Intents.KNOWLEDGE, pred.confidence, from, Collections.singletonList("central"), null, null, clock.getAsLong() - t0, "resposta da central");
+                    return new Response(req.id, Response.Route.KNOWLEDGE, doubt(far.doubt) + far.text, Intents.KNOWLEDGE, pred.confidence, from, Collections.singletonList("central"), null, null, clock.getAsLong() - t0, "resposta da central");
                 }
                 // The passage itself, at once: having the small model rewrite three pages would take many seconds and add nothing true.
-                if (!evidence.isEmpty()) return extractive(req, t0, far.direct ? evidence.subList(0, 1) : evidence, intent, pred.confidence, "central");
+                if (!evidence.isEmpty()) {
+                    Response r = extractive(req, t0, far.direct ? evidence.subList(0, 1) : evidence, intent, pred.confidence, "central");
+                    return r.withText(doubt(far.doubt) + r.text);
+                }
             }
         }
         // 6c. Optional online lookup (etapa 53): owner only, turned on by the owner, only the question's content words.
@@ -2524,19 +2542,68 @@ public final class Intelligence implements AutoCloseable {
      * Answer without the language model (homologação 2026-12-21): when the model cannot load, the best passage found
      * in the library or a knowledge pack is shown as it is, with its source and date. Nothing is generated.
      */
+    /** The longest a question waits for a central before the phone answers with what it has. */
+    static final long CENTRAL_MS = 15_000;
+    private volatile java.util.concurrent.Future<?> asking;
+
+    /** What leaves the phone of a question: redacted and short. The same words name it in the client's cache. */
+    private static String forCentral(String original) { return Text.clip(Redactor.redact(original), 400); }
+
+    private static String doubt(String why) {
+        switch (why) {
+            case "": return "";
+            case "stale": return "Atenção: isto pode estar desatualizado. ";
+            case "under_review": return "Atenção: esta resposta foi contestada e está em revisão. ";
+            default: return "Não tenho certeza; isto é o mais próximo que encontrei. ";
+        }
+    }
+
+    /** An answer that came from the central and can still be contested there. */
+    public static final class Contest {
+        public final String ref, question, text;
+        private final long kept;
+        Contest(String ref, String question, String text, long kept) { this.ref = ref; this.question = question; this.text = text; this.kept = kept; }
+    }
+    private final Map<String, Contest> contestable = Collections.synchronizedMap(new java.util.LinkedHashMap<String, Contest>() {
+        @Override protected boolean removeEldestEntry(Map.Entry<String, Contest> e) { return size() > 50; }
+    });
+
+    /** Null when the answer did not come from the central in this run of the app. */
+    public Contest contestable(String responseId) { return responseId == null ? null : contestable.get(responseId); }
+
+    /** The owner said the answer is wrong: what was learned from it goes away. Telling the central is the app's part. */
+    public void contested(String responseId) {
+        Contest c = responseId == null ? null : contestable.remove(responseId);
+        if (c == null) return;
+        if (c.kept > 0) acquired.forget(c.kept);
+        audit.record("central", "app", "resposta contestada pelo dono");
+    }
+
     /** Null when the central did not answer in time or has nothing: the phone goes on with what it has. */
     private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(String original, Sink sink) {
-        String q = Text.clip(Redactor.redact(original), 400);
+        String q = forCentral(original);
         if (q.contains("[removido]")) return null;   // a question about somebody's number or password stays on the phone
         sink.stage("consultando a central");
+        // In its own thread: "cancela" must not wait for the network, and an answer that takes too long is no answer.
+        tech.elonext.ai.knowledge.CentralSource source = central;
+        java.util.concurrent.FutureTask<tech.elonext.ai.knowledge.CentralSource.Answer> f = new java.util.concurrent.FutureTask<>(() -> source.ask(q, null));
+        Thread t = new Thread(f, "elx-central");
+        t.setDaemon(true);
+        asking = f;
+        t.start();
         try {
-            tech.elonext.ai.knowledge.CentralSource.Answer a = central.ask(q, null);
+            tech.elonext.ai.knowledge.CentralSource.Answer a;
+            try { a = f.get(CENTRAL_MS, java.util.concurrent.TimeUnit.MILLISECONDS); }
+            catch (java.util.concurrent.TimeoutException e) { f.cancel(true); throw new java.io.IOException("demorou demais"); }
+            catch (InterruptedException e) { f.cancel(true); Thread.currentThread().interrupt(); throw new java.util.concurrent.CancellationException(); }
+            catch (java.util.concurrent.ExecutionException e) { throw e.getCause() instanceof java.io.IOException ? (java.io.IOException) e.getCause() : new java.io.IOException(e.getCause()); }
             audit.record("central", "app", a.pages.isEmpty() ? "consultada: nada encontrado" : "consultada: " + a.pages.get(0).title);
-            return a.pages.isEmpty() ? null : a;
+            boolean back = "ask".equals(a.doubt) && !a.text.isEmpty() && !tech.elonext.ai.security.InjectionGuard.suspicious(a.text);
+            return back || !a.pages.isEmpty() && !"ask".equals(a.doubt) ? a : null;
         } catch (java.io.IOException e) {
             audit.record("central", "app", "sem resposta: " + Text.clip(Redactor.redact(String.valueOf(e.getMessage())), 80));
             return null;
-        }
+        } finally { asking = null; }
     }
 
     private static List<KnowledgeBase.Evidence> centralEvidence(tech.elonext.ai.knowledge.CentralSource.Answer a) {
@@ -2595,9 +2662,12 @@ public final class Intelligence implements AutoCloseable {
     }
 
     /** No answer could be written: plain words for the person, the technical reason only in the diagnostics field. */
+    /** By voice, what was written down comes with "não sei": the owner sees whether the ear or the understanding failed. */
+    private static String heardWas(Request req) { return req.spoken() && req.text.length() <= 120 ? "Ouvi \"" + req.text.trim() + "\". " : ""; }
+
     private Response unable(Request req, long t0, Answers.Unable kind, String technical, String norm, String intent, double conf) {
         audit.record("answer", req.client, "sem resposta: " + Text.clip(Redactor.redact(technical), 160));
-        return new Response(req.id, kind == Answers.Unable.FAILED ? Response.Route.ERROR : Response.Route.REFUSE, Answers.unable(kind, isQuestion(req.text, norm)),
+        return new Response(req.id, kind == Answers.Unable.FAILED ? Response.Route.ERROR : Response.Route.REFUSE, heardWas(req) + Answers.unable(kind, isQuestion(req.text, norm)),
             intent, conf, null, null, null, null, clock.getAsLong() - t0, Text.clip(Redactor.redact(technical), 200));
     }
 

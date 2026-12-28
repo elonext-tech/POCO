@@ -25,4 +25,6 @@ exit /b
 dado = base64.b64encode(open(audio, "rb").read()).decode()
 t = cabeca + "#ELX-INICIO\n$AudioTeste = '" + dado + "'\n" + s
 open(saida, "w", encoding="ascii", newline="").write(t.replace("\n", "\r\n")); print(saida)
+uso = f"{pasta}/ELONEXT-Medir-Uso-Real-{v}.bat"   # o mesmo arquivo, so observando por 15 minutos
+open(uso, "w", encoding="ascii", newline="").write(f'@echo off\r\nset "ELX_JOGO=15"\r\ncall "%~dp0ELONEXT-Teste-Automatico-{v}.bat"\r\n'); print(uso)
 P

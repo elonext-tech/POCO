@@ -22,6 +22,11 @@ public interface CentralSource {
         /** The first passage answers the question by itself. */
         public final boolean direct;
         public final List<OnlineSource.Page> pages;
-        public Answer(String text, boolean direct, List<OnlineSource.Page> pages) { this.text = text; this.direct = direct; this.pages = pages; }
+        /** The answer's name at the central, to contest it later; "" when it cannot be contested. */
+        public final String ref;
+        /** Why it is not certain: "", "stale", "under_review", "unverified"; or "ask" when the central asks back and {@link #text} is the question. */
+        public final String doubt;
+        public Answer(String text, boolean direct, List<OnlineSource.Page> pages) { this(text, direct, pages, "", ""); }
+        public Answer(String text, boolean direct, List<OnlineSource.Page> pages, String ref, String doubt) { this.text = text; this.direct = direct; this.pages = pages; this.ref = ref; this.doubt = doubt; }
     }
 }

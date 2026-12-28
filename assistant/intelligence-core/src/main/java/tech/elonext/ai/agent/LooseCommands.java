@@ -280,6 +280,16 @@ public final class LooseCommands {
     /** "bota um pagode": the player is asked for the style by its name, as "toca pagode no Spotify" already was. */
     private static final Pattern GENRE = Pattern.compile("^(?:toc[ae]|tocar|toque|solt[ae]|bot[ae]|colo(?:ca|que)|poe|ponha|manda|quero ouvir|quero escutar|vamos ouvir)(?: ai)?" + DET + "(?: musica)? ?((?:sertanejo|pagode|pagodinho|samba|funk|rock|forro|piseiro|rap|trap|mpb|gospel|louvor|axe|reggae|eletronica|pop|jazz|blues|bolero|modao|arrocha|brega|sofrencia|bossa nova|lo fi|musica classica|musica de ninar)(?: (?:antig[oa]|raiz|universitario|das antigas|anos \\d{2}))?)\\b(.*)$");
 
+    /** "bota uma música do Djavan", "toca Marília Mendonça". */
+    private static final Pattern ARTIST = Pattern.compile("^(?:toc[ae]|tocar|toque|bot[ae]|colo(?:ca|que)|poe|ponha|quero ouvir|quero escutar|vamos ouvir)(?: ai)?(?: a| as| uma| umas| alguma)? musicas? d[aoe]s? (.{3,60})$"
+        + "|^(?:toc[ae]|tocar|toque|quero ouvir|quero escutar)(?: ai)? (?!(?:a|o|as|os|um|uma|no|na|em|nesse|nessa|isso|esse|essa|para|de|do|da|meu|minha|mais|outra|ai|aqui|la|ele|ela|nele|nela|alguma|algo) ?\\b)([a-z0-9]+(?: [a-z0-9]+){0,4})$");
+
+    /** A name, not everyday words ("toca fogo", "quero ouvir silêncio"): some word of it is not in the Portuguese the app knows. */
+    private static boolean properName(String who) {
+        for (String w : who.split(" ")) if (w.length() >= 4 && !tech.elonext.ai.learning.RealWords.contains(w)) return true;
+        return false;
+    }
+
     private static Command media(String t, String raw) {
         Matcher m;
         if ((m = BACK.matcher(t)).matches() && leftover(m.group(1))) return DeviceCommands.of(Kind.MEDIA, "action", "previous");
@@ -289,6 +299,10 @@ public final class LooseCommands {
         if ((m = STOP.matcher(t)).matches() && leftover(m.group(1)) && !raw.matches("(?:.* )?(?:pra|pro)\\b.*")) return DeviceCommands.of(Kind.MEDIA, "action", "pause");
         if ((m = GENRE.matcher(t)).matches() && leftover(m.group(2))) return DeviceCommands.of(Kind.MEDIA_SEARCH, "app", "youtube_music", "query", m.group(1), "play", "true");
         if ((m = PLAY.matcher(t)).matches() && leftover(m.group(1))) return DeviceCommands.of(Kind.MEDIA, "action", "play");
+        if ((m = ARTIST.matcher(t)).matches()) {
+            String who = (m.group(1) != null ? m.group(1) : m.group(2)).replaceFirst("(?: (?:ai|agora|por favor|para mim))+$", "");
+            if (properName(who)) return DeviceCommands.of(Kind.MEDIA_SEARCH, "app", "youtube_music", "query", who, "play", "true");
+        }
         return null;
     }
 

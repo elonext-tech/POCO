@@ -14,7 +14,7 @@ $dir = Join-Path $aqui "relatorio"; New-Item -ItemType Directory -Force $dir | O
 $repete = @(Get-ChildItem $dir -Filter "elonext-auto-*.json" -ErrorAction SilentlyContinue).Count -gt 0   # uma execucao anterior pode ter parado no meio
 $inicio = Get-Date; $stamp = "elonext-auto-" + $inicio.ToString("yyyyMMdd-HHmmss")
 $file = Join-Path $dir "$stamp.json"; $volFile = Join-Path $dir "volume-original.txt"
-$r = [ordered]@{ roteiro = "automatico-3"; quando = $inicio.ToString("yyyy-MM-dd HH:mm"); versao_esperada = $Versao; testes = @(); medidas = @(); desempenho = [ordered]@{} }
+$r = [ordered]@{ roteiro = "automatico-4"; quando = $inicio.ToString("yyyy-MM-dd HH:mm"); versao_esperada = $Versao; testes = @(); medidas = @(); desempenho = [ordered]@{} }
 
 $So = "$env:ELX_SO"   # repetir so alguns: expressao com os ids, como "^(M|R|V1)"
 function Want($id) { return (-not $So -or $id -match $So) }
@@ -326,6 +326,36 @@ try {
     $r.hyperos = [ordered]@{ economia = $(if ((Shell "dumpsys deviceidle whitelist") -match [regex]::Escape($Pkg)) { "sem restricao" } else { "economia de bateria ligada para o aplicativo" }); grupo = (Shell "am get-standby-bucket $Pkg"); inicio_automatico = (Shell "cmd appops get $Pkg 10008") }
     $calendario = $r.permissoes -contains "READ_CALENDAR=true"; $mic = $r.permissoes -contains "RECORD_AUDIO=true"
 
+    # ------------------------------------------------------------ uso real: so observa enquanto voce joga ou deixa a tela apagada
+    if ($env:ELX_JOGO) {
+        $q0 = @{ total = 0; vivo = 0; escuta = 0; jogo = 0; apagada = 0; outro = 0 }; $cpus = @(); $graus = @(); $term = @(); $ram = @(); $pidA = ((Shell "pidof $Pkg") -split "\s+")[0]; $trocas = 0; $escutouAntes = $false; $nivel0 = $null
+        Write-Host "Uso real por $($env:ELX_JOGO) minutos. Ligue a escuta continua no ELONEXT, abra o jogo e depois deixe a tela apagada. Nada sera tocado no celular."
+        $fimJ = (Get-Date).AddMinutes([double]$env:ELX_JOGO)
+        while ((Get-Date) -lt $fimJ -and -not $script:caiu) {
+            $f = Front; $aceso = Lit
+            $onde = if (-not $aceso) { "tela apagada" } elseif (Locked) { "tela bloqueada" } elseif ($f -match "^com\.dts\.freefire") { "Free Fire" } elseif ($f -eq $Pkg) { "ELONEXT" } else { "outro aplicativo" }   # o nome dos outros nao e guardado
+            $m = Read-State "uso real, $onde"; $q0.total++
+            $esc = (Shell "dumpsys activity services $Pkg | grep -A25 VoiceService | grep isForeground=true") -match "true"
+            $pidB = ((Shell "pidof $Pkg") -split "\s+")[0]; if ($pidB) { $q0.vivo++ }; if ($pidA -and $pidB -ne $pidA) { $trocas++ }; $pidA = $pidB
+            if ($esc) { $q0.escuta++; $escutouAntes = $true } elseif ($escutouAntes) { $r.escuta_parou_em = $onde }
+            if ($onde -eq "Free Fire") { $q0.jogo++ } elseif ($onde -match "^tela") { $q0.apagada++ } else { $q0.outro++ }
+            if ($null -ne $m.cpu_soma_nucleos) { $cpus += $m.cpu_soma_nucleos }; if ($m.bateria_graus) { $graus += $m.bateria_graus }; if ($null -ne $m.termico) { $term += $m.termico }; if ($m.memoria_mb) { $ram += $m.memoria_mb }
+            if ($null -eq $nivel0) { $nivel0 = $m.bateria }; $nivel1 = $m.bateria
+            Start-Sleep -Seconds 20
+        }
+        $r.desempenho.uso_real = [ordered]@{ leituras = $q0.total; no_free_fire = $q0.jogo; tela_apagada_ou_bloqueada = $q0.apagada; com_escuta = $q0.escuta; processo_trocado = $trocas; bateria_antes = $nivel0; bateria_depois = $nivel1 }
+        $onde = "$($q0.total) leituras: $($q0.jogo) no Free Fire, $($q0.apagada) com a tela apagada ou bloqueada"
+        $cpuM = @($cpus | Sort-Object); $cpuM = if ($cpuM.Count) { $cpuM[[int][math]::Floor(($cpuM.Count - 1) / 2)] } else { $null }
+        $gMax = ($graus | Measure-Object -Maximum).Maximum; $tMax = ($term | Measure-Object -Maximum).Maximum; $rMax = ($ram | Measure-Object -Maximum).Maximum
+        $pouco = $q0.total -lt 6 -or -not ($q0.jogo + $q0.apagada)   # sem jogo nem tela apagada, ou com poucas leituras, nada e aprovado
+        if ($pouco) { $onde += "; pouco para aprovar: jogue e deixe a tela apagada" }
+        Add-Result "JG1" "Processo continua durante o uso real" $(if ($q0.total -and ($q0.vivo -ne $q0.total -or $trocas)) { "reprovado" } elseif ($pouco) { "pendente" } elseif ($q0.vivo -eq $q0.total -and -not $trocas) { "aprovado" } else { "reprovado" }) $onde
+        Add-Result "JG2" "Escuta continua segue ligada fora do ELONEXT" $(if (-not $escutouAntes -or -not ($q0.jogo + $q0.apagada + $q0.outro)) { "pendente" } elseif ($r.escuta_parou_em) { "reprovado" } elseif ($pouco) { "pendente" } else { "aprovado" }) $(if (-not $escutouAntes) { "a escuta nao estava ligada" } elseif ($r.escuta_parou_em) { "parou em: $($r.escuta_parou_em); se a pausa em jogos estiver ligada, e o esperado no Free Fire" } else { "ligada em $($q0.escuta) de $($q0.total); isto nao prova que ela entendeu a sua voz" })
+        Add-Result "JG3" "Bateria abaixo de 43 graus e Android sem limitar por calor no uso real" $(if ($null -eq $gMax) { "pendente" } elseif ($gMax -ge 43 -or $tMax -ge 2) { "reprovado" } elseif ($pouco) { "pendente" } else { "aprovado" }) "maximo $gMax graus, estado termico $tMax; o jogo tambem esquenta"
+        Add-Result "JG4" "ELONEXT leve durante o uso real: ate 15% de um nucleo e 400 MB" $(if ($null -eq $cpuM) { "pendente" } elseif ($cpuM -gt 15 -or $rMax -gt 400) { "reprovado" } elseif ($pouco) { "pendente" } else { "aprovado" }) "CPU mediana $cpuM%, memoria maxima $rMax MB"
+        throw "FIM: uso real medido"
+    }
+
     # ------------------------------------------------------------ 2. silencio e tela
     $script:modo = Find-Mode
     $script:vol = Get-Volume
@@ -396,6 +426,13 @@ try {
     Add-Result "T1" "As $(@($telas).Count) telas do visual novo abrem com conteudo" $(if ($ruins.Count) { "reprovado" } elseif ($semLer.Count) { "pendente" } else { "aprovado" }) ((@($ruins) + @($semLer)) -join "; ")
     Add-Result "2" "Tela Permissoes explica os acessos" $(if ($permTela -match "microfone") { "aprovado" } else { "reprovado" }) "conceder e retirar pela tela do Android depende de voce; microfone $(if ($mic) { 'ja liberado' } else { 'ainda nao liberado' })"
 
+    if ((Want "NX") -and (Wait-Free)) {   # a central so com a conta que voce conectar; o roteiro nao conecta nem sincroniza
+        Shell "am start -n $Main --es open 'Pesquisa online'" | Out-Null; Start-Sleep -Seconds 2; $nx = ""
+        foreach ($i in 1..4) { $nx += " " + (Plain ((Nodes | ForEach-Object { $_.t }) -join " ")); if ($nx -match "desconectada|conta conectada|conexao perdida") { break }; Scroll }
+        $est = if ($nx -match "conta conectada") { "conta conectada" } elseif ($nx -match "conexao perdida") { "conexao perdida: conecte de novo" } elseif ($nx -match "desconectada") { "desconectada" } else { "" }
+        Add-Result "NX" "Central ELONEXT NEXUS aparece com o estado da conta" $(if ($est) { "aprovado" } elseif ($script:falhaLeitura) { "pendente" } else { "reprovado" }) $est
+    }
+
     if ($script:digita) {
         # -------------------------------------------------------- 4. comandos da conversa
         Write-Host "Conversa"
@@ -420,6 +457,8 @@ try {
 
         $x = Test-Reply "F1" "Informal: hora" "que horas sao ai mano" "\d{1,2}[:h]\s?\d{2}|\d{1,2} horas"
         $x = Test-Reply "F2" "Informal: bateria" "quanto ta a bateria ai" "^.{0,40}\d{1,3} ?%"
+        $x = Test-Reply "F9" "Informal: bateria, outro jeito" "ta quantos de bateria" "^.{0,40}\d{1,3} ?%"
+        $x = Test-Reply "F10" "Mandar calar cancela" "cala a boca" "cancelado"
         if ($repete) { $x = Ask "cancela o lembrete de conferir informal elonext" -Id "F3" }
         $x = Test-Reply "F3" "Informal: lembrete, so com o assunto" "bota um lembrete ai pra amanha as 11 conferir informal elonext" "criado: conferir informal elonext"
         $x = Test-Reply "F4" "Mudar o horario do lembrete recem-criado" "muda para as 12" "12:00"
@@ -672,9 +711,9 @@ foreach ($t in @(@("3", "Baixar os modelos recomendados, pausar e continuar", "d
 $Modulos = @(@("Inicializacao e estabilidade", "^(I1|1|A1|T1|E1|E3|E4)$"), @("Reconhecimento de comandos", "^(V1|V4|9a|9b)$"), @("Abertura de aplicativos", "^(5[.]\d+|16|17)$"), @("Apelidos FF, Zap e IG", "^(5[.](1|3|14))$"), @("Conversacao natural", "^(C\d|21b|14|15|18)$"),
     @("Memoria permanente", "^(M1|24a)$"), @("Recuperacao de informacoes", "^(M2|24a|13b|20)$"), @("Exclusao de memorias", "^(M3|13c)$"), @("Continuidade de conversas", "^(K2|K4|F4|20)$"), @("Aprendizado de comandos", "^L\d$"),
     @("Agenda", "^(10|11|11b)$"), @("Lembretes", "^(12[abcd]|24[bc]|F3|F5)$"), @("Anotacoes", "^(13[a-e]|F6|F7)$"), @("Tarefas", "^13[f-i]$"), @("Rotinas", "^R\d$"),
-    @("Inteligencia offline", "^21[ab]$"), @("Gerenciamento de modelos", "^(G\d|3)$"), @("Segundo plano", "^(E2|H2)$"), @("Sobrevivencia no HyperOS", "^(H1|H2|24b)$"), @("RAM", "^RAM$"),
-    @("CPU", "^E2$"), @("Temperatura", "^TMP$"), @("Bateria", "^BAT$"), @("Latencia dos comandos", "^LT$"), @("Permissoes Android", "^(2|P1|19)$"),
-    @("Seguranca e privacidade", "^(P\d|14b?|19)$"), @("Recuperacao apos falhas", "^(24a|24b|H1)$"), @("Play Protect", "^(PP|I1)$"), @("Portugues informal", "^(F\d|C3)$"), @("Integracao entre modulos", "^(J\d|24b|13i)$"))
+    @("Inteligencia offline", "^21[ab]$"), @("Gerenciamento de modelos", "^(G\d|3)$"), @("Segundo plano", "^(E2|H2|JG[12])$"), @("Sobrevivencia no HyperOS", "^(H1|H2|24b)$"), @("RAM", "^RAM$"),
+    @("CPU", "^(E2|JG4)$"), @("Temperatura", "^(TMP|JG3)$"), @("Bateria", "^BAT$"), @("Latencia dos comandos", "^LT$"), @("Permissoes Android", "^(2|P1|19)$"),
+    @("Seguranca e privacidade", "^(P\d|14b?|19)$"), @("Recuperacao apos falhas", "^(24a|24b|H1)$"), @("Play Protect", "^(PP|I1)$"), @("Portugues informal", "^(F\d+|C3)$"), @("Integracao entre modulos", "^(J\d|24b|13i)$"))
 $n = 0; $linhas = @()
 $r.modulos = @(foreach ($m in $Modulos) {
     $n++; $d = @($r.testes | Where-Object { $_.id -match $m[1] }); $ok = @($d | Where-Object { $_.resultado -eq "aprovado" }).Count; $nao = @($d | Where-Object { $_.resultado -eq "reprovado" }).Count; $falta = $d.Count - $ok - $nao

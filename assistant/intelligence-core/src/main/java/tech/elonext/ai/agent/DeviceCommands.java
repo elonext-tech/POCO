@@ -55,7 +55,7 @@ public final class DeviceCommands {
     static final Pattern TORCH = Pattern.compile("^(?:(liga|ligue|ligar|acende|acenda|acender|ativa|ative|ativar)|(desliga|desligue|desligar|apaga|apague|apagar|desativa|desative|desativar))(?: a| o)? (?:lanterna|flash|luz do celular|luz da camera)(?: do celular)?$");
     /** "liga o wifi", "desliga o bluetooth", "ativa o modo avião": since Android 10 no app flips these; their panel opens. */
     static final Pattern SWITCH = Pattern.compile("^(?:(liga|ligue|ligar|ativa|ative|ativar|habilita|habilite|habilitar|coloca|coloque|bota|poe|entra|entre)|(desliga|desligue|desligar|desativa|desative|desativar|desabilita|desabilite|desabilitar|tira|tire|tirar|sai|saia|sair))"
-        + "(?: o| a| os| as| no| na| do| da| em)? (wi ?fi|wi-fi|wifi|bluetooth|bt|gps|localizacao|dados(?: moveis| do celular)?|internet(?: do celular)?|rede movel|4g|5g|modo (?:de )?aviao)(?: do celular)?$");
+        + "(?: o| a| os| as| no| na| do| da| em)? (wi ?fi|wi-fi|wifi|bluetooth|bt|gps|localizacao|dados(?: moveis| do celular)?|internet(?: do celular)?|rede movel|4g|5g|modo (?:de )?aviao|(?:modo )?nao perturb[ae])(?: do celular)?$");
     static final Pattern CAMERA = Pattern.compile("^(?:(?:abr[ae]|abrir)(?: a)? camera(?: do (?:celular|sistema|aparelho|telefone))?(?: (?:para|pra) (?:tirar |bater )?(?:uma |umas )?fotos?)?|(?:abr[ae]|lig[ae]|ligue|ligar)(?: a)? camera (?:para|pra)(?: (?:eu|mim|a gente))? (?:tirar|bater) (?:uma |umas |a )?fotos?(?: (?:do|da|de|dos|das|com|no|na) [a-z ]{2,40})?|(?:quero |vou )?(?:tir[ae]|tirar|bat[ae]|bater)(?: uma| umas)? (?:fotos?|selfie))$");
     static final Pattern VOLUME_TO = Pattern.compile("^(?:(?:coloc[ae]|colocar|coloqu[ae]|deix[ae]|deixar|poe|bot[ae]|botar|mud[ae]|mudar|ajust[ae]|ajustar|aument[ae]|aumentar|baix[ae]|baixar|diminui|diminuir|abaix[ae]|abaixar|sob[ae]|subir) )?(?:o )?(?:volume|som)(?: do celular)?(?: (?:em|no|na|para|pra|pro|a|ate))?(?: o| a)? (?:(\\d{1,4})(?: ?%| por ?(?:cento|100))?|(maximo|talo)|(minimo|zero)|(metade|meio))$");
     static final Pattern BRIGHTNESS = Pattern.compile("^(?:(?:aument[ae]|aumentar|reduz|reduza|reduzir|clare(?:ia|ie|ar)|diminui|diminuir|baix[ae]|baixar|abaix[ae]|abaixar|sob[ae]|subir|mud[ae]|mudar|ajust[ae]|ajustar|coloc[ae]|colocar|coloqu[ae]|deix[ae]|mex[ae] n[oa]|abr[ae]|abrir)(?: um pouco)?(?: o| a)? )?(?:brilho|claridade da tela|luminosidade da tela)(?: da tela| do celular)?(?: (?:em|no|para|pra|pro)(?: o)? (?:\\d{1,3}(?: ?%| por ?(?:cento|100))?|maximo|minimo|metade))?$");
@@ -201,6 +201,7 @@ public final class DeviceCommands {
         SWITCH_NAMES.put("localização", new String[] {"a localização (GPS)", "da localização"});
         SWITCH_NAMES.put("internet", new String[] {"os dados móveis", "de internet"});
         SWITCH_NAMES.put("modo avião", new String[] {"o modo avião", "do modo avião"});
+        SWITCH_NAMES.put("não perturbe", new String[] {"o Não perturbe", "do Não perturbe"});
     }
 
     static final Map<String, String> MEDIA_WORDS = new HashMap<>();
@@ -294,7 +295,7 @@ public final class DeviceCommands {
         Matcher m;
         if ((m = TORCH.matcher(t)).matches()) return of(Kind.TORCH, "state", m.group(1) != null ? "on" : "off");
         if ((m = SWITCH.matcher(t)).matches()) {
-            String w = m.group(3), panel = w.startsWith("wi") ? "wifi" : w.equals("bluetooth") || w.equals("bt") ? "bluetooth" : w.equals("gps") || w.equals("localizacao") ? "localização" : w.startsWith("modo") ? "modo avião" : "internet";
+            String w = m.group(3), panel = w.startsWith("wi") ? "wifi" : w.equals("bluetooth") || w.equals("bt") ? "bluetooth" : w.equals("gps") || w.equals("localizacao") ? "localização" : w.contains("perturb") ? "não perturbe" : w.startsWith("modo") ? "modo avião" : "internet";
             boolean on = m.group(1) != null;
             String[] name = SWITCH_NAMES.get(panel);
             return of(Kind.SETTINGS, "panel", panel, "state", on ? "on" : "off", "note", "O Android não deixa um aplicativo " + (on ? "ligar " : "desligar ") + name[0]
@@ -483,15 +484,17 @@ public final class DeviceCommands {
         nick("facebook", "face", "feice", "feicebuque", "feisbuque", "fb");
         nick("youtube", "yt", "iutube", "iutubi", "you tube", "iu tube", "youtubi");
         nick("youtube music|yt music", "yt music", "iutube music", "youtube musica");
-        nick("tiktok|tik tok", "tik tok", "tiktok", "tique toque", "tic toc", "tik tock", "teco teco");
+        nick("tiktok|tik tok", "tik tok", "tiktok", "tique toque", "tic toc", "tik tock", "teco teco", "ttk", "tktk");
         nick("nubank|nu", "nu", "nu bank", "nubanco", "nu banco", "roxinho");
         nick("spotify", "potife", "potifei", "spotifai", "espotifai", "spotfy", "espotify");
-        nick("telegram", "telegran", "telegrama");
+        nick("telegram", "telegran", "telegrama", "tele");
         nick("maps|google maps|mapas", "mapa", "mapas", "maps", "google mapas", "google maps", "gps");
         nick("chrome|google chrome", "chrome", "cromo", "google chrome", "crome", "navegador");
-        nick("play store|google play store|google play", "play store", "playstore", "loja de aplicativos", "google play");
+        nick("play store|google play store|google play", "play store", "playstore", "loja de aplicativos", "google play", "play");
         nick("ifood", "i food", "ai food", "aifood");
-        nick("discord", "discordi", "disco rd");
+        nick("discord", "discordi", "disco rd", "disc", "dis");
+        nick("mercado livre", "ml", "mercado livri", "meli");
+        nick("kwai", "kuai", "cuai", "kwaii");
         nick("x|twitter", "twitter", "tuiter");
         nick("messenger", "mensenger", "messenger do facebook");
         nick("netflix", "netiflix", "netflics");

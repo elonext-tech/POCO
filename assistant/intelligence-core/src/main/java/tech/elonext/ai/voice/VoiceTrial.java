@@ -22,9 +22,21 @@ public final class VoiceTrial {
         "Elonext, pausa a música", "Abre as configurações", "Timer de cinco minutos", "Liga para o João", "Volume em trinta por cento", "Desliga a lanterna",
         "Jarvis, próxima música", "Modo silencioso", "Quanto tem de bateria?", "Abre o Insta", "Cancela", "Abre o FF"));
 
+    /** Where it failed: the microphone caught nothing, the words were written wrong, or right words were misunderstood. */
+    public enum Cause { NONE(""), CAPTURE("captação"), TRANSCRIPTION("transcrição"), INTERPRETATION("interpretação");
+        public final String label;
+        Cause(String label) { this.label = label; }
+    }
+
     public static final class Row {
         public final Place place; public final String asked, heard; public final Outcome outcome; public final boolean named, nameHeard;
         public final long recognizeMs; public final double speechDb, noiseDb;
+        /** A number in digits is not a writing error. */
+        public Cause cause() {
+            if (outcome == Outcome.RIGHT) return Cause.NONE;
+            if (outcome == Outcome.SILENT) return Cause.CAPTURE;
+            return Wer.edits(asked, heard)[0] == 0 ? Cause.INTERPRETATION : Cause.TRANSCRIPTION;
+        }
         Row(Place p, String asked, String heard, Outcome o, boolean named, boolean nameHeard, long ms, double speechDb, double noiseDb) {
             place = p; this.asked = asked; this.heard = heard; outcome = o; this.named = named; this.nameHeard = nameHeard; recognizeMs = ms; this.speechDb = speechDb; this.noiseDb = noiseDb;
         }
@@ -56,6 +68,8 @@ public final class VoiceTrial {
 
     public synchronized int count(Place p, Outcome o) { int n = 0; for (Row r : rows) if (r.place == p && (o == null || r.outcome == o)) n++; return n; }
 
+    public synchronized int count(Cause c) { int n = 0; for (Row r : rows) if (r.cause() == c) n++; return n; }
+
     /** Percent understood at once; -1 before anything was read. */
     public synchronized int percent(Place p) { int n = count(p, null); return n == 0 ? -1 : (int) Math.floor(100.0 * count(p, Outcome.RIGHT) / n); }
 
@@ -82,6 +96,7 @@ public final class VoiceTrial {
     public synchronized String report(String version, String device) {
         StringBuilder b = new StringBuilder("Teste de voz do ELONEXT " + version + " em " + device + "\nNenhuma ação foi executada e nenhum áudio foi guardado.\n\n");
         for (Place p : Place.values()) b.append(line(p)).append('\n');
+        b.append("Falhas de captação: ").append(count(Cause.CAPTURE)).append("; de transcrição: ").append(count(Cause.TRANSCRIPTION)).append("; de interpretação: ").append(count(Cause.INTERPRETATION)).append(".\n");
         int named = 0, caught = 0;
         List<Long> ms = new ArrayList<>();
         for (Row r : rows) { if (r.named) { named++; if (r.nameHeard) caught++; } if (r.recognizeMs > 0) ms.add(r.recognizeMs); }
@@ -89,7 +104,7 @@ public final class VoiceTrial {
         Collections.sort(ms);
         if (!ms.isEmpty()) b.append("Tempo de reconhecimento: mediana ").append(ms.get((ms.size() - 1) / 2)).append(" ms, maior ").append(ms.get(ms.size() - 1)).append(" ms.\n");
         for (Row r : rows)
-            b.append(String.format(Locale.ROOT, "%n[%s] %s | pedido: %s | ouvido: %s | voz %.0f dBFS, ruído %.0f, %d ms", r.place.label, word(r.outcome), r.asked, r.heard.isEmpty() ? "-" : r.heard, r.speechDb, r.noiseDb, r.recognizeMs));
+            b.append(String.format(Locale.ROOT, "%n[%s] %s | pedido: %s | ouvido: %s | voz %.0f dBFS, ruído %.0f, %d ms", r.place.label, word(r.outcome) + (r.cause() == Cause.NONE ? "" : " (" + r.cause().label + ")"), r.asked, r.heard.isEmpty() ? "-" : r.heard, r.speechDb, r.noiseDb, r.recognizeMs));
         return b.append('\n').toString();
     }
 }
