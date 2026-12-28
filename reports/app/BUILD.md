@@ -28,7 +28,7 @@ Testes de 2026-12-28 no computador: aplicativo 28, núcleo 1.022, 0 falhas, 19 p
 
 O kit foi exercitado no PowerShell 7 com um ADB falso, e a medição no emulador. Não foi executado no Windows nem no POCO.
 
-Os testes pulados estão sendo rodados com os modelos reais em computador x86-64. Já concluídos, sem falha: fala, pausas, sons do ambiente, locutor e entonação, texto em imagem, gestos, postura e objetos. Comandos informais falados por vozes sintéticas: 115 de 120. Falharam 2 de classificação de imagem: o conjunto de fotos original não está no repositório e a amostra refeita dá outro limiar.
+Os testes pulados foram rodados com os modelos reais em computador x86-64: [resultados](../../docs/app/TESTES_COM_MODELOS.md).
 
 ---
 
