@@ -13,7 +13,7 @@ FLEURS = "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e9
 # As falas da calibração, na ordem e na quantidade usadas. A soma é a do arquivo baixado.
 FALAS = [("pt_br", 40, "15f2a075859c3b6448e81c867f9c2a77694b3deab6b24ebc632de09bbf401838"),
          ("en_us", 10, "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c"),
-         ("es_419", 10, "18170af80bf84888f24d31d108d97730338bd4b8fda7abc3b5de0d84a7ad7767"),
+         ("es_419", 10, "94f0f3d9fd89c0496385bf0991f2565410cc489a73dd18cafa0ee0177dc5c815"),
          ("fr_fr", 10, "f2f065dec3b02212e27151c51162d2213df55d0a8efc6b88e36992673ddf66e6")]
 OUVIR, FALAR = ("parakeet-v3-compacto", "parakeet-tdt-0.6b-v3-int8"), ("supertonic-3-compacto", "supertonic-3-int8")
 

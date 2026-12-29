@@ -17,16 +17,19 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # as antigas não mudam; vai junto a chave descartável que assina todas
+        with: { path: "apks\n~/.android/debug.keystore", key: "antigas-61b59b1-35df8f3-237ce78" }
       - name: Versões antigas e a nova, com a mesma chave descartável
         run: |
-          export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"; mkdir apks
+          export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"; mkdir -p apks
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;37.0.0" "platforms;android-37.0" > /dev/null || true
-          for v in 0.13.3=61b59b1 0.17.0=35df8f3 0.20.3=237ce78 nova=HEAD; do
-            d="$RUNNER_TEMP/v-${v%%=*}"; git worktree add -q --detach "$d" "${v#*=}"
-            (cd "$d" && ./gradlew --console=plain -q -Ppoco.emulator=true :app:assembleDebug) && cp "$d/app/build/outputs/apk/debug/app-debug.apk" "apks/${v%%=*}.apk"; rm -rf "$d"
-          done; ls -l apks
+          compila() { ./gradlew --console=plain -q -Ppoco.emulator=true :app:assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk "$1"; }
+          for v in 0.13.3=61b59b1 0.17.0=35df8f3 0.20.3=237ce78; do
+            f="$PWD/apks/${v%%=*}.apk"; [ -f "$f" ] && continue
+            d="$RUNNER_TEMP/v-${v%%=*}"; git worktree add -q --detach "$d" "${v#*=}"; (cd "$d" && compila "$f"); rm -rf "$d"
+          done; mkdir teste; cp apks/*.apk teste/; compila teste/nova.apk; ls -l teste
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with: { name: apks-de-teste, path: apks/, retention-days: 3, if-no-files-found: error }
+        with: { name: apks-de-teste, path: teste/, retention-days: 3, if-no-files-found: error }
   atualizar:
     needs: compilar
     runs-on: ubuntu-latest
