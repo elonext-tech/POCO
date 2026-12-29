@@ -130,20 +130,24 @@ public final class VoiceService extends Service {
         if (!ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(c))) { offer(c); return; }
         Core core = Core.get(c);
         core.ioThread.execute(() -> {
-            if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
+            if (core.voice().state() != State.STOPPED) return;
+            if (!core.voice().canBeCalled()) { offer(c, "Para me chamar pelo nome de novo, instale o pacote Voz sem internet. Ele deixou de vir dentro do aplicativo."); return; }
             try { start(c.getApplicationContext(), false); }
             catch (RuntimeException e) { core.ai.audit.record("voice", "app", "a escuta não voltou sozinha: " + e.getClass().getSimpleName()); offer(c); }
         });
     }
 
     private static void offer(Context c) {
+        Integer end = AndroidProbes.lastEnd(c);
+        String why = end == null ? null : tech.elonext.ai.diagnostics.ProcessEnd.words(end);
+        offer(c, why == null ? "Toque para voltar a ouvir." : Character.toUpperCase(why.charAt(0)) + why.substring(1) + ". Toque para voltar a ouvir.");
+    }
+
+    private static void offer(Context c, String text) {
         if (!Reminders.canNotify(c)) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
         PendingIntent tap = PendingIntent.getActivity(c, 9, new Intent(c, ListenActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        Integer end = AndroidProbes.lastEnd(c);
-        String why = end == null ? null : tech.elonext.ai.diagnostics.ProcessEnd.words(end);
-        String text = why == null ? "Toque para voltar a ouvir." : Character.toUpperCase(why.charAt(0)) + why.substring(1) + ". Toque para voltar a ouvir.";
         nm.notify(OFFER, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_ghost).setContentTitle("A escuta foi interrompida")
             .setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(tap).setAutoCancel(true).setShowWhen(false).build());
     }

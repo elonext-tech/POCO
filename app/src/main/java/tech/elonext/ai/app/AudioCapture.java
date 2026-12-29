@@ -43,6 +43,8 @@ final class AudioCapture {
         default void onDropped(int samples) {}
         /** The microphone in use, at the start and whenever Android moves to another one. In order with the sound. */
         default void onRoute(String microphone) {}
+        /** Real sound is arriving: only now may a screen say that the microphone hears. Once, in order with the sound and before it. */
+        default void onAlive() {}
         /** Android started or stopped delivering silence instead of the sound (another app, or the access is off). In order with the sound. */
         default void onMuted(boolean muted) {}
     }
@@ -58,6 +60,8 @@ final class AudioCapture {
     private volatile boolean running;
     /** By whoever opened it, not by a failure. */
     private volatile boolean stopped;
+    /** Real sound came in at least once. */
+    private volatile boolean alive;
     private AudioPipe pipe;
     private final List<String> effects = new ArrayList<>();
     private AcousticEchoCanceler aec;
@@ -168,6 +172,7 @@ final class AudioCapture {
                         boolean quiet = silenced(r, anySound, samples);
                         if (quiet != muted) { muted = quiet; line.run(() -> sink.onMuted(quiet)); }
                     }
+                    if (!alive && anySound && !muted) { alive = true; line.run(sink::onAlive); }
                     float[] y = to16 == null ? f : to16.process(f, n);
                     if (!sink.deaf()) line.write(y, to16 == null ? n : y.length);
                 }
@@ -202,6 +207,7 @@ final class AudioCapture {
     }
 
     boolean running() { return running; }
+    boolean alive() { return running && alive; }
 
     /** Whether this phone is really removing its own voice from the microphone; without it nobody can talk over the answer. */
     synchronized boolean cancelsEcho() {

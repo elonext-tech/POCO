@@ -58,9 +58,7 @@ final class AndroidProbes implements SelfDiagnosis.Probes {
     }
 
     private void voice(Context c, SelfDiagnosis.Facts f) {
-        boolean asr = false;
-        for (String id : VoiceStack.ASR_ORDER) asr |= core.installer.state(id) == ModelInstaller.State.INSTALLED;
-        f.recognitionInstalled = asr && core.installer.state(VoiceStack.VAD) == ModelInstaller.State.INSTALLED;
+        f.recognitionInstalled = core.voice().canHear() || core.voice().phoneCanHelp();
         f.recognitionPaused = core.ai.guardian.health("asr") == Guardian.Health.DOWN;
         VoiceStack v = core.voice();
         f.serviceRunning = v.state() != BackgroundEngine.State.STOPPED;

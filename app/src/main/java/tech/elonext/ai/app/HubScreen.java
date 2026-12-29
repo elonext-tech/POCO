@@ -112,13 +112,13 @@ final class HubScreen {
         box.setBackground(g);
         LinearLayout line = Ui.row(a), words = Ui.stack(a);
         line.addView(Ui.tile(a, missing.isEmpty() ? R.drawable.ic_check : R.drawable.ic_download));
-        boolean busy = core.factory.busy();
-        words.addView(Ui.label(a, busy ? "Preparando o que veio no aplicativo" : missing.isEmpty() ? "Pronto para ativar" : "Quase tudo pronto"));
+        boolean busy = core.factory.busy(), moved = core.prefs.getBoolean(Core.PACKS_MOVED, false);
+        words.addView(Ui.label(a, busy ? "Preparando o que veio no aplicativo" : missing.isEmpty() ? "Pronto para ativar" : moved ? "A voz virou um pacote opcional" : "Pronto para usar"));
         words.addView(Ui.muted(a, busy ? "Só na primeira vez, sem internet: " + core.factory.percent() + "% pronto." : missing.isEmpty() ? "As capacidades deste celular já estão instaladas. Você escolhe o que ligar."
-            : "Comandos, agenda, memória e leitura de texto já vieram no aplicativo. Para ouvir e falar sem internet, falta baixar a voz (" + Ui.size(tech.elonext.ai.models.ModelPacks.bytes(missing)) + ")."));
+            : (moved ? "O aplicativo ficou bem menor. Suas memórias, conversas e ajustes continuam aqui. " : "") + "Ouço e respondo com o que o seu celular oferece. Para ouvir sem internet, me chamar com a tela apagada e ter as vozes próprias, instale os pacotes (" + Ui.size(MainActivity.downloads(missing)) + ")."));
         line.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         box.addView(line);
-        if (!missing.isEmpty()) box.addView(Ui.actions(a, Ui.primary(a, "Instalar a voz", v -> a.installAll(missing, "Voz"))));
+        if (!missing.isEmpty()) box.addView(Ui.actions(a, Ui.primary(a, "Ver os pacotes", v -> a.show(Navigation.STORAGE)), moved ? Ui.tertiary(a, "Agora não", v -> { core.prefs.edit().remove(Core.PACKS_MOVED).apply(); a.refresh(); }) : null));
         Ui.add(col, box);
         if (!busy) a.freeSpace(col);
     }
@@ -126,7 +126,7 @@ final class HubScreen {
     static void voice(MainActivity a, LinearLayout to) {
         VoiceStack v = Core.get(a).voice();
         boolean on = v.spokenAnswers();
-        String how = !v.recognitionInstalled() ? "Falta instalar a voz sem internet" : !a.hasMic() ? "Falta permitir o microfone" : on ? "Ouço e respondo falando" : "Ouço e respondo em texto";
+        String how = !v.canHear() && !v.phoneCanHelp() ? "Falta o pacote Voz sem internet" : !a.hasMic() ? "Falta permitir o microfone" : on ? "Ouço e respondo falando" : "Ouço e respondo em texto";
         switchable(a, to, R.drawable.ic_mic, "Respostas por voz", how, on, yes -> { a.sound(yes); a.refresh(); }, "Voz");
     }
 

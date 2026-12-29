@@ -32,6 +32,8 @@ final class Nexus {
     private static final String ON = "nexus_on", JOINED = "nexus_joined", LAST = "nexus_last";
     /** Unset until the owner answers the first time; then the choice, changed in Ajustes › NEXUS. */
     static final String IMAGES = "nexus_images";
+    /** The voice of a request may go to the central to be written down. Off until the owner says yes; asked again for another account. */
+    static final String VOICE = "nexus_voice";
     /** The longest silence inside one answer, and how often a round happens by itself when the app is opened. */
     private static final int CONNECT_MS = 4000, READ_MS = 14_000;
     private static final long OPEN_EVERY = 15 * 60_000L, JOB_EVERY = 6 * 3_600_000L;
@@ -86,6 +88,23 @@ final class Nexus {
     void allowImages(boolean on) {
         core.prefs.edit().putBoolean(IMAGES, on).apply();
         core.ai.audit.record("nexus", "app", "enviar imagens quando o dono pede: " + (on ? "permitido" : "não permitido"));
+    }
+
+    static boolean voiceAllowed(android.content.SharedPreferences p) { return p.getBoolean(JOINED, false) && p.getBoolean(VOICE, false); }
+    boolean voiceUndecided() { return client.registered() && !core.prefs.contains(VOICE); }
+
+    /** A permission of its own: the one for pictures or for questions does not cover the voice. */
+    void consentVoice(android.app.Activity a, Runnable then) {
+        Ui.dialog(a).setTitle("Transcrever a sua voz pela NEXUS?").setCancelable(false)
+            .setMessage("Quando nenhum reconhecimento deste celular conseguir ouvir, o ELONEXT envia à NEXUS o áudio do seu pedido, de até 15 segundos, para virar texto. Só vai o que você fala depois de tocar no microfone ou de me chamar, até a conversa fechar. O som do ambiente nunca é enviado.\n\nFica desligado se você não permitir. Dá para mudar em Ajustes › NEXUS.")
+            .setPositiveButton("Permitir", (d, w) -> { allowVoice(true); then.run(); })
+            .setNegativeButton("Não enviar", (d, w) -> { allowVoice(false); then.run(); }).show();
+    }
+
+    void allowVoice(boolean on) {
+        core.prefs.edit().putBoolean(VOICE, on).apply();
+        core.ai.audit.record("nexus", "app", "transcrever a voz do pedido na central: " + (on ? "permitido" : "não permitido"));
+        core.voice().earsChanged();
     }
 
     /** The picture was not described; the message is for the owner. */
@@ -168,7 +187,7 @@ final class Nexus {
 
     private void joined(String how) {
         sync.forget();   // it may be another account: nothing of the previous one is assumed
-        android.content.SharedPreferences.Editor e = core.prefs.edit().putBoolean(ON, true).putBoolean(JOINED, true).remove(LAST).remove(IMAGES);
+        android.content.SharedPreferences.Editor e = core.prefs.edit().putBoolean(ON, true).putBoolean(JOINED, true).remove(LAST).remove(IMAGES).remove(VOICE);
         for (NexusSync.Kind k : NexusSync.Kind.values()) e.remove(allowed(k));   // what one account could receive is not allowed to the next
         e.apply();
         problem = "";
@@ -181,7 +200,7 @@ final class Nexus {
         tokens.save(null);
         confirmed = false;
         sync.forget();
-        core.prefs.edit().putBoolean(ON, false).putBoolean(JOINED, false).remove(LAST).apply();
+        core.prefs.edit().putBoolean(ON, false).putBoolean(JOINED, false).remove(LAST).remove(VOICE).apply();
         JobScheduler js = core.context.getSystemService(JobScheduler.class);
         if (js != null) js.cancel(SyncJob.ID);
         core.ai.audit.record("nexus", "app", why);
@@ -294,10 +313,12 @@ final class Nexus {
                 }))))));
         col.addView(Ui.switchRow(a, R.drawable.ic_search, "Perguntar à central", on -> on ? "Quando a resposta não está no celular" : "Desligado", core.prefs.getBoolean(ON, false), on -> core.prefs.edit().putBoolean(ON, on).apply()));
         col.addView(Ui.switchRow(a, R.drawable.ic_camera, "Enviar imagens quando eu pedir", on -> on ? "Só a imagem sobre a qual você perguntar" : "Nenhuma imagem sai do celular", images(), this::allowImages));
+        col.addView(Ui.switchRow(a, R.drawable.ic_mic, "Transcrever minha voz pela NEXUS", on -> on ? "Só o pedido, e só quando o celular não conseguir ouvir" : "Nenhum áudio sai do celular", voiceAllowed(core.prefs),
+            on -> { if (on) consentVoice(a, a::refresh); else allowVoice(false); }));
         kind(a, col, NexusSync.Kind.NOTES, R.drawable.ic_note, "Notas e listas");
         kind(a, col, NexusSync.Kind.AGENDA, R.drawable.ic_calendar, "Lembretes e tarefas");
         kind(a, col, NexusSync.Kind.MEMORIES, R.drawable.ic_memory, "O que você me ensinou");
-        col.addView(Ui.muted(a, "Vai à central só o que você pede a ela e, quando o pedido depende disso, o que vocês acabaram de conversar. Memórias, contatos, documentos, gravações e rotinas não vão junto. Item com senha, documento, telefone ou e-mail fica só no celular."));
+        col.addView(Ui.muted(a, "Vai à central só o que você pede a ela e, quando o pedido depende disso, o que vocês acabaram de conversar. Memórias, contatos, documentos e rotinas não vão junto. A sua voz só vai se você ligar a transcrição acima. Item com senha, documento, telefone ou e-mail fica só no celular."));
         Ui.add(col, Ui.danger(a, "Apagar a conta da central", v -> a.guarded("Apagar a conta da central", () -> Ui.confirm(a, "Apagar a conta da central",
             "Apaga da central a conta e tudo o que foi sincronizado, em todos os aparelhos. O que está neste celular continua. Não dá para desfazer.", "Apagar",
             () -> work(a, () -> { client.deleteAccount(); leave("conta apagada pelo dono"); return "Conta apagada da central."; })))));
