@@ -31,7 +31,7 @@ O aplicativo não baixa modelo sozinho. Pergunta aberta sem modelo local usa a c
 |---|---|---|
 | APK até 300 MB | 394 MB | não atingida |
 | Armazenamento inicial até 500 MB | 485 MB no emulador, depois de instalar e abrir (466 do aplicativo, 19 de dados) | atingida; no celular pode variar com a otimização do Android |
-| RAM em espera até 100 MB | 79 MB com o aplicativo aberto e a voz fora da memória (emulador); com a escuta ligada, não medida | atingida só no emulador; a escuta depende da prova física |
+| RAM em espera até 100 MB | 66 a 79 MB aberto e 70 MB com a tela apagada, sem escuta (emulador); com a escuta ligada, não medida | atingida só no emulador; a escuta depende da prova física |
 
 **Por que não 300 MB.** O reconhecedor sozinho ocupa 233 MB comprimido e a voz, 87 MB. Uma versão com 3 níveis por peso cabia (174 MB), mas o erro em comandos foi de 11,2% para 21,5%. Outra, de 5 níveis (214 MB), economizava 19 MB e errava mais em português, 6,6% contra 5,1%. A regra foi preservar o reconhecimento.
 
@@ -44,6 +44,7 @@ O aplicativo não baixa modelo sozinho. Pergunta aberta sem modelo local usa a c
 | Comandos certos, áudio original | 32/33 | 32/33 |
 | Palavras erradas, 164 falas | 7,8% | 8,5% |
 | Comandos com volume baixo e ruído (7 condições) | 207/231 | 203/231 |
+| Acordar pelo nome, vozes sintéticas, 8 formas | 150/200 | 149/200 |
 | FLEURS teste em português, 60 falas | 4,7% | 5,1% |
 | FLEURS teste em inglês, 36 falas | 5,3% | 6,0% |
 | FLEURS teste em espanhol, 36 falas | 3,2% | 3,5% |
@@ -81,6 +82,7 @@ TITAN e NOVA compactas, ouvidas pelo próprio reconhecedor do aplicativo: 4 e 3 
 | Atualizar da 1800 para a 1801 sem desinstalar | emulador, Android 12 | dados, ajustes e data da primeira instalação mantidos; abriu sem queda |
 | Voz reconhecida dentro do APK, sem cópia nem download | emulador | "A voz já está instalada"; a pasta de modelos ficou com 17 MB |
 | Carregar a voz direto do APK | emulador | abriu e sintetiza; no emulador é lento demais para medir tempo |
+| Roteiro silencioso completo | emulador | silêncio, instalar por cima, dados, 3 aberturas, telas, espera e zero quedas; ajustes devolvidos. "Versão mais nova" não se aplicava: a 1801 já estava instalada |
 | Modelos compactos em ARM64 | qemu, no computador | TITAN e NOVA com volume normal, TITAN entendida pelo reconhecedor; 4 falas humanas reconhecidas, 3 palavras diferentes do computador. Perfil Cortex-A710 |
 
 ## Limites

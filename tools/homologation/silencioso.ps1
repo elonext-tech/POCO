@@ -53,6 +53,10 @@ function Espaco {
     $nomes = if ($d -match "Package Names: \[(.*?)\]") { $Matches[1] -split "," | ForEach-Object { $_.Trim('"') } } else { @() }
     $i = [array]::IndexOf(@($nomes), $Pkg); $o = [ordered]@{}
     if ($i -ge 0) { foreach ($p in @(@("aplicativo_mb", "App Sizes"), @("dados_mb", "App Data Sizes"), @("cache_mb", "Cache Sizes"))) { if ($d -match "(?m)^$($p[1]): \[(.*?)\]") { $o[$p[0]] = [math]::Round([long](($Matches[1] -split ",")[$i]) / 1MB, 1) } } }
+    # O diskstats e refeito pelo Android uma vez por dia: a pasta de instalacao e medida direto (sem a otimizacao, que o ADB nao le).
+    $o.estatistica = "do ultimo calculo diario do Android"
+    $m = Phone shell "du -sk `$(dirname `$(pm path $Pkg | head -n 1 | cut -d: -f2)) 2>/dev/null"
+    if ($m -match "(?m)^(\d+)\s") { $o.instalacao_mb = [math]::Round([long]$Matches[1] / 1024, 1) }
     $m = Phone shell "du -sk /sdcard/Android/data/$Pkg 2>/dev/null"
     if ($m -match "^(\d+)") { $o.pasta_externa_mb = [math]::Round([long]$Matches[1] / 1024, 1) }
     $o.livre_no_celular = (Phone shell "df -h /data | tail -1")
@@ -113,8 +117,8 @@ try {
     $e = Medir "em espera, tela apagada"
     if ($e.memoria_mb) { Prova "RAM em espera ate 100 MB (meta)" ($e.memoria_mb -le 100) "$($e.memoria_mb) MB" }
     $r.espaco_depois = Espaco
-    $mb = $r.espaco_depois.aplicativo_mb
-    if ($mb) { Prova "instalacao ate 500 MB" ($mb -le 500) "$mb MB de aplicativo, $($r.espaco_depois.dados_mb) MB de dados" }
+    $mb = $r.espaco_depois.instalacao_mb
+    if ($mb) { Prova "instalacao ate 500 MB" ($mb -le 500) "$mb MB, sem contar a otimizacao do Android e os dados" }
     if ([int]$r.api -ge 36) { $r.ilha_oficial = Phone shell "dumpsys notification | grep -m3 -i promoted" }
     $quedas = Phone logcat -b crash -d
     Prova "nenhuma queda" ($quedas -notmatch [regex]::Escape($Pkg)) ""
