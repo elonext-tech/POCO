@@ -112,7 +112,7 @@ class ExpressiveSpeechTest {
         SpeechOutput o = new SpeechOutput(new SpeechEngines.Synthesizer() {
             public String id() { return "kokoro"; }
             public int sampleRate() { return 16000; }
-            public float[] synthesize(String t, int sid, float v) { calls.add(t + "|" + sid + "|" + Math.round(v * 1000)); return new float[1]; }
+            public float[] synthesize(String t, int sid, float v) { calls.add(t + "|" + sid + "|" + Math.round(v * 1000)); return new float[] {0.5f}; }
             public void close() { }
         }, new SpeechOutput.Player() { public void play(float[] p, int r) { } public void stop() { } public void pause(int ms) { } },
                 new SpeechOutput.Listener() { });

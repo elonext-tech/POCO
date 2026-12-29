@@ -112,6 +112,42 @@ class SpokenOutputTest {
         o.close();
     }
 
+    /** A voice that takes too long, or comes out mute, looks like no answer: the other one takes over, and the late sound is dropped. */
+    @Test
+    void theOtherVoiceTakesOverWhenTheOwnIsLateOrMute() throws Exception {
+        CountDownLatch slow = new CountDownLatch(1);
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) {
+                if (t.startsWith("Muda")) return new float[] {0.001f, -0.002f};
+                if (t.startsWith("Lenta")) try { slow.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                return new float[] {1};
+            }
+            public void close() { }
+        };
+        List<String> played = Collections.synchronizedList(new ArrayList<>()), why = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { played.add("som"); } public void pause(int ms) { } public void stop() { } };
+        Phone p = new Phone();
+        UtteranceOutput spare = new UtteranceOutput(p, new SpeechOutput.Listener() { });
+        BackedOutput o = new BackedOutput(tts, player, new SpeechOutput.Listener() { }, () -> spare, why::add, 150);
+        long g = o.begin();
+        o.enqueue(g, chunk("Lenta.")); o.enqueue(g, chunk("Depois."));
+        until(() -> p.texts.size() == 2);
+        assertEquals(Arrays.asList("Lenta.", "Depois."), new ArrayList<>(p.texts));
+        for (String id : new ArrayList<>(p.ids)) spare.finished(id);
+        assertFalse(o.speaking());       // the late synthesis does not keep the assistant "speaking"
+        slow.countDown();
+        Thread.sleep(100);
+        assertEquals(0, played.size());
+        g = o.begin(); o.enqueue(g, chunk("Muda."));
+        until(() -> p.texts.size() == 3 && why.size() == 2);
+        g = o.begin(); o.enqueue(g, chunk("Boa."));
+        until(() -> played.size() == 1);
+        assertEquals(3, p.texts.size());
+        o.close();
+    }
+
     /** The next sentence is made while the current one is heard, only one ahead, and an interruption drops it. */
     @Test
     void theNextSentenceIsReadyBeforeTheCurrentOneEnds() throws Exception {

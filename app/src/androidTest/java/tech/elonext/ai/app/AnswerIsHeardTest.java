@@ -43,6 +43,37 @@ public class AnswerIsHeardTest {
         assertEquals(AudioPlayer.SILENT, AudioPlayer.unheard(am, true));
     }
 
+    /** The real path from the answer to the speaker, with a tone in place of the model, which an emulator without acceleration takes minutes to run. */
+    @Test public void anAnswerIsPlayedAndNotMuted() throws Exception {
+        AtomicReference<Float> loudest = new AtomicReference<>(0f);
+        AtomicReference<String> unheard = new AtomicReference<>(), handed = new AtomicReference<>();
+        CountDownLatch over = new CountDownLatch(1);
+        AudioPlayer player = new AudioPlayer(c);
+        player.setLevels(r -> { if (r > loudest.get()) loudest.set(r); });
+        player.setOnUnheard(unheard::set);
+        tech.elonext.ai.voice.SpeechEngines.Synthesizer tone = new tech.elonext.ai.voice.SpeechEngines.Synthesizer() {
+            @Override public String id() { return "tom"; }
+            @Override public int sampleRate() { return 24000; }
+            @Override public float[] synthesize(String t, int speaker, float speed) { float[] p = new float[24000 * 4]; for (int i = 0; i < p.length; i++) p[i] = (float) (0.3 * Math.sin(i * 2 * Math.PI * 440 / 24000)); return p; }
+            @Override public void close() { }
+        };
+        tech.elonext.ai.voice.BackedOutput out = new tech.elonext.ai.voice.BackedOutput(tone, player, new tech.elonext.ai.voice.SpeechOutput.Listener() {
+            @Override public void onSpeaking(boolean on) { if (!on) over.countDown(); }
+        }, () -> { throw new IllegalStateException("não deveria passar para outra voz"); }, handed::set);
+        long g = out.begin();
+        for (tech.elonext.ai.voice.SpeechPlanner.Chunk k : new tech.elonext.ai.voice.SpeechPlanner(new tech.elonext.ai.voice.Pronunciation()).plan("Agora são oito horas.")) out.enqueue(g, k);
+        for (int i = 0; i < 300 && loudest.get() < 0.05f; i++) Thread.sleep(50);
+        int media = 0;
+        for (AudioPlaybackConfiguration p : am.getActivePlaybackConfigurations()) { Log.i(TAG, "tocando: " + p); if (p.getAudioAttributes().getUsage() == AudioAttributes.USAGE_MEDIA) media++; }
+        Log.i(TAG, "nível " + loudest.get() + "; música de outro aplicativo: " + AudioPlayer.othersPlaying(am, true));
+        assertTrue("nada tocando pela mídia", media > 0);
+        assertTrue("a própria voz não é música de outro aplicativo", !AudioPlayer.othersPlaying(am, true));
+        assertTrue(over.await(60, TimeUnit.SECONDS));
+        assertTrue("sem som", loudest.get() > 0.05f);
+        assertNull(unheard.get()); assertNull(handed.get());
+        out.close(); player.release();
+    }
+
     @Test public void aSpokenRequestIsAnsweredAloud() throws Exception {
         Core core = Core.get(c);
         VoiceStack v = core.voice();
