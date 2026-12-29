@@ -64,6 +64,7 @@ class HumanCommandsIT {
         }
         String r = String.format(Locale.ROOT, "Conversa humana sem chamar: %.0f s de áudio, %d reconhecimentos, %.0f s enviados ao reconhecedor (%.0f%%), respostas indevidas: %s%n", total[0] / 16000.0, calls[0], sent[0] / 16000.0, 100.0 * sent[0] / total[0], answered);
         System.out.println(r);
+        new File("build/reports/voice").mkdirs();
         Files.write(new File("build/reports/voice/escuta-de-fundo.md").toPath(), r.getBytes(StandardCharsets.UTF_8));
     }
 
@@ -125,7 +126,7 @@ class HumanCommandsIT {
         return 0;
     }
 
-    private static final tech.elonext.ai.core.Intelligence KNOWS = SpokenCommandsIT.assistant(new ArrayList<>());
+    static final tech.elonext.ai.core.Intelligence KNOWS = SpokenCommandsIT.assistant(new ArrayList<>());
 
     @SuppressWarnings("unchecked")
     private static void listen(File models, File corpus, String set, File cache) throws IOException {
@@ -197,7 +198,7 @@ class HumanCommandsIT {
     }
 
     /** What each command of the corpus must do; the sentence itself read wrong by the assistant counts as wrong too. */
-    private static final Map<String, String> DOES = new HashMap<>();
+    static final Map<String, String> DOES = new HashMap<>();
     static {
         String[][] d = {{"app.open", "(?:OPEN_APP|Não encontrei um aplicativo chamado \"firefox).*"}, {"util.time", "Agora são.*"}, {"util.date", "Hoje é.*"}, {"util.calc", "O resultado é.*"},
             {"media.next", "MEDIA \\{action=next.*"}, {"media.play", "(?:MEDIA \\{action=play|Não tem nada pela metade).*"}, {"control.cancel", "Tudo bem.*"}, {"volume.up", "VOLUME \\{direction=up.*"},

@@ -96,4 +96,19 @@ class WakeNamesTest {
             assertFalse(w.find(no).found, no);
         assertFalse(WakeWord.fromList("Aurora").find("Euneste, que dia é hoje?").found, "só vale para o nome Elonext");
     }
+
+    /** What the recognizer really wrote for "IT" said by five voices: words of their own, so only a whole order after them makes them the name. */
+    @Test
+    void badlyWrittenItCountsOnlyBeforeAWholeOrder() {
+        java.util.function.Predicate<String> order = t -> t.toLowerCase().matches("(?:liga a lanterna|aumenta o volume|que horas são|abre o (?:zap|ff))[?!.]*");
+        for (String s : new String[] {"Haiti, liga a lanterna!", "Haiti aumenta o volume.", "Ei, Haiti, que horas são?", "E T. Abre o zap.", "E Tês liga a lanterna.", "Aeti, abre o FF.", "A te liga a lanterna."}) {
+            assertTrue(w.find(s, order).found, s);
+            assertFalse(w.find(s).found && !s.startsWith("E T."), "sem a conferência do pedido: " + s);
+        }
+        assertEquals("liga a lanterna!", w.find("Haiti, liga a lanterna!", order).command);
+        for (String s : new String[] {"Haiti", "Haiti, que país lindo", "O Haiti liga a lanterna", "E te ligo amanhã", "E até que horas são", "E ter que horas são?", "A tia, que horas são?", "Eu vou, a te liga a lanterna"})
+            assertFalse(w.find(s, order).found, s);
+        assertFalse(WakeWord.fromList("Jarvis").find("Haiti, liga a lanterna", order).found, "sem IT na lista, não vale");
+        assertTrue(w.maybe("Haiti, liga a lanterna"));
+    }
 }

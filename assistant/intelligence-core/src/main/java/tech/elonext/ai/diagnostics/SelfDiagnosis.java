@@ -17,6 +17,8 @@ public final class SelfDiagnosis {
         public Boolean recognitionInstalled, recognitionPaused;
         /** The listening service: running at all, and the reason it is paused, in the owner's words ("uma ligação"). */
         public Boolean serviceRunning, serviceWanted; public String servicePausedBy;
+        /** Code of ApplicationExitInfo for the last time the app ended; null when Android does not tell. */
+        public Integer lastEnd;
         /** Installed models that are damaged, by the name the owner sees; empty when all were checked and are fine. */
         public List<String> damagedModels; public Integer installedModels;
         public Boolean engineWorks; public String engineDetail;
@@ -78,8 +80,8 @@ public final class SelfDiagnosis {
             "Diga \"sai do modo seguro\" quando quiser que eu volte ao normal.", "quedas recentes: " + f.recentCrashes);
         j.add(true, "reconhecimento de voz", not(f.recognitionInstalled), Level.PROBLEM, "falta o reconhecimento de voz", "Instale o reconhecimento de voz em Módulos › Modelos.", "detector e reconhecedor " + (Boolean.TRUE.equals(f.recognitionInstalled) ? "instalados" : "ausentes"));
         j.add(true, "reconhecimento parado", f.recognitionPaused, Level.PROBLEM, "o reconhecimento de voz falhou várias vezes e eu o deixei parado", "Diga \"tenta de novo\" ou reinicie o ELONEXT.", "guardião: asr " + (Boolean.TRUE.equals(f.recognitionPaused) ? "parado" : "liberado"));
-        j.add(true, "escuta", f.serviceWanted == null || f.serviceRunning == null ? null : f.serviceWanted && !f.serviceRunning, Level.PROBLEM, "a escuta está desligada, embora devesse estar ligada",
-            "Abra o ELONEXT e ligue a escuta de novo.", "serviço " + (Boolean.TRUE.equals(f.serviceRunning) ? "em execução" : "parado") + ", desejado: " + f.serviceWanted);
+        j.add(true, "escuta", f.serviceWanted == null || f.serviceRunning == null ? null : f.serviceWanted && !f.serviceRunning, Level.PROBLEM, "a escuta está desligada, embora devesse estar ligada" + (f.lastEnd == null || ProcessEnd.words(f.lastEnd) == null ? "" : ": " + ProcessEnd.words(f.lastEnd)),
+            ("Abra o ELONEXT e ligue a escuta de novo. " + (f.lastEnd == null ? "" : ProcessEnd.advice(f.lastEnd))).trim(), "serviço " + (Boolean.TRUE.equals(f.serviceRunning) ? "em execução" : "parado") + ", desejado: " + f.serviceWanted);
         j.add(true, "escuta ligada", f.serviceWanted == null || f.serviceRunning == null ? null : !f.serviceWanted && !f.serviceRunning, Level.WARNING, "a escuta está desligada",
             "Ligue a escuta no ELONEXT ou toque no botão do microfone para falar.", "escuta contínua " + (Boolean.TRUE.equals(f.serviceWanted) ? "ligada" : "desligada") + " pelo dono");
         j.add(true, "escuta em pausa", f.serviceRunning == null ? null : f.servicePausedBy != null, Level.PROBLEM, "a escuta está em pausa por causa de " + f.servicePausedBy, "Ela volta quando isso acabar, ou toque em Continuar na notificação.", "pausa: " + f.servicePausedBy);

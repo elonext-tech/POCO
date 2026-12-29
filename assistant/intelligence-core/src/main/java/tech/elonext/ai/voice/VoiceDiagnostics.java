@@ -12,8 +12,9 @@ import java.util.Map;
 /**
  * Per-turn record split by stage, so a failure is attributed to the stage that caused it:
  * capture (level, noise, gain, clipping) → detection (voice detector) → recognition (text, latency) →
- * interpretation (intent and confidence) → execution (result). Kept in memory (last 50) and exportable;
- * transcripts stay on the device like the rest of the owner's data.
+ * interpretation (intent and confidence) → execution (result). The last 50 are exportable and can be kept between
+ * processes ({@link #kept}, {@link #restore}); transcripts stay on the device like the rest of the owner's data, and what
+ * was not said to the assistant is not kept at all.
  */
 public final class VoiceDiagnostics {
     public enum Stage { CAPTURE, DETECTION, SPEAKER, RECOGNITION, WAKE, INTERPRETATION, EXECUTION, OK }
@@ -25,6 +26,8 @@ public final class VoiceDiagnostics {
         /** Before our gain: share of samples at full scale, and speech that began before the microphone or went past the limit. */
         public double clippedShare;
         public boolean cutStart, cutEnd, muted;
+        /** Sound of this turn that waited too long to be heard and was dropped. */
+        public int lostMs;
         /** Which microphone, source and effects of the phone were in use. */
         public String capture = "";
         public long recognizeMs;
@@ -62,7 +65,26 @@ public final class VoiceDiagnostics {
             if (!Double.isNaN(speakerScore)) m.put("speakerScore", r(speakerScore));
             m.put("heldMs", (long) heldMs); m.put("backchannel", backchannel);
             m.put("failedAt", failedAt.name()); m.put("reason", reason);
+            if (lostMs > 0) m.put("lostMs", (long) lostMs);
+            if (clippedShare > 0) m.put("clippedShare", Math.round(clippedShare * 10000) / 10000.0);
+            if (cutStart) m.put("cutStart", true);
+            if (cutEnd) m.put("cutEnd", true);
+            if (muted) m.put("muted", true);
+            if (ahead) m.put("ahead", true);
             return m;
+        }
+        static Turn fromMap(Map<String, Object> m) {
+            Turn t = new Turn();
+            t.at = Json.num(m, "at", 0); t.speechDb = Json.dbl(m, "speechDb", Levels.FLOOR_DB); t.noiseDb = Json.dbl(m, "noiseDb", Levels.FLOOR_DB); t.gainDb = Json.dbl(m, "gainDb", 0);
+            t.clipped = (int) Json.num(m, "clipped", 0); t.clippedShare = Json.dbl(m, "clippedShare", 0); t.lostMs = (int) Json.num(m, "lostMs", 0);
+            t.cutStart = Json.bool(m, "cutStart", false); t.cutEnd = Json.bool(m, "cutEnd", false); t.muted = Json.bool(m, "muted", false); t.ahead = Json.bool(m, "ahead", false);
+            t.capture = Json.str(m, "capture", ""); t.speechMs = (int) Json.num(m, "speechMs", 0); t.endSilenceMs = (int) Json.num(m, "endSilenceMs", 0);
+            t.recognizer = Json.str(m, "recognizer", ""); t.recognizeMs = Json.num(m, "recognizeMs", 0); t.answerMs = Json.num(m, "answerMs", 0);
+            t.text = Json.str(m, "text", ""); t.wakeScore = Json.dbl(m, "wakeScore", 0); t.speakerScore = Json.dbl(m, "speakerScore", Double.NaN);
+            t.intent = Json.str(m, "intent", ""); t.intentConfidence = Json.dbl(m, "intentConfidence", 0); t.result = Json.str(m, "result", ""); t.understood = Json.str(m, "understood", "");
+            t.heldMs = (int) Json.num(m, "heldMs", 0); t.backchannel = Json.bool(m, "backchannel", false); t.reason = Json.str(m, "reason", "");
+            t.failedAt = Stage.valueOf(Json.str(m, "failedAt", Stage.OK.name()));
+            return t;
         }
         private static double r(double v) { return Math.round(v * 100) / 100.0; }
     }
@@ -97,6 +119,34 @@ public final class VoiceDiagnostics {
         for (Turn t : turns) m.put(t.failedAt.name(), m.get(t.failedAt.name()) + 1);
         return m;
     }
+
+    /** The turns to be stored before Android ends the process. Speech nobody addressed to the assistant goes without its words. */
+    public synchronized String kept() {
+        List<Object> l = new ArrayList<>();
+        for (Turn t : turns) {
+            Map<String, Object> m = t.toMap();
+            if (t.failedAt == Stage.WAKE || t.failedAt == Stage.SPEAKER) m.put("text", "");
+            l.add(m);
+        }
+        Map<String, Object> m = new LinkedHashMap<>();
+        m.put("turns", l);
+        return Json.write(m);
+    }
+
+    /** Puts back what {@link #kept} gave to an earlier process, before the turns of this one. Unreadable: nothing changes. */
+    @SuppressWarnings("unchecked") public synchronized void restore(String kept) {
+        if (kept == null || kept.isEmpty()) return;
+        List<Turn> old = new ArrayList<>();
+        try { for (Object o : Json.list(Json.object(kept), "turns")) old.add(Turn.fromMap((Map<String, Object>) o)); }
+        catch (RuntimeException e) { return; }
+        for (int i = old.size() - 1; i >= 0 && turns.size() < 50; i--) {
+            Turn t = old.get(i);
+            if (t.failedAt == Stage.OK && t.result.isEmpty() && t.reason.isEmpty()) { t.failedAt = Stage.EXECUTION; t.reason = "o aplicativo foi encerrado antes de responder"; }
+            turns.addFirst(t);
+        }
+    }
+
+    public synchronized void clear() { turns.clear(); missedByDetector = 0; }
 
     public synchronized String toJson() {
         List<Object> l = new ArrayList<>();

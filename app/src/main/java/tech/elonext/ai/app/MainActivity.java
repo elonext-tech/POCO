@@ -1356,7 +1356,7 @@ public final class MainActivity extends Activity {
     private void voiceSettings(LinearLayout col) {
         VoiceStack vs = core.voice();
         EditText wake = Ui.input(this, "Palavras de ativação, separadas por vírgula", false); wake.setText(vs.wakeNames());
-        Ui.add(col, wake);
+        Ui.add(col, wake); Ui.add(col, Ui.muted(this, VoiceStack.NAMES_HINT));
         CheckBox aec = Ui.target(new CheckBox(this)); aec.setText("Permitir interromper a fala (usa o cancelamento de eco do aparelho)"); aec.setTextColor(Ui.TEXT);
         aec.setChecked(vs.echoCancel());
         if (!android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
@@ -1513,7 +1513,9 @@ public final class MainActivity extends Activity {
                 if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, REQ_ENROLL); return; }
                 enrollVoice();
             }));
-            if (gate != null) buttons.add(Ui.button(this, "Apagar cadastro", false, v -> { core.voice().clearSpeaker(); toast("Cadastro de voz apagado."); refresh(); }));
+            if (gate != null) buttons.add(Ui.button(this, "Apagar cadastro", false, v -> Ui.confirm(this, "Apagar o cadastro da voz",
+                "O aplicativo deixa de reconhecer a sua voz. Não dá para desfazer; você pode cadastrar de novo depois.", "Apagar",
+                () -> { core.voice().clearSpeaker(); toast("Cadastro de voz apagado."); refresh(); })));
             Ui.add(col, Ui.actions(this, buttons.toArray(new View[0])));
         }
 
@@ -2464,7 +2466,8 @@ public final class MainActivity extends Activity {
             boolean active = f.length > 3 && "active".equals(f[3]);
             Ui.add(col, Ui.card(this, Ui.body(this, f[2]), Ui.muted(this, kindName(f[1]) + " · " + (active ? "ativo" : "desfeito")), Ui.actions(this,
                 Ui.button(this, "Desfazer", false, v -> { core.ai.learning.rollback(id); refresh(); }),
-                Ui.danger(this, "Apagar", v -> { core.ai.learning.delete(id); refresh(); }))));
+                Ui.danger(this, "Apagar", v -> Ui.confirm(this, "Apagar aprendizado", "Apaga \"" + f[2] + "\". Não dá para desfazer.", "Apagar",
+                    () -> { core.ai.learning.delete(id); refresh(); })))));
         }
         return root[0];
     }
@@ -2523,7 +2526,8 @@ public final class MainActivity extends Activity {
                 b.add(Ui.button(this, on ? "Desativar" : "Ativar", !on, v -> { pluginAction(() -> core.ai.plugins.setEnabled(p.id, !on)); refresh(); }));
                 b.add(Ui.danger(this, "Revogar", v -> { core.ai.plugins.revoke(p.id, null); refresh(); }));
             }
-            b.add(Ui.danger(this, "Remover", v -> { pluginAction(() -> core.ai.plugins.remove(p.id)); refresh(); }));
+            b.add(Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover plugin", "Para usar de novo será preciso instalar outra vez.", "Remover",
+                () -> { pluginAction(() -> core.ai.plugins.remove(p.id)); refresh(); })));
             card.addView(Ui.actions(this, b.toArray(new View[0])));
             Ui.add(col, card);
         }
@@ -2965,7 +2969,7 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.actions(this,
             Ui.danger(this, "Apagar todo o histórico", v -> Ui.confirm(this, "Apagar todo o histórico de conversas",
                 "Apaga todas as conversas salvas no aparelho. As memórias aprendidas, a biblioteca e os lembretes continuam. Não dá para desfazer.", "Apagar", () ->
-                core.ioThread.execute(() -> { core.ai.clearConversation(); runOnUiThread(() -> { chatView = null; toast("Histórico de conversas apagado (memórias continuam)."); }); })))));
+                core.ioThread.execute(() -> { core.ai.clearConversation(); core.voice().forgetTurns(); runOnUiThread(() -> { chatView = null; toast("Histórico de conversas apagado (memórias continuam)."); }); })))));
 
         Ui.add(col, Ui.danger(this, "Apagar todos os meus dados", v -> guarded("Apagar todos os seus dados", () -> Ui.confirm(this, "Apagar todos os meus dados",
             "Apaga conversas, memórias e o histórico delas, documentos da biblioteca, aprendizados, lembretes, os cadastros da sua voz e do seu rosto e as cópias locais cifradas. "
@@ -2974,6 +2978,7 @@ public final class MainActivity extends Activity {
                 int n = core.ai.eraseAllPersonalData("dono");
                 PlaceWatcher.sync(this, core);   // T64: no place routine left, the location updates stop
                 core.voice().clearSpeaker();
+                core.voice().forgetTurns();
                 new OwnerFaceStore(this).erase();
                 int copies = 0;
                 for (File f : core.snapshots.list()) if (f.delete()) copies++;

@@ -32,6 +32,8 @@ final class ShortIt {
     private static final Set<String> UNSURE = set("iti|i t|ai ti|ei ti|i ti|hey t|ai t|ei t");
     /** Also ordinary words: need a pause and a request after them. */
     private static final Set<String> ORDINARY = set("e ti|i te|et|eighty|hit|ite");
+    /** Heard for the name in measurements, but words of their own: the name only before a whole order. */
+    private static final Set<String> MISSPELT = set("haiti|aeti|e t|e te|e tes|a te|a t|i ch");
     private static final Set<String> NOT_A_CALL = set("is|s|was|will|has|had|can|could|would|should|does|did|looks|seems|takes|may|might|also|ll|d|girl|girls|boy|bag|bags"
         + "|da|do|de|das|dos|e|foi|era|ou|no|na");
     private static final Set<String> REQUEST = set("abre|abrir|abra|fecha|feche|fechar|liga|ligue|ligar|desliga|desligue|toca|toque|tocar|para|pare|parar|pausa|pause|continua|continue|continuar"
@@ -44,6 +46,16 @@ final class ShortIt {
     static boolean greeting(List<String> words, int s) {
         for (int i = 0; i < s; i++) if (!GREETING.contains(words.get(i))) return false;
         return true;
+    }
+
+    /** Index of the last word of a misspelt name at the start; -1 when there is none. The caller checks the order after it. */
+    static int misspelt(String transcript) {
+        List<String> w = Text.words(transcript == null ? "" : transcript);
+        for (int s = 0; s < w.size() && s <= 2 && greeting(w, s); s++) {
+            if (s + 1 < w.size() && MISSPELT.contains(w.get(s) + " " + w.get(s + 1))) return s + 1;
+            if (MISSPELT.contains(w.get(s))) return s;
+        }
+        return -1;
     }
 
     static Hit find(String transcript) {

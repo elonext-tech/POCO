@@ -45,7 +45,7 @@ public final class CodeReader {
         {Language.SHELL, 4, "(?m)^#!.*\\b(?:ba|z)?sh\\b"},
         {Language.SHELL, 1, "(?m)^\\s*(?:echo|cd|ls|grep|export|sudo|apt|chmod|rm|mkdir|fi|done)\\b(?!\\s*\\()"},
         {Language.HTML, 5, "(?i)<!doctype html|<html|<(?:div|body|head|p|span|table|ul|script)\\b[^>]*>"},
-        {Language.CSS, 3, "(?m)^\\s*[.#]?[\\w-]+(?:[ ,>:.#][^{};]*)?\\s*\\{\\s*$[\\s\\S]*?^\\s*[a-z-]+\\s*:\\s*[^;{]+;"},
+        {Language.CSS, 3, "(?m)^\\s*[.#]?[\\w-]+(?:[ ,>:.#][^{};]*)?\\s*\\{\\s*$[\\s\\S]*?^\\s*(?!default\\b)[a-z-]+\\s*:\\s*[^;{]+;"},
     };
     private static final Pattern[] CLUE_RE = new Pattern[CLUES.length];
     static { for (int i = 0; i < CLUES.length; i++) CLUE_RE[i] = Pattern.compile((String) CLUES[i][2]); }

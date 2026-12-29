@@ -1,6 +1,6 @@
 # Homologação do aplicativo 0.13.0
 
-> **0.13.2:** a instalação da 0.13.1 no POCO foi bloqueada pelo Play Protect. Leitura de notificações e toque na tela saíram do APK; as linhas abaixo sobre eles valem só para a 0.13.0. Os 24 testes físicos atuais estão em `tools/homologation/app_physical.ps1`. Veja [PLAY_PROTECT.md](PLAY_PROTECT.md).
+> **0.13.2:** a instalação da 0.13.1 no POCO foi bloqueada pelo Play Protect. Leitura de notificações e toque na tela saíram do APK; as linhas abaixo sobre eles valem só para a 0.13.0. Os 30 testes físicos atuais estão em `tools/homologation/app_physical.ps1`. Veja [PLAY_PROTECT.md](PLAY_PROTECT.md).
 
 Resultado real de cada cenário pedido. "Emulador" é Android 16 (API 36) x86_64 sem aceleração, sem modelos de IA: prova comportamento, não desempenho de POCO. "Teste" é teste automático no computador. Nada aqui foi visto em aparelho.
 
@@ -42,7 +42,7 @@ Resultado real de cada cenário pedido. "Emulador" é Android 16 (API 36) x86_64
 
 ## Roteiro no POCO X8 Pro
 
-Com notebook Windows, `tools/homologation/app_physical.ps1` instala, mede e guarda as respostas de 24 itens num relatório (uso em [app/README.md](../../app/README.md)). Sem notebook, siga a tabela.
+Com notebook Windows, `tools/homologation/app_physical.ps1` instala, mede e guarda as respostas de 30 itens num relatório (uso em [app/README.md](../../app/README.md)). Sem notebook, siga a tabela.
 
 Instale como em [app/README.md](../../app/README.md) e baixe os modelos. Anote passou ou falhou, e o que apareceu na tela.
 
