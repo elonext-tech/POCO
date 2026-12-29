@@ -1,6 +1,6 @@
 # Bloqueio do Play Protect: causa e correção
 
-**Estado: corrigido no APK, ainda não confirmado no celular.** Só uma instalação da 0.13.2 no POCO, com o Play Protect ligado, encerra este caso.
+**Estado: corrigido.** A 0.13.2 foi instalada no POCO em 28/12/2026 com a verificação ligada (`reports/app/POCO-2026-12-28.md`). As versões seguintes, com sobreposição, atualização pelo aplicativo, brilho e Não perturbe, ainda não foram instaladas no celular.
 
 ## Causa
 
@@ -43,20 +43,36 @@ Nenhuma é obrigatória para começar.
 | `POST_PROMOTED_NOTIFICATIONS` | a escuta ligada no topo da tela (Android 16 ou mais novo) | normal, sem pedido; a pessoa desliga em Ghost One |
 | `SYSTEM_ALERT_WINDOW` | cápsula animada GHOST ONE sobre outros aplicativos (0.18.2, a pedido do proprietário) | só se o dono ligar nas configurações; desliga em GHOST ONE |
 | `PACKAGE_USAGE_STATS` | saber se um jogo está aberto | só se o dono ligar nas configurações |
+| `WRITE_SETTINGS` | mudar só o brilho, quando o dono pede (0.19.0, a pedido do proprietário) | só se o dono ligar nas configurações; sem ela, abro o painel |
+| `ACCESS_NOTIFICATION_POLICY` | ligar e desligar o Não perturbe; não lê notificações (0.19.0, a pedido do proprietário) | só se o dono ligar nas configurações; sem ela, abro o painel |
+| `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | atualizar o próprio ELONEXT (0.18.2) | só se o dono ligar "Permitir desta fonte" |
 | `INTERNET`, `ACCESS_NETWORK_STATE` | baixar modelos escolhidos | não pergunta |
 | `FOREGROUND_SERVICE` e tipos microfone e captura de tela | escuta ligada e captura pedida | com notificação visível |
 | `RECEIVE_BOOT_COMPLETED`, `SET_ALARM`, `USE_BIOMETRIC` | lembretes após reiniciar, alarme, trava de telas | não pergunta |
 
-Contatos, chamadas, SMS, instalar aplicativos e lista completa de aplicativos: não são pedidos.
+Contatos, chamadas, SMS e lista completa de aplicativos: não são pedidos.
 
 **Risco aberto da sobreposição.** O bloqueio de 28/12 foi atribuído à leitura de notificações e à acessibilidade, que continuam fora. A sobreposição é outra permissão sensível: não há prova, no celular, de como o Play Protect reage a ela. Se bloquear, retire a permissão do `AndroidManifest.xml`: a cápsula some e o aviso compacto do Android volta sozinho. No Android 15 ou mais novo, com APK instalado fora da loja, a chave pode aparecer cinza até a pessoa abrir as informações do aplicativo › três pontos › Permitir configurações restritas.
+
+## Auditoria de 29/12/2026: dá para recuperar as funções retiradas?
+
+| Função retirada | Decisão na 0.19.0 | Motivo |
+|---|---|---|
+| Leitura de notificações | continua fora do APK oficial; na edição restrita ganhou contar, importantes, última mensagem de alguém e abrir | declarar o serviço é o gatilho do bloqueio em instalação por arquivo |
+| Responder pela notificação | continua fora; no lugar, a conversa do contato abre no WhatsApp com o texto | depende da leitura de notificações |
+| Toque na tela | continua fora; no lugar, endereços públicos dos aplicativos abrem busca, perfil e conversa | gatilho do bloqueio; e a política da Play proíbe acessibilidade que inicia, planeja e executa sozinha |
+| Voltar para a tela inicial | funciona sem acessibilidade | é uma tela comum do Android |
+
+Os serviços da edição restrita seguem com `isAccessibilityTool="false"`: o ELONEXT não é uma ferramenta para pessoas com deficiência e não pode dizer que é.
+
+**Caminhos oficiais para as funções retiradas voltarem**, todos com decisão do proprietário: conta de desenvolvedor verificada e distribuição pela Google Play, com aviso destacado e declaração do uso; ou contestação do aviso do Play Protect pelo [formulário](https://support.google.com/googleplay/android-developer/contact/protectappeals?hl=en). Nenhum garante aprovação. Para a contestação são necessários: APK assinado com a chave oficial e seu SHA-256, print e texto exato do aviso, a tabela de permissões acima, a política de privacidade publicada e a explicação do uso de cada serviço. Hoje não há aviso a contestar: a versão oficial não declara os dois serviços.
 
 ## Resto da auditoria
 
 - **Serviços:** os exportados exigem permissão do Android ou conferem quem chama (`BridgeService`). Os demais são internos.
 - **Código:** nada é baixado para executar. Os downloads são modelos, conferidos por SHA-256. O motor de linguagem é um executável que já vem no APK.
 - **Dependências:** nenhuma acrescenta permissão perigosa além das listadas; `voice`, fora do APK, só pede microfone.
-- **Assinatura:** chave de depuração, esquema v2. Serve para teste e identifica um desenvolvedor desconhecido: o Play Protect ainda pode pedir para **verificar** o aplicativo. É uma análise normal.
+- **Assinatura:** o APK de teste usa chave de depuração, esquema v2. Serve para teste e identifica um desenvolvedor desconhecido: o Play Protect ainda pode pedir para **verificar** o aplicativo. É uma análise normal.
 - **targetSdk 35:** aceito para instalar por arquivo. A Google Play exige 36 em aplicativos novos e atualizações desde 31/08/2026.
 
 ## Se o Play Protect bloquear de novo

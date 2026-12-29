@@ -11,7 +11,7 @@ import android.widget.Toast;
 
 /**
  * T50: opens the system contact picker (no READ_CONTACTS: Android grants read access to the one row the owner picks),
- * reads that phone number once and hands it to the dialer or the messages app, which the owner then uses. The number is
+ * reads that phone number once and hands it to the dialer, the messages app or WhatsApp (its public wa.me address), which the owner then uses. The number is
  * not stored, logged or sent anywhere, and nothing is called or sent by the app.
  */
 public final class ContactPick extends Activity {
@@ -40,6 +40,7 @@ public final class ContactPick extends Activity {
         }
         if (number != null && !number.trim().isEmpty()) {
             boolean sms = "sms".equals(getIntent().getStringExtra("action"));
+            if ("whatsapp".equals(getIntent().getStringExtra("action"))) { whatsapp(number, getIntent().getStringExtra("text")); finish(); return; }
             Intent next = sms ? new Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(number)))
                 : new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(number)));
             String text = getIntent().getStringExtra("text");   // "manda mensagem pra Ana dizendo que …": filled, never sent
@@ -50,5 +51,19 @@ public final class ContactPick extends Activity {
             Toast.makeText(this, "Esse contato não tem telefone.", Toast.LENGTH_LONG).show();
         }
         finish();
+    }
+
+    /** The conversation with this one person; the message is filled in and the owner sends it. */
+    private void whatsapp(String number, String text) {
+        android.telephony.TelephonyManager phone = getSystemService(android.telephony.TelephonyManager.class);   // null on a tablet
+        String country = phone == null ? null : phone.getSimCountryIso();
+        String full = android.telephony.PhoneNumberUtils.formatNumberToE164(number, country == null || country.isEmpty() ? "BR" : country.toUpperCase(java.util.Locale.ROOT));
+        if (full == null) { Toast.makeText(this, "Esse número não está completo. Confira o DDD no contato.", Toast.LENGTH_LONG).show(); return; }
+        Uri at = Uri.parse("https://wa.me/" + full.substring(1) + (text == null || text.isEmpty() ? "" : "?text=" + Uri.encode(text)));
+        for (String p : tech.elonext.ai.agent.InsideApps.packages("WhatsApp")) {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, at).setPackage(p)); return; }
+            catch (ActivityNotFoundException ignored) { /* the business edition */ }
+        }
+        Toast.makeText(this, "O WhatsApp não está instalado neste celular.", Toast.LENGTH_LONG).show();
     }
 }

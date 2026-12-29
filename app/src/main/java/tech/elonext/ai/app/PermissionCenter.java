@@ -37,12 +37,12 @@ final class PermissionCenter {
         runtime(a, core, col, "Câmera", Manifest.permission.CAMERA, "Olhar algo quando você pede. A imagem não é guardada.", "\"Olha isso\", ler placas e textos");
 
         boolean notices = NoticeReader.allowed(a);
-        if (NoticeReader.PRESENT) card(a, col, "Ler notificações", notices, "Ler a barra de notificações quando você pergunta. Códigos, senhas e bancos ficam escondidos. Só respondo depois do seu \"confirmo\".",
+        if (NoticeReader.PRESENT) card(a, col, "Ler notificações", state(true, notices, !notices || NoticeReader.connected()), notices, "Ler a barra de notificações quando você pergunta. Códigos, senhas e bancos ficam escondidos. Só respondo depois do seu \"confirmo\".",
             "\"Quem me mandou mensagem\", responder e \"que música é essa\"", notices ? "Mudar" : "Liberar", v -> special(a, notices, "Acesso às notificações",
                 "O Android vai mostrar a lista de aplicativos com acesso às notificações. Com o acesso ligado, o ELONEXT pode ver o texto dos avisos. Ele só olha quando você pergunta, não guarda e não envia nada.", NoticeReader.screen(a)));
 
         boolean touch = ScreenTouch.allowed(a);
-        if (ScreenTouch.PRESENT) card(a, col, "Tocar na tela (acessibilidade)", touch, "Clicar, rolar e escrever em outros aplicativos quando você pede. Não mexo em senha, banco, pagamento nem jogo, e confirmo antes de enviar ou apagar.",
+        if (ScreenTouch.PRESENT) card(a, col, "Tocar na tela (acessibilidade)", state(true, touch, !touch || ScreenTouch.live() != null), touch, "Clicar, rolar e escrever em outros aplicativos quando você pede. Não mexo em senha, banco, pagamento nem jogo, e confirmo antes de enviar ou apagar.",
             "\"Abre o YouTube e clica em buscar\", rolar, voltar e abrir recentes", touch ? "Mudar" : "Liberar", v -> special(a, touch, "Acessibilidade",
                 "Com a acessibilidade ligada, o ELONEXT consegue ler e tocar na tela dos outros aplicativos. Ele só faz isso durante um pedido seu, não guarda o que lê e não envia nada. Escolha ELONEXT em \"Apps instalados\".",
                 new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
@@ -51,8 +51,15 @@ final class PermissionCenter {
         card(a, col, "Uso de aplicativos", usage, "Saber se um jogo está aberto, para gastar menos memória e calor.", "Modo jogo automático", usage ? "Mudar" : "Liberar", v -> open(a, new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), app(a)));
         boolean over = GhostOverlay.allowed(a);
         card(a, col, "Sobrepor a outros apps", over, "Mostrar a cápsula pequena do GHOST ONE enquanto a escuta está ligada. Não leio o que está embaixo.", "O robô animado fora do aplicativo", over ? "Mudar" : "Liberar", v -> open(a, GhostOverlay.settings(a), app(a)));
-        card(a, col, "Assistente do celular", assistant(a), "Chamar o ELONEXT pelo gesto ou botão do aparelho, mesmo em outro aplicativo.", "Abrir aplicativos por voz com a tela em outro lugar", "Abrir", v -> a.show("Assistente do Android"));
+        card(a, col, "Assistente do celular", state(Build.VERSION.SDK_INT >= 29, assistant(a), true), assistant(a), "Chamar o ELONEXT pelo gesto ou botão do aparelho, mesmo em outro aplicativo.", "Abrir aplicativos por voz com a tela em outro lugar", "Abrir", v -> a.show("Assistente do Android"));
         runtime(a, core, col, "Localização", Manifest.permission.ACCESS_COARSE_LOCATION, "Rotinas por lugar, como \"quando eu chegar em casa\".", "Só rotinas por lugar");
+
+        boolean light = Settings.System.canWrite(a);
+        card(a, col, "Ajustar o brilho", light, "Mudar o brilho da tela quando você pede. O Android chama este acesso de \"modificar configurações\"; eu só mexo no brilho.", "\"Coloca o brilho em 40%\"", light ? "Mudar" : "Liberar",
+            v -> open(a, new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS, Uri.fromParts("package", a.getPackageName(), null)), app(a)));
+        boolean quiet = a.getSystemService(android.app.NotificationManager.class).isNotificationPolicyAccessGranted();
+        card(a, col, "Não perturbe", quiet, "Ligar e desligar o Não perturbe quando você pede. Este acesso não deixa ler notificações.", "\"Ativa o não perturbe\"", quiet ? "Mudar" : "Liberar",
+            v -> open(a, new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS), app(a)));
 
         PhoneMaker m = PhoneRead.maker();
         boolean free = a.getSystemService(android.os.PowerManager.class).isIgnoringBatteryOptimizations(a.getPackageName());
@@ -61,8 +68,8 @@ final class PermissionCenter {
         if (!NoticeReader.PRESENT || !ScreenTouch.PRESENT) {
             col.addView(Ui.section(a, "Não disponíveis nesta versão"));
             Ui.add(col, Ui.muted(a, "O Play Protect bloqueia arquivos que pedem estes dois acessos, então eles não estão neste aplicativo. Não falta nada para você liberar."));
-            if (!NoticeReader.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_bell, "Ler notificações de outros apps", "No lugar: \"responde a Ana dizendo já vou\" deixa o texto pronto, e selecionar um texto e tocar em ELONEXT traz a mensagem para cá", Ui.muted(a, "Indisponível"), null));
-            if (!ScreenTouch.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_hand, "Toques em outros apps", "No lugar: abro o aplicativo, procuro dentro do YouTube e do Spotify e volto para a tela inicial", Ui.muted(a, "Indisponível"), null));
+            if (!NoticeReader.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_bell, "Ler notificações de outros apps", "No lugar: \"manda no WhatsApp para a Ana dizendo já vou\" deixa o texto pronto, e selecionar um texto e tocar em ELONEXT traz a mensagem para cá", Ui.muted(a, RESTRICTED), null));
+            if (!ScreenTouch.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_hand, "Toques em outros apps", "No lugar: abro a busca, o perfil ou a conversa dentro do aplicativo, e volto para a tela inicial", Ui.muted(a, RESTRICTED), null));
         }
         col.addView(Ui.section(a, "O que eu não peço"));
         Ui.add(col, Ui.muted(a, "Contatos: você escolhe a pessoa na lista do Android.\nChamadas: eu abro o discador; quem liga é você.\nArquivos: você escolhe cada arquivo.\nSMS: abro a mensagem pronta; quem envia é você."));
@@ -74,7 +81,8 @@ final class PermissionCenter {
 
     private static void runtime(MainActivity a, Core core, LinearLayout col, String name, String permission, String why, String uses) {
         boolean on = a.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
-        card(a, col, name, on, why, uses, on ? "Retirar" : "Liberar", v -> { if (on) open(a, app(a)); else ask(a, core, permission); });
+        String state = permission.equals(Manifest.permission.CAMERA) && !a.getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) ? UNSUPPORTED : !on && !core.prefs.getBoolean("asked_" + permission, false) ? "Disponível" : state(true, on, true);
+        card(a, col, name, state, on, why, uses, on ? "Retirar" : "Liberar", v -> { if (on) open(a, app(a)); else ask(a, core, permission); });
     }
 
     /** Android's own question; after "não perguntar de novo" it shows nothing, and the app's page is the way that always works. */
@@ -89,6 +97,7 @@ final class PermissionCenter {
             case "Microfone": return R.drawable.ic_mic;
             case "Agenda": return R.drawable.ic_calendar;
             case "Câmera": return R.drawable.ic_camera;
+            case "Ajustar o brilho": return R.drawable.ic_settings;
             case "Sobrepor a outros apps": return R.drawable.robot_line;
             case "Avisos do ELONEXT": case "Ler notificações": return R.drawable.ic_bell;
             case "Localização": return R.drawable.ic_place;
@@ -100,9 +109,16 @@ final class PermissionCenter {
     }
 
     /** One access: what it is for and its state; the row opens the explanation and the way to change it. */
-    private static void card(MainActivity a, LinearLayout col, String name, boolean on, String why, String uses, String button, View.OnClickListener go) {
-        View state = Ui.text(a, on ? "Liberado" : "Configurar", 13, on ? Ui.MUTED : Ui.ACCENT, false);
-        col.addView(Ui.listRow(a, icon(name), name, uses, state, v -> Ui.dialog(a).setTitle(name).setMessage(why + "\n\nUsado em: " + uses + ".\n\n" + (on ? "Está liberado." : "Está desligado."))
+    private static void card(MainActivity a, LinearLayout col, String name, boolean on, String why, String uses, String button, View.OnClickListener go) { card(a, col, name, state(true, on, true), on, why, uses, button, go); }
+
+    static final String RESTRICTED = "Restrita pelo sistema", UNSUPPORTED = "Não suportada";
+
+    /** What Android says now, never what the brand should have. */
+    static String state(boolean supported, boolean on, boolean connected) { return !supported ? UNSUPPORTED : !on ? "Não autorizada" : connected ? "Autorizada" : "Serviço desconectado"; }
+
+    private static void card(MainActivity a, LinearLayout col, String name, String now, boolean on, String why, String uses, String button, View.OnClickListener go) {
+        View state = Ui.text(a, now, 13, on ? Ui.MUTED : Ui.ACCENT, false);
+        col.addView(Ui.listRow(a, icon(name), name, uses, state, v -> Ui.dialog(a).setTitle(name).setMessage(why + "\n\nUsado em: " + uses + ".\n\n" + "Agora: " + now.toLowerCase(java.util.Locale.ROOT) + "." + (now.equals("Serviço desconectado") ? " O Android autorizou, mas ainda não conectou: desligue e ligue de novo." : ""))
             .setPositiveButton(button, (d, w) -> go.onClick(v)).setNegativeButton("Fechar", null).show()));
     }
 

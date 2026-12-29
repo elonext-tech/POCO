@@ -74,8 +74,8 @@ class MisheardOrdersTest {
     @Test void twoAppsAndAConversation() {
         assertEquals("WhatsApp", run("Abre o WhatsApp e o Free Fire"));
         assertTrue(said.contains("peça Free Fire"), said);
-        assertEquals("WhatsApp", run("abre o zap da minha mãe"));
-        assertTrue(said.contains("é você que escolhe"), said);
+        assertEquals(null, run("abre o zap da minha mãe"));   // 0.19.0: her conversation, by Android's contact list, after "confirmo"
+        assertTrue(said.contains("escolher mae") && said.contains("conversa no WhatsApp") && said.contains("confirmo"), said);
         assertEquals("WhatsApp", run("Abre a conversa no WhatsApp"));
         assertEquals("Conta Azul", run("abre o conta azul"));
     }

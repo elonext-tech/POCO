@@ -14,6 +14,8 @@ import java.util.regex.*;
 final class DailyRequests {
     private static final Pattern DAY = Pattern.compile("^(?:(?:me )?(?:da|de|faz|faca|manda|conta|diz|diga|fala) )?(?:o |um |meu )*resumo (?:do|de) (?:meu )?(?:dia|hoje)$|^como (?:esta|ta|vai ser|vai estar) (?:o )?meu dia$|^(?:o )?que (?:eu )?tenho (?:para|pra) (?:fazer )?hoje$|^meu dia$|^(?:o )?que (?:(?:a gente|nos) )?(?:tem|temos|ha) (?:para|pra) (?:fazer )?hoje$");
     private static final Pattern ORGANIZE = Pattern.compile("^(?:me ajuda a )?(?:organiz|planej)(?:a|e|ar) (?:o )?(?:meu )?dia(?: (?:de )?hoje)?(?: (?:para|pra) mim)?$");
+    private static final Pattern TOMORROW = Pattern.compile("^(?:(?:quais|que)(?: sao)?(?: as)?|lista|mostr[ae]|(?:organiz|planej)(?:a|e|ar))?(?: as| o| meu| minhas)* ?(?:tarefas|dia)(?: (?:eu )?tenho)? (?:de |para |pra )?amanha$|^(?:o )?que (?:eu )?tenho (?:para|pra) (?:fazer )?amanha$|^como (?:esta|ta|vai ser|vai estar) (?:o )?meu dia (?:de )?amanha$");
+    private static final Pattern CARD = Pattern.compile("^(?:prepar[ae]|escrev[ae]|faz|faca|cri[ae]|mont[ae])(?: uma)? mensagem (?:de|dizendo) (feliz aniversario|aniversario|parabens|bom dia|boa noite|agradecimento)(?: (?:para|pra|pro)(?: [oa])? ([a-z]+(?: [a-z]+)?))??(?: no (?:whatsapp|zap))?$");
     private static final Pattern SLEEPS = Pattern.compile("^(?:voce|vc|tu) (?:nao )?(?:dorme|descansa|cansa)(?: nunca)?$");
     private static final Pattern BOSS = Pattern.compile("^quem (?:e que )?manda (?:aqui|nessa casa|nesta casa|em voce)$|^quem e (?:o |a )?(?:seu |sua )?chefe(?: aqui)?$");
     private static final Pattern NEW_TASK = Pattern.compile("^(?:cri[ae]|criar|adicion[ae]|anot[ae]|coloc[ae]|nova)(?: uma| a)?(?: nova)? tarefa(?: de| para| pra| chamada)?[ :,]+(.{2,200})$");
@@ -60,6 +62,13 @@ final class DailyRequests {
         if (DAY.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate()));
         if (ORGANIZE.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate())
             + "\nPara encaixar mais alguma coisa, diga \"me lembra de\" e o horário, ou \"cria uma tarefa\" e o que é.");
+        if (TOMORROW.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate().plusDays(1)));
+        if ((m = CARD.matcher(t)).matches() && ai.deviceExec() != null) {
+            String who = m.group(2) == null ? null : Text.capitalize(typed(raw, t, m, 2)), k = m.group(1), to = who == null ? "" : ", " + who;
+            String text = k.contains("aniversario") ? "Feliz aniversário" + to + "! Muita saúde, paz e alegria. Aproveite o seu dia!" : k.equals("parabens") ? "Parabéns" + to + "! Você merece."
+                : k.equals("bom dia") ? "Bom dia" + to + "! Que o seu dia seja leve e cheio de coisas boas." : k.equals("boa noite") ? "Boa noite" + to + "! Durma bem." : "Obrigado de coração" + to + "! Sua ajuda fez diferença.";
+            return ai.deviceRequest(req, t0, ai.deviceExec(), t.matches(".*(?:whatsapp|zap)$") ? DeviceCommands.chat(who, text) : DeviceCommands.share(text));
+        }
         if (t.matches("(?:aprend[ae]|guard[ae]|memoriz[ae]) (?:ess|est)a informacao")) return say(req, t0, "memory", "Qual? Diga \"aprenda que\" e a informação, tudo na mesma frase.");
         boolean serious = ai.personality().humor == 0;
         if (SLEEPS.matcher(t).matches()) return say(req, t0, "humor", serious ? "Não. Em espera, só o meu nome me acorda." : "Só cochilo com um ouvido aberto: em espera, só o meu nome me acorda.");

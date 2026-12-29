@@ -14,6 +14,8 @@ ALLOWED = {
     # Pedidos do proprietário em 29/12/2026: ilha GHOST ONE (0.18.1 e 0.18.2) e atualização pelo próprio aplicativo (0.18.2).
     # Sobrepor e instalar só valem depois que o dono liga cada um na tela do Android.
     "POST_PROMOTED_NOTIFICATIONS", "SYSTEM_ALERT_WINDOW", "REQUEST_INSTALL_PACKAGES", "UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+    # Pedido do proprietário (protocolo de ações nativas): brilho e Não perturbe, "quando autorizado" na tela do Android.
+    "WRITE_SETTINGS", "ACCESS_NOTIFICATION_POLICY",
 }
 
 

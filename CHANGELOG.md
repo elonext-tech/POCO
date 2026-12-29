@@ -1,5 +1,18 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.19.0 (em homologação)
+
+- Busca, perfil e mensagens dentro dos aplicativos: "procura receitas no Instagram", "abre o perfil da nasa no TikTok", "abre minhas mensagens do Instagram". Vale para Instagram, TikTok, Facebook, X, Telegram, Pinterest, LinkedIn, Netflix, Mercado Livre, Shopee, Amazon, Play Store e mapa. Sem o aplicativo, abre no navegador e diz isso.
+- WhatsApp por número ou por contato: "abre o WhatsApp da Polly e escreve que estou chegando". Você escolhe a pessoa na lista do Android, a conversa certa abre com o texto e quem envia é você.
+- "Manda no WhatsApp para a Polly dizendo que..." passou a ser entendido nessa ordem.
+- "Procura farmácia perto de mim" abre o mapa.
+- "Coloca o brilho em 40%" e "ativa o não perturbe" mudam de verdade, se você autorizar cada um em Capacidades › Permissões. Sem autorização, o painel do Android abre, como antes.
+- Central de Permissões diz o estado de cada acesso: Disponível, Autorizada, Não autorizada, Serviço desconectado, Restrita pelo sistema ou Não suportada.
+- "Quais são minhas tarefas de amanhã?", "prepara uma mensagem de aniversário para a Polly", "o celular está carregando?" e "abre as configurações de acessibilidade" funcionam sem modelo de conversa.
+- Todas as formas de perguntar por notificações são entendidas. A versão instalada por arquivo continua sem ler notificações nem tocar na tela, porque o Play Protect bloqueia; ela explica e oferece o outro caminho.
+- Matriz de comandos, com o que foi testado e o que falta: `reports/app/COMPATIBILIDADE-0.19.0.md`.
+- Instala por cima da 0.18.3: mesmo pacote, certificado e dados.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.18.3 (em homologação)
 
 - Responde quando você chama, com o aplicativo aberto ou não: "IT." e ouve "Fala, senhor." na voz TITAN ou NOVA, e já pode pedir. "IT, abre o WhatsApp" não precisa de segunda chamada: diz "Pode deixar", executa e só depois conta o resultado.

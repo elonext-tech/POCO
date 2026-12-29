@@ -458,7 +458,7 @@ try {
         $x = Test-Reply "F1" "Informal: hora" "que horas sao ai mano" "\d{1,2}[:h]\s?\d{2}|\d{1,2} horas"
         $x = Test-Reply "F2" "Informal: bateria" "quanto ta a bateria ai" "^.{0,40}\d{1,3} ?%"
         $x = Test-Reply "F9" "Informal: bateria, outro jeito" "ta quantos de bateria" "^.{0,40}\d{1,3} ?%"
-        $x = Test-Reply "F10" "Mandar calar cancela" "cala a boca" "cancelado"
+        $x = Test-Reply "F10" "Mandar calar cancela" "cala a boca" "quieto"
         if ($repete) { $x = Ask "cancela o lembrete de conferir informal elonext" -Id "F3" }
         $x = Test-Reply "F3" "Informal: lembrete, so com o assunto" "bota um lembrete ai pra amanha as 11 conferir informal elonext" "criado: conferir informal elonext"
         $x = Test-Reply "F4" "Mudar o horario do lembrete recem-criado" "muda para as 12" "12:00"

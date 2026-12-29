@@ -39,6 +39,39 @@ public final class Notices {
         return b.toString();
     }
 
+    /** Those of an app or a person, newest first; all when none is named. */
+    private static List<Item> of(List<Item> all, String who) {
+        String want = who == null ? null : Text.fold(who).trim();
+        if (want != null && want.matches("zap|zapzap|whats|wpp")) want = "whatsapp";
+        List<Item> l = new ArrayList<>();
+        for (Item i : all) if (want == null || Text.fold(i.app).contains(want) || Text.fold(i.who).contains(want)) l.add(i);
+        l.sort((a, b) -> Long.compare(b.at, a.at));
+        return l;
+    }
+
+    public static String count(List<Item> all) {
+        int messages = 0;
+        for (Item i : all) if (i.message) messages++;
+        return all.isEmpty() ? "Nenhuma notificação na barra agora." : (all.size() == 1 ? "É uma notificação" : "São " + all.size() + " notificações") + (messages == 0 ? ", nenhuma de mensagem." : ", " + messages + " de mensagem.");
+    }
+
+    public static String count(List<Item> all, String who) { return count(of(all, who)); }
+
+    /** People first: what somebody wrote. Codes and banks are only counted. */
+    public static String important(List<Item> all) {
+        List<Item> people = new ArrayList<>();
+        int kept = 0;
+        for (Item i : all) if (secret(i)) kept++; else if (i.message) people.add(i);
+        String rest = kept == 0 ? "" : "\nE " + (kept == 1 ? "uma reservada" : kept + " reservadas") + " (código, senha ou banco): veja na tela.";
+        return (people.isEmpty() ? "Nenhuma mensagem de pessoa na barra agora." : describe(people, null, true)) + rest;
+    }
+
+    /** The newest from this app or person that may be read out; null when there is none. */
+    public static Item last(List<Item> all, String who) {
+        for (Item i : of(all, who)) if (!secret(i)) return i;
+        return null;
+    }
+
     /** The newest conversation that accepts an answer, from this person when one is named; null when none or more than one person fits. */
     public static Item toReply(List<Item> all, String name) {
         Item best = null;
