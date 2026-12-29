@@ -184,19 +184,22 @@ else {
         "'quem me mandou mensagem': tem que dizer que esta versao nao le notificacoes, sem pedir acesso nenhum", "'responde a Ana dizendo teste': tem que sugerir a mensagem pronta no WhatsApp; nada e enviado", "'manda no whatsapp dizendo teste': abre com o texto; NAO envie",
         "'procura receita de bolo no YouTube': abre o YouTube ja com a busca", "'clica em enviar': tem que dizer que esta versao nao toca na tela de outros aplicativos", "Configuracoes do Android > Acessibilidade e > Acesso a notificacoes: o ELONEXT Teste NAO pode aparecer nas listas",
         "'o que eu te falei ontem' e 'continua de onde paramos'", "Modo aviao: fazer 3 perguntas de conversa; anotar em Ajustes > Avancado > Diagnostico o tempo ate a primeira palavra", "Tela bloqueada: pedir para abrir um aplicativo; tem que pedir o desbloqueio", "Free Fire aberto por 5 minutos com a escuta ligada: sem travar nem esquentar demais",
-        "Reiniciar o celular: lembretes e memorias continuam")
+        "Reiniciar o celular: lembretes e memorias continuam",
+        "Distancia e ruido: 'Elonext, que horas sao' 5 vezes a 1 m, 5 a 3 m e 5 com a TV ligada; anote quantas acertou em cada", "Logo depois de abrir o app: dizer dois pedidos seguidos, sem esperar o primeiro; os dois sao atendidos",
+        "Escuta ligada e tela apagada por 30 minutos: chamar pelo nome e ouvir a resposta", "Escuta ligada: fechar pelos recentes e esperar 5 minutos; a escuta volta ou o aviso diz por que parou",
+        "Escolher o ELONEXT como assistente do celular; o gesto ou o botao de ligar abre o ELONEXT ja ouvindo", "Dez minutos de conversa ou TV por perto, sem chamar; anote quantas vezes ele respondeu sozinho")
     $r.itens = @()
     if (-not $SomenteMedir) {
         Write-Host "`nFaca cada item no celular e responda: p = passou, f = falhou, Enter = pulei"
-        $medir = @{ 4 = "voz"; 6 = "escuta ligada"; 21 = "depois das perguntas sem internet"; 23 = "depois do jogo" }
+        $medir = @{ 4 = "voz"; 6 = "escuta ligada"; 21 = "depois das perguntas sem internet"; 23 = "depois do jogo"; 27 = "depois de 30 min com a tela apagada" }
         # 21 (modo aviao) e 24 (reiniciar) derrubam a conexao: ficam por ultimo.
-        $ordem = @(1..20) + @(22, 23, 21, 24)
+        $ordem = @(1..20) + @(22, 23) + @(25..30) + @(21, 24)
         if ($Itens) { $so = @($Itens -split "[,; ]+" | Where-Object { $_ } | ForEach-Object { [int]$_ }); $ordem = @($ordem | Where-Object { $so -contains $_ }) }
         foreach ($n in $ordem) {
             $s = $steps[$n - 1]
             $a = Read-Host "$n/$($steps.Count) $s [p/f/Enter]"
             $res = if ($a -match "^[pP]") { "passou" } elseif ($a -match "^[fF]") { "falhou" } else { "pulado" }
-            $note = if ($res -eq "falhou") { Read-Host "   O que apareceu? (sem dados pessoais)" } else { "" }
+            $note = if ($res -eq "falhou") { Read-Host "   O que apareceu? (sem dados pessoais)" } elseif ($res -eq "passou" -and $s -match "anote") { Read-Host "   Quantas?" } else { "" }
             $r.itens += [ordered]@{ item = $n; passo = $s; resultado = $res; nota = $note }
             Save-Report
             if (($n -eq 21 -or $n -eq 24 -or $medir.ContainsKey($n)) -and $res -ne "pulado") {
@@ -206,6 +209,8 @@ else {
         }
         $r.medidas += Read-State "depois dos testes"
     }
+    # Por que o Android encerrou o aplicativo (11+): motivo, hora e memoria, sem conteudo.
+    $r.encerramentos = @((Phone shell dumpsys activity exit-info $Pkg) -split "`r?`n" | Where-Object { $_ -match "reason=|timestamp=|importance=" } | Select-Object -First 24 | ForEach-Object { $_.Trim() })
     # So quedas deste aplicativo, sem o resto do registro do celular.
     $crash = (Phone logcat -b crash -d) -split "`r?`n"
     $r.quedas = @($crash | Where-Object { $_ -match [regex]::Escape($Pkg) }).Count
