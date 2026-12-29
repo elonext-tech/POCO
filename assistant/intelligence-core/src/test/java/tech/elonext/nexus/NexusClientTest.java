@@ -67,6 +67,14 @@ class NexusClientTest {
         c.feedback(a.id, "wrong", "o que é fotossíntese", a.text); assertEquals(0, dir.toFile().list().length);
         assertTrue(bodies.get(1).contains("\"question\":\"o que é fotossíntese\"")); c.feedback(a.id, "good"); assertFalse(bodies.get(2).contains("question"));
     }
+    @Test void asksForTheNewerVersionAndSaysNothingWhenUpToDate() throws Exception {
+        String[] asked = new String[1];
+        handler = x -> { asked[0] = x.getRequestURI().toString(); send(x, 200, "application/json", "{\"update\":{\"version_code\":1900,\"version_name\":\"0.19.0\",\"size\":31000000,\"sha256\":\"ab\"}}"); };
+        assertEquals("0.19.0", client().update(1800, 35, "arm64-v8a").get("version_name"));
+        assertEquals("/v1/updates?platform=android&version_code=1800&sdk=35&abi=arm64-v8a", asked[0]);
+        handler = x -> send(x, 200, "application/json", "{\"update\":null}");
+        assertTrue(client().update(1900, 35, "arm64-v8a").isEmpty());
+    }
     @Test void privateQuestionsAreNotKept() throws Exception {
         handler = x -> send(x, 200, "application/json", fixture("ask-knowledge").replace("\"verified\":true", "\"verified\":false"));
         client().ask(new NexusQuestion("pergunta"), null);

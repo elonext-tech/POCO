@@ -131,6 +131,7 @@ final class Core {
         device.conversation = this::conversing;
         engines.deviceSource(device::snapshot);
         // The POCO pillars: device recognition, heat, memory and battery. They only tighten what is measured here.
+        factory = factory(c);
         ioThread.execute(() -> device.runtime = PocoRuntime.start(c, engines, why -> ai.guardian.failure("runtime", why)));
         systemEvents = new SystemEvents(c, ai.events);
         systemEvents.start();
@@ -208,6 +209,9 @@ final class Core {
                 java.util.List<String> found = installer.recover(fullCatalog);
                 if (!found.isEmpty()) ai.audit.record("models", "app", "recuperados na pasta (SHA-256 conferido): " + String.join(", ", found));
             } catch (java.io.IOException e) { ai.audit.record("models", "app", "recuperação na pasta falhou: " + e.getMessage()); }
+            Thread t = new Thread(this::unpack, "elx-fabrica");      // its own thread: copying the recognizer takes a while
+            t.setPriority(Thread.MIN_PRIORITY + 1);
+            t.start();
         });
         try { ai.setProfile(ResourceGovernor.Profile.valueOf(prefs.getString("profile", "AUTO"))); }
         catch (IllegalArgumentException e) { ai.setProfile(ResourceGovernor.Profile.AUTO); }
@@ -216,6 +220,26 @@ final class Core {
         ai.learning.setPaused(prefs.getBoolean("learning_paused", false));
         // Interrupted downloads are left PAUSED (resumable), never INSTALLED.
         for (ModelSpec s : fullCatalog) if (installer.state(s.id) == ModelInstaller.State.DOWNLOADING || installer.state(s.id) == ModelInstaller.State.VERIFYING) installer.markPaused(s);
+    }
+
+    /** What came inside this app; empty in an edition without models. */
+    final tech.elonext.ai.models.FactoryModels factory;
+    private static final String FACTORY = "modelos", FACTORY_DONE = "fabrica_entregue";
+
+    private tech.elonext.ai.models.FactoryModels factory(Context c) {
+        List<String> names = java.util.Collections.emptyList();
+        try { String[] all = c.getAssets().list(FACTORY); if (all != null) names = java.util.Arrays.asList(all); } catch (java.io.IOException e) { /* edition without models */ }
+        java.util.Set<String> done = java.util.Collections.synchronizedSet(new java.util.HashSet<>(prefs.getStringSet(FACTORY_DONE, java.util.Collections.emptySet())));
+        return new tech.elonext.ai.models.FactoryModels(installer, fullCatalog, names, p -> c.getAssets().open(FACTORY + "/" + p, android.content.res.AssetManager.ACCESS_STREAMING), done, k -> {
+            done.add(k);
+            prefs.edit().putStringSet(FACTORY_DONE, new java.util.HashSet<>(done)).apply();
+        });
+    }
+
+    private void unpack() {
+        List<String> now = factory.install();
+        if (!now.isEmpty()) ai.audit.record("models", "app", "instalados do próprio aplicativo (SHA-256 conferido): " + String.join(", ", now));
+        if (factory.problem() != null) ai.audit.record("models", "app", "parte do aplicativo não instalada: " + factory.problem());
     }
 
     final tech.elonext.ai.memory.Snapshots snapshots;

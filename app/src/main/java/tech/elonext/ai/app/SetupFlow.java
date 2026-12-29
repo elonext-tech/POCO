@@ -10,14 +10,15 @@ import android.widget.Switch;
 import android.widget.TextView;
 import tech.elonext.ai.models.ModelPacks;
 import tech.elonext.ai.models.ModelSpec;
+import tech.elonext.ai.voice.VoiceProfile;
 import java.util.List;
 
 /**
- * Short first-run setup, shown once: voice, wake word, assistant of the phone, spoken answers, parts to download and an
- * optional identity. One question per step, every step can be skipped, and each permission is asked where it is needed.
+ * Short first-run setup, shown once: microphone, names and wake word, voice, way of answering, what to turn on and the
+ * optional extras. Every step really changes the app, can be skipped and has its place in Ajustes afterwards.
  */
 final class SetupFlow {
-    private static final int STEPS = 5;
+    private static final int STEPS = 6;
     private final MainActivity a;
     private final Core core;
     private final LinearLayout box;
@@ -55,6 +56,36 @@ final class SetupFlow {
         box.addView(w);
     }
 
+    private static String text(EditText e) { return tech.elonext.ai.util.Text.clip(e.getText().toString().trim(), 40); }
+
+    /** The hint disappears when the field is filled; the name above it stays. */
+    private void named(String name, EditText field) {
+        TextView t = Ui.muted(a, name);
+        if (field.getId() == View.NO_ID) field.setId(View.generateViewId());
+        t.setLabelFor(field.getId());
+        Ui.add(box, t); Ui.add(box, field);
+    }
+
+    private void pick(String title, String[] items, int now, java.util.function.IntConsumer change) {
+        Ui.add(box, Ui.muted(a, title));
+        android.widget.FrameLayout slot = new android.widget.FrameLayout(a);
+        choices(slot, items, items[Math.max(0, Math.min(items.length - 1, now))], change);
+        Ui.add(box, slot);
+    }
+
+    private void choices(android.widget.FrameLayout slot, String[] items, String chosen, java.util.function.IntConsumer change) {
+        slot.removeAllViews();
+        slot.addView(Ui.segmented(a, items, chosen, n -> { change.accept(java.util.Arrays.asList(items).indexOf(n)); choices(slot, items, n, change); }));
+    }
+
+    /** What came in the app is being put in place: the real count, and the step is drawn again when it ends. */
+    private void progress(TextView t) {
+        if (a.isDestroyed() || step != 0) return;
+        if (!core.factory.busy()) { if (t.getParent() != null) draw(); return; }
+        t.setText("Preparando: " + core.factory.percent() + "%");
+        t.postDelayed(() -> { if (t.isAttachedToWindow()) progress(t); }, 700);
+    }
+
     private void draw() {
         box.removeAllViews();
         scroll.scrollTo(0, 0);
@@ -63,10 +94,16 @@ final class SetupFlow {
         box.addView(n);
         Runnable save = null;
         String next = "Continuar";
+        tech.elonext.ai.context.Personality now = tech.elonext.ai.context.Personality.fromMap(core.ai.personality().toMap());
         switch (step) {
             case 0: {
                 List<ModelSpec> missing = a.voiceParts();
-                if (missing.isEmpty()) question("Sua voz é o controle", "A voz já está instalada. Falta só você liberar o microfone; o som fica no aparelho.");
+                if (core.factory.busy()) {
+                    question("Sua voz é o controle", "As vozes e o reconhecimento já vieram no aplicativo. Estou colocando tudo no lugar, sem internet, e você pode seguir a configuração.");
+                    TextView done = Ui.muted(a, "");
+                    Ui.add(box, done);
+                    progress(done);
+                } else if (missing.isEmpty()) question("Sua voz é o controle", "A voz já está instalada. Falta só você liberar o microfone; o som fica no aparelho.");
                 else {
                     question("Sua voz é o controle", "Para ouvir e falar sem internet, baixo as partes de voz uma vez (" + Ui.size(ModelPacks.bytes(missing)) + ").");
                     Ui.add(box, Ui.button(a, "Baixar a voz", true, v -> { a.installAll(missing, "Voz"); a.toast("Baixando. Pode continuar a configuração."); }));
@@ -76,25 +113,63 @@ final class SetupFlow {
                 break;
             }
             case 1: {
-                question("Como você quer me chamar?", "Diga uma destas palavras para eu começar a ouvir. Separe com vírgula.");
-                EditText wake = Ui.input(a, "Palavras de ativação", false);
-                wake.setText(core.voice().wakeNames());
-                Ui.add(box, wake); Ui.add(box, Ui.muted(a, VoiceStack.NAMES_HINT));
-                save = () -> { String w = wake.getText().toString().trim(); if (!w.isEmpty()) core.prefs.edit().putString("voice_wake", w).apply(); };
+                question("Vamos nos apresentar", "Tudo aqui fica neste celular e pode mudar depois em Ajustes.");
+                EditText owner = Ui.input(a, "Como devo te chamar? (opcional)", false), mine = Ui.input(a, "Que nome você me dá?", false), wake = Ui.input(a, "Palavras de ativação, separadas por vírgula", false);
+                owner.setText(now.ownerTreatment); mine.setText(now.assistantName); wake.setText(core.voice().wakeNames());
+                named("Seu nome", owner); named("Nome do assistente", mine); named("Palavras de ativação", wake);
+                Ui.add(box, Ui.muted(a, "O nome aparece nas respostas. A palavra de ativação é o que você diz para eu começar a ouvir. " + VoiceStack.NAMES_HINT));
+                save = () -> {
+                    now.ownerTreatment = text(owner);
+                    now.assistantName = text(mine).isEmpty() ? "ELONEXT" : text(mine);
+                    core.ai.setPersonality(now);
+                    if (!text(wake).isEmpty()) core.prefs.edit().putString("voice_wake", wake.getText().toString().trim()).apply();
+                };
                 break;
             }
             case 2: {
-                question("Respondo em voz alta?", "Começo só por texto. Se você ligar, eu falo as respostas quando usar a voz.");
+                question("Escolha a minha voz", "TITAN é grave e firme. NOVA é clara e acolhedora. As duas falam sem internet.");
+                VoiceProfile[] chosen = {core.voice().profile()};
+                float[] speed = {core.prefs.getFloat("voice_speed", 1f)};
+                TextView about = Ui.muted(a, chosen[0].detail);
+                String[] names = new String[VoiceProfile.values().length];
+                for (int i = 0; i < names.length; i++) names[i] = VoiceProfile.values()[i].name();
+                pick("Voz", names, chosen[0].ordinal(), i -> { chosen[0] = VoiceProfile.values()[i]; about.setText(chosen[0].detail); });
+                Ui.add(box, about);
+                pick("Velocidade", new String[] {"Lenta", "Normal", "Rápida"}, speed[0] < 0.95f ? 0 : speed[0] > 1.05f ? 2 : 1, i -> speed[0] = MainActivity.SPEEDS[i]);
+                Ui.add(box, Ui.button(a, "Ouvir esta voz", false, v -> a.hear(chosen[0], speed[0])));
                 Switch speak = Ui.target(new Switch(a));
-                speak.setText("Respostas faladas"); speak.setTextColor(Ui.TEXT); speak.setTextSize(16);
+                speak.setText("Responder em voz alta quando eu usar a voz"); speak.setTextColor(Ui.TEXT); speak.setTextSize(16);
                 speak.setChecked(core.prefs.getBoolean("voice_speak", false));
                 Ui.add(box, speak);
-                save = () -> core.prefs.edit().putBoolean("voice_speak", speak.isChecked()).apply();
+                Ui.add(box, Ui.muted(a, "Desligado, respondo só por texto. Por enquanto a voz e os comandos funcionam em português do Brasil."));
+                save = () -> { core.voice().setProfile(chosen[0]); core.prefs.edit().putFloat("voice_speed", speed[0]).putBoolean("voice_speak", speak.isChecked()).apply(); };
                 break;
             }
             case 3: {
-                question("Assistente do celular", "Escolha o ELONEXT como assistente digital para abrir aplicativos por voz com a tela em outro lugar.");
-                Ui.add(box, Ui.button(a, "Escolher assistente", true, v -> a.show("Assistente do Android")));
+                question("Meu jeito de responder", "Você também muda isso falando, como em \u201cresponda mais curto\u201d.");
+                pick("Tom", new String[] {"Descontraído", "Natural", "Formal"}, now.formality, i -> now.formality = i);
+                pick("Tamanho das respostas", new String[] {"Curto", "Médio", "Detalhado"}, now.length, i -> now.length = i);
+                pick("Humor", new String[] {"Nenhum", "Discreto", "Leve"}, now.humor, i -> now.humor = i);
+                Switch learn = Ui.target(new Switch(a));
+                learn.setText("Aprender com o que você me ensina"); learn.setTextColor(Ui.TEXT); learn.setTextSize(16);
+                learn.setChecked(!core.prefs.getBoolean("learning_paused", false));
+                Ui.add(box, learn);
+                Ui.add(box, Ui.muted(a, "O que aprendo fica só neste celular. Você vê, corrige e apaga em Memória."));
+                save = () -> {
+                    core.ai.setPersonality(now);
+                    core.ai.learning.setPaused(!learn.isChecked());
+                    core.prefs.edit().putBoolean("learning_paused", !learn.isChecked()).apply();
+                };
+                break;
+            }
+            case 4: {
+                question("O que posso fazer por você", "Ligue só o que quiser usar. Cada permissão é pedida na hora do uso.");
+                LinearLayout looks = Ui.card(a);
+                boolean ghost = core.prefs.getBoolean(GhostScreen.PREF, true);
+                looks.addView(Ui.switchRow(a, R.drawable.robot_line, "GHOST ONE", on -> on ? "Cápsula com o que estou fazendo" : "Cápsula escondida", ghost, on -> core.prefs.edit().putBoolean(GhostScreen.PREF, on).apply()));
+                HubScreen.calm(a, core, looks);
+                Ui.add(box, looks);
+                Ui.add(box, Ui.button(a, "Escolher como assistente do celular", true, v -> a.show("Assistente do Android")));
                 Ui.add(box, Ui.button(a, "Ver permissões", false, v -> a.show(PermissionCenter.SCREEN)));
                 break;
             }
@@ -102,17 +177,10 @@ final class SetupFlow {
                 List<ModelSpec> missing = a.recommendedParts();
                 if (missing.isEmpty()) question("Tudo pronto", "Os componentes recomendados para este celular já estão instalados.");
                 else {
-                    question("Conversa sem internet", "Eu já respondo muita coisa. Para conversar livremente, baixo o conjunto certo para este celular (" + Ui.size(ModelPacks.bytes(missing)) + ").");
-                    Ui.add(box, Ui.button(a, "Baixar agora", true, v -> a.installAll(missing, "Componentes essenciais")));
+                    question("Tudo pronto para começar", (a.voiceParts().isEmpty() && !core.factory.busy() ? "Comandos, agenda, memória e voz já funcionam." : "Comandos, agenda e memória já funcionam.") + " Para conversar livremente sem internet existe um conjunto maior, opcional (" + Ui.size(ModelPacks.bytes(missing)) + ").");
+                    Ui.add(box, Ui.button(a, "Baixar a conversa livre", false, v -> a.installAll(missing, "Componentes essenciais")));
                 }
-                EditText name = Ui.input(a, "Como devo te chamar? (opcional)", false);
-                name.setText(core.ai.personality().ownerTreatment);
-                Ui.add(box, name);
-                save = () -> {
-                    tech.elonext.ai.context.Personality p = tech.elonext.ai.context.Personality.fromMap(core.ai.personality().toMap());
-                    p.ownerTreatment = tech.elonext.ai.util.Text.clip(name.getText().toString().trim(), 40);
-                    core.ai.setPersonality(p);
-                };
+                Ui.add(box, Ui.button(a, "Ligar à minha conta NEXUS (opcional)", false, v -> a.show("Pesquisa online")));
                 next = "Concluir";
             }
         }

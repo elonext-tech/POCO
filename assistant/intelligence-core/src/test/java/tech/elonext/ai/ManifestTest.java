@@ -21,8 +21,8 @@ class ManifestTest {
                     || f.url.startsWith("https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/"), "URL fixada em commit ou versão: " + f.url);
             else assertTrue(s.url.matches("https://huggingface\\.co/[^/]+/[^/]+/resolve/[0-9a-f]{40}/.+")
                     || s.url.equals("https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx"), "URL fixada em commit: " + s.url);
-            // Faber left the packs when Cadu proved clearer; it stays listed for whoever installed it.
-            if (!s.id.equals("piper-pt-br-faber-medium")) assertFalse(s.packs.isEmpty(), "pacote ausente: " + s.id);
+            // TITAN and NOVA took the place of the older voices in every pack; those, and the phoneme data only they use, stay listed for whoever installed them.
+            if (!s.id.startsWith("piper-") && !s.id.startsWith("kokoro-") && !s.id.equals("espeak-ng-data-pt")) assertFalse(s.packs.isEmpty(), "pacote ausente: " + s.id);
             assertTrue(s.ramMb > 0 && s.contextLength > 0, s.id);
             assertFalse(s.license.isEmpty(), s.id);
         }

@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ScrollView
 import java.io.File
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,6 +42,57 @@ class ScreensTest {
             assertTrue(s, texts(root).isNotEmpty())
             picture(root, "%02d-%s".format(n, s))
         }
+    }
+
+    /** The first run: every step opens, and what is typed and chosen there is what the app uses afterwards. */
+    @Test fun theFirstRunIsAppliedAndSaved() {
+        val app = RuntimeEnvironment.getApplication()
+        app.applicationInfo.nativeLibraryDir = app.cacheDir.path
+        val prefs = Core.get(app).prefs   // the one the app reads: Core lives as long as the process
+        prefs.edit().clear().commit()
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        fun settle() = repeat(4) { Thread.sleep(40); shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(300)) }
+        fun tap(name: String) { settle(); val v = clickable(a.window.decorView, name); assertTrue("falta $name em ${texts(a.window.decorView)}", v != null); v!!.performClick(); settle() }
+        fun type(hint: String, t: String) { settle(); val e = fields(a.window.decorView).first { it.hint.toString().startsWith(hint) }; e.setText(t) }
+        settle(); picture(a.window.decorView, "p1"); tap("Continuar")
+        type("Como devo", "Ana"); type("Que nome", "Lia"); type("Palavras", "assistente"); picture(a.window.decorView, "p2"); tap("Continuar")
+        tap("NOVA"); tap("Rápida"); tap("Responder em voz alta quando eu usar a voz"); picture(a.window.decorView, "p3"); tap("Continuar")
+        tap("Formal"); tap("Curto"); picture(a.window.decorView, "p4"); tap("Continuar")
+        picture(a.window.decorView, "p5"); tap("Continuar")
+        picture(a.window.decorView, "p6"); tap("Concluir")
+        val core = Core.get(a)
+        assertEquals("Ana", core.ai.personality().ownerTreatment)
+        assertEquals("Lia", core.ai.personality().assistantName)
+        assertEquals(2, core.ai.personality().formality)
+        assertEquals(0, core.ai.personality().length)
+        assertEquals("assistente", prefs.getString("voice_wake", null))
+        assertEquals(tech.elonext.ai.voice.VoiceProfile.NOVA, core.voice().profile())
+        assertEquals(1.2f, prefs.getFloat("voice_speed", 1f), 0.001f)
+        assertTrue(prefs.getBoolean("voice_speak", false))
+        assertTrue(prefs.getBoolean("setup_done", false))
+        // The backup carries these choices to another phone, and never changes what was already chosen there.
+        val copy = Personal.pack(core, tech.elonext.ai.memory.Backup(core.ai).exportJson())
+        assertTrue("access never travels", !copy.contains("models_dir") && !copy.contains("owner_lock"))
+        prefs.edit().clear().putString("voice_wake", "jarvis").commit()
+        core.ai.setPersonality(tech.elonext.ai.context.Personality())
+        assertTrue(Personal.unpack(core, copy))
+        assertEquals("Lia", core.ai.personality().assistantName)
+        assertEquals(tech.elonext.ai.voice.VoiceProfile.NOVA, core.voice().profile())
+        assertEquals("jarvis", prefs.getString("voice_wake", null))
+        prefs.edit().putBoolean("setup_done", true).commit()
+    }
+
+    private fun clickable(v: View, name: String): View? = when {
+        v.visibility != View.VISIBLE -> null
+        v is android.widget.TextView && v.isClickable && v.text.toString() == name -> v
+        v is ViewGroup -> (0 until v.childCount).firstNotNullOfOrNull { clickable(v.getChildAt(it), name) }
+        else -> null
+    }
+
+    private fun fields(v: View): List<android.widget.EditText> = when (v) {
+        is android.widget.EditText -> listOf(v)
+        is ViewGroup -> (0 until v.childCount).flatMap { fields(v.getChildAt(it)) }
+        else -> emptyList()
     }
 
     private fun texts(v: View): List<String> = when {

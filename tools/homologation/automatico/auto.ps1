@@ -410,7 +410,7 @@ try {
     }
     elseif (-not $passo) { Add-Result "1" "Configuracao inicial" "pendente" "ja tinha sido concluida antes; o modelo do celular e conferido no item 9" }
 
-    $telas = @("In\u00edcio", "Conversa", "M\u00f3dulos", "Ajustes", "Modo de voz", "Agenda", "M\u00fasica", "Aplicativos", "Notas e tarefas", "Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia", "Sobre") | ForEach-Object { [regex]::Unescape($_) }
+    $telas = @("In\u00edcio", "Conversa", "Capacidades", "Ajustes", "Modo de voz", "Agenda", "M\u00fasica", "Aplicativos", "Notas e tarefas", "Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia", "Sobre") | ForEach-Object { [regex]::Unescape($_) }
     $ruins = @(); $semLer = @(); $permTela = ""; $modelosTela = ""
     if (-not (Want "T1")) { $telas = $telas | Where-Object { (Plain $_) -eq "permissoes" } }
     foreach ($t in $telas) {
@@ -573,7 +573,7 @@ try {
             $x = Test-Reply "21a" "Sem internet: responde e calcula" "quanto e 17 vezes 23" "391"
             $antesLocal = (Read-Latency)["modelo local"]
             $a = Ask "escreve uma frase curta sobre o mar e o vento" 120 -Id "21b"
-            if ((Plain $a.resposta) -match "instale|(modulos|ajustes) . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Modulos > Modelos" }
+            if ((Plain $a.resposta) -match "instale|(modulos|capacidades|ajustes) . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Modulos > Modelos" }
             elseif (-not $a.ok -or -not $a.resposta) { Add-Result "21b" "Conversa com o modelo local, sem internet" "reprovado" $a.motivo }
             else {
                 $ger = @($a.ms)

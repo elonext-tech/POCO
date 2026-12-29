@@ -108,8 +108,9 @@ final class HubScreen {
         box.setBackground(g);
         LinearLayout line = Ui.row(a), words = Ui.stack(a);
         line.addView(Ui.tile(a, missing.isEmpty() ? R.drawable.ic_check : R.drawable.ic_download));
-        words.addView(Ui.label(a, missing.isEmpty() ? "Pronto para ativar" : "Quase tudo pronto"));
-        words.addView(Ui.muted(a, missing.isEmpty() ? "As capacidades deste celular já estão instaladas. Você escolhe o que ligar."
+        boolean busy = core.factory.busy();
+        words.addView(Ui.label(a, busy ? "Preparando o que veio no aplicativo" : missing.isEmpty() ? "Pronto para ativar" : "Quase tudo pronto"));
+        words.addView(Ui.muted(a, busy ? "Só na primeira vez, sem internet: " + core.factory.percent() + "% pronto." : missing.isEmpty() ? "As capacidades deste celular já estão instaladas. Você escolhe o que ligar."
             : "Comandos, agenda, memória, leitura de texto e visão já vieram no aplicativo. Para ouvir e falar sem internet falta a voz (" + Ui.size(tech.elonext.ai.models.ModelPacks.bytes(missing)) + "), grande demais para esta edição."));
         line.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         box.addView(line);
@@ -190,9 +191,47 @@ final class HubScreen {
         version.addView(Ui.listRow(a, 0, "Pacote", a.getPackageName(), null, null));
         version.addView(Ui.listRow(a, 0, "Android", null, Ui.technical(a, android.os.Build.VERSION.RELEASE), null));
         if (BuildConfig.DEBUG) Ui.add(col, Ui.muted(a, "Versão de homologação, para teste do proprietário. Não é a versão final."));
+        version.addView(Ui.listRow(a, R.drawable.ic_download, "Procurar atualização", "Pela central NEXUS, só quando você pede", v -> Core.get(a).nexus.update(a)));
         LinearLayout more = Ui.group(col, "Mais informações");
+        more.addView(Ui.listRow(a, R.drawable.ic_chat, "Ajuda", "O que fazer quando algo não funciona", v -> help(a)));
         more.addView(Ui.listRow(a, R.drawable.ic_info, "Diagnóstico", "Medidas e saúde do aplicativo", v -> a.show("Diagnóstico")));
         more.addView(Ui.listRow(a, R.drawable.robot_line, "Estados do GHOST ONE", "O que cada sinal quer dizer", v -> a.show(Navigation.GHOST)));
+        more.addView(Ui.listRow(a, R.drawable.ic_info, "Licenças", "Vozes, modelos e letras de terceiros", v -> licences(a)));
         return root[0];
+    }
+
+    /** The usual problems, each with the screen that solves it. */
+    private static void help(MainActivity a) {
+        String[][] all = {
+            {"Não respondo quando você chama", "Confira se o microfone está liberado e se o assistente está ativado. Nomes longos funcionam melhor.", "Voz"},
+            {"Não falo as respostas", "Ligue as respostas por voz e ouça a amostra da voz escolhida.", "Voz"},
+            {"Paro de ouvir com a tela apagada", "Alguns celulares fecham aplicativos em segundo plano. Veja o que falta liberar.", "Permissões"},
+            {"O aplicativo fechou sozinho", "Depois de falhas seguidas eu abro em modo seguro. O motivo fica registrado no aparelho.", "Diagnóstico"},
+            {"Quero levar tudo para outro celular", "Faça uma cópia protegida por senha e restaure no celular novo.", "Cópias"},
+            {"Quero apagar meus dados", "Apague memórias, histórico ou tudo o que guardei.", "Privacidade"},
+            {"O que posso pedir", "Veja os comandos disponíveis neste celular.", "Ferramentas"}};
+        LinearLayout body = Ui.stack(a);
+        android.app.Dialog[] d = new android.app.Dialog[1];
+        for (String[] h : all) body.addView(Ui.listRow(a, 0, h[0], h[1], v -> { d[0].dismiss(); a.show(h[2]); }));
+        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
+        scroll.addView(body);
+        d[0] = Ui.sheet(a, "Ajuda", scroll);
+    }
+
+    /** Who made each model, under which licence, and the texts that must travel with the app. */
+    private static void licences(MainActivity a) {
+        StringBuilder b = new StringBuilder();
+        for (tech.elonext.ai.models.ModelSpec s : Core.get(a).fullCatalog) b.append(s.name).append('\n').append(s.license).append('\n').append(s.source.replaceAll("@.*", "")).append("\n\n");
+        LinearLayout body = Ui.stack(a);
+        try {
+            for (String f : a.getAssets().list("licenses")) body.addView(Ui.listRow(a, 0, f.replace(".txt", "").replace('-', ' '), "Texto completo", v -> {
+                try (java.util.Scanner in = new java.util.Scanner(a.getAssets().open("licenses/" + f), "UTF-8").useDelimiter("\\A")) { Ui.info(a, f.replace(".txt", ""), in.hasNext() ? in.next() : ""); }
+                catch (java.io.IOException e) { a.toast("Não consegui abrir este texto."); }
+            }));
+        } catch (java.io.IOException e) { /* the list below still says each licence */ }
+        body.addView(Ui.body(a, b.toString().trim()));
+        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
+        scroll.addView(body);
+        Ui.sheet(a, "Licenças", scroll);
     }
 }

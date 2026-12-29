@@ -105,6 +105,12 @@ public final class NexusClient {
         if (question != null && cache != null && !"good".equals(verdict)) cache.remove(question);
         json("POST", "/v1/feedback", m, null, null);
     }
+    /** A versão publicada mais nova que serve neste aparelho; vazio quando ele já está em dia. O arquivo vem pela página oficial e o Android confere a assinatura. */
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> update(int versionCode, int sdk, String abi) throws IOException {
+        Object u = json("GET", "/v1/updates?platform=android&version_code=" + versionCode + "&sdk=" + sdk + "&abi=" + abi, null, null, null).get("update");
+        return u instanceof Map ? (Map<String, Object>) u : Collections.<String, Object>emptyMap();
+    }
     public Map<String, Object> capabilities() throws IOException { return json("GET", "/v1/capabilities", null, null, null); }
     public void setConsent(String setting, boolean on) throws IOException { json("PATCH", "/v1/account", Collections.<String, Object>singletonMap(setting, on), null, null); }
     /** Apaga a conta e tudo o que foi sincronizado, e esquece a credencial. */

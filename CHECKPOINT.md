@@ -1,9 +1,10 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-28. Código em 0.17.0 (1700); a última instalação confirmada no celular é a 0.13.2.
+- **Atualizado:** 2026-12-29. Código em 0.18.0 (1800); a última instalação confirmada no celular é a 0.13.2.
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro só como primeiro aparelho de teste (`docs/app/APARELHOS.md`).
-- **Branch:** `claude/beautiful-cannon-i7wcnt`. O último commit é o topo do branch.
-- **main:** `8c828b8`, com a 0.16.0 (merge do proprietário em 28/12/2026). A 0.17.0 está neste branch, em PR novo; novo merge exige outra ordem.
+- **Branch:** `claude/intelligent-wright-0x9t47`. O último commit é o topo do branch.
+- **main:** `33b0968`, com o PR 8 (merge por ordem do proprietário em 29/12/2026; não aprova pilar). A 0.18.0 está só neste branch; novo merge exige outra ordem.
+- **0.18.0:** telas novas com o robô original, TITAN e NOVA (Supertonic 3), configuração inicial, modelos dentro do APK e os 15 requisitos finais: `reports/app/HOMOLOGACAO-0.18.0.md`. **Não refazer:** robô vetorial e planeta foram recusados pelo proprietário. Assinatura oficial: `tools/release/assinar-elonext.ps1` (com `-Completo` monta tudo dentro).
 - **No APK:** ELONEXT AI UNIVERSAL (`app/`, `assistant/`), pilares 01, 03 (leitura), 04, 05 e 06. A 0.13.0 trouxe agenda, notas, resumo do dia, aplicativos por função e Central de Permissões (`CHANGELOG.md`).
 - **Fora do APK:** pilares 02 e 07. O motivo está em `app/README.md`.
 - **Testes:** núcleo 1.099 (22 pulados) e aplicativo 36, 0 falhas (`reports/app/BUILD.md`). Emulador API 36: `docs/app/HOMOLOGACAO.md`.

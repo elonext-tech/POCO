@@ -62,6 +62,35 @@ class SpokenOutputTest {
         assertFalse(p.texts.contains("Depois."));
     }
 
+    /** The next sentence is made while the current one is heard, only one ahead, and an interruption drops it. */
+    @Test
+    void theNextSentenceIsReadyBeforeTheCurrentOneEnds() throws Exception {
+        List<String> made = Collections.synchronizedList(new ArrayList<>()), heard = Collections.synchronizedList(new ArrayList<>());
+        CountDownLatch end = new CountDownLatch(1);
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { made.add(t); return new float[] {made.size()}; }
+            public void close() { }
+        };
+        SpeechOutput.Player player = new SpeechOutput.Player() {
+            public void play(float[] pcm, int rate) { heard.add(made.get((int) pcm[0] - 1)); if (heard.size() == 1) try { end.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
+            public void pause(int ms) { }
+            public void stop() { }   // begin() also calls it: it must not release the first sentence
+        };
+        SpeechOutput o = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onSpeaking(boolean on) { } public void onError(String m) { fail(m); } });
+        long g = o.begin();
+        o.enqueue(g, chunk("Um.")); o.enqueue(g, chunk("Dois.")); o.enqueue(g, chunk("Tres."));
+        until(() -> made.size() == 2);
+        assertEquals(Collections.singletonList("Um."), new ArrayList<>(heard), "a segunda ficou pronta com a primeira ainda tocando");
+        Thread.sleep(60);
+        assertEquals(2, made.size(), "só uma frase à frente");
+        end.countDown();
+        until(() -> heard.size() == 3);
+        assertEquals(Arrays.asList("Um.", "Dois.", "Tres."), new ArrayList<>(heard));
+        o.close();
+    }
+
     @Test
     void nothingIsAnnouncedBeforeTheActionEnds() {
         SpokenAnswer a = new SpokenAnswer();

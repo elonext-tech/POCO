@@ -186,6 +186,20 @@ final class Nexus {
             () -> work(a, () -> { client.deleteAccount(); leave("conta apagada pelo dono"); return "Conta apagada da central."; })))));
     }
 
+    /** Only says that there is a newer version and opens the official page: Android itself refuses a file with another signature. */
+    void update(MainActivity a) {
+        if (!client.registered()) { Ui.confirm(a, "Atualizações", "As versões novas ficam na sua conta NEXUS. Quer abrir a página oficial?", "Abrir", () -> site(a)); return; }
+        core.ioThread.execute(() -> {
+            try {
+                java.util.Map<String, Object> u = client.update(BuildConfig.VERSION_CODE, android.os.Build.VERSION.SDK_INT, "arm64-v8a");
+                if (u.isEmpty()) { a.toast("Você já está na versão mais nova publicada."); return; }
+                Object size = u.get("size");
+                a.runOnUiThread(() -> { if (!a.isDestroyed()) Ui.confirm(a, "Versão " + u.get("version_name") + " disponível", "O arquivo vem da sua conta" + (size instanceof Number ? " (" + Ui.size(((Number) size).longValue()) + ")" : "")
+                    + ". Instale por cima desta: nada do que está no celular se perde.", "Abrir a página", () -> site(a)); });
+            } catch (IOException e) { a.toast(words(e)); }
+        });
+    }
+
     private void kind(MainActivity a, LinearLayout col, NexusSync.Kind k, int icon, String title) {
         col.addView(Ui.switchRow(a, icon, title, on -> on ? "Sincronizado com a sua conta" : "Só neste celular", core.prefs.getBoolean(allowed(k), false), on -> {
             core.prefs.edit().putBoolean(allowed(k), on).apply();
@@ -246,6 +260,11 @@ final class Nexus {
                 });
             });
         });
+    }
+
+    private static void site(MainActivity a) {
+        try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.NEXUS_URL))); }
+        catch (android.content.ActivityNotFoundException e) { a.toast("Não achei um navegador neste aparelho."); }
     }
 
     private void page(MainActivity a, String why) {

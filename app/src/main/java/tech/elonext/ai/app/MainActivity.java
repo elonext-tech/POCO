@@ -1473,7 +1473,7 @@ public final class MainActivity extends Activity {
             boolean ok;
             try { ok = core.voice().preview(p, speed, core.ai.personality().ownerTreatment); }
             catch (RuntimeException | UnsatisfiedLinkError e) { ok = false; }
-            if (!ok) toast(core.voice().speechInstalled() ? "A voz instalada não tem o perfil " + p.name() + "." : "As vozes TITAN e NOVA ainda não estão neste celular.");
+            if (!ok) toast(core.voice().speechInstalled() ? "A voz instalada não tem o perfil " + p.name() + "." : core.factory.busy() ? "Ainda estou preparando as vozes. Tente em instantes." : "As vozes TITAN e NOVA ainda não estão neste celular.");
         });
     }
 
@@ -2199,7 +2199,8 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.actions(this, folderButtons.toArray(new android.view.View[0])));
     }
 
-    private boolean isInstalled(String id) { return core.installer.state(id) == ModelInstaller.State.INSTALLED; }
+    /** What came inside the app and is still being put in place counts as here: it is not offered for download. */
+    private boolean isInstalled(String id) { return core.installer.state(id) == ModelInstaller.State.INSTALLED || core.factory.coming(id); }
 
     private String modelName(String id) {
         ModelSpec s = core.engines.spec(id);
@@ -3330,7 +3331,7 @@ public final class MainActivity extends Activity {
                 char[] pass = exportPassphrase;
                 exportPassphrase = null;
                 try (OutputStream out = getContentResolver().openOutputStream(u)) {
-                    byte[] json = new tech.elonext.ai.memory.Backup(core.ai).exportJson().getBytes(StandardCharsets.UTF_8);
+                    byte[] json = Personal.pack(core, new tech.elonext.ai.memory.Backup(core.ai).exportJson()).getBytes(StandardCharsets.UTF_8);
                     out.write(pass == null ? json : tech.elonext.ai.security.SealedBox.seal(json, pass));
                     core.ai.audit.record("memory", "app", "memórias exportadas para arquivo escolhido pelo proprietário" + (pass == null ? " (sem criptografia)" : " (AES-256-GCM com senha)"));
                     toast(pass == null ? "Cópia exportada. O arquivo não é criptografado: guarde-o em local seguro."
@@ -3392,11 +3393,13 @@ public final class MainActivity extends Activity {
 
     private void importMemories(byte[] json) {
         try {
-            tech.elonext.ai.memory.Backup.Result r = new tech.elonext.ai.memory.Backup(core.ai).restore(new String(json, StandardCharsets.UTF_8));
+            String copy = new String(json, StandardCharsets.UTF_8);
+            tech.elonext.ai.memory.Backup.Result r = new tech.elonext.ai.memory.Backup(core.ai).restore(copy);
+            boolean mine = Personal.unpack(core, copy);
             core.ai.audit.record("memory", "app", "cópia restaurada: " + r.added + " itens novos, " + r.kept + " mantidos");
             Reminders.schedule(this);
             RoutineRunner.schedule(this, core);
-            toast(r.added == 0 && r.kept == 0 ? "Tudo o que está na cópia já estava aqui." : r.added + " itens restaurados."
+            toast(r.added == 0 && r.kept == 0 ? mine ? "Seus nomes, sua voz e seu jeito de responder voltaram." : "Tudo o que está na cópia já estava aqui." : r.added + " itens restaurados."
                 + (r.kept == 0 ? "" : " " + r.kept + (r.kept == 1 ? " memória atual é diferente da cópia e foi mantida." : " memórias atuais são diferentes da cópia e foram mantidas.")));
         } catch (Exception e) { toast("Importação falhou: " + e.getMessage()); }
         refresh();

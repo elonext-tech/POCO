@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.0 (em homologação)
+
+- Vozes TITAN e NOVA, sem internet, com amostra, escolha e velocidade em Ajustes › Voz e na configuração inicial. São as vozes licenciadas mais próximas das amostras do proprietário, não as mesmas; a aprovação é dele. ATLAS e LUNA vêm no mesmo arquivo.
+- A próxima frase é preparada enquanto a atual toca: acabou a espera entre as frases.
+- Configuração inicial em seis passos: seu nome, nome do assistente, palavra de ativação, voz, jeito de responder, aprendizado, GHOST ONE e permissões. Tudo é aplicado na hora e muda depois em Ajustes.
+- A cópia de segurança também leva nomes, voz, palavra de ativação e jeito de responder. Ao restaurar, só preenche o que ainda não foi escolhido no celular.
+- Edição completa: as partes de voz, leitura e visão vêm dentro do APK e são conferidas na primeira abertura. O que você remover não volta sozinho.
+- Telas novas: Início, Conversa, Capacidades (antes "Módulos") e Ajustes, com a cápsula GHOST ONE. O robô 3D original continua o mesmo; mudou a fluidez da animação.
+- Em Sobre: Ajuda, Licenças e Procurar atualização.
+- Pacote, certificado, permissões e dados iguais aos da 0.17.0.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.17.0 (em homologação)
 
 - Para qualquer Android 8.1 ou mais novo com processador ARM de 64 bits. O aplicativo mede o aparelho e escolhe o perfil (leve, equilibrado, avançado ou recuperação segura); em Modelos › Perfil do aparelho você muda e volta ao automático. Classes e limites: `docs/app/APARELHOS.md`.
