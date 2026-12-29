@@ -26,6 +26,11 @@ public final class DayBriefing {
     private static final Pattern FOLLOW = Pattern.compile("^(?:me )?(?:avis[ae]|acompanh[ae]|monitor[ae])(?: me)?(?: (?:quando (?:houver|tiver|sair|sairem)|se (?:houver|tiver)))?(?: (?:alguma )?(?:novidades?|noticias?))? (?:sobre|do|da|de) (.{2,60})$");
     private static final Pattern UNFOLLOW = Pattern.compile("^(?:para|pare|parar|deixa|deixe) de (?:acompanhar|monitorar|me avisar sobre)(?: (?:o|a|os|as))? (.{2,60})$");
     private static final Pattern FOLLOWED = Pattern.compile("^(?:o )?que (?:voce )?(?:esta |ta )?(?:acompanhando|monitorando)(?: para mim| pra mim)?$|^(?:quais )?(?:os )?assuntos (?:acompanhados|que voce acompanha)$");
+    private static final Pattern STEP = Pattern.compile("^(?:qual (?:e )?)?(?:a )?(?:(proxima|outra) (?:noticia|manchete)|(?:noticia|manchete) (seguinte|anterior)|(?:volta|volte) (?:para )?(?:a )?(?:noticia|manchete)(?: anterior)?)$");
+    private static final Pattern OPEN = Pattern.compile("^(?:abr[ae]|abrir|quero ler|ler) (?:a |essa |esta )?(?:(primeira|segunda|terceira|quarta|quinta) )?(?:noticia|manchete|materia)(?: (?:no navegador|completa|inteira))?$");
+    private static final List<String> ORDER = Arrays.asList("primeira", "segunda", "terceira", "quarta", "quinta");
+    /** News told longer ago than this are not what "a próxima notícia" means. */
+    private static final long FRESH_MS = 30 * 60_000L;
     private static final String ONLINE = "day_online", PLACE = "day_city", SUBJECTS = "day_subjects", SEEN = "day_seen";
     static final int MAX_SUBJECTS = 8;
 
@@ -33,6 +38,11 @@ public final class DayBriefing {
     private final Db db;
     private final DailyRequests daily;
     private volatile DayNews news;
+    /** What was told last, to go on from there; and what the answer being made is telling. */
+    private List<DayNews.Headline> told = Collections.emptyList();
+    private final List<DayNews.Headline> telling = new ArrayList<>();
+    private int at = -1;
+    private long toldAt;
 
     DayBriefing(Intelligence ai, Db db, DailyRequests daily) { this.ai = ai; this.db = db; this.daily = daily; }
 
@@ -54,6 +64,7 @@ public final class DayBriefing {
     Response handle(Request req, long t0, String raw, String t) {
         if (news == null || !req.owner()) return null;
         Matcher m;
+        telling.clear();     // of an answer that did not get to be said
         String plain = withoutName(t);
         ZonedDateTime now = Instant.ofEpochMilli(ai.now()).atZone(ai.zone());
         if (plain.equals("bom dia") && now.getHour() >= 4 && now.getHour() < 12) return say(req, t0, morning(now));
@@ -79,6 +90,22 @@ public final class DayBriefing {
             DayNews.Topic topic = DayNews.Topic.of(about);
             return say(req, t0, topic != null ? headlines(topic, 5, now) : about(as(raw, m.group(1)), now));
         }
+        if ((m = STEP.matcher(plain)).matches()) {
+            if (told.isEmpty() || ai.now() - toldAt > FRESH_MS) return say(req, t0, headlines(DayNews.Topic.ALL, 5, now));
+            int next = m.group(1) != null || "seguinte".equals(m.group(2)) ? at + 1 : at - 1;
+            if (next >= told.size()) return say(req, t0, "Essa foi a última. Peça \"notícias\" para eu buscar de novo.");
+            if (next < 0) return say(req, t0, "Essa é a primeira.");
+            at = next; toldAt = ai.now();
+            return say(req, t0, (at + 1) + " de " + told.size() + ". " + line(told.get(at), now));
+        }
+        if ((m = OPEN.matcher(plain)).matches()) {
+            int n = m.group(1) == null ? Math.max(0, at) : ORDER.indexOf(m.group(1));
+            if (told.isEmpty() || ai.now() - toldAt > FRESH_MS) return say(req, t0, "Peça as notícias primeiro, depois diga qual quer abrir.");
+            if (n >= told.size()) return say(req, t0, told.size() == 1 ? "Só contei uma notícia." : "Contei só " + told.size() + " notícias.");
+            if (ai.deviceExec() == null || !told.get(n).url.startsWith("https://")) return say(req, t0, "Não consigo abrir essa matéria aqui.");
+            at = n; toldAt = ai.now();
+            return ai.runDevice(req, t0, ai.deviceExec(), tech.elonext.ai.agent.DeviceCommands.site(told.get(n).url));
+        }
         if (FOLLOWED.matcher(plain).matches()) {
             List<String> l = subjects();
             return say(req, t0, l.isEmpty() ? "Não estou acompanhando nenhum assunto. Diga \"me avise quando houver novidades sobre\" e o assunto." : "Estou acompanhando: " + String.join(", ", l) + ".");
@@ -103,7 +130,13 @@ public final class DayBriefing {
         return null;
     }
 
-    private Response say(Request req, long t0, String text) { return ai.reply(req, t0, Response.Route.TOOL, text, "day", 1, null, null); }
+    /** The headline a card or "abre essa notícia" refers to; none after a while. */
+    public boolean hasNews() { return !told.isEmpty() && ai.now() - toldAt <= FRESH_MS; }
+
+    private Response say(Request req, long t0, String text) {
+        if (!telling.isEmpty()) { told = new ArrayList<>(telling); telling.clear(); at = -1; toldAt = ai.now(); }
+        return ai.reply(req, t0, Response.Route.TOOL, text, "day", 1, null, null);
+    }
 
     /** The name may come at the end ("bom dia, IT"). */
     private String withoutName(String t) {
@@ -184,11 +217,16 @@ public final class DayBriefing {
 
     private static String why(Exception e) { return e instanceof IOException && e.getMessage() != null && e.getMessage().length() < 80 ? e.getMessage() : "a fonte não respondeu"; }
 
-    private static String list(List<DayNews.Headline> l, ZonedDateTime now, String none) {
+    private String list(List<DayNews.Headline> l, ZonedDateTime now, String none) {
         if (l.isEmpty()) return none;
         StringBuilder b = new StringBuilder();
-        for (DayNews.Headline h : l) b.append(b.length() == 0 ? "" : "\n").append("• ").append(h.title.replaceAll("\\.$", "")).append(" (").append(h.source).append(h.also.isEmpty() ? "" : " e " + h.also).append(", ").append(when(h.at, now)).append(")");
+        for (DayNews.Headline h : l) b.append(b.length() == 0 ? "" : "\n").append("• ").append(line(h, now));
+        telling.addAll(l);
         return b.toString();
+    }
+
+    private static String line(DayNews.Headline h, ZonedDateTime now) {
+        return h.title.replaceAll("\\.$", "") + " (" + h.source + (h.also.isEmpty() ? "" : " e " + h.also) + ", " + when(h.at, now) + ")";
     }
 
     private static String when(long at, ZonedDateTime now) {

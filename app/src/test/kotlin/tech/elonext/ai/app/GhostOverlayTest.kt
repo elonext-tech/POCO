@@ -17,6 +17,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowSettings
 import org.robolectric.shadows.ShadowWindowManagerImpl
+import tech.elonext.ai.core.Response
 import tech.elonext.ai.design.GhostState
 import java.time.Duration
 
@@ -73,6 +74,53 @@ class GhostOverlayTest {
         assertEquals(1, windows().size); assertTrue(all(windows()[0]).none { it is Button })
         all(windows()[0]).filterIsInstance<GhostPill>().single().performClick()
         assertEquals("THINKING", touched.last())
+    }
+
+    private fun answer(text: String, intent: String = "day", route: Response.Route = Response.Route.TOOL) = Response("1", route, text, intent, 1.0, null, null, null, null, 0, null)
+    private val news = "• Governo anuncia plano para a Amazônia e o Cerrado (Agência Brasil, hoje às 06:10)\n• Conferência do clima termina com acordo global (Agência Brasil e ONU News, ontem às 20:00)"
+
+    @Test fun onlyAnswersWorthReadingBecomeACard() {
+        assertEquals("Notícias", GhostOverlay.heading(answer(news)))
+        assertEquals("Notícias", GhostOverlay.heading(answer("2 de 5. Conferência termina (ONU News, hoje às 08:00)")))
+        assertEquals("Tempo", GhostOverlay.heading(answer("Hoje em Campinas (SP): sol. Fonte: MET Norway, atualizado hoje às 06:00.")))
+        assertEquals("Seu dia", GhostOverlay.heading(answer("Bom dia. Seu dia, terça.")))
+        assertNull(GhostOverlay.heading(answer("Essa é a primeira.")))
+        assertNull(GhostOverlay.heading(answer("Abrindo o WhatsApp.", "device")))
+        val long = "Uma resposta comprida o bastante para valer a pena ler, e não só ouvir de passagem."
+        assertEquals("Resposta", GhostOverlay.heading(answer(long, "general", Response.Route.KNOWLEDGE)))
+        for (r in listOf(Response.Route.MEMORY, Response.Route.CLARIFY, Response.Route.REFUSE, Response.Route.ERROR)) assertNull("$r", GhostOverlay.heading(answer(long, "general", r)))
+    }
+
+    @Test fun theCardStaysWhileSpokenAndLeavesByItself() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val main = shadowOf(Looper.getMainLooper())
+        over.show(GhostState.THINKING); over.result("Notícias", news)
+        assertEquals(2, windows().size)
+        over.show(GhostState.RESPONDING); main.idleFor(Duration.ofSeconds(40))
+        assertEquals("enquanto fala, fica", 2, windows().size)
+        all(windows()[1]).filterIsInstance<Button>().first { it.text == "Próxima" }.performClick()
+        assertEquals(listOf("próxima notícia"), touched)
+        over.show(GhostState.DONE); over.show(GhostState.IDLE); main.idleFor(Duration.ofSeconds(11))
+        assertTrue(over.reading())
+        main.idleFor(Duration.ofSeconds(2))
+        assertFalse(over.reading()); assertEquals(1, windows().size)
+        over.result("Tempo", "Hoje em Campinas: sol. Fonte: MET Norway."); over.show(GhostState.THINKING)
+        assertEquals("um pedido novo tira o cartão anterior", 1, windows().size)
+    }
+
+    @Test @org.robolectric.annotation.GraphicsMode(org.robolectric.annotation.GraphicsMode.Mode.NATIVE) @Config(sdk = [36], qualifiers = "w393dp-h851dp-xhdpi") fun theCardFitsANarrowScreen() {
+        ShadowSettings.setCanDrawOverlays(true)
+        over.show(GhostState.RESPONDING); over.result("Notícias", news)
+        val card = windows()[1]; val dp = app.resources.displayMetrics.density
+        card.measure(View.MeasureSpec.makeMeasureSpec((300 * dp).toInt(), View.MeasureSpec.EXACTLY), View.MeasureSpec.UNSPECIFIED)
+        card.layout(0, 0, card.measuredWidth, card.measuredHeight)
+        assertTrue("altura ${card.measuredHeight / dp}", card.measuredHeight / dp < 300)
+        for (b in all(card).filterIsInstance<Button>()) assertTrue("${b.text}", b.height / dp >= 44 && b.right <= card.width)
+        System.getenv("ELX_FOTOS")?.let { dir ->
+            val pic = android.graphics.Bitmap.createBitmap(card.width, card.height, android.graphics.Bitmap.Config.ARGB_8888)
+            card.draw(android.graphics.Canvas(pic))
+            java.io.File(dir, "cartao.png").outputStream().use { pic.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        }
     }
 
     @Test fun theDemonstrationEndsByItselfAndLeavesNothing() {

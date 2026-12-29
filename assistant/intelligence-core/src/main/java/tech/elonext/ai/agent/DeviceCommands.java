@@ -293,6 +293,9 @@ public final class DeviceCommands {
     /** A message ready to send in WhatsApp; the owner picks the conversation and sends. */
     public static Command chat(String name, String text) { return of(Kind.CHAT, "app", "whatsapp", "name", name, "text", text); }
 
+    /** An address this app itself found, like the page of a headline. */
+    public static Command site(String url) { return of(Kind.SITE, "url", url); }
+
     static Command of(Kind k, String... pairs) {
         Map<String, String> a = new LinkedHashMap<>();
         for (int i = 0; i + 1 < pairs.length; i += 2) if (pairs[i + 1] != null) a.put(pairs[i], pairs[i + 1]);

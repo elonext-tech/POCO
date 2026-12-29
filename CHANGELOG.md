@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.20.2 (em homologação)
+
+- Dois ELONEXT no mesmo celular não disputam mais o microfone: ouve o que você abriu por último e o outro pausa. Se o outro for antigo e não souber pausar, o ELONEXT avisa e leva você até ele.
+- Quando o Android entrega silêncio no lugar do som, o aviso diz "Não estou ouvindo". Antes continuava "Ouvindo".
+- Em repouso, o robô não fica mais sobre os outros aplicativos: aparece quando você chama e sai ao terminar. Para deixá-lo sempre visível, use GHOST ONE › Ficar visível na espera.
+- Tempo, notícias, resumo do dia e respostas longas aparecem em um cartão abaixo da cápsula, sem abrir o aplicativo. O cartão sai sozinho e não aparece com a tela bloqueada. Dá para desligar em GHOST ONE.
+- Notícias: diga "próxima notícia", "notícia anterior" ou "abre a segunda notícia", ou use os botões do cartão.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.20.1 (em homologação)
 
 - As respostas saem pelo volume de mídia, o mesmo das teclas do celular. O Android 17 separou um volume só para assistentes, que as teclas não alcançam: com ele baixo, a resposta saía sem ser ouvida.
