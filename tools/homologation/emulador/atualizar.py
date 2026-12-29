@@ -16,16 +16,29 @@ def adb(*a, certo=True):
     return r.stdout
 
 
-def instala(apk): r = adb("install", "-r", "-g", apk, certo=False); print("instalar", os.path.basename(apk), r.strip().splitlines()[-1:]); return "Success" in r
+def instala(apk):
+    r = subprocess.run(["adb", "install", "-r", "-g", apk], capture_output=True, text=True, errors="replace", timeout=420)
+    print("instalar", os.path.basename(apk), (r.stdout + r.stderr).strip()[-300:]); return "Success" in r.stdout
+
+
+def para(porque): print(adb("logcat", "-d", "-b", "crash", certo=False)[-4000:]); sys.exit(porque)
+
+
+def pronta():
+    """Espera o banco ter as tabelas: a primeira abertura num emulador pode passar de meio minuto."""
+    for _ in range(30):
+        if adb("shell", f"ls {CASA}/databases/elonext.db 2>/dev/null", certo=False).strip() and adb("shell", "pidof", P, certo=False).strip(): time.sleep(12); return
+        time.sleep(3)
+    para("o aplicativo não abriu")
 
 
 def pacote(campo): m = re.search(campo + r"=(\S+(?: \d\d:\d\d:\d\d)?)", adb("shell", "dumpsys", "package", P)); return m and m.group(1)
 
 
-def abre(): adb("shell", "monkey", "-p", P, "-c", "android.intent.category.LAUNCHER", "1", certo=False); time.sleep(15)
+def abre(): adb("shell", "monkey", "-p", P, "-c", "android.intent.category.LAUNCHER", "1", certo=False); pronta()
 
 
-def pede(t): adb("shell", f"am start -W -n {P}/tech.elonext.ai.app.TestEntry --es pedido '{t}'", certo=False); time.sleep(8)
+def pede(t): adb("shell", f"am start -W -n {P}/tech.elonext.ai.app.TestEntry --es pedido '{t}'", certo=False); time.sleep(10)
 
 
 def fotografa():
@@ -52,8 +65,8 @@ def main():
     abre(); [pede(t) for t in PEDIDOS]; antes, nasceu, de = fotografa(), pacote("firstInstallTime"), pacote("versionName")
     guardado = lambda f: [t for t in ("azul", "pão", "contrato") if any(t in l for k, ls in f.items() if not re.search("history|message|event|diag", k) for l in ls)]
     print("antes:", de, {k: len(v) for k, v in antes.items() if v}); tinha = guardado(antes)
-    if not tinha: sys.exit("a versão antiga não guardou nada: a prova não valeria")
-    if not instala(nova): sys.exit("FALHOU: a versão nova não instala por cima")
+    if not tinha: para("a versão antiga não guardou nada: a prova não valeria")
+    if not instala(nova): para("FALHOU: a versão nova não instala por cima")
     abre(); pede("qual é a minha cor favorita"); depois, para = fotografa(), pacote("versionName"); erros = []
     print("depois:", para, {k: len(v) for k, v in depois.items() if v})
     if pacote("firstInstallTime") != nasceu: erros.append("o Android tratou como instalação nova")
