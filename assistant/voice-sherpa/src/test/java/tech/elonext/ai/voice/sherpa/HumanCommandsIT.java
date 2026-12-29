@@ -64,6 +64,7 @@ class HumanCommandsIT {
         }
         String r = String.format(Locale.ROOT, "Conversa humana sem chamar: %.0f s de áudio, %d reconhecimentos, %.0f s enviados ao reconhecedor (%.0f%%), respostas indevidas: %s%n", total[0] / 16000.0, calls[0], sent[0] / 16000.0, 100.0 * sent[0] / total[0], answered);
         System.out.println(r);
+        new File("build/reports/voice").mkdirs();
         Files.write(new File("build/reports/voice/escuta-de-fundo.md").toPath(), r.getBytes(StandardCharsets.UTF_8));
     }
 
