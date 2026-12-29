@@ -7,8 +7,8 @@ Revisão de 28/12/2026, até a 0.16.0. Feita por quem escreveu o código: uma au
 | Achado | Decisão | Prova |
 |---|---|---|
 | P1: R8 desligado | **mantido desligado.** Encolher o código não protege segredo, e não há segredo no APK. Ligar o R8 muda reflexão, JNI e serialização de um app que ainda não rodou inteiro no POCO: o risco é maior que o ganho. Rever depois da homologação física | — |
-| P2: outro app podia pôr texto na conversa por `ShareEntry` | corrigido: o texto aparece e só entra com "Usar" | emulador, em `reports/app/HOMOLOGACAO-0.16.0.md` |
-| P3: a ponte contava os modelos instalados a app não aprovado | corrigido: `health()`, `status()` e `contract()` só dizem que falta aprovação | compila; **sem teste automático próprio** |
+| P2: outro app podia pôr texto na conversa por `ShareEntry` | corrigido: o texto aparece e só entra com "Usar" | emulador, em `reports/app/HOMOLOGACAO-0.16.0.md`, e `OtherAppsTest` |
+| P3: a ponte contava os modelos instalados a app não aprovado | corrigido: `health()`, `status()` e `contract()` só dizem que falta aprovação | `OtherAppsTest`: aplicativo não aprovado recebe só o protocolo; identidade ambígua é recusada |
 
 Na integração com o NEXUS: credencial do aparelho cifrada no Keystore e fora do backup, só HTTPS, sem redirecionamento, resposta com tamanho limitado e nada recebido vira ação. Detalhes: [NEXUS.md](NEXUS.md).
 
@@ -17,7 +17,7 @@ Na integração com o NEXUS: credencial do aparelho cifrada no Keystore e fora d
 | Achado | Risco | Correção | Prova |
 |---|---|---|---|
 | A tela principal usava `singleTask` com a afinidade padrão | outro app podia se colocar na mesma tarefa e imitar a tela (sequestro de tarefa) | `taskAffinity=""` | regra em `tests/policy`; abrir, sair e voltar no emulador API 36 |
-| "Compartilhar imagem" aceitava qualquer endereço, inclusive `file:` | um app podia apontar para um arquivo interno do ELONEXT | só `content:` de outro aplicativo | compila e passa no lint; **sem teste automático próprio** |
+| "Compartilhar imagem" aceitava qualquer endereço, inclusive `file:` | um app podia apontar para um arquivo interno do ELONEXT | só `content:` de outro aplicativo | `OtherAppsTest`: `file:`, `http:` e endereço do próprio ELONEXT são recusados |
 | A busca por credenciais no Git não conhecia Groq, OpenRouter nem Supabase | uma chave desses serviços passaria | formatos acrescentados à regra | `tests/policy` |
 
 ## Conferido, sem mudança
