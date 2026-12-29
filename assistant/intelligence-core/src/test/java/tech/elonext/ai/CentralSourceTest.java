@@ -142,4 +142,20 @@ class CentralSourceTest {
         handle(ai, Request.text("efeito estufa"));
         assertEquals(2, f.asked.size(), f.asked.toString());
     }
+
+    @Test void theComputerComesFirstAlsoInAFollowUp() throws Exception {
+        Fake library = new Fake() { @Override public boolean talks() { return false; } };
+        List<String> talked = new ArrayList<>();
+        Fake nexus = new Fake() { @Override public Answer talk(String q, List<String[]> b, String l) { talked.add(q); return new Answer("resposta", true, Collections.emptyList()); } };
+        tech.elonext.ai.nexus.CentralChain both = new tech.elonext.ai.nexus.CentralChain(library, nexus);
+        List<String[]> before = Collections.singletonList(new String[] {"user", "o que é o clima"});
+        assertFalse(both.follow("efeito estufa", before, "pt").pages.isEmpty());
+        assertTrue(talked.isEmpty(), "o computador respondeu");
+        library.answer = new CentralSource.Answer("", true, Collections.emptyList());
+        assertEquals("resposta", both.follow("e em marte", before, "pt").text);
+        library.down = true;
+        assertEquals("resposta", both.follow("e em marte", before, "pt").text);
+        nexus.ready = false; library.down = false;
+        assertTrue(both.follow("e em marte", before, "pt").text.isEmpty());
+    }
 }

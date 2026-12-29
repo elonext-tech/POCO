@@ -27,6 +27,17 @@ public final class CentralChain implements CentralSource {
         throw last != null ? last : new IOException("nenhuma central disponível");
     }
 
+    /** Na mesma ordem das perguntas: a biblioteca da pessoa vem antes, e só dá lugar quando não tem nada. */
+    @Override public Answer follow(String question, java.util.List<String[]> before, String language) throws IOException {
+        IOException last = null; Answer empty = null;
+        for (CentralSource c : all) {
+            if (!c.ready()) continue;
+            try { Answer a = c.follow(question, before, language); if (!a.pages.isEmpty() || !a.text.isEmpty()) return a; empty = a; } catch (IOException e) { last = e; }
+        }
+        if (empty != null) return empty;
+        throw last != null ? last : new IOException("nenhuma central disponível");
+    }
+
     @Override public Answer ask(String question, Consumer<String> piece) throws IOException {
         IOException last = null; Answer empty = null;
         for (CentralSource c : all) {
