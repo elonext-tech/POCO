@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Escolhe a versão da compilação e tira as novidades do CHANGELOG. Uso: versao.py SERVIDOR PASTA_DE_SAIDA
+
+Vale a de app/VERSION. Se ela já foi publicada em qualquer canal, usa a seguinte, sem ninguém editar nada: o Android só aceita número maior.
+"""
+import json, os, re, sys, urllib.request
+
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+codigo = lambda v: v[0] * 10000 + v[1] * 100 + v[2]
+
+
+def proxima(v, publicadas):
+    """publicadas: versionCodes já usados. Cada parte vai até 99, para o número nunca pular de casa."""
+    v = list(v)
+    while codigo(v) <= max(publicadas, default=0):
+        v[2] += 1
+        if v[2] > 99: v[1], v[2] = v[1] + 1, 0
+        if v[1] > 99: v[0], v[1] = v[0] + 1, 0
+    return v
+
+
+def novidades(texto, limite=3500):
+    """Os itens da primeira versão do aplicativo no histórico, sem o que está entre crases, que é para quem desenvolve."""
+    m = re.search(r"^## Aplicativo.*?\n(.*?)(?=^## |\Z)", texto, re.S | re.M)
+    linhas = [re.sub(r"\s*\([^()]*`[^()]*\)", "", l) for l in (m.group(1) if m else "").strip().splitlines() if l.startswith("- ")]
+    return "\n".join(l for l in linhas if "`" not in l)[:limite].strip()
+
+
+def main():
+    servidor, saida = sys.argv[1:]
+    with open(os.path.join(RAIZ, "app/VERSION"), encoding="utf-8") as f: atual = [int(x) for x in f.read().strip().split(".")]
+    with urllib.request.urlopen(servidor + "/v1/downloads", timeout=30) as r: itens = json.load(r)["items"]
+    v = proxima(atual, [i["version_code"] for i in itens if i["platform"] == "android"]); nome, antes = ".".join(map(str, v)), ".".join(map(str, atual))
+    if nome != antes:
+        for arquivo in ("app/VERSION", "assistant/integration/elonext-bridge.json"):
+            p = os.path.join(RAIZ, arquivo)
+            with open(p, encoding="utf-8") as f: t = f.read()
+            with open(p, "w", encoding="utf-8") as f: f.write(t.replace(antes, nome))
+    os.makedirs(saida, exist_ok=True)
+    with open(os.path.join(RAIZ, "CHANGELOG.md"), encoding="utf-8") as f: notas = novidades(f.read())
+    with open(os.path.join(saida, "versao.json"), "w", encoding="utf-8") as f: json.dump({"platform": "android", "version_code": codigo(v), "version_name": nome, "notes": notas}, f, ensure_ascii=False)
+    print("versão", nome, codigo(v))
+
+
+if __name__ == "__main__": main()

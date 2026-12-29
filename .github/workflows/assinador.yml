@@ -1,0 +1,22 @@
+# O assinador roda no Windows do proprietário: aqui ele é instalado, usado e retirado num Windows de verdade, com chave descartável.
+name: Assinador no Windows
+on:
+  push:
+    paths: ['tools/release/assinador/**', 'tests/release/**', '.github/workflows/assinador.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - name: Compila o APK leve e usa como entrada
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"; export PATH="$(cygpath "$JAVA_HOME")/bin:/c/Program Files/Git/usr/bin:$PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" --install "build-tools;37.0.0" "platforms;android-37.0" > /dev/null || true
+          ./gradlew --console=plain :app:assembleRelease
+          python -m unittest discover -v -s tests/release
