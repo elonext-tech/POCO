@@ -56,7 +56,7 @@ public final class VoiceService extends Service {
     private final VoiceStack.View view = new VoiceStack.View() {
         @Override public void onState(String st) { main.post(VoiceService.this::refresh); }
         @Override public void onStage(String s) { main.post(VoiceService.this::refresh); }
-        @Override public void onAnswer(tech.elonext.ai.core.Response r) { main.post(() -> question = MainActivity.waits(r) ? r.text : null); outcome(tech.elonext.ai.design.RobotState.outcome(r)); }
+        @Override public void onAnswer(tech.elonext.ai.core.Response r) { main.post(() -> { question = MainActivity.waits(r) ? r.text : null; card(r); }); outcome(tech.elonext.ai.design.RobotState.outcome(r)); }
         @Override public void onLevel(double db, boolean speech) { GhostOverlay o = over; if (o != null) o.level((float) ((db + 55) / 40) * (speech ? 1f : 0.35f)); }
         @Override public void onSpeakLevel(float rms) { GhostOverlay o = over; if (o != null) o.level(rms * 4); }
         @Override public void onError(String m) { outcome(tech.elonext.ai.design.RobotState.ERROR); }
@@ -67,7 +67,7 @@ public final class VoiceService extends Service {
         last = startId;
         ended = false;
         // Android ended the app and brings the service back by itself. It may use the microphone again only as the assistant.
-        if (intent == null && !AssistantService.active() && !ElxApp.visible) { ended = true; offer(this); stopSelf(startId); return START_NOT_STICKY; }
+        if (intent == null && !ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(this))) { ended = true; offer(this); stopSelf(startId); return START_NOT_STICKY; }
         getSystemService(NotificationManager.class).cancel(OFFER);
         core = Core.get(this);
         String action = intent == null ? null : intent.getAction();
@@ -92,6 +92,7 @@ public final class VoiceService extends Service {
             end();
             return START_NOT_STICKY;
         }
+        OtherEdition.hush(this);
         PlaceWatcher.serviceForeground = true;
         ElxApp.watcher = this::refresh;
         PlaceWatcher.sync(this, core);
@@ -126,7 +127,7 @@ public final class VoiceService extends Service {
         if (!c.getSharedPreferences("elonext", Context.MODE_PRIVATE).getBoolean(WANTED, false) || !mayListen(c)) return;
         Core running = Core.existing();
         if (running != null && running.voice().state() != State.STOPPED) return;
-        if (!ElxApp.visible && !AssistantService.active()) { offer(c); return; }
+        if (!ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(c))) { offer(c); return; }
         Core core = Core.get(c);
         core.ioThread.execute(() -> {
             if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
@@ -149,7 +150,7 @@ public final class VoiceService extends Service {
 
     private String key() {
         VoiceStack v = core.voice();
-        return v.pausedByOwner() ? "paused" : v.state() == State.PAUSED ? "held" : v.handsFree() || !opened ? "on" : "session";
+        return v.pausedByOwner() ? "paused" : v.state() == State.PAUSED ? "held" : v.muted() ? "muted" : v.handsFree() || !opened ? "on" : "session";
     }
 
     private void refresh() {
@@ -158,7 +159,7 @@ public final class VoiceService extends Service {
         if (opened && v.state() == State.STOPPED && !v.inUse()) { end(); return; }   // the conversation is over
         long now = android.os.SystemClock.uptimeMillis();
         boolean own = opened && GhostOverlay.on(this);
-        island.live(opened && (own || GhostIsland.on(this)) ? AssistantState.of(v.state().name(), v.sessionOpen() || !v.handsFree(), v.stage()) : AssistantState.DESATIVADO);
+        island.live(opened && (own || GhostIsland.on(this)) ? v.muted() && !v.speaking() ? AssistantState.PAUSADO : AssistantState.of(v.state().name(), v.sessionOpen() || !v.handsFree(), v.stage()) : AssistantState.DESATIVADO);
         main.removeCallbacks(again);
         capsule(own, now);
         long wait = own ? -1 : island.delay(now), change = island.pending(now);   // with the capsule, Android's chip would say the same twice
@@ -177,8 +178,8 @@ public final class VoiceService extends Service {
     /** The animated capsule, only outside the app: inside it the app has its own. */
     private void capsule(boolean own, long now) {
         GhostState s = island.now(now);
-        if (s == GhostState.IDLE && core.voice().state() == State.PAUSED) s = GhostState.SILENT;
-        boolean show = own && !ElxApp.visible && (s.open() || core.prefs.getBoolean(GhostOverlay.RESTING, true));
+        if (s == GhostState.IDLE && (core.voice().state() == State.PAUSED || core.voice().muted())) s = GhostState.SILENT;
+        boolean show = own && !ElxApp.visible && (s.open() || core.prefs.getBoolean(GhostOverlay.RESTING, false) || over != null && over.reading());
         if (!show) { if (over != null) over.show(null); return; }
         if (over == null) over = new GhostOverlay(this, touch);
         over.show(s);
@@ -196,8 +197,16 @@ public final class VoiceService extends Service {
                     v.control(() -> { try { v.openSession(); } catch (RuntimeException | UnsatisfiedLinkError e) { v.failed("Não consegui ouvir agora."); } });
             }
         }
+        @Override public void closed() { refresh(); }
         @Override public void answer(String word) { question = null; if (over != null) over.ask(null); core.voice().reply(word); }
     };
+
+    /** What was asked, to read over the other app. Never over the lock screen. */
+    private void card(tech.elonext.ai.core.Response r) {
+        String heading = GhostOverlay.heading(r);
+        if (over == null || heading == null || ElxApp.visible || !core.prefs.getBoolean(GhostOverlay.CARDS, true) || getSystemService(android.app.KeyguardManager.class).isDeviceLocked()) return;
+        over.result(heading, r.text);
+    }
 
     private void uncover() { ElxApp.watcher = null; if (over != null) over.show(null); over = null; }
 
@@ -213,6 +222,7 @@ public final class VoiceService extends Service {
         switch (shown) {
             case "paused": b.setContentTitle("Escuta pausada").addAction(action("Retomar", RESUME, 2)); break;
             case "held": b.setContentTitle("Escuta em espera").setContentText("Volta sozinha daqui a pouco."); break;
+            case "muted": b.setContentTitle("Não estou ouvindo").setContentText(OtherEdition.installed(this) ? "O " + OtherEdition.label() + " pode estar com o microfone." : "Outro aplicativo está com o microfone."); break;
             case "session": b.setContentTitle("Ouvindo você"); break;
             default: b.setContentTitle("Pronto para ouvir").setContentText("Diga " + names(core.voice().wakeNames()) + ".").addAction(action("Pausar", PAUSE, 3));
         }

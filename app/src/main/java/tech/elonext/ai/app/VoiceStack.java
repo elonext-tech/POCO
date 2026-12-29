@@ -216,7 +216,7 @@ final class VoiceStack {
 
     /** The owner closes the microphone without turning the listening off. */
     void pause() { control(() -> pauseFor(PauseReason.OWNER)); }
-    void resume() { control(() -> resumeFrom(PauseReason.OWNER)); }
+    void resume() { OtherEdition.hush(core.context); control(() -> resumeFrom(PauseReason.OWNER)); }
     /** Ends the open conversation: back to waiting for the name, or microphone closed. */
     void endSession() {
         Listener l = listener;
@@ -504,10 +504,14 @@ final class VoiceStack {
         if (changed && !before.isEmpty()) { core.ai.audit.record("voice", "app", "microfone em uso: " + now); if (!busy && !speaking()) view.onState("ouvindo pelo microfone: " + now); }
     }
 
+    /** The microphone is open and Android delivers silence: nothing may say that it is hearing. */
+    private volatile boolean silencedNow;
+    boolean muted() { return silencedNow; }
+
     private void silencedByAndroid(Listener l, boolean on) {
-        l.setMuted(on);
+        l.setMuted(on); silencedNow = on;
         core.ai.audit.record("voice", "app", on ? "microfone mudo pelo Android" : "microfone voltou a ter som");
-        view.onState(on ? "microfone mudo: outro aplicativo está gravando ou o acesso está desligado" : handsFree && !sessionOpen() ? "escutando a palavra de ativação" : "ouvindo");
+        view.onState(on ? OtherEdition.installed(core.context) ? "microfone mudo: o " + OtherEdition.label() + " pode estar ouvindo ao mesmo tempo. Desligue a escuta dele" : "microfone mudo: outro aplicativo está gravando ou o acesso está desligado" : handsFree && !sessionOpen() ? "escutando a palavra de ativação" : "ouvindo");
     }
     private void keepGain(Listener l) {
         if (!Double.isNaN(l.frontEnd().speechDb())) prefs.edit().putFloat(gainKey(), (float) l.frontEnd().gainDb()).apply();
@@ -678,6 +682,7 @@ final class VoiceStack {
             control.schedule(() -> { if (mic.running()) micRetries = 0; }, 30, java.util.concurrent.TimeUnit.SECONDS);
         }
         boolean waiting = handsFree && first == null;
+        silencedNow = false;
         states.to(waiting ? State.IDLE : State.LISTENING, waiting ? "esperando a palavra de ativação" : "ouvindo");
         view.onState(waiting ? "escutando a palavra de ativação" : "ouvindo");
         Dictation d = dictation;
@@ -774,6 +779,7 @@ final class VoiceStack {
         if (capture != null) { capture.stop(); capture = null; }
         dropListener();
         muted = false;
+        silencedNow = false;   // closed is not silenced
     }
 
     /** The feeding thread may still be recognizing with it: closed, it hears and answers nothing more; the next one is new. */

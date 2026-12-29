@@ -29,14 +29,14 @@ import tech.elonext.ai.util.Text;
  * GHOST ONE over other apps: one small window with {@link GhostPill}, only with the owner's permission ("Sobrepor a outros
  * apps") and only while the listening service runs. Android's own chip shows an icon and a text and accepts no drawing, so
  * this is where the character moves. It sits below the status bar, never on it, moves where the owner drags it, and opens
- * a second small window only for a question that waits for a yes. It opens no microphone: the state and the levels come from the one that is open.
+ * a second small window only for a question that waits for a yes or for an answer the owner asked for. It opens no microphone: the state and the levels come from the one that is open.
  */
 final class GhostOverlay {
-    static final String PREF = "ghost_overlay", RESTING = "ghost_overlay_resting";
+    static final String PREF = "ghost_overlay", RESTING = "ghost_overlay_resting", CARDS = "ghost_overlay_cards";
     private static final String X = "ghost_overlay_x", Y = "ghost_overlay_y";
 
     /** What a touch means; the service that owns the voice decides. */
-    interface Touch { void tap(GhostState s); void answer(String word); }
+    interface Touch { void tap(GhostState s); void answer(String word); default void closed() {} }
 
     static boolean allowed(Context c) { return Settings.canDrawOverlays(c); }
     static boolean on(Context c) {
@@ -57,7 +57,8 @@ final class GhostOverlay {
     private View question;
     private WindowManager.LayoutParams lp, below;
     private String asked;
-    private boolean bars = true, still;
+    private boolean bars = true, still, reading, leaving;
+    private final Runnable read = this::close;
     private long looked = -60_000;
 
     GhostOverlay(Context context, Touch touch) {
@@ -70,7 +71,10 @@ final class GhostOverlay {
         if (s == null || demo != null && demo.over != this) { hide(); return; }
         if (root == null && !attach()) return;
         pill.show(s);
-        if (s != GhostState.CONFIRM) ask(null);
+        if (reading && s != GhostState.THINKING && s != GhostState.CONFIRM) {   // the time to read counts from the end of the speech
+            if (s == GhostState.RESPONDING) { leaving = false; main.removeCallbacks(read); }
+            else if (!leaving) { leaving = true; main.postDelayed(read, LINGER); }
+        } else if (s != GhostState.CONFIRM) ask(null);
         place();
     }
 
@@ -171,33 +175,90 @@ final class GhostOverlay {
 
     /** The only panel that opens by itself: something waits for a yes. {@code null} takes the question away. */
     void ask(String text) {
-        if (root == null || java.util.Objects.equals(text, asked)) return;
+        if (root == null || !reading && java.util.Objects.equals(text, asked)) return;
+        clear();
         asked = text;
-        if (question != null) { remove(question); question = null; }
         if (text == null) return;
-        LinearLayout card = Ui.stack(c);
-        card.setBackground(GhostCapsule.shell(c, GhostState.CONFIRM, 20));
-        card.setPadding(Ui.dp(c, 14), Ui.dp(c, 10), Ui.dp(c, 14), Ui.dp(c, 8));
+        LinearLayout card = shell(GhostState.CONFIRM);
         android.widget.TextView words = Ui.text(c, Text.clip(text, 160), 14, Palette.IVORY, false);
         words.setMaxLines(4); words.setEllipsize(android.text.TextUtils.TruncateAt.END);
         card.addView(words);
-        Button yes = Ui.primary(c, "Confirmar", v -> touch.answer("confirmo")), no = Ui.secondary(c, "Cancelar", v -> touch.answer("cancela"));
+        Button yes = Ui.primary(c, "Confirmar", v -> touch.answer("confirmo")), no = dark("Cancelar", v -> touch.answer("cancela"));
         yes.setBackground(Ui.pressable(c, Palette.ORANGE, 0)); yes.setTextColor(Palette.ON_ORANGE);
-        no.setBackground(Ui.pressable(c, 0xFF222D27, 0xFF445149)); no.setTextColor(Palette.IVORY);
         // A window of another app over this one must not be able to steal the yes.
         yes.setFilterTouchesWhenObscured(true);
         card.addView(Ui.actions(c, yes, no));
         card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
+        if (!under(card)) asked = null;
+    }
+
+    private LinearLayout shell(GhostState s) {
+        LinearLayout card = Ui.stack(c);
+        card.setBackground(GhostCapsule.shell(c, s, 20));
+        card.setPadding(Ui.dp(c, 14), Ui.dp(c, 10), Ui.dp(c, 14), Ui.dp(c, 8));
+        return card;
+    }
+
+    private boolean under(View card) {
         pill.measure(0, 0);
         below = window(Math.min(Ui.dp(c, 300), c.getResources().getDisplayMetrics().widthPixels - Ui.dp(c, 32)), lp.x, lp.y + pill.getMeasuredHeight());
-        if (add(card, below)) question = card; else asked = null;
+        if (!add(card, below)) return false;
+        question = card;
+        return true;
     }
+
+    private void clear() {
+        main.removeCallbacks(read);
+        if (question != null) remove(question);
+        question = null; asked = null; reading = leaving = false;
+    }
+
+    /** After the speech, the time a card stays; and the shortest answer worth reading instead of only hearing. */
+    private static final long LINGER = 12_000;
+    static final int WORTH = 60;
+
+    /** The heading of a card, or null when the answer is only spoken: short ones, what was remembered about the owner, refusals and errors. */
+    static String heading(tech.elonext.ai.core.Response r) {
+        if (r == null || r.text == null) return null;
+        switch (r.route) { case MEMORY: case CLARIFY: case REFUSE: case ERROR: return null; default: }
+        if (!"day".equals(r.intent)) return r.text.length() < WORTH ? null : "Resposta";
+        if (r.text.startsWith("Bom dia") || r.text.startsWith("Boa noite")) return "Seu dia";
+        if (r.text.contains("Fonte: MET")) return "Tempo";
+        return r.text.contains("•") || r.text.matches("(?s)\\d+ de \\d+\\. .*") ? "Notícias" : null;
+    }
+
+    /** The answer to what was just asked, to read without opening the app. It leaves by itself. */
+    void result(String heading, String text) {
+        if (root == null || heading == null) return;
+        clear();
+        LinearLayout card = shell(GhostState.IDLE);
+        android.widget.TextView top = Ui.text(c, heading, 12, Palette.ORBITAL, true), words = Ui.text(c, Text.clip(text, 900), 14, Palette.IVORY, false);
+        if (Build.VERSION.SDK_INT >= 28) top.setAccessibilityHeading(true);
+        words.setMaxLines(8); words.setMovementMethod(new android.text.method.ScrollingMovementMethod());
+        words.setPadding(0, Ui.dp(c, 4), 0, Ui.dp(c, 6));
+        words.setImportantForAccessibility(core.voice().spokenAnswers() ? View.IMPORTANT_FOR_ACCESSIBILITY_YES : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
+        card.addView(top); card.addView(words);
+        Button shut = dark("Fechar", v -> close());
+        card.addView("Notícias".equals(heading) ? Ui.actions(c, dark("Próxima", v -> touch.answer("próxima notícia")), dark("Abrir", v -> touch.answer("abre essa notícia")), shut) : Ui.actions(c, shut));
+        reading = under(card);
+    }
+
+    private Button dark(String label, View.OnClickListener l) {
+        Button b = Ui.secondary(c, label, l);
+        b.setBackground(Ui.pressable(c, 0xFF222D27, 0xFF445149)); b.setTextColor(Palette.IVORY);
+        b.setFilterTouchesWhenObscured(true);
+        return b;
+    }
+
+    boolean reading() { return reading; }
+
+    private void close() { clear(); touch.closed(); }
 
     void hide() {
         if (root == null) return;
-        if (question != null) remove(question);
+        clear();
         remove(root);
-        root = null; pill = null; question = null; asked = null;
+        root = null; pill = null;
         GhostFrames.forget();
     }
 

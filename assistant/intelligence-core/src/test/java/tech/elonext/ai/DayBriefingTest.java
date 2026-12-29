@@ -86,6 +86,22 @@ class DayBriefingTest {
         assertFalse(r.contains("Acordo global encerra") || r.contains("Cúpula"), r);
     }
 
+    @Test void noticiasAvancamVoltamEAbrem() {
+        assertTrue(say("abre essa notícia").startsWith("Peça as notícias primeiro"));
+        assertTrue(say("notícias").startsWith("• "));
+        assertTrue(ai.day.hasNews());
+        String first = say("próxima notícia"), second = say("notícia seguinte");
+        assertTrue(first.startsWith("1 de 2. "), first);
+        assertTrue(second.startsWith("2 de 2. ") && !second.substring(8).equals(first.substring(8)), second);
+        assertTrue(say("próxima notícia").startsWith("Essa foi a última"));
+        assertEquals(first, say("notícia anterior"));
+        assertTrue(say("notícia anterior").startsWith("Essa é a primeira"));
+        assertTrue(say("abre a quinta notícia").contains("só 2"));
+        assertTrue(say("abre a segunda notícia").startsWith("Não consigo abrir"));     // no phone in this test
+        now[0] += 31 * 60_000L;
+        assertFalse(ai.day.hasNews());
+    }
+
     @Test void assuntoAcompanhadoAvisaUmaVezEForaDoSilencio() {
         assertTrue(say("me avise quando houver novidades sobre Amazônia").startsWith("Vou acompanhar Amazônia"));
         assertTrue(say("o que você está acompanhando").contains("Amazônia"));

@@ -235,6 +235,21 @@ public final class MainActivity extends Activity {
         if (java.util.Arrays.asList("Assistente do Android", PermissionCenter.SCREEN, Navigation.AGENDA, Navigation.TASKS, Navigation.MUSIC).contains(current)) refresh();
         motionChanged();   // the power saver or the animation scale may have changed meanwhile
         face();
+        twoOfUs();
+    }
+
+    /** An older ELONEXT beside this one keeps the microphone and cannot be asked to pause. Said once for each version of it. */
+    private void twoOfUs() {
+        long other = OtherEdition.version(this);
+        if (!OtherEdition.disputes(this) || Navigation.SETUP.equals(current) || core.prefs.getLong("two_of_us", -1) == other) return;
+        core.prefs.edit().putLong("two_of_us", other).apply();
+        String name = OtherEdition.label();
+        Ui.dialog(this).setTitle("Há dois ELONEXT neste celular")
+            .setMessage("O Android entrega o microfone a um aplicativo de cada vez. Com os dois ouvindo, um deles pode não responder.\n\nDesligue a escuta do " + name + ", ou desinstale o que você não usa. Desinstalar apaga os dados daquele aplicativo.")
+            .setPositiveButton("Abrir o " + name, (d, w) -> {
+                Intent i = getPackageManager().getLaunchIntentForPackage(OtherEdition.name(getPackageName()));
+                if (i != null) startActivity(i);
+            }).setNegativeButton("Agora não", null).show();
     }
 
     @Override public void onConfigurationChanged(android.content.res.Configuration c) {
@@ -489,6 +504,7 @@ public final class MainActivity extends Activity {
         if (busy) return tech.elonext.ai.design.AssistantState.ofStage(stageName);
         if (phoneEars != null) return "ouvindo".equals(phoneEars) ? tech.elonext.ai.design.AssistantState.ESCUTANDO : tech.elonext.ai.design.AssistantState.INTERPRETANDO;
         VoiceStack v = core.voice();
+        if (v.muted() && !v.speaking()) return tech.elonext.ai.design.AssistantState.PAUSADO;
         tech.elonext.ai.design.AssistantState st = tech.elonext.ai.design.AssistantState.of(v.state().name(), v.sessionOpen(), v.stage());
         // "Listening" only once audio is really coming in.
         return st == tech.elonext.ai.design.AssistantState.ESCUTANDO && !v.listening() ? tech.elonext.ai.design.AssistantState.INICIALIZANDO : st;

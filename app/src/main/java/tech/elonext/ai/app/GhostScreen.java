@@ -75,8 +75,10 @@ final class GhostScreen {
         over.addView(Ui.switchRow(a, R.drawable.robot_line, "Cápsula animada", on -> !on ? "Só o aviso do Android" : may ? "Aparece com a escuta ligada. Arraste para mudar de lugar" : "Falta a sua permissão",
             core.prefs.getBoolean(GhostOverlay.PREF, true), on -> { core.prefs.edit().putBoolean(GhostOverlay.PREF, on).apply(); ElxApp.changed(); }));
         if (may) {
-            over.addView(Ui.switchRow(a, R.drawable.ic_bell, "Ficar visível na espera", on -> on ? "O robô respira no canto até você chamar" : "Só aparece durante a conversa",
-                core.prefs.getBoolean(GhostOverlay.RESTING, true), on -> { core.prefs.edit().putBoolean(GhostOverlay.RESTING, on).apply(); ElxApp.changed(); }));
+            over.addView(Ui.switchRow(a, R.drawable.ic_bell, "Ficar visível na espera", on -> on ? "O robô fica no topo até você chamar. Pode cobrir títulos de outros aplicativos" : "Só aparece durante a conversa",
+                core.prefs.getBoolean(GhostOverlay.RESTING, false), on -> { core.prefs.edit().putBoolean(GhostOverlay.RESTING, on).apply(); ElxApp.changed(); }));
+            over.addView(Ui.switchRow(a, R.drawable.ic_bell, "Respostas em cartão", on -> on ? "Tempo, notícias e respostas longas aparecem abaixo da cápsula e saem sozinhas" : "As respostas são só faladas",
+                core.prefs.getBoolean(GhostOverlay.CARDS, true), on -> core.prefs.edit().putBoolean(GhostOverlay.CARDS, on).apply()));
             Ui.add(over, Ui.button(a, "Ver todas as animações", false, v -> { GhostOverlay.demonstrate(a, null); a.toast("Demonstração de um minuto. Nada é ouvido nem executado."); a.moveTaskToBack(true); }));
         } else {
             Ui.add(over, Ui.button(a, "Permitir a cápsula animada", true, v -> permit(a)));
@@ -92,7 +94,7 @@ final class GhostScreen {
         boolean held = AssistantRole.held(a);
         over.addView(Ui.listRow(a, R.drawable.ic_modules, held ? "Pronto para aparecer" : "Falta escolher o ELONEXT como assistente",
             held ? "Use o gesto de assistente do Android em qualquer aplicativo" : "Para chamar pelo gesto do celular", v -> a.show("Assistente do Android")));
-        TextView why = Ui.muted(a, "Toque na cápsula para chamar ou interromper; segure para abrir o aplicativo. O que você diz e as respostas não aparecem nela.");
+        TextView why = Ui.muted(a, "Toque na cápsula para chamar ou interromper; segure para abrir o aplicativo. O que você diz não aparece nela, e nenhum cartão aparece com a tela bloqueada.");
         why.setPadding(0, Ui.dp(a, 10), 0, 0);
         col.addView(why);
         return root[0];

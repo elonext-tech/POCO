@@ -137,6 +137,8 @@
         <!-- Atualizações: um aviso por dia, no máximo, e a resposta do Android à instalação. -->
         <service android:name=".Updates$Check" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <receiver android:name=".Updates$Result" android:exported="false" />
+        <!-- ELONEXT e ELONEXT TESTE no mesmo celular: só um ouve. Aceita apenas o outro ELONEXT, identificado pelo Android (14+), e só pausa a escuta. -->
+        <receiver android:name=".OtherEdition" android:exported="true" tools:ignore="ExportedReceiver" />
 
         <!-- Rotinas de bateria e carregador com o app fechado: o Android decide quando roda; nenhuma escuta de voz aqui. -->
         <service android:name=".RoutineJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
