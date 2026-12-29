@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Refaz a pasta de modelos do APK a partir dos originais públicos, sem depender de cópia guardada.
+
+Uso: refazer.py PASTA_DOS_MODELOS PASTA_DE_TRABALHO     (dependências fixas em requisitos.txt)
+
+Baixa só o que falta, confere tudo com app/src/main/assets/models.json e compacta de novo o reconhecedor e a voz. O que já está
+na pasta e confere não é refeito. Um byte diferente do catálogo para tudo: nunca entra modelo parecido no lugar do certo.
+"""
+import hashlib, json, os, shutil, subprocess, sys, tarfile, time, urllib.request
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+FLEURS = "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/%s/audio/dev.tar.gz"
+# As falas da calibração, na ordem e na quantidade usadas. A soma é a do arquivo baixado.
+FALAS = [("pt_br", 40, "15f2a075859c3b6448e81c867f9c2a77694b3deab6b24ebc632de09bbf401838"),
+         ("en_us", 10, "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c"),
+         ("es_419", 10, "18170af80bf84888f24d31d108d97730338bd4b8fda7abc3b5de0d84a7ad7767"),
+         ("fr_fr", 10, "f2f065dec3b02212e27151c51162d2213df55d0a8efc6b88e36992673ddf66e6")]
+OUVIR, FALAR = ("parakeet-v3-compacto", "parakeet-tdt-0.6b-v3-int8"), ("supertonic-3-compacto", "supertonic-3-int8")
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+    return h.hexdigest()
+
+
+def certo(p, soma, tamanho=None): return os.path.exists(p) and (tamanho is None or os.path.getsize(p) == tamanho) and sha(p) == soma
+
+
+def baixa(url, p, soma):
+    if certo(p, soma): return p
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    for vez in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": "elonext-release"}), timeout=120) as r, open(p + ".tmp", "wb") as f: shutil.copyfileobj(r, f, 1 << 20)
+            break
+        except OSError:
+            if vez == 3: raise
+            time.sleep(2 ** vez)
+    if sha(p + ".tmp") != soma: os.remove(p + ".tmp"); sys.exit("o arquivo baixado não é o esperado: " + url)
+    os.replace(p + ".tmp", p); return p
+
+
+def catalogo():
+    sys.path.insert(0, os.path.join(AQUI, ".."))
+    from completar import FABRICA, catalogo as le
+    return FABRICA, le()
+
+
+def arquivos(m): return m.get("files") or [{"path": "", "url": m.get("url"), "sha256": m["sha256"], "sizeBytes": m["sizeBytes"]}]
+
+
+def original(todos, id, obra):
+    """O modelo público de onde sai o compacto."""
+    for f in todos[id]["files"]: baixa(f["url"], os.path.join(obra, id, f["path"]), f["sha256"])
+    return os.path.join(obra, id)
+
+
+def roda(nome, *a): print(">", nome, flush=True); subprocess.run([sys.executable, os.path.join(AQUI, nome), *map(str, a)], check=True)
+
+
+def ouvir(todos, obra, faltam):
+    de = original(todos, OUVIR[1], obra); sai = os.path.join(obra, "ouvir"); os.makedirs(sai, exist_ok=True)
+    if "encoder.int8.onnx" in faltam:
+        falas = []
+        for lingua, n, soma in FALAS:
+            pasta = os.path.join(obra, "falas", lingua)
+            if not os.path.isdir(pasta):
+                t = baixa(FLEURS % lingua, pasta + ".tar.gz", soma)
+                with tarfile.open(t) as z: z.extractall(pasta + ".tmp", filter="data")
+                os.replace(pasta + ".tmp", pasta); os.remove(t)
+            falas.append(f"{pasta}:{n}")
+        h = os.path.join(obra, "H"); roda("calibrar.py", f"{de}/encoder.int8.onnx", h, *falas); roda("quantizar.py", f"{de}/encoder.int8.onnx", h, f"{sai}/encoder.int8.onnx", 3, 3, 3); shutil.rmtree(h)
+    return [sai, de]
+
+
+def falar(todos, obra, faltam):
+    de = original(todos, FALAR[1], obra); sai = os.path.join(obra, "falar"); os.makedirs(sai, exist_ok=True)
+    for f in ("text_encoder.int8.onnx", "vector_estimator.int8.onnx"):
+        if f in faltam: roda("enxugar_voz.py", f"{de}/{f}", f"{sai}/{f}")
+    return [sai, de]
+
+
+def main():
+    destino, obra = map(os.path.abspath, sys.argv[1:]); fabrica, todos = catalogo(); os.makedirs(destino, exist_ok=True); os.makedirs(obra, exist_ok=True)
+    for id in fabrica:
+        m = todos[id]; onde = lambda f: os.path.join(destino, id + ".d", f["path"]) if f["path"] else os.path.join(destino, id + ".bin")
+        faltam = [f for f in arquivos(m) if not certo(onde(f), f["sha256"], f["sizeBytes"])]
+        if not faltam: print("já confere:", id); continue
+        fontes = (ouvir if id == OUVIR[0] else falar)(todos, obra, {f["path"] for f in faltam}) if m.get("inApp") else None
+        for f in faltam:
+            if fontes is None: baixa(f["url"], onde(f), f["sha256"]); continue
+            de = next(p for p in (os.path.join(x, f["path"]) for x in fontes) if os.path.exists(p))
+            if not certo(de, f["sha256"], f["sizeBytes"]): sys.exit(f"{id}/{f['path']} saiu diferente do catálogo: {sha(de)}, {os.path.getsize(de)} bytes")
+            os.makedirs(os.path.dirname(onde(f)), exist_ok=True); shutil.copyfile(de, onde(f))
+        print("pronto:", id, flush=True)
+
+
+if __name__ == "__main__": main()
