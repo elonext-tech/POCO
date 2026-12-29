@@ -171,6 +171,8 @@ public final class DeviceCommands {
         Result execute(Command c, String resolvedPackage);
         /** Why this kind cannot run on this phone right now, in the owner's words, or null when it can. */
         default String unavailable(Kind k) { return null; }
+        /** The same for this exact command: part of a kind can have an ordinary way even when the rest does not. */
+        default String unavailable(Command c) { return unavailable(c.kind); }
         /** True while the camera session is open, so "o que é isso?" is about what the camera shows. */
         default boolean seeing() { return false; }
         /** What the owner has not allowed yet for this kind, or null; running the command is what asks for it. */
@@ -280,6 +282,9 @@ public final class DeviceCommands {
         String app = m.group(1).trim();
         return app.isEmpty() || NOT_APPS.contains(app) ? null : new Command(Kind.OPEN_APP, Collections.singletonMap("app", app), false);
     }
+
+    /** A message ready to send in WhatsApp; the owner picks the conversation and sends. */
+    public static Command chat(String name, String text) { return of(Kind.CHAT, "app", "whatsapp", "name", name, "text", text); }
 
     static Command of(Kind k, String... pairs) {
         Map<String, String> a = new LinkedHashMap<>();

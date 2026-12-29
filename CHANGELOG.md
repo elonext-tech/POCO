@@ -8,6 +8,10 @@
 - Sem a permissão, continua o aviso compacto do Android, agora com o robô.
 - GHOST ONE › Ver todas as animações mostra cada estado, sem microfone nem som, para conferir e gravar (`tools/homologation/GRAVAR.cmd`).
 - Movimento reduzido, economia de bateria e celular quente param as animações.
+- Atualizações pelo próprio aplicativo, em Ajustes › Atualizações: procura uma vez por dia, baixa só o que mudou, confere certificado e SHA-256 e pede a confirmação do Android. Funciona sem conta. Canal Beta opcional.
+- "Escrever" na notificação da escuta: um pedido por escrito, com a resposta ali mesmo, sem abrir o aplicativo. Com o celular bloqueado, não aceita.
+- "Responde a Ana dizendo já vou" deixa a mensagem pronta no WhatsApp; quem escolhe a conversa e envia é você. "Fecha o aplicativo" volta para a tela inicial. "Abre o YouTube e clica em..." abre o aplicativo e diz que o toque fica com você.
+- Permissões explica o que está liberado, o que falta configurar e o que não existe nesta versão, com o motivo e o caminho no lugar.
 - Instala por cima da 0.18.1: mesmo pacote, certificado e dados.
 
 ## Aplicativo ELONEXT AI UNIVERSAL 0.18.1 (em homologação)

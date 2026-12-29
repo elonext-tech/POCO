@@ -1376,6 +1376,13 @@ public final class Intelligence implements AutoCloseable {
     }
 
     Response deviceRequest(Request req, long t0, DeviceCommands.Executor dx, DeviceCommands.Command c) {
+        // Without the special access, the request takes the ordinary way Android offers every app; the last touch is the owner's.
+        if (dx != null && c.kind == DeviceCommands.Kind.REPLY && dx.unavailable(c) != null)
+            c = DeviceCommands.chat(c.arg("name"), c.arg("text"));
+        if (dx != null && c.kind == DeviceCommands.Kind.TOUCH && c.arg("app") != null && dx.unavailable(c) != null) {
+            Response r = runDevice(req, t0, dx, DeviceCommands.openApp(c.arg("app")));
+            return r.route == Response.Route.TOOL ? r.withText(r.text + " O toque dentro dele fica com você: esta versão não toca em outros aplicativos.") : r;
+        }
         if (c.kind == DeviceCommands.Kind.REPLY && dx.missing(c.kind) == null) {   // the confirmation names who gets it; that conversation, and no other, is answered
             String[] who = dx.replyTarget(c.arg("name"));
             if (who == null) return reply(req, t0, Response.Route.CLARIFY, c.arg("name") == null ? "Não há mensagem na barra de notificações para eu responder." : "Não achei mensagem de " + c.arg("name") + " na barra de notificações para responder.", Intents.DEVICE, 1, null, null);

@@ -79,6 +79,7 @@ final class Core {
     final AndroidDevice executor;
     final Central central;
     final Nexus nexus;
+    final Updates updates;
     /** Only the pictures the owner asked to keep. */
     final KeptPictures pictures;
 
@@ -120,6 +121,7 @@ final class Core {
         ai.setPictures(pictures);
         ai.setDocumentSink(new DocumentFolder(c));   // "faz uma planilha …" goes to Download/ELONEXT
         central = new Central(this, c);   // nothing leaves the phone before the owner connects it
+        updates = new Updates(this, c, BuildConfig.NEXUS_URL);
         nexus = new Nexus(this, c);       // the same: off until the owner enters an account
         ai.setCentral(new tech.elonext.ai.nexus.CentralChain(central.client, nexus.central()));
         ai.setOnlineSource(new WikipediaOnline(c));   // used only if the owner turns online search on (off by default)
@@ -205,6 +207,7 @@ final class Core {
             if (!safeMode) snapshotIfDue();
         });
         ProactiveJob.schedule(c);
+        Updates.schedule(c);
         ioThread.execute(this::checkDatabase);
         // T46: models already in the folder but not on record (data cleared, file copied by the owner) are verified and taken back.
         ioThread.execute(() -> {

@@ -17,6 +17,9 @@
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Cápsula animada do GHOST ONE sobre outros aplicativos. Só vale se o dono ligar "Sobrepor a outros apps" na tela do Android. -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Atualizar o próprio ELONEXT, a pedido do dono. Só vale depois que ele liga "Permitir desta fonte"; o Android confere a assinatura. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Gamer automático: só funciona se o proprietário ativar "Acesso ao uso" nas configurações do Android
          (o app abre a tela e nunca concede a si mesmo). Lê apenas qual app está em primeiro plano. -->
@@ -126,6 +129,10 @@
         <service android:name=".Central$SyncJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- Conta ELONEXT NEXUS: só o que o proprietário autorizou, com rede e bateria; sem conta conectada não é agendado. -->
         <service android:name=".Nexus$SyncJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Atualizações: um aviso por dia, no máximo, e a resposta do Android à instalação. -->
+        <service android:name=".Updates$Check" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".Updates$Result" android:exported="false" />
 
         <!-- Rotinas de bateria e carregador com o app fechado: o Android decide quando roda; nenhuma escuta de voz aqui. -->
         <service android:name=".RoutineJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />

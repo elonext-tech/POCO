@@ -21,7 +21,8 @@
 - **0.13.1:** eco em aparelho sem cancelamento, nome e pedidos falados, kit de homologação. Comparação com os pilares 02 e 07: `docs/app/PILARES_02_07.md`.
 - **Pendente:** homologação no aparelho, assinatura com a chave atual, revisão independente, critérios físicos dos pilares, avaliação do pilar 07 com voz real.
 - **Bloqueios:** o POCO está ligado ao notebook por Wi-Fi, mas a sessão na nuvem não alcança a rede local; os testes físicos rodam no notebook, pelo kit; a chave de assinatura está só com o proprietário.
-- **Próxima ação:** o proprietário assina a 0.18.1 (`ASSINAR.cmd`), roda `silencioso.ps1` com o celular ligado por ADB e envia o APK no painel da central, depois que a central for atualizada. As provas de voz real ficam para quando houver alguém para falar.
+- **0.18.2 (29/12/2026, branch `claude/intelligent-wright-0x9t47`):** GHOST ONE com o robô original, atualização pelo aplicativo (`Updates.java`), publicação automática (`.github/workflows/versao.yml`, `tools/release/assinador`) e funções recuperadas sem acesso especial. Evidências e a lista do que ficou de fora por causa do Play Protect: `reports/app/HOMOLOGACAO-0.18.2.md`.
+- **Próxima ação:** o proprietário roda uma vez `CONFIGURAR.cmd` do assinador no computador que tem a chave e autoriza o código em Painel, Versões. Dali em diante cada versão aprovada é assinada e publicada sozinha. Depois, gravar as animações no POCO com `tools/homologation/GRAVAR.cmd`.
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug

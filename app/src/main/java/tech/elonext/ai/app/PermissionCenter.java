@@ -60,8 +60,9 @@ final class PermissionCenter {
 
         if (!NoticeReader.PRESENT || !ScreenTouch.PRESENT) {
             col.addView(Ui.section(a, "Não disponíveis nesta versão"));
-            if (!NoticeReader.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_bell, "Ler notificações de outros apps", "Esta versão não tem esse acesso", Ui.muted(a, "Indisponível"), null));
-            if (!ScreenTouch.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_hand, "Toques em outros apps", "Esta versão não tem esse acesso", Ui.muted(a, "Indisponível"), null));
+            Ui.add(col, Ui.muted(a, "O Play Protect bloqueia arquivos que pedem estes dois acessos, então eles não estão neste aplicativo. Não falta nada para você liberar."));
+            if (!NoticeReader.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_bell, "Ler notificações de outros apps", "No lugar: \"responde a Ana dizendo já vou\" deixa o texto pronto, e selecionar um texto e tocar em ELONEXT traz a mensagem para cá", Ui.muted(a, "Indisponível"), null));
+            if (!ScreenTouch.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_hand, "Toques em outros apps", "No lugar: abro o aplicativo, procuro dentro do YouTube e do Spotify e volto para a tela inicial", Ui.muted(a, "Indisponível"), null));
         }
         col.addView(Ui.section(a, "O que eu não peço"));
         Ui.add(col, Ui.muted(a, "Contatos: você escolhe a pessoa na lista do Android.\nChamadas: eu abro o discador; quem liga é você.\nArquivos: você escolhe cada arquivo.\nSMS: abro a mensagem pronta; quem envia é você."));
@@ -113,7 +114,7 @@ final class PermissionCenter {
     static Intent app(android.content.Context c) { return new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", c.getPackageName(), null)); }
 
     /** The first of these screens that this phone has. */
-    private static void open(MainActivity a, Intent... screens) {
+    static void open(MainActivity a, Intent... screens) {
         for (Intent i : screens) try { a.startActivity(i); return; } catch (ActivityNotFoundException | SecurityException ignored) { /* the next one */ }
         a.toast("Este celular não abriu essa tela. Procure por ELONEXT nas configurações.");
     }

@@ -72,12 +72,13 @@ public final class VoiceService extends Service {
         core = Core.get(this);
         String action = intent == null ? null : intent.getAction();
         VoiceStack voice = core.voice();
-        if (STOP.equals(action) || !opened && (PAUSE.equals(action) || RESUME.equals(action))) {
+        if (STOP.equals(action) || !opened && (PAUSE.equals(action) || RESUME.equals(action) || TYPED.equals(action))) {
             if (STOP.equals(action)) core.prefs.edit().putBoolean(WANTED, false).apply();   // the only end that is the owner's
             voice.control(voice::stop); end(); return START_NOT_STICKY;
         }
         if (PAUSE.equals(action)) { voice.pause(); return sticky(); }
         if (RESUME.equals(action)) { voice.resume(); return sticky(); }
+        if (TYPED.equals(action)) { typed(intent); return sticky(); }
 
         boolean session = SESSION.equals(action);
         try {
@@ -165,6 +166,7 @@ public final class VoiceService extends Service {
         if (change > 0) main.postDelayed(again, change);
         String k = key();
         if (wait < 0 && k.equals(shown) && !(own && top)) return;
+        if (!k.equals(shown)) written = null;
         shown = k;
         GhostState s = own ? GhostState.IDLE : island.send(now);
         top = s != GhostState.IDLE;
@@ -214,7 +216,40 @@ public final class VoiceService extends Service {
             case "session": b.setContentTitle("Ouvindo você"); break;
             default: b.setContentTitle("Pronto para ouvir").setContentText("Diga " + names(core.voice().wakeNames()) + ".").addAction(action("Pausar", PAUSE, 3));
         }
-        return b.addAction(action("Desligar", STOP, 1)).build();
+        if (written != null) b.setContentTitle(written[0]).setContentText(written[1]).setStyle(new Notification.BigTextStyle().bigText(written[1]));
+        return b.addAction(write()).addAction(action("Desligar", STOP, 1)).build();
+    }
+
+    static final String TYPED = "tech.elonext.ai.TYPED", TEXT = "texto";
+    private String[] written;   // the last written request and its answer, until the listening changes
+
+    /** A request in writing without opening the app: Android's own answer field in this notification. */
+    private Notification.Action write() {
+        // Mutable because Android writes the text into it; the explicit class keeps anyone else from redirecting it.
+        PendingIntent to = PendingIntent.getService(this, 7, new Intent(this, VoiceService.class).setAction(TYPED), PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0));
+        Notification.Action.Builder b = new Notification.Action.Builder(null, "Escrever", to).addRemoteInput(new android.app.RemoteInput.Builder(TEXT).setLabel("Seu pedido").build()).setAllowGeneratedReplies(false);
+        if (Build.VERSION.SDK_INT >= 31) b.setAuthenticationRequired(true);
+        return b.build();
+    }
+
+    private void typed(Intent intent) {
+        android.os.Bundle in = android.app.RemoteInput.getResultsFromIntent(intent);
+        CharSequence said = in == null ? null : in.getCharSequence(TEXT);
+        String text = said == null ? "" : tech.elonext.ai.util.Text.clip(said.toString().trim(), 500);
+        // Android keeps the field spinning until this notification changes, so every path shows it again.
+        if (text.isEmpty() || getSystemService(android.app.KeyguardManager.class).isDeviceLocked()) { show(text.isEmpty() ? null : new String[] {"Desbloqueie o aparelho", "Depois escreva o pedido de novo."}); return; }
+        show(new String[] {text, "Pensando…"});
+        core.aiThread.execute(() -> {
+            tech.elonext.ai.core.Response r = core.ai.handle(tech.elonext.ai.core.Request.text(text), null);
+            Reminders.schedule(this);
+            main.post(() -> show(new String[] {text, r.text}));
+        });
+    }
+
+    private void show(String[] w) {
+        if (ended || destroyed) return;
+        written = w; shown = key(); top = false;
+        getSystemService(NotificationManager.class).notify(ID, notification());
     }
 
     private Notification.Action action(String label, String action, int code) {

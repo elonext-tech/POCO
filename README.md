@@ -1,41 +1,30 @@
-# ELONEXT POCO CORE
+# ELONEXT
 
-Fundação tecnológica do ELONEXT para a família POCO. Este repositório contém o **pilar 01, POCO Engine**: identifica o aparelho, mede o que ele realmente oferece e entrega limites seguros para os próximos pilares. É uma biblioteca Android (AAR). O **aplicativo ELONEXT** está em [`app/`](app/README.md) e usa os pilares deste repositório.
+Assistente pessoal em português que mora no celular: conversa, organiza o dia e executa pedidos no próprio aparelho.
 
-O estado real de cada requisito está em [PILLAR_01_ACCEPTANCE.md](PILLAR_01_ACCEPTANCE.md) e no painel (`python3 -m orchestration dashboard-serve`).
+## O que faz
 
-## Módulos
+- Abre aplicativos, controla mídia, lanterna, volume e alarmes.
+- Cuida de notas, tarefas, agenda e lembretes.
+- Responde contas, conversões e datas sem internet.
+- Memória sob controle da pessoa: ver, corrigir, exportar e apagar.
+- Voz, escuta pelo nome e robô GHOST ONE, em Beta.
 
-| Caminho | Conteúdo |
-|---|---|
-| `core/` | Kotlin puro: contratos, detecção, registro de capacidades, políticas, fallback, diagnóstico e validação |
-| `engine/` | AAR: providers Android, camada nativa C++ e catálogo embutido |
-| `catalog/poco/`, `tools/catalog/` | Catálogo POCO e o pipeline que o gera |
-| `neural-core/`, `neural/`, `neural-sample/` | Pilar 02, Neural Engine, em desenvolvimento antecipado ([documentos](pillars/02-neural-engine/README.md)) |
-| `instant-core/`, `instant/`, `instant-sample/` | Pilar 03, Instant Response, em desenvolvimento antecipado ([documentos](pillars/03-instant-response/README.md)) |
-| `thermal-core/`, `thermal/` | Pilar 04, Thermal Control, em desenvolvimento antecipado ([documentos](pillars/04-thermal-control/README.md)) |
-| `memory-core/`, `memory/` | Pilar 05, Smart RAM, em desenvolvimento antecipado ([documentos](pillars/05-smart-ram/README.md)) |
-| `battery-core/`, `battery/` | Pilar 06, Battery Intelligence, em desenvolvimento antecipado ([documentos](pillars/06-battery-intelligence/README.md)) |
-| `voice-core/`, `voice-onnx/`, `voice/` | Pilar 07, Voice Engine, em desenvolvimento antecipado ([documentos](pillars/07-voice-engine/README.md)) |
-| `app/`, `assistant/` | Aplicativo ELONEXT e o assistente: voz, memória, automação, visão e modelos ([documentos](app/README.md)) |
-| `sample/` | Aplicativo mínimo de diagnóstico para homologação física |
-| `benchmark/`, `macrobenchmark/` | AndroidX Benchmark (execução em aparelho) |
-| `orchestration/`, `registry/`, `pillars/`, `dashboard/` | Gestão dos 20 pilares |
+## Plataformas
 
-## Requisitos e comandos
+Android 8.1 ou mais novo, com processador ARM de 64 bits. Desenvolvido primeiro para aparelhos POCO.
 
-JDK 21, Python 3.11+, Android SDK com plataforma 37, build-tools 37.0.0, NDK 28.2.13676358 e CMake 3.31.6. O teste ARM usa `qemu-user-static`.
+## Links oficiais
 
-```bash
-export ANDROID_HOME=/caminho/do/android-sdk
-```
+- [Site](https://elonext-nexus.junhodorval649.workers.dev/)
+- [Downloads](https://elonext-nexus.junhodorval649.workers.dev/baixar)
+- [Novidades](https://elonext-nexus.junhodorval649.workers.dev/novidades)
+- [Privacidade](https://elonext-nexus.junhodorval649.workers.dev/privacidade)
 
-```bash
-./gradlew :engine:assembleRelease
-```
+## Licença
 
-```bash
-bash scripts/verify.sh
-```
+© ELONEXT. Todos os direitos reservados. O uso do código depende de autorização. Componentes de terceiros mantêm as próprias licenças, em [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-Para integrar, veja [INTEGRATION_GUIDE.md](INTEGRATION_GUIDE.md). Para continuar o trabalho em outra sessão, comece por [HANDOFF.md](HANDOFF.md).
+## Suporte
+
+[Página de suporte](https://elonext-nexus.junhodorval649.workers.dev/suporte). Quem mantém o projeto começa por [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md).

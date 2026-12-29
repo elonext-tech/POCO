@@ -133,7 +133,7 @@ public final class DeviceTools {
 
     static DeviceCommands.Result run(DeviceCommands.Executor dx, Command c, String pkg, long timeoutMs) {
         if (!spec(c.kind).validate(c.args).isEmpty()) return new DeviceCommands.Result(false, "Não entendi direito o pedido de " + c.describe() + ". Pode repetir?");
-        String why = dx.unavailable(c.kind);
+        String why = dx.unavailable(c);
         if (why != null && !("close".equals(c.arg("action")))) return new DeviceCommands.Result(false, why);
         Future<DeviceCommands.Result> f = RUNNER.submit(() -> dx.execute(c, pkg));
         try {

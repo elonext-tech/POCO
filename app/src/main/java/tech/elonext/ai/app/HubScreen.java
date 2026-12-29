@@ -41,6 +41,7 @@ final class HubScreen {
             case "Voz": case "Minha voz": case "Assistente do Android": return R.drawable.ic_mic;
             case "Privacidade e dados": case "Privacidade": case "Proteção": return R.drawable.ic_lock;
             case "Avançado": case "Desempenho": return R.drawable.ic_gauge;
+            case Updates.SCREEN: return R.drawable.ic_download;
             case Navigation.ABOUT: case "Diagnóstico": return R.drawable.ic_info;
             case "Integrações": return R.drawable.ic_modules;
             case "Aprendizado": case "Habilidades": return R.drawable.ic_check;
@@ -192,7 +193,7 @@ final class HubScreen {
         version.addView(Ui.listRow(a, 0, "Pacote", a.getPackageName(), null, null));
         version.addView(Ui.listRow(a, 0, "Android", null, Ui.technical(a, android.os.Build.VERSION.RELEASE), null));
         if (BuildConfig.DEBUG) Ui.add(col, Ui.muted(a, "Versão de homologação, para teste do proprietário. Não é a versão final."));
-        version.addView(Ui.listRow(a, R.drawable.ic_download, "Procurar atualização", "Pela central NEXUS, só quando você pede", v -> Core.get(a).nexus.update(a)));
+        version.addView(Ui.listRow(a, R.drawable.ic_download, "Atualizações", "Versões novas do ELONEXT", v -> a.show(Updates.SCREEN)));
         LinearLayout more = Ui.group(col, "Mais informações");
         more.addView(Ui.listRow(a, R.drawable.ic_chat, "Ajuda", "O que fazer quando algo não funciona", v -> help(a)));
         more.addView(Ui.listRow(a, R.drawable.ic_info, "Diagnóstico", "Medidas e saúde do aplicativo", v -> a.show("Diagnóstico")));

@@ -64,6 +64,11 @@ final class AndroidDevice implements DeviceCommands.Executor {
         }
     }
 
+    @Override public String unavailable(DeviceCommands.Command c) { return home(c) ? null : unavailable(c.kind); }
+
+    /** Leaving to the home screen needs no accessibility: it is a screen any app may open. */
+    private static boolean home(DeviceCommands.Command c) { return !ScreenTouch.PRESENT && c.kind == DeviceCommands.Kind.TOUCH && c.arg("app") == null && "home:".equals(c.arg("steps")); }
+
     /** Null when some reading of images is installed; the exact need of each request is checked when it runs. */
     private static String missingEyes(String action) {
         Core core = Core.existing();
@@ -200,6 +205,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
 
     private DeviceCommands.Result perform(DeviceCommands.Command c, String pkg) {
         if (c.kind == DeviceCommands.Kind.NOTICES || c.kind == DeviceCommands.Kind.REPLY || c.kind == DeviceCommands.Kind.TOUCH) {
+            if (home(c)) { start(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)); return new DeviceCommands.Result(true, "Voltei para a tela inicial."); }
             String no = unavailable(c.kind);
             if (no != null) return new DeviceCommands.Result(false, no);
         }

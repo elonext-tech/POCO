@@ -312,6 +312,7 @@ public final class MainActivity extends Activity {
         if (open != null) return Navigation.resolve(open);   // asked by voice or by text (DeviceCommands SCREEN)
         if ("lembretes".equals(s)) return Navigation.TASKS;
         if ("voz".equals(s)) return Navigation.VOICE;
+        if ("atualizacoes".equals(s)) return Updates.SCREEN;
         if ("integracoes".equals(s)) return "Integrações";
         return "conversa".equals(s) ? Navigation.CHAT : Navigation.HOME;
     }
@@ -401,6 +402,7 @@ public final class MainActivity extends Activity {
             case Navigation.MUSIC: return MusicScreen.build(this);
             case Navigation.TASKS: headerAction(R.drawable.ic_add, "Criar", v -> TasksScreen.create(this, core)); return TasksScreen.build(this, core);
             case Navigation.ABOUT: return HubScreen.about(this);
+            case Updates.SCREEN: return Updates.build(this, core);
             case Navigation.GHOST: return GhostScreen.build(this, core);
             case "Voz": return voice();
             case "Assistente do Android": return assistant();
