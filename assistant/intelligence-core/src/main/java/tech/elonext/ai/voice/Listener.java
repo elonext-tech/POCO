@@ -159,7 +159,7 @@ public final class Listener {
         String text = asr.transcribe(withTail(pcm), SpeechEngines.SAMPLE_RATE).trim();
         java.util.function.Predicate<String> ok = settled;
         if (ok == null || pcm.length > SECOND_LOOK_MAX_SAMPLES || segmentVoicedMs < 200) return text;
-        WakeWord.Match m = wake.find(text);
+        WakeWord.Match m = called(text);
         if (mode == Mode.WAKE && !m.found) return text;
         String order = m.found ? m.command : text;
         if (m.found && order.isEmpty() || order.split("\\s+").length > 9 || ok.test(order)) return text;
@@ -167,7 +167,7 @@ public final class Listener {
         for (int room : pcm.length <= SpeechEngines.SAMPLE_RATE * 2 ? new int[] {ROOM_SAMPLES, ROOM_SAMPLES / 3} : new int[] {ROOM_SAMPLES}) {
             secondLooks++;
             String again = asr.transcribe(withRoom(pcm, room), SpeechEngines.SAMPLE_RATE).trim();
-            WakeWord.Match n = wake.find(again);
+            WakeWord.Match n = called(again);
             if (!again.isEmpty() && (mode != Mode.WAKE || n.found) && ok.test(n.found ? n.command : again)) return again;
         }
         return text;
@@ -467,7 +467,7 @@ public final class Listener {
         aheadMs = (System.nanoTime() - t0) / 1_000_000;
         aheadText = text;
         if (text.isEmpty()) return;
-        WakeWord.Match m = wake.find(text);
+        WakeWord.Match m = called(text);
         if (mode == Mode.WAKE && !m.found) {
             // The name is looked for in the first words only: with that many said, the rest of the turn cannot bring it.
             if (!headChecked && tech.elonext.ai.util.Text.words(text).size() >= WakeWord.LOOKED_AT && !wake.maybe(text)) { headChecked = notForUs = true; segmentLen = 0; forgetAhead(); }
@@ -521,7 +521,7 @@ public final class Listener {
         d.recognizeMs = ahead != null ? aheadMs : (System.nanoTime() - t0) / 1_000_000;
         d.text = text;
         if (mayHold && partialEveryMs == 0 && holdMs > 0 && holds < MAX_HOLDS && TurnCompleteness.isOpen(text)
-                && (mode != Mode.WAKE || wake.find(text).found)) {
+                && (mode != Mode.WAKE || called(text).found)) {
             // Keep the whole segment (trailing pause included): a continuation is recognized with it.
             holds++;
             headChecked = true;   // already known to be for us
@@ -531,6 +531,9 @@ public final class Listener {
         segmentLen = 0;
         deliver(text, d);
     }
+
+    /** The name at the start and what was asked after it. */
+    private WakeWord.Match called(String text) { return wake.find(text, wholeOrder); }
 
     private void dropHold() { heldText = null; heldTurn = null; heldForMs = 0; segmentLen = 0; }
 
@@ -542,7 +545,7 @@ public final class Listener {
         if (text.isEmpty()) { CaptureQuality q = CaptureQuality.of(d); d.failedAt = q == CaptureQuality.GOOD ? VoiceDiagnostics.Stage.RECOGNITION : VoiceDiagnostics.Stage.CAPTURE; d.reason = q == CaptureQuality.GOOD ? "reconhecimento vazio" : q.label; ignore(d); return; }
         if (mode == Mode.SESSION && HeardRepair.noise(text)) { d.failedAt = VoiceDiagnostics.Stage.RECOGNITION; d.reason = "só ruído"; ignore(d); return; }
         if (mode == Mode.WAKE) {
-            WakeWord.Match m = wake.find(text);
+            WakeWord.Match m = called(text);
             d.wakeScore = m.score;
             if (!m.found) { d.failedAt = VoiceDiagnostics.Stage.WAKE; d.reason = "sem palavra de ativação"; ignore(d); return; }
             lastActivity = clock.now();
@@ -554,7 +557,7 @@ public final class Listener {
             setMode(idleMode);
         } else {
             // In a session the owner may still say the name; drop it so it does not reach the intent.
-            WakeWord.Match m = wake.find(text);
+            WakeWord.Match m = called(text);
             if (m.found && m.score >= 0.85) { if (m.command.isEmpty()) { lastActivity = clock.now(); d.reason = "só o nome"; diagnostics.add(d); return; } text = m.command; }
             lastActivity = clock.now();
         }

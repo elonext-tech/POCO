@@ -82,7 +82,7 @@ public final class WakeWord {
      * it only keeps a turn from being thrown away before the whole of it was heard.
      */
     boolean maybe(String transcript) {
-        if (find(transcript).found) return true;
+        if (find(transcript).found || it && ShortIt.misspelt(transcript) >= 0) return true;
         List<String> w = Text.words(transcript == null ? "" : transcript);
         if (w.size() < 2) return true;
         for (int s = 0; s < w.size() && s <= maxStartWord; s++) {
@@ -96,6 +96,19 @@ public final class WakeWord {
             }
         }
         return false;
+    }
+
+    /**
+     * Also accepts what recognizers write for "IT" that is a word of its own ("Haiti", "E T"), only when everything
+     * after it is a whole order for {@code order}.
+     */
+    Match find(String transcript, java.util.function.Predicate<String> order) {
+        Match m = find(transcript);
+        if (m.found || !it) return m;
+        int end = ShortIt.misspelt(transcript);
+        if (end < 0) return m;
+        String command = tail(transcript, end + 1);
+        return !command.isEmpty() && order.test(command) ? new Match(true, command, 0.8) : m;
     }
 
     public Match find(String transcript) {

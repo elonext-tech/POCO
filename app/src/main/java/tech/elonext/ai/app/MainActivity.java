@@ -1356,7 +1356,7 @@ public final class MainActivity extends Activity {
     private void voiceSettings(LinearLayout col) {
         VoiceStack vs = core.voice();
         EditText wake = Ui.input(this, "Palavras de ativação, separadas por vírgula", false); wake.setText(vs.wakeNames());
-        Ui.add(col, wake);
+        Ui.add(col, wake); Ui.add(col, Ui.muted(this, VoiceStack.NAMES_HINT));
         CheckBox aec = Ui.target(new CheckBox(this)); aec.setText("Permitir interromper a fala (usa o cancelamento de eco do aparelho)"); aec.setTextColor(Ui.TEXT);
         aec.setChecked(vs.echoCancel());
         if (!android.media.audiofx.AcousticEchoCanceler.isAvailable()) {

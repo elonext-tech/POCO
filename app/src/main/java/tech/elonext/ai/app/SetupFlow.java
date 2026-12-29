@@ -79,7 +79,7 @@ final class SetupFlow {
                 question("Como você quer me chamar?", "Diga uma destas palavras para eu começar a ouvir. Separe com vírgula.");
                 EditText wake = Ui.input(a, "Palavras de ativação", false);
                 wake.setText(core.voice().wakeNames());
-                Ui.add(box, wake);
+                Ui.add(box, wake); Ui.add(box, Ui.muted(a, VoiceStack.NAMES_HINT));
                 save = () -> { String w = wake.getText().toString().trim(); if (!w.isEmpty()) core.prefs.edit().putString("voice_wake", w).apply(); };
                 break;
             }

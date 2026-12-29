@@ -187,6 +187,8 @@ final class VoiceStack {
     /** Listening for the name continues (or will, after a pause) until the owner turns it off. */
     boolean handsFree() { return handsFree && states.state() != State.STOPPED; }
     boolean pausedByOwner() { return states.paused(PauseReason.OWNER); }
+    /** From the measurement with the real recognizer (reports/app). */
+    static final String NAMES_HINT = "Nomes longos funcionam melhor: “Jarvis” e “Assistente” foram os mais reconhecidos. “IT” é curto e falha mais.";
     /** The names that wake it, as the owner reads them ("Elonext, IT, Jarvis, Javis"). */
     String wakeNames() { return String.join(", ", WakeWord.names(prefs.getString("voice_wake", null))); }
     /** Answers are spoken only after the owner turned the sound on (Motion System V4: silent by default). */
