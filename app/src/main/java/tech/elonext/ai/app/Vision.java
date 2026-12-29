@@ -60,11 +60,11 @@ final class Vision {
     Session open() throws IOException {
         ModelSpec s = ocrModel();
         if (s == null) return null;
-        File dir = core.installer.fileFor(s);
         ResourceGovernor.Budget b = core.ai.budget();
         int threads = Math.max(1, Math.min(4, b.threads));
         List<OnnxSession> open = new ArrayList<>();
-        try {
+        try (Core.Borrowed files = core.borrow(s)) {
+            File dir = files.dir;
             OnnxSession det = OnnxSession.open(new File(dir, "det.onnx"), threads, false);
             open.add(det);
             OnnxSession rec = OnnxSession.open(new File(dir, "rec.onnx"), threads, false);

@@ -16,6 +16,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * recognizer. Measured on this computer: it proves neither speed on the phone nor naturalness, which only a listener judges.
  */
 class OwnVoicesIT {
+    /** A mesma prova serve à voz do APK: -Delx.tts=supertonic-3-compacto.d */
+    static final String VOICE = System.getProperty("elx.tts", "supertonic-3-int8.d");
     static final String[] PHRASES = {"Olá! Posso organizar a sua agenda. O que você precisa?", "Já entendi. Vou executar a tarefa e aviso quando terminar.",
         "Encontrei um compromisso amanhã às oito e meia.", "Antes de enviar a mensagem, você confirma?", "Não consegui abrir o aplicativo. Quer tentar de novo?",
         "Você pode me interromper quando quiser."};
@@ -23,12 +25,12 @@ class OwnVoicesIT {
     @Test
     void titanAndNovaSpeakPortugueseThatTheAppItselfUnderstands() throws IOException {
         String m = System.getProperty("elx.voice", "");
-        Assumptions.assumeTrue(!m.isEmpty() && !System.getProperty("sherpa_onnx.native.path", "").isEmpty() && new File(m, "supertonic-3-int8.d").isDirectory(), "modelos de voz ausentes");
+        Assumptions.assumeTrue(!m.isEmpty() && !System.getProperty("sherpa_onnx.native.path", "").isEmpty() && new File(m, VOICE).isDirectory(), "modelos de voz ausentes");
         File models = new File(m), out = new File("build/reports/voice/perfis");
         out.mkdirs();
         SpeechPlanner planner = new SpeechPlanner(new Pronunciation());
         StringBuilder report = new StringBuilder();
-        try (SpeechEngines.Synthesizer tts = SherpaVoice.supertonic(new File(models, "supertonic-3-int8.d"), 2);
+        try (SpeechEngines.Synthesizer tts = SherpaVoice.supertonic(new File(models, VOICE), 2);
              SpeechEngines.Recognizer asr = SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), 2)) {
             for (VoiceProfile p : new VoiceProfile[] {VoiceProfile.TITAN, VoiceProfile.NOVA}) {
                 int errors = 0, words = 0; long first = 0, synth = 0, audio = 0;

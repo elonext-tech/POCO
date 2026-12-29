@@ -175,7 +175,8 @@ final class SetupFlow {
             }
             default: {
                 List<ModelSpec> missing = a.recommendedParts();
-                if (missing.isEmpty()) question("Tudo pronto", "Os componentes recomendados para este celular já estão instalados.");
+                if (core.factory.complete()) question("Tudo pronto", "Ouvir, falar, comandos, memória e leitura já vieram no aplicativo. Nada precisa ser baixado." + (core.factory.busy() ? " Ainda estou colocando as últimas partes no lugar, sem internet." : ""));
+                else if (missing.isEmpty()) question("Tudo pronto", "Os componentes recomendados para este celular já estão instalados.");
                 else {
                     question("Tudo pronto para começar", (a.voiceParts().isEmpty() && !core.factory.busy() ? "Comandos, agenda, memória e voz já funcionam." : "Comandos, agenda e memória já funcionam.") + " Para conversar livremente sem internet existe um conjunto maior, opcional (" + Ui.size(ModelPacks.bytes(missing)) + ").");
                     Ui.add(box, Ui.button(a, "Baixar a conversa livre", false, v -> a.installAll(missing, "Componentes essenciais")));

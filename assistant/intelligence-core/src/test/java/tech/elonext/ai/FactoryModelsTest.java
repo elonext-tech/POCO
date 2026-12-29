@@ -42,6 +42,7 @@ class FactoryModelsTest {
             assertTrue(first.busy() && first.coming("voz") && first.carries("ouvido"));
             assertEquals(Collections.singletonList("voz"), first.install(), "o arquivo adulterado não entra");
             assertFalse(first.busy());
+            assertFalse(first.complete(), "copiados não contam: a edição completa lê a voz e a escuta de dentro do aplicativo");
             assertTrue(first.problem().contains("não confere"), first.problem());
             assertEquals(ModelInstaller.State.INSTALLED, installer.state("voz"));
             assertEquals(ModelInstaller.State.AVAILABLE, installer.state("ouvido"));
@@ -57,6 +58,65 @@ class FactoryModelsTest {
             assertFalse(third.busy());
             assertTrue(third.install().isEmpty());
             assertEquals(ModelInstaller.State.AVAILABLE, installer.state("voz"));
+        } finally { db.close(); }
+    }
+
+    static String inside(String entry) { return entry.replace("{\"id\"", "{\"inApp\":true,\"id\"").replaceAll("\"url\":\"[^\"]*\",", ""); }
+
+    /** Came as a download once, comes in the app now: the copy in the app is used and the old one counts as space to free. */
+    @Test void aModelReadFromTheAppWhenItComesAndDownloadedWhenItDoesNot() throws Exception {
+        Map<String, byte[]> f = Collections.singletonMap("m.onnx", new byte[9000]);
+        List<ModelSpec> catalog = ModelSpec.parseManifest("{\"schema\":1,\"models\":[" + entry("leitura", "ocr", f).replace("{\"id\"", "{\"direct\":true,\"id\"") + "]}");
+        FactoryModels.Source source = p -> new ByteArrayInputStream(new byte[9000]);
+        JdbcDb db = JdbcDb.memory(); tech.elonext.ai.storage.Schema.migrate(db);
+        try {
+            ModelInstaller installer = new ModelInstaller(db, dir, () -> 1L);
+            new FactoryModels(installer, catalog, Collections.emptyList(), source, new HashSet<>(), x -> { }).install();
+            assertEquals(ModelInstaller.State.AVAILABLE, installer.state("leitura"));
+            assertTrue(new File(dir, "leitura.d").mkdirs());
+            java.nio.file.Files.write(new File(dir, "leitura.d/m.onnx").toPath(), new byte[9000]);
+            assertEquals(0, installer.leftovers(false));
+            new FactoryModels(installer, catalog, Arrays.asList("leitura.d"), source, new HashSet<>(), x -> { }).install();
+            assertEquals("apk:modelos/leitura.d", installer.installedPath("leitura"));
+            assertEquals(9000, installer.leftovers(true));
+            assertFalse(new File(dir, "leitura.d").exists());
+            assertEquals(ModelInstaller.State.INSTALLED, installer.state("leitura"));
+        } finally { db.close(); }
+    }
+
+    @Test void theLargeOnesAreReadFromTheAppWithoutASecondCopyAndTheOldOnesCanGo() throws Exception {
+        Map<String, byte[]> f = Collections.singletonMap("m.onnx", new byte[9000]);
+        assertThrows(IllegalArgumentException.class, () -> ModelSpec.parseManifest("{\"schema\":1,\"models\":[" + entry("a1", "asr", f).replaceAll("\"url\":\"[^\"]*\",", "") + "]}"), "sem endereço só dentro do aplicativo");
+        List<ModelSpec> catalog = ModelSpec.parseManifest("{\"schema\":1,\"models\":[" + inside(entry("escuta", "asr", f)) + "," + inside(entry("fala", "tts", f)) + ","
+            + entry("escuta-antiga", "asr", f) + "," + entry("fonemas", "phonemes", f) + "," + entry("grande", "advanced", f) + "," + entry("leitura", "ocr", f) + "]}");
+        FactoryModels.Source source = p -> new ByteArrayInputStream(new byte[9000]);
+        JdbcDb db = JdbcDb.memory(); tech.elonext.ai.storage.Schema.migrate(db);
+        try {
+            ModelInstaller installer = new ModelInstaller(db, dir, () -> 1L);
+            Set<String> done = new HashSet<>();
+            FactoryModels app = new FactoryModels(installer, catalog, Arrays.asList("escuta.d", "fala.d", "escuta-antiga.d", "fonemas.d", "grande.d", "leitura.d"), source, done, done::add);
+            assertTrue(app.complete());
+            assertFalse(app.coming("escuta"));
+            assertEquals(4, app.install().size(), "só os que precisam de arquivo são copiados");
+            ModelSpec in = catalog.get(0);
+            assertEquals("apk:modelos/escuta.d", installer.installedPath("escuta"));
+            assertEquals(ModelInstaller.State.INSTALLED, installer.state("escuta"));
+            assertTrue(installer.quickCheck(in) && installer.verifyInstalled(in).isEmpty() && !installer.updateAvailable(in));
+            assertFalse(new File(dir, "escuta.d").exists());
+            assertThrows(IOException.class, () -> installer.remove(in));
+            assertEquals(4 * 9000, installer.usedBytes());
+            // What the app covers now, and the large ones, may go; what reads text stays.
+            List<String> spare = new ArrayList<>();
+            for (ModelSpec s : installer.spare(catalog)) spare.add(s.id);
+            assertEquals(Arrays.asList("escuta-antiga", "fonemas", "grande"), spare);
+            java.nio.file.Files.write(new File(dir, "grande.bin.part").toPath(), new byte[500]);
+            java.nio.file.Files.write(new File(dir, "leitura.d.previous").toPath(), new byte[700]);
+            assertEquals(1200, installer.leftovers(false));
+            assertEquals(1200, installer.leftovers(true));
+            assertEquals(0, installer.leftovers(false));
+            assertEquals(4, installer.moveTo(new File(dir, "outra"), catalog).moved.size(), "o que está no aplicativo não é movido");
+            assertEquals("apk:modelos/escuta.d", installer.installedPath("escuta"));
+            assertEquals(ModelInstaller.State.INSTALLED, installer.state("leitura"));
         } finally { db.close(); }
     }
 }

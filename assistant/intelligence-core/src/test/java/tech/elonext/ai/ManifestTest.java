@@ -16,6 +16,12 @@ class ManifestTest {
         Set<String> roles = new HashSet<>();
         for (ModelSpec s : specs) {
             roles.add(s.role);
+            if (s.inApp) {   // compacted here and read from the app: no address, but the origin is still one fixed revision
+                for (ModelSpec.FileSpec f : s.files) assertTrue(f.url.isEmpty() && f.sizeBytes > 0, s.id);
+                assertTrue(s.source.matches("[^/]+/[^/@]+@[0-9a-f]{40}, compactado em tools/release/modelos"), s.source);
+                assertTrue(s.packs.isEmpty() && s.ramMb > 0 && !s.license.isEmpty(), s.id);
+                continue;
+            }
             if (s.isBundle()) for (ModelSpec.FileSpec f : s.files)
                 assertTrue(f.url.matches("https://huggingface\\.co/[^/]+/[^/]+/resolve/[0-9a-f]{40}/.+|https://media\\.githubusercontent\\.com/media/[^/]+/[^/]+/[0-9a-f]{40}/.+")
                     || f.url.startsWith("https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/"), "URL fixada em commit ou versão: " + f.url);

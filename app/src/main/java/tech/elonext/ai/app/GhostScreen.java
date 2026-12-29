@@ -71,10 +71,17 @@ final class GhostScreen {
         HubScreen.game(a, core, box);
         HubScreen.calm(a, core, box);
         LinearLayout over = Ui.group(col, "Sobre outros aplicativos");
+        GhostIsland.Support how = GhostIsland.support(a);
+        over.addView(Ui.switchRow(a, R.drawable.robot_line, "No topo do celular", on -> !on ? "Só o aviso comum da escuta"
+                : how == GhostIsland.Support.CHIP ? "Aparece durante a conversa e sai sozinho" : how == GhostIsland.Support.BLOCKED ? "O Android está bloqueando: toque em Permitir" : "Este Android mostra na área de avisos",
+            core.prefs.getBoolean(GhostIsland.PREF, true), on -> core.prefs.edit().putBoolean(GhostIsland.PREF, on).apply()));
+        if (how == GhostIsland.Support.BLOCKED) Ui.add(over, Ui.button(a, "Permitir no topo", false, v -> {
+            try { a.startActivity(GhostIsland.settings(a)); } catch (android.content.ActivityNotFoundException e) { a.toast("Este celular não tem essa opção. O aviso compacto continua."); }
+        }));
         boolean held = AssistantRole.held(a);
         over.addView(Ui.listRow(a, R.drawable.ic_modules, held ? "Pronto para aparecer" : "Falta escolher o ELONEXT como assistente",
             held ? "Use o gesto de assistente do Android em qualquer aplicativo" : "Assim o Android o mostra sem permissão de sobreposição", v -> a.show("Assistente do Android")));
-        TextView why = Ui.muted(a, "O GHOST ONE aparece quando você o chama e sai sozinho. Ele não fica preso na tela o tempo todo: isso exigiria a permissão de sobrepor aplicativos, que faz o Play Protect barrar a instalação.");
+        TextView why = Ui.muted(a, "O topo do celular pertence ao Android: ele escolhe o lugar e dá a vez à música e a outros avisos. O que você diz e as respostas não aparecem ali. Não uso a permissão de sobrepor aplicativos.");
         why.setPadding(0, Ui.dp(a, 10), 0, 0);
         col.addView(why);
         return root[0];

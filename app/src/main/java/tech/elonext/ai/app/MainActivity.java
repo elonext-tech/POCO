@@ -714,12 +714,13 @@ public final class MainActivity extends Activity {
     List<ModelSpec> voiceParts() {
         List<String> ids = new ArrayList<>();
         if (!core.voice().recognitionInstalled()) { ids.add(VoiceStack.VAD); ids.add(core.voice().recognizers().get(0)); }
-        if (!core.voice().speechInstalled()) ids.add(VoiceStack.TTS_ORDER.get(0));
+        if (!core.voice().speechInstalled()) ids.add(VoiceStack.TTS_ORDER.get(1));   // the first comes only inside the app
         return ids.isEmpty() ? Collections.emptyList() : ModelPacks.missing(ModelPacks.withDependencies(core.catalog, ids), this::isInstalled);
     }
 
     /** The set that fits this device now, minus what is installed (ModelPacks.recommended). */
     List<ModelSpec> recommendedParts() {
+        if (core.factory.complete()) return Collections.emptyList();   // the full edition brought all it needs
         DeviceSnapshot snap = core.device.snapshot();
         ResourceGovernor g = new ResourceGovernor();
         int smart = g.budget(snap, ResourceGovernor.Profile.SMART).maxModelRamMb, advanced = g.budget(snap, ResourceGovernor.Profile.ADVANCED).maxModelRamMb;
@@ -2097,12 +2098,18 @@ public final class MainActivity extends Activity {
         List<ModelSpec> rest = new ArrayList<>(), here = new ArrayList<>(), moving = new ArrayList<>();
         for (ModelSpec s : core.catalog) (isInstalled(s.id) ? here : downloadStatus.containsKey(s.id) || core.installer.state(s.id) == ModelInstaller.State.PAUSED ? moving : rest).add(s);
         if (!moving.isEmpty()) { col.addView(Ui.section(this, "Em andamento")); for (ModelSpec s : moving) Ui.add(col, modelCard(s)); }
-        col.addView(Ui.section(this, "Recomendado para este aparelho"));
-        Ui.add(col, packCard(recommended, snap.totalRamMb, ModelPacks.budgetFor(recommended, smart, advanced), true));
+        boolean complete = core.factory.complete();
+        freeSpace(col);
+        if (complete) Ui.add(col, Ui.card(this, Ui.label(this, "Tudo no aplicativo"), Ui.muted(this, core.factory.busy() ? "Colocando no lugar o que veio no aplicativo, sem internet: " + core.factory.percent() + "%."
+            : "Ouvir, falar, comandos, memória e leitura já vieram. Nada precisa ser baixado. Para conversa livre longa, use a sua conta NEXUS ou instale um modelo opcional abaixo.")));
+        else {
+            col.addView(Ui.section(this, "Recomendado para este aparelho"));
+            Ui.add(col, packCard(recommended, snap.totalRamMb, ModelPacks.budgetFor(recommended, smart, advanced), true));
+        }
         col.addView(Ui.section(this, "Gerenciamento"));
         col.addView(Ui.fold(this, R.drawable.ic_gauge, "Perfil do aparelho", tierLine(), this::tierChoice));
-        col.addView(Ui.fold(this, R.drawable.ic_download, "Modelos disponíveis", rest.isEmpty() ? "Todos já estão no aparelho" : "Consultar o catálogo", b -> {
-            for (String p : ModelPacks.PACKS) if (!p.equals(recommended)) Ui.add(b, packCard(p, snap.totalRamMb, ModelPacks.budgetFor(p, smart, advanced), false));
+        col.addView(Ui.fold(this, R.drawable.ic_download, complete ? "Modelos maiores" : "Modelos disponíveis", rest.isEmpty() ? "Todos já estão no aparelho" : complete ? "Opcionais" : "Consultar o catálogo", b -> {
+            for (String p : ModelPacks.PACKS) if (complete || !p.equals(recommended)) Ui.add(b, packCard(p, snap.totalRamMb, ModelPacks.budgetFor(p, smart, advanced), false));
             for (ModelSpec s : rest) Ui.add(b, modelCard(s));
         }));
         col.addView(Ui.fold(this, R.drawable.ic_model, "Modelos instalados", here.isEmpty() ? "Nenhum ainda" : here.size() + (here.size() == 1 ? " modelo · conferir ou remover" : " modelos · conferir ou remover"), b -> {
@@ -2118,6 +2125,28 @@ public final class MainActivity extends Activity {
         foot.setPadding(0, Ui.dp(this, 12), 0, 0);
         col.addView(foot);
         return root[0];
+    }
+
+    /** Large files the app no longer needs. The owner sees each one and its size before anything goes; memories and conversations are not here. */
+    void freeSpace(LinearLayout col) {
+        List<ModelSpec> spare = core.installer.spare(core.fullCatalog);
+        long left = core.installer.leftovers(false), total = ModelPacks.bytes(spare) + left;
+        if (total < 50L << 20) return;
+        StringBuilder what = new StringBuilder();
+        boolean talk = false;
+        for (ModelSpec s : spare) { what.append("\n• ").append(s.name).append(", ").append(Ui.size(s.sizeBytes)); talk |= Engines.isLanguageModel(s); }
+        if (left > 0) what.append("\n• Cópias antigas e downloads incompletos, ").append(Ui.size(left));
+        String after = talk ? "\n\nSem o modelo de conversa, comandos, agenda, memória e voz continuam no celular, e perguntas abertas passam a usar a sua conta NEXUS ou um modelo que você instalar de novo." : "";
+        Ui.add(col, Ui.card(this, Ui.label(this, "Liberar " + Ui.size(total)), Ui.muted(this, "Modelos antigos que o aplicativo não precisa mais. Suas memórias, conversas e ajustes não são tocados."),
+            Ui.actions(this, Ui.button(this, "Ver e liberar", true, v -> Ui.confirm(this, "Liberar " + Ui.size(total), "Serão apagados do celular:" + what + after, "Liberar", () -> core.ioThread.execute(() -> {
+                core.engines.unloadAll();
+                long gone = 0; String failed = null;
+                for (ModelSpec s : spare) try { core.installer.remove(s); gone += s.sizeBytes; } catch (Exception e) { failed = s.name + ": " + e.getMessage(); }
+                gone += core.installer.leftovers(true);
+                core.ai.audit.record("models", "app", "espaço liberado a pedido do dono: " + Ui.size(gone));
+                toast(failed == null ? Ui.size(gone) + " liberados." : "Parte não saiu. " + failed);
+                refresh();
+            }))))));
     }
 
     private String tierLine() { return tech.elonext.ai.util.Text.capitalize(core.tier().label) + (core.tier() == core.device.tier(core.safeMode) ? " · automático" : " · escolhido por você"); }
@@ -2263,7 +2292,7 @@ public final class MainActivity extends Activity {
         String status = downloadStatus.get(s.id);
         LinearLayout c = Ui.card(this);
         c.addView(Ui.label(this, s.name + (s.experimental ? " (experimental)" : "")));
-        c.addView(Ui.muted(this, capital(stateName(st)) + ", " + Ui.size(s.sizeBytes) + (st == ModelInstaller.State.PAUSED ? " (" + Ui.size(core.installer.partialBytes(s)) + " baixados)" : "")));
+        c.addView(Ui.muted(this, (core.installer.comesInApp(s.id) ? "Faz parte do aplicativo" : capital(stateName(st)) + ", " + Ui.size(s.sizeBytes)) + (st == ModelInstaller.State.PAUSED ? " (" + Ui.size(core.installer.partialBytes(s)) + " baixados)" : "")));
         ProgressBar bar = Ui.progress(this);
         TextView line = Ui.muted(this, status == null ? "" : status);
         if (status != null) { c.addView(bar); c.addView(line); }
@@ -2281,7 +2310,8 @@ public final class MainActivity extends Activity {
                 buttons.add(Ui.button(this, "Atualizar", true, v -> installAll(Collections.singletonList(s), s.name)));
             }
             if (Engines.isLanguageModel(s)) more.add(Ui.button(this, "Medir", false, v -> benchmark(s)));
-            more.add(Ui.button(this, "Verificar", false, v -> verify(s)));
+            if (!core.installer.comesInApp(s.id)) more.add(Ui.button(this, "Verificar", false, v -> verify(s)));
+            if (!core.installer.comesInApp(s.id)) {
             more.add(Ui.button(this, "Reverter", false, v -> core.ioThread.execute(() -> {
                 try { toast(core.installer.rollback(s) ? "Versão anterior restaurada." : "Não há versão anterior guardada."); } catch (Exception e) { toast("Falhou: " + e.getMessage()); }
                 refresh();
@@ -2293,6 +2323,7 @@ public final class MainActivity extends Activity {
                 try { core.installer.remove(s); } catch (Exception e) { toast("Falhou: " + e.getMessage()); }
                 refresh();
             }))));
+            }
         }
         if (!buttons.isEmpty()) c.addView(Ui.actions(this, buttons.toArray(new View[0])));
         c.addView(Ui.fold(this, "Detalhes", d -> {

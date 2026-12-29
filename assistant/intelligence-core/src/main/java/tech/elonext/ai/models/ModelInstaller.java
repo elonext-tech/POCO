@@ -29,6 +29,11 @@ public class ModelInstaller {
     private volatile File dir;   // changes only through moveTo (T46)
     private final LongSupplier clock;
     private final Map<String, AtomicBoolean> stops = new HashMap<>();
+    private final Map<String, String> inApp = new java.util.concurrent.ConcurrentHashMap<>();   // id -> where it is inside the app
+
+    /** A model read straight from the app's own file: always there, never copied, moved or removed. Android's signature check covers it. */
+    public void inApp(ModelSpec s, String path) { inApp.put(s.id, path); }
+    public boolean comesInApp(String id) { return inApp.containsKey(id); }
 
     public ModelInstaller(Db db, File dir, LongSupplier clock) {
         this.db = db; this.dir = dir; this.clock = clock;
@@ -61,7 +66,7 @@ public class ModelInstaller {
         List<ModelSpec> installed = new ArrayList<>();
         long need = 0;
         for (ModelSpec s : catalog) {
-            String p = installedPath(s.id);
+            String p = comesInApp(s.id) ? null : installedPath(s.id);
             if (p == null) continue;
             installed.add(s);
             need += treeBytes(new File(p));
@@ -146,11 +151,13 @@ public class ModelInstaller {
     File previousFor(ModelSpec s) { return new File(dir, s.fileName() + ".previous"); }
 
     public State state(String id) {
+        if (comesInApp(id)) return State.INSTALLED;
         Db.Row r = db.first("SELECT state FROM model_registry WHERE id = ?", id);
         return r == null ? State.AVAILABLE : State.valueOf(r.str("state"));
     }
 
     public String installedPath(String id) {
+        if (comesInApp(id)) return inApp.get(id);
         Db.Row r = db.first("SELECT path, state FROM model_registry WHERE id = ?", id);
         if (r == null || !"INSTALLED".equals(r.str("state"))) return null;
         String p = r.str("path");
@@ -344,6 +351,7 @@ public class ModelInstaller {
     }
 
     public void remove(ModelSpec s) throws IOException {
+        if (comesInApp(s.id)) throw new IOException("faz parte do aplicativo");
         deleteTree(fileFor(s));
         Files.deleteIfExists(partFor(s).toPath());
         deleteTree(previousFor(s));
@@ -357,6 +365,7 @@ public class ModelInstaller {
      */
     public List<String> verifyInstalled(ModelSpec s) throws IOException {
         List<String> problems = new ArrayList<>();
+        if (comesInApp(s.id)) return problems;
         String path = installedPath(s.id);
         if (path == null) { problems.add("não instalado"); return problems; }
         File target = new File(path);
@@ -430,6 +439,7 @@ public class ModelInstaller {
      * should lead to {@link #repair}, which hashes.
      */
     public boolean quickCheck(ModelSpec s) {
+        if (comesInApp(s.id)) return true;
         String path = installedPath(s.id);
         if (path == null) return false;
         File target = new File(path);
@@ -471,6 +481,38 @@ public class ModelInstaller {
 
     /** Bytes used by installed models, previous versions and partial downloads: the global storage budget. */
     public long usedBytes() { return treeBytes(dir); }
+
+    /**
+     * Installed models the phone can do without: those whose job is done by one that came in the app (hearing and voice),
+     * and the large ones for free conversation and long documents. Only a list: removing them is the owner's decision.
+     */
+    public List<ModelSpec> spare(List<ModelSpec> catalog) {
+        Set<String> covered = new HashSet<>();
+        for (ModelSpec s : catalog) if (comesInApp(s.id)) covered.add(s.role);
+        if (covered.contains("tts")) covered.add("phonemes");
+        List<ModelSpec> out = new ArrayList<>();
+        for (ModelSpec s : catalog)
+            if (!comesInApp(s.id) && installedPath(s.id) != null && (covered.contains(s.role) || Edition.heavy(s) || "fast".equals(s.role))) out.add(s);
+        return out;
+    }
+
+    private static final String[] LEFT = {".previous", ".moving", ".fabrica", ".part", ".staging"};
+    private static boolean left(String name) { for (String end : LEFT) if (name.endsWith(end)) return true; return false; }
+
+    /** Unfinished downloads, old copies kept for going back and copies of what now comes in the app: bytes they take; with delete, they are erased. Nothing is touched while a download runs. */
+    public synchronized long leftovers(boolean delete) {
+        synchronized (stops) { if (!stops.isEmpty()) return 0; }
+        long bytes = 0;
+        File[] all = dir.listFiles();
+        Set<String> twice = new HashSet<>();
+        for (String p : inApp.values()) twice.add(p.substring(p.lastIndexOf('/') + 1));
+        if (all != null) for (File f : all) if (twice.contains(f.getName()) || left(f.getName())) {
+            long size = treeBytes(f);
+            if (delete) try { deleteTree(f); } catch (IOException e) { continue; }   // counted only what really left
+            bytes += size;
+        }
+        return bytes;
+    }
 
     public static String sha256(File f) throws IOException {
         try (InputStream in = new BufferedInputStream(new FileInputStream(f), 1 << 16)) {

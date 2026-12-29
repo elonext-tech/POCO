@@ -114,7 +114,7 @@ class HumanCommandsIT {
         File d = new File(asrDir());
         if (d.getName().contains("whisper")) return SherpaVoice.whisper(d, d.getName().contains("small") ? "small" : "base", 4);
         if (!d.getName().contains("qwen")) return SherpaVoice.parakeet(d, 4);
-        return SherpaVoice.recognizer("qwen3-asr-0.6b-int8", com.k2fsa.sherpa.onnx.OfflineModelConfig.builder().setQwen3Asr(com.k2fsa.sherpa.onnx.OfflineQwen3AsrModelConfig.builder()
+        return SherpaVoice.recognizer(false, "qwen3-asr-0.6b-int8", com.k2fsa.sherpa.onnx.OfflineModelConfig.builder().setQwen3Asr(com.k2fsa.sherpa.onnx.OfflineQwen3AsrModelConfig.builder()
             .setConvFrontend(new File(d, "conv_frontend.onnx").getPath()).setEncoder(new File(d, "encoder.int8.onnx").getPath()).setDecoder(new File(d, "decoder.int8.onnx").getPath())
             .setTokenizer(new File(d, "tokenizer").getPath()).build()).setTokens("").setNumThreads(4).setDebug(false).build());
     }

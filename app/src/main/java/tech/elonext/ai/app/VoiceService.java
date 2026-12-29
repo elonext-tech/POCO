@@ -15,6 +15,8 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import tech.elonext.ai.governor.BackgroundEngine.State;
+import tech.elonext.ai.design.AssistantState;
+import tech.elonext.ai.design.GhostState;
 import tech.elonext.ai.voice.WakeWord;
 
 import java.util.List;
@@ -36,6 +38,8 @@ public final class VoiceService extends Service {
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private String shown = "";
+    private final tech.elonext.ai.design.Island island = new tech.elonext.ai.design.Island();
+    private final Runnable again = this::refresh;
     private boolean opened, ended;
     private int last;   // newest start: ending for an older one must not take down a start still on its way
     private Core core;
@@ -48,6 +52,10 @@ public final class VoiceService extends Service {
     /** The notification says something else only when the owner has something else to do; every state passes here. */
     private final VoiceStack.View view = new VoiceStack.View() {
         @Override public void onState(String st) { main.post(VoiceService.this::refresh); }
+        @Override public void onStage(String s) { main.post(VoiceService.this::refresh); }
+        @Override public void onAnswer(tech.elonext.ai.core.Response r) { outcome(tech.elonext.ai.design.RobotState.outcome(r)); }
+        @Override public void onError(String m) { outcome(tech.elonext.ai.design.RobotState.ERROR); }
+        private void outcome(tech.elonext.ai.design.RobotState o) { main.post(() -> { island.outcome(o, android.os.SystemClock.uptimeMillis()); refresh(); }); }
     };
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
@@ -141,17 +149,30 @@ public final class VoiceService extends Service {
         if (ended || destroyed) return;
         VoiceStack v = core.voice();
         if (opened && v.state() == State.STOPPED && !v.inUse()) { end(); return; }   // the conversation is over
+        long now = android.os.SystemClock.uptimeMillis();
+        boolean on = opened && GhostIsland.on(this);
+        island.live(on ? AssistantState.of(v.state().name(), v.sessionOpen() || !v.handsFree(), v.stage()) : AssistantState.DESATIVADO);
+        main.removeCallbacks(again);
+        long wait = island.delay(now), change = island.pending(now);
+        if (wait > 0) { main.postDelayed(again, wait); return; }
+        if (change > 0) main.postDelayed(again, change);
         String k = key();
-        if (k.equals(shown)) return;
+        if (wait < 0 && k.equals(shown)) return;
         shown = k;
-        getSystemService(NotificationManager.class).notify(ID, notification());
+        GhostState s = island.send(now);
+        getSystemService(NotificationManager.class).notify(ID, s == GhostState.IDLE ? notification()
+            : GhostIsland.build(this, builder(), s, v.stage(), action(s == GhostState.ERROR ? "Tentar de novo" : "Encerrar", s == GhostState.ERROR ? SESSION : v.handsFree() ? PAUSE : STOP, s == GhostState.ERROR ? 4 : 6)));
+    }
+
+    private Notification.Builder builder() {
+        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
+        PendingIntent open = PendingIntent.getActivity(this, 5, new Intent(this, MainActivity.class).putExtra("screen", "voz"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        return new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_mark).setContentIntent(open)
+            .setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setCategory(Notification.CATEGORY_SERVICE);
     }
 
     private Notification notification() {
-        getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
-        PendingIntent open = PendingIntent.getActivity(this, 5, new Intent(this, MainActivity.class).putExtra("screen", "voz"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        Notification.Builder b = new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_mark).setContentIntent(open)
-            .setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setCategory(Notification.CATEGORY_SERVICE);
+        Notification.Builder b = builder();
         switch (shown) {
             case "paused": b.setContentTitle("Escuta pausada").addAction(action("Retomar", RESUME, 2)); break;
             case "held": b.setContentTitle("Escuta em espera").setContentText("Volta sozinha daqui a pouco."); break;
@@ -177,6 +198,7 @@ public final class VoiceService extends Service {
     private void end() {
         if (ended) return;
         ended = true; opened = false;
+        main.removeCallbacks(again);
         PlaceWatcher.serviceForeground = false;
         if (core != null) { core.voice().removeView(view); PlaceWatcher.sync(this, core); }
         stopForeground(STOP_FOREGROUND_REMOVE);
@@ -187,6 +209,7 @@ public final class VoiceService extends Service {
 
     @Override public void onDestroy() {
         destroyed = true;
+        main.removeCallbacks(again);
         PlaceWatcher.serviceForeground = false;
         if (core != null) PlaceWatcher.sync(this, core);
         // Ended by Android and not by the owner: the microphone goes with the service that announced it.

@@ -111,11 +111,12 @@ final class HubScreen {
         boolean busy = core.factory.busy();
         words.addView(Ui.label(a, busy ? "Preparando o que veio no aplicativo" : missing.isEmpty() ? "Pronto para ativar" : "Quase tudo pronto"));
         words.addView(Ui.muted(a, busy ? "Só na primeira vez, sem internet: " + core.factory.percent() + "% pronto." : missing.isEmpty() ? "As capacidades deste celular já estão instaladas. Você escolhe o que ligar."
-            : "Comandos, agenda, memória, leitura de texto e visão já vieram no aplicativo. Para ouvir e falar sem internet falta a voz (" + Ui.size(tech.elonext.ai.models.ModelPacks.bytes(missing)) + "), grande demais para esta edição."));
+            : "Comandos, agenda, memória e leitura de texto já vieram no aplicativo. Para ouvir e falar sem internet falta a voz (" + Ui.size(tech.elonext.ai.models.ModelPacks.bytes(missing)) + "), grande demais para esta edição."));
         line.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         box.addView(line);
         if (!missing.isEmpty()) box.addView(Ui.actions(a, Ui.primary(a, "Instalar a voz", v -> a.installAll(missing, "Voz"))));
         Ui.add(col, box);
+        if (!busy) a.freeSpace(col);
     }
 
     static void voice(MainActivity a, LinearLayout to) {

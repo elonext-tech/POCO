@@ -39,13 +39,22 @@ import java.util.List;
 
 /**
  * Factory of the sherpa-onnx engines used by ELONEXT. Every engine reads plain model files from an
- * installed directory (Model Manager), never from the APK, and is released explicitly so the Resource
+ * installed directory (Model Manager) or, for the ones that came in the app, straight from its assets, and is released explicitly so the Resource
  * Governor decides what stays in memory. Each one is {@link Guarded}: closing it while in use, or twice, is safe. One onnxruntime library serves all of them.
  */
 public final class SherpaVoice {
     private SherpaVoice() {}
 
+    /** "apk:" in front of the path: the files are inside the app. */
+    private static final String IN_APP = "apk:";
+    private static volatile Object assets;
+    /** The app's android.content.res.AssetManager; kept, because the engines read from it while they open. */
+    public static void assets(Object manager) { assets = manager; }
+
+    static boolean inApp(File dir) { return dir.getPath().startsWith(IN_APP); }
+
     static String need(File dir, String name) {
+        if (inApp(dir)) return dir.getPath().substring(IN_APP.length()) + "/" + name;
         File f = new File(dir, name);
         if (!f.isFile()) throw new IllegalStateException("arquivo do modelo ausente: " + f.getName());
         return f.getAbsolutePath();
@@ -74,7 +83,7 @@ public final class SherpaVoice {
                 .setJoiner(need(dir, "joiner.int8.onnx")).build();
         OfflineModelConfig m = OfflineModelConfig.builder().setTransducer(t).setTokens(need(dir, "tokens.txt"))
                 .setModelType("nemo_transducer").setNumThreads(threads).setDebug(false).build();
-        return recognizer("parakeet-tdt-0.6b-v3-int8", m);
+        return recognizer(inApp(dir), "parakeet", m);
     }
 
     /** Whisper (multilingual) forced to Portuguese: lighter fallback for the Lite pack. */
@@ -86,14 +95,14 @@ public final class SherpaVoice {
                 .setLanguage("pt").setTask("transcribe").build();
         OfflineModelConfig m = OfflineModelConfig.builder().setWhisper(w).setTokens(need(dir, size + "-tokens.txt"))
                 .setNumThreads(threads).setDebug(false).build();
-        return recognizer("whisper-" + size + "-int8", m);
+        return recognizer(inApp(dir), "whisper-" + size + "-int8", m);
     }
 
-    static SpeechEngines.Recognizer recognizer(final String id, OfflineModelConfig m) {
+    static SpeechEngines.Recognizer recognizer(boolean inApp, final String id, OfflineModelConfig m) {
         OfflineRecognizerConfig cfg = OfflineRecognizerConfig.builder()
                 .setFeatureConfig(FeatureConfig.builder().setSampleRate(SpeechEngines.SAMPLE_RATE).setFeatureDim(80).build())
                 .setOfflineModelConfig(m).setDecodingMethod("greedy_search").build();
-        final OfflineRecognizer r = new OfflineRecognizer(cfg);
+        final OfflineRecognizer r = inApp ? new OfflineRecognizer(assets, cfg) : new OfflineRecognizer(cfg);
         return Guarded.recognizer(new SpeechEngines.Recognizer() {
             @Override public String id() { return id; }
             @Override public String transcribe(float[] pcm, int sampleRate) {
@@ -211,8 +220,9 @@ public final class SherpaVoice {
                 .setTextEncoder(need(dir, "text_encoder.int8.onnx")).setVectorEstimator(need(dir, "vector_estimator.int8.onnx"))
                 .setVocoder(need(dir, "vocoder.int8.onnx")).setTtsJson(need(dir, "tts.json")).setUnicodeIndexer(need(dir, "unicode_indexer.bin"))
                 .setVoiceStyle(need(dir, "voice.bin")).build();
-        final OfflineTts t = new OfflineTts(OfflineTtsConfig.builder().setModel(OfflineTtsModelConfig.builder().setSupertonic(s)
-                .setNumThreads(threads).setDebug(false).build()).setMaxNumSentences(1).build());
+        OfflineTtsConfig cfg = OfflineTtsConfig.builder().setModel(OfflineTtsModelConfig.builder().setSupertonic(s)
+                .setNumThreads(threads).setDebug(false).build()).setMaxNumSentences(1).build();
+        final OfflineTts t = inApp(dir) ? new OfflineTts(assets, cfg) : new OfflineTts(cfg);
         return Guarded.synthesizer(new SpeechEngines.Synthesizer() {
             @Override public String id() { return "supertonic-3-int8"; }
             @Override public int sampleRate() { return t.getSampleRate(); }

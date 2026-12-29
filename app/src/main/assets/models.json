@@ -3,6 +3,115 @@
  "note": "Manifesto embarcado no APK (não baixado da rede). Cada arquivo é conferido por tamanho e SHA-256 antes de ser ativado. URLs fixadas em commits específicos do Hugging Face.",
  "models": [
   {
+   "id": "parakeet-v3-compacto",
+   "name": "Reconhecimento de voz (Parakeet v3 compacto)",
+   "family": "nemo-parakeet",
+   "version": "v3",
+   "source": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8@47ae16ffe8296c615b38407145d645adf5f9e8c0, compactado em tools/release/modelos",
+   "license": "CC-BY-4.0",
+   "licenseUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+   "modality": "audio",
+   "runtime": "sherpa-onnx",
+   "role": "asr",
+   "inApp": true,
+   "ramMb": 950,
+   "packs": [],
+   "languages": [
+    "pt",
+    "en",
+    "es",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "asr"
+   ],
+   "notes": "Pesos do original da NVIDIA guardados em 4 bits. Vem no aplicativo e é lido direto dele, sem segunda cópia.",
+   "files": [
+    {
+     "path": "encoder.int8.onnx",
+     "sha256": "af0f2e6f402433164bdd3e6d5d05875351348d68b062448db449c112d4a751f7",
+     "sizeBytes": 394304222
+    },
+    {
+     "path": "decoder.int8.onnx",
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+     "sizeBytes": 11845274
+    },
+    {
+     "path": "joiner.int8.onnx",
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98",
+     "sizeBytes": 6355277
+    },
+    {
+     "path": "tokens.txt",
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+     "sizeBytes": 93939
+    }
+   ]
+  },
+  {
+   "id": "supertonic-3-compacto",
+   "name": "Vozes TITAN e NOVA (compactas)",
+   "family": "supertonic",
+   "version": "3",
+   "source": "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11@cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4, compactado em tools/release/modelos",
+   "license": "OpenRAIL-M (pesos) · MIT (código)",
+   "licenseUrl": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
+   "modality": "audio",
+   "runtime": "sherpa-onnx",
+   "role": "tts",
+   "inApp": true,
+   "ramMb": 320,
+   "packs": [],
+   "languages": [
+    "pt-BR",
+    "multi"
+   ],
+   "capabilities": [
+    "tts",
+    "multi-speaker"
+   ],
+   "notes": "Quatro perfis no mesmo arquivo (TITAN, NOVA, ATLAS e LUNA). Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo. Vem no aplicativo e é lida direto dele, sem segunda cópia.",
+   "files": [
+    {
+     "path": "duration_predictor.int8.onnx",
+     "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+     "sizeBytes": 3700147
+    },
+    {
+     "path": "text_encoder.int8.onnx",
+     "sha256": "d6b03f167a3e063ca11df24698aec7808afd9359f03749006480dd5945eec592",
+     "sizeBytes": 9701410
+    },
+    {
+     "path": "vector_estimator.int8.onnx",
+     "sha256": "532b8abcd45d8b792ef2d33214f27a214a823c11200e357850fcff3b7b778fb6",
+     "sizeBytes": 65619955
+    },
+    {
+     "path": "vocoder.int8.onnx",
+     "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+     "sizeBytes": 25991073
+    },
+    {
+     "path": "tts.json",
+     "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+     "sizeBytes": 8253
+    },
+    {
+     "path": "unicode_indexer.bin",
+     "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+     "sizeBytes": 262144
+    },
+    {
+     "path": "voice.bin",
+     "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+     "sizeBytes": 517168
+    }
+   ]
+  },
+  {
    "id": "qwen3.5-0.8b-q4km",
    "name": "Qwen3.5 0.8B (rápido)",
    "family": "qwen3.5",
@@ -192,6 +301,7 @@
   },
   {
    "id": "ocr-ppocr-latin",
+   "direct": true,
    "name": "OCR offline PP-OCR (latino: pt, en, fr, ht)",
    "family": "pp-ocr",
    "version": "PP-OCRv6 tiny det + latin PP-OCRv5 mobile rec + PP-LCNet doc ori",
@@ -1003,6 +1113,7 @@
   },
   {
    "id": "vision-hands-mediapipe",
+   "direct": true,
    "name": "Gestos da mão pela câmera (MediaPipe)",
    "family": "opencv-zoo",
    "version": "palma e mão 2023feb",

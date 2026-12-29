@@ -1,5 +1,16 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.1 (em homologação)
+
+- Leve de novo: ouvir, falar com TITAN e NOVA, ler textos, reconhecer o seu rosto, sons e gestos vêm no APK. O reconhecimento e a voz são lidos direto do APK, sem segunda cópia. Nada é baixado sozinho.
+- Reconhecedor compacto: 394 MB no lugar de 653 MB, com 32 de 33 comandos, como o original, e um pouco menos acertos com ruído (`reports/app/HOMOLOGACAO-0.18.1.md`).
+- Capacidades e Modelos mostram "Liberar espaço" quando há modelos antigos ou cópias que sobraram. Lista cada um com o tamanho e pede confirmação. Memórias, conversas e ajustes não são tocados.
+- Escuta ligada em silêncio por 10 minutos com a tela apagada: só o detector pequeno fica na memória. O reconhecedor volta no primeiro som de fala.
+- GHOST ONE no topo do celular: no Android 16, usa as atividades ao vivo oficiais, com estado e progresso reais. Nos outros, uma notificação compacta. Pode ser desligado em GHOST ONE.
+- Conversa livre sem internet, objetos, imagens e postura continuam em Capacidades › Modelos, só quando você pedir.
+- Licenças dos modelos incluídos em Sobre › Licenças.
+- Instala por cima da 0.18.0: mesmo pacote, certificado e dados.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.18.0 (em homologação)
 
 - Vozes TITAN e NOVA, sem internet, com amostra, escolha e velocidade em Ajustes › Voz e na configuração inicial. São as vozes licenciadas mais próximas das amostras do proprietário, não as mesmas; a aprovação é dele. ATLAS e LUNA vêm no mesmo arquivo.

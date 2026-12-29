@@ -18,6 +18,10 @@ public final class ModelSpec {
     public final List<String> dependsOn;
     /** Packs that include this model: lite, standard, pro, ultra. */
     public final List<String> packs;
+    /** Comes only inside the app and is read from there: no address to download from, no second copy on the phone. */
+    public final boolean inApp;
+    /** When the app brings it, it is read from the app too; without it, it is a download like the others. */
+    public final boolean direct;
     /** Hardware gate: minimum total device RAM and the ARM features the runtime was built for. */
     public final int minDeviceRamMb;
     /** Rerankers: calibrated abstention logit (RAG_BENCHMARK.md); 0 for other roles. */
@@ -27,12 +31,12 @@ public final class ModelSpec {
     public static final class FileSpec {
         public final String path, url, sha256;
         public final long sizeBytes;
-        FileSpec(Map<String, Object> m, String owner) {
-            path = req(m, "path"); url = req(m, "url"); sha256 = req(m, "sha256").toLowerCase(Locale.ROOT);
+        FileSpec(Map<String, Object> m, String owner, boolean inApp) {
+            path = req(m, "path"); url = inApp ? "" : req(m, "url"); sha256 = req(m, "sha256").toLowerCase(Locale.ROOT);
             sizeBytes = Json.num(m, "sizeBytes", -1);
             if (!path.matches("[A-Za-z0-9._!-]+(/[A-Za-z0-9._!-]+)*") || path.contains("..")) throw new IllegalArgumentException(owner + ": caminho inválido " + path);
             if (!sha256.matches("[0-9a-f]{64}")) throw new IllegalArgumentException(owner + ": sha256 inválido em " + path);
-            if (!url.startsWith("https://")) throw new IllegalArgumentException(owner + ": somente HTTPS");
+            if (!inApp && !url.startsWith("https://")) throw new IllegalArgumentException(owner + ": somente HTTPS");
             if (sizeBytes < 0) throw new IllegalArgumentException(owner + ": tamanho ausente em " + path);
         }
     }
@@ -41,10 +45,12 @@ public final class ModelSpec {
         id = req(m, "id"); name = req(m, "name"); family = Json.str(m, "family", ""); version = Json.str(m, "version", "");
         source = req(m, "source"); license = req(m, "license"); licenseUrl = Json.str(m, "licenseUrl", "");
         modality = Json.str(m, "modality", "text"); architecture = Json.str(m, "architecture", ""); quantization = Json.str(m, "quantization", "");
+        inApp = Json.bool(m, "inApp", false);
+        direct = Json.bool(m, "direct", false);
         List<FileSpec> fs = new ArrayList<>();
         for (Object o : Json.list(m, "files")) {
             @SuppressWarnings("unchecked") Map<String, Object> fm = (Map<String, Object>) o;
-            fs.add(new FileSpec(fm, Json.str(m, "id", "?")));
+            fs.add(new FileSpec(fm, Json.str(m, "id", "?"), inApp));
         }
         files = Collections.unmodifiableList(fs);
         dependsOn = Json.strings(m, "dependsOn"); packs = Json.strings(m, "packs");

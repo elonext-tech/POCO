@@ -7,6 +7,13 @@ import java.util.function.Consumer;
 public class OfflineTts {
     private long ptr = 0;
 
+    /** ELONEXT: reads the files from inside the app (android.content.res.AssetManager), with no copy on the phone. */
+    public OfflineTts(Object assetManager, OfflineTtsConfig config) {
+        LibraryLoader.maybeLoad();
+        ptr = newFromAsset(assetManager, config);
+        if (ptr == 0) throw new IllegalArgumentException("Invalid OfflineTtsConfig: failed to create native OfflineTts");
+    }
+
     public OfflineTts(OfflineTtsConfig config) {
         LibraryLoader.maybeLoad();
         ptr = newFromFile(config);
@@ -140,4 +147,6 @@ public class OfflineTts {
     );
 
     private native long newFromFile(OfflineTtsConfig config);
+
+    private native long newFromAsset(Object assetManager, OfflineTtsConfig config);
 }

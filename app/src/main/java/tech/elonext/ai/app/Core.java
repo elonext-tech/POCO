@@ -123,7 +123,10 @@ final class Core {
         nexus = new Nexus(this, c);       // the same: off until the owner enters an account
         ai.setCentral(new tech.elonext.ai.nexus.CentralChain(central.client, nexus.central()));
         ai.setOnlineSource(new WikipediaOnline(c));   // used only if the owner turns online search on (off by default)
-        fullCatalog = Central.models(c, asset(c, "models.json"));
+        fullCatalog = new java.util.ArrayList<>(Central.models(c, asset(c, "models.json")));
+        List<String> carried = carried(c);
+        fullCatalog.removeIf(s -> s.inApp && !carried.contains(s.fileName()));   // an edition without them does not offer what cannot be downloaded
+        tech.elonext.ai.voice.sherpa.SherpaVoice.assets(c.getAssets());
         catalog = new Edition.Live<>(Edition.models(fullCatalog, BuildConfig.LITE, heavyToo()));
         installer = new ModelInstaller(db, modelsDir(c, prefs.getString("models_dir", null)), System::currentTimeMillis);
         engines = new Engines(c, catalog, installer, ai.guardian);
@@ -131,7 +134,7 @@ final class Core {
         device.conversation = this::conversing;
         engines.deviceSource(device::snapshot);
         // The POCO pillars: device recognition, heat, memory and battery. They only tighten what is measured here.
-        factory = factory(c);
+        factory = factory(c, carried);
         ioThread.execute(() -> device.runtime = PocoRuntime.start(c, engines, why -> ai.guardian.failure("runtime", why)));
         systemEvents = new SystemEvents(c, ai.events);
         systemEvents.start();
@@ -226,9 +229,40 @@ final class Core {
     final tech.elonext.ai.models.FactoryModels factory;
     private static final String FACTORY = "modelos", FACTORY_DONE = "fabrica_entregue";
 
-    private tech.elonext.ai.models.FactoryModels factory(Context c) {
-        List<String> names = java.util.Collections.emptyList();
-        try { String[] all = c.getAssets().list(FACTORY); if (all != null) names = java.util.Arrays.asList(all); } catch (java.io.IOException e) { /* edition without models */ }
+    /** The files of a model where native code can open them. What stays in the app is copied to the cache only while it is being opened. */
+    Borrowed borrow(tech.elonext.ai.models.ModelSpec s, String... only) throws java.io.IOException {
+        if (!installer.comesInApp(s.id)) return new Borrowed(installer.fileFor(s), false);
+        File dir = new File(context.getCacheDir(), "modelo-" + s.id + "-" + System.nanoTime());
+        Borrowed b = new Borrowed(dir, true);
+        try {
+            if (!dir.mkdirs()) throw new java.io.IOException("sem espaço para abrir " + s.name);
+            for (tech.elonext.ai.models.ModelSpec.FileSpec f : s.files) if (only.length == 0 || java.util.Arrays.asList(only).contains(f.path))
+                try (java.io.InputStream in = context.getAssets().open(FACTORY + "/" + s.fileName() + "/" + f.path); java.io.OutputStream out = new java.io.FileOutputStream(new File(dir, f.path))) {
+                    byte[] buf = new byte[1 << 16];
+                    for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                }
+            return b;
+        } catch (java.io.IOException | RuntimeException e) { b.close(); throw e; }
+    }
+
+    static final class Borrowed implements AutoCloseable {
+        final File dir;
+        private final boolean copy;
+        private Borrowed(File dir, boolean copy) { this.dir = dir; this.copy = copy; }
+        @Override public void close() {
+            if (!copy) return;
+            File[] all = dir.listFiles();
+            if (all != null) for (File f : all) f.delete();
+            dir.delete();
+        }
+    }
+
+    private static List<String> carried(Context c) {
+        try { String[] all = c.getAssets().list(FACTORY); if (all != null) return java.util.Arrays.asList(all); } catch (java.io.IOException e) { /* edition without models */ }
+        return java.util.Collections.emptyList();
+    }
+
+    private tech.elonext.ai.models.FactoryModels factory(Context c, List<String> names) {
         java.util.Set<String> done = java.util.Collections.synchronizedSet(new java.util.HashSet<>(prefs.getStringSet(FACTORY_DONE, java.util.Collections.emptySet())));
         return new tech.elonext.ai.models.FactoryModels(installer, fullCatalog, names, p -> c.getAssets().open(FACTORY + "/" + p, android.content.res.AssetManager.ACCESS_STREAMING), done, k -> {
             done.add(k);

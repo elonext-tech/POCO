@@ -42,7 +42,7 @@ final class SceneEyes {
     static int threads(Core core) { return Math.max(1, Math.min(2, core.ai.budget().threads)); }
 
     static OnnxSession open(Core core, ModelSpec s, String file) throws IOException {
-        try { return OnnxSession.open(new File(core.installer.fileFor(s), file), threads(core), false); }
+        try (Core.Borrowed b = core.borrow(s, file)) { return OnnxSession.open(new File(b.dir, file), threads(core), false); }
         catch (UnsatisfiedLinkError e) { throw new IOException("ONNX Runtime indisponível", e); }
     }
 

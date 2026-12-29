@@ -40,6 +40,7 @@ Nenhuma é obrigatória para começar.
 | `READ_CALENDAR` | compromissos, só leitura | na primeira pergunta |
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | rotinas por lugar, raio de 150 m; nunca em segundo plano | ao salvar um lugar |
 | `POST_NOTIFICATIONS` | lembretes e escuta ligada | em Lembretes |
+| `POST_PROMOTED_NOTIFICATIONS` | a escuta ligada no topo da tela (Android 16 ou mais novo) | normal, sem pedido; a pessoa desliga em Ghost One |
 | `PACKAGE_USAGE_STATS` | saber se um jogo está aberto | só se o dono ligar nas configurações |
 | `INTERNET`, `ACCESS_NETWORK_STATE` | baixar modelos escolhidos | não pergunta |
 | `FOREGROUND_SERVICE` e tipos microfone e captura de tela | escuta ligada e captura pedida | com notificação visível |

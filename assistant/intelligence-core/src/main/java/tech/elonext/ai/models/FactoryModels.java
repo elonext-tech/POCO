@@ -6,16 +6,18 @@ import java.util.*;
 
 /**
  * Models that came inside the app. Each one is copied once to the models folder, checked against the manifest like any
- * download (size and SHA-256) and used from there. One the owner removed does not come back on the next start.
+ * download (size and SHA-256) and used from there; some (ModelSpec.inApp, direct) stay in the app and are read from it. One the owner removed does not come back on the next start.
  */
 public final class FactoryModels {
     /** The files inside the app: "&lt;model file name&gt;" or "&lt;model folder&gt;/&lt;path&gt;". */
     public interface Source { InputStream open(String path) throws IOException; }
 
+    /** Where a model that stays in the app is: "apk:" and the path in its assets. */
+    public static final String IN_APP = "apk:modelos/";
     static final long MARGIN = 200L << 20;
 
     private final ModelInstaller installer;
-    private final List<ModelSpec> specs = new ArrayList<>();
+    private final List<ModelSpec> specs = new ArrayList<>(), stay = new ArrayList<>();
     private final Source source;
     private final Set<String> done;
     private final java.util.function.Consumer<String> remember;
@@ -26,14 +28,19 @@ public final class FactoryModels {
     /** names: what the app carries. done: keys already delivered (kept between starts by "remember"). */
     public FactoryModels(ModelInstaller installer, List<ModelSpec> catalog, Collection<String> names, Source source, Set<String> done, java.util.function.Consumer<String> remember) {
         this.installer = installer; this.source = source; this.done = done; this.remember = remember;
-        for (ModelSpec s : catalog) if (names.contains(s.fileName())) specs.add(s);
+        for (ModelSpec s : catalog) if (names.contains(s.fileName())) {
+            if (s.inApp || s.direct) { installer.inApp(s, IN_APP + s.fileName()); stay.add(s); } else specs.add(s);
+        }
         specs.sort(Comparator.comparingLong(s -> s.sizeBytes));      // the voice is ready before the large recognizer
         for (ModelSpec s : specs) if (installer.installedPath(s.id) == null && !done.contains(key(s))) { coming.add(s.id); total += s.sizeBytes; }
     }
 
     static String key(ModelSpec s) { return s.id + "@" + s.version + ":" + s.sizeBytes; }
 
-    public boolean carries(String id) { for (ModelSpec s : specs) if (s.id.equals(id)) return true; return false; }
+    public boolean carries(String id) { for (ModelSpec s : specs) if (s.id.equals(id)) return true; for (ModelSpec s : stay) if (s.id.equals(id)) return true; return false; }
+    private boolean role(String r) { for (ModelSpec s : stay) if (s.role.equals(r)) return true; return false; }
+    /** Hearing and speaking came inside: nothing has to be fetched, now or later. */
+    public boolean complete() { return role("asr") && role("tts"); }
     public boolean coming(String id) { return coming.contains(id); }
     public boolean busy() { return !coming.isEmpty(); }
     public int percent() { return total == 0 ? 100 : (int) Math.min(99, copied * 100 / total); }

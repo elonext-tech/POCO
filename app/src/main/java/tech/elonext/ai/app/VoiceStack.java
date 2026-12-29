@@ -68,8 +68,13 @@ final class VoiceStack {
 
     static final String VAD = "silero-vad-v5", ESPEAK = "espeak-ng-data-pt";
     /** Every recognizer the app offers; which one comes first is up to what this phone holds ({@link #recognizers}). */
-    static final List<String> ASR_ORDER = Arrays.asList("parakeet-tdt-0.6b-v3-int8", "whisper-base-int8");
-    List<String> recognizers() { return core.tier().recognizers(ASR_ORDER.get(0), ASR_ORDER.get(1)); }
+    static final List<String> ASR_ORDER = Arrays.asList("parakeet-v3-compacto", "parakeet-tdt-0.6b-v3-int8", "whisper-base-int8");
+    /** The one that came in the app first: it takes no space of its own. The others only if the owner installed and chose them. */
+    List<String> recognizers() {
+        List<String> r = new ArrayList<>(core.tier().recognizers(ASR_ORDER.get(1), ASR_ORDER.get(2)));
+        if (core.installer.comesInApp(ASR_ORDER.get(0))) r.add(0, ASR_ORDER.get(0));
+        return r;
+    }
     /** Speaker model and the values measured for it (SpeakerIT, FLEURS pt_br dev, host x86_64; not the phone). */
     static final String SPEAKER = "campplus-sv-en-16k";
     static final double SPEAKER_THRESHOLD = 0.50;   // 5th percentile of the owner's 1.5 s scores: owner refused 2.2 %
@@ -85,7 +90,7 @@ final class VoiceStack {
      * The voices, the one used without a choice first. Measured on the POCO (T67): Cadu starts a sentence in 0.2 to 0.7 s;
      * Kokoro takes longer to make a sentence than to say it (5.1 s for 3.5 s of speech), so it is a choice of the owner.
      */
-    static final List<String> TTS_ORDER = Arrays.asList("supertonic-3-int8", "piper-pt-br-cadu-medium", "piper-pt-br-faber-medium", "kokoro-82m-int8-v1.0");
+    static final List<String> TTS_ORDER = Arrays.asList("supertonic-3-compacto", "supertonic-3-int8", "piper-pt-br-cadu-medium", "piper-pt-br-faber-medium", "kokoro-82m-int8-v1.0");
 
     private final Core core;
     private final SharedPreferences prefs;
@@ -250,7 +255,7 @@ final class VoiceStack {
     /** From the next sentence on. The wake word and the name of the assistant do not change with the voice. */
     void setProfile(tech.elonext.ai.voice.VoiceProfile p) {
         SharedPreferences.Editor e = prefs.edit().putString(PROFILE, p.name());
-        if (speaks(TTS_ORDER.get(0))) e.putString("voice_tts", TTS_ORDER.get(0));
+        for (String id : TTS_ORDER.subList(0, 2)) if (speaks(id)) { e.putString("voice_tts", id); break; }
         e.apply();
     }
 
@@ -815,6 +820,8 @@ final class VoiceStack {
         if (states.state() == State.STOPPED) for (View v : others) v.onState("microfone desligado");
     }
     private volatile long lastUse = android.os.SystemClock.elapsedRealtime();
+    /** Time since the recognizer last heard something. */
+    long quietMs() { return android.os.SystemClock.elapsedRealtime() - asr.used; }
     long idleMs() { return android.os.SystemClock.elapsedRealtime() - lastUse; }
 
     boolean listening() { AudioCapture c = capture; return c != null && c.running(); }
@@ -852,7 +859,7 @@ final class VoiceStack {
             if (expired) control(() -> { closeAfterTurn(); settleNow("fim da conversa"); });
         }
         @Override public void onRecognizing() { states.to(State.RECOGNIZING, "reconhecendo"); Dictation t = dictation; if (t != null) t.recognizing(); }
-        @Override public void onSpeechStart() { Dictation t = dictation; if (t != null) t.speech(); states.to(State.LISTENING, "voz detectada"); view.onState("ouvindo"); }
+        @Override public void onSpeechStart() { Dictation t = dictation; if (t != null) t.speech(); if (!asr.loaded()) asr.preload(); states.to(State.LISTENING, "voz detectada"); view.onState("ouvindo"); }
         @Override public void onWake() { states.to(State.LISTENING, "palavra de ativação"); view.onState("conversa aberta"); }
         @Override public void onBargeIn() { interrupt(); states.to(State.LISTENING, "interrompido"); view.onState("interrompido: ouvindo"); }
         @Override public void onIgnored(VoiceDiagnostics.Turn d) {
@@ -1186,11 +1193,13 @@ final class VoiceStack {
         interface Loader { SpeechEngines.Recognizer load(); }
         private Loader loader; private String id = "";
         private volatile SpeechEngines.Recognizer r;
+        volatile long used = android.os.SystemClock.elapsedRealtime();
 
         @Override public boolean ready() { return r != null; }
         synchronized void setLoader(Loader l, String id) { loader = l; this.id = id; }
         @Override public String id() { return id; }
         @Override public synchronized String transcribe(float[] pcm, int sampleRate) {
+            used = android.os.SystemClock.elapsedRealtime();
             if (r == null) { if (loader == null) return ""; r = loader.load(); }
             return r.transcribe(pcm, sampleRate);
         }
@@ -1199,7 +1208,7 @@ final class VoiceStack {
         void preload() {
             Thread t = new Thread(() -> {
                 // A failed preload is already reported to the Guardian by the loader; it must not end the app.
-                try { synchronized (this) { if (r == null && loader != null) r = loader.load(); } } catch (RuntimeException | UnsatisfiedLinkError ignored) { }
+                try { synchronized (this) { used = android.os.SystemClock.elapsedRealtime(); if (r == null && loader != null) r = loader.load(); } } catch (RuntimeException | UnsatisfiedLinkError ignored) { }
             }, "elx-asr-load");
             t.setDaemon(true);
             t.start();
