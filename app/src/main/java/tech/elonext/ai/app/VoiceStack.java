@@ -67,9 +67,16 @@ final class VoiceStack {
     }
 
     static final String VAD = "silero-vad-v5", ESPEAK = "espeak-ng-data-pt";
+    /** Lets the recognizer that came in the app be told names; it is read the same way as the model, from inside the app. */
+    private static final String PIECES = "elonext/voz/parakeet.vocab";
     /** Every recognizer the app offers; which one comes first is up to what this phone holds ({@link #recognizers}). */
-    static final List<String> ASR_ORDER = Arrays.asList("parakeet-tdt-0.6b-v3-int8", "whisper-base-int8");
-    List<String> recognizers() { return core.tier().recognizers(ASR_ORDER.get(0), ASR_ORDER.get(1)); }
+    static final List<String> ASR_ORDER = Arrays.asList("parakeet-v3-compacto", "parakeet-tdt-0.6b-v3-int8", "whisper-base-int8");
+    /** The one that came in the app first: it takes no space of its own. The others only if the owner installed and chose them. */
+    List<String> recognizers() {
+        List<String> r = new ArrayList<>(core.tier().recognizers(ASR_ORDER.get(1), ASR_ORDER.get(2)));
+        if (core.installer.comesInApp(ASR_ORDER.get(0))) r.add(0, ASR_ORDER.get(0));
+        return r;
+    }
     /** Speaker model and the values measured for it (SpeakerIT, FLEURS pt_br dev, host x86_64; not the phone). */
     static final String SPEAKER = "campplus-sv-en-16k";
     static final double SPEAKER_THRESHOLD = 0.50;   // 5th percentile of the owner's 1.5 s scores: owner refused 2.2 %
@@ -85,7 +92,7 @@ final class VoiceStack {
      * The voices, the one used without a choice first. Measured on the POCO (T67): Cadu starts a sentence in 0.2 to 0.7 s;
      * Kokoro takes longer to make a sentence than to say it (5.1 s for 3.5 s of speech), so it is a choice of the owner.
      */
-    static final List<String> TTS_ORDER = Arrays.asList("piper-pt-br-cadu-medium", "piper-pt-br-faber-medium", "kokoro-82m-int8-v1.0");
+    static final List<String> TTS_ORDER = Arrays.asList("supertonic-3-compacto", "supertonic-3-int8", "piper-pt-br-cadu-medium", "piper-pt-br-faber-medium", "kokoro-82m-int8-v1.0");
 
     private final Core core;
     private final SharedPreferences prefs;
@@ -118,7 +125,7 @@ final class VoiceStack {
     private String ttsId = "", asrId = "";
     private volatile AudioCapture capture;
     private AudioPlayer player;
-    private volatile SpeechOutput output;     // own neural voice
+    private volatile BackedOutput output;     // own neural voice
     private volatile SpokenOutput phone;      // the phone's voice, opened only if needed
     private volatile Listener listener;
     private volatile Dictation dictation;
@@ -129,6 +136,9 @@ final class VoiceStack {
     private volatile String stage = "";
     private final Backchannel backchannel = new Backchannel();
     private final Object speechLock = new Object();
+    private final tech.elonext.ai.voice.WakeReply replies = new tech.elonext.ai.voice.WakeReply();
+    private volatile boolean greeting;   // the reply to the name is being said: the owner's next word ends it
+    private volatile long spokeUp;       // when the owner last started to speak
     private final Handler timer = new Handler(Looper.getMainLooper());
     private final BackgroundEngine states;
     private volatile boolean handsFree;
@@ -170,6 +180,14 @@ final class VoiceStack {
             if ("elonext".equalsIgnoreCase(prefs.getString("voice_wake", "").trim())) e.remove("voice_wake");
             e.apply();
         }
+        // Until 0.18.2 the answers came silent and the first setup saved that "off" by itself: called from another
+        // application, the assistant listened and said nothing. Whoever had chosen the sound keeps the echo removal too.
+        if (!prefs.getBoolean("voice_speak_default", false)) {
+            SharedPreferences.Editor e = prefs.edit().putBoolean("voice_speak_default", true);
+            if (!prefs.getBoolean("voice_speak", false)) e.remove("voice_speak");
+            else if (!prefs.contains("voice_aec")) e.putBoolean("voice_aec", true);
+            e.apply();
+        }
     }
 
     /** The screen in front. The notification, the tile and the assistant session watch with {@link #addView}. */
@@ -191,8 +209,8 @@ final class VoiceStack {
     static final String NAMES_HINT = "Nomes longos funcionam melhor: “Jarvis” e “Assistente” foram os mais reconhecidos. “IT” é curto e falha mais.";
     /** The names that wake it, as the owner reads them ("Elonext, IT, Jarvis, Javis"). */
     String wakeNames() { return String.join(", ", WakeWord.names(prefs.getString("voice_wake", null))); }
-    /** Answers are spoken only after the owner turned the sound on (Motion System V4: silent by default). */
-    boolean spokenAnswers() { return prefs.getBoolean("voice_speak", false); }
+    /** Who speaks is answered by voice, until the owner turns on the silent mode. */
+    boolean spokenAnswers() { return prefs.getBoolean("voice_speak", true); }
     /** Ends what is being said; the work behind it goes on. */
     void hush() { silence(); }
 
@@ -231,13 +249,51 @@ final class VoiceStack {
 
     /** Own recognition needs the detector and one recognizer; speech needs a voice and the phoneme data. */
     boolean recognitionInstalled() { return installed(VAD) != null && firstInstalled(recognizers(), null) != null && core.ai.guardian.allow("asr"); }
-    boolean speechInstalled() { return installed(ESPEAK) != null && firstInstalled(TTS_ORDER, null) != null && core.ai.guardian.allow("tts"); }
+    boolean speechInstalled() { return voiceInUse() != null ; }
+
+    /** The older voices need the phoneme data; TITAN and NOVA do not. */
+    private boolean speaks(String id) { return installed(id) != null && (id.startsWith("supertonic") || installed(ESPEAK) != null); }
+
+    /** The voice engine the owner chose, or the best one on this phone; null when there is none. */
+    String voiceInUse() {
+        String chosen = prefs.getString("voice_tts", null);
+        if (chosen != null && TTS_ORDER.contains(chosen) && speaks(chosen)) return chosen;
+        for (String id : TTS_ORDER) if (speaks(id)) return id;
+        return null;
+    }
+
+    static final String PROFILE = "voice_profile";
+    tech.elonext.ai.voice.VoiceProfile profile() { return tech.elonext.ai.voice.VoiceProfile.of(prefs.getString(PROFILE, null)); }
+
+    /** From the next sentence on. The wake word and the name of the assistant do not change with the voice. */
+    void setProfile(tech.elonext.ai.voice.VoiceProfile p) {
+        SharedPreferences.Editor e = prefs.edit().putString(PROFILE, p.name());
+        for (String id : TTS_ORDER.subList(0, 2)) if (speaks(id)) { e.putString("voice_tts", id); break; }
+        e.apply();
+    }
+
+    private int speaker(String engine) {
+        if (engine.startsWith("kokoro") && !prefs.contains(PROFILE)) return prefs.getInt("voice_speaker", 42);
+        return profile().speaker(engine);
+    }
+
+    /** Says the sample with the engine that will really answer. False: that voice is not on this phone. */
+    boolean preview(tech.elonext.ai.voice.VoiceProfile p, float speed, String owner) {
+        if (!speechInstalled()) return false;
+        loadVoice();
+        BackedOutput o = output;
+        if (o == null || !p.fits(ttsId)) return false;
+        o.setSpeaker(p.speaker(ttsId)); o.setSpeed(speed);      // the saved choice comes back with the next answer
+        long gen = begin(o);
+        for (SpeechPlanner.Chunk c : planner().plan(p.sample(owner))) o.enqueue(gen, c);
+        return true;
+    }
 
     String status() {
         StringBuilder b = new StringBuilder();
         b.append("reconhecimento: ").append(recognitionInstalled() ? firstInstalled(recognizers(), prefs.getString("voice_asr", null)) : "modelos próprios não instalados (usa o do sistema)");
         AudioCapture capture = this.capture; Listener listener = this.listener;
-        b.append("\nvoz: ").append(speechInstalled() ? firstInstalled(TTS_ORDER, prefs.getString("voice_tts", null)) : "voz neural não instalada (usa a do sistema)");
+        b.append("\nvoz: ").append(speechInstalled() ? profile().name() + " em " + voiceInUse() : "voz neural não instalada (usa a do sistema)").append(made.isEmpty() ? "" : " · " + made);
         if (capture != null) b.append("\nmicrofone: ").append(String.join(", ", capture.effects()));
         if (listener != null) b.append("\nmodo: ").append(listener.mode()).append(" · ganho ")
                 .append(Math.round(listener.frontEnd().gainDb())).append(" dB · ruído ").append(Math.round(listener.frontEnd().noiseDb()))
@@ -257,7 +313,7 @@ final class VoiceStack {
             vad = new tech.elonext.ai.voice.GuardedVad(SherpaVoice.silero(new File(v), 1));
         }
         String a = firstInstalled(recognizers(), prefs.getString("voice_asr", null));
-        if (a == null) throw new IllegalStateException("nenhum reconhecedor instalado");
+        if (a == null) throw new IllegalStateException("a parte que entende a fala não está instalada");
         final String den = USE_DENOISER ? installed(DENOISER) : null;
         String key = den == null ? a : a + "+" + DENOISER;
         if (!key.equals(asrId)) {
@@ -266,7 +322,7 @@ final class VoiceStack {
             asr.setLoader(() -> {
                 // Guardian (§14): a recognizer that fails to load backs off; meanwhile the system recognizer is used.
                 try {
-                    SpeechEngines.Recognizer r = id.startsWith("whisper") ? SherpaVoice.whisper(new File(path), threads()) : SherpaVoice.parakeet(new File(path), threads());
+                    SpeechEngines.Recognizer r = id.startsWith("whisper") ? SherpaVoice.whisper(new File(path), threads()) : SherpaVoice.parakeet(new File(path), path.startsWith("apk:") ? PIECES : null, threads());
                     if (den != null) {
                         // The denoiser is optional: if it fails to load, recognition goes on without it.
                         try { r = SpeechEngines.denoised(r, SherpaVoice.gtcrn(new File(den), 1)); }
@@ -285,13 +341,13 @@ final class VoiceStack {
 
     private synchronized void loadVoice() {
         lastUse = android.os.SystemClock.elapsedRealtime();
-        String t = firstInstalled(TTS_ORDER, prefs.getString("voice_tts", null));
-        if (t != null && installed(ESPEAK) != null && core.ai.guardian.allow("tts") && !t.equals(ttsId)) {
+        String t = voiceInUse();
+        if (t != null && !t.equals(ttsId) && core.ai.guardian.allow("tts")) {
             if (output != null) { output.close(); output = null; }
             if (tts != null) { tts.close(); tts = null; ttsId = ""; }
-            File dir = new File(installed(t)), esp = new File(installed(ESPEAK));
+            File dir = new File(installed(t)), esp = t.startsWith("supertonic") ? null : new File(installed(ESPEAK));
             try {
-                tts = t.startsWith("kokoro") ? SherpaVoice.kokoro(dir, esp, 2) : SherpaVoice.piper(dir, esp, 2);
+                tts = esp == null ? SherpaVoice.supertonic(dir, 2) : t.startsWith("kokoro") ? SherpaVoice.kokoro(dir, esp, 2) : SherpaVoice.piper(dir, esp, 2);
                 core.ai.guardian.success("tts");
             } catch (RuntimeException | UnsatisfiedLinkError e) {
                 // The own voice failed: report and back off; answers are spoken by the system voice meanwhile.
@@ -300,12 +356,12 @@ final class VoiceStack {
                 return;
             }
             ttsId = t;
-            if (player == null) { player = new AudioPlayer(core.context); player.setLevels(rms -> view.onSpeakLevel(rms)); player.setOnFocusLost(this::silence); }
-            output = new SpeechOutput(tts, player, voiceListener);
+            if (player == null) { player = new AudioPlayer(core.context); player.setLevels(rms -> view.onSpeakLevel(rms)); player.setOnFocusLost(this::silence); player.setOnUnheard(this::unheard); }
+            output = new BackedOutput(tts, player, voiceListener, this::phoneVoice, this::handedOver);
         }
         if (output != null) {
             output.setSpeed(prefs.getFloat("voice_speed", 1.0f));
-            output.setSpeaker(t != null && t.startsWith("kokoro") ? prefs.getInt("voice_speaker", 42) : 0);
+            output.setSpeaker(speaker(ttsId));
             player.setVolume(prefs.getFloat("voice_volume", 1.0f));
         }
     }
@@ -313,14 +369,43 @@ final class VoiceStack {
     private final SpeechOutput.Listener voiceListener = new SpeechOutput.Listener() {
         @Override public void onSpeaking(boolean on) { speakingChanged(on); }
         @Override public void onError(String m) { view.onError(m); }
+        @Override public void onMade(int waitedMs, int soundMs) {
+            core.ai.guardian.success("tts");
+            made = String.format(java.util.Locale.ROOT, "%.1f s de fala após %.1f s de espera", soundMs / 1000f, waitedMs / 1000f);
+        }
     };
+    /** How long the last sentence of the own voice took; only in the status text. */
+    private volatile String made = "";
+
+    /** The own voice could not make a sentence: the phone's says it and the rest of the answer. */
+    private void handedOver(String why) {
+        core.ai.audit.record("voice", "app", "voz própria não falou, usei a do aparelho: " + why);
+        if (!BackedOutput.LATE.equals(why)) core.ai.guardian.failure("tts", why);
+    }
+
+    /** Starts an answer in that voice; the phone's, still finishing the one before, stops. */
+    private long begin(SpokenOutput out) {
+        SpokenOutput p = phone;
+        if (p != null && p != out) p.cancel();
+        return out.begin();
+    }
+
+    /** The answer was made and nobody will hear it: said on the screen instead of looking like nothing happened. */
+    private void unheard(String why) {
+        core.ai.audit.record("voice", "app", "resposta sem som: " + why);
+        view.onError(AudioPlayer.SILENT.equals(why) ? "Respondi, mas o volume de mídia está no zero. Aumente o volume para me ouvir."
+            : "O Android pode ter segurado o som da resposta. Se você não ouviu, abra o ELONEXT e peça de novo.");
+    }
 
     /** The voice that answers now: the own one when installed, the phone's otherwise. Never null, never slow. */
     private SpokenOutput mouth() {
         SpokenOutput o = output;
-        if (o != null) return o;
+        return o != null ? o : phoneVoice();
+    }
+
+    private SpokenOutput phoneVoice() {
         synchronized (speechLock) {
-            if (phone == null) phone = SystemVoice.create(core.context, voiceListener, this::silence);
+            if (phone == null) phone = SystemVoice.create(core.context, voiceListener, this::silence, this::unheard);
             phone.setSpeed(prefs.getFloat("voice_speed", 1.0f));
             phone.setVolume(prefs.getFloat("voice_volume", 1.0f));
             return phone;
@@ -341,7 +426,7 @@ final class VoiceStack {
      */
     java.util.List<tech.elonext.ai.voice.FileTranscriber.Segment> transcribeFile(tech.elonext.ai.voice.FileTranscriber.PcmSource src,
             tech.elonext.ai.voice.FileTranscriber.Progress progress, java.util.function.BooleanSupplier cancelled) throws java.io.IOException {
-        if (!recognitionInstalled()) throw new java.io.IOException("instale o detector de voz e um reconhecedor na tela Modelos");
+        if (!recognitionInstalled()) throw new java.io.IOException("baixe a voz em Ajustes › Voz e fala");
         recording = true;
         try { return transcribeLoaded(src, progress, cancelled); } finally { recorded(); }
     }
@@ -379,12 +464,12 @@ final class VoiceStack {
     // ---------------------------------------------------------------- listening
 
     /** Wanted by the owner and offered by this phone. Many models do not offer it: there the microphone waits for the answer to end. */
-    boolean echoCancel() { return prefs.getBoolean("voice_aec", true) && android.media.audiofx.AcousticEchoCanceler.isAvailable(); }
+    boolean echoCancel() { return prefs.getBoolean("voice_aec", false) && android.media.audiofx.AcousticEchoCanceler.isAvailable(); }
 
     /**
      * Whether the microphone has to remove the assistant's own voice now. The source that does it (VOICE_COMMUNICATION) is
-     * tuned for a mouth next to the phone and makes who speaks from a distance quieter, so it is used only when answers
-     * are spoken; with them off, which is the default, the microphone is the one made for recognizing speech.
+     * tuned for a mouth next to the phone and makes who speaks from a distance quieter, so it is used only when the owner
+     * asked to interrupt by speaking; by default the microphone is the one made for recognizing speech, and a tap interrupts.
      */
     private boolean removesOwnVoice() { return echoCancel() && spokenAnswers(); }
 
@@ -545,6 +630,11 @@ final class VoiceStack {
         if (d != null) d.failed(nothingHeard);
     }
 
+    /** Names for a sentence that was not understood. Built then, so a new app counts at once; the phone's contacts are never read. */
+    private String spokenNames() {
+        return tech.elonext.ai.voice.SpokenNames.list(WakeWord.names(prefs.getString("voice_wake", null)), core.executor.launchableApps().keySet(), core.ai.taughtNames());
+    }
+
     private void openMicrophone(Listener.Mode first) {
         if (listener == null) {
             Endpointer.Config cfg = new Endpointer.Config();
@@ -556,9 +646,10 @@ final class VoiceStack {
             listener = new Listener(vad, asr, fe, ep, WakeWord.fromList(prefs.getString("voice_wake", null)), diagnostics, sink, System::currentTimeMillis, cfg);
             listener.setSessionMs(prefs.getInt("voice_session_s", 25) * 1000L);
             listener.setWholeOrder(core.ai::wholeOrder);
+            listener.setNames(this::spokenNames);
         }
         Dictation asked = dictation;
-        listener.setSettled(asked == null || asked.order() ? core.ai::knownOrder : null);   // dictated text is not an order
+        listener.setSettled(asked == null || asked.order() ? core.ai::understood : null);   // dictated text is not an order
         listener.setLight(game);
         if (!asr.loaded()) asr.preload();
         listener.setPartialEveryMs(partialsOn() ? PARTIAL_MS : 0);
@@ -777,6 +868,8 @@ final class VoiceStack {
         if (states.state() == State.STOPPED) for (View v : others) v.onState("microfone desligado");
     }
     private volatile long lastUse = android.os.SystemClock.elapsedRealtime();
+    /** Time since the recognizer last heard something. */
+    long quietMs() { return android.os.SystemClock.elapsedRealtime() - asr.used; }
     long idleMs() { return android.os.SystemClock.elapsedRealtime() - lastUse; }
 
     boolean listening() { AudioCapture c = capture; return c != null && c.running(); }
@@ -787,13 +880,18 @@ final class VoiceStack {
         core.ai.cancel();
     }
 
+    /** One of the two answers to a question that waits, given by touch in the capsule: the same way as if it had been said. */
+    void reply(String word) { if (!busy) control(() -> answer(word, new VoiceDiagnostics.Turn())); }
+
     private void speakingChanged(boolean on) {
+        if (!on && speaking()) return;     // one voice ended and the other goes on: the microphone still hears the assistant
         Listener l = listener;
         AudioCapture mic = capture;
         if (mic != null && mic.running() ? mic.cancelsEcho() : echoCancel()) { if (l != null) l.setSpeaking(on); if (muted) mutedUntil = System.currentTimeMillis(); }
         else if (on) { mutedUntil = Long.MAX_VALUE / 2; muted = true; }
         else mutedUntil = System.currentTimeMillis();
         if (on) { if (states.state() != State.STOPPED) states.to(State.SPEAKING, "falando"); view.onState("falando"); return; }
+        greeting = false;
         lastUse = android.os.SystemClock.elapsedRealtime();
         if (l != null) l.touch();
         if (busy) { if (states.state() == State.SPEAKING) { states.to(State.THINKING, "preparando o resto"); view.onState("pensando"); } }
@@ -813,9 +911,12 @@ final class VoiceStack {
             last = m;
             if (expired) control(() -> { closeAfterTurn(); settleNow("fim da conversa"); });
         }
-        @Override public void onRecognizing() { states.to(State.RECOGNIZING, "reconhecendo"); Dictation t = dictation; if (t != null) t.recognizing(); }
-        @Override public void onSpeechStart() { Dictation t = dictation; if (t != null) t.speech(); states.to(State.LISTENING, "voz detectada"); view.onState("ouvindo"); }
+        @Override public void onRecognizing() { if (addressed()) states.to(State.RECOGNIZING, "reconhecendo"); Dictation t = dictation; if (t != null) t.recognizing(); }
+        @Override public void onSpeechStart() { spokeUp = android.os.SystemClock.elapsedRealtime(); if (greeting) { greeting = false; silence(); } Dictation t = dictation; if (t != null) t.speech(); if (!asr.loaded()) asr.preload(); if (addressed()) { states.to(State.LISTENING, "voz detectada"); view.onState("ouvindo"); } }
+        /** Waiting for the name, "ouvindo" at every voice in the room looked like a request that got no answer. */
+        private boolean addressed() { Listener l = listener; return l != null && l.addressed(); }
         @Override public void onWake() { states.to(State.LISTENING, "palavra de ativação"); view.onState("conversa aberta"); }
+        @Override public void onCalled() { final long at = android.os.SystemClock.elapsedRealtime(); control(() -> greet(at)); }
         @Override public void onBargeIn() { interrupt(); states.to(State.LISTENING, "interrompido"); view.onState("interrompido: ouvindo"); }
         @Override public void onIgnored(VoiceDiagnostics.Turn d) {
             // Homologação 0.3.0: ignored speech left no trace on screen. Say why, and what was heard.
@@ -823,6 +924,7 @@ final class VoiceStack {
             if (asked != null) { asked.measured(d); dictationFailed(true); }
             keepTurns();
             if (!busy && !speaking()) states.to(restingState(), "fala ignorada");
+            if (asked == null && d.addressed && d.voicedMs >= SPOKE_MS && d.text != null && d.text.isEmpty()) control(VoiceStack.this::askAgain);
             String heard = d.text == null || d.text.isEmpty() ? "" : " (ouvi: \u201c" + (d.text.length() > 40 ? d.text.substring(0, 40) + "…" : d.text) + "\u201d)";
             view.onState("não respondi: " + d.reason + heard);
             if (!handsFree) control(() -> { closeAfterTurn(); if (!listening()) settleNow("fala ignorada"); });
@@ -841,16 +943,47 @@ final class VoiceStack {
 
     // ---------------------------------------------------------------- answering
 
+    /** After this long the owner is already speaking, or gave up: a late "fala, senhor" would only get in the way. */
+    private static final long GREET_MS = 2500;
+
+    /** "IT." → "Fala, senhor.", in the owner's voice of choice. The conversation is already open and goes on listening. */
+    private void greet(long at) {
+        if (!spokenAnswers() || busy || speaking() || dictation != null || !sessionOpen()) return;
+        SpokenOutput out = mouthSoon();
+        if (spokeUp > at || busy || android.os.SystemClock.elapsedRealtime() - at > GREET_MS) return;
+        long gen = begin(out);
+        greeting = true;
+        for (SpeechPlanner.Chunk c : planner().plan(replies.called(core.ai.personality()))) out.enqueue(gen, c);
+    }
+
+    /** Voice long enough to have been a request, not a cough. */
+    private static final int SPOKE_MS = 400;
+    private volatile boolean askedAgain;
+
+    /** Called by name or by a tap, and nothing was understood: silence would look broken. Once, until something is understood. */
+    private void askAgain() {
+        if (askedAgain || !spokenAnswers() || busy || speaking() || dictation != null) return;
+        final long at = android.os.SystemClock.elapsedRealtime();
+        SpokenOutput out = mouthSoon();
+        State now = states.state();
+        if (spokeUp > at || busy || now == State.PAUSED || now == State.STOPPED) return;
+        askedAgain = true;
+        long gen = begin(out);
+        for (SpeechPlanner.Chunk c : planner().plan(sessionOpen() ? "Não entendi. Pode repetir?" : "Não entendi. Toque e fale de novo.")) out.enqueue(gen, c);
+    }
+
     private void answer(String text, VoiceDiagnostics.Turn d) {
+        askedAgain = false;
         final long turn = turns.incrementAndGet();
         if (busy) { core.ai.cancel(); }
         busy = true;
+        greeting = false;
         stage = "";
         view.onUser(text);
         states.to(State.THINKING, "turno reconhecido");
         view.onState("pensando");
         final SpokenOutput out = spokenAnswers() ? mouthSoon() : null;
-        final long gen = out != null ? out.begin() : 0;
+        final long gen = out != null ? begin(out) : 0;
         final SpeechPlanner planner = planner();
         backchannel.setEnabled(prefs.getBoolean("voice_backchannel", true));
         backchannel.turnStarted(System.currentTimeMillis());
@@ -872,8 +1005,11 @@ final class VoiceStack {
                 StringBuilder streamed = new StringBuilder();
                 final long began = android.os.SystemClock.elapsedRealtime();
                 r = core.ai.handle(Request.spoken(text), new Intelligence.Sink() {
+                    private boolean accepted;
                     @Override public void stage(String s) {
                         boolean acting = "executando".equals(s);
+                        // Only that it was heard and started; what happened is said at the end, by whoever did it.
+                        if (acting && !accepted && turns.get() == turn) { accepted = true; String ok = replies.accepted(core.ai.personality()); if (!ok.isEmpty()) say(out, gen, planner.plan(ok)); }
                         spoken.acting(acting);
                         if (acting) states.to(State.EXECUTING, "executando um comando");
                         else if (states.state() == State.EXECUTING) states.to(State.THINKING, s);
@@ -947,7 +1083,7 @@ final class VoiceStack {
     boolean speak(String text) {
         if (speechInstalled()) try { loadVoice(); } catch (RuntimeException | UnsatisfiedLinkError e) { core.ai.audit.record("voice", "app", "voz própria não abriu: " + e.getMessage()); }
         SpokenOutput out = mouth();
-        long gen = out.begin();
+        long gen = begin(out);
         for (SpeechPlanner.Chunk c : planner().plan(text)) out.enqueue(gen, c);
         return true;
     }
@@ -989,7 +1125,7 @@ final class VoiceStack {
             byte[] box = new KeystoreSealer().seal(g.toJson().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             prefs.edit().putString("voice_speaker_gate_sealed", android.util.Base64.encodeToString(box, android.util.Base64.NO_WRAP)).remove("voice_speaker_gate").apply();
         } catch (Exception e) {
-            throw new IllegalStateException("não consegui proteger o perfil de voz no Keystore deste aparelho", e);
+            throw new IllegalStateException("não consegui guardar o perfil de voz com segurança neste celular", e);
         }
     }
 
@@ -1035,7 +1171,7 @@ final class VoiceStack {
      * is kept (sealed in the Keystore), never the audio.
      */
     void enrollSpeaker(EnrollStep ui) throws InterruptedException {
-        if (!speakerInstalled()) { ui.onProblem("Falta o modelo de locutor (CAM++). Instale em Módulos › Modelos e volte aqui.", null); return; }
+        if (!speakerInstalled()) { ui.onProblem("Falta a parte que reconhece vozes. Baixe em Capacidades › Modelos e volte aqui.", null); return; }
         boolean wasListening = listening() && handsFree;
         recording = true;
         try {
@@ -1117,7 +1253,7 @@ final class VoiceStack {
         String said;
         recording = true;
         try {
-            for (int i = 0; i < 80 && output != null && output.speaking(); i++) Thread.sleep(100);
+            for (int i = 0; i < 80 && speaking(); i++) Thread.sleep(100);
             stop();
             float[] pcm = record(tech.elonext.ai.voice.AmbientSounds.RECORD_SECONDS, "", s -> { });
             try (SpeechEngines.SoundTagger tagger = SherpaVoice.sounds(new File(dir), 2)) {
@@ -1148,20 +1284,27 @@ final class VoiceStack {
         interface Loader { SpeechEngines.Recognizer load(); }
         private Loader loader; private String id = "";
         private volatile SpeechEngines.Recognizer r;
+        volatile long used = android.os.SystemClock.elapsedRealtime();
 
         @Override public boolean ready() { return r != null; }
         synchronized void setLoader(Loader l, String id) { loader = l; this.id = id; }
         @Override public String id() { return id; }
         @Override public synchronized String transcribe(float[] pcm, int sampleRate) {
+            used = android.os.SystemClock.elapsedRealtime();
             if (r == null) { if (loader == null) return ""; r = loader.load(); }
             return r.transcribe(pcm, sampleRate);
         }
+        @Override public synchronized String transcribe(float[] pcm, int sampleRate, String names) {
+            used = android.os.SystemClock.elapsedRealtime();
+            return r == null ? transcribe(pcm, sampleRate) : r.transcribe(pcm, sampleRate, names);
+        }
+        @Override public boolean usesNames() { SpeechEngines.Recognizer now = r; return now != null && now.usesNames(); }
         boolean loaded() { return r != null; }
         synchronized void release() { if (r != null) { r.close(); r = null; } }
         void preload() {
             Thread t = new Thread(() -> {
                 // A failed preload is already reported to the Guardian by the loader; it must not end the app.
-                try { synchronized (this) { if (r == null && loader != null) r = loader.load(); } } catch (RuntimeException | UnsatisfiedLinkError ignored) { }
+                try { synchronized (this) { used = android.os.SystemClock.elapsedRealtime(); if (r == null && loader != null) r = loader.load(); } } catch (RuntimeException | UnsatisfiedLinkError ignored) { }
             }, "elx-asr-load");
             t.setDaemon(true);
             t.start();

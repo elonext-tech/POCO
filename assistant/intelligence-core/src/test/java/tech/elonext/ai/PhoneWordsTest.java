@@ -24,6 +24,9 @@ class PhoneWordsTest {
             return m;
         }
         @Override public DeviceCommands.Result execute(DeviceCommands.Command c, String pkg) { ran.add(c.kind + " " + new TreeMap<>(c.args) + (pkg == null ? "" : " " + pkg)); return new DeviceCommands.Result(true, said); }
+        boolean file;   // the build installed from a file: no notification reading, no touching other apps
+        @Override public String unavailable(Kind k) { return file && (k == Kind.REPLY || k == Kind.TOUCH || k == Kind.NOTICES) ? "não tem" : null; }
+        @Override public String unavailable(DeviceCommands.Command c) { return "home:".equals(c.arg("steps")) ? null : unavailable(c.kind); }
         @Override public String missing(Kind k) { return missing.contains(k) ? "falta permissão" : null; }
         @Override public String[] replyTarget(String name) { return name == null || name.equalsIgnoreCase("ana") ? target : null; }
     }
@@ -35,6 +38,16 @@ class PhoneWordsTest {
     { ai.setDeviceExecutor(fx); }
     Response say(String s) { now.addAndGet(200_000); return ai.handle(Request.text(s), null); }
     String ran(String s) { fx.ran.clear(); String t = say(s).text; return fx.ran.isEmpty() ? "nada: " + t : String.join("; ", fx.ran); }
+
+    @Test void withoutTheSpecialAccessesTheRequestTakesAndroidsOwnWay() {
+        fx.file = true;
+        assertEquals("CHAT {app=whatsapp, name=Ana, text=Já estou indo}", ran("responde a Ana dizendo Já estou indo"), "o texto pronto no aplicativo, e o envio é do dono");
+        assertEquals("OPEN_APP {app=whatsapp} wa", ran("abre o WhatsApp e clica em conversas"));
+        assertTrue(say("abre o WhatsApp e clica em conversas").text.contains("O toque dentro dele fica com você"));
+        assertEquals("TOUCH {steps=home:}", ran("fecha o aplicativo"), "a tela inicial abre por um pedido comum do Android");
+        assertTrue(ran("rola a tela para baixo").startsWith("nada: não tem"), "sem caminho oficial, diz que não tem");
+        assertTrue(ran("lê minhas notificações").startsWith("nada: não tem"));
+    }
 
     @Test void readsCalendarNotificationsAndPhone() {
         assertEquals("CALENDAR {range=today}", ran("o que eu tenho na agenda hoje"));

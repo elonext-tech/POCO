@@ -6,6 +6,14 @@ public class OfflineRecognizer {
     private long ptr = 0;
     private final OfflineRecognizerConfig config;
 
+    /** ELONEXT: reads the files from inside the app (android.content.res.AssetManager), with no copy on the phone. */
+    public OfflineRecognizer(Object assetManager, OfflineRecognizerConfig config) {
+        LibraryLoader.maybeLoad();
+        ptr = newFromAsset(assetManager, config);
+        if (ptr == 0) throw new IllegalArgumentException("Invalid OfflineRecognizerConfig: failed to create native OfflineRecognizer");
+        this.config = config;
+    }
+
     public OfflineRecognizer(OfflineRecognizerConfig config) {
         LibraryLoader.maybeLoad();
         ptr = newFromFile(config);
@@ -68,6 +76,8 @@ public class OfflineRecognizer {
     private native void delete(long ptr);
 
     private native long newFromFile(OfflineRecognizerConfig config);
+
+    private native long newFromAsset(Object assetManager, OfflineRecognizerConfig config);
 
     private native long createStream(long ptr);
 

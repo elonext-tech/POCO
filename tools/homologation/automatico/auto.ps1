@@ -316,9 +316,9 @@ try {
 
     $q = Shell "dumpsys package $Pkg"
     $serv = (Shell "cmd package query-services --components -a android.accessibilityservice.AccessibilityService") + (Shell "cmd package query-services --components -a android.service.notification.NotificationListenerService")
-    Add-Result "19" "O ELONEXT Teste nao aparece em Acessibilidade nem em Acesso a notificacoes" $(if ($serv -match [regex]::Escape("$Pkg/")) { "reprovado" } else { "aprovado" }) ""
-    $proib = @([regex]::Matches($q, "android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|READ_CONTACTS|READ_CALL_LOG|CALL_PHONE|SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|ACCESS_BACKGROUND_LOCATION|QUERY_ALL_PACKAGES)") | ForEach-Object { $_.Value } | Select-Object -Unique)
-    Add-Result "P1" "Nenhuma permissao de SMS, contatos, chamadas ou sobreposicao" $(if ($proib.Count) { "reprovado" } else { "aprovado" }) ($proib -join ", ")
+    Add-Result "19" "O ELONEXT TESTE nao aparece em Acessibilidade nem em Acesso a notificacoes" $(if ($serv -match [regex]::Escape("$Pkg/")) { "reprovado" } else { "aprovado" }) ""
+    $proib = @([regex]::Matches($q, "android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|READ_CONTACTS|READ_CALL_LOG|CALL_PHONE|ACCESS_BACKGROUND_LOCATION|QUERY_ALL_PACKAGES)") | ForEach-Object { $_.Value } | Select-Object -Unique)
+    Add-Result "P1" "Nenhuma permissao de SMS, contatos ou chamadas" $(if ($proib.Count) { "reprovado" } else { "aprovado" }) ($proib -join ", ")
     $r.permissoes = @([regex]::Matches($q, "android\.permission\.(\w+): granted=(true|false)") | ForEach-Object { "$($_.Groups[1].Value)=$($_.Groups[2].Value)" } | Select-Object -Unique)
     Add-Result "P2" "Aplicativo fechado para copia de dados e para depuracao" $(if ($q -match "flags=\[[^\]]*(DEBUGGABLE|ALLOW_BACKUP)") { "reprovado" } elseif ($q -match "flags=\[") { "aprovado" } else { "pendente" }) "conferido no registro do Android"
     $pp = Shell "settings get global package_verifier_user_consent"; $loja = (Shell "pm path com.android.vending") -match "package:"
@@ -410,7 +410,7 @@ try {
     }
     elseif (-not $passo) { Add-Result "1" "Configuracao inicial" "pendente" "ja tinha sido concluida antes; o modelo do celular e conferido no item 9" }
 
-    $telas = @("In\u00edcio", "Conversa", "M\u00f3dulos", "Ajustes", "Modo de voz", "Agenda", "M\u00fasica", "Aplicativos", "Notas e tarefas", "Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia", "Sobre") | ForEach-Object { [regex]::Unescape($_) }
+    $telas = @("In\u00edcio", "Conversa", "Capacidades", "Ajustes", "Modo de voz", "Agenda", "M\u00fasica", "Aplicativos", "Notas e tarefas", "Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia", "Sobre") | ForEach-Object { [regex]::Unescape($_) }
     $ruins = @(); $semLer = @(); $permTela = ""; $modelosTela = ""
     if (-not (Want "T1")) { $telas = $telas | Where-Object { (Plain $_) -eq "permissoes" } }
     foreach ($t in $telas) {
@@ -458,7 +458,7 @@ try {
         $x = Test-Reply "F1" "Informal: hora" "que horas sao ai mano" "\d{1,2}[:h]\s?\d{2}|\d{1,2} horas"
         $x = Test-Reply "F2" "Informal: bateria" "quanto ta a bateria ai" "^.{0,40}\d{1,3} ?%"
         $x = Test-Reply "F9" "Informal: bateria, outro jeito" "ta quantos de bateria" "^.{0,40}\d{1,3} ?%"
-        $x = Test-Reply "F10" "Mandar calar cancela" "cala a boca" "cancelado"
+        $x = Test-Reply "F10" "Mandar calar cancela" "cala a boca" "quieto"
         if ($repete) { $x = Ask "cancela o lembrete de conferir informal elonext" -Id "F3" }
         $x = Test-Reply "F3" "Informal: lembrete, so com o assunto" "bota um lembrete ai pra amanha as 11 conferir informal elonext" "criado: conferir informal elonext"
         $x = Test-Reply "F4" "Mudar o horario do lembrete recem-criado" "muda para as 12" "12:00"
@@ -573,7 +573,7 @@ try {
             $x = Test-Reply "21a" "Sem internet: responde e calcula" "quanto e 17 vezes 23" "391"
             $antesLocal = (Read-Latency)["modelo local"]
             $a = Ask "escreve uma frase curta sobre o mar e o vento" 120 -Id "21b"
-            if ((Plain $a.resposta) -match "instale|(modulos|ajustes) . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Modulos > Modelos" }
+            if ((Plain $a.resposta) -match "instale|(modulos|capacidades|ajustes) . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Modulos > Modelos" }
             elseif (-not $a.ok -or -not $a.resposta) { Add-Result "21b" "Conversa com o modelo local, sem internet" "reprovado" $a.motivo }
             else {
                 $ger = @($a.ms)

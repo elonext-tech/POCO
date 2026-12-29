@@ -29,7 +29,7 @@ final class TasksScreen {
     static View build(MainActivity a, Core core) {
         View[] root = new View[1];
         LinearLayout col = a.page(root);
-        Ui.intro(col, "Organize seu dia.", "Tudo o que você precisa lembrar.");
+        Ui.intro(col, null, "Suas listas, notas, tarefas e lembretes.");
         Ui.add(col, Ui.segmented(a, new String[] {"Tarefas", "Notas"}, notes ? "Notas" : "Tarefas", p -> { notes = "Notas".equals(p); a.refresh(); }));
         if (notes) notes(a, core, col); else tasks(a, core, col);
         return Ui.withFooter(a, root[0], Ui.wide(a, R.drawable.ic_add, notes ? "Nova nota" : "Nova tarefa", v -> create(a, core)));

@@ -93,6 +93,13 @@ public final class MainActivity extends Activity {
     VoiceScreen voiceMode;
     private AgendaScreen agenda;
     private FrameLayout overlay;
+    private GhostCapsule capsule;
+    /** Under the header: the question that waits for a yes, wherever the owner is. */
+    private FrameLayout asking;
+    private Response pending;
+    private boolean gaming, online = true;
+    /** Ajustes › Movimento reduzido: the app's own switch, besides the one of Android. */
+    static final String CALM = "reduce_motion";
     /** The one character of the app: it moves between the home and the voice screen, never two at once. */
     RobotView robot;
     private final tech.elonext.ai.design.RobotDirector director = new tech.elonext.ai.design.RobotDirector();
@@ -140,10 +147,10 @@ public final class MainActivity extends Activity {
             }
             v.setPadding(l, t, r, b);
             boolean typing = Build.VERSION.SDK_INT >= 30 ? in.isVisible(android.view.WindowInsets.Type.ime()) : b > Ui.dp(this, 120);
-            if (typing != keyboard) { keyboard = typing; v.post(this::showTabs); }
+            if (typing != keyboard) { keyboard = typing; v.post(() -> { showTabs(); sync(); }); }
             return in;
         });
-        LinearLayout root = Ui.column(this);
+        LinearLayout root = Ui.stack(this);
         root.setBackgroundColor(Ui.BG);
         overlay.addView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -163,8 +170,14 @@ public final class MainActivity extends Activity {
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
         header.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         headerEnd = Ui.row(this);
+        capsule = new GhostCapsule(this, this::still);
+        capsule.setOnClickListener(v -> capsuleTapped());
+        header.addView(capsule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 48)));
         header.addView(headerEnd);
         root.addView(header, Ui.full());
+        asking = new FrameLayout(this);
+        asking.setPadding(m, 0, m, 0);
+        root.addView(asking, Ui.full());
 
         content = new FrameLayout(this);
         root.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
@@ -172,7 +185,7 @@ public final class MainActivity extends Activity {
         root.addView(tabs, Ui.full());
         setContentView(overlay);
 
-        robot = new RobotView(this, () -> effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL);
+        robot = new RobotView(this, this::still);
         core.voice().setView(ears);
         if (saved != null) {
             draft = saved.getString("draft", "");
@@ -220,7 +233,7 @@ public final class MainActivity extends Activity {
         // T64: the core asks for location only when the owner saves a place or creates a place routine; the dialog needs this screen.
         PlaceWatcher.asker = () -> runOnUiThread(this::askLocation);
         if (java.util.Arrays.asList("Assistente do Android", PermissionCenter.SCREEN, Navigation.AGENDA, Navigation.TASKS, Navigation.MUSIC).contains(current)) refresh();
-        robot.restart();   // the power saver or the animation scale may have changed meanwhile
+        motionChanged();   // the power saver or the animation scale may have changed meanwhile
         face();
     }
 
@@ -237,7 +250,7 @@ public final class MainActivity extends Activity {
         // Activity recreated by a theme change (0.6.0 audit).
         core.voice().setView(null);
         if (recognizer != null) recognizer.destroy();
-        if (robot != null) robot.close();
+        if (robot != null) { robot.close(); capsule.close(); }
         super.onDestroy();
     }
 
@@ -299,12 +312,14 @@ public final class MainActivity extends Activity {
         if (open != null) return Navigation.resolve(open);   // asked by voice or by text (DeviceCommands SCREEN)
         if ("lembretes".equals(s)) return Navigation.TASKS;
         if ("voz".equals(s)) return Navigation.VOICE;
+        if ("atualizacoes".equals(s)) return Updates.SCREEN;
         if ("integracoes".equals(s)) return "Integrações";
         return "conversa".equals(s) ? Navigation.CHAT : Navigation.HOME;
     }
 
     void show(String name) {
-        final String screen = Navigation.resolve(name);
+        String asked = Navigation.resolve(name);
+        final String screen = AppEdition.shows(asked) ? asked : Navigation.backFrom(asked);
         Navigation.Item item = Navigation.find(screen);
         boolean same = screen.equals(current);
         if (item != null && item.sensitive && !same) {
@@ -321,7 +336,7 @@ public final class MainActivity extends Activity {
         if (!same) {
             if (Navigation.TABS.contains(screen)) trail.clear();
             else if (trail.contains(screen)) { while (!trail.pop().equals(screen)) { /* up to it */ } }
-            else if (!current.isEmpty() && !Navigation.SETUP.equals(current)) trail.push(current);
+            else if (!current.isEmpty()) trail.push(current);   // the setup too: "back" returns to the step it was left at
             if (Navigation.VOICE.equals(current)) leaveVoice();
         }
         current = screen;
@@ -330,7 +345,7 @@ public final class MainActivity extends Activity {
         // A locked screen does not stay readable in the list of recent apps.
         getWindow().setFlags(item != null && item.sensitive && OwnerLock.on(core.prefs) ? WindowManager.LayoutParams.FLAG_SECURE : 0, WindowManager.LayoutParams.FLAG_SECURE);
         back.setVisibility(Navigation.TABS.contains(screen) || Navigation.SETUP.equals(screen) && trail.isEmpty() ? View.GONE : View.VISIBLE);
-        heading.setText(atHome ? "" : item == null || Navigation.SETUP.equals(screen) && !core.prefs.getBoolean("setup_done", false) ? screen : item.title);
+        heading.setText(atHome ? "" : Navigation.CHAT.equals(screen) ? "Conversa com " + core.assistantName() : item == null || Navigation.SETUP.equals(screen) && !core.prefs.getBoolean("setup_done", false) ? screen : item.title);
         heading.setContentDescription(atHome ? "ELONEXT" : null);
         heading.setCompoundDrawablesRelativeWithIntrinsicBounds(!atHome ? 0 : Ui.theme.dark ? R.drawable.wordmark : R.drawable.wordmark_light, 0, 0, 0);
         headerEnd.removeAllViews();
@@ -340,16 +355,14 @@ public final class MainActivity extends Activity {
         content.addView(v);
         if (v instanceof ScrollView && ((ScrollView) v).getChildCount() == 1 && ((ScrollView) v).getChildAt(0) instanceof LinearLayout) Ui.breathe((LinearLayout) ((ScrollView) v).getChildAt(0));
         showTabs();
+        asking();
         face();
         Integer y = same || returning ? scrolls.get(screen) : null;
         View now = scroller(v);
         if (y != null && now != null) now.post(() -> now.scrollTo(0, y));
         if (!same) {
             hideKeyboard();
-            // 240 ms fade and a short rise; Android scales or skips it when animations are reduced.
-            v.setAlpha(0f); v.setTranslationY(Ui.dp(this, 8));
-            v.animate().alpha(1f).translationY(0).setDuration(tech.elonext.ai.design.Motion.NAV)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+            if (!still()) Ui.enter(v, tech.elonext.ai.design.Motion.NAV);
         }
     }
 
@@ -390,6 +403,8 @@ public final class MainActivity extends Activity {
             case Navigation.MUSIC: return MusicScreen.build(this);
             case Navigation.TASKS: headerAction(R.drawable.ic_add, "Criar", v -> TasksScreen.create(this, core)); return TasksScreen.build(this, core);
             case Navigation.ABOUT: return HubScreen.about(this);
+            case Updates.SCREEN: return Updates.build(this, core);
+            case Navigation.GHOST: return GhostScreen.build(this, core);
             case "Voz": return voice();
             case "Assistente do Android": return assistant();
             case "Personalidade": return personality();
@@ -427,6 +442,8 @@ public final class MainActivity extends Activity {
         try { startActivity(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
         catch (android.content.ActivityNotFoundException | SecurityException e) { toast("Nenhum aplicativo de calendário respondeu."); }
     }
+
+    String assistantName() { return core.assistantName(); }
 
     void later(Runnable r, long ms) { content.postDelayed(() -> { if (!isDestroyed()) r.run(); }, ms); }
 
@@ -489,6 +506,7 @@ public final class MainActivity extends Activity {
         director.live(st);
         tech.elonext.ai.design.RobotState s = director.shown(t);
         robot.show(s, director.serial(), muted);
+        capsule(s, muted);
         long wait = director.pending(t);
         content.removeCallbacks(settle);
         if (wait > 0) content.postDelayed(settle, wait);
@@ -497,12 +515,70 @@ public final class MainActivity extends Activity {
         if (s == tech.elonext.ai.design.RobotState.ERROR) { home.status(s, problem == null ? s.detail : problem); return; }
         if (s != tech.elonext.ai.design.RobotState.IDLE && s != tech.elonext.ai.design.RobotState.SILENT) { home.status(s, s.oneShot() ? s.detail : st.text); return; }
         String lead = st == tech.elonext.ai.design.AssistantState.AGUARDANDO ? "Pronto. É só chamar" : st == tech.elonext.ai.design.AssistantState.PAUSADO ? "Escuta em pausa" : "";
-        home.status(s, join(lead, muted ? "som desligado" : ""));
+        if (home.idle()) home.status(s, join(lead, muted ? "som desligado" : ""));
         core.ioThread.execute(() -> {   // measured off the main thread
             String m = tech.elonext.ai.design.AssistantState.mode(core.ai.budget().effective, core.ai.onlineSearch() && core.online());
             runOnUiThread(() -> { if (home != null && robot.state() == s) home.status(s, join(lead, m, muted ? "som desligado" : "")); });
         });
     }
+
+    /** The capsule says the same fact in two words. The network and the game are read off the main thread, and only at rest. */
+    private void capsule(tech.elonext.ai.design.RobotState s, boolean muted) {
+        capsule.setVisibility(core.prefs.getBoolean(GhostScreen.PREF, true) && !Navigation.VOICE.equals(current) && !Navigation.SETUP.equals(current) ? View.VISIBLE : View.GONE);
+        capsule.show(tech.elonext.ai.design.GhostState.of(s, muted, gaming, online), director.serial(), !Navigation.HOME.equals(current));
+        if (s != tech.elonext.ai.design.RobotState.IDLE && s != tech.elonext.ai.design.RobotState.SILENT) return;
+        core.ioThread.execute(() -> {
+            boolean play = core.ai.budget().effective == ResourceGovernor.Profile.GAMER, net = core.online();
+            runOnUiThread(() -> { if (play != gaming || net != online) { gaming = play; online = net; if (!isDestroyed()) face(); } });
+        });
+    }
+
+    /** What the capsule is saying now, for the screen that explains it. */
+    tech.elonext.ai.design.GhostState ghost() {
+        boolean muted = !core.voice().spokenAnswers();
+        return tech.elonext.ai.design.GhostState.of(director.shown(android.os.SystemClock.uptimeMillis()), muted, gaming, online);
+    }
+
+    private void capsuleTapped() {
+        if (pending != null || busy) { show(Navigation.CHAT); return; }
+        if (now().robot == tech.elonext.ai.design.RobotState.IDLE) talk(true); else show(Navigation.VOICE);
+    }
+
+    /** The capsule grown for a question: what will be done, to whom, and the two answers. In the conversation it is already there. */
+    private void asking() {
+        boolean was = asking.getChildCount() > 0;
+        asking.removeAllViews();
+        if (pending == null || Navigation.CHAT.equals(current)) return;
+        LinearLayout card = Ui.stack(this), head = Ui.row(this), words = Ui.stack(this);
+        card.setBackground(GhostCapsule.shell(this, tech.elonext.ai.design.GhostState.CONFIRM, 22));
+        card.setPadding(Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 14), Ui.dp(this, 12));
+        RobotFace bot = new RobotFace(this, this::still);
+        bot.show(tech.elonext.ai.design.RobotState.ATTENTION, 1);
+        head.setGravity(Gravity.TOP);
+        head.addView(bot, new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40)));
+        words.setPadding(Ui.dp(this, 12), 0, 0, 0);
+        words.addView(Ui.text(this, "Confirmar", 15, tech.elonext.ai.design.Palette.IVORY, true));
+        words.addView(Ui.text(this, Text.clip(pending.text, 240), 14, tech.elonext.ai.design.Palette.ASH, false));
+        head.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        card.addView(head);
+        Button yes = Ui.primary(this, "Confirmar", v -> answerPending("confirmo")), no = Ui.secondary(this, "Cancelar", v -> answerPending("cancela"));
+        yes.setBackground(Ui.pressable(this, tech.elonext.ai.design.Palette.ORANGE, 0)); yes.setTextColor(tech.elonext.ai.design.Palette.ON_ORANGE);
+        no.setBackground(Ui.pressable(this, 0xFF222D27, 0xFF445149)); no.setTextColor(tech.elonext.ai.design.Palette.IVORY);
+        card.addView(Ui.actions(this, yes, no));
+        card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(this, 10);
+        asking.addView(card, lp);
+        if (!was && !still()) Ui.enter(card, tech.elonext.ai.design.Motion.PANEL);
+    }
+
+    private void answerPending(String word) {
+        if (busy) return;
+        if (chatView == null) chat();
+        ask(word);
+    }
+
+    static boolean waits(Response r) { return r != null && r.route == Response.Route.CLARIFY && r.text.contains("\"confirmo\""); }
 
     private static String join(String... parts) {
         StringBuilder b = new StringBuilder();
@@ -513,7 +589,9 @@ public final class MainActivity extends Activity {
     /** A request ended: the character says how, once, and rests on it for a while. */
     private void ended(Response r) {
         tech.elonext.ai.design.RobotState o = tech.elonext.ai.design.RobotState.outcome(r);
+        pending = waits(r) ? r : null;
         ended(o, o == tech.elonext.ai.design.RobotState.ERROR ? Text.clip(r.text, 120) : null);
+        asking();
     }
 
     private void ended(tech.elonext.ai.design.RobotState o, String why) {
@@ -521,7 +599,8 @@ public final class MainActivity extends Activity {
         director.outcome(o, android.os.SystemClock.uptimeMillis());
         face();
         int event = director.serial();
-        later(() -> { if (director.serial() == event) { director.clear(); problem = null; face(); } }, o == tech.elonext.ai.design.RobotState.ATTENTION ? 120_000 : 12_000);
+        later(() -> { if (director.serial() == event) { director.clear(); problem = null; pending = null; asking(); face(); } },
+            o == tech.elonext.ai.design.RobotState.ATTENTION ? 120_000 : o == tech.elonext.ai.design.RobotState.SUCCESS ? 5_000 : 12_000);
     }
 
     private TextView spokenAnswer;
@@ -530,12 +609,13 @@ public final class MainActivity extends Activity {
     /** Everything the voice engine reports, for whichever screen is open. One listener for the life of this screen. */
     private final VoiceStack.View ears = new VoiceStack.View() {
         @Override public void onState(String st) { runOnUiThread(() -> { if (voiceState != null && "Voz".equals(current)) voiceState.setText(st); face(); }); }
-        @Override public void onLevel(double db, boolean speech) { robot.level((float) ((db + 55) / 40) * (speech ? 1f : 0.35f)); }
-        @Override public void onSpeakLevel(float rms) { robot.level(rms * 4); }
+        @Override public void onLevel(double db, boolean speech) { heardLevel((float) ((db + 55) / 40) * (speech ? 1f : 0.35f)); }
+        @Override public void onSpeakLevel(float rms) { heardLevel(rms * 4); }
         @Override public void onStage(String s) { runOnUiThread(MainActivity.this::face); }
         @Override public void onHearing(String stable, String tentative) { runOnUiThread(() -> words((stable + " " + tentative).trim() + "…", "")); }
         @Override public void onUser(String t) { runOnUiThread(() -> {
             words(t, "");
+            pending = null; asking();
             if (chatList == null) return;
             closeConfirmation();
             bubble(true, t, null);
@@ -554,6 +634,8 @@ public final class MainActivity extends Activity {
             toast(m);
         }
     };
+
+    private void heardLevel(float v) { robot.level(v); capsule.level(v); }
 
     private void words(String said, String answered) {
         heard = said; reply = answered;
@@ -627,7 +709,7 @@ public final class MainActivity extends Activity {
         withMic(() -> {
             if (!core.voice().recognitionInstalled()) show(Navigation.SETUP);
             else if (core.voice().pausedByOwner()) core.voice().resume();
-            else VoiceService.start(this, false);
+            else { VoiceService.start(this, false); Launcher.offer(this, core.prefs); }
         });
     }
 
@@ -637,12 +719,13 @@ public final class MainActivity extends Activity {
     List<ModelSpec> voiceParts() {
         List<String> ids = new ArrayList<>();
         if (!core.voice().recognitionInstalled()) { ids.add(VoiceStack.VAD); ids.add(core.voice().recognizers().get(0)); }
-        if (!core.voice().speechInstalled()) ids.add(VoiceStack.TTS_ORDER.get(0));
+        if (!core.voice().speechInstalled()) ids.add(VoiceStack.TTS_ORDER.get(1));   // the first comes only inside the app
         return ids.isEmpty() ? Collections.emptyList() : ModelPacks.missing(ModelPacks.withDependencies(core.catalog, ids), this::isInstalled);
     }
 
     /** The set that fits this device now, minus what is installed (ModelPacks.recommended). */
     List<ModelSpec> recommendedParts() {
+        if (core.factory.complete()) return Collections.emptyList();   // the full edition brought all it needs
         DeviceSnapshot snap = core.device.snapshot();
         ResourceGovernor g = new ResourceGovernor();
         int smart = g.budget(snap, ResourceGovernor.Profile.SMART).maxModelRamMb, advanced = g.budget(snap, ResourceGovernor.Profile.ADVANCED).maxModelRamMb;
@@ -705,7 +788,7 @@ public final class MainActivity extends Activity {
             if (overlay == null || isFinishing()) return;
             if (toastView != null) overlay.removeView(toastView);
             TextView t = Ui.text(this, s, 14, Ui.TEXT, false);
-            t.setBackground(Ui.round(this, Ui.SURFACE_2, 12, Ui.LINE));
+            t.setBackground(Ui.round(this, Ui.SURFACE_2, 16, Ui.SOFT_LINE));
             t.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
             t.setElevation(Ui.dp(this, 6));
             t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -745,7 +828,20 @@ public final class MainActivity extends Activity {
         chatStage.setVisibility(View.GONE);   // only while something is happening
         chatStage.addTextChangedListener(after(() -> chatStage.setVisibility(chatStage.length() == 0 ? View.GONE : View.VISIBLE)));
         col.addView(chatStage);
-        composer = new Composer(this, "Digite uma mensagem", true, this::ask);
+        chips = new android.widget.HorizontalScrollView(this);
+        chips.setHorizontalScrollBarEnabled(false);
+        LinearLayout ideas = Ui.row(this);
+        ideas.setPadding(Ui.margin(this), 0, Ui.margin(this), 0);
+        for (String s : IDEAS) {
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            ip.setMarginEnd(Ui.dp(this, 8));
+            ideas.addView(Ui.chip(this, s, v -> { if (!busy) ask(s); }), ip);
+        }
+        chips.addView(ideas);
+        LinearLayout.LayoutParams hp = Ui.full();
+        hp.bottomMargin = Ui.dp(this, 6);
+        col.addView(chips, hp);
+        composer = new Composer(this, "Fale com " + core.assistantName() + "…", true, this::ask);
         composer.field.setText(draft);
         LinearLayout.LayoutParams cp = Ui.full();
         cp.setMargins(Ui.margin(this), 0, Ui.margin(this), Ui.dp(this, 12));
@@ -755,6 +851,11 @@ public final class MainActivity extends Activity {
         return col;
     }
 
+    /** Requests that work on any phone, without a model, and change nothing. */
+    private static final String[] IDEAS = {"O que você sabe fazer?", "Quais são meus lembretes?", "Que horas são?", "Como está a bateria?"};
+    private android.widget.HorizontalScrollView chips;
+    /** Stored messages are put back at once; only a new one enters with movement. */
+    private boolean restoring;
     private String stageName;
 
     private void working(String s) {
@@ -763,7 +864,7 @@ public final class MainActivity extends Activity {
         face();
     }
 
-    private void sync() { if (composer != null) composer.sync(); }
+    private void sync() { if (composer != null) { composer.sync(); chips.setVisibility(busy || keyboard ? View.GONE : View.VISIBLE); } }
 
     static android.text.TextWatcher after(Runnable r) {
         return new android.text.TextWatcher() {
@@ -794,6 +895,7 @@ public final class MainActivity extends Activity {
                 if (chatList == null || isFinishing()) return;
                 if (busy) { reload = true; return; }   // a question is being answered: its bubbles stay
                 chatList.removeAllViews();
+                restoring = true;
                 dated = 0;
                 if (ms.isEmpty()) welcome();
                 for (tech.elonext.ai.core.Conversations.Message m : ms) {
@@ -806,6 +908,7 @@ public final class MainActivity extends Activity {
                         meta[0].setVisibility(cited ? View.VISIBLE : View.GONE);
                     }
                 }
+                restoring = false;
                 // The question still open keeps its two buttons when the list is drawn again.
                 if (confirmation != null) {
                     if (!ms.isEmpty() && ms.get(ms.size() - 1).text.contains("\"confirmo\"")) {
@@ -833,7 +936,7 @@ public final class MainActivity extends Activity {
 
     private void welcome() {
         bubble(false, core.engines.installed().isEmpty()
-            ? "Olá! Já respondo perguntas gerais, faço contas, guardo o que você pedir e executo comandos. Para uma conversa mais livre, instale um modelo em Módulos › Modelos de IA."
+            ? "Olá! Já respondo perguntas gerais, faço contas, guardo o que você pedir e executo comandos. Para uma conversa mais livre, instale um modelo em Capacidades › Modelos de IA."
             : "Olá! Pode perguntar ou pedir algo do aparelho, como abrir um aplicativo ou criar um lembrete.", null);
     }
 
@@ -861,7 +964,7 @@ public final class MainActivity extends Activity {
             String term = q.getText().toString().trim();
             List<tech.elonext.ai.core.Conversations.Summary> found;
             try { found = term.isEmpty() ? core.ai.conversations.list(200) : core.ai.conversations.search(term, 200); }
-            catch (RuntimeException e) { toast("Busca falhou: " + e.getMessage()); return; }
+            catch (RuntimeException e) { toast("Não consegui buscar: " + e.getMessage()); return; }
             long open = core.ai.conversations.current();
             runOnUiThread(() -> {
                 list.removeAllViews();
@@ -886,7 +989,7 @@ public final class MainActivity extends Activity {
     }
 
     private void conversationActions(tech.elonext.ai.core.Conversations.Summary sm, Runnable refresh) {
-        Ui.dialog(this).setTitle(sm.title).setItems(new String[] {"Renomear e guardar", "Exportar (Markdown)", "Apagar esta conversa"}, (d, which) -> {
+        Ui.dialog(this).setTitle(sm.title).setItems(new String[] {"Renomear e guardar", "Exportar como texto", "Apagar esta conversa"}, (d, which) -> {
             if (which == 0) {
                 EditText name = Ui.input(this, "Nome", false);
                 name.setText(sm.title);
@@ -902,7 +1005,7 @@ public final class MainActivity extends Activity {
                         String md = core.ai.conversations.export(sm.id);
                         runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/markdown")
                             .putExtra(Intent.EXTRA_SUBJECT, sm.title).putExtra(Intent.EXTRA_TEXT, md), "Exportar conversa")));
-                    } catch (RuntimeException e) { toast("Exportação falhou: " + e.getMessage()); }
+                    } catch (RuntimeException e) { toast("Não consegui exportar: " + e.getMessage()); }
                 });
             } else {
                 Ui.confirm(this, "Apagar conversa", "Apaga \"" + sm.title + "\" e suas " + sm.messages + " mensagens. As memórias aprendidas continuam. Não dá para desfazer.", "Apagar", () ->
@@ -948,25 +1051,27 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams lp = Ui.full();
         lp.topMargin = Ui.dp(this, user ? 16 : 18);
         if (user) {
-            LinearLayout wrap = Ui.column(this);
+            LinearLayout wrap = Ui.stack(this);
             wrap.setGravity(Gravity.END);
             t.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
-            t.setBackground(Ui.round(this, Ui.SURFACE, 16, 0));
+            t.setBackground(speech(true));
             t.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.76));
             wrap.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             chatList.addView(wrap, lp);
         } else {
-            LinearLayout line = Ui.row(this), say = Ui.column(this);
-            line.setGravity(Gravity.TOP);
+            LinearLayout line = Ui.row(this), say = Ui.stack(this), who = Ui.row(this);
+            say.setBackground(speech(false));
+            say.setPadding(Ui.dp(this, 16), Ui.dp(this, 11), Ui.dp(this, 16), Ui.dp(this, metaOut == null ? 14 : 4));
             ImageView face = new ImageView(this);
             face.setImageBitmap(RobotView.avatar(this));
             face.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 36), Ui.dp(this, 36));
-            fp.setMarginEnd(Ui.dp(this, 12));
-            line.addView(face, fp);
-            say.addView(Ui.text(this, "ELONEXT", 13, Ui.TEXT, true));
-            t.setPadding(0, Ui.dp(this, 3), 0, 0);
-            say.addView(t, Ui.full());
+            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20));
+            fp.setMarginEnd(Ui.dp(this, 7));
+            who.addView(face, fp);
+            who.addView(Ui.text(this, core.assistantName(), 12.5f, Ui.theme.infoText, true));
+            say.addView(who);
+            t.setPadding(0, Ui.dp(this, 5), 0, 0);
+            say.addView(t);
             if (metaOut != null) {
                 TextView meta = Ui.muted(this, "");
                 meta.setPadding(0, Ui.dp(this, 4), 0, 0);
@@ -981,11 +1086,22 @@ public final class MainActivity extends Activity {
                 say.addView(tools);
                 toolbars.put(t, tools);
             }
-            line.addView(say, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            t.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.74));
+            line.addView(say);
             chatList.addView(line, lp);
         }
+        if (!restoring && !still()) Ui.enter(chatList.getChildAt(chatList.getChildCount() - 1), tech.elonext.ai.design.Motion.CHAT);
         chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
         return t;
+    }
+
+    /** A bubble with the corner of who speaks tucked in. */
+    private android.graphics.drawable.GradientDrawable speech(boolean owner) {
+        boolean dark = Ui.theme.dark;
+        android.graphics.drawable.GradientDrawable g = Ui.round(this, owner ? dark ? 0xFF324139 : Ui.SURFACE_2 : dark ? 0xFF1A221F : Ui.SURFACE, 18, owner ? 0 : dark ? 0xFF2D3931 : Ui.LINE);
+        float r = Ui.dp(this, 18), s = Ui.dp(this, 5);
+        g.setCornerRadii(new float[] {r, r, r, r, owner ? s : r, owner ? s : r, owner ? r : s, owner ? r : s});
+        return g;
     }
 
     private final Map<TextView, View> toolbars = new java.util.WeakHashMap<>();
@@ -1015,7 +1131,7 @@ public final class MainActivity extends Activity {
     /** What waits for a "confirmo" can also be answered by touch: the two buttons say exactly those words. */
     private void confirmation(Response r) {
         closeConfirmation();
-        if (r.route != Response.Route.CLARIFY || !r.text.contains("\"confirmo\"")) return;
+        if (!waits(r)) return;
         LinearLayout head = Ui.row(this);
         LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24));
         ip.setMarginEnd(Ui.dp(this, 12));
@@ -1101,6 +1217,7 @@ public final class MainActivity extends Activity {
         final boolean silent = quiet;
         problem = null;
         director.clear();
+        pending = null; asking();
         closeConfirmation();
         sync();
         dateLine(System.currentTimeMillis());
@@ -1143,25 +1260,24 @@ public final class MainActivity extends Activity {
 
     private static String details(Response r) {
         StringBuilder m = new StringBuilder("Respondido por: ").append(routeName(r.route));
-        if (r.model != null) m.append("\nModelo: ").append(r.model);
-        m.append("\nTempo: ").append(r.latencyMs).append(" ms");
+        if (AppEdition.test()) m.append(r.model == null ? "" : "\nModelo: " + r.model).append("\nTempo: ").append(r.latencyMs).append(" ms");
         if (r.understood != null) m.append("\nEntendi como: ").append(r.understood);
         if (!r.sources.isEmpty()) m.append("\n").append(sources(r));
-        if (r.engineStats != null) m.append("\n").append(r.engineStats);
+        if (AppEdition.test() && r.engineStats != null) m.append("\n").append(r.engineStats);
         return m.toString();
     }
 
     private static String routeName(Response.Route r) {
         switch (r) {
-            case RULE: return "regra";
-            case TOOL: return "ferramenta";
+            case RULE: return "resposta pronta";
+            case TOOL: return "cálculo ou comando";
             case MEMORY: return "memória";
             case KNOWLEDGE: return "biblioteca";
-            case PLAN: return "plano";
-            case GENERATIVE: return "modelo local";
-            case DELEGATE: return "ação delegada";
-            case CLARIFY: return "esclarecimento";
-            case REFUSE: return "recusado";
+            case PLAN: return "vários passos";
+            case GENERATIVE: return "inteligência de conversa";
+            case DELEGATE: return "ação no celular";
+            case CLARIFY: return "pergunta de volta";
+            case REFUSE: return "recusa";
             default: return "erro";
         }
     }
@@ -1174,13 +1290,13 @@ public final class MainActivity extends Activity {
                 core.voice().enrollSpeaker(new VoiceStack.EnrollStep() {
                     @Override public void onStep(String i) { runOnUiThread(() -> { if (voiceState != null) voiceState.setText(i); }); }
                     @Override public void onDone(SpeakerGate.Enrollment e, VoiceEnrollment.Quality q) { runOnUiThread(() -> {
-                        Ui.info(MainActivity.this, "Voz cadastrada", String.format(Locale.ROOT,
-                            "Pronto: seu perfil de voz foi salvo neste aparelho (%d trechos de uma gravação, menor concordância %.2f).\n\nGravação: %s.\n\nO reconhecimento de voz não é senha: ações sensíveis continuam pedindo confirmação.",
-                            e.gate.enrollmentSamples(), e.minSelfScore, q));
+                        Ui.info(MainActivity.this, "Voz cadastrada", "Sua voz está salva neste celular."
+                            + (AppEdition.test() ? String.format(Locale.ROOT, "\n\n%d trechos de uma gravação, menor concordância %.2f. Gravação: %s.", e.gate.enrollmentSamples(), e.minSelfScore, q) : "")
+                            + "\n\nIsto não é senha: o que é sensível continua pedindo confirmação.");
                         refresh();
                     }); }
                     @Override public void onProblem(String problem, VoiceEnrollment.Quality q) { runOnUiThread(() ->
-                        Ui.info(MainActivity.this, "Gravar de novo", problem + (q == null ? "" : "\n\nMedido: " + q + "."))); }
+                        Ui.info(MainActivity.this, "Gravar de novo", problem + (q == null || !AppEdition.test() ? "" : "\n\nMedido: " + q + "."))); }
                 });
             } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
             catch (RuntimeException e) { runOnUiThread(() -> Ui.info(MainActivity.this, "Cadastro de voz", "O cadastro não foi concluído: " + e.getMessage())); }
@@ -1206,14 +1322,14 @@ public final class MainActivity extends Activity {
         recognizer.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle b) { phoneEars = "ouvindo"; face(); }
             @Override public void onBeginningOfSpeech() { }
-            @Override public void onRmsChanged(float db) { robot.level((db + 2) / 12); }   // Android documents roughly -2 to 10 dB
+            @Override public void onRmsChanged(float db) { heardLevel((db + 2) / 12); }   // Android documents roughly -2 to 10 dB
             @Override public void onBufferReceived(byte[] b) { }
             @Override public void onEndOfSpeech() { phoneEars = "reconhecendo"; face(); }
             @Override public void onError(int e) {
                 phoneEars = null;
                 if (e == SpeechRecognizer.ERROR_CLIENT) { face(); return; }
                 ended(tech.elonext.ai.design.RobotState.ERROR, e == SpeechRecognizer.ERROR_NO_MATCH || e == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "Não ouvi nada. Toque no microfone e tente de novo."
-                    : "O reconhecimento de voz do celular falhou (código " + e + "). Tente de novo ou escreva em Texto.");
+                    : "O reconhecimento de voz do celular falhou" + (AppEdition.test() ? " (código " + e + ")" : "") + ". Tente de novo ou escreva em Texto.");
             }
             @Override public void onPartialResults(Bundle b) {
                 List<String> p = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
@@ -1294,7 +1410,8 @@ public final class MainActivity extends Activity {
                 withMic(() -> {
                     if (!core.voice().recognitionInstalled()) { toast("Baixe a voz primeiro."); return; }
                     VoiceService.start(this, false);
-                    voiceState.setText("iniciando…");
+                    Launcher.offer(this, core.prefs);
+                    voiceState.setText("Ligando o microfone…");
                 });
             })));
         Ui.add(col, Ui.fold(this, "Microfone", this::microphone));
@@ -1305,7 +1422,7 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.fold(this, "Palavra de ativação e tipo de voz", this::voiceSettings));
         Ui.add(col, Ui.fold(this, "Pronúncia", this::pronunciation));
         Ui.add(col, Ui.fold(this, "O que ouvi por último", this::voiceTurns));
-        Ui.add(col, Ui.fold(this, "Teste de voz", this::voiceTrial));
+        if (AppEdition.test()) Ui.add(col, Ui.fold(this, "Teste de voz", this::voiceTrial));
         return root[0];
     }
 
@@ -1317,21 +1434,23 @@ public final class MainActivity extends Activity {
                     try {
                         core.voice().calibrate(new VoiceStack.CalibrationStep() {
                             @Override public void onStep(String i) { runOnUiThread(() -> voiceState.setText(i)); }
-                            @Override public void onDone(Calibration c) { runOnUiThread(() -> Ui.info(MainActivity.this, "Calibração",
-                                String.format(Locale.ROOT, "Ruído %.0f dBFS · voz %.0f dBFS · separação %.0f dB\nGanho inicial %.0f dB · limiar do detector %.2f%s",
-                                    c.noiseDb, c.speechDb, c.snrDb, c.initialGainDb, c.startThreshold, c.warnings.isEmpty() ? "" : "\n\n" + String.join("\n", c.warnings)))); }
+                            @Override public void onDone(Calibration c) { runOnUiThread(() -> {
+                                Ui.info(MainActivity.this, "Microfone calibrado", (c.warnings.isEmpty() ? "Já uso o volume certo para a sua voz." : String.join("\n", c.warnings))
+                                    + (AppEdition.test() ? String.format(Locale.ROOT, "\n\nRuído %.0f dBFS · voz %.0f dBFS · separação %.0f dB\nGanho inicial %.0f dB · limiar do detector %.2f", c.noiseDb, c.speechDb, c.snrDb, c.initialGainDb, c.startThreshold) : ""));
+                                refresh();
+                            }); }
                         });
                     } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
-                    catch (RuntimeException e) { toast("Calibração falhou: " + e.getMessage()); }
+                    catch (RuntimeException e) { toast("Não consegui calibrar: " + e.getMessage()); }
                 });
             })));
         Calibration cal = vs.calibration();
-        col.addView(Ui.muted(this, cal == null ? "Sem calibração: o ganho começa em 0 dB e se ajusta à sua voz." :
-            String.format(Locale.ROOT, "Calibração: ruído %.0f dBFS, voz %.0f dBFS, ganho inicial %.0f dB.", cal.noiseDb, cal.speechDb, cal.initialGainDb)));
+        col.addView(Ui.muted(this, cal == null ? "Ainda não calibrado. Eu me ajusto à sua voz enquanto você fala; calibrar ajuda em lugares com ruído." :
+            !AppEdition.test() ? "Microfone calibrado. Faça de novo se mudar de ambiente ou de celular." : String.format(Locale.ROOT, "Calibração: ruído %.0f dBFS, voz %.0f dBFS, ganho inicial %.0f dB.", cal.noiseDb, cal.speechDb, cal.initialGainDb)));
 
         if (android.media.audiofx.NoiseSuppressor.isAvailable()) {
             CheckBox ns = Ui.target(new CheckBox(this));
-            ns.setText("Usar a redução de ruído do aparelho (desligue e refaça o teste de voz para comparar)");
+            ns.setText("Reduzir o ruído do ambiente");
             ns.setTextColor(Ui.TEXT);
             ns.setChecked(core.prefs.getBoolean(VoiceStack.NOISE_SUPPRESSION, true));
             ns.setOnCheckedChangeListener((b, on) -> core.prefs.edit().putBoolean(VoiceStack.NOISE_SUPPRESSION, on).apply());
@@ -1353,29 +1472,43 @@ public final class MainActivity extends Activity {
         }
     }
 
+    static final float[] SPEEDS = {0.85f, 1f, 1.2f};
+
+    /** The preview is always the engine that will answer, never a recording. */
+    void hear(tech.elonext.ai.voice.VoiceProfile p, float speed) {
+        core.ioThread.execute(() -> {
+            boolean ok;
+            try { ok = core.voice().preview(p, speed, core.ai.personality().ownerTreatment); }
+            catch (RuntimeException | UnsatisfiedLinkError e) { ok = false; }
+            if (!ok) toast(core.voice().speechInstalled() ? "A voz instalada não tem o perfil " + p.name() + "." : core.factory.busy() ? "Ainda estou preparando as vozes. Tente em instantes." : "As vozes TITAN e NOVA ainda não estão neste celular.");
+        });
+    }
+
     private void voiceSettings(LinearLayout col) {
         VoiceStack vs = core.voice();
         EditText wake = Ui.input(this, "Palavras de ativação, separadas por vírgula", false); wake.setText(vs.wakeNames());
         Ui.add(col, wake); Ui.add(col, Ui.muted(this, VoiceStack.NAMES_HINT));
-        CheckBox aec = Ui.target(new CheckBox(this)); aec.setText("Permitir interromper a fala (usa o cancelamento de eco do aparelho)"); aec.setTextColor(Ui.TEXT);
+        CheckBox aec = Ui.target(new CheckBox(this)); aec.setText("Poder me interromper falando"); aec.setTextColor(Ui.TEXT);
         aec.setChecked(vs.echoCancel());
         if (!android.media.audiofx.AcousticEchoCanceler.isAvailable()) {
-            aec.setEnabled(false); aec.setText("Interromper falando não funciona neste celular: ele não oferece cancelamento de eco. Toque em Parar.");
+            aec.setEnabled(false); aec.setText("Neste celular não dá para me interromper falando. Toque em Parar.");
         }
         Ui.add(col, aec);
-        CheckBox ack = Ui.target(new CheckBox(this)); ack.setText("Confirmação curta quando a resposta demora (\"um instante\"), com moderação"); ack.setTextColor(Ui.TEXT);
+        CheckBox ack = Ui.target(new CheckBox(this)); ack.setText("Dizer \"um instante\" quando a resposta demorar"); ack.setTextColor(Ui.TEXT);
         ack.setChecked(core.prefs.getBoolean("voice_backchannel", true));
         Ui.add(col, ack);
-        final String fast = VoiceStack.TTS_ORDER.get(0), natural = "kokoro-82m-int8-v1.0";
-        RadioGroup speaker = choice(new String[] {"Cadu (masculina), começa a falar mais rápido", "Dora (feminina), mais natural e mais lenta", "Alex (masculina), mais natural e mais lenta", "Santa (masculina), mais natural e mais lenta"},
-            natural.equals(core.prefs.getString("voice_tts", null)) ? 1 + Math.max(0, core.prefs.getInt("voice_speaker", 42) - 42) : 0);
-        col.addView(Ui.muted(this, "Voz (cada uma quando instalada)")); Ui.add(col, speaker);
+        final tech.elonext.ai.voice.VoiceProfile[] voices = tech.elonext.ai.voice.VoiceProfile.values();
+        String[] names = new String[voices.length];
+        for (int i = 0; i < voices.length; i++) names[i] = voices[i].name() + ". " + voices[i].detail;
+        RadioGroup speaker = choice(names, vs.profile().ordinal());
+        col.addView(Ui.muted(this, "Voz")); Ui.add(col, speaker);
         RadioGroup speed = choice(new String[] {"Lenta", "Normal", "Rápida"}, core.prefs.getFloat("voice_speed", 1f) < 0.95f ? 0 : core.prefs.getFloat("voice_speed", 1f) > 1.05f ? 2 : 1);
         col.addView(Ui.muted(this, "Velocidade")); Ui.add(col, speed);
-        Ui.add(col, Ui.actions(this, Ui.button(this, "Salvar ajustes da voz", true, v -> {
+        Ui.add(col, Ui.actions(this, Ui.button(this, "Ouvir esta voz", false, v -> hear(voices[checkedIndex(speaker)], SPEEDS[checkedIndex(speed)])), Ui.button(this, "Salvar ajustes da voz", true, v -> {
             String w = wake.getText().toString().trim();
             (w.isEmpty() ? core.prefs.edit().remove("voice_wake") : core.prefs.edit().putString("voice_wake", w)).putBoolean("voice_aec", aec.isChecked()).putBoolean("voice_backchannel", ack.isChecked())
-                .putString("voice_tts", checkedIndex(speaker) == 0 ? fast : natural).putInt("voice_speaker", checkedIndex(speaker) == 0 ? core.prefs.getInt("voice_speaker", 42) : 41 + checkedIndex(speaker)).putFloat("voice_speed", new float[] {0.85f, 1f, 1.2f}[checkedIndex(speed)]).apply();
+                .putFloat("voice_speed", SPEEDS[checkedIndex(speed)]).apply();
+            vs.setProfile(voices[checkedIndex(speaker)]);
             toast("Ajustes salvos; valem na próxima escuta.");
         })));
 
@@ -1465,8 +1598,22 @@ public final class MainActivity extends Activity {
         if (!pron.isEmpty()) col.addView(Ui.muted(this, "Ensinadas: " + pron));
     }
 
+    /** What was heard and what helps, without the measures. */
+    private void heard(LinearLayout col, List<VoiceDiagnostics.Turn> turns) {
+        if (turns.isEmpty()) { col.addView(Ui.muted(this, "Nada ouvido desde que o aplicativo abriu.")); return; }
+        for (int i = turns.size() - 1; i >= Math.max(0, turns.size() - 8); i--) {
+            VoiceDiagnostics.Turn t = turns.get(i);
+            tech.elonext.ai.voice.CaptureQuality q = tech.elonext.ai.voice.CaptureQuality.of(t);
+            LinearLayout card = Ui.card(this, Ui.body(this, t.text.isEmpty() ? "Não entendi a fala" : "\u201c" + Text.clip(t.text, 80) + "\u201d"));
+            if (!t.understood.isEmpty()) card.addView(Ui.muted(this, "Entendi como: \u201c" + Text.clip(t.understood, 100) + "\u201d"));
+            if (q != tech.elonext.ai.voice.CaptureQuality.GOOD) card.addView(Ui.muted(this, q.advice));
+            Ui.add(col, card);
+        }
+    }
+
     private void voiceTurns(LinearLayout col) {
         VoiceStack vs = core.voice();
+        if (!AppEdition.test()) { heard(col, vs.diagnostics.recent()); return; }
         StringBuilder d = new StringBuilder("Falhas por etapa: ").append(failures(vs.diagnostics.summary())).append('\n');
         List<VoiceDiagnostics.Turn> turns = vs.diagnostics.recent();
         for (int i = turns.size() - 1; i >= Math.max(0, turns.size() - 8); i--) {
@@ -1493,18 +1640,18 @@ public final class MainActivity extends Activity {
         voiceState = Ui.muted(this, "");
         col.addView(voiceState);
         if (!vs.speakerInstalled()) {
-            Ui.add(col, Ui.card(this, Ui.body(this, "Para o ELONEXT reconhecer a sua voz e ignorar as outras, instale o reconhecimento de voz pessoal em Módulos › Modelos.")));
+            Ui.add(col, Ui.card(this, Ui.body(this, "Para o ELONEXT reconhecer a sua voz e ignorar as outras, instale \"Reconhecer a sua voz\" em Capacidades › Modelos.")));
         } else {
             SpeakerGate gate = vs.speakerGate();
-            Ui.add(col, Ui.card(this, Ui.body(this, (gate == null ? "Voz não cadastrada. O cadastro é uma gravação só: fique em silêncio um instante e fale naturalmente por cerca de 10 segundos." : "Voz cadastrada (" + gate.enrollmentSamples() + " trechos" + (gate.adaptedSamples() > 0 ? ", " + gate.adaptedSamples() + " melhorias autorizadas" : "") + "). O perfil fica protegido no Keystore do aparelho.")
-                + "\nCom o filtro ligado, na escuta contínua uma fala de outra pessoa é descartada antes de ser transcrita. Falas com menos de 1,5 s de voz não são julgadas, e o botão de falar nunca é filtrado."
-                + "\nIsto não é senha: ações sensíveis continuam pedindo confirmação na tela.")));
+            Ui.add(col, Ui.card(this, Ui.body(this, (gate == null ? "Voz não cadastrada. O cadastro é uma gravação só: fique em silêncio um instante e fale naturalmente por cerca de 10 segundos." : "Voz cadastrada" + (AppEdition.test() ? " (" + gate.enrollmentSamples() + " trechos" + (gate.adaptedSamples() > 0 ? ", " + gate.adaptedSamples() + " melhorias autorizadas" : "") + ")" : "") + ". Ela fica protegida neste celular.")
+                + "\nCom \"Ignorar outras vozes\" ligado, descarto a fala de outras pessoas enquanto espero você chamar. Frases muito curtas passam, e o botão de falar atende qualquer pessoa."
+                + "\nIsto não é senha: o que é sensível continua pedindo confirmação na tela.")));
             CheckBox filter = Ui.target(new CheckBox(this)); filter.setText("Ignorar outras vozes na escuta contínua"); filter.setTextColor(Ui.TEXT);
             filter.setChecked(vs.speakerFilterOn() && gate != null);
             filter.setEnabled(gate != null);
             filter.setOnCheckedChangeListener((b, on) -> core.voice().setSpeakerFilter(on));
             Ui.add(col, filter);
-            CheckBox adapt = Ui.target(new CheckBox(this)); adapt.setText("Melhorar meu perfil com as falas do botão (só quando a voz já é claramente a minha)"); adapt.setTextColor(Ui.TEXT);
+            CheckBox adapt = Ui.target(new CheckBox(this)); adapt.setText("Aprender com a minha voz quando eu usar o botão de falar"); adapt.setTextColor(Ui.TEXT);
             adapt.setChecked(vs.speakerAdaptOn()); adapt.setEnabled(gate != null);
             adapt.setOnCheckedChangeListener((b, on) -> core.voice().setSpeakerAdapt(on));
             Ui.add(col, adapt);
@@ -1537,7 +1684,7 @@ public final class MainActivity extends Activity {
         View[] root = new View[1];
         LinearLayout col = page(root);
         int total = (int) core.ai.memory.size();
-        Ui.intro(col, "O que fica com você.", "Consulte e gerencie informações salvas localmente.");
+        Ui.intro(col, null, "O que você pediu para eu guardar. Veja, corrija ou apague.");
         EditText q = Ui.search(this, "Buscar informações");
         LinearLayout.LayoutParams qp = Ui.full();
         qp.topMargin = Ui.dp(this, 12);
@@ -1622,19 +1769,7 @@ public final class MainActivity extends Activity {
     /** T64 (objetivo 47): rotinas por lugar, recolhidas; o interruptor, a permissão, os lugares e o limite do Android. */
     private void placeRoutines(LinearLayout col) {
         boolean granted = PlaceWatcher.granted(this), on = PlaceWatcher.enabled(core);
-        TextView head = Ui.label(this, "Rotinas por lugar  ›");
-        head.setMinHeight(Ui.dp(this, 48));
-        LinearLayout body = Ui.column(this);
-        LinearLayout box = Ui.card(this, body);
-        box.setVisibility(View.GONE);
-        head.setContentDescription("Rotinas por lugar, fechada");
-        head.setOnClickListener(v -> {
-            boolean open = box.getVisibility() != View.VISIBLE;
-            box.setVisibility(open ? View.VISIBLE : View.GONE);
-            head.setText(open ? "Rotinas por lugar  ⌄" : "Rotinas por lugar  ›");
-            head.setContentDescription("Rotinas por lugar, " + (open ? "aberta" : "fechada"));
-        });
-        col.addView(head);
+        Ui.add(col, Ui.fold(this, R.drawable.ic_place, "Rotinas por lugar", on ? "Ligadas" : "Desligadas", body -> {
         Switch sw = Ui.target(new Switch(this));
         sw.setText("Avaliar rotinas por lugar"); sw.setTextColor(Ui.TEXT);
         sw.setChecked(on);
@@ -1648,16 +1783,16 @@ public final class MainActivity extends Activity {
         for (tech.elonext.ai.agent.PlaceTrigger.Place p : core.ai.routines.places()) names.append(names.length() == 0 ? "" : ", ").append(p.name);
         body.addView(Ui.muted(this, (granted ? "Localização precisa liberada." : "Localização não liberada: as rotinas por lugar ficam pausadas. Ela é pedida quando você salva um lugar ou cria a primeira rotina por lugar.")
             + "\nLugares salvos: " + (names.length() == 0 ? "nenhum. Na conversa, no lugar: \"aqui é minha casa\" ou \"salva este lugar como trabalho\" (raio de 150 m)." : names + ". \"esquece o lugar …\" apaga um.")
-            + "\nA localização é lida pela rede, a cada poucos minutos, só enquanto a escuta do ELONEXT (notificação fixa) está ligada. Esse serviço é do tipo microfone e o ELONEXT não pede localização em segundo plano, então o Android só entrega a posição com uma tela do ELONEXT aberta; com a tela desligada a rotina não dispara."
-            + "\nAs coordenadas ficam só neste aparelho, não entram nas cópias e somem em \"Apagar todos os meus dados\"." + (PlaceWatcher.watching() ? "\nOuvindo a localização agora." : "")));
+            + "\nSó funciona com o ELONEXT aberto na tela e a escuta ligada: não peço sua localização em segundo plano."
+            + "\nOs lugares ficam só neste celular, não entram nas cópias e somem em \"Apagar todos os meus dados\"." + (PlaceWatcher.watching() ? "\nAcompanhando a localização agora." : "")));
         if (!granted) body.addView(Ui.button(this, "Liberar localização", false, v -> askLocation()));
-        Ui.add(col, box);
+        }));
     }
 
     /** T31 (objetivos 7 e 8): projetos, tarefas, relações e procedimentos já guardados, cada um com o seu jeito de mudar. */
     private void workspace(LinearLayout col) {
         tech.elonext.ai.core.WorkspaceOverview o = tech.elonext.ai.core.WorkspaceOverview.of(core.ai, 20);
-        col.addView(Ui.label(this, "Projetos, tarefas, relações e rotinas"));
+        col.addView(Ui.section(this, "Projetos, tarefas, relações e rotinas"));
         if (o.isEmpty() && core.ai.routines.count() == 0) {
             col.addView(Ui.muted(this, "Nada ainda. Na conversa: \"estou trabalhando no projeto …\", \"me lembre de …\", \"lembre que minha irmã se chama …\", \"quando eu disser modo foco, silencia o som e abre o Spotify\" ou \"todo dia às 7h abre o Spotify\"."));
             return;
@@ -1776,9 +1911,8 @@ public final class MainActivity extends Activity {
             Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
             startActivityForResult(i, REQ_DOC);
         })));
-        Ui.add(col, Ui.fold(this, "O que posso importar", d -> d.addView(Ui.muted(this, "Importe textos, Markdown, HTML, JSON, CSV, planilhas XLSX, código, DOCX, EPUB, PDF e imagens. Arquivos com conteúdo diferente da extensão são recusados; frases que parecem instruções para um assistente são tratadas só como dados. Tudo fica no aparelho. "
-            + "PDF usa o texto próprio de cada página e o OCR só nas páginas digitalizadas; imagens são lidas pelo OCR. "
-            + (ocr ? "OCR offline instalado." : "OCR offline não instalado (tela Modelos): PDFs com texto próprio funcionam, digitalizações e imagens não.")))));
+        Ui.add(col, Ui.fold(this, "O que posso importar", d -> d.addView(Ui.muted(this, "PDF, Word, Excel, EPUB, imagens, páginas da web e arquivos de texto, dados ou código. Tudo fica neste celular. "
+            + (ocr ? "Páginas digitalizadas e imagens também são lidas." : "Para ler imagens e páginas digitalizadas, instale a leitura de textos em Capacidades › Modelos.")))));
         // T43: organize a folder the owner picks; a plan first, nothing moves before "Organizar", and it can be undone.
         Ui.add(col, Ui.fold(this, "Organizar uma pasta", d -> {
             d.addView(Ui.muted(this, "Escolha uma pasta e o ELONEXT sugere pastas por projeto ou tipo e nomes mais claros. Nada é movido antes da sua confirmação, nada é apagado e dá para desfazer."));
@@ -1807,8 +1941,8 @@ public final class MainActivity extends Activity {
                 if (ev.size() < 5 && !core.ai.packs.isEmpty()) ev.addAll(core.ai.packs.search(s, 5 - ev.size()));
                 List<String> why = ev.isEmpty() ? core.ai.packs.explain(s) : java.util.Collections.<String>emptyList();
                 runOnUiThread(() -> {
-                    if (ev.isEmpty()) results.addView(Ui.muted(this, "Nada encontrado com evidência suficiente na biblioteca nem nos pacotes.\n" + String.join("\n", why)));
-                    for (KnowledgeBase.Evidence e : ev) Ui.add(results, Ui.card(this, Ui.label(this, e.citation()), Ui.body(this, tech.elonext.ai.util.Text.clip(e.text, 600)), Ui.muted(this, "via " + e.via)));
+                    if (ev.isEmpty()) results.addView(Ui.muted(this, "Não achei isso nos seus documentos nem nos pacotes de conhecimento." + (AppEdition.test() ? "\n" + String.join("\n", why) : "")));
+                    for (KnowledgeBase.Evidence e : ev) Ui.add(results, Ui.card(this, Ui.label(this, e.citation()), Ui.body(this, tech.elonext.ai.util.Text.clip(e.text, 600)), AppEdition.test() ? Ui.muted(this, "via " + e.via) : null));
                 });
             });
         }));
@@ -1820,7 +1954,7 @@ public final class MainActivity extends Activity {
                 KnowledgeBase.Answer a = core.ai.knowledge.answer(s, 3);
                 String how = core.ai.knowledge.lastSearch;
                 runOnUiThread(() -> Ui.add(results, Ui.card(this, Ui.label(this, a.abstained() ? "Sem resposta nos documentos" : "Trechos que respondem"),
-                    Ui.body(this, a.text()), Ui.muted(this, "Frases dos próprios documentos, com a fonte de cada uma. Nada é inventado. Busca: " + how))));
+                    Ui.body(this, a.text()), Ui.muted(this, "Frases dos seus documentos, com a fonte de cada uma." + (AppEdition.test() ? " Busca: " + how : "")))));
             });
         }));
         Ui.add(col, results);
@@ -1834,7 +1968,7 @@ public final class MainActivity extends Activity {
                     tech.elonext.ai.knowledge.DocumentParser.Parsed p = core.ai.knowledge.parsed(id);
                     String r = p == null ? "Documento não encontrado." : tech.elonext.ai.knowledge.DocumentIntelligence.report(p);
                     runOnUiThread(() -> Ui.info(this, "Relatório", r));
-                })), Ui.button(this, "Salvar relatório", false, v -> saveReport(id, f[1])), Ui.button(this, "Comparar", false, v -> compareWith(id, f[1], docs)), Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover documento", "Remove o documento, seus trechos e vetores do aparelho.", "Remover", () -> {
+                })), Ui.button(this, "Salvar relatório", false, v -> saveReport(id, f[1])), Ui.button(this, "Comparar", false, v -> compareWith(id, f[1], docs)), Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover documento", "Apaga o documento da biblioteca. O arquivo original não muda.", "Remover", () -> {
                     core.ai.knowledge.remove(id); refresh();
                 })))));
         }
@@ -1849,25 +1983,25 @@ public final class MainActivity extends Activity {
         boolean ocr = core.vision().ocrModel() != null;
         boolean sees = core.vision().understandingAvailable();
         col.addView(Ui.muted(this, sees
-            ? "Visão local instalada: descreve imagens, responde perguntas sobre elas, resume documentos, telas e gráficos, e descreve vídeos por quadros. Só usa a imagem ou o vídeo que você escolher."
-            : "Para entender imagens e vídeos, instale um modelo de visão (Visão Qwen3.5) na tela Modelos."));
+            ? "Descrevo imagens e vídeos, respondo perguntas sobre eles e resumo documentos e telas. Só uso o que você escolher."
+            : "Para entender imagens e vídeos, instale \"" + ModelNames.SEEING + "\" em Capacidades › Modelos."));
         Ui.add(col, Ui.button(this, "Olhar com a câmera", true, v -> startActivity(VisionActivity.intent(this, VisionAnswer.missing(core, "look") == null ? "look" : "read", "back", null))));
         Ui.add(col, Ui.actions(this, Ui.button(this, "Ler texto de imagem", false, v -> {
-            if (!ocr) { Ui.info(this, "OCR offline", "Instale \"OCR offline PP-OCR\" na tela Modelos para ler imagens."); return; }
+            if (!ocr) { Ui.info(this, "Falta instalar", "Para ler imagens, instale \"" + ModelNames.READING + "\" em Capacidades › Modelos."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), REQ_READ_IMAGE);
         }), Ui.button(this, "Entender imagem", false, v -> {
-            if (!sees) { Ui.info(this, "Visão local", "Instale \"Visão Qwen3.5\" (projetor de imagem) na tela Modelos."); return; }
+            if (!sees) { Ui.info(this, "Falta instalar", "Instale \"" + ModelNames.SEEING + "\" em Capacidades › Modelos."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), REQ_UNDERSTAND);
         }), Ui.button(this, "Entender a tela", false, v -> {
-            if (!sees && core.vision().ocrModel() == null) { Ui.info(this, "Visão local", "Instale \"Visão Qwen3.5\" ou o OCR offline na tela Modelos."); return; }
+            if (!sees && core.vision().ocrModel() == null) { Ui.info(this, "Falta instalar", "Instale \"" + ModelNames.SEEING + "\" ou \"" + ModelNames.READING + "\" em Capacidades › Modelos."); return; }
             Ui.info(this, "Ler a tela uma vez", "O Android vai perguntar o que compartilhar. Escolha um app (ou a tela inteira e abra o app em 1 segundo). O ELONEXT tira uma imagem, para a captura na hora e analisa no aparelho; a imagem não é guardada.");
             android.media.projection.MediaProjectionManager pm = getSystemService(android.media.projection.MediaProjectionManager.class);
             startActivityForResult(pm.createScreenCaptureIntent(), REQ_SCREEN);
         }), Ui.button(this, "Transcrever áudio", false, v -> {
-            if (!core.voice().recognitionInstalled()) { Ui.info(this, "Transcrição local", "Instale o detector de voz e um reconhecedor (Whisper ou Parakeet) na tela Modelos."); return; }
+            if (!core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para transcrever, baixe a voz em Ajustes › Voz e fala."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), REQ_AUDIO);
         }), Ui.button(this, "Ler vídeo", false, v -> {
-            if (!sees && core.vision().ocrModel() == null && !core.voice().recognitionInstalled()) { Ui.info(this, "Ler vídeo", "Instale na tela Modelos ao menos um destes: a visão, o OCR offline ou o reconhecedor de voz."); return; }
+            if (!sees && core.vision().ocrModel() == null && !core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para ler vídeos, instale em Capacidades › Modelos a leitura de textos ou o entendimento de imagens, ou baixe a voz em Ajustes › Voz e fala."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*"), REQ_VIDEO);
         })));
         core.pictures.list(this, col, "Imagens");
@@ -1959,12 +2093,12 @@ public final class MainActivity extends Activity {
                     report.append(r.duplicate ? "já existia: " : r.version > 1 ? "nova versão " + r.version + ": " : "importado: ").append(r.title).append(" (").append(r.chunks).append(" trechos")
                         .append(r.version > 1 ? ", " + r.reused + " sem mudança" : "").append(")\n");
                 } catch (Exception e) {
-                    report.append("falhou: ").append(name).append(" — ").append(e.getMessage()).append('\n');
+                    report.append("não importado: ").append(name).append(": ").append(e.getMessage()).append('\n');
                 }
             }
             int n = core.indexPending();
             runOnUiThread(() -> {
-                Ui.info(this, "Importação", report + (n > 0 ? "\n" + n + " vetores calculados." : ""));
+                Ui.info(this, "Importação", report + (n > 0 && AppEdition.test() ? "\n" + n + " vetores calculados." : ""));
                 refresh();
             });
         });
@@ -1979,20 +2113,26 @@ public final class MainActivity extends Activity {
         ResourceGovernor g = new ResourceGovernor();
         int smart = g.budget(snap, ResourceGovernor.Profile.SMART).maxModelRamMb, advanced = g.budget(snap, ResourceGovernor.Profile.ADVANCED).maxModelRamMb;
         String fit = ModelPacks.recommended(core.catalog, snap.totalRamMb, smart, advanced, core.tier().largestPack), recommended = fit == null ? "lite" : fit;   // nothing fits this minute: the lightest set
-        Ui.intro(col, "Inteligência local.", "Gerencie os modelos que rodam neste aparelho.");
+        Ui.intro(col, null, "Arquivos que me fazem ouvir, falar, ler e conversar sem internet.");
         List<ModelSpec> rest = new ArrayList<>(), here = new ArrayList<>(), moving = new ArrayList<>();
         for (ModelSpec s : core.catalog) (isInstalled(s.id) ? here : downloadStatus.containsKey(s.id) || core.installer.state(s.id) == ModelInstaller.State.PAUSED ? moving : rest).add(s);
         if (!moving.isEmpty()) { col.addView(Ui.section(this, "Em andamento")); for (ModelSpec s : moving) Ui.add(col, modelCard(s)); }
-        col.addView(Ui.section(this, "Recomendado para este aparelho"));
-        Ui.add(col, packCard(recommended, snap.totalRamMb, ModelPacks.budgetFor(recommended, smart, advanced), true));
+        boolean complete = core.factory.complete();
+        freeSpace(col);
+        if (complete) Ui.add(col, Ui.card(this, Ui.label(this, "Tudo no aplicativo"), Ui.muted(this, core.factory.busy() ? "Colocando no lugar o que veio no aplicativo, sem internet: " + core.factory.percent() + "%."
+            : "Ouvir, falar, comandos, memória e leitura já vieram. Nada precisa ser baixado. Para conversar livremente, instale uma opção abaixo ou conecte a central em Conhecimento › Pesquisa online.")));
+        else {
+            col.addView(Ui.section(this, "Recomendado para este aparelho"));
+            Ui.add(col, packCard(recommended, snap.totalRamMb, ModelPacks.budgetFor(recommended, smart, advanced), true));
+        }
         col.addView(Ui.section(this, "Gerenciamento"));
         col.addView(Ui.fold(this, R.drawable.ic_gauge, "Perfil do aparelho", tierLine(), this::tierChoice));
-        col.addView(Ui.fold(this, R.drawable.ic_download, "Modelos disponíveis", rest.isEmpty() ? "Todos já estão no aparelho" : "Consultar o catálogo", b -> {
-            for (String p : ModelPacks.PACKS) if (!p.equals(recommended)) Ui.add(b, packCard(p, snap.totalRamMb, ModelPacks.budgetFor(p, smart, advanced), false));
+        col.addView(Ui.fold(this, R.drawable.ic_download, complete ? "Modelos maiores" : "Modelos disponíveis", rest.isEmpty() ? "Todos já estão no aparelho" : complete ? "Opcionais" : "Consultar o catálogo", b -> {
+            for (String p : ModelPacks.PACKS) if (complete || !p.equals(recommended)) Ui.add(b, packCard(p, snap.totalRamMb, ModelPacks.budgetFor(p, smart, advanced), false));
             for (ModelSpec s : rest) Ui.add(b, modelCard(s));
         }));
         col.addView(Ui.fold(this, R.drawable.ic_model, "Modelos instalados", here.isEmpty() ? "Nenhum ainda" : here.size() + (here.size() == 1 ? " modelo · conferir ou remover" : " modelos · conferir ou remover"), b -> {
-            if (here.isEmpty()) b.addView(Ui.muted(this, "Sem modelo instalado eu respondo com regras, memórias e documentos."));
+            if (here.isEmpty()) b.addView(Ui.muted(this, "Sem nenhum, continuo com comandos, contas, memórias e documentos."));
             for (ModelSpec s : here) Ui.add(b, modelCard(s));
         }));
         col.addView(Ui.switchRow(this, R.drawable.ic_wifi, "Baixar apenas por Wi-Fi", on -> on ? "Não usa os dados móveis" : "Pode usar os dados móveis", core.prefs.getBoolean("models_wifi_only", true),
@@ -2004,6 +2144,28 @@ public final class MainActivity extends Activity {
         foot.setPadding(0, Ui.dp(this, 12), 0, 0);
         col.addView(foot);
         return root[0];
+    }
+
+    /** Large files the app no longer needs. The owner sees each one and its size before anything goes; memories and conversations are not here. */
+    void freeSpace(LinearLayout col) {
+        List<ModelSpec> spare = core.installer.spare(core.fullCatalog);
+        long left = core.installer.leftovers(false), total = ModelPacks.bytes(spare) + left;
+        if (total < 50L << 20) return;
+        StringBuilder what = new StringBuilder();
+        boolean talk = false;
+        for (ModelSpec s : spare) { what.append("\n• ").append(title(s)).append(", ").append(Ui.size(s.sizeBytes)); talk |= Engines.isLanguageModel(s); }
+        if (left > 0) what.append("\n• Cópias antigas e downloads incompletos, ").append(Ui.size(left));
+        String after = talk ? "\n\nSem o modelo de conversa, comandos, agenda, memória e voz continuam no celular. Para perguntas abertas será preciso instalar um modelo ou conectar a central em Pesquisa online." : "";
+        Ui.add(col, Ui.card(this, Ui.label(this, "Liberar " + Ui.size(total)), Ui.muted(this, "Modelos antigos que o aplicativo não precisa mais. Suas memórias, conversas e ajustes não são tocados."),
+            Ui.actions(this, Ui.button(this, "Ver e liberar", true, v -> Ui.confirm(this, "Liberar " + Ui.size(total), "Serão apagados do celular:" + what + after, "Liberar", () -> core.ioThread.execute(() -> {
+                core.engines.unloadAll();
+                long gone = 0; String failed = null;
+                for (ModelSpec s : spare) try { core.installer.remove(s); gone += s.sizeBytes; } catch (Exception e) { failed = title(s) + ": " + e.getMessage(); }
+                gone += core.installer.leftovers(true);
+                core.ai.audit.record("models", "app", "espaço liberado a pedido do dono: " + Ui.size(gone));
+                toast(failed == null ? Ui.size(gone) + " liberados." : "Parte não saiu. " + failed);
+                refresh();
+            }))))));
     }
 
     private String tierLine() { return tech.elonext.ai.util.Text.capitalize(core.tier().label) + (core.tier() == core.device.tier(core.safeMode) ? " · automático" : " · escolhido por você"); }
@@ -2038,7 +2200,7 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.fold(this, "Guardado neste celular", b -> {
             b.addView(Ui.muted(this, (core.heavyToo() ? "Em uso porque você escolheu assim. Responde mais, com mais memória, calor e espera. " : "O ELONEXT Lite não usa estes arquivos. Nada foi apagado. ") + "Ocupam " + Ui.size(total) + "."));
             Ui.add(b, Ui.actions(this, Ui.button(this, core.heavyToo() ? "Parar de usar" : "Usar também", false, v -> { core.setHeavyToo(!core.heavyToo()); refresh(); })));
-            for (ModelSpec s : models) Ui.add(b, Ui.card(this, Ui.body(this, s.name), Ui.muted(this, Ui.size(s.sizeBytes)), Ui.actions(this, Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover " + s.name,
+            for (ModelSpec s : models) Ui.add(b, Ui.card(this, Ui.body(this, title(s)), Ui.muted(this, Ui.size(s.sizeBytes)), Ui.actions(this, Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover " + title(s),
                 "Apaga este modelo do celular. Suas memórias não mudam. Para ter de volta será preciso baixar de novo.", "Remover", () -> restingRemove(() -> { core.engines.unloadAll(); core.installer.remove(s); }))))));
             for (tech.elonext.ai.knowledge.packs.KnowledgePackSpec p : packs) Ui.add(b, Ui.card(this, Ui.body(this, p.title), Ui.muted(this, Ui.size(core.packs.bytesOnDisk(p))), Ui.actions(this, Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover " + p.title,
                 "Apaga este pacote do celular. Suas memórias e documentos não mudam. Para ter de volta será preciso baixar de novo.", "Remover", () -> restingRemove(() -> core.packs.remove(p.id, core.fullPackCatalog)))))));
@@ -2046,16 +2208,16 @@ public final class MainActivity extends Activity {
     }
 
     private void restingRemove(Removal job) {
-        core.ioThread.execute(() -> { try { job.run(); } catch (Exception e) { toast("Falhou: " + e.getMessage()); } refresh(); });
+        core.ioThread.execute(() -> { try { job.run(); } catch (Exception e) { toast("Não consegui: " + e.getMessage()); } refresh(); });
     }
 
     private interface Removal { void run() throws Exception; }
 
     private void modelStorage(LinearLayout col) {
         String loaded = core.engines.loaded();
-        col.addView(Ui.muted(this, "Em uso por modelos: " + Ui.size(core.installer.usedBytes()) + " de " + Ui.size(ModelPacks.modelBudgetBytes()) + ". Na memória agora: " + (loaded == null ? "nenhum" : loaded) + "."));
-        if (loaded != null) Ui.add(col, Ui.actions(this, Ui.button(this, "Descarregar da memória", false, v -> { core.engines.unloadAll(); refresh(); })));
-        col.addView(Ui.muted(this, "Agora: " + core.installer.dir() + " (livre: " + Ui.size(core.installer.dir().getUsableSpace()) + "). Mudar de pasta copia cada modelo, confere a cópia por SHA-256 e só então apaga o original; se algo falhar, nada muda. Versões anteriores guardadas para voltar atrás não são levadas."));
+        col.addView(Ui.muted(this, "Em uso por modelos: " + Ui.size(core.installer.usedBytes()) + " de " + Ui.size(ModelPacks.modelBudgetBytes()) + "." + (AppEdition.test() ? " Na memória agora: " + (loaded == null ? "nenhum" : loaded) + "." : "")));
+        if (loaded != null && AppEdition.test()) Ui.add(col, Ui.actions(this, Ui.button(this, "Descarregar da memória", false, v -> { core.engines.unloadAll(); refresh(); })));
+        col.addView(Ui.muted(this, (AppEdition.test() ? "Agora: " + core.installer.dir() + ". " : "") + "Você pode mudar os modelos de pasta. Copio e confiro cada um antes de apagar o original; se algo falhar, nada muda. Versões anteriores guardadas não são levadas."));
         java.util.List<android.view.View> folderButtons = new java.util.ArrayList<>();
         for (java.util.Map.Entry<String, File> e : Core.modelFolders(this).entrySet()) {
             File target = e.getValue();
@@ -2078,43 +2240,47 @@ public final class MainActivity extends Activity {
         folderButtons.add(Ui.button(this, "Procurar modelos já baixados nesta pasta", false, v -> core.ioThread.execute(() -> {
             try {
                 java.util.List<String> found = core.installer.recover(core.fullCatalog);
-                toast(found.isEmpty() ? "Nenhum modelo novo na pasta (os arquivos precisam ter o nome e o SHA-256 do catálogo)." : "Recuperados e conferidos: " + String.join(", ", found));
-            } catch (Exception ex) { toast("Falhou: " + ex.getMessage()); }
+                toast(found.isEmpty() ? "Não achei nenhum modelo novo nesta pasta." : "Recuperados e conferidos: " + String.join(", ", found));
+            } catch (Exception ex) { toast("Não consegui: " + ex.getMessage()); }
             refresh();
         })));
         Ui.add(col, Ui.actions(this, folderButtons.toArray(new android.view.View[0])));
     }
 
-    private boolean isInstalled(String id) { return core.installer.state(id) == ModelInstaller.State.INSTALLED; }
+    /** What came inside the app and is still being put in place counts as here: it is not offered for download. */
+    private boolean isInstalled(String id) { return core.installer.state(id) == ModelInstaller.State.INSTALLED || core.factory.coming(id); }
 
     private String modelName(String id) {
         ModelSpec s = core.engines.spec(id);
-        return s == null ? id : s.name;
+        return s == null ? id : title(s);
     }
+
+    /** The test edition names the file; the official one says what it is for. */
+    private static String title(ModelSpec s) { return AppEdition.test() ? s.name : ModelNames.of(s); }
 
     private static String names(List<ModelSpec> models) {
         List<String> n = new ArrayList<>();
-        for (ModelSpec s : models) n.add(s.name);
+        for (ModelSpec s : models) n.add(title(s));
         return String.join(", ", n);
     }
 
     private static String roleName(String role) {
         switch (role == null ? "" : role) {
-            case "fast": case "main": case "advanced": return "linguagem";
-            case "embedding": return "busca semântica";
+            case "fast": case "main": case "advanced": return "conversa";
+            case "embedding": return "busca por sentido";
             case "asr": return "reconhecimento de voz";
             case "tts": return "voz neural";
             case "vad": return "detector de voz";
             case "phonemes": return "fonemas para as vozes";
-            case "speaker": return "verificação de locutor";
+            case "speaker": return "reconhecimento da sua voz";
             case "sounds": return "sons do ambiente";
             case "objects": return "objetos pela câmera";
             case "classify": return "classificação de imagens";
             case "hands": return "gestos da mão";
             case "body": return "presença e postura";
             case "denoise": return "supressão de ruído na fala";
-            case "ocr": return "leitura de texto (OCR)";
-            case "reranker": return "reordenação de trechos (RAG)";
+            case "ocr": return "leitura de texto em imagens";
+            case "reranker": return "busca precisa nos documentos";
             case "vision": return "visão (descrição de imagens)";
             case "face": return "reconhecimento do dono (rosto)";
             default: return role;
@@ -2132,13 +2298,15 @@ public final class MainActivity extends Activity {
             + (recommended ? ". O mais indicado para este celular" : "")));
         StringBuilder b = new StringBuilder();
         b.append(names(k.models));
-        b.append("\nModelo de linguagem em uso: ").append(k.activeLlm.isEmpty() ? "nenhum cabe na memória livre agora" : modelName(k.activeLlm));
-        if (!k.conditional.isEmpty()) b.append("\nSó com mais memória livre: ").append(String.join("; ", k.conditional));
+        b.append("\nPara conversar agora: ").append(k.activeLlm.isEmpty() ? "nenhum cabe na memória livre agora" : modelName(k.activeLlm));
+        if (!k.conditional.isEmpty() && AppEdition.test()) b.append("\nSó com mais memória livre: ").append(String.join("; ", k.conditional));
+        if (AppEdition.test()) {
         b.append("\nRAM: ").append(k.plan.feasible ? "pico de ~" + k.plan.peakMb() + " MB num turno de voz (limite agora " + budgetMb + " MB)" : "não cabe agora: " + k.plan.reason);
         if (!k.plan.reloadedEachTurn.isEmpty()) b.append("; recarregados a cada turno: ").append(String.join(", ", k.plan.reloadedEachTurn));
         if (!k.excluded.isEmpty()) b.append("\nFora neste aparelho: ").append(String.join(", ", k.excluded));
+        }
         if (!missing.isEmpty()) c.addView(Ui.actions(this, Ui.button(this, "Instalar (" + Ui.size(ModelPacks.bytes(missing)) + ")", recommended,
-            v -> Ui.confirm(this, title, "Baixa e verifica " + missing.size() + " modelo(s), um de cada vez: " + names(missing) + ".", "Instalar", () -> installAll(missing, title)))));
+            v -> Ui.confirm(this, title, "Baixo e confiro um de cada vez: " + names(missing) + ".", "Instalar", () -> installAll(missing, title)))));
         c.addView(Ui.fold(this, "Detalhes", d -> d.addView(Ui.muted(this, b.toString()))));
         return c;
     }
@@ -2147,8 +2315,8 @@ public final class MainActivity extends Activity {
         ModelInstaller.State st = core.installer.state(s.id);
         String status = downloadStatus.get(s.id);
         LinearLayout c = Ui.card(this);
-        c.addView(Ui.label(this, s.name + (s.experimental ? " (experimental)" : "")));
-        c.addView(Ui.muted(this, capital(stateName(st)) + ", " + Ui.size(s.sizeBytes) + (st == ModelInstaller.State.PAUSED ? " (" + Ui.size(core.installer.partialBytes(s)) + " baixados)" : "")));
+        c.addView(Ui.label(this, title(s) + (s.experimental ? " (experimental)" : "")));
+        c.addView(Ui.muted(this, (core.installer.comesInApp(s.id) ? "Faz parte do aplicativo" : capital(stateName(st)) + ", " + Ui.size(s.sizeBytes)) + (st == ModelInstaller.State.PAUSED ? " (" + Ui.size(core.installer.partialBytes(s)) + " baixados)" : "")));
         ProgressBar bar = Ui.progress(this);
         TextView line = Ui.muted(this, status == null ? "" : status);
         if (status != null) { c.addView(bar); c.addView(line); }
@@ -2162,29 +2330,33 @@ public final class MainActivity extends Activity {
             // The manifest lists a different version than the one verified on the device: offer it; the current
             // version stays usable and is kept for "Reverter" (ModelInstaller.updateAvailable).
             if (core.installer.updateAvailable(s)) {
-                c.addView(Ui.muted(this, "Atualização disponível no catálogo. A versão atual continua em uso até a nova ser conferida."));
-                buttons.add(Ui.button(this, "Atualizar", true, v -> installAll(Collections.singletonList(s), s.name)));
+                c.addView(Ui.muted(this, "Há uma versão nova. A atual continua em uso até a nova ser conferida."));
+                buttons.add(Ui.button(this, "Atualizar", true, v -> installAll(Collections.singletonList(s), title(s))));
             }
-            if (Engines.isLanguageModel(s)) more.add(Ui.button(this, "Medir", false, v -> benchmark(s)));
-            more.add(Ui.button(this, "Verificar", false, v -> verify(s)));
-            more.add(Ui.button(this, "Reverter", false, v -> core.ioThread.execute(() -> {
-                try { toast(core.installer.rollback(s) ? "Versão anterior restaurada." : "Não há versão anterior guardada."); } catch (Exception e) { toast("Falhou: " + e.getMessage()); }
+            if (AppEdition.test() && Engines.isLanguageModel(s)) more.add(Ui.button(this, "Medir", false, v -> benchmark(s)));
+            if (!core.installer.comesInApp(s.id)) more.add(Ui.button(this, "Verificar", false, v -> verify(s)));
+            if (!core.installer.comesInApp(s.id)) {
+            more.add(Ui.button(this, "Voltar à versão anterior", false, v -> core.ioThread.execute(() -> {
+                try { toast(core.installer.rollback(s) ? "Versão anterior restaurada." : "Não há versão anterior guardada."); } catch (Exception e) { toast("Não consegui: " + e.getMessage()); }
                 refresh();
             })));
             List<ModelSpec> needing = ModelPacks.dependents(core.catalog, s.id, this::isInstalled);
             String breaks = needing.isEmpty() ? "" : " Deixam de funcionar sem ele: " + names(needing) + ".";
             more.add(Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover modelo", "Apaga " + Ui.size(s.sizeBytes) + " do aparelho. Pode ser instalado de novo depois." + breaks, "Remover", () -> core.ioThread.execute(() -> {
                 core.engines.unloadAll();
-                try { core.installer.remove(s); } catch (Exception e) { toast("Falhou: " + e.getMessage()); }
+                try { core.installer.remove(s); } catch (Exception e) { toast("Não consegui: " + e.getMessage()); }
                 refresh();
             }))));
+            }
         }
         if (!buttons.isEmpty()) c.addView(Ui.actions(this, buttons.toArray(new View[0])));
         c.addView(Ui.fold(this, "Detalhes", d -> {
-            d.addView(Ui.muted(this, roleName(s.role) + " · " + Ui.size(s.sizeBytes) + " · RAM ~" + s.ramMb + " MB" + (s.quantization.isEmpty() ? "" : " · " + s.quantization) + " · " + s.license + " · " + stateName(st)
+            d.addView(Ui.muted(this, roleName(s.role) + " · " + Ui.size(s.sizeBytes) + (AppEdition.test() ? " · RAM ~" + s.ramMb + " MB" + (s.quantization.isEmpty() ? "" : " · " + s.quantization) : " · " + s.name) + " · licença " + s.license + " · " + stateName(st)
             + (st == ModelInstaller.State.PAUSED ? " (" + Ui.size(core.installer.partialBytes(s)) + " baixados)" : "")));
-            if (!s.notes.isEmpty()) d.addView(Ui.muted(this, s.notes));
-            benchmarkLine(d, s);
+            if (AppEdition.test()) {
+                if (!s.notes.isEmpty()) d.addView(Ui.muted(this, s.notes));
+                benchmarkLine(d, s);
+            }
             d.addView(Ui.actions(this, more.toArray(new View[0])));
         }));
         if (status != null) {
@@ -2218,16 +2390,16 @@ public final class MainActivity extends Activity {
     /** Installs a model with the dependencies it is missing (the voices need the phoneme data first). */
     private void install(ModelSpec s) {
         List<ModelSpec> chain = ModelPacks.missing(ModelPacks.withDependencies(core.catalog, Collections.singletonList(s.id)), this::isInstalled);
-        if (chain.size() <= 1) { installAll(chain.isEmpty() ? Collections.singletonList(s) : chain, s.name); return; }
+        if (chain.size() <= 1) { installAll(chain.isEmpty() ? Collections.singletonList(s) : chain, title(s)); return; }
         List<ModelSpec> deps = new ArrayList<>(chain.subList(0, chain.size() - 1));
-        Ui.confirm(this, "Dependências", s.name + " precisa também de: " + names(deps) + ". Instalar tudo (" + Ui.size(ModelPacks.bytes(chain)) + ")?", "Instalar", () -> installAll(chain, s.name));
+        Ui.confirm(this, "Instalar junto", title(s) + " precisa também de: " + names(deps) + ". Instalar tudo (" + Ui.size(ModelPacks.bytes(chain)) + ")?", "Instalar", () -> installAll(chain, title(s)));
     }
 
     /** Downloads and verifies the models one after another; stops at the first pause or failure. */
     void installAll(List<ModelSpec> chain, String label) {
         long need = 0;
         for (ModelSpec s : chain) need += s.sizeBytes - core.installer.partialBytes(s);
-        if (getFilesDir().getUsableSpace() < need + (256L << 20)) { Ui.info(this, "Sem espaço", "São necessários " + Ui.size(need + (256L << 20)) + " livres."); return; }
+        if (getFilesDir().getUsableSpace() < need + (256L << 20)) { Ui.info(this, "Sem espaço", "Preciso de " + Ui.size(need + (256L << 20)) + " livres. Libere espaço e tente de novo."); return; }
         if (!ModelPacks.fitsBudget(core.installer.usedBytes(), need)) {
             Ui.info(this, "Limite de modelos", label + " passaria do limite de " + Ui.size(ModelPacks.modelBudgetBytes()) + " reservado para modelos (em uso: " + Ui.size(core.installer.usedBytes()) + "). Remova algum modelo antes.");
             return;
@@ -2257,18 +2429,18 @@ public final class MainActivity extends Activity {
                         done++;
                     } catch (InterruptedIOException e) {
                         for (ModelSpec r : chain) downloadStatus.remove(r.id);
-                        toast("Download pausado; pode continuar depois.");
+                        toast("Download pausado. Você pode continuar depois.");
                         refresh();
                         return;
                     } catch (Exception e) {
                         for (ModelSpec r : chain) downloadStatus.remove(r.id);
-                        toast(s.name + ": download falhou: " + e.getMessage() + (done > 0 ? " (" + done + " já instalado(s))" : ""));
+                        toast("Não baixei " + title(s) + ": " + e.getMessage() + (done > 0 ? " O que já chegou continua instalado." : ""));
                         refresh();
                         return;
                     }
                 }
                 core.indexPending();
-                toast(chain.size() == 1 ? label + " instalado e verificado (SHA-256)." : label + ": " + done + " modelos instalados e verificados (SHA-256).");
+                toast(chain.size() == 1 ? "Instalado e conferido: " + label + "." : "Tudo instalado e conferido: " + label + ".");
                 refresh();
             });
         };
@@ -2280,13 +2452,13 @@ public final class MainActivity extends Activity {
     }
 
     private void verify(ModelSpec s) {
-        toast("Conferindo SHA-256 de " + s.name + "…");
+        toast("Conferindo " + title(s) + "…");
         core.ioThread.execute(() -> {
             try {
                 List<String> problems = core.installer.verifyInstalled(s);
-                toast(problems.isEmpty() ? "Íntegro: SHA-256 confere" + (s.isBundle() ? " nos " + s.files.size() + " arquivos." : ".")
-                    : "ATENÇÃO: " + String.join("; ", problems) + ". Remova e instale de novo.");
-            } catch (Exception e) { toast("Falhou: " + e.getMessage()); }
+                toast(problems.isEmpty() ? "Está tudo certo com este arquivo."
+                    : "Arquivo com defeito" + (AppEdition.test() ? " (" + String.join("; ", problems) + ")" : "") + ". Remova e instale de novo.");
+            } catch (Exception e) { toast("Não consegui: " + e.getMessage()); }
         });
     }
 
@@ -2323,7 +2495,7 @@ public final class MainActivity extends Activity {
         col.addView(Ui.label(this, "Vocabulário aprendido"));
         col.addView(Ui.muted(this, "Abreviações, gírias, apelidos e erros de digitação que aprendi com você. Ensine com \"dnv = de novo\", corrija com \"vdd não é verdade\" ou \"*palavra\" logo depois de um erro. O que eu deduzo sozinho só vale depois de 3 evidências. Sua mensagem original nunca é alterada."));
         List<tech.elonext.ai.learning.Lexicon.Entry> act = core.ai.lexicon.active();
-        if (act.isEmpty()) col.addView(Ui.muted(this, "Nada aprendido ainda além do vocabulário embutido."));
+        if (act.isEmpty()) col.addView(Ui.muted(this, "Você ainda não me ensinou nenhuma palavra."));
         for (tech.elonext.ai.learning.Lexicon.Entry e : act) {
             String line = e.form + " = " + e.meaning + (e.cues.isEmpty() ? "" : " (quando fala de " + String.join(", ", e.cues) + ")")
                 + " · " + ("dono:explicito".equals(e.source) ? "você ensinou" : "deduzido de " + e.evidence + " evidências");
@@ -2354,7 +2526,7 @@ public final class MainActivity extends Activity {
     /** Etapa 52: general knowledge acquired from cited sources (separate from your memories). */
     private void acquiredKnowledge(LinearLayout col) {
         col.addView(Ui.label(this, "Conhecimento adquirido"));
-        col.addView(Ui.muted(this, "Trechos de enciclopédias (offline ou, se você ligou, online) que já responderam perguntas suas, com a fonte e as datas. Nunca texto escrito pelo modelo. Ficam separados das suas memórias pessoais."));
+        col.addView(Ui.muted(this, "Trechos de enciclopédias que já responderam perguntas suas, com a fonte e a data. Ficam separados das suas memórias."));
         List<tech.elonext.ai.knowledge.AcquiredKnowledge.Entry> all = core.ai.acquired.list(30);
         if (all.isEmpty()) col.addView(Ui.muted(this, "Nada guardado ainda."));
         for (tech.elonext.ai.knowledge.AcquiredKnowledge.Entry e : all) {
@@ -2399,7 +2571,7 @@ public final class MainActivity extends Activity {
         for (Map.Entry<String, Integer> k : s.active.entrySet()) b.append(" · ").append(kindName(k.getKey())).append(' ').append(k.getValue());
         b.append("\nDesfeitos: ").append(s.rolledBack).append(" · aguardando confirmação: ").append(s.pending)
             .append(" · recusadas: ").append(s.rejected).append(" · dúvidas: ").append(s.doubts);
-        if (s.canarySize > 0) b.append("\nFrases de verificação: ").append(s.canaryCorrect).append(" de ").append(s.canarySize)
+        if (s.canarySize > 0 && AppEdition.test()) b.append("\nFrases de verificação: ").append(s.canaryCorrect).append(" de ").append(s.canarySize)
             .append(" certas (eram ").append(s.canaryBaseline).append(" ao abrir o app)");
         b.append("\nRespostas avaliadas em 30 dias: ").append(e.total.useful).append(" útil · ").append(e.total.notUseful).append(" não útil");
         if (s.paused) b.append("\nAprendizado pausado.");
@@ -2411,13 +2583,13 @@ public final class MainActivity extends Activity {
                 toast(n == 0 ? "Nada aprendido hoje." : n + (n == 1 ? " item desfeito." : " itens desfeitos."));
                 refresh();
             }).setNegativeButton("Cancelar", null).show());
-        Ui.add(col, Ui.card(this, Ui.label(this, "Diagnóstico do aprendizado"), Ui.body(this, b.toString()), Ui.actions(this, undoToday)));
+        Ui.add(col, Ui.card(this, Ui.label(this, "Resumo do aprendizado"), Ui.body(this, b.toString()), Ui.actions(this, undoToday)));
     }
 
     private static String kindName(String kind) {
         switch (kind) {
             case "vocabulary": return "vocabulário";
-            case "intent_example": return "exemplos de intenção";
+            case "intent_example": return "jeitos de pedir";
             case "procedure": return "procedimentos";
             case "habit_dismissed": return "hábitos dispensados";
             case "correction": return "correções";
@@ -2428,13 +2600,13 @@ public final class MainActivity extends Activity {
     private View learning() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        Ui.intro(col, "Aprendo com você.", "Só o que você ensina, e tudo pode ser desfeito.");
+        Ui.intro(col, null, "Aprendo só o que você ensina, e tudo pode ser desfeito.");
         Switch pause = Ui.target(new Switch(this));
         pause.setText("Pausar aprendizado"); pause.setTextColor(Ui.TEXT);
         pause.setChecked(core.ai.learning.paused());
         pause.setOnCheckedChangeListener((CompoundButton b, boolean on) -> { core.ai.learning.setPaused(on); core.prefs.edit().putBoolean("learning_paused", on).apply(); });
-        Ui.add(col, pause);
-        Ui.add(col, Ui.fold(this, "Como funciona", d -> d.addView(Ui.muted(this, "Só aprendo o que você ensina explicitamente (\"quando eu disser X, quero dizer Y\", ou \"não, isso era um lembrete\" logo após um pedido) e padrões de uso para sugestões. Correções que contradizem o que eu sabia pedem confirmação; as que me fariam errar frases de verificação são recusadas. Nada aprendido executa ações sozinho; tudo pode ser desfeito."))));
+        Ui.add(col, Ui.card(this, pause));
+        Ui.add(col, Ui.fold(this, "Como funciona", d -> d.addView(Ui.muted(this, "Diga \"quando eu disser X, quero dizer Y\" ou, logo depois de um pedido, \"não, isso era um lembrete\". Também noto hábitos para dar sugestões. Se a correção contradiz o que eu já sabia, pergunto antes; se me faria errar outras coisas, recuso. Nada do que aprendo roda sozinho."))));
         learningDiagnostics(col);
         learnedVocabulary(col);
         acquiredKnowledge(col);
@@ -2448,7 +2620,7 @@ public final class MainActivity extends Activity {
             String[] f = s.split("\t", -1);
             long id = Long.parseLong(f[0]);
             String status = f[1], intent = f[2], text = f[3], reason = f[4];
-            String what = "pending".equals(status) ? "aguarda confirmação" : "rejected".equals(status) ? "recusada" : "dúvida (feedback negativo)";
+            String what = "pending".equals(status) ? "aguarda confirmação" : "rejected".equals(status) ? "recusada" : "você marcou como não útil";
             View confirm = Ui.button(this, "Confirmar", false, v -> {
                 tech.elonext.ai.learning.LearningEngine.Result r = core.ai.learning.learnIntent(text, intent, "usuário:app");
                 if (r.accepted) core.ai.learning.dismissCandidate(id);
@@ -2481,18 +2653,18 @@ public final class MainActivity extends Activity {
         try { own = ElonextClient.certSha256(getPackageManager(), getPackageName()); } catch (PackageManager.NameNotFoundException e) { own = ""; }
         TextView cert = Ui.body(this, own == null || own.isEmpty() ? "não foi possível ler agora" : own);
         cert.setTypeface(Typeface.MONOSPACE);
-        Ui.intro(col, "Quem conversa comigo.", "Nenhum aplicativo se conecta sem a sua aprovação.");
+        Ui.intro(col, null, "Nenhum aplicativo se conecta sem a sua aprovação.");
         List<ClientRegistry.Client> list = core.clients.list();
         if (list.isEmpty()) Ui.add(col, Ui.body(this, "Nenhum aplicativo pediu acesso ainda."));
-        Ui.add(col, Ui.fold(this, "Certificado deste app", d -> { d.addView(cert); d.addView(Ui.muted(this, "SHA-256. Aplicativos conferem este valor antes de se conectar (SDK: ElonextClient).")); }));
+        if (AppEdition.test()) Ui.add(col, Ui.fold(this, "Certificado deste app", d -> { d.addView(cert); d.addView(Ui.muted(this, "SHA-256. Aplicativos conferem este valor antes de se conectar (SDK: ElonextClient).")); }));
         for (ClientRegistry.Client c : list) {
             boolean jarvis = tech.elonext.ai.bridge.IntegrationConfig.JARVIS_PACKAGE.equals(c.pkg);
             LinearLayout card = Ui.card(this, Ui.label(this, jarvis ? "JARVIS" : c.pkg), Ui.body(this, clientState(c.state)),
                 Ui.muted(this, (c.state == ClientRegistry.State.APPROVED ? "pode: " + capabilities(c.granted) : "pede: " + capabilities(c.requested))
-                    + "\n" + c.pkg + " · assinatura " + c.cert.substring(0, 16) + "…"));
+                    + (AppEdition.test() ? "\n" + c.pkg + " · assinatura " + c.cert.substring(0, 16) + "…" : "")));
             boolean known = ClientRegistry.recognized(c.pkg, c.cert);
-            if (!known) card.addView(Ui.body(this, "Assinatura diferente da oficial do JARVIS. Não pode ser aprovado."));
-            else if (jarvis) card.addView(Ui.muted(this, "Certificado oficial do JARVIS conferido."));
+            if (!known) card.addView(Ui.body(this, "Não consegui confirmar que este é o aplicativo original. Ele não pode ser conectado."));
+            else if (jarvis) card.addView(Ui.muted(this, "É o JARVIS original."));
             List<View> b = new ArrayList<>();
             if (known) b.add(Ui.button(this, c.state == ClientRegistry.State.APPROVED ? "Alterar" : "Aprovar", true, v -> approve(c)));
             if (c.state == ClientRegistry.State.APPROVED) b.add(Ui.danger(this, "Revogar", v -> { core.clients.revoke(c.pkg, c.cert); refresh(); }));
@@ -2502,10 +2674,10 @@ public final class MainActivity extends Activity {
             Ui.add(col, card);
         }
         // Plugins (§16): declarative manifests only; nothing in a plugin is executable code.
-        col.addView(Ui.section(this, "Plugins"));
+        col.addView(Ui.section(this, "Extensões"));
         col.addView(Ui.body(this, "Frases novas para o que o ELONEXT já sabe fazer."));
-        Ui.add(col, Ui.fold(this, "O que é um plugin", d -> d.addView(Ui.muted(this, "Um arquivo de texto (JSON) com frases ligadas às ferramentas que o ELONEXT já tem. Não contém código. Fica desativado até você ativar, e volta a desativado se uma atualização pedir permissões novas."))));
-        Ui.add(col, Ui.button(this, "Instalar plugin de arquivo", false, v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), REQ_PLUGIN)));
+        Ui.add(col, Ui.fold(this, "O que é uma extensão", d -> d.addView(Ui.muted(this, "Um arquivo que me ensina frases novas para o que eu já faço. Não contém código. Só funciona depois que você ativa, e para se uma atualização pedir mais permissões."))));
+        Ui.add(col, Ui.button(this, "Instalar de um arquivo", false, v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), REQ_PLUGIN)));
         for (tech.elonext.ai.agent.Plugins.Plugin p : core.ai.plugins.list()) {
             // Lifecycle changes are audited inside Plugins; the screen only shows the real state and its reason.
             tech.elonext.ai.agent.Plugins.State st = p.state;
@@ -2514,7 +2686,9 @@ public final class MainActivity extends Activity {
             String shown = on ? "ativo" : st == tech.elonext.ai.agent.Plugins.State.SUSPENDED ? "suspenso"
                 : st == tech.elonext.ai.agent.Plugins.State.REVOKED ? "revogado" : st == tech.elonext.ai.agent.Plugins.State.QUARANTINED ? "em quarentena" : "desativado";
             LinearLayout card = Ui.card(this, Ui.label(this, p.name + " " + p.version + " · " + shown),
-                Ui.muted(this, p.id + "\n" + p.description + (p.reason == null ? "" : "\nmotivo: " + p.reason)
+                Ui.muted(this, !AppEdition.test() ? p.description + (p.reason == null ? "" : "\nMotivo: " + p.reason) + "\nFrases: " + String.join(", ", p.phrases())
+                    + (p.requires.isEmpty() ? "" : "\nPrecisa de: " + p.requires) + (on && core.ai.plugins.blocked(p) != null ? "\nBloqueada: " + core.ai.plugins.blocked(p) : "")
+                    : p.id + "\n" + p.description + (p.reason == null ? "" : "\nmotivo: " + p.reason)
                     + "\nusa: " + tools(p.permissions) + " · API " + p.api + "\nfrases: " + String.join(" · ", p.phrases())
                     + "\nSHA-256 " + p.sha256.substring(0, 16) + "…"
                     + (p.signer == null ? " · sem assinatura" : " · assinado por " + p.signer.substring(0, 16) + "…")
@@ -2526,25 +2700,25 @@ public final class MainActivity extends Activity {
                 b.add(Ui.button(this, on ? "Desativar" : "Ativar", !on, v -> { pluginAction(() -> core.ai.plugins.setEnabled(p.id, !on)); refresh(); }));
                 b.add(Ui.danger(this, "Revogar", v -> { core.ai.plugins.revoke(p.id, null); refresh(); }));
             }
-            b.add(Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover plugin", "Para usar de novo será preciso instalar outra vez.", "Remover",
+            b.add(Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover extensão", "Para usar de novo será preciso instalar outra vez.", "Remover",
                 () -> { pluginAction(() -> core.ai.plugins.remove(p.id)); refresh(); })));
             card.addView(Ui.actions(this, b.toArray(new View[0])));
             Ui.add(col, card);
         }
         // Catalog shipped with the app: validated like a file install; installing never enables.
-        col.addView(Ui.label(this, "Catálogo incluído no app"));
+        col.addView(Ui.label(this, "Vieram com o aplicativo"));
         List<tech.elonext.ai.agent.Plugins.CatalogEntry> offered = core.ai.plugins.catalog(core.pluginPackages());
-        if (offered.isEmpty()) col.addView(Ui.muted(this, "Nenhum plugin válido no catálogo deste app."));
+        if (offered.isEmpty()) col.addView(Ui.muted(this, "Nenhuma extensão disponível."));
         for (tech.elonext.ai.agent.Plugins.CatalogEntry e : offered) {
             tech.elonext.ai.agent.Plugins.Plugin p = e.offered;
             String state = e.updatable() ? "instalado " + e.installedVersion + " · atualização " + p.version : e.installed() ? "instalado" : "não instalado";
             LinearLayout card = Ui.card(this, Ui.label(this, p.name + " " + p.version + " · " + state),
-                Ui.muted(this, p.description), Ui.fold(this, "O que ele usa", d -> d.addView(Ui.muted(this, tools(p.permissions) + (p.signer == null ? "\nsem assinatura do autor" : "\nassinado por " + p.signer.substring(0, 16) + "…")))));
+                Ui.muted(this, p.description), Ui.fold(this, "O que ele usa", d -> d.addView(Ui.muted(this, tools(p.permissions) + (!AppEdition.test() ? "" : p.signer == null ? "\nsem assinatura do autor" : "\nassinado por " + p.signer.substring(0, 16) + "…")))));
             if (!e.installed() || e.updatable())
                 card.addView(Ui.actions(this, Ui.button(this, e.updatable() ? "Atualizar" : "Instalar", false, v -> {
                     pluginAction(() -> {
                         tech.elonext.ai.agent.Plugins.Plugin q = core.ai.plugins.install(e.text);
-                        toast(q.name + " " + q.version + " instalado" + (q.state == tech.elonext.ai.agent.Plugins.State.ENABLED ? " e ativo." : ", desativado: ative acima."));
+                        toast(q.name + " " + q.version + " instalada" + (q.state == tech.elonext.ai.agent.Plugins.State.ENABLED ? " e ativa." : ". Para usar, toque em Ativar."));
                     });
                     refresh();
                 })));
@@ -2584,7 +2758,7 @@ public final class MainActivity extends Activity {
         if (labels.length != caps.length) throw new IllegalStateException("rótulos das capacidades desatualizados");
         boolean[] checked = new boolean[caps.length];
         for (int i = 0; i < caps.length; i++) checked[i] = c.state == ClientRegistry.State.APPROVED ? c.granted.contains(caps[i]) : c.requested.contains(caps[i]) && !Request.MEMORY_WRITE.equals(caps[i]) && !Request.DOCUMENTS_READ.equals(caps[i]) && !Request.CONTEXT_READ.equals(caps[i]);   // private data: only when the owner ticks it
-        String name = tech.elonext.ai.bridge.IntegrationConfig.JARVIS_PACKAGE.equals(c.pkg) ? "JARVIS (certificado oficial conferido)" : c.pkg;
+        String name = tech.elonext.ai.bridge.IntegrationConfig.JARVIS_PACKAGE.equals(c.pkg) ? "JARVIS" : c.pkg;
         android.app.AlertDialog shown = Ui.dialog(this).setTitle("Permitir a " + name)
             .setMultiChoiceItems(labels, checked, (d, i, on) -> checked[i] = on)
             .setPositiveButton("Aprovar", (d, w) -> {
@@ -2605,7 +2779,7 @@ public final class MainActivity extends Activity {
 
     private void healthCard(LinearLayout to, tech.elonext.ai.diagnostics.SelfDiagnosis.Report rep) {
         LinearLayout card = Ui.card(this, Ui.label(this, "Como estou agora"), Ui.body(this, rep.text));
-        if (core.databaseRecovered) card.addView(Ui.muted(this, "O banco estava danificado e foi trocado. O arquivo antigo continua guardado neste celular."));
+        if (core.databaseRecovered) card.addView(Ui.muted(this, "Seus dados estavam com defeito e foram recuperados de uma cópia. O arquivo antigo continua guardado neste celular."));
         Ui.add(to, card);
         Ui.add(to, Ui.fold(this, "Detalhes de cada parte", c -> {
             StringBuilder d = new StringBuilder();
@@ -2616,7 +2790,7 @@ public final class MainActivity extends Activity {
                     case UNKNOWN: d.append("não verificado"); break;
                     default: d.append(i.problem).append(i.solution == null ? "" : " " + i.solution);
                 }
-                if (i.technical != null) d.append(" (").append(i.technical).append(')');
+                if (i.technical != null && AppEdition.test()) d.append(" (").append(i.technical).append(')');
             }
             Ui.add(c, Ui.card(this, Ui.body(this, d.toString())));
         }));
@@ -2625,15 +2799,43 @@ public final class MainActivity extends Activity {
     private View diagnostics() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        if (core.safeMode) Ui.add(col, Ui.card(this, Ui.body(this, "Modo seguro: o app falhou " + core.crashes.recent().size()
-                + " vezes em 10 minutos. Pacotes de conhecimento, indexação e cópias não iniciaram sozinhos. Conversa, ferramentas e modelos continuam disponíveis."),
+        if (core.safeMode) Ui.add(col, Ui.card(this, Ui.body(this, "Modo seguro: o aplicativo fechou " + core.crashes.recent().size()
+                + " vezes em 10 minutos. Pacotes de conhecimento e cópias automáticas estão em pausa. Conversa e comandos continuam funcionando."),
             Ui.button(this, "Sair do modo seguro", true, v -> { core.leaveSafeMode(); refresh(); })));
+        tech.elonext.ai.governor.DeviceSnapshot now = core.device.snapshot();
+        Ui.grid(col, Ui.tile(this, now.totalRamMb <= 0 ? "Não medida" : String.format(Ui.PT, "%.1f de %.1f GB", now.availRamMb / 1024.0, now.totalRamMb / 1024.0), "Memória livre"),
+            Ui.tile(this, now.batteryPct < 0 ? "Não medida" : now.batteryPct + "%" + (now.charging ? ", carregando" : ""), "Bateria"),
+            Ui.tile(this, now.thermal <= 0 ? "Normal" : now.thermal == 1 ? "Morno" : now.thermal == 2 ? "Quente" : "Muito quente", "Temperatura, segundo o Android"),
+            Ui.tile(this, Ui.size(getFilesDir().getUsableSpace()), "Espaço livre"));
         LinearLayout health = Ui.column(this);
         Ui.add(col, health);
         core.ioThread.execute(() -> {   // measured now, off the main thread; the technical part stays folded
             tech.elonext.ai.diagnostics.SelfDiagnosis.Report rep = core.ai.diagnose(false);
             runOnUiThread(() -> { if (rep != null && !isDestroyed()) healthCard(health, rep); });
         });
+        Ui.add(col, Ui.actions(this, Ui.button(this, "Enviar diagnóstico", true, v -> sendDiagnosis()),
+            Ui.button(this, "Atualizar", false, v -> refresh()),
+            Ui.button(this, "Religar o que parou", false, v -> { for (String k : new ArrayList<>(core.ai.guardian.report().keySet())) core.ai.guardian.reset(k); toast("Pronto. O que tinha parado vai tentar de novo."); refresh(); })));
+        if (AppEdition.test()) technicalData(col);
+        return root[0];
+    }
+
+    /** What helps to understand a problem, shown whole before it leaves: nothing the owner said, saved or opened is in it. */
+    private void sendDiagnosis() {
+        core.ioThread.execute(() -> {
+            tech.elonext.ai.diagnostics.SelfDiagnosis.Report rep = core.ai.diagnose(false);
+            StringBuilder t = new StringBuilder("ELONEXT ").append(BuildConfig.VERSION_NAME).append(" · ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(" · Android ").append(Build.VERSION.RELEASE).append('\n');
+            if (rep != null) for (tech.elonext.ai.diagnostics.SelfDiagnosis.Item i : rep.items) t.append('\n').append(i.part).append(": ")
+                .append(i.level == tech.elonext.ai.diagnostics.SelfDiagnosis.Level.OK ? "certo" : i.level == tech.elonext.ai.diagnostics.SelfDiagnosis.Level.UNKNOWN ? "não verificado" : i.problem);
+            for (tech.elonext.ai.diagnostics.InstallReport.Item i : InstallCheck.run(this, core)) if (i.verdict != tech.elonext.ai.diagnostics.InstallReport.Verdict.OK) t.append('\n').append(i);
+            String text = t.toString();
+            runOnUiThread(() -> { if (!isDestroyed()) Ui.confirm(this, "Enviar diagnóstico", "Vai só o texto abaixo, para quem você escolher. Não inclui conversas, memórias nem documentos.\n\n" + text, "Escolher para quem",
+                () -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Diagnóstico do ELONEXT").putExtra(Intent.EXTRA_TEXT, text), "Enviar diagnóstico"))); });
+        });
+    }
+
+    /** Test edition only (AppEdition): the measures behind each part. */
+    private void technicalData(LinearLayout col) {
         StringBuilder b = new StringBuilder();
         b.append("Versão ").append(BuildConfig.VERSION_NAME).append(" · Android ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(") · ").append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append('\n');
         b.append("Perfil do aparelho: ").append(tierLine()).append(" · arquitetura ").append(String.join(", ", Build.SUPPORTED_ABIS)).append('\n');
@@ -2656,7 +2858,7 @@ public final class MainActivity extends Activity {
         tech.elonext.ai.governor.DeviceSnapshot snap = core.device.snapshot();
         tech.elonext.ai.governor.ModelRouting.Pick route = core.ai.lastRouting;
         if (route != null) b.append("Último modelo escolhido: ").append(route.model.id).append(" · pedido ").append(route.demand).append(" · ").append(route.reason).append('\n');
-        b.append("Personagem: ").append(effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL ? "parado para poupar o aparelho" : robot.moving() ? "animado" : "fora da tela ou em repouso").append(", ").append(robot.drawing()).append('\n');
+        b.append("Personagem: ").append(effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL ? "parado para poupar o aparelho" : robot.moving() ? "animado" : "fora da tela ou em repouso").append(", ").append(robot.drawing()).append("\n");
         b.append("Efeitos visuais: ").append(effects(false)).append(" (").append(tech.elonext.ai.governor.VisualPolicy.why(snap, reduceMotion(), false)).append(")\n");
         b.append("Segurança: ").append(Security.atRest(this)).append(" · auditoria: ").append(core.ai.audit.verify()).append('\n');
         b.append("Proteções (Guardian):\n");
@@ -2677,21 +2879,28 @@ public final class MainActivity extends Activity {
         String checks = ib.toString().trim();
         Ui.add(col, Ui.fold(this, "Instalação e migração: " + (iv == tech.elonext.ai.diagnostics.InstallReport.Verdict.OK ? "tudo certo" : iv == tech.elonext.ai.diagnostics.InstallReport.Verdict.WARN ? "com avisos" : "com problema"), d -> d.addView(Ui.body(this, checks))));
         Ui.add(col, Ui.actions(this,
-            Ui.button(this, "Atualizar", false, v -> refresh()),
             Ui.button(this, "Liberar RAM", false, v -> { core.engines.unloadAll(); refresh(); }),
-            Ui.button(this, "Rearmar proteções", false, v -> { for (String k : new ArrayList<>(core.ai.guardian.report().keySet())) core.ai.guardian.reset(k); refresh(); })));
-        Ui.add(col, Ui.actions(this, Ui.button(this, "Indexar vetores pendentes", false, v -> core.ioThread.execute(() -> toast(core.indexPending() + " itens indexados.")))));
-        return root[0];
+            Ui.button(this, "Indexar vetores pendentes", false, v -> core.ioThread.execute(() -> toast(core.indexPending() + " itens indexados.")))));
+    }
+
+    /** What was really done, newest first: when and what, from the audit record. */
+    List<String[]> activity(int n) {
+        java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("dd/MM HH:mm", Ui.PT);
+        List<String[]> out = new ArrayList<>();
+        for (String line : core.ai.audit.recent(AppEdition.test() ? n : n * 10)) {   // "time kind actor detail"
+            String[] f = line.split(" ", 4);
+            String what = AppEdition.test() ? f.length > 3 && !f[3].isEmpty() ? f[3].replace("COMPLETED", "concluído") : f[1] : ActivityText.say(f[1], f.length > 3 ? f[3] : "");
+            if (what != null && out.size() < n) out.add(new String[] {when.format(new java.util.Date(Long.parseLong(f[0]))), what});
+        }
+        return out;
     }
 
     private View executions() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("dd/MM HH:mm", Ui.PT);
         List<TextView> done = new ArrayList<>();
-        for (String line : core.ai.audit.recent(40)) {   // "time kind actor detail"
-            String[] f = line.split(" ", 4);
-            TextView t = Ui.muted(this, when.format(new java.util.Date(Long.parseLong(f[0]))) + "  " + (f.length > 3 && !f[3].isEmpty() ? f[3].replace("COMPLETED", "concluído") : f[1]));
+        for (String[] f : activity(40)) {
+            TextView t = Ui.muted(this, f[0] + "  " + f[1]);
             t.setPadding(0, 0, 0, Ui.dp(this, 6));
             done.add(t);
         }
@@ -2701,7 +2910,7 @@ public final class MainActivity extends Activity {
         if (done.isEmpty()) list.addView(Ui.muted(this, "Nada executado ainda."));
         Ui.add(col, list);
         if (done.size() > first) Ui.add(col, Ui.fold(this, "Ações anteriores", d -> { for (TextView t : done.subList(first, done.size())) { if (t.getParent() != null) ((ViewGroup) t.getParent()).removeView(t); d.addView(t); } }));
-        Ui.add(col, Ui.card(this, Ui.label(this, "Tempo de resposta (últimos 30 dias)"), Ui.body(this, evidenceText(core.ai.evidence(30))),
+        if (AppEdition.test()) Ui.add(col, Ui.card(this, Ui.label(this, "Tempo de resposta (últimos 30 dias)"), Ui.body(this, evidenceText(core.ai.evidence(30))),
             Ui.muted(this, "Contado só no aparelho, a partir das últimas 2000 respostas; nada é enviado. Para avaliar, toque e segure uma resposta.")));
         return root[0];
     }
@@ -2724,7 +2933,13 @@ public final class MainActivity extends Activity {
     }
 
     /** Owner's Android setting: animations off (developer scale 0 or "remove animations" in accessibility). */
-    private static boolean reduceMotion() { return !android.animation.ValueAnimator.areAnimatorsEnabled(); }
+    private boolean reduceMotion() { return !android.animation.ValueAnimator.areAnimatorsEnabled() || core.prefs.getBoolean(CALM, false); }
+
+    /** Nothing may move now: the owner's choice, a game, heat, battery saver or little memory. */
+    boolean still() { return effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL; }
+
+    /** What moves on the screen asks again whether it may. */
+    void motionChanged() { robot.restart(); capsule.restart(); }
 
     /** Visual richness from the measured device state (§17); never more than the device can spare. */
     private tech.elonext.ai.governor.VisualPolicy.Effects effects(boolean generating) {
@@ -2739,8 +2954,8 @@ public final class MainActivity extends Activity {
         LinearLayout col = page(root);
         col.addView(CommandsView.build(this, core));
         List<String> caps = core.ai.plugins.capabilities();
-        col.addView(Ui.label(this, "Frases de plugins ativos"));
-        Ui.add(col, Ui.card(this, Ui.muted(this, caps.isEmpty() ? "Nenhum plugin ativo." : String.join("\n", caps))));
+        col.addView(Ui.label(this, "Frases das extensões ativas"));
+        Ui.add(col, Ui.card(this, Ui.muted(this, caps.isEmpty() ? "Nenhuma extensão ativa." : String.join("\n", caps))));
         return root[0];
     }
 
@@ -2769,9 +2984,9 @@ public final class MainActivity extends Activity {
     private View agents() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        col.addView(Ui.body(this, "Você só pede. O coordenador escolhe quem trabalha em cada pedido, e um comando simples vai direto para a execução."));
+        col.addView(Ui.body(this, "Qual parte cuidou de cada pedido. Um comando simples vai direto para a execução."));
         List<tech.elonext.ai.agent.Team.Run> runs = core.ai.team.recent(12);
-        col.addView(Ui.label(this, "Últimos pedidos"));
+        col.addView(Ui.section(this, "Últimos pedidos"));
         if (runs.isEmpty()) col.addView(Ui.muted(this, "Nenhum desde que o aplicativo abriu."));
         java.text.DateFormat hm = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, Ui.PT);
         for (tech.elonext.ai.agent.Team.Run r : runs) {
@@ -2780,7 +2995,7 @@ public final class MainActivity extends Activity {
                 col.addView(Ui.muted(this, "    " + a.role.name + ": " + a.step + (a.status == tech.elonext.neural.api.Outcome.Status.COMPLETED ? "" : " (não concluído" + (a.detail.isEmpty() ? "" : ": " + a.detail) + ")")));
         }
         for (tech.elonext.ai.agent.Team.Kind k : new tech.elonext.ai.agent.Team.Kind[] {tech.elonext.ai.agent.Team.Kind.SPECIALIST, tech.elonext.ai.agent.Team.Kind.SUBAGENT})
-            Ui.add(col, Ui.fold(this, k == tech.elonext.ai.agent.Team.Kind.SPECIALIST ? "Especialistas" : "Subagentes", d -> {
+            Ui.add(col, Ui.fold(this, k == tech.elonext.ai.agent.Team.Kind.SPECIALIST ? "Partes principais" : "Partes de apoio", d -> {
                 for (tech.elonext.ai.agent.Team.Role r : tech.elonext.ai.agent.Team.Role.values()) if (r.kind == k) {
                     d.addView(Ui.text(this, r.name, 15, Ui.TEXT, false));
                     TextView why = Ui.muted(this, r.purpose);
@@ -2834,7 +3049,7 @@ public final class MainActivity extends Activity {
         View[] root = new View[1];
         LinearLayout col = page(root);
         RadioGroup prof = new RadioGroup(this);
-        String[][] profiles = {{"AUTO", "Automático"}, {"ECONOMIC", "Econômico"}, {"SMART", "Inteligente"}, {"ADVANCED", "Avançado"}, {"WORK", "Trabalho"}, {"REST", "Descanso"}, {"GAMER", "Gamer"}, {"THERMAL", "Térmico"}};
+        String[][] profiles = {{"AUTO", "Automático"}, {"ECONOMIC", "Econômico"}, {"SMART", "Inteligente"}, {"ADVANCED", "Avançado"}, {"WORK", "Trabalho"}, {"REST", "Descanso"}, {"GAMER", "Jogo"}, {"THERMAL", "Celular quente"}};
         for (String[] p : profiles) {
             RadioButton rb = new RadioButton(this);
             rb.setText(p[1]); rb.setTextColor(Ui.TEXT); rb.setTag(p[0]); rb.setMinHeight(Ui.dp(this, 48));
@@ -2842,21 +3057,23 @@ public final class MainActivity extends Activity {
             if (core.ai.profile().name().equals(p[0])) rb.setChecked(true);
         }
         prof.setOnCheckedChangeListener((g, id) -> core.setProfile(ResourceGovernor.Profile.valueOf((String) g.findViewById(id).getTag())));
-        Ui.add(col, prof);
-        Ui.add(col, Ui.fold(this, "O que muda em cada perfil", d -> d.addView(Ui.muted(this, "Trabalho: contexto longo para documentos e sem efeitos. Descanso: só modelos leves e indexação só carregando. Também por voz (\"modo trabalho\", \"volta ao modo automático\") ou numa rotina (\"de segunda a sexta às 9h modo trabalho\"). O calor sempre tem prioridade.\nAgora: " + core.ai.budget()))));
+        col.addView(Ui.section(this, "Perfil de uso"));
+        Ui.add(col, Ui.card(this, prof));
+        Ui.add(col, Ui.fold(this, "O que muda em cada perfil", d -> d.addView(Ui.muted(this, "Automático escolhe sozinho. Econômico poupa bateria. Avançado usa mais o celular e responde melhor. Trabalho lê documentos longos. Descanso faz só o essencial. Jogo e Celular quente reduzem tudo ao mínimo.\nVocê também pode dizer \"modo trabalho\" ou \"volta ao modo automático\". Com o celular quente, eu sempre reduzo."
+            + (AppEdition.test() ? "\nAgora: " + core.ai.budget() : "")))));
 
         Ui.add(col, Ui.fold(this, "Jogos", this::gameSettings));
-        Ui.add(col, Ui.fold(this, "Aceleração", this::gpuSettings));
+        if (AppEdition.test() || EngineBinary.gpuOn(this) || EngineBinary.npuOn(this)) Ui.add(col, Ui.fold(this, "Aceleração", this::gpuSettings));   // who turned it on can still turn it off
         return root[0];
     }
 
     private void gameSettings(LinearLayout col) {
         GameWatcher games = core.device.games;
         col.addView(Ui.muted(this, games.allowed()
-            ? "Acesso ao uso concedido. No perfil Automático, um jogo em primeiro plano (Free Fire, Free Fire MAX, jogos da categoria Jogos do Android ou os da lista abaixo) muda para Gamer: só o modelo leve, 2 threads, sem indexação e escuta leve."
-            : "Para detectar o jogo, conceda \"Acesso ao uso\" ao " + getApplicationInfo().loadLabel(getPackageManager()) + " na tela do Android. Sem isso, escolha o perfil Gamer à mão. Só o nome do app em primeiro plano é lido."));
+            ? "No perfil Automático, quando um jogo abre eu reduzo o que faço para não atrapalhar. Reconheço o que o Android marca como jogo e o que você acrescentar abaixo."
+            : "Para saber que um jogo abriu, libere o \"Acesso ao uso\" para o " + getApplicationInfo().loadLabel(getPackageManager()) + " na tela do Android. Leio só o nome do aplicativo aberto. Sem isso, escolha o perfil Jogo quando for jogar."));
         Switch detect = Ui.target(new Switch(this));
-        detect.setText("Detectar jogos em primeiro plano"); detect.setTextColor(Ui.TEXT);
+        detect.setText("Perceber quando um jogo abre"); detect.setTextColor(Ui.TEXT);
         detect.setChecked(games.enabled());
         detect.setOnCheckedChangeListener((b, on) -> core.prefs.edit().putBoolean("game_detect", on).apply());
         Ui.add(col, detect);
@@ -2908,6 +3125,15 @@ public final class MainActivity extends Activity {
         EditText name = Ui.input(this, "Nome do assistente", false); name.setText(p.assistantName);
         EditText treat = Ui.input(this, "Como me chamar (opcional)", false); treat.setText(p.ownerTreatment);
         Ui.add(col, name); Ui.add(col, treat);
+        EditText ways = Ui.input(this, "Tratamentos: senhor, senhora, meu rei, princesa… (vazio = nenhum)", false); ways.setText(String.join(", ", p.treatments));
+        EditText called = Ui.input(this, "Respostas quando você me chama, uma por linha (opcional)", true); called.setText(String.join("\n", p.wakeReplies));
+        Ui.add(col, ways); Ui.add(col, called);
+        Personality.Profile[] all = Personality.Profile.values();
+        String[] manners = new String[all.length];
+        for (int i = 0; i < all.length; i++) manners[i] = all[i].label + ": " + all[i].about.toLowerCase(java.util.Locale.ROOT);
+        RadioGroup manner = choice(manners, p.profile.ordinal());
+        col.addView(Ui.muted(this, "Personalidade")); Ui.add(col, manner);
+        col.addView(Ui.muted(this, "Os ajustes abaixo valem para \"Do meu jeito\"."));
         RadioGroup form = choice(new String[] {"Descontraído", "Natural", "Formal"}, p.formality);
         RadioGroup len = choice(new String[] {"Curto", "Médio", "Detalhado"}, p.length);
         RadioGroup hum = choice(new String[] {"Sem humor", "Discreto", "Leve"}, p.humor);
@@ -2918,8 +3144,12 @@ public final class MainActivity extends Activity {
             Personality n = Personality.fromMap(p.toMap());
             n.assistantName = name.getText().toString().trim().isEmpty() ? "ELONEXT" : tech.elonext.ai.util.Text.clip(name.getText().toString().trim(), 40);
             n.ownerTreatment = tech.elonext.ai.util.Text.clip(treat.getText().toString().trim(), 40);
+            n.treatments = Personality.list(ways.getText().toString(), 8, 40);
+            n.wakeReplies = Personality.phrases(called.getText().toString());
             n.formality = selected(form); n.length = selected(len); n.humor = selected(hum);
+            n.apply(all[selected(manner)]);
             core.ai.setPersonality(n);
+            if (!n.assistantName.equals(p.assistantName)) core.answersTo(n.assistantName);
             toast("Personalidade salva.");
         })));
         // T33: o que mudou pela conversa ("responda mais curto"), com volta ao estilo anterior.
@@ -2943,11 +3173,10 @@ public final class MainActivity extends Activity {
         View[] root = new View[1];
         LinearLayout col = page(root);
         Switch web = Ui.target(new Switch(this));
-        web.setText("Oferecer pesquisa na Wikipédia online quando nada offline responder"); web.setTextColor(Ui.TEXT);
+        web.setText("Pesquisar na Wikipédia quando eu não souber"); web.setTextColor(Ui.TEXT);
         web.setChecked(core.ai.onlineSearch());
         web.setOnCheckedChangeListener((b, on) -> core.ioThread.execute(() -> core.ai.setOnlineSearch(on)));
-        Ui.add(col, web);
-        col.addView(Ui.muted(this, "Desligada por padrão. Mesmo ligada, cada pesquisa pergunta antes e mostra as palavras que vão sair; só segue com \"pode pesquisar\". Só com internet, só para você (nunca para outros apps), e só as palavras da pergunta saem do aparelho: memórias, documentos e conversas não. A página é conferida antes de ser usada, a resposta cita a fonte e a data, e o trecho fica guardado para responder depois sem internet."));
+        Ui.add(col, Ui.card(this, web, Ui.muted(this, "Pergunto antes de cada pesquisa e mostro as palavras que vão sair do celular. Memórias, documentos e conversas não saem. A resposta diz a fonte e a data, e o trecho fica guardado para depois.")));
 
         core.nexus.show(this, col);
         return root[0];
@@ -2972,8 +3201,8 @@ public final class MainActivity extends Activity {
                 core.ioThread.execute(() -> { core.ai.clearConversation(); core.voice().forgetTurns(); runOnUiThread(() -> { chatView = null; toast("Histórico de conversas apagado (memórias continuam)."); }); })))));
 
         Ui.add(col, Ui.danger(this, "Apagar todos os meus dados", v -> guarded("Apagar todos os seus dados", () -> Ui.confirm(this, "Apagar todos os meus dados",
-            "Apaga conversas, memórias e o histórico delas, documentos da biblioteca, aprendizados, lembretes, os cadastros da sua voz e do seu rosto e as cópias locais cifradas. "
-                + "Ficam: modelos instalados, apps conectados, ajustes e a auditoria, que registra este apagamento. Arquivos que você exportou para fora do app não são tocados" + (core.nexus.client.registered() ? ", nem a sua conta na central NEXUS, que se apaga em Pesquisa online" : "") + ". Não dá para desfazer.",
+            "Apaga conversas, memórias e o histórico delas, documentos da biblioteca, aprendizados, lembretes, os cadastros da sua voz e do seu rosto e as cópias guardadas aqui. "
+                + "Ficam os modelos instalados, os aplicativos conectados, os ajustes e o registro do que foi feito, com este apagamento. Arquivos que você exportou continuam onde estão" + (core.nexus.client.registered() ? ", e a sua conta na central se apaga em Pesquisa online" : "") + ". Não dá para desfazer.",
             "Apagar tudo", () -> core.aiThread.execute(() -> {
                 int n = core.ai.eraseAllPersonalData("dono");
                 PlaceWatcher.sync(this, core);   // T64: no place routine left, the location updates stop
@@ -3061,7 +3290,7 @@ public final class MainActivity extends Activity {
             try (InputStream in = getContentResolver().openInputStream(u)) {
                 tech.elonext.ai.vision.VisualAssistant.Result r = core.vision().understand(Core.readAll(in, 64 << 20), task, question, null);
                 String text = (r.text.isEmpty() ? "Sem resposta." : r.text)
-                    + (r.ocrText.isEmpty() ? "" : "\n\nTexto lido (OCR):\n" + r.ocrText) + "\n\n" + r.summary();
+                    + (r.ocrText.isEmpty() ? "" : "\n\nTexto lido:\n" + r.ocrText) + (AppEdition.test() ? "\n\n" + r.summary() : "");
                 deliver(question == null ? "Imagem" : question, text);
             } catch (Exception e) { toast("Imagem não analisada: " + e.getMessage()); }
         });
@@ -3081,9 +3310,9 @@ public final class MainActivity extends Activity {
             Uri u = data.getData();
             String type = getContentResolver().getType(u);
             String name = displayName(u);
-            bubble(true, "📎 " + name, null);
+            bubble(true, "Arquivo: " + name, null);
             if (type != null && type.startsWith("image/")) {
-                if (!core.vision().understandingAvailable() && core.vision().ocrModel() == null) { attachFromChat = false; bubble(false, "Para entender imagens, instale o modelo de visão ou o OCR offline em Módulos › Modelos. Nada foi enviado para fora do aparelho.", null); return; }
+                if (!core.vision().understandingAvailable() && core.vision().ocrModel() == null) { attachFromChat = false; bubble(false, "Para entender imagens, instale o entendimento de imagens ou a leitura de textos em Capacidades › Modelos. Nada saiu do celular.", null); return; }
                 chooseVisualTask(u);
             } else if (type != null && type.startsWith("video/")) {
                 onActivityResult(REQ_VIDEO, res, data);
@@ -3107,11 +3336,11 @@ public final class MainActivity extends Activity {
         } else if (req == REQ_MODEL && pendingModelImport != null && data.getData() != null) {
             ModelSpec s = core.engines.spec(pendingModelImport);
             Uri u = data.getData();
-            toast("Importando e conferindo SHA-256…");
+            toast("Importando e conferindo…");
             core.ioThread.execute(() -> {
                 try (InputStream in = getContentResolver().openInputStream(u)) {
                     core.installer.importLocal(s, in);
-                    toast(s.name + " importado e verificado.");
+                    toast(title(s) + ": importado e conferido.");
                 } catch (Exception e) { toast("Importação recusada: " + e.getMessage()); }
                 refresh();
             });
@@ -3126,8 +3355,9 @@ public final class MainActivity extends Activity {
                     String text = p.text().isEmpty() ? "Nenhum texto encontrado." : p.text();
                     String meta = p.lines().size() + " linhas · confiança média " + Math.round(100 * p.meanConfidence()) + "% · " + ms + " ms"
                         + (p.uncertainLines().isEmpty() ? "" : " · " + p.uncertainLines().size() + " linhas incertas") + (p.rotation == 0 ? "" : " · página girada " + p.rotation + "° corrigida");
-                    runOnUiThread(() -> Ui.info(this, "Texto da imagem", text + "\n\n" + meta));
-                } catch (Exception e) { toast("Leitura falhou: " + e.getMessage()); }
+                    String doubt = p.uncertainLines().isEmpty() ? "" : "\n\nAlgumas linhas estavam difíceis de ler. Confira o que for importante.";
+                    runOnUiThread(() -> Ui.info(this, "Texto da imagem", text + (AppEdition.test() ? "\n\n" + meta : doubt)));
+                } catch (Exception e) { toast("Não consegui ler: " + e.getMessage()); }
             });
         } else if (req == REQ_UNDERSTAND && data.getData() != null) {
             chooseVisualTask(data.getData());
@@ -3196,12 +3426,12 @@ public final class MainActivity extends Activity {
                 char[] pass = exportPassphrase;
                 exportPassphrase = null;
                 try (OutputStream out = getContentResolver().openOutputStream(u)) {
-                    byte[] json = new tech.elonext.ai.memory.Backup(core.ai).exportJson().getBytes(StandardCharsets.UTF_8);
+                    byte[] json = Personal.pack(core, new tech.elonext.ai.memory.Backup(core.ai).exportJson()).getBytes(StandardCharsets.UTF_8);
                     out.write(pass == null ? json : tech.elonext.ai.security.SealedBox.seal(json, pass));
                     core.ai.audit.record("memory", "app", "memórias exportadas para arquivo escolhido pelo proprietário" + (pass == null ? " (sem criptografia)" : " (AES-256-GCM com senha)"));
-                    toast(pass == null ? "Cópia exportada. O arquivo não é criptografado: guarde-o em local seguro."
-                        : "Cópia exportada e criptografada. Sem a senha o arquivo não pode ser aberto, nem por nós.");
-                } catch (Exception e) { toast("Exportação falhou: " + e.getMessage()); }
+                    toast(pass == null ? "Cópia exportada sem senha. Quem tiver o arquivo consegue ler: guarde em local seguro."
+                        : "Cópia exportada com senha. Sem ela ninguém abre o arquivo, nem nós.");
+                } catch (Exception e) { toast("Não consegui exportar: " + e.getMessage()); }
                 finally { if (pass != null) java.util.Arrays.fill(pass, '\0'); }
             });
         } else if (req == REQ_SAVE_DOC && data.getData() != null) {
@@ -3231,9 +3461,9 @@ public final class MainActivity extends Activity {
             core.ioThread.execute(() -> {
                 try (InputStream in = getContentResolver().openInputStream(u)) {
                     tech.elonext.ai.agent.Plugins.Plugin p = core.ai.plugins.install(new String(Core.readAll(in, 256 << 10), StandardCharsets.UTF_8));
-                    toast("Plugin " + p.name + " " + p.version + " instalado (" + (p.state == tech.elonext.ai.agent.Plugins.State.ENABLED ? "ativo" : "desativado: ative em Ajustes › Privacidade › Aplicativos conectados") + ").");
-                } catch (IllegalArgumentException e) { toast("Plugin recusado: " + e.getMessage()); }
-                catch (Exception e) { toast("Plugin não instalado: " + e.getMessage()); }
+                    toast(p.name + " instalada" + (p.state == tech.elonext.ai.agent.Plugins.State.ENABLED ? " e ativa." : ". Para usar, ative em Ajustes › Privacidade › Aplicativos conectados."));
+                } catch (IllegalArgumentException e) { toast("Extensão recusada: " + e.getMessage()); }
+                catch (Exception e) { toast("Extensão não instalada: " + e.getMessage()); }
                 refresh();
             });
         } else if (req == REQ_IMPORT_MEM && data.getData() != null) {
@@ -3245,10 +3475,10 @@ public final class MainActivity extends Activity {
                     runOnUiThread(() -> askPassphrase(false, pass -> core.ioThread.execute(() -> {
                         try { importMemories(tech.elonext.ai.security.SealedBox.open(bytes, pass)); }
                         catch (tech.elonext.ai.security.SealedBox.BadPassphraseOrTampered e) { toast("Senha errada ou arquivo alterado: nada foi importado."); }
-                        catch (Exception e) { toast("Importação falhou: " + e.getMessage()); }
+                        catch (Exception e) { toast("Não consegui importar: " + e.getMessage()); }
                         finally { java.util.Arrays.fill(pass, '\0'); }
                     })));
-                } catch (Exception e) { toast("Importação falhou: " + e.getMessage()); }
+                } catch (Exception e) { toast("Não consegui importar: " + e.getMessage()); }
             });
         }
     }
@@ -3258,13 +3488,15 @@ public final class MainActivity extends Activity {
 
     private void importMemories(byte[] json) {
         try {
-            tech.elonext.ai.memory.Backup.Result r = new tech.elonext.ai.memory.Backup(core.ai).restore(new String(json, StandardCharsets.UTF_8));
+            String copy = new String(json, StandardCharsets.UTF_8);
+            tech.elonext.ai.memory.Backup.Result r = new tech.elonext.ai.memory.Backup(core.ai).restore(copy);
+            boolean mine = Personal.unpack(core, copy);
             core.ai.audit.record("memory", "app", "cópia restaurada: " + r.added + " itens novos, " + r.kept + " mantidos");
             Reminders.schedule(this);
             RoutineRunner.schedule(this, core);
-            toast(r.added == 0 && r.kept == 0 ? "Tudo o que está na cópia já estava aqui." : r.added + " itens restaurados."
+            toast(r.added == 0 && r.kept == 0 ? mine ? "Seus nomes, sua voz e seu jeito de responder voltaram." : "Tudo o que está na cópia já estava aqui." : r.added + " itens restaurados."
                 + (r.kept == 0 ? "" : " " + r.kept + (r.kept == 1 ? " memória atual é diferente da cópia e foi mantida." : " memórias atuais são diferentes da cópia e foram mantidas.")));
-        } catch (Exception e) { toast("Importação falhou: " + e.getMessage()); }
+        } catch (Exception e) { toast("Não consegui importar: " + e.getMessage()); }
         refresh();
     }
 
@@ -3276,11 +3508,11 @@ public final class MainActivity extends Activity {
         LinearLayout box = Ui.column(this);
         EditText a = Ui.input(this, "Senha (mínimo 8 caracteres)", false), b = Ui.input(this, "Repita a senha", false);
         for (EditText e : new EditText[] {a, b}) e.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        box.addView(Ui.muted(this, export ? "O arquivo será cifrado com AES-256-GCM. Sem a senha ninguém o abre, nem você: não há recuperação. Deixe vazio para exportar sem criptografia."
-            : "Este arquivo está cifrado. Digite a senha usada na exportação."));
+        box.addView(Ui.muted(this, export ? "Sem a senha ninguém abre o arquivo, nem você, e não há como recuperá-la. Deixe vazio para exportar sem proteção."
+            : "Este arquivo tem senha. Digite a que você criou ao exportar."));
         box.addView(a);
         if (export) box.addView(b);
-        Ui.dialog(this).setTitle(export ? "Proteger a exportação" : "Abrir arquivo cifrado").setView(box)
+        Ui.dialog(this).setTitle(export ? "Proteger a exportação" : "Abrir arquivo com senha").setView(box)
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Continuar", (d, w) -> {
                 String p1 = a.getText().toString(), p2 = b.getText().toString();

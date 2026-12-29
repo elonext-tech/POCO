@@ -94,7 +94,7 @@ class HeardRepairTest {
             {"Quanto tem de RAM?", "STATUS {what=memory}"}};
         for (String[] x : all) { ran.clear(); String a = hear(x[0]); assertTrue(ran.size() == 1 && ran.get(0).startsWith(x[1]), x[0] + " → " + ran + " " + a); }
         ran.clear();
-        assertEquals("Tudo bem, cancelado.", hear("Cala a boca!"));
+        assertEquals("Fico quieto. É só me chamar.", hear("Cala a boca!"));
         for (String no : new String[] {"toca aqui", "toca fogo no mato", "toca de novo o assunto", "não toca Marília Mendonça"}) { hear(no); assertTrue(ran.isEmpty(), no + " → " + ran); }
     }
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Only for model downloads the owner starts in Modelos. Nothing else uses the network. -->
+    <!-- Só para o que o dono pede ou liga: modelos, NEXUS, atualizações, pesquisa, clima e notícias. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Voice input (own offline recognizer, or the system one as fallback); asked at first use. -->
@@ -13,6 +13,13 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <!-- Reminder notifications (asked in Lembretes on Android 13+) and re-scheduling after reboot. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Android 16: the listening notice may be shown as a chip at the top (Live Update). Not a runtime permission. -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Cápsula animada do GHOST ONE sobre outros aplicativos. Só vale se o dono ligar "Sobrepor a outros apps" na tela do Android. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Atualizar o próprio ELONEXT, a pedido do dono. Só vale depois que ele liga "Permitir desta fonte"; o Android confere a assinatura. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Gamer automático: só funciona se o proprietário ativar "Acesso ao uso" nas configurações do Android
          (o app abre a tela e nunca concede a si mesmo). Lê apenas qual app está em primeiro plano. -->
@@ -31,6 +38,10 @@
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <!-- Trava das telas sensíveis com a digital, o rosto ou a senha do próprio Android (OwnerLock). -->
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- "coloca o brilho em 40%" e "ativa o não perturbe": só valem depois que o dono liga cada acesso na tela do Android; sem eles, abro o painel. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
 
     <queries>
         <intent><action android:name="android.speech.RecognitionService" /></intent>
@@ -122,6 +133,10 @@
         <service android:name=".Central$SyncJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- Conta ELONEXT NEXUS: só o que o proprietário autorizou, com rede e bateria; sem conta conectada não é agendado. -->
         <service android:name=".Nexus$SyncJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- Atualizações: um aviso por dia, no máximo, e a resposta do Android à instalação. -->
+        <service android:name=".Updates$Check" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver android:name=".Updates$Result" android:exported="false" />
 
         <!-- Rotinas de bateria e carregador com o app fechado: o Android decide quando roda; nenhuma escuta de voz aqui. -->
         <service android:name=".RoutineJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />

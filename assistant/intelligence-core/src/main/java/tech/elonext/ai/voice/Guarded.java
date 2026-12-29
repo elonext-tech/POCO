@@ -13,6 +13,8 @@ public final class Guarded {
             private boolean closed;
             @Override public String id() { return r.id(); }
             @Override public synchronized String transcribe(float[] pcm, int rate) { return closed ? "" : r.transcribe(pcm, rate); }
+            @Override public synchronized String transcribe(float[] pcm, int rate, String names) { return closed ? "" : r.transcribe(pcm, rate, names); }
+            @Override public boolean usesNames() { return r.usesNames(); }
             @Override public synchronized void close() { if (!closed) { closed = true; r.close(); } }
         };
     }

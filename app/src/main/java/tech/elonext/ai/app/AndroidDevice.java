@@ -57,12 +57,17 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case TOUCH: return ScreenTouch.PRESENT ? null : "Esta versão do ELONEXT não toca na tela de outros aplicativos. Eu abro o aplicativo ou procuro nele: diga \"procura receita de bolo no YouTube\".";
             case SOUND: {
                 Core core = Core.existing();
-                return core == null || core.voice().soundsInstalled() ? null : "Para reconhecer sons, instale \"Sons do ambiente\" em Módulos › Modelos.";
+                return core == null || core.voice().soundsInstalled() ? null : "Para reconhecer sons, instale \"Sons do ambiente\" em Capacidades › Modelos.";
             }
             case HOME: { Core core = Core.existing(); return core != null && core.ai.home().ready() ? null : tech.elonext.ai.home.HomeControl.SETUP; }
             default: return null;
         }
     }
+
+    @Override public String unavailable(DeviceCommands.Command c) { return home(c) ? null : unavailable(c.kind); }
+
+    /** Leaving to the home screen needs no accessibility: it is a screen any app may open. */
+    private static boolean home(DeviceCommands.Command c) { return !ScreenTouch.PRESENT && c.kind == DeviceCommands.Kind.TOUCH && c.arg("app") == null && "home:".equals(c.arg("steps")); }
 
     /** Null when some reading of images is installed; the exact need of each request is checked when it runs. */
     private static String missingEyes(String action) {
@@ -98,8 +103,16 @@ final class AndroidDevice implements DeviceCommands.Executor {
         if (c.kind == DeviceCommands.Kind.REPLY) return NoticeReader.reply(context, c.arg("key"), c.arg("name"), c.arg("text"));
         if ("playing".equals(c.arg("action"))) return NoticeReader.playing(context);
         java.util.List<tech.elonext.ai.agent.Notices.Item> all = NoticeReader.items(context);
-        return all == null ? new DeviceCommands.Result(false, "O Android está ligando a leitura das notificações. Peça de novo em alguns segundos.")
-            : new DeviceCommands.Result(true, tech.elonext.ai.agent.Notices.describe(all, c.arg("app"), "true".equals(c.arg("messages"))), true);
+        if (all == null) return new DeviceCommands.Result(false, "O Android está ligando a leitura das notificações. Peça de novo em alguns segundos.");
+        String app = c.arg("app"), action = c.arg("action");
+        if ("count".equals(action)) return new DeviceCommands.Result(true, tech.elonext.ai.agent.Notices.count(all, app), true);
+        if ("important".equals(action)) return new DeviceCommands.Result(true, tech.elonext.ai.agent.Notices.important(all), true);
+        if ("last".equals(action) || "open".equals(action)) {
+            tech.elonext.ai.agent.Notices.Item one = tech.elonext.ai.agent.Notices.last(all, app);
+            if (one == null) return new DeviceCommands.Result(true, "Não há notificação" + (app == null ? "" : " de " + app) + " que eu possa mostrar agora.", true);
+            return "open".equals(action) ? NoticeReader.open(context, one.key, one.app) : new DeviceCommands.Result(true, tech.elonext.ai.agent.Notices.describe(java.util.Collections.singletonList(one), null, false), true);
+        }
+        return new DeviceCommands.Result(true, tech.elonext.ai.agent.Notices.describe(all, app, "true".equals(c.arg("messages"))), true);
     }
 
     private DeviceCommands.Result touch(DeviceCommands.Command c, String pkg) {
@@ -200,6 +213,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
 
     private DeviceCommands.Result perform(DeviceCommands.Command c, String pkg) {
         if (c.kind == DeviceCommands.Kind.NOTICES || c.kind == DeviceCommands.Kind.REPLY || c.kind == DeviceCommands.Kind.TOUCH) {
+            if (home(c)) { start(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)); return new DeviceCommands.Result(true, "Voltei para a tela inicial."); }
             String no = unavailable(c.kind);
             if (no != null) return new DeviceCommands.Result(false, no);
         }
@@ -210,6 +224,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case VOLUME: return volume(c);
             case STATUS: return status(c);
             case TORCH: return torch("on".equals(c.arg("state")));
+            case SETTINGS: { DeviceCommands.Result done = own(c); if (done != null) return done; break; }
             case SOUND: {
                 Core core = Core.existing();
                 if (core == null) return new DeviceCommands.Result(false, "Abra o ELONEXT e peça de novo.");
@@ -273,6 +288,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
                 return first("Escolha para quem vai. Eu não envio nada sozinho.", c,
                     Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, c.arg("text")), "Compartilhar texto"));
             case SITE:
+                if (c.arg("app") != null) return inside(c);
                 return first("Abri o site no navegador.", c, new Intent(Intent.ACTION_VIEW, Uri.parse(c.arg("url"))).addCategory(Intent.CATEGORY_BROWSABLE));
             case MEDIA_SEARCH: return player(c);
             case SCREEN:   // the ELONEXT's own screens; a locked one still asks for the lock when it opens
@@ -325,7 +341,8 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case CONTACT:   // T50: the system contact picker; the app reads only the one number the owner picked, once
                 try {
                     start(new Intent(context, ContactPick.class).putExtra("action", c.arg("action")).putExtra("text", c.arg("text")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                    return new DeviceCommands.Result(true, "Abri a lista de contatos do Android: escolha " + c.arg("name") + ". Depois " + ("sms".equals(c.arg("action"))
+                    return new DeviceCommands.Result(true, "Abri a lista de contatos do Android: escolha " + c.arg("name") + ". Depois " + ("whatsapp".equals(c.arg("action"))
+                        ? "a conversa abre no WhatsApp" + (c.arg("text") == null ? "." : " com o texto pronto; confira e toque em enviar.") : "sms".equals(c.arg("action"))
                         ? (c.arg("text") == null ? "a mensagem abre com o número; escreva e toque em enviar." : "a mensagem abre com o número e o texto; confira e toque em enviar.") : "o discador abre com o número; a ligação só começa quando você tocar em ligar.")
                         + " O ELONEXT não lê nem guarda seus contatos.");
                 } catch (ActivityNotFoundException | SecurityException e) {
@@ -335,8 +352,8 @@ final class AndroidDevice implements DeviceCommands.Executor {
                 // Settings screens belong to the system; resolveActivity can miss them under package visibility, so try and catch.
                 try {
                     start(new Intent(settingsAction(c.arg("panel"), c.arg("state") != null)));
-                    if (c.arg("note") != null) return new DeviceCommands.Result(true, c.arg("note"));   // "liga o wifi": the switch is the owner's tap
-                    if ("brilho".equals(c.arg("panel"))) return new DeviceCommands.Result(true, "O brilho é você que ajusta: abri os ajustes da tela.");
+                    if (c.arg("note") != null) return new DeviceCommands.Result(true, c.arg("note") + ("não perturbe".equals(c.arg("panel")) && !context.getSystemService(android.app.NotificationManager.class).isNotificationPolicyAccessGranted() ? " Para eu mesmo mudar, libere \"Não perturbe\" em Capacidades › Permissões." : ""));   // "liga o wifi": the switch is the owner's tap
+                    if ("brilho".equals(c.arg("panel"))) return new DeviceCommands.Result(true, "O brilho é você que ajusta: abri os ajustes da tela." + (android.provider.Settings.System.canWrite(context) ? "" : " Para eu mesmo ajustar, libere \"Ajustar o brilho\" em Capacidades › Permissões."));
                     return new DeviceCommands.Result(true, "Abri " + c.describe().substring("abrir ".length()) + ".");
                 } catch (ActivityNotFoundException | SecurityException e) {
                     try {
@@ -386,6 +403,53 @@ final class AndroidDevice implements DeviceCommands.Executor {
         Intent own = "youtube".equals(app) ? new Intent(Intent.ACTION_SEARCH).setPackage(pkg).putExtra(SearchManager.QUERY, q)
             : new Intent(Intent.ACTION_VIEW, Uri.parse("spotify".equals(app) ? "spotify:search:" + enc : web)).setPackage(pkg);
         return first(done, c, own, new Intent(Intent.ACTION_VIEW, Uri.parse(web)));
+    }
+
+    /** A place of an app by its public address: the app when it is installed and takes it, else the browser. */
+    private DeviceCommands.Result inside(DeviceCommands.Command c) {
+        String app = c.arg("app"), what = tech.elonext.ai.agent.InsideApps.what(c), after = tech.elonext.ai.agent.InsideApps.after(c);
+        Uri at = Uri.parse(c.arg("url"));
+        for (String p : tech.elonext.ai.agent.InsideApps.packages(app)) {
+            try { start(new Intent(Intent.ACTION_VIEW, at).addCategory(Intent.CATEGORY_BROWSABLE).setPackage(p)); return new DeviceCommands.Result(true, "Pedi para abrir " + what + "." + after); }
+            catch (ActivityNotFoundException | SecurityException ignored) { /* another edition of the app, or the browser */ }
+        }
+        return first("O aplicativo não atendeu, então abri " + what + " pelo navegador." + ("search".equals(c.arg("view")) ? "" : after), c, new Intent(Intent.ACTION_VIEW, at).addCategory(Intent.CATEGORY_BROWSABLE));
+    }
+
+    /** Brightness and Não perturbe changed here, only with the access the owner gave in Android; null when the panel is the way. */
+    private DeviceCommands.Result own(DeviceCommands.Command c) {
+        if ("brilho".equals(c.arg("panel")) && c.arg("level") != null && android.provider.Settings.System.canWrite(context)) return brightness(c.arg("level"));
+        if ("não perturbe".equals(c.arg("panel")) && c.arg("state") != null) {
+            android.app.NotificationManager nm = context.getSystemService(android.app.NotificationManager.class);
+            if (!nm.isNotificationPolicyAccessGranted()) return null;
+            boolean on = "on".equals(c.arg("state"));
+            try {
+                nm.setInterruptionFilter(on ? android.app.NotificationManager.INTERRUPTION_FILTER_PRIORITY : android.app.NotificationManager.INTERRUPTION_FILTER_ALL);
+                for (int i = 0; i < 10; i++) {
+                    boolean quiet = nm.getCurrentInterruptionFilter() != android.app.NotificationManager.INTERRUPTION_FILTER_ALL;
+                    if (quiet == on) return new DeviceCommands.Result(true, on ? "Não perturbe ligado. Alarmes e quem você marcou como prioridade continuam passando." : "Não perturbe desligado.", true);
+                    Thread.sleep(100);
+                }
+            } catch (SecurityException e) { return null; }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); return new DeviceCommands.Result(false, "Cancelado."); }
+            return null;   // another rule of the phone keeps it as it was: the panel shows which
+        }
+        return null;
+    }
+
+    /** Android counts from 0 to 255; automatic brightness is turned off, or it would undo the choice at once. */
+    private DeviceCommands.Result brightness(String level) {
+        android.content.ContentResolver r = context.getContentResolver();
+        String key = android.provider.Settings.System.SCREEN_BRIGHTNESS;
+        try {
+            int now = Math.round(android.provider.Settings.System.getInt(r, key, 128) / 2.55f);
+            int want = Math.max(1, Math.min(100, "up".equals(level) ? now + 20 : "down".equals(level) ? now - 20 : Integer.parseInt(level))), raw = Math.max(3, Math.round(want * 2.55f));
+            boolean automatic = android.provider.Settings.System.getInt(r, android.provider.Settings.System.SCREEN_BRIGHTNESS_MODE, 0) == android.provider.Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC;
+            android.provider.Settings.System.putInt(r, android.provider.Settings.System.SCREEN_BRIGHTNESS_MODE, android.provider.Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL);
+            android.provider.Settings.System.putInt(r, key, raw);
+            if (android.provider.Settings.System.getInt(r, key, -1) != raw) return null;
+            return new DeviceCommands.Result(true, "Brilho em " + want + "%." + (automatic ? " Desliguei o brilho automático para valer." : ""), true);
+        } catch (SecurityException | IllegalArgumentException e) { return null; }   // the maker refused: its own screen is the way
     }
 
     private static void closeEyes() { VisionActivity v = VisionActivity.open; if (v != null) v.command("close", null, null); }
@@ -463,6 +527,11 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case "armazenamento": return android.provider.Settings.ACTION_INTERNAL_STORAGE_SETTINGS;
             case "rede": return android.provider.Settings.ACTION_WIRELESS_SETTINGS;
             case "notificações": return android.provider.Settings.ACTION_SETTINGS;
+            case "acessibilidade": return android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS;
+            case "segurança": return android.provider.Settings.ACTION_SECURITY_SETTINGS;
+            case "teclado": return android.provider.Settings.ACTION_INPUT_METHOD_SETTINGS;
+            case "data e hora": return android.provider.Settings.ACTION_DATE_SETTINGS;
+            case "nfc": return android.provider.Settings.ACTION_NFC_SETTINGS;
             default: return android.provider.Settings.ACTION_SETTINGS;
         }
     }
@@ -478,7 +547,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case "next": key = android.view.KeyEvent.KEYCODE_MEDIA_NEXT; break;
             default: key = android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS;
         }
-        boolean wasPlaying = am.isMusicActive();
+        boolean wasPlaying = AudioPlayer.othersPlaying(am, Core.existing() != null && Core.existing().voice().speaking());
         if (key == android.view.KeyEvent.KEYCODE_MEDIA_PAUSE && !wasPlaying) return new DeviceCommands.Result(true, "Não há nada tocando agora.");
         am.dispatchMediaKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, key));
         am.dispatchMediaKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, key));

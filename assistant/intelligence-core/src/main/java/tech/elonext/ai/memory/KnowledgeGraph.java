@@ -43,6 +43,13 @@ public final class KnowledgeGraph {
         return r == null ? null : r.num("id");
     }
 
+    /** Names of this kind that are part of something still valid. */
+    public java.util.List<String> names(String kind) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (Db.Row r : db.query("SELECT DISTINCT e.name AS n FROM entities e JOIN relations r ON (r.subject = e.id OR r.object = e.id) WHERE e.kind = ? AND r.until IS NULL ORDER BY e.id DESC LIMIT 200", kind)) out.add(r.str("n"));
+        return out;
+    }
+
     public void alias(long entity, String alias) {
         db.exec("INSERT OR IGNORE INTO entity_aliases(alias, entity) VALUES (?,?)", Text.fold(alias), entity);
     }

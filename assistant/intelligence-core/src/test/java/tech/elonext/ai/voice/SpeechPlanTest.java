@@ -58,7 +58,7 @@ class SpeechPlanTest {
         final List<String> said = Collections.synchronizedList(new ArrayList<>());
         public String id() { return "fake"; }
         public int sampleRate() { return 16000; }
-        public float[] synthesize(String text, int sid, float speed) { said.add(text); return new float[(int) (text.length() * 100 / speed)]; }
+        public float[] synthesize(String text, int sid, float speed) { said.add(text); float[] pcm = new float[(int) (text.length() * 100 / speed)]; java.util.Arrays.fill(pcm, 0.5f); return pcm; }
         public void close() {}
     }
 

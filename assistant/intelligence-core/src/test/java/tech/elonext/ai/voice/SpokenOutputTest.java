@@ -62,6 +62,155 @@ class SpokenOutputTest {
         assertFalse(p.texts.contains("Depois."));
     }
 
+    /** A sentence the own voice could not make is handed over with its answer, never lost in silence. */
+    @Test
+    void whatTheOwnVoiceCannotSayIsHandedOver() throws Exception {
+        List<String> heard = Collections.synchronizedList(new ArrayList<>()), handed = Collections.synchronizedList(new ArrayList<>());
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { if (t.startsWith("Muda")) return new float[0]; if (t.startsWith("Quebra")) throw new IllegalStateException("sem memória"); return new float[] {1}; }
+            public void close() { }
+        };
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { heard.add("som"); } public void pause(int ms) { } public void stop() { } };
+        SpeechOutput o = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onUnsaid(long gen, SpeechPlanner.Chunk c, String why) { handed.add(gen + c.text); } });
+        long g = o.begin();
+        for (String t : new String[] {"Um.", "Muda.", "Quebra.", "Dois."}) o.enqueue(g, chunk(t));
+        until(() -> heard.size() == 2 && handed.size() == 2 && !o.speaking());
+        assertEquals(Arrays.asList(g + "Muda.", g + "Quebra."), new ArrayList<>(handed));
+        o.close();
+    }
+
+    /** From the first sentence the own voice cannot make, the whole rest of the answer is the other's: never two at once, never out of order. */
+    @Test
+    void onceHandedOverTheRestOfTheAnswerStaysWithTheOtherVoice() throws Exception {
+        List<String> own = Collections.synchronizedList(new ArrayList<>());
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { if (t.startsWith("Muda")) return new float[0]; own.add(t); return new float[] {1}; }
+            public void close() { }
+        };
+        List<String> played = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { played.add("som"); } public void pause(int ms) { } public void stop() { } };
+        Phone p = new Phone();
+        UtteranceOutput spare = new UtteranceOutput(p, new SpeechOutput.Listener() { });
+        BackedOutput o = new BackedOutput(tts, player, new SpeechOutput.Listener() { }, () -> spare, why -> { });
+        long g = o.begin();
+        for (String t : new String[] {"Muda.", "Dois.", "Três."}) o.enqueue(g, chunk(t));
+        until(() -> p.texts.size() == 3);
+        o.enqueue(g, chunk("Quatro."));
+        assertEquals(Arrays.asList("Muda.", "Dois.", "Três.", "Quatro."), new ArrayList<>(p.texts));
+        assertEquals(0, played.size());
+        assertTrue(o.speaking());
+        // A new answer silences the other voice before the own one starts again.
+        g = o.begin();
+        assertFalse(spare.speaking());
+        o.enqueue(g, chunk("Nova."));
+        until(() -> played.size() == 1);
+        assertEquals(4, p.texts.size());
+        o.close();
+    }
+
+    /** A voice that takes too long, or comes out mute, looks like no answer: the other one takes over, and the late sound is dropped. */
+    @Test
+    void theOtherVoiceTakesOverWhenTheOwnIsLateOrMute() throws Exception {
+        CountDownLatch slow = new CountDownLatch(1);
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) {
+                if (t.startsWith("Muda")) return new float[] {0.001f, -0.002f};
+                if (t.startsWith("Lenta")) try { slow.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                return new float[] {1};
+            }
+            public void close() { }
+        };
+        List<String> played = Collections.synchronizedList(new ArrayList<>()), why = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { played.add("som"); } public void pause(int ms) { } public void stop() { } };
+        Phone p = new Phone();
+        UtteranceOutput spare = new UtteranceOutput(p, new SpeechOutput.Listener() { });
+        BackedOutput o = new BackedOutput(tts, player, new SpeechOutput.Listener() { }, () -> spare, why::add, 150);
+        long g = o.begin();
+        o.enqueue(g, chunk("Lenta.")); o.enqueue(g, chunk("Depois."));
+        until(() -> p.texts.size() == 2);
+        assertEquals(Arrays.asList("Lenta.", "Depois."), new ArrayList<>(p.texts));
+        for (String id : new ArrayList<>(p.ids)) spare.finished(id);
+        assertFalse(o.speaking());       // the late synthesis does not keep the assistant "speaking"
+        slow.countDown();
+        Thread.sleep(100);
+        assertEquals(0, played.size());
+        g = o.begin(); o.enqueue(g, chunk("Muda."));
+        until(() -> p.texts.size() == 3 && why.size() == 2);
+        g = o.begin(); o.enqueue(g, chunk("Boa."));
+        until(() -> played.size() == 1);
+        assertEquals(3, p.texts.size());
+        o.close();
+    }
+
+    /** The watcher decided it was late, and then the sound came or the sentence failed: never two voices, never a lost sentence. */
+    @Test
+    void theHandOverLooksAgainBeforeTakingTheAnswer() throws Exception {
+        CountDownLatch go = new CountDownLatch(1), playing = new CountDownLatch(1), end = new CountDownLatch(1);
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { try { go.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } return t.startsWith("Falha") ? new float[0] : new float[] {1}; }
+            public void close() { }
+        };
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { playing.countDown(); try { end.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } } public void pause(int ms) { } public void stop() { } };
+        List<String> lost = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput o = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onUnsaid(long gen, SpeechPlanner.Chunk c, String why) { lost.add(c.text); } });
+        long g = o.begin();
+        o.enqueue(g, chunk("Um.")); o.enqueue(g, chunk("Dois."));
+        until(() -> o.late(20, 0));
+        assertFalse(o.late(20, 1000));    // a long sentence is given more time
+        go.countDown();
+        assertTrue(playing.await(2, TimeUnit.SECONDS));
+        assertTrue(o.handOver(g, 20, 0).isEmpty());      // it is being heard now
+        end.countDown();
+        until(() -> !o.speaking());
+        // The failure is reported with the sentence still in hand, whoever takes the answer first.
+        List<String> taken = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput[] f = new SpeechOutput[1];
+        f[0] = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onUnsaid(long gen, SpeechPlanner.Chunk c, String why) { for (SpeechPlanner.Chunk x : f[0].handOver(gen, -1, 0)) taken.add(x.text); } });
+        long h = f[0].begin();
+        f[0].enqueue(h, chunk("Falha.")); f[0].enqueue(h, chunk("Resto."));
+        until(() -> !taken.isEmpty());
+        assertEquals("Falha.", taken.get(0));
+        assertTrue(lost.isEmpty());
+        o.close(); f[0].close();
+    }
+
+    /** The next sentence is made while the current one is heard, only one ahead, and an interruption drops it. */
+    @Test
+    void theNextSentenceIsReadyBeforeTheCurrentOneEnds() throws Exception {
+        List<String> made = Collections.synchronizedList(new ArrayList<>()), heard = Collections.synchronizedList(new ArrayList<>());
+        CountDownLatch end = new CountDownLatch(1);
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { made.add(t); return new float[] {made.size()}; }
+            public void close() { }
+        };
+        SpeechOutput.Player player = new SpeechOutput.Player() {
+            public void play(float[] pcm, int rate) { heard.add(made.get((int) pcm[0] - 1)); if (heard.size() == 1) try { end.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
+            public void pause(int ms) { }
+            public void stop() { }   // begin() also calls it: it must not release the first sentence
+        };
+        SpeechOutput o = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onSpeaking(boolean on) { } public void onError(String m) { fail(m); } });
+        long g = o.begin();
+        o.enqueue(g, chunk("Um.")); o.enqueue(g, chunk("Dois.")); o.enqueue(g, chunk("Tres."));
+        until(() -> made.size() == 2);
+        assertEquals(Collections.singletonList("Um."), new ArrayList<>(heard), "a segunda ficou pronta com a primeira ainda tocando");
+        Thread.sleep(60);
+        assertEquals(2, made.size(), "só uma frase à frente");
+        end.countDown();
+        until(() -> heard.size() == 3);
+        assertEquals(Arrays.asList("Um.", "Dois.", "Tres."), new ArrayList<>(heard));
+        o.close();
+    }
+
     @Test
     void nothingIsAnnouncedBeforeTheActionEnds() {
         SpokenAnswer a = new SpokenAnswer();

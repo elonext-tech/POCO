@@ -79,8 +79,23 @@ final class Core {
     final AndroidDevice executor;
     final Central central;
     final Nexus nexus;
+    final Updates updates;
     /** Only the pictures the owner asked to keep. */
     final KeptPictures pictures;
+
+    /** A new name joins the ones that already wake the assistant, however it was given: speaking, in the setup or in Personalidade. */
+    void answersTo(String name) {
+        java.util.List<String> names = new java.util.ArrayList<>(tech.elonext.ai.voice.WakeWord.names(prefs.getString("voice_wake", null)));
+        names.removeIf(n -> n.equalsIgnoreCase(name));
+        names.add(0, name);
+        prefs.edit().putString("voice_wake", String.join(", ", names)).apply();
+    }
+
+    /** How the screens call the assistant: the name the owner gave, or the short name it comes with. */
+    String assistantName() {
+        String name = ai.personality().assistantName;
+        return name == null || name.trim().isEmpty() || "ELONEXT".equals(name) ? "IT" : name;
+    }
 
     private Core(Context c) {
         context = c;
@@ -102,12 +117,7 @@ final class Core {
         ai.setWakeNames(prefs.getString("voice_wake", null));
         wakeNamesChanged = (p, key) -> { if ("voice_wake".equals(key)) ai.setWakeNames(p.getString("voice_wake", null)); };
         prefs.registerOnSharedPreferenceChangeListener(wakeNamesChanged);
-        ai.setRenamed(name -> {   // "seu nome agora é Fênix": the new name joins the ones that already wake the assistant
-            java.util.List<String> names = new java.util.ArrayList<>(tech.elonext.ai.voice.WakeWord.names(prefs.getString("voice_wake", null)));
-            names.removeIf(n -> n.equalsIgnoreCase(name));
-            names.add(0, name);
-            prefs.edit().putString("voice_wake", String.join(", ", names)).apply();
-        });
+        ai.setRenamed(this::answersTo);   // "seu nome agora é Fênix"
         ai.setSpokenReplies(new Intelligence.SpokenReplies() {   // "me responde por voz", "fala mais devagar"
             @Override public void set(boolean on) { prefs.edit().putBoolean("speak", on).putBoolean("voice_speak", on).apply(); }
             @Override public boolean adjust(String how) {
@@ -120,10 +130,15 @@ final class Core {
         ai.setPictures(pictures);
         ai.setDocumentSink(new DocumentFolder(c));   // "faz uma planilha …" goes to Download/ELONEXT
         central = new Central(this, c);   // nothing leaves the phone before the owner connects it
+        updates = new Updates(this, c, BuildConfig.NEXUS_URL);
         nexus = new Nexus(this, c);       // the same: off until the owner enters an account
         ai.setCentral(new tech.elonext.ai.nexus.CentralChain(central.client, nexus.central()));
+        ai.day.setWeb(WikipediaOnline.pages(c));     // weather and news, when asked for or allowed in the briefing
         ai.setOnlineSource(new WikipediaOnline(c));   // used only if the owner turns online search on (off by default)
-        fullCatalog = Central.models(c, asset(c, "models.json"));
+        fullCatalog = new java.util.ArrayList<>(Central.models(c, asset(c, "models.json")));
+        List<String> carried = carried(c);
+        fullCatalog.removeIf(s -> s.inApp && !carried.contains(s.fileName()));   // an edition without them does not offer what cannot be downloaded
+        tech.elonext.ai.voice.sherpa.SherpaVoice.assets(c.getAssets());
         catalog = new Edition.Live<>(Edition.models(fullCatalog, BuildConfig.LITE, heavyToo()));
         installer = new ModelInstaller(db, modelsDir(c, prefs.getString("models_dir", null)), System::currentTimeMillis);
         engines = new Engines(c, catalog, installer, ai.guardian);
@@ -131,6 +146,7 @@ final class Core {
         device.conversation = this::conversing;
         engines.deviceSource(device::snapshot);
         // The POCO pillars: device recognition, heat, memory and battery. They only tighten what is measured here.
+        factory = factory(c, carried);
         ioThread.execute(() -> device.runtime = PocoRuntime.start(c, engines, why -> ai.guardian.failure("runtime", why)));
         systemEvents = new SystemEvents(c, ai.events);
         systemEvents.start();
@@ -201,6 +217,7 @@ final class Core {
             if (!safeMode) snapshotIfDue();
         });
         ProactiveJob.schedule(c);
+        Updates.schedule(c);
         ioThread.execute(this::checkDatabase);
         // T46: models already in the folder but not on record (data cleared, file copied by the owner) are verified and taken back.
         ioThread.execute(() -> {
@@ -208,6 +225,9 @@ final class Core {
                 java.util.List<String> found = installer.recover(fullCatalog);
                 if (!found.isEmpty()) ai.audit.record("models", "app", "recuperados na pasta (SHA-256 conferido): " + String.join(", ", found));
             } catch (java.io.IOException e) { ai.audit.record("models", "app", "recuperação na pasta falhou: " + e.getMessage()); }
+            Thread t = new Thread(this::unpack, "elx-fabrica");      // its own thread: copying the recognizer takes a while
+            t.setPriority(Thread.MIN_PRIORITY + 1);
+            t.start();
         });
         try { ai.setProfile(ResourceGovernor.Profile.valueOf(prefs.getString("profile", "AUTO"))); }
         catch (IllegalArgumentException e) { ai.setProfile(ResourceGovernor.Profile.AUTO); }
@@ -216,6 +236,57 @@ final class Core {
         ai.learning.setPaused(prefs.getBoolean("learning_paused", false));
         // Interrupted downloads are left PAUSED (resumable), never INSTALLED.
         for (ModelSpec s : fullCatalog) if (installer.state(s.id) == ModelInstaller.State.DOWNLOADING || installer.state(s.id) == ModelInstaller.State.VERIFYING) installer.markPaused(s);
+    }
+
+    /** What came inside this app; empty in an edition without models. */
+    final tech.elonext.ai.models.FactoryModels factory;
+    private static final String FACTORY = "modelos", FACTORY_DONE = "fabrica_entregue";
+
+    /** The files of a model where native code can open them. What stays in the app is copied to the cache only while it is being opened. */
+    Borrowed borrow(tech.elonext.ai.models.ModelSpec s, String... only) throws java.io.IOException {
+        if (!installer.comesInApp(s.id)) return new Borrowed(installer.fileFor(s), false);
+        File dir = new File(context.getCacheDir(), "modelo-" + s.id + "-" + System.nanoTime());
+        Borrowed b = new Borrowed(dir, true);
+        try {
+            if (!dir.mkdirs()) throw new java.io.IOException("sem espaço para abrir " + s.name);
+            for (tech.elonext.ai.models.ModelSpec.FileSpec f : s.files) if (only.length == 0 || java.util.Arrays.asList(only).contains(f.path))
+                try (java.io.InputStream in = context.getAssets().open(FACTORY + "/" + s.fileName() + "/" + f.path); java.io.OutputStream out = new java.io.FileOutputStream(new File(dir, f.path))) {
+                    byte[] buf = new byte[1 << 16];
+                    for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                }
+            return b;
+        } catch (java.io.IOException | RuntimeException e) { b.close(); throw e; }
+    }
+
+    static final class Borrowed implements AutoCloseable {
+        final File dir;
+        private final boolean copy;
+        private Borrowed(File dir, boolean copy) { this.dir = dir; this.copy = copy; }
+        @Override public void close() {
+            if (!copy) return;
+            File[] all = dir.listFiles();
+            if (all != null) for (File f : all) f.delete();
+            dir.delete();
+        }
+    }
+
+    private static List<String> carried(Context c) {
+        try { String[] all = c.getAssets().list(FACTORY); if (all != null) return java.util.Arrays.asList(all); } catch (java.io.IOException e) { /* edition without models */ }
+        return java.util.Collections.emptyList();
+    }
+
+    private tech.elonext.ai.models.FactoryModels factory(Context c, List<String> names) {
+        java.util.Set<String> done = java.util.Collections.synchronizedSet(new java.util.HashSet<>(prefs.getStringSet(FACTORY_DONE, java.util.Collections.emptySet())));
+        return new tech.elonext.ai.models.FactoryModels(installer, fullCatalog, names, p -> c.getAssets().open(FACTORY + "/" + p, android.content.res.AssetManager.ACCESS_STREAMING), done, k -> {
+            done.add(k);
+            prefs.edit().putStringSet(FACTORY_DONE, new java.util.HashSet<>(done)).apply();
+        });
+    }
+
+    private void unpack() {
+        List<String> now = factory.install();
+        if (!now.isEmpty()) ai.audit.record("models", "app", "instalados do próprio aplicativo (SHA-256 conferido): " + String.join(", ", now));
+        if (factory.problem() != null) ai.audit.record("models", "app", "parte do aplicativo não instalada: " + factory.problem());
     }
 
     final tech.elonext.ai.memory.Snapshots snapshots;

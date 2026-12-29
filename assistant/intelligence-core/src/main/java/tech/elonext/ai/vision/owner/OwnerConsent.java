@@ -17,7 +17,7 @@ public final class OwnerConsent {
         + "Não identifico nem guardo o rosto de outras pessoas; se aparecer mais de um rosto, não confirmo.\n\n"
         + "Posso errar: uma pessoa parecida com você pode ser reconhecida como o dono (nos testes do computador, cerca de 1 vez em 28). "
         + "Por isso isto não é senha e não desbloqueia nada: o bloqueio da central continua sendo a biometria ou o PIN do Android.\n\n"
-        + "Você pode apagar o cadastro quando quiser em Módulos › Identidade › Meu rosto, e ele também some com \"Apagar todos os meus dados\".";
+        + "Você pode apagar o cadastro quando quiser em Capacidades › Identidade › Meu rosto, e ele também some com \"Apagar todos os meus dados\".";
 
     /** Consent given at a moment, for the current text version. */
     public static final class Record {

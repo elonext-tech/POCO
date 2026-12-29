@@ -27,8 +27,8 @@ public final class ElxApp extends Application {
         });
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             private int started;
-            @Override public void onActivityStarted(android.app.Activity a) { started++; hiddenAt = 0; visible = true; }
-            @Override public void onActivityStopped(android.app.Activity a) { if (--started <= 0) { started = 0; visible = false; hiddenAt = android.os.SystemClock.elapsedRealtime(); check.postDelayed(idle, MemoryPlan.HIDDEN_MS + 500); } }
+            @Override public void onActivityStarted(android.app.Activity a) { started++; hiddenAt = 0; visible = true; changed(); }
+            @Override public void onActivityStopped(android.app.Activity a) { if (--started <= 0) { started = 0; visible = false; changed(); hiddenAt = android.os.SystemClock.elapsedRealtime(); check.postDelayed(idle, MemoryPlan.HIDDEN_MS + 500); } }
             @Override public void onActivityCreated(android.app.Activity a, android.os.Bundle b) { }
             @Override public void onActivityResumed(android.app.Activity a) { check.removeCallbacks(idle); check.postDelayed(idle, 60_000); Core c = Core.existing(); if (c != null) c.warm(true); }
             @Override public void onActivityPaused(android.app.Activity a) { }
@@ -41,6 +41,9 @@ public final class ElxApp extends Application {
     private volatile long hiddenAt;
     /** Some screen of the app is in front of the owner. */
     static volatile boolean visible;
+    /** Told on the main thread when that changes: the listening service, for its capsule over other apps. */
+    static Runnable watcher;
+    static void changed() { Runnable r = watcher; if (r != null) r.run(); }
     /** Once a minute while something may be loaded: frees what is idle (MemoryPlan), instead of waiting for a warning that Android 14+ never sends. */
     private final Runnable idle = new Runnable() {
         @Override public void run() {
@@ -51,8 +54,9 @@ public final class ElxApp extends Application {
             long h = hiddenAt;
             c.ioThread.execute(() -> {
                 VoiceStack v = c.voice();
-                if (v.handsFree()) { v.gameInFront(c.device.games.gameInForeground()); if (mi.lowMemory) v.lighten(); }
-                free(c, MemoryPlan.onIdle(h == 0 ? -1 : android.os.SystemClock.elapsedRealtime() - h, v.idleMs(), v.inUse(), mi.lowMemory), -1);
+                long hidden = h == 0 ? -1 : android.os.SystemClock.elapsedRealtime() - h;
+                if (v.handsFree()) { v.gameInFront(c.device.games.gameInForeground()); if (MemoryPlan.restRecognizer(hidden, v.quietMs(), mi.lowMemory)) v.lighten(); }
+                free(c, MemoryPlan.onIdle(hidden, v.idleMs(), v.inUse(), mi.lowMemory), -1);
             });
             check.removeCallbacks(this);
             check.postDelayed(this, 60_000);

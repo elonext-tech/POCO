@@ -12,7 +12,12 @@ import java.util.regex.*;
  * what to call the assistant. Exact sentences only; anything else goes on to the rest of the assistant.
  */
 final class DailyRequests {
-    private static final Pattern DAY = Pattern.compile("^(?:(?:me )?(?:da|de|faz|faca|manda|conta|diz|diga|fala) )?(?:o |um |meu )*resumo (?:do|de) (?:meu )?(?:dia|hoje)$|^como (?:esta|ta|vai ser|vai estar) (?:o )?meu dia$|^(?:o )?que (?:eu )?tenho (?:para|pra) (?:fazer )?hoje$|^meu dia$");
+    private static final Pattern DAY = Pattern.compile("^(?:(?:me )?(?:da|de|faz|faca|manda|conta|diz|diga|fala) )?(?:o |um |meu )*resumo (?:do|de) (?:meu )?(?:dia|hoje)$|^como (?:esta|ta|vai ser|vai estar) (?:o )?meu dia$|^(?:o )?que (?:eu )?tenho (?:para|pra) (?:fazer )?hoje$|^meu dia$|^(?:o )?que (?:(?:a gente|nos) )?(?:tem|temos|ha) (?:para|pra) (?:fazer )?hoje$");
+    private static final Pattern ORGANIZE = Pattern.compile("^(?:me ajuda a )?(?:organiz|planej)(?:a|e|ar) (?:o )?(?:meu )?dia(?: (?:de )?hoje)?(?: (?:para|pra) mim)?$");
+    private static final Pattern TOMORROW = Pattern.compile("^(?:(?:quais|que)(?: sao)?(?: as)?|lista|mostr[ae]|(?:organiz|planej)(?:a|e|ar))?(?: as| o| meu| minhas)* ?(?:tarefas|dia)(?: (?:eu )?tenho)? (?:de |para |pra )?amanha$|^(?:o )?que (?:eu )?tenho (?:para|pra) (?:fazer )?amanha$|^como (?:esta|ta|vai ser|vai estar) (?:o )?meu dia (?:de )?amanha$");
+    private static final Pattern CARD = Pattern.compile("^(?:prepar[ae]|escrev[ae]|faz|faca|cri[ae]|mont[ae])(?: uma)? mensagem (?:de|dizendo) (feliz aniversario|aniversario|parabens|bom dia|boa noite|agradecimento)(?: (?:para|pra|pro)(?: [oa])? ([a-z]+(?: [a-z]+)?))??(?: no (?:whatsapp|zap))?$");
+    private static final Pattern SLEEPS = Pattern.compile("^(?:voce|vc|tu) (?:nao )?(?:dorme|descansa|cansa)(?: nunca)?$");
+    private static final Pattern BOSS = Pattern.compile("^quem (?:e que )?manda (?:aqui|nessa casa|nesta casa|em voce)$|^quem e (?:o |a )?(?:seu |sua )?chefe(?: aqui)?$");
     private static final Pattern NEW_TASK = Pattern.compile("^(?:cri[ae]|criar|adicion[ae]|anot[ae]|coloc[ae]|nova)(?: uma| a)?(?: nova)? tarefa(?: de| para| pra| chamada)?[ :,]+(.{2,200})$");
     private static final Pattern TASKS = Pattern.compile("^(?:(?:quais|que)(?: sao)?(?: as)?|lista|liste|mostra|mostre|le|leia|ver)(?: as)?(?: minhas)? tarefas(?: (?:eu )?(?:tenho|pendentes|abertas|faltam))*$|^minhas tarefas$");
     private static final Pattern DONE = Pattern.compile("^(?:conclu[ia]|concluir|termin(?:ei|a)|finaliz(?:a|ei)|complet(?:a|ei)|(?:ja )?fiz|marca como feita)(?: a)?(?: minha)? tarefa(?: de| do| da)? (.{2,120})$");
@@ -49,12 +54,25 @@ final class DailyRequests {
                 return r.withText(kept + "\n" + r.text);
             }
         }
-        if (PAY.matcher(t).matches()) return say(req, t0, "payment", "Eu não faço pagamentos, transferências nem Pix. Se quiser, diga \"abre o banco\" e você mesmo conclui por lá.");
+        if (PAY.matcher(t).matches()) return say(req, t0, "payment", "Eu não faço pagamentos, transferências nem Pix. Se quiser, diga \"abre o banco\" e conclua por lá.");
         if (MODEL.matcher(t).matches()) return say(req, t0, "models", models());
         String note = req.can(Request.MEMORY_WRITE) ? notes.handle(original) : null;
         if (note != null) return say(req, t0, "notes", note);
         Matcher m;
-        if (DAY.matcher(t).matches()) return say(req, t0, "day", summary());
+        if (DAY.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate()));
+        if (ORGANIZE.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate())
+            + "\nPara encaixar mais alguma coisa, diga \"me lembra de\" e o horário, ou \"cria uma tarefa\" e o que é.");
+        if (TOMORROW.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate().plusDays(1)));
+        if ((m = CARD.matcher(t)).matches() && ai.deviceExec() != null) {
+            String who = m.group(2) == null ? null : Text.capitalize(typed(raw, t, m, 2)), k = m.group(1), to = who == null ? "" : ", " + who;
+            String text = k.contains("aniversario") ? "Feliz aniversário" + to + "! Muita saúde e alegria. Aproveite o seu dia!" : k.equals("parabens") ? "Parabéns" + to + "! Você merece."
+                : k.equals("bom dia") ? "Bom dia" + to + "! Tenha um ótimo dia." : k.equals("boa noite") ? "Boa noite" + to + "! Durma bem." : "Muito obrigado" + to + "! Sua ajuda fez diferença.";
+            return ai.deviceRequest(req, t0, ai.deviceExec(), t.matches(".*(?:whatsapp|zap)$") ? DeviceCommands.chat(who, text) : DeviceCommands.share(text));
+        }
+        if (t.matches("(?:aprend[ae]|guard[ae]|memoriz[ae]) (?:ess|est)a informacao")) return say(req, t0, "memory", "Qual? Diga \"aprenda que\" e a informação, tudo na mesma frase.");
+        boolean serious = ai.personality().humor == 0;
+        if (SLEEPS.matcher(t).matches()) return say(req, t0, "humor", serious ? "Não. Em espera, só o meu nome me acorda." : "Só cochilo com um ouvido aberto: em espera, só o meu nome me acorda.");
+        if (BOSS.matcher(t).matches()) return say(req, t0, "humor", serious ? "Você. Eu só faço o que você pede ou permite." : "Você manda. Eu só finjo que a ideia foi minha.");
         if (TASKS.matcher(t).matches()) {
             List<Reminders.Item> open = undated();
             return say(req, t0, "tasks", open.isEmpty() ? "Você não tem tarefas abertas. Diga \"cria uma tarefa\" e o que é." : "Suas tarefas:" + bullets(open));
@@ -100,7 +118,7 @@ final class DailyRequests {
         LlmProvider p = ai.llm();
         List<String> names = new ArrayList<>();
         if (p != null) for (tech.elonext.neural.core.Router.Model m : p.installed()) names.add(m.id);
-        if (names.isEmpty()) return "Nenhum modelo de conversa instalado. Contas, datas, lembretes, memórias e comandos do celular já funcionam sem ele. Para instalar, abra Módulos › Modelos.";
+        if (names.isEmpty()) return "Nenhum modelo de conversa instalado. Contas, datas, lembretes, memórias e comandos do celular já funcionam sem ele. Para instalar, abra Capacidades › Modelos.";
         return (names.size() == 1 ? "Modelo de conversa instalado: " : "Modelos de conversa instalados: ") + String.join(", ", names) + ". Ele roda no próprio celular, sem internet.";
     }
 
@@ -159,20 +177,22 @@ final class DailyRequests {
         return l;
     }
 
-    private String summary() {
+    /** Today, with what is late, or another day alone. */
+    String summary(LocalDate day) {
         ZonedDateTime now = Instant.ofEpochMilli(ai.now()).atZone(ai.zone());
-        long end = now.toLocalDate().plusDays(1).atStartOfDay(now.getZone()).toInstant().toEpochMilli();
-        StringBuilder b = new StringBuilder("Seu dia, " + new String[] {"segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"}[now.getDayOfWeek().getValue() - 1] + ", " + now.getDayOfMonth() + "/" + now.getMonthValue() + ":");
+        boolean today = day.equals(now.toLocalDate());
+        long from = today ? 0 : day.atStartOfDay(now.getZone()).toInstant().toEpochMilli(), end = day.plusDays(1).atStartOfDay(now.getZone()).toInstant().toEpochMilli();
+        StringBuilder b = new StringBuilder("Seu dia, " + new String[] {"segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"}[day.getDayOfWeek().getValue() - 1] + ", " + day.getDayOfMonth() + "/" + day.getMonthValue() + ":");
         DeviceCommands.Executor dx = ai.deviceExec();
         String why = dx == null ? "sem acesso ao aparelho" : dx.missing(DeviceCommands.Kind.CALENDAR);
-        if (why == null) b.append("\n").append(DeviceTools.run(dx, DeviceCommands.parse("o que eu tenho na agenda hoje"), null).text);
+        if (why == null) b.append("\n").append(DeviceTools.run(dx, DeviceCommands.parse("o que eu tenho na agenda " + (today ? "hoje" : "amanha")), null).text);
         else b.append("\nAgenda: ainda não posso ler. Diga \"o que eu tenho na agenda hoje\" para liberar.");
         StringBuilder due = new StringBuilder();
-        for (Reminders.Item i : ai.reminders.pending()) if (i.due != null && i.due < end) {
+        for (Reminders.Item i : ai.reminders.pending()) if (i.due != null && i.due >= from && i.due < end) {
             ZonedDateTime at = Instant.ofEpochMilli(i.due).atZone(now.getZone());
             due.append("\n• ").append(at.isBefore(now) ? "atrasado, " : "").append(String.format(Locale.ROOT, "%02d:%02d", at.getHour(), at.getMinute())).append(" ").append(i.title);
         }
-        b.append(due.length() == 0 ? "\nLembretes: nenhum para hoje." : "\nLembretes:" + due);
+        b.append(due.length() == 0 ? today ? "\nLembretes: nenhum para hoje." : "\nLembretes: nenhum." : "\nLembretes:" + due);
         List<Reminders.Item> tasks = undated();
         b.append(tasks.isEmpty() ? "\nTarefas: nenhuma aberta." : "\nTarefas:" + bullets(tasks));
         int shop = notes.of("compras").size();

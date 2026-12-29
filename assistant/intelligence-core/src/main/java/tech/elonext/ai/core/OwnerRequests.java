@@ -151,7 +151,7 @@ final class OwnerRequests {
         if (original.indexOf('?') >= 0) return null;   // "quando eu falar X, o que você faz?" asks
         CommandTeacher.Lesson l = CommandTeacher.read(norm, usable());
         if (l == null) return null;
-        if (ai.learning.paused()) return ask(req, t0, "procedure", "O aprendizado está pausado. Ligue de novo em Módulos › Identidade › Aprendizado, para eu guardar comandos.");
+        if (ai.learning.paused()) return ask(req, t0, "procedure", "O aprendizado está pausado. Ligue de novo em Capacidades › Identidade › Aprendizado, para eu guardar comandos.");
         Draft d = new Draft();
         d.name = l.name; d.parts = l.parts; d.until = ai.now() + ASK_MS;
         if (l.unknown != null)

@@ -132,7 +132,7 @@ class CodeAssistantTest {
 
         llm.installed = false;
         Response none = e.say("corrige esse código:\ndef f(x)\n    return x");
-        assertTrue(none.text.contains("falta o \":\"") && none.text.contains("modelo instalado"), none.text);
+        assertTrue(none.text.contains("falta o \":\"") && none.text.contains("inteligência de conversa"), none.text);
         assertEquals(Response.Route.TOOL, e.say("tem erro nesse código: int x = (1 + 2;").route);
     }
 }

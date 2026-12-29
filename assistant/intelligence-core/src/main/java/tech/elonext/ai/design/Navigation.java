@@ -8,16 +8,16 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Information architecture of the Design System V4: four tabs (Início, Conversa, Módulos, Ajustes), sections of plain
- * rows inside Módulos and Ajustes, and a few hubs one level below for what is used less. Every screen of the older
+ * Information architecture of the interface: four tabs (Início, Conversa, Capacidades, Ajustes), sections of plain
+ * rows inside Capacidades and Ajustes, and a few hubs one level below for what is used less. Every screen of the older
  * versions is still here (the tests check it), so the redesign moves things and removes none.
  */
 public final class Navigation {
     private Navigation() {}
 
-    public static final String HOME = "Início", CHAT = "Conversa", MODULES = "Módulos", SETTINGS = "Ajustes",
+    public static final String HOME = "Início", CHAT = "Conversa", MODULES = "Capacidades", SETTINGS = "Ajustes",
         SETUP = "Configuração", VOICE = "Modo de voz", TASKS = "Notas e tarefas", APPS = "Aplicativos", AGENDA = "Agenda",
-        MUSIC = "Música", ABOUT = "Sobre", MEMORY = "Memórias";
+        MUSIC = "Música", ABOUT = "Sobre", MEMORY = "Memórias", GHOST = "GHOST ONE";
     /** The four tabs, always in this order. */
     public static final List<String> TABS = Collections.unmodifiableList(Arrays.asList(HOME, CHAT, MODULES, SETTINGS));
 
@@ -39,7 +39,7 @@ public final class Navigation {
     private static Item item(String screen, String title, String detail) { return new Item(screen, title, detail, false); }
     private static Item locked(String screen, String title, String detail) { return new Item(screen, title, detail, true); }
 
-    private static final Item PERMISSIONS = item("Permissões", "Permissões", "Controle de acesso"), MODELS = item("Modelos", "Modelos de IA", "Gerenciar arquivos locais");
+    private static final Item PERMISSIONS = item("Permissões", "Permissões", "Controle de acesso"), MODELS = item("Modelos", "Modelos", "O que está instalado e o que baixar");
 
     public static final List<Section> SECTIONS = Collections.unmodifiableList(Arrays.asList(
         new Section(MODULES, "Organização",
@@ -57,18 +57,21 @@ public final class Navigation {
             item("Automações", "Automações", "Rotinas, comandos ensinados e casa"),
             item("Identidade", "Identidade", "Aprendizado, sua voz e seu rosto")),
         new Section(SETTINGS, "Experiência",
+            item(GHOST, "GHOST ONE", "Cápsula, expressões e modo jogo"),
             item("Aparência", "Aparência", "Tema e animações"),
             item("Voz", "Voz e fala", "Reconhecimento e ativação")),
         new Section(SETTINGS, "Sistema",
             PERMISSIONS, MODELS,
             item("Privacidade e dados", "Privacidade", "Microfone, bloqueio e cópias"),
-            item("Avançado", "Avançado", "Desempenho e diagnóstico"),
+            item("Avançado", "Avançado", "Desempenho e diagnóstico")),
+        new Section(SETTINGS, "Sobre",
+            item("Atualizações", "Atualizações", "Versões novas do ELONEXT"),
             item(ABOUT, "Sobre o ELONEXT", "Versão e informações")),
         new Section("Assistente", "",
             item("Personalidade", "Personalidade", "Nome, tom e tamanho das respostas"),
             item("Assistente do Android", "Assistente do Android", "Chamar o ELONEXT pelo próprio celular"),
             item("Ferramentas", "Comandos e ferramentas", "O que posso executar"),
-            item("Agentes", "Agentes", "Quem trabalha em cada pedido"),
+            item("Agentes", "Divisão do trabalho", "Qual parte cuidou de cada pedido"),
             item("Execuções", "Histórico de execução", "O que foi feito e quando")),
         new Section("Conhecimento", "",
             item("Pacotes", "Pacotes de conhecimento", "Enciclopédias e bases sem internet"),
@@ -89,15 +92,15 @@ public final class Navigation {
             locked("Integrações", "Aplicativos conectados", "Quem pode usar o ELONEXT")),
         new Section("Avançado", "",
             item("Desempenho", "Controle de recursos", "Perfis, jogos e economia"),
-            item("Diagnóstico", "Diagnóstico", "Medidas e saúde do aplicativo"),
-            item(SETUP, "Refazer a configuração", "Voz, permissões e componentes"))));
+            item("Diagnóstico", "Diagnóstico", "Como estou e o que fazer"),
+            item(SETUP, "Refazer a configuração", "Nomes, voz e permissões"))));
 
     /** The screen a name opens: known screens as they are, names of older versions where they live now, the rest at home. */
     public static String resolve(String screen) {
         if (screen == null) return HOME;
         if (TABS.contains(screen) || VOICE.equals(screen)) return screen;
         switch (screen) {
-            case "Central de controle": return MODULES;
+            case "Central de controle": case "Módulos": return MODULES;   // the name of this tab until 0.17
             case "Sistema": case "Configurações": return SETTINGS;
             case "Lembretes": case "Notas": return TASKS;
             case "Memória": return MEMORY;

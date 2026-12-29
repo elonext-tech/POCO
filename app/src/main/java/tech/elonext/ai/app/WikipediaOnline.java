@@ -19,13 +19,13 @@ import java.util.Map;
 
 /**
  * Optional online lookup in the Portuguese Wikipedia (etapa 53): free, public, CC BY-SA. Two small requests per page
- * (search, then the page summary), 8 s timeouts, at most 256 KB per response, generic user agent, no cookies and no
+ * (search, then the page summary), 8 s timeouts, at most 512 KB per response, generic user agent, no cookies and no
  * personal data: only the question's content words are sent. Used only when the owner turned it on.
  * Not exercised against the live service from the build machine (the host is not reachable there).
  */
 final class WikipediaOnline implements OnlineSource {
     private static final String BASE = "https://pt.wikipedia.org";
-    private static final int MAX_BYTES = 256 * 1024, TIMEOUT_MS = 8000;
+    private static final int MAX_BYTES = 512 * 1024, TIMEOUT_MS = 8000;
     private final Context context;
 
     WikipediaOnline(Context context) { this.context = context.getApplicationContext(); }
@@ -52,6 +52,16 @@ final class WikipediaOnline implements OnlineSource {
         return out;
     }
 
+    /** Weather and headlines: these public hosts and no other, with the same limits. */
+    static tech.elonext.ai.knowledge.DayNews.Web pages(Context context) {
+        WikipediaOnline w = new WikipediaOnline(context);
+        return url -> {
+            if (!url.matches("https://(?:agenciabrasil\\.ebc\\.com\\.br|news\\.un\\.org|api\\.met\\.no|pt\\.wikipedia\\.org)/.*")) throw new IOException("fonte não autorizada");
+            if (!w.online()) throw new IOException("sem conexão com a internet");
+            return get(url);
+        };
+    }
+
     private boolean online() {
         ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
         Network n = cm == null ? null : cm.getActiveNetwork();
@@ -65,12 +75,12 @@ final class WikipediaOnline implements OnlineSource {
         c.setReadTimeout(TIMEOUT_MS);
         c.setUseCaches(false);
         c.setInstanceFollowRedirects(true);
-        c.setRequestProperty("User-Agent", "ELONEXT-ULTRA/0.7 (assistente offline; pesquisa opcional)");
-        c.setRequestProperty("Accept", "application/json");
+        c.setRequestProperty("User-Agent", "ELONEXT/" + BuildConfig.VERSION_NAME + " tech.elonext.ai");
+        c.setRequestProperty("Accept", "application/json, application/rss+xml, text/xml");
         try {
             int code = c.getResponseCode();
-            if (code == 429) throw new IOException("a Wikipédia pediu para esperar (limite de uso)");
-            if (code != 200) throw new IOException("a Wikipédia respondeu " + code);
+            if (code == 429) throw new IOException("a fonte pediu para esperar (limite de uso)");
+            if (code != 200) throw new IOException("a fonte respondeu " + code);
             try (InputStream in = c.getInputStream()) {
                 ByteArrayOutputStream b = new ByteArrayOutputStream();
                 byte[] buf = new byte[8192];

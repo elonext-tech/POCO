@@ -13,6 +13,10 @@ public final class MemoryPlan {
     /** With the screen open, voice models nobody used for this long are freed; they load again when needed. */
     public static final long VOICE_IDLE_MS = 5 * 60_000;
 
+    /** Listening with the screen closed and no voice around for this long: only the small detector stays. The recognizer comes back at the first sound of speech. */
+    public static final long QUIET_MS = 10 * 60_000;
+    public static boolean restRecognizer(long hiddenMs, long quietMs, boolean systemLow) { return systemLow || hiddenMs >= HIDDEN_MS && quietMs >= QUIET_MS; }
+
     public final boolean languageModel, embedder, voice;
     private MemoryPlan(boolean l, boolean e, boolean v) { languageModel = l; embedder = e; voice = v; }
 

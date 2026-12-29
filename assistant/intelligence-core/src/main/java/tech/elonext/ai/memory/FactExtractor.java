@@ -16,7 +16,7 @@ public final class FactExtractor {
         Extraction(Fact f, String r) { fact = f; refusal = r; }
     }
 
-    private static final Pattern COMMAND = Pattern.compile("^\\s*(?:(?:por favor|ei|elonext)[, ]+)?(?:lembr[ae]|lembre-se|guard[ae]|anot[ae]|memoriz[ae]|grav[ae]|saiba|registr[ae]|salv[ae]|aprend[ae])(?: (?:de|bem|ai|isso|para sempre))? (?:que|isto:|isso:|:)\\s*(.+)$");
+    private static final Pattern COMMAND = Pattern.compile("^\\s*(?:(?:por favor|ei|elonext)[, ]+)?(?:lembr[ae]|lembre-se|guard[ae]|anot[ae]|memoriz[ae]|grav[ae]|saiba|registr[ae]|salv[ae]|aprend[ae])(?:(?: (?:de|bem|ai|isso|para sempre))? (?:que|isto:|isso:|:)| (?:ess|est)a informacao(?: que| ?[:,]))\\s*(.+)$");
     private static final Pattern MY = Pattern.compile("^(?:o |a |os |as )?(meu|minha|meus|minhas) ([\\p{L} ]{2,40}?) (?:e|eh|sao|fica|ficam|vai ser|era|e o|e a|se chama|se chamam|chama) (.+)$");
     /** Without the verb, as people type it: "lembra que meu time favorito bahia". Only with "favorito"/"preferido", which cannot be part of the value. */
     private static final Pattern MY_BARE = Pattern.compile("^(?:o |a |os |as )?(meu|minha|meus|minhas) ([\\p{L} ]{2,30}? (?:favorit[oa]s?|preferid[oa]s?)) (?!(?:e|eh|sao|nao|era|foi|que|de|do|da)\\b)(.+)$");

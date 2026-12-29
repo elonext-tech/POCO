@@ -23,6 +23,14 @@ final class Launcher {
 
     /** How the owner lets it open things directly, as the end of an answer; "" when there is nothing to offer. */
     static String how(Context c) {
-        return AssistantRole.available(c) && !AssistantRole.held(c) ? " Para eu abrir direto, escolha o ELONEXT como assistente do celular, em Módulos › Assistente." : "";
+        return AssistantRole.available(c) && !AssistantRole.held(c) ? " Para eu abrir direto, escolha o ELONEXT como assistente do celular, em Capacidades › Assistente, ou libere \"Sobrepor a outros apps\" em Permissões." : "";
+    }
+
+    /** Once, when the listening is turned on: without one of the two accesses an order heard outside the app opens nothing. */
+    static void offer(MainActivity a, android.content.SharedPreferences p) {
+        if (Build.VERSION.SDK_INT < 29 || AssistantRole.held(a) || Settings.canDrawOverlays(a) || p.getBoolean("asked_outside", false)) return;
+        p.edit().putBoolean("asked_outside", true).apply();
+        Ui.confirm(a, "Usar fora do aplicativo", "Para \"" + Core.get(a).assistantName() + ", abre o Zap\" funcionar com outro aplicativo na tela, o Android pede um acesso: \"Sobrepor a outros apps\". "
+            + "Ele também mostra o robô pequeno no topo. " + PhoneRead.maker().guide(), "Abrir o Android", () -> PermissionCenter.open(a, GhostOverlay.settings(a), PermissionCenter.app(a)));
     }
 }

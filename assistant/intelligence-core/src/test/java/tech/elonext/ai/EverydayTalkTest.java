@@ -48,7 +48,7 @@ class EverydayTalkTest {
 
     @Test void appsByTheirNicknames() {
         String[][] c = {{"abre o zap", "com.whatsapp"}, {"abre o ff", "com.dts.freefireth"}, {"abre o efe efe", "com.dts.freefireth"}, {"abre o free fire", "com.dts.freefireth"},
-            {"abre o insta", "com.instagram.android"}, {"abre o yt", "com.google.android.youtube"}, {"abre o zap zap", "com.whatsapp"}};
+            {"abre o insta", "com.instagram.android"}, {"abre o yt", "com.google.android.youtube"}, {"abre o zapsap", "com.whatsapp"}, {"abra o zap sap", "com.whatsapp"}, {"abre o zap zap", "com.whatsapp"}};
         for (String[] x : c) { ran.clear(); say(x[0]); assertTrue(ran.size() == 1 && ran.get(0).endsWith(x[1]), x[0] + " → " + ran); }
     }
 

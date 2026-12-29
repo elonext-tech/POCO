@@ -1,0 +1,59 @@
+# Código aprovado → compilação → testes → central. A assinatura acontece no computador que guarda a chave (tools/release/assinador).
+# main gera o ELONEXT (canal Stable); o ramo de trabalho, o ELONEXT TESTE (canal Beta), que é outro aplicativo e tem outra chave. Um teste que falha para tudo: nada chega à central.
+name: Versão
+on:
+  push:
+    branches: [main, claude/intelligent-wright-0x9t47]
+    paths: ['app/**', 'assistant/**', 'gradle/**', '*.gradle.kts', 'gradle.properties', 'tools/release/*.py', '.github/workflows/versao.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: versao-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PACOTE: ${{ github.ref == 'refs/heads/main' && 'tech.elonext.ai' || 'tech.elonext.ai.homologacao' }}
+  TIPO: ${{ github.ref == 'refs/heads/main' && 'release' || 'debug' }}
+  SERVIDOR: https://elonext-nexus.junhodorval649.workers.dev
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - name: Java 21 e SDK
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"; echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;37.0.0" "platforms;android-37.0" > /dev/null || true
+      - run: python3 tools/release/versao.py "$SERVIDOR" saida "$PACOTE"
+      - name: Testes do assistente
+        run: ./gradlew --console=plain :assistant:intelligence-core:test :assistant:voice-sherpa:test :assistant:onnx-bridge:test :assistant:neural-contract:test
+      - name: Testes e análise do aplicativo
+        run: ./gradlew --console=plain :app:testDebugUnitTest :app:lintDebug
+      - name: Compilação de entrega
+        run: ./gradlew --console=plain -PelonextUnsigned ":app:assemble${TIPO^}" && cp "app/build/outputs/apk/$TIPO/app-$TIPO-unsigned.apk" saida/elonext.apk
+      - name: Conferência da entrega
+        run: |
+          "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging saida/elonext.apk | tee saida/badging.txt | head -3
+          grep -q "package: name='$PACOTE' versionCode='$(python3 -c "import json;print(json.load(open('saida/versao.json'))['version_code'])")'" saida/badging.txt
+          ! grep -q application-debuggable saida/badging.txt
+          "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump xmltree --file AndroidManifest.xml saida/elonext.apk > saida/manifesto.txt
+          ! grep -E "BIND_NOTIFICATION_LISTENER_SERVICE|BIND_ACCESSIBILITY_SERVICE|READ_SMS|RECEIVE_SMS" saida/manifesto.txt
+          ELX_APK=saida/elonext.apk python3 -m unittest discover -s tests/release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: compilacao, path: saida/, retention-days: 7, if-no-files-found: error }
+  # Só este trabalho pode se identificar à central, e ele não roda nada da compilação.
+  entregar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: { name: compilacao, path: saida }
+      - run: python3 tools/release/enviar.py "$SERVIDOR" saida/elonext.apk saida/versao.json

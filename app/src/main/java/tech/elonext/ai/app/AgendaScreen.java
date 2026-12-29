@@ -116,7 +116,7 @@ final class AgendaScreen {
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(Ui.dp(a, 3), ViewGroup.LayoutParams.MATCH_PARENT);
         bp.setMarginEnd(Ui.dp(a, 14));
         r.addView(bar, bp);
-        LinearLayout t = Ui.column(a);
+        LinearLayout t = Ui.stack(a);
         t.addView(Ui.label(a, e.title));
         t.addView(Ui.muted(a, range + (e.place.isEmpty() ? "" : " · " + e.place)));
         r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));

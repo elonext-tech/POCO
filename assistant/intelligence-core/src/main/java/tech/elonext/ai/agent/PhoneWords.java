@@ -23,12 +23,21 @@ public final class PhoneWords {
     private static final Pattern NOTICES = Pattern.compile("^(?:(?:le|leia|ler|ve|veja|ver|mostra|mostre|quais sao|olha)(?: as| os)?(?: minhas| meus)?(?: ultimas| ultimos| novas| novos)? (?:notificacoes|mensagens(?: novas)?|avisos|sms)(?: (?:do|da|no|de) (.{2,30}))?"
         + "|(?:eu )?(?:tenho|tem|chegou|chegaram)(?: alguma| algum)?(?: nova| novas| novo)? (?:mensagem|mensagens|notificacao|notificacoes|sms)(?: nova| novas| novo| novos)?(?: (?:do|da|no|de) (.{2,30}))?"
         + "|quem (?:me )?(?:mandou|escreveu|chamou)(?:(?: uma| alguma)? mensage(?:m|ns))?(?: para mim| pra mim)?(?: (?:no|do) (.{2,30}))?)$");
+    private static final String NOTE = "(?:notificac(?:ao|oes)|mensage(?:m|ns)|avisos?)";
+    private static final Pattern COUNT = Pattern.compile("^quant[oa]s " + NOTE + "(?: novas| novos)?(?: (?:eu )?(?:tenho|chegaram|tem))?(?: (?:do|da|no|de) (.{2,30}))?$");
+    private static final Pattern IMPORTANT = Pattern.compile("^(?:(?:quais|que)(?: sao)?(?: as| os)? " + NOTE + "(?: sao| e)?(?: mais)? importantes?|(?:tem|chegou|tenho) (?:algum[a]? )?(?:coisa|" + NOTE + ") importante|(?:o )?que tem de importante n[ao]s " + NOTE + ")$");
+    private static final Pattern LAST = Pattern.compile("^(?:(?:le|leia|ler|qual foi|mostr[ae])(?: para mim)?) (?:a |o )?(?:ultim[ao]) " + NOTE + "(?: (?:d[aoe]|no)(?: [oa])? (.{2,30}))?$");
+    private static final Pattern OPEN_ONE = Pattern.compile("^abr[aie]r? (?:a |ess[ae] |est[ae] |o )?(?:ultim[ao] )?" + NOTE + "(?: (?:d[aoe]|no) (.{2,30}))?$");
+    private static final Pattern SUM_UP = Pattern.compile("^(?:resum[ae]|resumir|faz um resumo d[ae]s)(?: as| os)?(?: minhas| meus)? (?:notificacoes|avisos|mensagens)$");
+    private static final Pattern WATCH = Pattern.compile("^(?:me )?avis[ae](?: me)? (?:quando|se|assim que) (?:o |a )?(.{2,40}?) (?:me )?(?:mandar|enviar|responder|escrever|chamar)(?: .*)?$");
+    private static final String NO_WATCH = "Eu não fico de olho nas mensagens de outros aplicativos. Para saber na hora, escolha um toque só para essa conversa: no WhatsApp, abra os dados do contato e toque em Notificações.";
     private static final Pattern PLAYING = Pattern.compile("^(?:que|qual)(?: e)?(?: o nome d| e)?(?: ?a| ?essa| ?esta)? ?(?:musica|faixa|cancao)(?: e| era)?(?: essa| esta)?(?: que)?(?: (?:ta|esta) (?:tocando|rolando))?(?: agora)?$");
     private static final Pattern REPLY = Pattern.compile("^(?:respond[ae]|responder)(?: (?:(?:a|o|para|pra|pro|ao) )*(.{2,40}?))?(?: (?:dizendo|falando|com|que diz)(?: que)?|:) (.{1,300})$");
 
     private static final Pattern EMAIL = Pattern.compile("^(?:mand[ae]|mandar|envi[ae]|enviar|escrev[ae]|escrever|prepar[ae]|preparar|faz|faca)(?: um)? e-? ?mail(?: (?:para|pra|pro|ao)(?: [oa])? (.{2,60}?))?(?: (?:dizendo|falando|com o texto)(?: que)? (.{1,1000}))?$");
     private static final Pattern CHAT = Pattern.compile("^(?:abr[ae] (?:o )?(whatsapp|zap|zapzap|whats|telegram)(?: business)? e )?(?:mand[ae]|mandar|envi[ae]|enviar|escrev[ae]|escrever)(?: uma| um)?(?: mensagem| recado| texto)?(?: (?:para|pra|pro)(?: [oa])? (.{2,40}?))?"
         + "(?: (?:no|pelo) (whatsapp|zap|zapzap|whats|telegram))?(?: (?:dizendo|falando)(?: que)?|:) (.{1,1000})$");
+    private static final Pattern CHAT_APP_FIRST = Pattern.compile("^(?:mand[ae]|mandar|envi[ae]|enviar|escrev[ae]|escrever)(?: uma| um)?(?: mensagem| recado| texto)? (?:no|pelo) (whatsapp|zap|zapzap|whats|telegram) (?:para|pra|pro)(?: [oa])? (.{2,40}?)(?: (?:dizendo|falando)(?: que)?|:) (.{1,1000})$");
     private static final Pattern CHAT_SHORT = Pattern.compile("^abr[ae] (?:o )?(whatsapp|zap|zapzap|whats|telegram) e (?:mand[ae]|envi[ae]|escrev[ae]) (?:um |uma )?(.{1,300}) (?:para|pra|pro)(?: [oa])? (.{2,40})$");
 
     private static final Pattern INFO = Pattern.compile("^(?:(?:qual|que)(?: e)?(?: o)?(?: modelo d[oe])? ?(?:o )?(?:meu )?(celular|aparelho|telefone)(?: (?:e esse|eu (?:uso|tenho)))?|(?:qual|que)(?: e)?(?: a)? (versao do android|android)(?: (?:eu )?(?:uso|tenho|do celular|desse celular))?"
@@ -41,7 +50,7 @@ public final class PhoneWords {
     private static final Pattern SCROLL = Pattern.compile(GO + "(?:rol[ae]|rolar|desc[ae]|descer|sob[ae]|subir|desliz[ae]|pass[ae])(?: (?:a|essa) (?:tela|pagina|lista))?(?: (?:mais )?(?:um pouco )?(?:para|pra) (baixo|cima))?(?: (?:a|essa) (?:tela|pagina|lista))?(?: mais)?$");
     private static final Pattern BACK = Pattern.compile("^(?:volta|volte|voltar)(?: uma)? (?:tela|pagina|para a (?:tela|pagina) anterior|pra (?:tela|pagina) anterior|a tela anterior)(?: anterior)?$|^aperta (?:o )?voltar$");
     private static final Pattern HOME = Pattern.compile("^(?:fech[ae]|fechar|sai|saia|sair|minimiz[ae])(?: d?[eo]?s?s?[ea]?)?(?: d?o)? ?(?:aplicativo|app|jogo)$|^(?:vai|volta|ir|voltar) (?:para|pra) (?:a )?tela inicial do celular$");
-    private static final Pattern RECENT = Pattern.compile("^(?:abr[ae]|mostr[ae]|ver|ve)(?: os| meus)?(?: aplicativos| apps) (?:recentes|abertos)$");
+    private static final Pattern RECENT = Pattern.compile("^(?:abr[ae]|mostr[ae]|ver|ve)(?: os| meus)?(?: aplicativos| apps) (?:recentes|abertos)$|^troc[ae]r? de (?:aplicativo|app)$");
     private static final Pattern SHADE = Pattern.compile("^(?:baix[ae]|abr[ae]|mostr[ae]|pux[ae])(?: a)? (?:barra|cortina|area|painel|central) de notificacoes$");
     private static final Pattern QUICK = Pattern.compile("^(?:baix[ae]|abr[ae]|mostr[ae]|pux[ae])(?: os| as| o)? (?:ajustes|configuracoes|painel) rapid[oa]s?$");
     /** "abre as configurações e clica em bateria": the app first, then what to do in it. */
@@ -67,6 +76,12 @@ public final class PhoneWords {
             return DeviceCommands.of(Kind.CALENDAR, "range", d == null || d.equals("hoje") ? "today" : d.equals("amanha") ? "tomorrow" : "week");
         }
         if (PLAYING.matcher(t).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "playing");
+        if ((m = COUNT.matcher(t)).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "count", "app", m.group(1));
+        if (IMPORTANT.matcher(t).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "important");
+        if ((m = LAST.matcher(t)).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "last", "app", m.group(1));
+        if ((m = OPEN_ONE.matcher(t)).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "open", "app", m.group(1));
+        if (SUM_UP.matcher(t).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "read", "messages", String.valueOf(t.endsWith("mensagens")));
+        if (WATCH.matcher(t).matches()) return DeviceCommands.of(Kind.EXPLAIN, "text", NO_WATCH);
         if ((m = NOTICES.matcher(t)).matches()) return DeviceCommands.of(Kind.NOTICES, "action", "read", "app", firstOf(m), "messages", String.valueOf(t.contains("mensage") || t.contains("sms") || t.startsWith("quem")));
         if ((m = APPS.matcher(t)).matches()) return DeviceCommands.of(Kind.PHONE, "what", m.group(1).equals("jogos") ? "games" : "apps");
         if ((m = INFO.matcher(t)).matches()) return DeviceCommands.of(Kind.PHONE, "what", m.group(2) != null ? "android" : "model");
@@ -95,6 +110,7 @@ public final class PhoneWords {
         String t = DeviceCommands.polite(fold(raw));
         Matcher m;
         if ((m = CHAT_SHORT.matcher(t)).matches()) return chat(m.group(1), asSaid(raw, m.group(3)), asSaid(raw, m.group(2)));
+        if ((m = CHAT_APP_FIRST.matcher(t)).matches()) return chat(m.group(1), asSaid(raw, m.group(2)), asSaid(raw, m.group(3)));
         if ((m = CHAT.matcher(t)).matches() && (m.group(1) != null || m.group(3) != null)) return chat(m.group(1) != null ? m.group(1) : m.group(3), asSaid(raw, m.group(2)), asSaid(raw, m.group(4)));
         return null;
     }

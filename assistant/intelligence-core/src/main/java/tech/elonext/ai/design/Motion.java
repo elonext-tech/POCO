@@ -1,15 +1,21 @@
 package tech.elonext.ai.design;
 
 /**
- * Motion tokens (AI-LABS motion-design skill): one duration per kind of change, exits faster than entries,
- * natural easing, and a reduced version of every pattern. The ranges are the owner's: navigation 200–300 ms,
- * press 100–150 ms, panels 250–350 ms. Character (Motion System V4): state change 120–220 ms, loop 3 s, one-shot 0.9 s.
+ * Motion tokens (the owner's Universal Motion package, DESIGN_SYSTEM.json): one duration per kind of change, exits faster
+ * than entries, one easing for the interface, and nothing at all when the owner reduces animations. Every loop belongs to
+ * something on the screen and ends with it.
  */
 public final class Motion {
     private Motion() {}
 
-    public static final int PRESS = 120, NAV = 240, NAV_EXIT = 200, PANEL = 300, PANEL_EXIT = 250,
+    public static final int PRESS = 120, NAV = 370, PANEL = 300, PANEL_EXIT = 250, CHAT = 350, CAPSULE = 550, SWITCH = 280,
         STATE = 180, LOOP = 3000, ONCE = 900, TOAST = 250;
+    /** The 3D character changes face as eyes do: they close, and open already with the next expression. */
+    public static final int CLOSE = 70, OPEN = 130;
+    /** The small character of GHOST ONE: one gesture when the state changes, and a slow one only while it works. */
+    public static final int REACT = 580, TILT = 1750, NOD = 700;
+    /** cubic-bezier of the package: quick start, soft landing. */
+    public static final float[] EASE = {.2f, .8f, .2f, 1f};
 
     /**
      * A duration scaled by the owner's Android animator scale ("Remover animações" gives 0). State changes

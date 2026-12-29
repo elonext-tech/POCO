@@ -111,7 +111,7 @@ class PluginManagerTest {
         assertEquals(Response.Route.PLAN, r.route, r.text);
         Response paused = ai.handle(Request.text("medida de 2 xicaras quebra"), null);
         assertEquals(Response.Route.REFUSE, paused.route, "backoff after a failure: the plugin pauses, the rest keeps working");
-        assertTrue(paused.text.contains("em pausa"), paused.text);
+        assertTrue(paused.text.contains("parou depois de falhas"), paused.text);
         assertEquals("O resultado é 5.", ai.handle(Request.text("quanto é 2 mais 3"), null).text);
         Plugins.Plugin p = ai.plugins.get("org.ex.quebra");
         assertEquals(1, p.runs);

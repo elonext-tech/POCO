@@ -39,7 +39,7 @@ public final class Normalizer {
 
     /** How speech recognition writes a few names that are said by letter or in English. Whole phrases only. */
     private static final String[][] SPOKEN = {{"efe efe", "free fire"}, {"f f", "free fire"}, {"fri faia", "free fire"}, {"free faia", "free fire"}, {"fri fire", "free fire"}, {"you tube", "youtube"}, {"iu tube", "youtube"},
-        {"zap zap", "whatsapp"}, {"uats app", "whatsapp"}, {"whats app", "whatsapp"}, {"tik tok", "tiktok"}, {"tique toque", "tiktok"}};
+        {"zap zap", "whatsapp"}, {"zap sap", "whatsapp"}, {"uats app", "whatsapp"}, {"whats app", "whatsapp"}, {"tik tok", "tiktok"}, {"tique toque", "tiktok"}};
 
     private final Map<String, String> learned = new HashMap<>();
     /** Words with more than one learned meaning, each chosen by the words around it (etapa 50). */

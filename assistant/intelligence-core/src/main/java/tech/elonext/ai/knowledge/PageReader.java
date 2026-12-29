@@ -93,7 +93,7 @@ public final class PageReader {
                     }
                 }
                 if (text == null) {
-                    if (ocr == null && !usable) { st.skipped++; if (st.warnings.size() < 5) st.warnings.add("página " + (i + 1) + " sem texto próprio: instale o OCR para lê-la"); }
+                    if (ocr == null && !usable) { st.skipped++; if (st.warnings.size() < 5) st.warnings.add("página " + (i + 1) + " é uma imagem: instale a leitura de textos em Capacidades › Modelos para lê-la"); }
                 } else {
                     if (!fromOcr) st.textLayer++;
                     sections.add(new DocumentParser.Section(null, text, i + 1));

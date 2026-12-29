@@ -103,7 +103,7 @@ public final class ScreenCapture extends Service {
                     return;
                 }
                 tech.elonext.ai.vision.VisualAssistant.Result r = core.vision().understand(bytes, tech.elonext.ai.vision.VisualAssistant.Task.DOCUMENT, null, null);
-                text = (r.text.isEmpty() ? "Sem resposta." : r.text) + (r.ocrText.isEmpty() ? "" : "\n\nTexto lido (OCR):\n" + r.ocrText);
+                text = (r.text.isEmpty() ? "Sem resposta." : r.text) + (r.ocrText.isEmpty() ? "" : "\n\nTexto lido:\n" + r.ocrText);
                 core.ai.audit.record("vision", "app", "tela lida uma vez com consentimento do Android; imagem não guardada");
             } catch (Exception e) {
                 core.ai.audit.record("vision", "app", "tela não analisada: " + e.getMessage());

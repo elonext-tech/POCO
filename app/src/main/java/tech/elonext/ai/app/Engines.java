@@ -138,8 +138,8 @@ final class Engines implements LlmProvider, IdleModels {
         ModelInstaller.Repair r = installer.repair(s);
         if (r == ModelInstaller.Repair.RESTORED_PREVIOUS) guardian.failure("model." + s.id, "arquivo danificado; versão anterior restaurada");
         else if (r == ModelInstaller.Repair.NEEDS_REINSTALL) {
-            guardian.failure("model." + s.id, "arquivo danificado e sem cópia anterior; reinstale em Módulos › Modelos");
-            throw new IOException(s.name + " está danificado: reinstale em Módulos › Modelos");
+            guardian.failure("model." + s.id, "arquivo danificado e sem cópia anterior; reinstale em Capacidades › Modelos");
+            throw new IOException(s.name + " está danificado: reinstale em Capacidades › Modelos");
         }
     }
 
@@ -229,7 +229,7 @@ final class Engines implements LlmProvider, IdleModels {
             if (smallest == null || need < smallest.ramMb + visionFor(smallest.id).ramMb) smallest = base;
         }
         ModelSpec pick = best != null ? best : smallest;
-        if (pick == null) throw new IOException("instale um modelo de visão (tela Modelos)");
+        if (pick == null) throw new IOException("instale o entendimento de imagens em Capacidades › Modelos");
         if (llm != null && llm.modelId().equals(pick.id)) unloadLlm();  // loaded before the projector was installed
         LlmEngine e = acquire(pick.id, budget);
         if (!(e instanceof NativeLlm) || !((NativeLlm) e).seesImages()) throw new IOException("motor sem projetor de visão");

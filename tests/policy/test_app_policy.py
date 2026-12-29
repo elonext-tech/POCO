@@ -11,6 +11,11 @@ ALLOWED = {
     "INTERNET", "ACCESS_NETWORK_STATE", "RECORD_AUDIO", "FOREGROUND_SERVICE", "FOREGROUND_SERVICE_MICROPHONE",
     "FOREGROUND_SERVICE_MEDIA_PROJECTION", "POST_NOTIFICATIONS", "RECEIVE_BOOT_COMPLETED", "PACKAGE_USAGE_STATS",
     "SET_ALARM", "CAMERA", "READ_CALENDAR", "ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION", "USE_BIOMETRIC",
+    # Pedidos do proprietário em 29/12/2026: ilha GHOST ONE (0.18.1 e 0.18.2) e atualização pelo próprio aplicativo (0.18.2).
+    # Sobrepor e instalar só valem depois que o dono liga cada um na tela do Android.
+    "POST_PROMOTED_NOTIFICATIONS", "SYSTEM_ALERT_WINDOW", "REQUEST_INSTALL_PACKAGES", "UPDATE_PACKAGES_WITHOUT_USER_ACTION",
+    # Pedido do proprietário (protocolo de ações nativas): brilho e Não perturbe, "quando autorizado" na tela do Android.
+    "WRITE_SETTINGS", "ACCESS_NOTIFICATION_POLICY",
 }
 
 
@@ -24,9 +29,9 @@ class AppPolicy(unittest.TestCase):
                  if p.get("{http://schemas.android.com/tools}node") != "remove"}   # tirar uma de biblioteca não é pedir
         self.assertEqual(names, ALLOWED)
 
-    def test_no_overlay_no_battery_bypass_no_shared_backup(self):
+    def test_no_battery_bypass_no_shared_backup(self):
         text = (ROOT / "app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
-        for word in ("SYSTEM_ALERT_WINDOW", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "QUERY_ALL_PACKAGES", "usesCleartextTraffic=\"true\"", "sharedUserId"):
+        for word in ("REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", "QUERY_ALL_PACKAGES", "usesCleartextTraffic=\"true\"", "sharedUserId"):
             self.assertNotIn(word, text)
 
     def test_file_installed_app_declares_nothing_play_protect_blocks(self):

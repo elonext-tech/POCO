@@ -42,7 +42,7 @@ final class SceneEyes {
     static int threads(Core core) { return Math.max(1, Math.min(2, core.ai.budget().threads)); }
 
     static OnnxSession open(Core core, ModelSpec s, String file) throws IOException {
-        try { return OnnxSession.open(new File(core.installer.fileFor(s), file), threads(core), false); }
+        try (Core.Borrowed b = core.borrow(s, file)) { return OnnxSession.open(new File(b.dir, file), threads(core), false); }
         catch (UnsatisfiedLinkError e) { throw new IOException("ONNX Runtime indisponível", e); }
     }
 
@@ -61,9 +61,9 @@ final class SceneEyes {
         boolean body = q.kind == SceneQuestion.Kind.POSTURE || q.kind == SceneQuestion.Kind.MOVEMENT;
         ModelSpec s = installed(core, body ? "body" : "objects");
         // One picture says nothing about movement or change, so these are never left to the visual model.
-        if (s == null && q.kind == SceneQuestion.Kind.CHANGED) return "Para eu perceber o que mudou, instale \"Objetos pela câmera\" em Módulos › Modelos.";
+        if (s == null && q.kind == SceneQuestion.Kind.CHANGED) return "Para eu perceber o que mudou, instale \"Objetos pela câmera\" em Capacidades › Modelos.";
         if (s == null) return q.kind == SceneQuestion.Kind.MOVEMENT || body && !core.vision().understandingAvailable()
-            ? "Para eu perceber a postura e o movimento, instale \"Presença e postura\" em Módulos › Modelos." : null;
+            ? "Para eu perceber a postura e o movimento, instale \"Presença e postura\" em Capacidades › Modelos." : null;
         if (!core.ai.guardian.allow("vision-scene")) return null;
         try {
             String text = body ? body(core, s, jpeg, earlier, q) : objects(core, s, jpeg, front, q);

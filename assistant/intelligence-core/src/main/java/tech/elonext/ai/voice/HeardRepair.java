@@ -98,5 +98,12 @@ public final class HeardRepair {
         return a.length() >= 3 && Text.distance(a, b, max) <= max;
     }
 
+    /** How much two readings of the same audio sound alike, 0 to 1. */
+    public static double closeness(String a, String b) {
+        String x = sound(a), y = sound(b);
+        int longest = Math.max(x.length(), y.length());
+        return longest == 0 ? 0 : 1 - (double) Text.distance(x, y, longest) / longest;
+    }
+
     static String sound(String s) { return WakeWord.key(String.join("", Text.words(s))); }
 }

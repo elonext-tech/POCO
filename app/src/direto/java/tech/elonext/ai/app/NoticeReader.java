@@ -20,5 +20,7 @@ final class NoticeReader {
     static Intent screen(Context c) { return PermissionCenter.app(c); }
     static List<Notices.Item> items(Context c) { return null; }
     static DeviceCommands.Result reply(Context c, String key, String who, String text) { return new DeviceCommands.Result(false, WHY); }
+    static DeviceCommands.Result open(Context c, String key, String app) { return new DeviceCommands.Result(false, WHY); }
+    static boolean connected() { return false; }
     static DeviceCommands.Result playing(Context c) { return new DeviceCommands.Result(false, WHY); }
 }

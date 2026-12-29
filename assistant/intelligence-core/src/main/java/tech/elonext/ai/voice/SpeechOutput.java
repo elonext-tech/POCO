@@ -5,8 +5,8 @@ import java.util.Deque;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Streaming speech output: chunks are queued as soon as they are known, a single worker synthesizes the
- * next chunk while the current one plays, and {@link #cancel()} (barge-in, "pare", a new request) drops
+ * Streaming speech output: chunks are queued as soon as they are known, the next chunk is synthesized
+ * while the current one plays (only one ahead, so memory stays small), and {@link #cancel()} (barge-in, "pare", a new request) drops
  * the queue and stops playback at once. Every chunk carries the generation it belongs to, so audio
  * synthesized for a cancelled answer is never played.
  */
@@ -27,6 +27,10 @@ public final class SpeechOutput implements SpokenOutput {
         default void onSpeaking(boolean speaking) {}
         default void onChunk(String text) {}
         default void onError(String message) {}
+        /** A sentence is about to be heard: for how long its sound was waited for, and how long it lasts. */
+        default void onMade(int waitedMs, int soundMs) {}
+        /** This voice could not make a sentence of the answer in progress: another one has to say it, or it would be lost in silence. */
+        default void onUnsaid(long generation, SpeechPlanner.Chunk c, String why) { onError(why); }
     }
 
     private final SpeechEngines.Synthesizer tts;
@@ -42,8 +46,15 @@ public final class SpeechOutput implements SpokenOutput {
 
     private static final class Item {
         final long gen; final SpeechPlanner.Chunk chunk;
+        /** The audio being made ahead of time; null until someone needs it. */
+        java.util.concurrent.FutureTask<float[]> audio;
         Item(long gen, SpeechPlanner.Chunk chunk) { this.gen = gen; this.chunk = chunk; }
     }
+
+    private boolean playing;
+    /** The sentence being made and not heard yet, and since when the queue waits for its first sound. */
+    private Item making;
+    private long waitingSince, handed = -1;
 
     public SpeechOutput(SpeechEngines.Synthesizer tts, Player player, Listener listener) {
         this.tts = tts; this.player = player; this.listener = listener;
@@ -62,17 +73,54 @@ public final class SpeechOutput implements SpokenOutput {
 
     public synchronized void enqueue(long gen, SpeechPlanner.Chunk c) {
         if (closed || gen != generation.get()) return;
+        if (gen == handed) return;
+        if (queue.isEmpty() && !playing && making == null) waitingSince = System.nanoTime();
         queue.addLast(new Item(gen, c));
+        if (playing) ahead();
         ensureWorker();
         notifyAll();
     }
 
-    public synchronized boolean speaking() { return speaking || !queue.isEmpty(); }
+    public synchronized boolean speaking() { return speaking && handed != generation.get() || !queue.isEmpty(); }
 
     public synchronized void cancel() { generation.incrementAndGet(); queue.clear(); notifyAll(); player.stop(); }
 
     /** The voice may be closed right after: a sentence being synthesized ends on its own and is not played. */
     public synchronized void close() { closed = true; cancel(); }
+
+    /** Starts the next sentence while the current one is heard. Called with the lock. */
+    private void ahead() {
+        Item next = queue.peekFirst();
+        if (closed || next == null || next.audio != null) return;
+        next.audio = new java.util.concurrent.FutureTask<>(() -> next.gen == generation.get() ? pcm(next.chunk) : new float[0]);
+        Thread t = new Thread(next.audio, "elx-tts-next");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private float[] pcm(SpeechPlanner.Chunk c) {    // the owner's speed times the style's; the owner's voice unless one was chosen for the style
+        float[] pcm = tts.synthesize(c.text, c.speaker >= 0 ? c.speaker : speaker, effectiveSpeed(speed, c.speedFactor));
+        if (mute(pcm)) return new float[0];
+        if (pcm.length > 0 && Intonation.isQuestion(c.text)) pcm = Intonation.questionRise(pcm, tts.sampleRate());   // the voice alone barely rises (ProsodyIT)
+        if (volume < 1f) for (int i = 0; i < pcm.length; i++) pcm[i] *= volume;
+        return pcm;
+    }
+
+    /** Some processors make the model return the right length with almost no sound: it is a failure, not a quiet voice. */
+    static boolean mute(float[] pcm) {
+        for (float x : pcm) if (Math.abs(x) >= 0.02f) return false;
+        return true;
+    }
+
+    private float[] audio(Item it) {
+        if (it.audio == null) return pcm(it.chunk);
+        try { return it.audio.get(); }
+        catch (InterruptedException e) { Thread.currentThread().interrupt(); return new float[0]; }
+        catch (java.util.concurrent.ExecutionException e) {
+            if (e.getCause() instanceof UnsatisfiedLinkError) throw (UnsatisfiedLinkError) e.getCause();
+            throw e.getCause() instanceof RuntimeException ? (RuntimeException) e.getCause() : new IllegalStateException(e.getCause());
+        }
+    }
 
     private void ensureWorker() {
         if (worker != null && worker.isAlive()) return;
@@ -91,24 +139,55 @@ public final class SpeechOutput implements SpokenOutput {
                 it = queue.pollFirst();
                 if (it == null || it.gen != generation.get()) continue;
                 first = !speaking;
+                making = it; waitingSince = System.nanoTime();
                 speaking = true;     // with the poll: speaking() never says "no" between the two
             }
             if (first) listener.onSpeaking(true);
             try {
-                SpeechPlanner.Chunk c = it.chunk;    // the owner's speed times the style's; the owner's voice unless one was chosen for the style
-                float[] pcm = tts.synthesize(c.text, c.speaker >= 0 ? c.speaker : speaker, effectiveSpeed(speed, c.speedFactor));
-                if (pcm.length == 0) continue;
-                if (Intonation.isQuestion(c.text)) pcm = Intonation.questionRise(pcm, tts.sampleRate());   // the voice alone barely rises (ProsodyIT)
-                if (volume < 1f) for (int i = 0; i < pcm.length; i++) pcm[i] *= volume;
+                long began = System.nanoTime();
+                float[] pcm = audio(it);
+                int tookMs = (int) ((System.nanoTime() - began) / 1_000_000);
+                if (pcm.length == 0) { unsaid(it, "a voz não gerou som"); continue; }
                 synchronized (this) {
-                    if (it.gen != generation.get()) continue;          // cancelled while synthesizing
+                    if (it.gen != generation.get() || it.gen == handed) continue;          // cancelled or given to another voice while synthesizing
+                    making = null;
                     player.arm();
+                    playing = true;
+                    ahead();
                 }
+                listener.onMade(tookMs, (int) (pcm.length * 1000L / tts.sampleRate()));
                 listener.onChunk(it.chunk.text);
                 player.play(pcm, tts.sampleRate());
                 if (it.gen == generation.get()) player.pause(it.chunk.pauseAfterMs);
-            } catch (RuntimeException | UnsatisfiedLinkError e) { listener.onError("síntese falhou: " + e.getMessage()); }
+            } catch (RuntimeException | UnsatisfiedLinkError e) { unsaid(it, "síntese falhou: " + e.getMessage()); }
+            finally { synchronized (this) { playing = false; making = null; waitingSince = System.nanoTime(); } }
         }
+    }
+
+    /** Nothing to say about an answer already dropped, nor about a sentence without words. */
+    private void unsaid(Item it, String why) {
+        synchronized (this) { if (closed || it.gen != generation.get() || it.gen == handed) return; making = it; }
+        if (it.chunk.text.chars().anyMatch(Character::isLetterOrDigit)) listener.onUnsaid(it.gen, it.chunk, why);
+    }
+
+    /** Whether the next sentence is taking more than {@code baseMs} plus {@code perCharMs} for each letter: a long one takes longer in any voice. */
+    synchronized boolean late(int baseMs, int perCharMs) {
+        Item next = making != null && making.gen == generation.get() ? making : playing ? null : queue.peekFirst();
+        return next != null && next.gen != handed && (System.nanoTime() - waitingSince) / 1_000_000 > baseMs + (long) perCharMs * next.chunk.text.length();
+    }
+
+    /**
+     * Gives up the sentence not heard yet and what is still queued of that answer, in order, so that another voice says it.
+     * The answer stays the current one. With {@code baseMs} >= 0 only if it is still {@link #late}: the sound may have come meanwhile.
+     */
+    synchronized java.util.List<SpeechPlanner.Chunk> handOver(long gen, int baseMs, int perCharMs) {
+        java.util.List<SpeechPlanner.Chunk> rest = new java.util.ArrayList<>();
+        if (gen != generation.get() || gen == handed || baseMs >= 0 && !late(baseMs, perCharMs)) return rest;
+        handed = gen;
+        if (making != null && making.gen == gen) rest.add(making.chunk);
+        for (Item it : queue) if (it.gen == gen) rest.add(it.chunk);
+        queue.clear();
+        return rest;
     }
 
     private synchronized boolean hasNext() { return !closed && !queue.isEmpty(); }

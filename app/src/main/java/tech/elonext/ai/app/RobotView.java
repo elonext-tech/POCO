@@ -93,13 +93,13 @@ final class RobotView extends FrameLayout implements TextureView.SurfaceTextureL
         restart();
     }
 
-    /** A real level, 0..1, at most 20 times a second. Ignored in the states that have no sound. */
+    /** A real level, 0..1, at most 30 times a second. Ignored in the states that have no sound. */
     void level(float rms) {
         if (!state.audible() || Float.isNaN(rms) || Float.isInfinite(rms)) return;
         long now = SystemClock.uptimeMillis();
-        if (now - lastLevel < 50) return;
+        if (now - lastLevel < 30) return;
         lastLevel = now;
-        level = 0.55f * level + 0.45f * Math.max(0f, Math.min(1f, rms));
+        level = 0.3f * level + 0.7f * Math.max(0f, Math.min(1f, rms));
         if (!isShown()) return;
         mark.postInvalidateOnAnimation();
         if (playing) engine.level(level);
@@ -219,6 +219,19 @@ final class RobotView extends FrameLayout implements TextureView.SurfaceTextureL
     }
 
     private static float pulse(float v) { return 0.5f - 0.5f * (float) Math.cos(2 * Math.PI * v); }
+
+    /** The still picture of a state at the size of an icon, for GHOST ONE; decoded once and shared. */
+    static synchronized Bitmap small(Context c, RobotState s) {
+        Bitmap b = SMALL[s.ordinal()];
+        if (b != null) return b;
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inScaled = false; o.inSampleSize = 2;
+        b = BitmapFactory.decodeResource(c.getResources(), STILL[s.ordinal()], o);
+        if (b == null) return null;
+        int half = Math.round(b.getWidth() / 2f * Robot3D.HALF / 1.525f), mid = b.getWidth() / 2;
+        return SMALL[s.ordinal()] = Bitmap.createBitmap(b, mid - half, mid - half, 2 * half, 2 * half);
+    }
+    private static final Bitmap[] SMALL = new Bitmap[STILL.length];
 
     /** The colour of a state, for the mark and for the text beside it. */
     static int color(RobotState s) {

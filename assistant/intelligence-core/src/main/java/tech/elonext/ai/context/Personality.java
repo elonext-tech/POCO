@@ -11,6 +11,44 @@ public final class Personality {
     public int length = 1;                     // 0 short, 1 medium, 2 detailed
     public int proactivity = 1;                // 0 off, 1 suggestions on request, 2 proactive
     public String language = "pt-BR";
+    /** Ways the owner likes to be called ("senhor", "meu rei"), used in turns; the name stays in {@link #ownerTreatment}. */
+    public List<String> treatments = new ArrayList<>();
+    /** What the owner wants to hear when only the name is said; empty = the ready ones of the profile. */
+    public List<String> wakeReplies = new ArrayList<>();
+    public Profile profile = Profile.SIGNATURE;
+
+    /** Ready manners. Each sets tone, length and humor, which the owner may still change ({@link #CUSTOM}). */
+    public enum Profile {
+        SIGNATURE("Signature", "Elegante, confiante e natural", 1, 1, 1), COMPANION("Companheiro", "Próximo e acolhedor", 0, 1, 1),
+        HUMOR("Bem-humorado", "Brinca quando cabe", 0, 2, 1), EXECUTIVE("Executivo", "Formal e direto ao ponto", 2, 0, 0),
+        GAMER("Gamer", "Rápido e animado", 0, 2, 0), AFFECTION("Carinhoso", "Gentil e atencioso", 0, 1, 1),
+        MINIMAL("Mínimo", "Só o necessário", 1, 0, 0), CUSTOM("Do meu jeito", "Você ajusta cada detalhe", 1, 1, 1);
+        public final String label, about; final int formality, humor, length;
+        Profile(String label, String about, int formality, int humor, int length) { this.label = label; this.about = about; this.formality = formality; this.humor = humor; this.length = length; }
+    }
+
+    /** Takes a ready manner; "do meu jeito" keeps what is already chosen. */
+    public void apply(Profile f) {
+        profile = f;
+        if (f != Profile.CUSTOM) { formality = f.formality; humor = f.humor; length = f.length; }
+    }
+
+    /** "senhor, meu rei" as the owner types it: trimmed, without repetition, at most {@code max} of {@code chars} each. */
+    public static List<String> list(String typed, int max, int chars) {
+        Map<String, String> out = new LinkedHashMap<>();
+        for (String s : (typed == null ? "" : typed).split("[,;\\n]")) {
+            String c = clean(s, chars);
+            if (!c.isEmpty() && out.size() < max) out.putIfAbsent(c.toLowerCase(Locale.ROOT), c);
+        }
+        return new ArrayList<>(out.values());
+    }
+
+    /** Phrases have commas of their own: one per line. */
+    public static List<String> phrases(String typed) {
+        List<String> out = new ArrayList<>();
+        for (String s : (typed == null ? "" : typed).split("\\n")) { String c = clean(s, 60); if (!c.isEmpty() && !out.contains(c) && out.size() < 8) out.add(c); }
+        return out;
+    }
 
     public String systemPrompt(String nowDescription, String deviceState, List<String> tools) { return systemPrompt(nowDescription, deviceState, tools, false); }
 
@@ -30,6 +68,7 @@ public final class Personality {
          .append("; ").append(length == 0 ? "respostas curtas e diretas" : length == 2 ? "respostas completas e bem estruturadas" : "respostas objetivas, com detalhes quando úteis")
          .append(humor == 0 ? "; sem humor" : humor == 2 ? "; humor leve quando couber" : "; humor discreto e raro").append(".\n");
         if (!ownerTreatment.isEmpty()) b.append("Trate o proprietário por \"").append(ownerTreatment).append("\".\n");
+        else if (!treatments.isEmpty()) b.append("De vez em quando, trate o proprietário por \"").append(treatments.get(0)).append("\".\n");
         // Short on purpose: small models recite long lists of what they are not instead of answering.
         b.append("Comece direto pela resposta, sem cumprimentar, sem se apresentar e sem falar de você. ");
         if (words) b.append(WORDS_RULE);
@@ -53,6 +92,7 @@ public final class Personality {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("assistantName", assistantName); m.put("ownerTreatment", ownerTreatment); m.put("formality", formality);
         m.put("humor", humor); m.put("length", length); m.put("proactivity", proactivity); m.put("language", language);
+        m.put("treatments", String.join(", ", treatments)); m.put("wakeReplies", String.join("\n", wakeReplies)); m.put("profile", profile.name());
         return m;
     }
 
@@ -66,6 +106,12 @@ public final class Personality {
         p.length = bound(tech.elonext.ai.util.Json.num(m, "length", 1));
         p.proactivity = bound(tech.elonext.ai.util.Json.num(m, "proactivity", 1));
         p.language = clean(tech.elonext.ai.util.Json.str(m, "language", "pt-BR"), 8);
+        p.treatments = list(tech.elonext.ai.util.Json.str(m, "treatments", ""), 8, 40);
+        p.wakeReplies = phrases(tech.elonext.ai.util.Json.str(m, "wakeReplies", ""));
+        String f = tech.elonext.ai.util.Json.str(m, "profile", "");
+        // Saved before there were profiles: tone, length and humor were the owner's own choice.
+        p.profile = f.isEmpty() && (p.formality != 1 || p.humor != 1 || p.length != 1) ? Profile.CUSTOM : Profile.SIGNATURE;
+        for (Profile x : Profile.values()) if (x.name().equals(f)) p.profile = x;
         return p;
     }
 

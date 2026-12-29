@@ -57,7 +57,8 @@ public final class DeviceTools {
         ArgSpec dialed = ArgSpec.text("number", true, 16, "\\+?[0-9]{7,15}|1[0-9]{2}");   // 190, 192, 193: only from EmergencyNumbers
         add(Kind.OPEN_APP, "Abrir aplicativo", Risk.REVERSIBLE, "Abre um aplicativo instalado", "abre o WhatsApp", "", true, ArgSpec.text("app", true, 60));
         add(Kind.WEB_SEARCH, "Pesquisar na internet", Risk.REVERSIBLE, "Abre a pesquisa no navegador", "pesquisa bolo de cenoura na internet", "", true, ArgSpec.text("query", true, 160));
-        add(Kind.SITE, "Abrir site", Risk.REVERSIBLE, "Abre um endereço no navegador", "abre o site g1.com.br", "", true, ArgSpec.text("url", true, 320, "https://[a-z0-9./%=+#:@-]+"));
+        add(Kind.SITE, "Abrir site ou lugar de um aplicativo", Risk.REVERSIBLE, "Abre um endereço, ou uma busca, um perfil e uma conversa no aplicativo", "procura receitas no Instagram", "", true, ArgSpec.text("url", true, 2000, "https://[A-Za-z0-9._/?&%=+#:@*-]+"),
+            ArgSpec.text("app", false, 30), ArgSpec.oneOf("view", false, "search", "profile", "inbox", "chat", "draft", "playlists"), ArgSpec.text("query", false, 160));
         add(Kind.MEDIA_SEARCH, "YouTube e Spotify", Risk.REVERSIBLE, "Procura ou pede para tocar no aplicativo", "toca Djavan no Spotify", "", true,
             ArgSpec.oneOf("app", true, "youtube", "youtube_music", "spotify"), ArgSpec.text("query", true, 160), ArgSpec.bool("play", true));
         add(Kind.MEDIA, "Controlar a música", Risk.REVERSIBLE, "Pausa, continua, avança ou volta", "pausa a música", "", true, ArgSpec.oneOf("action", true, "pause", "play", "next", "previous"));
@@ -74,9 +75,9 @@ public final class DeviceTools {
         add(Kind.DIAL, "Ligar para um número", Risk.SENSITIVE, "Preenche o discador; você toca em ligar", "liga para 11 98765-4321", "", false, dialed);
         add(Kind.SMS, "Mensagem para um número", Risk.SENSITIVE, "Abre a mensagem; você escreve e envia", "manda mensagem para 11 98765-4321", "", false, number);
         add(Kind.CONTACT, "Ligar ou escrever para um contato", Risk.SENSITIVE, "Você escolhe o contato na lista do Android; o ELONEXT não lê a agenda", "liga para a Ana", "", false,
-            ArgSpec.oneOf("action", true, "dial", "sms"), ArgSpec.text("name", true, 60), ArgSpec.text("text", false, 300));
-        add(Kind.SETTINGS, "Ajustes do celular", Risk.REVERSIBLE, "Abre a tela de ajustes certa (Wi-Fi, bateria, brilho…)", "aumenta o brilho", "", true, ArgSpec.text("panel", true, 24),
-            ArgSpec.oneOf("state", false, "on", "off"), ArgSpec.text("note", false, 200));
+            ArgSpec.oneOf("action", true, "dial", "sms", "whatsapp"), ArgSpec.text("name", true, 60), ArgSpec.text("text", false, 300));
+        add(Kind.SETTINGS, "Ajustes do celular", Risk.REVERSIBLE, "Ajusta o brilho e o Não perturbe, se você autorizou, ou abre a tela de ajustes certa", "aumenta o brilho", "", true, ArgSpec.text("panel", true, 24),
+            ArgSpec.oneOf("state", false, "on", "off"), ArgSpec.text("note", false, 200), ArgSpec.text("level", false, 4, "up|down|100|[0-9]{1,2}"));
         add(Kind.STATUS, "Como está o celular", Risk.READ_ONLY, "Bateria, memória, espaço, internet, fone e temperatura", "o celular tá quente?", "", true,
             ArgSpec.oneOf("what", true, "battery", "memory", "storage", "network", "headset", "thermal"));
         add(Kind.VISION, "Olhar pela câmera", Risk.READ_ONLY, "Vê uma imagem por pedido, no aparelho, e não guarda nada", "olha isso", "Câmera, pedida só na hora", false,
@@ -90,7 +91,7 @@ public final class DeviceTools {
             ArgSpec.text("name", false, 60), ArgSpec.bool("all", false), ArgSpec.integer("value", false, 10, 35));
         add(Kind.CALENDAR, "Ler a agenda", Risk.READ_ONLY, "Diz os compromissos de hoje, de amanhã ou da semana", "o que eu tenho na agenda hoje", "Agenda, pedida só na hora", true, ArgSpec.oneOf("range", true, "today", "tomorrow", "week"));
         add(Kind.NOTICES, "Ler notificações", Risk.READ_ONLY, "Lê os avisos da barra e a música que está tocando; esconde códigos e bancos", "lê minhas notificações", "Acesso às notificações", false,
-            ArgSpec.oneOf("action", true, "read", "playing"), ArgSpec.text("app", false, 30), ArgSpec.bool("messages", false));
+            ArgSpec.oneOf("action", true, "read", "playing", "count", "important", "last", "open"), ArgSpec.text("app", false, 30), ArgSpec.bool("messages", false));
         add(Kind.REPLY, "Responder mensagem", Risk.SENSITIVE, "Responde pela própria notificação, depois da sua confirmação", "responde a Ana dizendo já estou indo", "Acesso às notificações", false,
             ArgSpec.text("name", false, 60), ArgSpec.text("text", true, 300), ArgSpec.text("key", false, 400), ArgSpec.text("app", false, 60));
         add(Kind.CHAT, "WhatsApp e Telegram", Risk.REVERSIBLE, "Abre o aplicativo com o texto pronto; você escolhe a conversa e envia", "manda no whatsapp dizendo cheguei", "", false,
@@ -114,6 +115,8 @@ public final class DeviceTools {
     public static boolean repeatable(Command c) {
         switch (c.kind) {
             case VOLUME: return !"up".equals(c.arg("direction")) && !"down".equals(c.arg("direction"));
+            case SITE: return !"draft".equals(c.arg("view"));
+            case SETTINGS: return !"up".equals(c.arg("level")) && !"down".equals(c.arg("level"));
             case MEDIA: return "pause".equals(c.arg("action")) || "play".equals(c.arg("action"));
             case ALARM: case TIMER: case EVENT: case CONTACT: case DIAL: case SMS: case SHARE: case REPLY: case CHAT: case EMAIL: case TOUCH: return false;
             default: return true;
@@ -122,7 +125,7 @@ public final class DeviceTools {
 
     /** Free text in it ("procura x e y no youtube") belongs to the command, so the request is not split into steps. */
     public static boolean whole(Kind k) {
-        return k == Kind.MEDIA_SEARCH || k == Kind.SHARE || k == Kind.NAVIGATE || k == Kind.VISION || k == Kind.SCREEN_LOOK || k == Kind.SOUND || k == Kind.EXPLAIN
+        return k == Kind.MEDIA_SEARCH || k == Kind.SITE || k == Kind.SHARE || k == Kind.NAVIGATE || k == Kind.VISION || k == Kind.SCREEN_LOOK || k == Kind.SOUND || k == Kind.EXPLAIN
             || k == Kind.CALENDAR || k == Kind.NOTICES || k == Kind.REPLY || k == Kind.CHAT || k == Kind.EMAIL || k == Kind.PHONE || k == Kind.TOUCH;
     }
 
@@ -133,7 +136,7 @@ public final class DeviceTools {
 
     static DeviceCommands.Result run(DeviceCommands.Executor dx, Command c, String pkg, long timeoutMs) {
         if (!spec(c.kind).validate(c.args).isEmpty()) return new DeviceCommands.Result(false, "Não entendi direito o pedido de " + c.describe() + ". Pode repetir?");
-        String why = dx.unavailable(c.kind);
+        String why = dx.unavailable(c);
         if (why != null && !("close".equals(c.arg("action")))) return new DeviceCommands.Result(false, why);
         Future<DeviceCommands.Result> f = RUNNER.submit(() -> dx.execute(c, pkg));
         try {

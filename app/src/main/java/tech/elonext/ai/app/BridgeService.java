@@ -342,7 +342,7 @@ public final class BridgeService extends Service {
         switch (code) {
             case "not_approved": return "Cliente ainda não aprovado pelo proprietário em ELONEXT › Ajustes › Privacidade › Aplicativos conectados.";
             case "rate_limited": return "Muitas solicitações; tente em um minuto.";
-            case "unavailable": return "Visão indisponível: instale o modelo de visão em ELONEXT › Módulos › Modelos.";
+            case "unavailable": return "Visão indisponível: instale o modelo de visão em ELONEXT › Capacidades › Modelos.";
             default: return "Pedido inválido (texto vazio, longo demais ou sessão inválida).";
         }
     }

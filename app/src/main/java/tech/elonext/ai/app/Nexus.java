@@ -35,7 +35,7 @@ final class Nexus {
 
     final NexusClient client;
     private final Core core;
-    private final NexusTokenStore tokens;
+    final NexusTokenStore tokens;
     private final NexusSync sync;
     private volatile String problem = "";
 
@@ -157,11 +157,11 @@ final class Nexus {
     // ------------------------------------------------------------------ screen (Conhecimento › Pesquisa online)
 
     void show(MainActivity a, LinearLayout col) {
-        col.addView(Ui.label(a, "Central ELONEXT NEXUS"));
+        col.addView(Ui.label(a, "Central do ELONEXT na internet (NEXUS)"));
         if (!client.registered()) {
             boolean lost = core.prefs.getBoolean(JOINED, false);
             Ui.add(col, Ui.card(a, Ui.body(a, lost ? "Conexão perdida" : "Desconectada"),
-                Ui.muted(a, lost ? "A autorização deste aparelho venceu ou foi retirada. Nada foi apagado do celular." : "Responde o que o aparelho não sabe, com a fonte. Os comandos do celular nunca dependem dela."),
+                Ui.muted(a, lost ? "A autorização deste aparelho venceu ou foi retirada. Nada foi apagado do celular." : "Opcional. Responde o que o celular não sabe, com a fonte, e sincroniza notas e lembretes entre os seus aparelhos, se você quiser. Os comandos funcionam sem ela."),
                 Ui.actions(a, Ui.button(a, lost ? "Conectar de novo" : "Conectar", true, v -> ask(a)), Ui.button(a, "Entrar com Google", false, v -> google(a, false)))));
             return;
         }
@@ -232,7 +232,7 @@ final class Nexus {
                     @Override public void cancelled() { a.toast("Entrada com Google cancelada."); }
                     @Override public void unavailable(String why) {
                         core.ai.audit.record("nexus", "app", "entrada com Google indisponível: " + why);
-                        page(a, "Este aparelho não concluiu a entrada com Google. Pode faltar uma conta Google, os serviços do Google ou o cadastro deste aplicativo no projeto.");
+                        page(a, "Não consegui entrar com o Google. Confira se há uma conta Google neste celular.");
                     }
                     @Override public void token(String google) {
                         work(a, () -> {
@@ -246,6 +246,11 @@ final class Nexus {
                 });
             });
         });
+    }
+
+    private static void site(MainActivity a) {
+        try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.NEXUS_URL))); }
+        catch (android.content.ActivityNotFoundException e) { a.toast("Não achei um navegador neste aparelho."); }
     }
 
     private void page(MainActivity a, String why) {

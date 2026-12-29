@@ -1,18 +1,18 @@
 package tech.elonext.ai.design;
 
 /**
- * ELONEXT Design System V4 tokens (assistant/docs/DESIGN_SYSTEM.md). Three layers: primitives, a semantic {@link Theme}
+ * ELONEXT Design System tokens, Universal Motion 1.0 (assistant/docs/DESIGN_SYSTEM.md). Three layers: primitives, a semantic {@link Theme}
  * per mode (the only layer a theme swaps), and the components in the Android app, which read only the semantic roles.
  * Colors are ARGB ints so the same values serve Android and the host tests.
  */
 public final class Palette {
     private Palette() {}
 
-    // Primitives: the owner's V4 tokens (TOKENS.json).
-    public static final int INK = 0xFF111214, GRAPHITE = 0xFF25272B, RULE = 0xFF34363A, IVORY = 0xFFF4F2ED, ASH = 0xFFA6A8AD,
-        ORANGE = 0xFFFF8A24, BLUE = 0xFF426B9A, SAGE = 0xFF8CC7A0, ROSE = 0xFFF29999;
-    // Derived, kept few: a pressed graphite, the readable blue of the Motion System and the light-mode tones with AA contrast.
-    public static final int GRAPHITE_RAISED = 0xFF2B2D32, BLUE_SOFT = 0xFF81A5CF, WHITE = 0xFFFFFFFF, SAND = 0xFFEAE7E0, SAND_RULE = 0xFFD3CFC6,
+    // Primitives: the owner's Universal Motion tokens (DESIGN_SYSTEM.json).
+    public static final int INK = 0xFF101514, GRAPHITE = 0xFF161C1B, GRAPHITE_RAISED = 0xFF1D2422, RULE = 0xFF2B3431, IVORY = 0xFFF2F4F1, ASH = 0xFFA3AFA9,
+        ORANGE = 0xFFFF973F, ORBITAL = 0xFFA0CCEF, SAGE = 0xFF9ED0B1, ROSE = 0xFFF19986, ON_ORANGE = 0xFF191B18;
+    // Light-mode tones with AA contrast.
+    public static final int WHITE = 0xFFFFFFFF, SAND = 0xFFEAE7E0, SAND_RULE = 0xFFD3CFC6,
         SLATE = 0xFF50545A, ORANGE_DEEP = 0xFFA64B00, BLUE_DEEP = 0xFF2F5A8C, SAGE_DEEP = 0xFF256B3C, ROSE_DEEP = 0xFFB3261E;
 
     /** Semantic roles. Components never use primitives directly. */
@@ -30,12 +30,12 @@ public final class Palette {
         }
     }
 
-    /** Default: the V4 boards. */
+    /** Default: dark graphite, orbital blue and amber orange. */
     public static final Theme DARK = new Theme("escuro", true, INK, GRAPHITE, GRAPHITE_RAISED, RULE, IVORY, ASH,
-        ORANGE, INK, ROSE, SAGE, BLUE, BLUE_SOFT, 0xCC111214);
+        ORANGE, ON_ORANGE, ROSE, SAGE, ORBITAL, ORBITAL, 0xCC0A0E0D);
     /** Light: ivory background and the same hues, deep enough to keep AA contrast. */
     public static final Theme LIGHT = new Theme("claro", false, IVORY, WHITE, SAND, SAND_RULE, INK, SLATE,
-        ORANGE_DEEP, WHITE, ROSE_DEEP, SAGE_DEEP, BLUE_DEEP, BLUE_DEEP, 0x99111214);
+        ORANGE_DEEP, WHITE, ROSE_DEEP, SAGE_DEEP, BLUE_DEEP, BLUE_DEEP, 0x99101514);
 
     /** WCAG 2.x relative luminance of an sRGB color. */
     public static double luminance(int argb) {

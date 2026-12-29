@@ -21,6 +21,7 @@ configure([project(':assistant:neural-contract'), project(':assistant:intelligen
         systemProperty 'fixtures', file('src/test/resources/nexus').path   // exemplos do contrato do NEXUS
         systemProperty 'elx.nexus', System.getProperty('elx.nexus', '')
         systemProperty 'elx.models', System.getProperty('elx.models', '')
+        systemProperty 'elx.tts', System.getProperty('elx.tts', 'supertonic-3-int8.d')
         systemProperty 'elx.engine', System.getProperty('elx.engine', '')
         systemProperty 'elx.gen', System.getProperty('elx.gen', 'qwen35-08b.gguf')
         systemProperty 'elx.reason', System.getProperty('elx.reason', '')
@@ -34,7 +35,7 @@ configure([project(':assistant:neural-contract'), project(':assistant:intelligen
         systemProperty 'sherpa_onnx.native.path', System.getProperty('sherpa_onnx.native.path', '')
         systemProperty 'elx.rerank', System.getProperty('elx.rerank', '')
         systemProperty 'elx.wiki', System.getProperty('elx.wiki', '')
-        ['elx.grounding', 'elx.grounding.cache', 'elx.vision', 'elx.vlm', 'elx.coco', 'elx.scene.n', 'elx.screens', 'elx.screens.n', 'elx.grounding.n', 'elx.set', 'elx.human', 'elx.human.sets', 'elx.human.fresh', 'elx.human.asr',  'elx.bank.out', 'elx.bank.seconds'].each { systemProperty it, System.getProperty(it, '') }
+        ['elx.grounding', 'elx.grounding.cache', 'elx.vision', 'elx.vlm', 'elx.coco', 'elx.scene.n', 'elx.screens', 'elx.screens.n', 'elx.grounding.n', 'elx.set', 'elx.human', 'elx.human.sets', 'elx.human.fresh', 'elx.human.asr', 'elx.names', 'elx.live', 'elx.bank.out', 'elx.bank.seconds'].each { systemProperty it, System.getProperty(it, '') }
         systemProperty 'elx.wiki.keep', System.getProperty('elx.wiki.keep', 'false')
         systemProperty 'elx.packsrc', System.getProperty('elx.packsrc', '')
         systemProperty 'elx.semantic.budget', System.getProperty('elx.semantic.budget', '40000')

@@ -148,7 +148,7 @@ public final class Plugins {
         Plugin old = get(p.id);
         State state = State.DISABLED;
         if (old != null && old.state == State.REVOKED)
-            throw new IllegalArgumentException("plugin revogado pelo dono; remova-o antes de instalar de novo");
+            throw new IllegalArgumentException("você bloqueou esta extensão; remova-a antes de instalar de novo");
         if (old != null && old.state != State.QUARANTINED) {   // a quarantined row's version cannot be trusted
             if (compare(p.version, old.version) <= 0) throw new IllegalArgumentException("a versão precisa ser maior que " + old.version);
             // The publisher key is pinned: a signed plugin is only updated by the same key (as Android does with APKs).
@@ -195,7 +195,7 @@ public final class Plugins {
     /** Owner withdraws a plugin: it stops at once and cannot be enabled or updated until removed. */
     public boolean revoke(String id, String why) {
         if (get(id) == null) return false;
-        String reason = why == null || why.trim().isEmpty() ? "revogado pelo dono" : why.trim();
+        String reason = why == null || why.trim().isEmpty() ? "bloqueada por você" : why.trim();
         setState(id, State.REVOKED, reason);
         record(id + " revogado: " + reason);
         return true;
@@ -211,12 +211,12 @@ public final class Plugins {
 
     /** Why a plugin cannot run now (requirements missing, disabled or too old, app too old), or null. */
     public String blocked(Plugin p) {
-        if (compare(p.minApp, appVersion) > 0) return "exige o ELONEXT " + p.minApp + " ou mais novo";
+        if (compare(p.minApp, appVersion) > 0) return "exige o ELONEXT " + p.minApp + " ou mais nova";
         for (Map.Entry<String, String> r : p.requires.entrySet()) {
             Plugin d = get(r.getKey());
-            if (d == null) return "precisa do plugin " + r.getKey() + " " + r.getValue() + " ou mais novo";
-            if (compare(d.version, r.getValue()) < 0) return "precisa do plugin " + r.getKey() + " " + r.getValue() + " ou mais novo (instalado: " + d.version + ")";
-            if (d.state != State.ENABLED) return "ative antes o plugin " + d.name;
+            if (d == null) return "precisa da extensão " + r.getKey() + " " + r.getValue() + " ou mais nova";
+            if (compare(d.version, r.getValue()) < 0) return "precisa da extensão " + r.getKey() + " " + r.getValue() + " ou mais nova (instalada: " + d.version + ")";
+            if (d.state != State.ENABLED) return "ative antes a extensão " + d.name;
         }
         return null;
     }
@@ -340,7 +340,7 @@ public final class Plugins {
                 Map<String, String> slots = new HashMap<>();
                 for (int i = 0; i < c.slots.size(); i++) slots.put(c.slots.get(i), m.group(i + 1));
                 if (!admit(p.id)) return new Match(this, p, c.phrase, null,
-                    "O plugin " + p.name + " atingiu o limite de " + MAX_RUNS_PER_MINUTE + " execuções por minuto. Tente de novo em instantes.");
+                    "A extensão " + p.name + " atingiu o limite de " + MAX_RUNS_PER_MINUTE + " execuções por minuto. Tente de novo em instantes.");
                 return new Match(this, p, c.phrase, workflow(p, c, slots, requestId), null);
             }
         }
@@ -381,7 +381,7 @@ public final class Plugins {
         if (apiField == null) api = 1;
         else if (apiField instanceof Number && ((Number) apiField).doubleValue() == Math.rint(((Number) apiField).doubleValue())) api = ((Number) apiField).intValue();
         else throw new IllegalArgumentException("api inválida (use um número inteiro)");
-        if (api < 1 || api > API) throw new IllegalArgumentException("o plugin exige a API " + api + "; este ELONEXT oferece a API " + API);
+        if (api < 1 || api > API) throw new IllegalArgumentException("esta extensão pede uma versão mais nova do ELONEXT");
         List<String> permissions = Json.strings(o, "permissions");
         for (String t : permissions) {
             ToolSpec spec = tools.get(t);
@@ -440,7 +440,7 @@ public final class Plugins {
         for (Map.Entry<String, Object> r : Json.map(o, "requires").entrySet()) {
             String v = String.valueOf(r.getValue());
             if (!ID.matcher(r.getKey()).matches() || !VERSION.matcher(v).matches()) throw new IllegalArgumentException("requisito inválido: " + r.getKey());
-            if (r.getKey().equals(id)) throw new IllegalArgumentException("um plugin não pode exigir a si mesmo");
+            if (r.getKey().equals(id)) throw new IllegalArgumentException("uma extensão não pode exigir a si mesma");
             requires.put(r.getKey(), v);
         }
         if (requires.size() > 5) throw new IllegalArgumentException("no máximo 5 requisitos");

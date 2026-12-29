@@ -60,11 +60,11 @@ final class Vision {
     Session open() throws IOException {
         ModelSpec s = ocrModel();
         if (s == null) return null;
-        File dir = core.installer.fileFor(s);
         ResourceGovernor.Budget b = core.ai.budget();
         int threads = Math.max(1, Math.min(4, b.threads));
         List<OnnxSession> open = new ArrayList<>();
-        try {
+        try (Core.Borrowed files = core.borrow(s)) {
+            File dir = files.dir;
             OnnxSession det = OnnxSession.open(new File(dir, "det.onnx"), threads, false);
             open.add(det);
             OnnxSession rec = OnnxSession.open(new File(dir, "rec.onnx"), threads, false);
@@ -78,7 +78,7 @@ final class Vision {
             return new Session(engine, open);
         } catch (IOException | RuntimeException | UnsatisfiedLinkError e) {
             for (OnnxSession x : open) x.close();
-            throw e instanceof IOException ? (IOException) e : new IOException("OCR indisponível: " + e.getMessage(), e);
+            throw e instanceof IOException ? (IOException) e : new IOException("não consegui abrir a leitura de textos: " + e.getMessage(), e);
         }
     }
 
@@ -91,13 +91,13 @@ final class Vision {
         String mime = DocumentParser.mimeOf(name);
         String title = name.replaceAll("^.*[/\\\\]", "").replaceAll("\\.[^.]+$", "");
         try (Session ocr = open(); PageSource src = "application/pdf".equals(mime) ? new PdfSource(core.context.getCacheDir(), data) : new ImageSource(data)) {
-            if (ocr == null && !"application/pdf".equals(mime)) throw new IOException("imagens precisam do OCR: instale \"OCR offline\" na tela Modelos");
+            if (ocr == null && !"application/pdf".equals(mime)) throw new IOException("para ler imagens, instale \"" + ModelNames.READING + "\" em Capacidades › Modelos");
             PageReader.Result r = new PageReader(ocr == null ? null : ocr.engine::read, MAX_PIXELS).read(title, mime, src, cancelled, progress);
             if (r.parsed.sections.isEmpty()) {
-                return "sem texto legível: " + title + " — " + r.stats.summary() + (r.stats.warnings.isEmpty() ? "" : " · " + r.stats.warnings.get(0));
+                return "sem texto legível: " + title + (AppEdition.test() ? " — " + r.stats.summary() : "") + (r.stats.warnings.isEmpty() ? "" : ". " + r.stats.warnings.get(0));
             }
             KnowledgeBase.Imported k = core.ai.knowledge.importParsed(r.parsed, data, "arquivo local", null, null);
-            return "importado: " + k.title + " (" + k.chunks + " trechos) — " + r.stats.summary();
+            return "importado: " + k.title + " (" + k.chunks + " trechos)" + (AppEdition.test() ? " — " + r.stats.summary() : "");
         }
     }
 
@@ -112,7 +112,7 @@ final class Vision {
 
     /** Describes or answers about one image the owner picked; nothing is stored. */
     VisualAssistant.Result understand(byte[] data, VisualAssistant.Task task, String question, LlmEngine.TokenSink sink) throws Exception {
-        if (!core.ai.guardian.allow("vision")) throw new IOException("visão em pausa de segurança após falhas seguidas");
+        if (!core.ai.guardian.allow("vision")) throw new IOException("parei de olhar imagens depois de falhas seguidas; tente em alguns minutos");
         RgbImage img = ImageSource.decode(data, MAX_PIXELS);
         try {
             NativeLlm vlm = core.engines.acquireVision(core.ai.budget());
@@ -135,7 +135,7 @@ final class Vision {
      * speech. A step whose model is missing is left out and said in {@code missing}; with none, nothing can be read.
      */
     VideoStory readVideo(Uri uri, List<String> missing, java.util.function.Consumer<String> progress, BooleanSupplier cancelled) throws Exception {
-        if (!core.ai.guardian.allow("vision")) throw new IOException("visão em pausa de segurança após falhas seguidas");
+        if (!core.ai.guardian.allow("vision")) throw new IOException("parei de olhar imagens depois de falhas seguidas; tente em alguns minutos");
         VideoStory story = new VideoStory();
         List<VisualAssistant.Frame> frames = VisualAssistant.distinctFrames(VideoFrames.sample(core.context, uri, 8, 768), 12, 8);
         if (understandingAvailable()) {
@@ -150,26 +150,26 @@ final class Vision {
                 core.ai.guardian.failure("vision", String.valueOf(e.getMessage()));
                 missing.add("as cenas (" + e.getMessage() + ")");
             } finally { working = null; }
-        } else missing.add("as cenas (falta o modelo de visão)");
+        } else missing.add("as cenas (falta instalar o entendimento de imagens)");
         if (ocrModel() != null) {
             progress.accept("Lendo o texto na tela…");
             try (Session ocr = open()) {
                 for (VisualAssistant.Frame f : frames) { if (cancelled.getAsBoolean()) return story; story.add(VideoStory.Kind.WRITTEN, f.timeMs, ocr.engine.read(f.image).text()); }
             } catch (IOException | RuntimeException e) { missing.add("o texto na tela (" + e.getMessage() + ")"); }
-        } else missing.add("o texto na tela (falta o OCR)");
+        } else missing.add("o texto na tela (falta instalar a leitura de textos)");
         if (core.voice().recognitionInstalled()) {
             progress.accept("Ouvindo a fala…");
             try (tech.elonext.ai.voice.FileTranscriber.PcmSource src = AudioFileSource.open(core.context, uri)) {
                 for (tech.elonext.ai.voice.FileTranscriber.Segment s : core.voice().transcribeFile(src, null, cancelled)) story.length(s.endMs).add(VideoStory.Kind.SAID, s.startMs, s.text);
             } catch (IOException | RuntimeException e) { missing.add("a fala (" + e.getMessage() + ")"); }
-        } else missing.add("a fala (falta o reconhecedor de voz)");
+        } else missing.add("a fala (falta baixar a voz)");
         return story;
     }
 
     /** Reads the text of one image without storing anything (quick read). */
     OcrPage readImage(byte[] data) throws IOException {
         try (Session ocr = open()) {
-            if (ocr == null) throw new IOException("instale \"OCR offline\" na tela Modelos");
+            if (ocr == null) throw new IOException("instale \"" + ModelNames.READING + "\" em Capacidades › Modelos");
             RgbImage img = ImageSource.decode(data, MAX_PIXELS);
             return ocr.engine.read(img);
         }

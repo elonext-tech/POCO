@@ -3,6 +3,8 @@ package tech.elonext.nexus;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.*;
 import java.util.function.LongSupplier;
 
@@ -11,6 +13,8 @@ import java.util.function.LongSupplier;
  * dele; sem conexão, o aplicativo segue com o que tem. Depois de uma falha, descansa um pouco em vez de insistir.
  */
 public final class NexusClient {
+    /** Acompanha o download. Devolver falso interrompe; o que já chegou fica guardado para continuar depois. */
+    public interface Progress { boolean at(long received, long total); }
     /** Onde a credencial fica. No Android: arquivo cifrado com chave do Android Keystore, fora do backup. */
     public interface TokenStore { String load(); void save(String tokenOrNull); }
     public interface Listener { default void status(String s) { } default void piece(String s) { } /** Troca tudo o que já foi mostrado. */ default void replace(String s) { } }
@@ -105,6 +109,64 @@ public final class NexusClient {
         if (question != null && cache != null && !"good".equals(verdict)) cache.remove(question);
         json("POST", "/v1/feedback", m, null, null);
     }
+    /** A versão mais nova que serve neste aparelho, ou null. {@code channel}: stable ou beta. {@code abis}: Build.SUPPORTED_ABIS. */
+    public NexusUpdate update(String packageName, long versionCode, int sdk, String[] abis, String channel) throws IOException {
+        Object u = json("GET", "/v1/updates?platform=android&package=" + enc(packageName) + "&channel=" + enc(channel) + "&version_code=" + versionCode + "&sdk=" + sdk + "&abi=" + enc(String.join(",", abis)), null, null, null).get("update");
+        return u instanceof Map ? new NexusUpdate(MiniJson.map(u)) : null;
+    }
+    /**
+     * Baixa para {@code target}, continuando de onde parou, e só devolve o arquivo com o tamanho e a soma certos. O parcial leva a soma no nome,
+     * para uma versão nunca continuar a outra. Falso quando {@code progress} mandou parar.
+     */
+    public boolean download(NexusUpdate u, File target, Progress progress) throws IOException {
+        File part = new File(target.getParentFile(), target.getName() + "." + u.sha256.substring(0, 16) + ".part");
+        for (boolean again = true; ; again = false) {
+            if (part.length() > u.size) Files.delete(part.toPath());
+            if (part.length() < u.size && !fetch(u, part, progress)) return false;
+            if (part.length() != u.size) throw new EOFException("o download parou antes do fim");
+            if (u.sha256.equals(sum(part))) break;
+            Files.delete(part.toPath());   // corrompido ou adulterado: não sobra nada para instalar
+            if (!again) throw new IOException("o arquivo baixado não confere com a versão oficial");
+        }
+        Files.move(part.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING); return true;
+    }
+    private boolean fetch(NexusUpdate u, File part, Progress progress) throws IOException {
+        HttpURLConnection c = null; long have = part.length();
+        try {
+            c = open("GET", u.path, null, null, null, "*/*"); if (have > 0) { c.setRequestProperty("Range", "bytes=" + have + "-"); c.setRequestProperty("If-Range", "\"" + u.sha256 + "\""); }
+            check(c); boolean resumed = c.getResponseCode() == 206; if (!resumed) have = 0;
+            try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(part, resumed)) {
+                byte[] b = new byte[64 << 10];
+                for (int n; (n = in.read(b)) > 0; ) { if ((have += n) > u.size) throw new IOException("o arquivo veio maior que o anunciado"); out.write(b, 0, n); if (progress != null && !progress.at(have, u.size)) return false; }
+            }
+            worked(); return true;
+        } catch (IOException e) { failed(e, null); throw e; }
+        finally { if (c != null) c.disconnect(); }
+    }
+    private static String sum(File f) throws IOException {
+        try (InputStream in = new FileInputStream(f)) {
+            java.security.MessageDigest d = java.security.MessageDigest.getInstance("SHA-256"); byte[] b = new byte[64 << 10]; for (int n; (n = in.read(b)) > 0; ) d.update(b, 0, n);
+            StringBuilder s = new StringBuilder(64); for (byte x : d.digest()) s.append(Character.forDigit(x >> 4 & 15, 16)).append(Character.forDigit(x & 15, 16)); return s.toString();
+        } catch (java.security.NoSuchAlgorithmException e) { throw new IOException(e); }
+    }
+    private static String enc(String s) throws IOException { return URLEncoder.encode(s, "UTF-8"); }
+
+    /** Operações da conta que mudaram desde {@code since}: "rev", "more" e "items". Chame ao abrir, ao voltar a rede e junto da sincronização; não consulte em laço. */
+    public Map<String, Object> operations(long since) throws IOException { return json("GET", "/v1/operations?since=" + since, null, null, null); }
+    /** Pede uma operação a este ou a outro aparelho da conta. Grave o {@code id} (UUID) antes de chamar: repetir com o mesmo não duplica. */
+    public Map<String, Object> createOperation(String id, String title, String command, Map<String, ?> args, String targetOrNull) throws IOException {
+        Map<String, Object> c = new LinkedHashMap<>(), m = new LinkedHashMap<>(); c.put("name", command); c.put("args", args); m.put("id", id); m.put("title", title); m.put("command", c); if (targetOrNull != null) m.put("target", targetOrNull);
+        return json("POST", "/v1/operations", m, null, null);
+    }
+    /** Pega a operação para executar aqui. Só um aparelho consegue: os outros recebem {@link NexusException} 409. Guarde o "lease" devolvido. */
+    public Map<String, Object> claimOperation(String id) throws IOException { return json("POST", "/v1/operations/" + id, Collections.<String, Object>singletonMap("state", "claim"), null, null); }
+    /** running, waiting, paused, done e failed exigem o {@code lease}; canceled e queued (tentar de novo) valem de qualquer aparelho. 409: outro assumiu ou alguém cancelou, então pare. */
+    public Map<String, Object> changeOperation(String id, String state, String leaseOrNull, String codeOrNull, String resultOrNull) throws IOException {
+        Map<String, Object> m = new LinkedHashMap<>(); m.put("state", state); if (leaseOrNull != null) m.put("lease", leaseOrNull); if (codeOrNull != null) m.put("code", codeOrNull); if (resultOrNull != null) m.put("result", resultOrNull);
+        return json("POST", "/v1/operations/" + id, m, null, null);
+    }
+    /** Envia o relatório técnico depois de a pessoa ver o conteúdo e autorizar. Só códigos e números; a central recusa texto livre. Devolve o número do relatório. */
+    public String report(Map<String, ?> bodyWithoutConsent) throws IOException { Map<String, Object> m = new LinkedHashMap<>(bodyWithoutConsent); m.put("consent", true); return MiniJson.text(json("POST", "/v1/diagnostics", m, null, null).get("id")); }
     public Map<String, Object> capabilities() throws IOException { return json("GET", "/v1/capabilities", null, null, null); }
     public void setConsent(String setting, boolean on) throws IOException { json("PATCH", "/v1/account", Collections.<String, Object>singletonMap(setting, on), null, null); }
     /** Apaga a conta e tudo o que foi sincronizado, e esquece a credencial. */

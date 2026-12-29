@@ -45,7 +45,7 @@ class LongListeningIT {
         Endpointer.Config cfg = new Endpointer.Config();
         vad.reset();
         Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, SR), WakeWord.fromList(null), new VoiceDiagnostics(), (t, d) -> said.add(t), () -> now[0], cfg);
-        l.setWholeOrder(HumanCommandsIT.KNOWS::wholeOrder); l.setSettled(HumanCommandsIT.KNOWS::knownOrder);
+        l.setWholeOrder(HumanCommandsIT.KNOWS::wholeOrder); l.setSettled(HumanCommandsIT.KNOWS::understood); l.setNames(HumanCommandsIT::names);
         l.setSessionMs(Long.MAX_VALUE / 4);
         l.startSession();
         return l;
@@ -66,7 +66,7 @@ class LongListeningIT {
         double roomDb = Levels.rmsDb(room);
         StringBuilder rep = new StringBuilder("# Microfone sempre aberto, pessoas a várias distâncias (computador)\n\n| Sala | Voz 0 dB | -12 dB | -20 dB | -30 dB | Trechos sem fala que viraram pedido |\n|---|---|---|---|---|---|\n");
         StringBuilder bad = new StringBuilder();
-        try (SpeechEngines.Recognizer asr = SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), 4); SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
+        try (SpeechEngines.Recognizer asr = HumanCommandsIT.installed(models); SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
             for (int floor : new int[] {-75, -60}) {
                 double[] drops = {0, -20, -12, -30};
                 int[][] n = new int[4][2]; int noise = 0, at = 0, k = 0;
@@ -104,7 +104,7 @@ class LongListeningIT {
         List<Map<String, Object>> all = commands(corpus);
         StringBuilder rep = new StringBuilder("# Pedido dito enquanto o anterior ainda é reconhecido (computador, espera simulada)\n\n| Carregar + reconhecer | Memória de 4 s | Fila da captura |\n|---|---|---|\n");
         int[][] ok = new int[3][2]; double[] waits = {1, 4.5, 8};
-        try (SpeechEngines.Recognizer real = SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), 4); SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
+        try (SpeechEngines.Recognizer real = HumanCommandsIT.installed(models); SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
             for (int w = 0; w < waits.length; w++) for (int q = 0; q < 2; q++) {
                 int room = q == 0 ? 4 * SR : AudioPipe.CAPACITY;
                 for (int i = 0; i + 1 < all.size(); i += 2) {
@@ -142,7 +142,7 @@ class LongListeningIT {
         StringBuilder rep = new StringBuilder("# Palavras de ativação (vozes sintéticas, computador)\n\n| Nome | Dito como | Acordou | Pedido certo |\n|---|---|---|---|\n"), bad = new StringBuilder();
         try (SpeechEngines.Synthesizer cadu = SherpaVoice.piper(new File(models, "piper-pt-br-cadu-medium.d"), esp, 4); SpeechEngines.Synthesizer faber = SherpaVoice.piper(new File(models, "piper-pt-br-faber-medium.d"), esp, 4);
              SpeechEngines.Synthesizer kokoro = SherpaVoice.kokoro(new File(models, "kokoro-82m-int8-v1.0.d"), esp, 4);
-             SpeechEngines.Recognizer asr = SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), 4); SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
+             SpeechEngines.Recognizer asr = HumanCommandsIT.installed(models); SpeechEngines.Vad vad = SherpaVoice.silero(new File(models, "silero-vad-v5.bin"), 1)) {
             Object[][] voices = {{cadu, 0}, {faber, 0}, {kokoro, 42}, {kokoro, 43}, {kokoro, 44}};
             for (String[] name : names) {
                 int woke = 0, done = 0, n = 0;
@@ -158,7 +158,7 @@ class LongListeningIT {
                         @Override public void onTurn(String t, VoiceDiagnostics.Turn d) { turns.add(t); heard.add(d.text); }
                         @Override public void onIgnored(VoiceDiagnostics.Turn d) { heard.add(d.text); }
                     }, () -> 0L, cfg);
-                    l.setWholeOrder(HumanCommandsIT.KNOWS::wholeOrder); l.setSettled(HumanCommandsIT.KNOWS::knownOrder);
+                    l.setWholeOrder(HumanCommandsIT.KNOWS::wholeOrder); l.setSettled(HumanCommandsIT.KNOWS::understood); l.setNames(HumanCommandsIT::names);
                     l.feed(x, 0, x.length);
                     n++; woke += w[0];
                     boolean fine = !turns.isEmpty() && SpokenCommandsIT.ok(o[1], SpokenCommandsIT.ask(turns.get(0), true));

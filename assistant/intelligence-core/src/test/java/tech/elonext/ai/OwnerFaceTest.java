@@ -366,7 +366,7 @@ class OwnerFaceTest {
         assertEquals(0, wrong);
         OwnerMatcher.Result res = OwnerMatcher.verify(p, MODEL, single(again(owner, r, 0.6)));
         assertEquals("Reconheci você.", res.message);
-        assertEquals("Não reconheço como o dono.", OwnerMatcher.verify(p, MODEL, single(unit(r))).message);
+        assertEquals("Não reconheço você.", OwnerMatcher.verify(p, MODEL, single(unit(r))).message);
         float[] probe = again(owner, r, 0.6);
         double mean = 0;
         for (float[] s : p.samples()) mean += OwnerMatcher.cosine(probe, s);

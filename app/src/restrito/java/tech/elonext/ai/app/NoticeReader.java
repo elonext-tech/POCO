@@ -91,6 +91,23 @@ public final class NoticeReader extends NotificationListenerService {
         } catch (PendingIntent.CanceledException e) { return new DeviceCommands.Result(false, "O aplicativo não aceitou a resposta. Abra a conversa para responder."); }
     }
 
+    /** Opens what a tap on this notification opens. */
+    static DeviceCommands.Result open(Context c, String key, String app) {
+        NoticeReader r = live;
+        StatusBarNotification[] found = r == null ? null : r.getActiveNotifications(new String[] {key});
+        PendingIntent go = found == null || found.length == 0 ? null : found[0].getNotification().contentIntent;
+        if (go == null) return new DeviceCommands.Result(false, "Essa notificação de " + app + " não abre nada.");
+        if (!Launcher.allowed(c)) return new DeviceCommands.Result(false, "O Android não me deixa abrir telas em segundo plano. Toque na notificação de " + app + "." + Launcher.how(c));
+        try {
+            Bundle allow = android.os.Build.VERSION.SDK_INT < 34 ? null : android.app.ActivityOptions.makeBasic().setPendingIntentBackgroundActivityStartMode(android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED).toBundle();
+            go.send(c, 0, null, null, null, null, allow);
+            return new DeviceCommands.Result(true, "Pedi para abrir a notificação de " + app + ".");
+        } catch (PendingIntent.CanceledException e) { return new DeviceCommands.Result(false, "Essa notificação de " + app + " já não vale mais."); }
+    }
+
+    /** Android gave the access but has not connected the reader. */
+    static boolean connected() { return live != null; }
+
     /** The song of the player in front of the others, playing or paused. */
     static DeviceCommands.Result playing(Context c) {
         MediaSessionManager m = c.getSystemService(MediaSessionManager.class);

@@ -33,7 +33,8 @@ class PacksTest {
             assertTrue(pack.fitsStorage, p);
             assertTrue(pack.plan.feasible, p + " " + pack.plan);
             List<String> ids = pack.ids();
-            assertTrue(ids.indexOf("espeak-ng-data-pt") < Math.max(ids.indexOf("piper-pt-br-cadu-medium"), ids.indexOf("kokoro-82m-int8-v1.0")), "dependência antes");
+            for (ModelSpec s : pack.models) for (String dep : s.dependsOn) assertTrue(ids.contains(dep) && ids.indexOf(dep) < ids.indexOf(s.id), p + ": dependência antes de " + s.id);
+            assertTrue(ids.contains("supertonic-3-int8"), p + " traz TITAN e NOVA");
             assertTrue(ids.contains("silero-vad-v5"));
         }
         System.out.print(report);
@@ -53,7 +54,7 @@ class PacksTest {
     @Test void installingAPackFetchesOnlyWhatIsMissingAndWarnsAboutDependents() throws Exception {
         List<ModelSpec> all = manifest();
         ModelPacks.Pack standard = ModelPacks.resolve(all, "standard", 7680, 3000);
-        Set<String> have = new HashSet<>(Arrays.asList("silero-vad-v5", "espeak-ng-data-pt"));
+        Set<String> have = new HashSet<>(Arrays.asList("silero-vad-v5", "supertonic-3-int8"));
         List<ModelSpec> missing = ModelPacks.missing(standard.models, have::contains);
         assertEquals(standard.models.size() - 2, missing.size());
         for (ModelSpec s : missing) assertFalse(have.contains(s.id));

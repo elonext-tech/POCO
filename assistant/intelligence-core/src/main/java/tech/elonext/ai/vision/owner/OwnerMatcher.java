@@ -18,12 +18,12 @@ public final class OwnerMatcher {
 
     public enum Verdict {
         OWNER("Reconheci você."),
-        NOT_OWNER("Não reconheço como o dono."),
+        NOT_OWNER("Não reconheço você."),
         NO_FACE("Não vejo um rosto de frente para confirmar."),
         MULTIPLE_FACES("Vejo mais de um rosto; assim eu não confirmo."),
         POOR_QUALITY("Não deu para confirmar."),
-        NOT_ENROLLED("Seu rosto não está cadastrado. Se quiser, cadastre em Módulos › Identidade › Meu rosto."),
-        MODEL_CHANGED("O modelo de rosto mudou; cadastre seu rosto de novo em Módulos › Identidade › Meu rosto.");
+        NOT_ENROLLED("Seu rosto não está cadastrado. Se quiser, cadastre em Capacidades › Identidade › Meu rosto."),
+        MODEL_CHANGED("O modelo de rosto mudou; cadastre seu rosto de novo em Capacidades › Identidade › Meu rosto.");
 
         public final String message;
 

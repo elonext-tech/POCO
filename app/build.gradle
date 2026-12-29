@@ -57,7 +57,8 @@ android {
     buildTypes {
         // Instala ao lado do aplicativo assinado, sem tocar nos dados dele.
         // Não depurável: vai para um celular com dados pessoais, e a medição fica igual à do aplicativo final.
-        debug { debuggable = false; applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao'; manifestPlaceholders['appLabel'] = 'ELONEXT Teste'; manifestPlaceholders['homeLabel'] = 'ELONEXT Teste' }
+        debug { debuggable = false; applicationIdSuffix = '.homologacao'; versionNameSuffix = '-homologacao'; manifestPlaceholders['appLabel'] = 'ELONEXT TESTE'; manifestPlaceholders['homeLabel'] = 'ELONEXT TESTE' }
+        if (project.hasProperty('elonextUnsigned')) debug.signingConfig = null   // quem assina é o computador que guarda as chaves
         release {
             minifyEnabled = false
             if (signRelease) signingConfig = signingConfigs.release

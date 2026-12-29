@@ -34,10 +34,32 @@ final class AudioPlayer implements SpeechOutput.Player {
 
     void setOnFocusLost(Runnable r) { onFocusLost = r; }
 
+    /**
+     * The media volume, the one the volume keys and "aumenta o volume" change. Android 17 gave USAGE_ASSISTANT a volume of its
+     * own that those keys do not reach: with it at zero every answer was written to the speaker and none was heard.
+     */
     static AudioAttributes attrs() {
-        return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
+        AudioAttributes.Builder b = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH);
+        // Media can be recorded by other apps, and an answer may carry what is in the memory. Android's own captions still work.
+        if (android.os.Build.VERSION.SDK_INT >= 29) b.setAllowedCapturePolicy(AudioAttributes.ALLOW_CAPTURE_BY_SYSTEM);
+        return b.build();
     }
+
+    /** Whether something else is playing: the assistant's own answer is media too and does not count while it speaks. */
+    static boolean othersPlaying(AudioManager am, boolean speaking) {
+        if (!am.isMusicActive()) return false;
+        if (!speaking) return true;
+        int voices = 0;
+        for (android.media.AudioPlaybackConfiguration c : am.getActivePlaybackConfigurations()) {
+            AudioAttributes a = c.getAudioAttributes();
+            if (a.getUsage() != AudioAttributes.USAGE_MEDIA && a.getUsage() != AudioAttributes.USAGE_GAME && a.getUsage() != AudioAttributes.USAGE_UNKNOWN) continue;
+            if (a.getContentType() != AudioAttributes.CONTENT_TYPE_SPEECH || ++voices > 1) return true;
+        }
+        return false;
+    }
+
+    /** A track that failed does not come back: the next sentence gets a new one. */
+    private synchronized void drop(AudioTrack t) { if (track == t) { track = null; t.release(); } }
 
     private synchronized AudioTrack track(int rate) {
         if (released) return null;
@@ -56,13 +78,28 @@ final class AudioPlayer implements SpeechOutput.Player {
 
     interface Levels { void onLevel(float rms); }
     private volatile Levels levels;
+    /** Told once per answer when Android is going to swallow it: {@link #SILENT} or {@link #REFUSED}. */
+    static final String SILENT = "volume no zero", REFUSED = "som recusado pelo Android";
+    private volatile java.util.function.Consumer<String> onUnheard;
+    private volatile boolean checked;
+    void setOnUnheard(java.util.function.Consumer<String> c) { onUnheard = c; }
+
+    /** Null when it will be heard. {@code granted} is Android's answer to the request for the sound. */
+    static String unheard(AudioManager am, boolean granted) {
+        if (am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0 || am.isStreamMute(AudioManager.STREAM_MUSIC)) return SILENT;
+        return granted ? null : REFUSED;
+    }
 
     /** Receives the RMS of each block as it is written (the character shows the voice actually played). */
     void setLevels(Levels l) { levels = l; }
 
     @Override public void arm() { stopped = false; }
 
-    @Override public void idle() { am.abandonAudioFocusRequest(focus); }
+    @Override public void idle() {
+        checked = false;
+        synchronized (this) { if (track != null) try { track.pause(); } catch (IllegalStateException ignored) { } }    // left playing, it would count as music
+        am.abandonAudioFocusRequest(focus);
+    }
 
     @Override public void play(float[] pcm, int rate) {
         playing.lock();
@@ -77,16 +114,22 @@ final class AudioPlayer implements SpeechOutput.Player {
     private void playLocked(float[] pcm, int rate) {
         AudioTrack t = track(rate);
         if (t == null || stopped) return;
-        am.requestAudioFocus(focus);
+        boolean granted = am.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_FAILED;
+        if (!checked) {
+            checked = true;
+            String why = unheard(am, granted);
+            java.util.function.Consumer<String> c = onUnheard;
+            if (why != null && c != null) c.accept(why);
+        }
         t.setVolume(volume);
-        t.play();
+        try { t.play(); } catch (IllegalStateException e) { drop(t); throw e; }
         long start = t.getPlaybackHeadPosition() & 0xffffffffL;
         int block = rate / 20;
         // The level follows the playback head, not the writer (which runs up to one buffer ahead of the sound).
         tech.elonext.ai.design.SpeechEnvelope env = new tech.elonext.ai.design.SpeechEnvelope(pcm, block, volume);
         for (int off = 0; off < pcm.length && !stopped; off += block) {
             int n = Math.min(block, pcm.length - off);
-            if (t.write(pcm, off, n, AudioTrack.WRITE_BLOCKING) < 0) throw new IllegalStateException("o alto-falante parou");
+            if (t.write(pcm, off, n, AudioTrack.WRITE_BLOCKING) < 0 && !stopped) { drop(t); throw new IllegalStateException("o alto-falante parou"); }
             report(env, (t.getPlaybackHeadPosition() & 0xffffffffL) - start);
         }
         if (stopped) { t.pause(); t.flush(); }
@@ -109,7 +152,7 @@ final class AudioPlayer implements SpeechOutput.Player {
     @Override public void pause(int ms) { long end = System.currentTimeMillis() + ms; while (!stopped && System.currentTimeMillis() < end) sleep(10); }
 
     @Override public void stop() {
-        stopped = true;
+        stopped = true; checked = false;
         synchronized (this) { if (track != null) { try { track.pause(); track.flush(); } catch (IllegalStateException ignored) { } } }
         am.abandonAudioFocusRequest(focus);
     }

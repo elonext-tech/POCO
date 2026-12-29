@@ -1,5 +1,88 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.20.1 (em homologação)
+
+- As respostas saem pelo volume de mídia, o mesmo das teclas do celular. O Android 17 separou um volume só para assistentes, que as teclas não alcançam: com ele baixo, a resposta saía sem ser ouvida.
+- Se o volume estiver no zero, ou se o Android recusar o som, o ELONEXT avisa na tela em vez de parecer que não respondeu.
+- Se a voz TITAN ou NOVA falhar, sair muda ou demorar demais, a voz do celular assume o resto da resposta. Antes a frase sumia em silêncio.
+- Outros aplicativos não conseguem gravar o que o ELONEXT fala.
+- "Pausa a música" não confunde mais a voz do ELONEXT com música tocando.
+- "Ouvindo" aparece só quando você chama ou toca no robô. Antes aparecia com qualquer conversa por perto, sem que houvesse pedido a responder.
+- Quando você chama e o pedido não é entendido, o ELONEXT diz "Não entendi. Pode repetir?" ou "Toque e fale de novo", uma vez só.
+- O nome que você dá ao assistente na configuração passa a acordá-lo. Voltar ou pular a configuração não apaga mais o que foi preenchido.
+- Textos mais simples em todo o aplicativo. A versão aparece em Ajustes › Sobre.
+- Ferramentas de teste e dados técnicos ficam só no ELONEXT TESTE.
+- Novo botão "Enviar diagnóstico", que mostra o texto antes de enviar e não leva conversas nem memórias.
+- Uma imagem enviada por outro aplicativo só é analisada depois que você confirma.
+- O ELONEXT TESTE passa a ter sempre a mesma assinatura e atualiza por cima, sem perder dados. Quem tem um ELONEXT Teste anterior precisa desinstalar o de teste uma última vez; o ELONEXT oficial não é afetado.
+
+## Aplicativo ELONEXT AI UNIVERSAL 0.19.0 (em homologação)
+
+- Busca, perfil e mensagens dentro dos aplicativos: "procura receitas no Instagram", "abre o perfil da nasa no TikTok", "abre minhas mensagens do Instagram". Vale para Instagram, TikTok, Facebook, X, Telegram, Pinterest, LinkedIn, Netflix, Mercado Livre, Shopee, Amazon, Play Store e mapa. Sem o aplicativo, abre no navegador e diz isso.
+- WhatsApp por número ou por contato: "abre o WhatsApp da Polly e escreve que estou chegando". Você escolhe a pessoa na lista do Android, a conversa certa abre com o texto e quem envia é você.
+- "Manda no WhatsApp para a Polly dizendo que..." passou a ser entendido nessa ordem.
+- "Procura farmácia perto de mim" abre o mapa.
+- "Coloca o brilho em 40%" e "ativa o não perturbe" mudam de verdade, se você autorizar cada um em Capacidades › Permissões. Sem autorização, o painel do Android abre, como antes.
+- Central de Permissões diz o estado de cada acesso: Disponível, Autorizada, Não autorizada, Serviço desconectado, Restrita pelo sistema ou Não suportada.
+- "Quais são minhas tarefas de amanhã?", "prepara uma mensagem de aniversário para a Polly", "o celular está carregando?" e "abre as configurações de acessibilidade" funcionam sem modelo de conversa.
+- Todas as formas de perguntar por notificações são entendidas. A versão instalada por arquivo continua sem ler notificações nem tocar na tela, porque o Play Protect bloqueia; ela explica e oferece o outro caminho.
+- Matriz de comandos, com o que foi testado e o que falta: `reports/app/COMPATIBILIDADE-0.19.0.md`.
+- Instala por cima da 0.18.3: mesmo pacote, certificado e dados.
+
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.3 (em homologação)
+
+- Responde quando você chama, com o aplicativo aberto ou não: "IT." e ouve "Fala, senhor." na voz TITAN ou NOVA, e já pode pedir. "IT, abre o WhatsApp" não precisa de segunda chamada: diz "Pode deixar", executa e só depois conta o resultado.
+- Causa do "ouve mas não responde": as respostas por voz vinham desligadas de fábrica e o nome sozinho não tinha resposta. Agora vêm ligadas. Quem prefere silêncio liga o Modo silencioso em Ajustes.
+- Para abrir aplicativos com outra tela na frente, o Android exige "Sobrepor a outros apps" ou ser o assistente do celular. O ELONEXT pede isso uma vez, ao ligar a escuta e na configuração inicial.
+- Personalidades: Signature, Companheiro, Bem-humorado, Executivo, Gamer, Carinhoso, Mínimo e Do meu jeito. Você escolhe os tratamentos (senhor, meu rei, chefe, rainha...) e pode escrever as próprias respostas ao chamado.
+- "Bom dia, IT" traz agenda, lembretes e tarefas; "Boa noite, IT" mostra o que foi concluído e o dia seguinte. Clima e notícias entram só se você permitir.
+- "O que temos para hoje?", "organiza meu dia" e "aprenda essa informação:" são entendidos sem modelo de conversa.
+- "Vai chover hoje?", "me atualiza sobre o mundo", "notícias de economia": dados da internet com fonte, data e hora. Sem resposta da fonte, o ELONEXT diz que não conseguiu.
+- "Me avise quando houver novidades sobre" um assunto: confere de hora em hora e avisa uma vez por notícia, fora do horário de silêncio.
+- Entende melhor com barulho: o reconhecedor compara mais de uma hipótese antes de escrever a frase.
+- "IT", "FF", "Zap" e nomes: quando o pedido não é entendido, o mesmo áudio é ouvido de novo sabendo quais aplicativos você tem e quais pessoas você ensinou. Não é preciso repetir a frase.
+- Um nome só vale quando forma um pedido conhecido e parecido com o que foi ouvido. Na dúvida, o ELONEXT pergunta em vez de agir.
+- Diga "lembre que minha irmã se chama Kauane" e o nome passa a ajudar a escuta. A lista fica no celular, e os contatos do Android continuam sem ser lidos.
+- Nenhum modelo nem biblioteca a mais: Vosk, whisper.cpp e um detector de palavra-chave foram medidos e não ajudaram (`reports/app/VOZ-MOTORES-2026-12-29.md`).
+- Para interromper uma resposta, toque no robô. Interromper falando é opcional, em Voz, porque usa um microfone que ouve menos de longe.
+- Instala por cima da 0.18.2: mesmo pacote, certificado, permissões e dados.
+
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.2 (em homologação)
+
+- Cápsula GHOST ONE animada com o robô original, no lugar do ícone X: pulso ao acordar, respiração em espera, barras azuis que seguem o microfone, pontos ao pensar, anel ao executar, barras laranja que seguem a voz, confirmação breve e "tentar de novo".
+- Fica logo abaixo da barra de status, no tamanho de um indicador de música, sobre qualquer aplicativo. Precisa da permissão "Sobrepor a outros apps", pedida em GHOST ONE. Arraste para mudar de lugar; some em repouso com o celular deitado ou em tela cheia; pode ser desligada.
+- Só abre um cartão quando algo espera o seu "sim".
+- Sem a permissão, continua o aviso compacto do Android, agora com o robô.
+- GHOST ONE › Ver todas as animações mostra cada estado, sem microfone nem som, para conferir e gravar (`tools/homologation/GRAVAR.cmd`).
+- Movimento reduzido, economia de bateria e celular quente param as animações.
+- Atualizações pelo próprio aplicativo, em Ajustes › Atualizações: procura uma vez por dia, baixa só o que mudou, confere certificado e SHA-256 e pede a confirmação do Android. Funciona sem conta. Canal Beta opcional.
+- "Escrever" na notificação da escuta: um pedido por escrito, com a resposta ali mesmo, sem abrir o aplicativo. Com o celular bloqueado, não aceita.
+- "Responde a Ana dizendo já vou" deixa a mensagem pronta no WhatsApp; quem escolhe a conversa e envia é você. "Fecha o aplicativo" volta para a tela inicial. "Abre o YouTube e clica em..." abre o aplicativo e diz que o toque fica com você.
+- Permissões explica o que está liberado, o que falta configurar e o que não existe nesta versão, com o motivo e o caminho no lugar.
+- Instala por cima da 0.18.1: mesmo pacote, certificado e dados.
+
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.1 (em homologação)
+
+- Leve de novo: ouvir, falar com TITAN e NOVA, ler textos, reconhecer o seu rosto, sons e gestos vêm no APK. O reconhecimento e a voz são lidos direto do APK, sem segunda cópia. Nada é baixado sozinho.
+- Reconhecedor compacto: 394 MB no lugar de 653 MB, com 32 de 33 comandos, como o original, e um pouco menos acertos com ruído (`reports/app/HOMOLOGACAO-0.18.1.md`).
+- Capacidades e Modelos mostram "Liberar espaço" quando há modelos antigos ou cópias que sobraram. Lista cada um com o tamanho e pede confirmação. Memórias, conversas e ajustes não são tocados.
+- Escuta ligada em silêncio por 10 minutos com a tela apagada: só o detector pequeno fica na memória. O reconhecedor volta no primeiro som de fala.
+- GHOST ONE no topo do celular: no Android 16, usa as atividades ao vivo oficiais, com estado e progresso reais. Nos outros, uma notificação compacta. Pode ser desligado em GHOST ONE.
+- Conversa livre sem internet, objetos, imagens e postura continuam em Capacidades › Modelos, só quando você pedir.
+- Licenças dos modelos incluídos em Sobre › Licenças.
+- Instala por cima da 0.18.0: mesmo pacote, certificado e dados.
+
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.0 (em homologação)
+
+- Vozes TITAN e NOVA, sem internet, com amostra, escolha e velocidade em Ajustes › Voz e na configuração inicial. São as vozes licenciadas mais próximas das amostras do proprietário, não as mesmas; a aprovação é dele. ATLAS e LUNA vêm no mesmo arquivo.
+- A próxima frase é preparada enquanto a atual toca: acabou a espera entre as frases.
+- Configuração inicial em seis passos: seu nome, nome do assistente, palavra de ativação, voz, jeito de responder, aprendizado, GHOST ONE e permissões. Tudo é aplicado na hora e muda depois em Ajustes.
+- A cópia de segurança também leva nomes, voz, palavra de ativação e jeito de responder. Ao restaurar, só preenche o que ainda não foi escolhido no celular.
+- Edição completa: as partes de voz, leitura e visão vêm dentro do APK e são conferidas na primeira abertura. O que você remover não volta sozinho.
+- Telas novas: Início, Conversa, Capacidades (antes "Módulos") e Ajustes, com a cápsula GHOST ONE. O robô 3D original continua o mesmo; mudou a fluidez da animação.
+- Em Sobre: Ajuda, Licenças e Procurar atualização.
+- Pacote, certificado, permissões e dados iguais aos da 0.17.0.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.17.0 (em homologação)
 
 - Para qualquer Android 8.1 ou mais novo com processador ARM de 64 bits. O aplicativo mede o aparelho e escolhe o perfil (leve, equilibrado, avançado ou recuperação segura); em Modelos › Perfil do aparelho você muda e volta ao automático. Classes e limites: `docs/app/APARELHOS.md`.
