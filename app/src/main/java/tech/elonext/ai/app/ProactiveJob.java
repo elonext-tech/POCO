@@ -27,7 +27,7 @@ public final class ProactiveJob extends JobService {
         Core core = Core.get(this);
         if (core.safeMode || !Reminders.canNotify(this)) return false;   // a notice nobody sees must not count for the day
         core.ioThread.execute(() -> {
-            try { if (!core.device.snapshot().game && !core.voice().inUse()) show(this, core.ai.nextNotice()); }
+            try { if (!core.device.snapshot().game && !core.voice().inUse()) { show(this, core.ai.nextNotice()); news(this, core.ai.day.nextNews()); } }
             catch (RuntimeException e) { core.ai.audit.record("proactive", "job", "aviso falhou: " + e.getClass().getSimpleName()); }
             jobFinished(params, false);
         });
@@ -49,6 +49,16 @@ public final class ProactiveJob extends JobService {
             new Intent(c, ProactiveYes.class).putExtra(NOTICE, n.id).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT)).build());
         b.addAction(reply(c, "Agora não", n.id, false, 9)).addAction(reply(c, "Não avisar mais", n.id, true, 10));
         nm.notify(NOTE, b.build());
+    }
+
+    /** Something new about a subject the owner asked to follow. */
+    private static void news(Context c, String text) {
+        if (text == null) return;
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel("noticias", "Assuntos que você acompanha", NotificationManager.IMPORTANCE_LOW));
+        PendingIntent open = PendingIntent.getActivity(c, 11, new Intent(c, MainActivity.class).putExtra("screen", "conversa"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        nm.notify(NOTE + 1, new Notification.Builder(c, "noticias").setSmallIcon(R.drawable.ic_mark).setContentTitle("Novidade").setContentText(text)
+            .setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(open).setAutoCancel(true).build());
     }
 
     private static Notification.Action reply(Context c, String label, long id, boolean mute, int code) {

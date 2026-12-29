@@ -125,6 +125,8 @@ public final class Intelligence implements AutoCloseable {
     /** The lists and notes of the owner, for the screen that edits them. */
     public tech.elonext.ai.agent.Notes notes() { return notes; }
     private DailyRequests daily;
+    /** "Bom dia", "boa noite", weather, news and followed subjects. */
+    public final DayBriefing day;
     OwnerRequests owner() { return owner; }
     ZoneId zone() { return zone.get(); }
     /** Called with the new name when the owner renames the assistant, so the voice also answers to it. */
@@ -176,6 +178,7 @@ public final class Intelligence implements AutoCloseable {
         this.db = db; this.clock = clock; this.zone = zone;
         notes = new tech.elonext.ai.agent.Notes(db, clock);
         daily = new DailyRequests(this, notes);
+        day = new DayBriefing(this, db, daily);
         this.answers = new SemanticCache(256, 7L * 24 * 3600 * 1000, SemanticCache.EMBEDDING_THRESHOLD, clock);
         Schema.migrate(db);
         db.query("PRAGMA secure_delete = ON");   // deleted text is overwritten in the file, not just unlinked (§15)
@@ -597,6 +600,28 @@ public final class Intelligence implements AutoCloseable {
         if (c != null) return c.kind != DeviceCommands.Kind.OPEN_APP || deviceExec == null || DeviceCommands.matchApp(c.arg("app"), deviceExec.launchableApps()).found();
         return CONFIRM.matcher(norm).matches() || SHORT_REPLY.matcher(tech.elonext.ai.language.SaidOrders.key(t)).matches();
     }
+    /** People the owner told about ("minha irmã se chama Kauane"). They help hear a sentence and stay on the phone. */
+    public List<String> taughtNames() {
+        relations.sync();
+        List<String> out = graph.names("person");
+        out.remove(tech.elonext.ai.memory.Relations.OWNER);
+        return out;
+    }
+
+    /** {@link #knownOrder}, and the person in it is not a taught name written almost right ("Cauani" for "Kauane"). */
+    public boolean understood(String said) {
+        if (!knownOrder(said)) return false;
+        DeviceCommands.Command c = DeviceCommands.parse(normalizer.normalize(normalizer.expandKeepingCase(tech.elonext.ai.language.Casual.core(said))));
+        String name = c == null ? null : c.arg("name");
+        if (name == null || name.isEmpty()) return true;
+        boolean almost = false;
+        for (String t : taughtNames()) {
+            if (Text.fold(t).trim().equals(Text.fold(name).trim())) return true;
+            almost |= tech.elonext.ai.voice.HeardRepair.closeness(t, name) >= 0.7;
+        }
+        return !almost;
+    }
+
     /** One-word answers that already mean something here: never doubted. */
     private static final Pattern SHORT_REPLY = Pattern.compile("^(?:sim|nao|para|pare|parar|chega|deixa|esquece|obrigad[oa]|valeu|oi|ola|bom dia|boa tarde|boa noite|ok|beleza|isso|certo|exato)$");
 
@@ -719,8 +744,11 @@ public final class Intelligence implements AutoCloseable {
         ContextEngine ctx = contextFor(req);
         turn.previous = ctx.frame();
         if (req.owner()) {   // what the owner taught, tasks left halfway, self-diagnosis: exact sentences, before the native ones ("modo jogo")
-            Response day = daily.handle(req, t0, original);   // notes, lists, summary of the day, nicknames of apps
-            if (day != null) { dropPending(req.client, day); return day; }
+            String said = original.trim();
+            Response brief = day.handle(req, t0, said, Text.foldSameLength(said).toLowerCase(java.util.Locale.ROOT));
+            if (brief != null) { dropPending(req.client, brief); return brief; }
+            Response ofDay = daily.handle(req, t0, original);   // notes, lists, summary of the day, nicknames of apps
+            if (ofDay != null) { dropPending(req.client, ofDay); return ofDay; }
             Response or = owner.handle(req, t0, original, normalizer.normalize(normalizer.expandKeepingCase(original)), sink);
             if (or != null) { dropPending(req.client, or); return or; }
             Response near = around(req, t0, original);

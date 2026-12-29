@@ -11,7 +11,7 @@ import java.util.regex.*;
  * nothing is deduced beyond the other side of a family tie. Relations that ended stay in the graph with their dates.
  */
 public final class Relations {
-    static final String OWNER = "proprietário";
+    public static final String OWNER = "proprietário";
     private static final String KIN = "mae|pai|irmao|irma|esposa|marido|namorad[oa]|noiv[oa]|filh[oa]|avo|net[oa]|ti[oa]|sobrinh[oa]|prim[oa]|sogr[oa]|cunhad[oa]|chefe|amig[oa]|soci[oa]|colega|vizinh[oa]";
     private static final Pattern IS_KIN = Pattern.compile("(?:" + KIN + ")(?: .{1,30})?");
     /** The tie seen from the other side, by its first letters. */

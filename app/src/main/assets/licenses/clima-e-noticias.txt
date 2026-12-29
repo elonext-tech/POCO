@@ -1,0 +1,13 @@
+Clima, notícias e cidades
+
+Previsão do tempo
+  Fonte: MET Norway (Instituto Meteorológico da Noruega), api.met.no
+  Licença: CC BY 4.0
+
+Notícias (só título, data, fonte e endereço)
+  Fontes: Agência Brasil (EBC), reprodução permitida com citação da fonte; ONU News, título e endereço
+
+Municípios brasileiros (nome, estado e posição)
+  Origem: kelvins/municipios-brasileiros, com dados do IBGE
+  Licença: MIT, Copyright (c) 2016 Kelvin S. do Prado
+  https://github.com/kelvins/municipios-brasileiros

@@ -706,7 +706,7 @@ public final class MainActivity extends Activity {
         withMic(() -> {
             if (!core.voice().recognitionInstalled()) show(Navigation.SETUP);
             else if (core.voice().pausedByOwner()) core.voice().resume();
-            else VoiceService.start(this, false);
+            else { VoiceService.start(this, false); Launcher.offer(this, core.prefs); }
         });
     }
 
@@ -1409,6 +1409,7 @@ public final class MainActivity extends Activity {
                 withMic(() -> {
                     if (!core.voice().recognitionInstalled()) { toast("Baixe a voz primeiro."); return; }
                     VoiceService.start(this, false);
+                    Launcher.offer(this, core.prefs);
                     voiceState.setText("iniciando…");
                 });
             })));
@@ -3077,6 +3078,15 @@ public final class MainActivity extends Activity {
         EditText name = Ui.input(this, "Nome do assistente", false); name.setText(p.assistantName);
         EditText treat = Ui.input(this, "Como me chamar (opcional)", false); treat.setText(p.ownerTreatment);
         Ui.add(col, name); Ui.add(col, treat);
+        EditText ways = Ui.input(this, "Tratamentos: senhor, meu rei, chefe, rainha…", false); ways.setText(String.join(", ", p.treatments));
+        EditText called = Ui.input(this, "Respostas quando você me chama, uma por linha (opcional)", true); called.setText(String.join("\n", p.wakeReplies));
+        Ui.add(col, ways); Ui.add(col, called);
+        Personality.Profile[] all = Personality.Profile.values();
+        String[] manners = new String[all.length];
+        for (int i = 0; i < all.length; i++) manners[i] = all[i].label + ": " + all[i].about.toLowerCase(java.util.Locale.ROOT);
+        RadioGroup manner = choice(manners, p.profile.ordinal());
+        col.addView(Ui.muted(this, "Personalidade")); Ui.add(col, manner);
+        col.addView(Ui.muted(this, "Os ajustes abaixo valem para \"Do meu jeito\"."));
         RadioGroup form = choice(new String[] {"Descontraído", "Natural", "Formal"}, p.formality);
         RadioGroup len = choice(new String[] {"Curto", "Médio", "Detalhado"}, p.length);
         RadioGroup hum = choice(new String[] {"Sem humor", "Discreto", "Leve"}, p.humor);
@@ -3087,7 +3097,10 @@ public final class MainActivity extends Activity {
             Personality n = Personality.fromMap(p.toMap());
             n.assistantName = name.getText().toString().trim().isEmpty() ? "ELONEXT" : tech.elonext.ai.util.Text.clip(name.getText().toString().trim(), 40);
             n.ownerTreatment = tech.elonext.ai.util.Text.clip(treat.getText().toString().trim(), 40);
+            n.treatments = Personality.list(ways.getText().toString(), 8, 40);
+            n.wakeReplies = Personality.phrases(called.getText().toString());
             n.formality = selected(form); n.length = selected(len); n.humor = selected(hum);
+            n.apply(all[selected(manner)]);
             core.ai.setPersonality(n);
             toast("Personalidade salva.");
         })));

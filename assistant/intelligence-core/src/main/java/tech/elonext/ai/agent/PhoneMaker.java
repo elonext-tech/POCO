@@ -8,7 +8,7 @@ import tech.elonext.ai.util.Text;
  * A maker that is not here gets the plain Android path, which exists on all of them.
  */
 public enum PhoneMaker {
-    XIAOMI("HyperOS ou MIUI (Xiaomi, Redmi, POCO)", "Bateria › \"Sem restrições\"", "ative \"Início automático\" na tela do aplicativo", "poco|redmi|xiaomi|blackshark"),
+    XIAOMI("HyperOS ou MIUI (Xiaomi, Redmi, POCO)", "Bateria › \"Sem restrições\"", "ative \"Início automático\" na tela do aplicativo e, em \"Outras permissões\", libere abrir janelas em segundo plano", "poco|redmi|xiaomi|blackshark"),
     SAMSUNG("One UI (Samsung)", "Bateria › \"Sem restrições\"", "em Bateria › Limites de uso em segundo plano, deixe o ELONEXT fora dos \"apps em suspensão\"", "samsung"),
     MOTOROLA("Android da Motorola", "Bateria › \"Sem restrições\"", "", "motorola|lenovo"),
     OPPO("ColorOS, Realme UI ou OxygenOS", "Uso da bateria › \"Permitir atividade em segundo plano\"", "ative \"Permitir início automático\" na mesma tela", "oppo|realme|oneplus"),

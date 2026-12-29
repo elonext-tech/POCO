@@ -55,6 +55,7 @@ public final class StyleFeedback {
             case FORMALITY: before = n.formality; n.formality = clamp(n.formality + c.delta); after = n.formality; break;
             default: before = n.humor; n.humor = clamp(n.humor + c.delta); after = n.humor; break;
         }
+        n.profile = Personality.Profile.CUSTOM;   // a detail of the owner's own: the ready manner no longer describes it
         return before == after ? null : n;
     }
 

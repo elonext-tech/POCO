@@ -1,6 +1,6 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-29. Código em 0.18.1 (1801); a última instalação confirmada no celular é a 0.13.2.
+- **Atualizado:** 2026-12-29. Código em 0.18.3 (1803); a última instalação confirmada no celular é a 0.13.2.
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro só como primeiro aparelho de teste (`docs/app/APARELHOS.md`).
 - **Branch:** `claude/intelligent-wright-0x9t47`. O último commit é o topo do branch.
 - **main:** `33b0968`, com o PR 8 (merge por ordem do proprietário em 29/12/2026; não aprova pilar). A 0.18.0 e a 0.18.1 estão só neste branch; novo merge exige outra ordem.
@@ -22,6 +22,7 @@
 - **Pendente:** homologação no aparelho, assinatura com a chave atual, revisão independente, critérios físicos dos pilares, avaliação do pilar 07 com voz real.
 - **Bloqueios:** o POCO está ligado ao notebook por Wi-Fi, mas a sessão na nuvem não alcança a rede local; os testes físicos rodam no notebook, pelo kit; a chave de assinatura está só com o proprietário.
 - **0.18.2 (29/12/2026, branch `claude/intelligent-wright-0x9t47`):** GHOST ONE com o robô original, atualização pelo aplicativo (`Updates.java`), publicação automática (`.github/workflows/versao.yml`, `tools/release/assinador`) e funções recuperadas sem acesso especial. Evidências e a lista do que ficou de fora por causa do Play Protect: `reports/app/HOMOLOGACAO-0.18.2.md`.
+- **0.18.3 (29/12/2026, branch `claude/intelligent-wright-0x9t47`, sem merge):** voz com segunda escuta por nomes (`voice/SpokenNames`, medição em `reports/app/VOZ-MOTORES-2026-12-29.md`); resposta ao chamado (`voice/WakeReply`, `Listener.Sink.onCalled`) e respostas faladas de fábrica; perfis e tratamentos (`context/Personality`); briefing, clima, notícias e assuntos (`core/DayBriefing`, `knowledge/DayNews`, prova com os sites reais: `DayNewsLiveIT -Delx.live=true`). **Falta no aparelho:** pedido completo com outro aplicativo na frente e com a tela apagada, "IT" e "FF" em voz humana, HyperOS com e sem "abrir janelas em segundo plano". O tempo em que a fala do ELONEXT fecha o microfone também só se mede lá.
 - **Próxima ação:** o proprietário roda uma vez `CONFIGURAR.cmd` do assinador no computador que tem a chave e autoriza o código em Painel, Versões. Dali em diante cada versão aprovada é assinada e publicada sozinha. Depois, gravar as animações no POCO com `tools/homologation/GRAVAR.cmd`.
 
 ```bash

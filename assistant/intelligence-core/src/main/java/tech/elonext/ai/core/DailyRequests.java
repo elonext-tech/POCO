@@ -54,7 +54,7 @@ final class DailyRequests {
         String note = req.can(Request.MEMORY_WRITE) ? notes.handle(original) : null;
         if (note != null) return say(req, t0, "notes", note);
         Matcher m;
-        if (DAY.matcher(t).matches()) return say(req, t0, "day", summary());
+        if (DAY.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate()));
         if (TASKS.matcher(t).matches()) {
             List<Reminders.Item> open = undated();
             return say(req, t0, "tasks", open.isEmpty() ? "Você não tem tarefas abertas. Diga \"cria uma tarefa\" e o que é." : "Suas tarefas:" + bullets(open));
@@ -159,20 +159,22 @@ final class DailyRequests {
         return l;
     }
 
-    private String summary() {
+    /** Today, with what is late, or another day alone. */
+    String summary(LocalDate day) {
         ZonedDateTime now = Instant.ofEpochMilli(ai.now()).atZone(ai.zone());
-        long end = now.toLocalDate().plusDays(1).atStartOfDay(now.getZone()).toInstant().toEpochMilli();
-        StringBuilder b = new StringBuilder("Seu dia, " + new String[] {"segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"}[now.getDayOfWeek().getValue() - 1] + ", " + now.getDayOfMonth() + "/" + now.getMonthValue() + ":");
+        boolean today = day.equals(now.toLocalDate());
+        long from = today ? 0 : day.atStartOfDay(now.getZone()).toInstant().toEpochMilli(), end = day.plusDays(1).atStartOfDay(now.getZone()).toInstant().toEpochMilli();
+        StringBuilder b = new StringBuilder("Seu dia, " + new String[] {"segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"}[day.getDayOfWeek().getValue() - 1] + ", " + day.getDayOfMonth() + "/" + day.getMonthValue() + ":");
         DeviceCommands.Executor dx = ai.deviceExec();
         String why = dx == null ? "sem acesso ao aparelho" : dx.missing(DeviceCommands.Kind.CALENDAR);
-        if (why == null) b.append("\n").append(DeviceTools.run(dx, DeviceCommands.parse("o que eu tenho na agenda hoje"), null).text);
+        if (why == null) b.append("\n").append(DeviceTools.run(dx, DeviceCommands.parse("o que eu tenho na agenda " + (today ? "hoje" : "amanha")), null).text);
         else b.append("\nAgenda: ainda não posso ler. Diga \"o que eu tenho na agenda hoje\" para liberar.");
         StringBuilder due = new StringBuilder();
-        for (Reminders.Item i : ai.reminders.pending()) if (i.due != null && i.due < end) {
+        for (Reminders.Item i : ai.reminders.pending()) if (i.due != null && i.due >= from && i.due < end) {
             ZonedDateTime at = Instant.ofEpochMilli(i.due).atZone(now.getZone());
             due.append("\n• ").append(at.isBefore(now) ? "atrasado, " : "").append(String.format(Locale.ROOT, "%02d:%02d", at.getHour(), at.getMinute())).append(" ").append(i.title);
         }
-        b.append(due.length() == 0 ? "\nLembretes: nenhum para hoje." : "\nLembretes:" + due);
+        b.append(due.length() == 0 ? today ? "\nLembretes: nenhum para hoje." : "\nLembretes: nenhum." : "\nLembretes:" + due);
         List<Reminders.Item> tasks = undated();
         b.append(tasks.isEmpty() ? "\nTarefas: nenhuma aberta." : "\nTarefas:" + bullets(tasks));
         int shop = notes.of("compras").size();

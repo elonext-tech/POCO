@@ -1,5 +1,22 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.3 (em homologação)
+
+- Responde quando você chama, com o aplicativo aberto ou não: "IT." e ouve "Fala, senhor." na voz TITAN ou NOVA, e já pode pedir. "IT, abre o WhatsApp" não precisa de segunda chamada: diz "Pode deixar", executa e só depois conta o resultado.
+- Causa do "ouve mas não responde": as respostas por voz vinham desligadas de fábrica e o nome sozinho não tinha resposta. Agora vêm ligadas. Quem prefere silêncio liga o Modo silencioso em Ajustes.
+- Para abrir aplicativos com outra tela na frente, o Android exige "Sobrepor a outros apps" ou ser o assistente do celular. O ELONEXT pede isso uma vez, ao ligar a escuta e na configuração inicial.
+- Personalidades: Signature, Companheiro, Bem-humorado, Executivo, Gamer, Carinhoso, Mínimo e Do meu jeito. Você escolhe os tratamentos (senhor, meu rei, chefe, rainha...) e pode escrever as próprias respostas ao chamado.
+- "Bom dia, IT" traz agenda, lembretes e tarefas; "Boa noite, IT" mostra o que foi concluído e o dia seguinte. Clima e notícias entram só se você permitir.
+- "Vai chover hoje?", "me atualiza sobre o mundo", "notícias de economia": dados da internet com fonte, data e hora. Sem resposta da fonte, o ELONEXT diz que não conseguiu.
+- "Me avise quando houver novidades sobre" um assunto: confere de hora em hora e avisa uma vez por notícia, fora do horário de silêncio.
+- Entende melhor com barulho: o reconhecedor compara mais de uma hipótese antes de escrever a frase.
+- "IT", "FF", "Zap" e nomes: quando o pedido não é entendido, o mesmo áudio é ouvido de novo sabendo quais aplicativos você tem e quais pessoas você ensinou. Não é preciso repetir a frase.
+- Um nome só vale quando forma um pedido conhecido e parecido com o que foi ouvido. Na dúvida, o ELONEXT pergunta em vez de agir.
+- Diga "lembre que minha irmã se chama Kauane" e o nome passa a ajudar a escuta. A lista fica no celular, e os contatos do Android continuam sem ser lidos.
+- Nenhum modelo nem biblioteca a mais: Vosk, whisper.cpp e um detector de palavra-chave foram medidos e não ajudaram (`reports/app/VOZ-MOTORES-2026-12-29.md`).
+- Para interromper uma resposta, toque no robô. Interromper falando é opcional, em Voz, porque usa um microfone que ouve menos de longe.
+- Instala por cima da 0.18.2: mesmo pacote, certificado, permissões e dados.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.18.2 (em homologação)
 
 - Cápsula GHOST ONE animada com o robô original, no lugar do ícone X: pulso ao acordar, respiração em espera, barras azuis que seguem o microfone, pontos ao pensar, anel ao executar, barras laranja que seguem a voz, confirmação breve e "tentar de novo".

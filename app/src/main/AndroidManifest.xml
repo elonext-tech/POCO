@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- Only for model downloads the owner starts in Modelos. Nothing else uses the network. -->
+    <!-- Só para o que o dono pede ou liga: modelos, NEXUS, atualizações, pesquisa, clima e notícias. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- Voice input (own offline recognizer, or the system one as fallback); asked at first use. -->

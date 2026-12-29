@@ -482,7 +482,7 @@ public final class DeviceCommands {
             "free fires", "fee fire", "free fear", "free fearing", "free feed", "free fee", "feefee", "fi fire", "free faier", "fri faier", "uff", "frifiri", "fri firi");
         nick("free fire max", "ff max", "ffm", "efe efe max", "efi efi max", "fri fire max", "free faire max", "freefire max", "free fire maximo");
         // The last lines of WhatsApp and Free Fire are what the recognizer wrote for them in T67 (docs/TEST_REPORT.md).
-        nick("whatsapp", "zap", "zapzap", "zap zap", "uatizap", "uotizapi", "watizap", "zapi", "uats", "uatsap", "uatzap", "uotsap", "uotizap", "whats", "whats app", "watsapp", "wpp",
+        nick("whatsapp", "zap", "zapzap", "zap zap", "zapsap", "zap sap", "uatizap", "uotizapi", "watizap", "zapi", "uats", "uatsap", "uatzap", "uotsap", "uotizap", "whats", "whats app", "watsapp", "wpp",
             "wp", "w p", "w p p", "wwp", "wpc", "dablio pe pe", "dabliu pe pe", "dablio p p", "dabliu p p", "what s app", "what s up", "whats up", "whatsup", "what app", "whatsapps",
             "ozap", "o zap", "zaps", "zape", "zapy", "zappy", "zapi zapi", "os api", "usar", "uats app", "uatizapi", "zapi zap", "whatsapp messenger");
         nick("whatsapp business", "zap business", "whats business", "zap comercial");

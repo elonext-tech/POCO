@@ -77,13 +77,20 @@ public final class SherpaVoice {
     }
 
     /** NeMo Parakeet TDT 0.6B v3 int8 (25 European languages, pt included): transducer. */
-    public static SpeechEngines.Recognizer parakeet(File dir, int threads) {
+    public static SpeechEngines.Recognizer parakeet(File dir, int threads) { return parakeet(dir, null, threads); }
+
+    /**
+     * With {@code vocab} (the pieces of tokens.txt with their order as weight, kept in the app's own files) the same engine
+     * can also be told names that may be in the audio; it then keeps several hypotheses instead of one.
+     */
+    public static SpeechEngines.Recognizer parakeet(File dir, String vocab, int threads) {
         OfflineTransducerModelConfig t = OfflineTransducerModelConfig.builder()
                 .setEncoder(need(dir, "encoder.int8.onnx")).setDecoder(need(dir, "decoder.int8.onnx"))
                 .setJoiner(need(dir, "joiner.int8.onnx")).build();
-        OfflineModelConfig m = OfflineModelConfig.builder().setTransducer(t).setTokens(need(dir, "tokens.txt"))
-                .setModelType("nemo_transducer").setNumThreads(threads).setDebug(false).build();
-        return recognizer(inApp(dir), "parakeet", m);
+        OfflineModelConfig.Builder m = OfflineModelConfig.builder().setTransducer(t).setTokens(need(dir, "tokens.txt"))
+                .setModelType("nemo_transducer").setNumThreads(threads).setDebug(false);
+        if (vocab != null) m.setModelingUnit("bpe").setBpeVocab(vocab);
+        return recognizer(inApp(dir), "parakeet", m.build(), vocab != null);
     }
 
     /** Whisper (multilingual) forced to Portuguese: lighter fallback for the Lite pack. */
@@ -98,16 +105,20 @@ public final class SherpaVoice {
         return recognizer(inApp(dir), "whisper-" + size + "-int8", m);
     }
 
-    static SpeechEngines.Recognizer recognizer(boolean inApp, final String id, OfflineModelConfig m) {
+    static SpeechEngines.Recognizer recognizer(boolean inApp, String id, OfflineModelConfig m) { return recognizer(inApp, id, m, false); }
+
+    private static SpeechEngines.Recognizer recognizer(boolean inApp, final String id, OfflineModelConfig m, final boolean names) {
         OfflineRecognizerConfig cfg = OfflineRecognizerConfig.builder()
                 .setFeatureConfig(FeatureConfig.builder().setSampleRate(SpeechEngines.SAMPLE_RATE).setFeatureDim(80).build())
-                .setOfflineModelConfig(m).setDecodingMethod("greedy_search").build();
+                .setOfflineModelConfig(m).setDecodingMethod(names ? "modified_beam_search" : "greedy_search").setHotwordsScore(1.5f).build();
         final OfflineRecognizer r = inApp ? new OfflineRecognizer(assets, cfg) : new OfflineRecognizer(cfg);
         return Guarded.recognizer(new SpeechEngines.Recognizer() {
             @Override public String id() { return id; }
-            @Override public String transcribe(float[] pcm, int sampleRate) {
+            @Override public boolean usesNames() { return names; }
+            @Override public String transcribe(float[] pcm, int sampleRate) { return transcribe(pcm, sampleRate, ""); }
+            @Override public String transcribe(float[] pcm, int sampleRate, String said) {
                 if (pcm.length < sampleRate / 10) return "";
-                OfflineStream s = r.createStream();
+                OfflineStream s = names && !said.isEmpty() ? r.createStream(said) : r.createStream();
                 try {
                     s.acceptWaveform(pcm, sampleRate);
                     r.decode(s);

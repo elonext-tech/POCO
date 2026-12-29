@@ -43,6 +43,8 @@ public final class Listener {
          */
         default void onPartial(String stable, String tentative) { onPartial((stable + " " + tentative).trim()); }
         default void onWake() {}
+        /** Only the name was said, no order with it: the moment to say "fala, senhor" and go on listening. */
+        default void onCalled() {}
         /** A turn for the assistant (wake word already removed). */
         void onTurn(String text, VoiceDiagnostics.Turn diagnostics);
         default void onIgnored(VoiceDiagnostics.Turn diagnostics) {}
@@ -144,6 +146,13 @@ public final class Listener {
     /** Turns on the second look at short sentences nobody would understand; null (default) keeps one recognition per turn. */
     public void setSettled(java.util.function.Predicate<String> p) { settled = p; }
 
+    private volatile java.util.function.Supplier<String> names = () -> "";
+    /** Names of apps and people ({@link SpokenNames}) for the second look; asked for only when one happens. */
+    public void setNames(java.util.function.Supplier<String> s) { names = s == null ? () -> "" : s; }
+
+    /** Least closeness between the two readings: an order that does not sound like what was heard first is ambiguous. */
+    static final double SAME_SOUND = 0.5;
+
     /** Longest turn heard twice: an everyday order is short, and a long one is not worth a second wait. */
     static final int SECOND_LOOK_MAX_SAMPLES = SpeechEngines.SAMPLE_RATE * 3;
     static final int ROOM_SAMPLES = SpeechEngines.SAMPLE_RATE;
@@ -160,7 +169,8 @@ public final class Listener {
         java.util.function.Predicate<String> ok = settled;
         if (ok == null || pcm.length > SECOND_LOOK_MAX_SAMPLES || segmentVoicedMs < 200) return text;
         WakeWord.Match m = called(text);
-        if (mode == Mode.WAKE && !m.found) return text;
+        if (mode == Mode.WAKE && !m.found && !wake.maybe(text)) return text;
+        if (mode == Mode.WAKE && !m.found) return withNames(pcm, text, ok);
         String order = m.found ? m.command : text;
         if (m.found && order.isEmpty() || order.split("\\s+").length > 9 || ok.test(order)) return text;
         // The third look only for a couple of words, where the language is hardest to tell.
@@ -170,7 +180,22 @@ public final class Listener {
             WakeWord.Match n = called(again);
             if (!again.isEmpty() && (mode != Mode.WAKE || n.found) && ok.test(n.found ? n.command : again)) return again;
         }
-        return text;
+        return withNames(pcm, text, ok);
+    }
+
+    /**
+     * The same audio once more, now telling the engine which names may be in it ("abre o FS" → "abre o FF"). Always told, it
+     * writes names nobody said ("que dia é?" → "Pedro"), so this comes last and counts only as a known order that sounds
+     * like the first reading; otherwise the first one stays and the assistant asks, as before.
+     */
+    private String withNames(float[] pcm, String text, java.util.function.Predicate<String> ok) {
+        String said = asr.usesNames() ? names.get() : "";
+        if (said.isEmpty()) return text;
+        secondLooks++;
+        String again = asr.transcribe(withTail(pcm), SpeechEngines.SAMPLE_RATE, said).trim();
+        WakeWord.Match n = called(again);
+        if (again.isEmpty() || mode == Mode.WAKE && !n.found || !ok.test(n.found ? n.command : again)) return text;
+        return HeardRepair.closeness(text, again) >= SAME_SOUND ? again : text;
     }
 
     /** A little quiet after the last word: without it the recognizer may leave the word unfinished ("trinta por c"). */
@@ -551,14 +576,18 @@ public final class Listener {
             lastActivity = clock.now();
             setMode(Mode.SESSION);
             sink.onWake();
-            if (m.command.isEmpty()) { d.reason = "palavra de ativação: sessão aberta"; diagnostics.add(d); return; }
+            if (m.command.isEmpty() && greets(text)) { diagnostics.add(d); sink.onTurn(greeting(text), d); return; }
+            if (m.command.isEmpty()) { d.reason = "palavra de ativação: sessão aberta"; diagnostics.add(d); sink.onCalled(); return; }
             text = m.command;
         } else if (mode == Mode.PUSH_TO_TALK) {
             setMode(idleMode);
         } else {
             // In a session the owner may still say the name; drop it so it does not reach the intent.
             WakeWord.Match m = called(text);
-            if (m.found && m.score >= 0.85) { if (m.command.isEmpty()) { lastActivity = clock.now(); d.reason = "só o nome"; diagnostics.add(d); return; } text = m.command; }
+            if (m.found && m.score >= 0.85) {
+                if (m.command.isEmpty() && !greets(text)) { lastActivity = clock.now(); d.reason = "só o nome"; diagnostics.add(d); sink.onCalled(); return; }
+                text = m.command.isEmpty() ? greeting(text) : m.command;
+            }
             lastActivity = clock.now();
         }
         diagnostics.add(d);
@@ -572,4 +601,9 @@ public final class Listener {
 
     public FrontEnd frontEnd() { return frontEnd; }
     public Endpointer endpointer() { return endpointer; }
+
+    private static final java.util.regex.Pattern GREETS = java.util.regex.Pattern.compile("^\\W*(bom dia|boa tarde|boa noite)\\b", java.util.regex.Pattern.CASE_INSENSITIVE);
+    /** "Bom dia, IT": the name comes after what is said, which is a request of its own. */
+    private static boolean greets(String text) { return GREETS.matcher(text).find(); }
+    private static String greeting(String text) { java.util.regex.Matcher m = GREETS.matcher(text); return m.find() ? m.group(1) : text; }
 }

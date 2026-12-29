@@ -168,6 +168,8 @@ class VoiceCoreTest {
         public void onTurn(String t, VoiceDiagnostics.Turn d) { turns.add(t); }
         public void onIgnored(VoiceDiagnostics.Turn d) { ignored.add(d); }
         public void onWake() { wakes++; }
+        int called;
+        public void onCalled() { called++; }
     }
 
     static void say(Listener l, long[] clock, double speechSeconds, double amp) {
@@ -194,6 +196,7 @@ class VoiceCoreTest {
         say(l, clock, 0.8, 0.2);                   // só o nome: abre a sessão
         assertEquals(Listener.Mode.SESSION, l.mode());
         assertEquals(1, rec.wakes);
+        assertEquals(1, rec.called);               // chamado e nada mais: é a hora de responder
         say(l, clock, 1.2, 0.2);                   // na sessão, sem o nome
         assertEquals(Collections.singletonList("e amanhã vai chover?"), rec.turns);
         say(l, clock, 1.2, 0.2);                   // o nome dito de novo é retirado do comando
@@ -220,6 +223,31 @@ class VoiceCoreTest {
         assertEquals(Listener.Mode.PAUSED, l.mode());
         say(l, clock, 1.0, 0.2);
         assertEquals(1, rec.turns.size());
+    }
+
+    @Test
+    void theNameAloneIsAnsweredAlsoInsideASessionAndNotWhenAnOrderCameWithIt() {
+        Script asr = new Script("Elonext, apaga a luz", "Elonext", "Elonext");
+        Rec rec = new Rec(); long[] clock = {0};
+        Listener l = listener(asr, rec, clock, new VoiceDiagnostics(), new FrontEnd(0));
+        say(l, clock, 1.2, 0.2);
+        assertEquals(1, rec.wakes); assertEquals(0, rec.called);
+        assertEquals(Collections.singletonList("apaga a luz"), rec.turns);
+        say(l, clock, 0.8, 0.2); say(l, clock, 0.8, 0.2);
+        assertEquals(2, rec.called);
+        assertEquals(1, rec.turns.size());
+    }
+
+    @Test
+    void aGreetingWithTheNameAfterItIsARequest() {
+        for (String said : new String[] {"Bom dia, IT.", "Boa noite, Jarvis", "Bom dia, Elonext!"}) {
+            Rec rec = new Rec(); long[] clock = {0}; Endpointer.Config cfg = new Endpointer.Config();
+            Listener l = new Listener(new FakeVad(), new Script(said, said), new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(WakeWord.DEFAULT_NAMES), new VoiceDiagnostics(), rec, () -> clock[0], cfg);
+            say(l, clock, 1.2, 0.2); say(l, clock, 1.2, 0.2);
+            String hi = said.substring(0, said.indexOf(','));
+            assertEquals(Arrays.asList(hi, hi), rec.turns, said);
+            assertEquals(0, rec.called);
+        }
     }
 
     @Test
@@ -383,6 +411,48 @@ class VoiceCoreTest {
         feedSeconds(l, 1.0, 0.2);
         feedSeconds(l, 2.0, 0);
         assertEquals(1, sure.lengths.size(), "sem dúvida, sem segunda leitura");
+    }
+
+    /** The recognizer scripted by what it hears without help and with the names. */
+    private static final class Named implements SpeechEngines.Recognizer {
+        final String plain, helped; final List<String> names = new ArrayList<>();
+        Named(String plain, String helped) { this.plain = plain; this.helped = helped; }
+        @Override public String id() { return "nomes"; }
+        @Override public String transcribe(float[] pcm, int rate) { return plain; }
+        @Override public String transcribe(float[] pcm, int rate, String n) { names.add(n); return helped; }
+        @Override public boolean usesNames() { return true; }
+        @Override public void close() { }
+    }
+
+    private static List<String> namedTurn(Named asr, boolean waiting) {
+        Rec rec = new Rec();
+        Listener l = new Listener(new FakeVad(), asr, new FrontEnd(0), new Endpointer(new Endpointer.Config(), 512, 16000), WakeWord.fromList("it,elonext"), new VoiceDiagnostics(), rec, () -> 0L, new Endpointer.Config());
+        l.setSettled(t -> t.toLowerCase().startsWith("abre o ff") || t.toLowerCase().startsWith("abre o zap"));
+        l.setNames(() -> "zap/FF/Kauã");
+        if (!waiting) l.startSession();
+        feedSeconds(l, 1.0, 0.2);
+        feedSeconds(l, 2.0, 0);
+        return rec.turns;
+    }
+
+    @Test
+    void theSameAudioIsHeardAgainWithTheNamesOnlyWhenItWasNotUnderstood() {
+        Named doubt = new Named("Abre o FS.", "Abre o FF.");
+        assertEquals(Collections.singletonList("Abre o FF."), namedTurn(doubt, false));
+        assertEquals(Collections.singletonList("zap/FF/Kauã"), doubt.names);
+        Named sure = new Named("Abre o zap.", "Abre o FF.");
+        assertEquals(Collections.singletonList("Abre o zap."), namedTurn(sure, false));
+        assertTrue(sure.names.isEmpty(), "entendeu de primeira: nenhuma segunda leitura");
+        assertEquals(Collections.singletonList("Que dia"), namedTurn(new Named("Que dia", "Pedro"), false), "nome inventado não vira pedido");
+        assertEquals(Collections.singletonList("Não sei se vou lá"), namedTurn(new Named("Não sei se vou lá", "Abre o FF."), false), "pedido que não soa como o que foi ouvido é ambíguo: não executa");
+    }
+
+    @Test
+    void theNameWrittenWrongIsHeardAgainOnlyWhenItCouldBeTheName() {
+        assertEquals(Collections.singletonList("abre o zap."), namedTurn(new Named("Haiti abruz zap.", "IT, abre o zap."), true));
+        Named talk = new Named("Ontem choveu muito na serra", "IT, abre o zap.");
+        assertTrue(namedTurn(talk, true).isEmpty());
+        assertTrue(talk.names.isEmpty(), "conversa alheia não ganha segunda leitura");
     }
 
     @Test

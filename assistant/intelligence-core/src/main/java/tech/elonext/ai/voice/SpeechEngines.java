@@ -24,6 +24,10 @@ public final class SpeechEngines {
     public interface Recognizer extends AutoCloseable {
         String id();
         String transcribe(float[] pcm, int sampleRate);
+        /** The same with names that may have been said ({@link SpokenNames}); an engine that cannot use them hears as always. */
+        default String transcribe(float[] pcm, int sampleRate, String names) { return transcribe(pcm, sampleRate); }
+        /** Whether the names make any difference to this engine, so nobody waits for a second reading equal to the first. */
+        default boolean usesNames() { return false; }
         /** False while the model still has to be loaded, so nobody waits for it before it is needed. Never blocks. */
         default boolean ready() { return true; }
         @Override void close();
@@ -73,6 +77,10 @@ public final class SpeechEngines {
             @Override public String transcribe(float[] pcm, int sampleRate) {
                 return asr.transcribe(denoiser.denoise(pcm, sampleRate), sampleRate);
             }
+            @Override public String transcribe(float[] pcm, int sampleRate, String names) {
+                return asr.transcribe(denoiser.denoise(pcm, sampleRate), sampleRate, names);
+            }
+            @Override public boolean usesNames() { return asr.usesNames(); }
             @Override public void close() {
                 try { asr.close(); } finally { denoiser.close(); }
             }

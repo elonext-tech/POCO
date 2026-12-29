@@ -21,7 +21,7 @@ final class SetupFlow {
     private static final int STEPS = 6;
     private final MainActivity a;
     private final Core core;
-    private final LinearLayout box;
+    private LinearLayout box;
     private final ScrollView scroll;
     private int step;
 
@@ -73,6 +73,19 @@ final class SetupFlow {
         Ui.add(box, slot);
     }
 
+    /** Each detail, only for who chose "do meu jeito": the ready manners already set them. */
+    private void fine(android.widget.FrameLayout slot, tech.elonext.ai.context.Personality now) {
+        slot.removeAllViews();
+        if (now.profile != tech.elonext.ai.context.Personality.Profile.CUSTOM) return;
+        LinearLayout all = box, mine = Ui.column(a);
+        box = mine;
+        pick("Tom", new String[] {"Descontraído", "Natural", "Formal"}, now.formality, i -> now.formality = i);
+        pick("Tamanho das respostas", new String[] {"Curto", "Médio", "Detalhado"}, now.length, i -> now.length = i);
+        pick("Humor", new String[] {"Nenhum", "Discreto", "Leve"}, now.humor, i -> now.humor = i);
+        box = all;
+        slot.addView(mine);
+    }
+
     private void choices(android.widget.FrameLayout slot, String[] items, String chosen, java.util.function.IntConsumer change) {
         slot.removeAllViews();
         slot.addView(Ui.segmented(a, items, chosen, n -> { change.accept(java.util.Arrays.asList(items).indexOf(n)); choices(slot, items, n, change); }));
@@ -114,12 +127,14 @@ final class SetupFlow {
             }
             case 1: {
                 question("Vamos nos apresentar", "Tudo aqui fica neste celular e pode mudar depois em Ajustes.");
-                EditText owner = Ui.input(a, "Como devo te chamar? (opcional)", false), mine = Ui.input(a, "Que nome você me dá?", false), wake = Ui.input(a, "Palavras de ativação, separadas por vírgula", false);
+                EditText owner = Ui.input(a, "Como devo te chamar? (opcional)", false), mine = Ui.input(a, "Que nome você me dá?", false), wake = Ui.input(a, "Palavras de ativação, separadas por vírgula", false), ways = Ui.input(a, "senhor, meu rei, chefe, rainha…", false);
                 owner.setText(now.ownerTreatment); mine.setText(now.assistantName); wake.setText(core.voice().wakeNames());
-                named("Seu nome", owner); named("Nome do assistente", mine); named("Palavras de ativação", wake);
+                ways.setText(String.join(", ", now.treatments));
+                named("Seu nome", owner); named("Tratamentos de que você gosta (opcional)", ways); named("Nome do assistente", mine); named("Palavras de ativação", wake);
                 Ui.add(box, Ui.muted(a, "O nome aparece nas respostas. A palavra de ativação é o que você diz para eu começar a ouvir. " + VoiceStack.NAMES_HINT));
                 save = () -> {
                     now.ownerTreatment = text(owner);
+                    now.treatments = tech.elonext.ai.context.Personality.list(ways.getText().toString(), 8, 40);
                     now.assistantName = text(mine).isEmpty() ? "ELONEXT" : text(mine);
                     core.ai.setPersonality(now);
                     if (!text(wake).isEmpty()) core.prefs.edit().putString("voice_wake", wake.getText().toString().trim()).apply();
@@ -139,7 +154,7 @@ final class SetupFlow {
                 Ui.add(box, Ui.button(a, "Ouvir esta voz", false, v -> a.hear(chosen[0], speed[0])));
                 Switch speak = Ui.target(new Switch(a));
                 speak.setText("Responder em voz alta quando eu usar a voz"); speak.setTextColor(Ui.TEXT); speak.setTextSize(16);
-                speak.setChecked(core.prefs.getBoolean("voice_speak", false));
+                speak.setChecked(core.voice().spokenAnswers());
                 Ui.add(box, speak);
                 Ui.add(box, Ui.muted(a, "Desligado, respondo só por texto. Por enquanto a voz e os comandos funcionam em português do Brasil."));
                 save = () -> { core.voice().setProfile(chosen[0]); core.prefs.edit().putFloat("voice_speed", speed[0]).putBoolean("voice_speak", speak.isChecked()).apply(); };
@@ -147,9 +162,15 @@ final class SetupFlow {
             }
             case 3: {
                 question("Meu jeito de responder", "Você também muda isso falando, como em \u201cresponda mais curto\u201d.");
-                pick("Tom", new String[] {"Descontraído", "Natural", "Formal"}, now.formality, i -> now.formality = i);
-                pick("Tamanho das respostas", new String[] {"Curto", "Médio", "Detalhado"}, now.length, i -> now.length = i);
-                pick("Humor", new String[] {"Nenhum", "Discreto", "Leve"}, now.humor, i -> now.humor = i);
+                tech.elonext.ai.context.Personality.Profile[] all = tech.elonext.ai.context.Personality.Profile.values();
+                String[] labels = new String[all.length];
+                for (int i = 0; i < all.length; i++) labels[i] = all[i].label;
+                TextView manner = Ui.muted(a, now.profile.about);
+                android.widget.FrameLayout fine = new android.widget.FrameLayout(a);
+                pick("Personalidade", labels, now.profile.ordinal(), i -> { now.apply(all[i]); manner.setText(all[i].about); fine(fine, now); });
+                Ui.add(box, manner);
+                fine(fine, now);
+                Ui.add(box, fine);
                 Switch learn = Ui.target(new Switch(a));
                 learn.setText("Aprender com o que você me ensina"); learn.setTextColor(Ui.TEXT); learn.setTextSize(16);
                 learn.setChecked(!core.prefs.getBoolean("learning_paused", false));
@@ -169,7 +190,19 @@ final class SetupFlow {
                 looks.addView(Ui.switchRow(a, R.drawable.robot_line, "GHOST ONE", on -> on ? "Cápsula com o que estou fazendo" : "Cápsula escondida", ghost, on -> core.prefs.edit().putBoolean(GhostScreen.PREF, on).apply()));
                 HubScreen.calm(a, core, looks);
                 Ui.add(box, looks);
+                EditText city = Ui.input(a, "Sua cidade (opcional)", false);
+                city.setText(core.ai.day.city());
+                Switch web = Ui.target(new Switch(a));
+                web.setText("Clima e notícias no \"Bom dia\""); web.setTextColor(Ui.TEXT); web.setTextSize(16);
+                web.setChecked(core.ai.day.online());
+                Ui.add(box, web); named("Cidade para o clima", city);
+                Ui.add(box, Ui.muted(a, "Vêm da internet: Agência Brasil, ONU News e MET Norway. Só a posição aproximada da cidade sai do celular."));
+                save = () -> { core.ai.day.setOnline(web.isChecked()); core.ai.day.setCity(text(city)); };
                 Ui.add(box, Ui.button(a, "Escolher como assistente do celular", true, v -> a.show("Assistente do Android")));
+                if (!GhostOverlay.allowed(a)) {
+                    Ui.add(box, Ui.button(a, "Permitir abrir aplicativos por voz", false, v -> PermissionCenter.open(a, GhostOverlay.settings(a), PermissionCenter.app(a))));
+                    Ui.add(box, Ui.muted(a, "Sem ser o assistente do celular nem ter \"Sobrepor a outros apps\", ouço fora do aplicativo, mas o Android não me deixa abrir nada."));
+                }
                 Ui.add(box, Ui.button(a, "Ver permissões", false, v -> a.show(PermissionCenter.SCREEN)));
                 break;
             }

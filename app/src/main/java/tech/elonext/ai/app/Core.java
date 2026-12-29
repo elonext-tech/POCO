@@ -124,6 +124,7 @@ final class Core {
         updates = new Updates(this, c, BuildConfig.NEXUS_URL);
         nexus = new Nexus(this, c);       // the same: off until the owner enters an account
         ai.setCentral(new tech.elonext.ai.nexus.CentralChain(central.client, nexus.central()));
+        ai.day.setWeb(WikipediaOnline.pages(c));     // weather and news, when asked for or allowed in the briefing
         ai.setOnlineSource(new WikipediaOnline(c));   // used only if the owner turns online search on (off by default)
         fullCatalog = new java.util.ArrayList<>(Central.models(c, asset(c, "models.json")));
         List<String> carried = carried(c);

@@ -42,15 +42,17 @@ class HumanCommandsIT {
         Assumptions.assumeTrue(!m.isEmpty() && !h.isEmpty(), "modelos ou corpus ausentes");
         List<Object> clips = (List<Object>) Json.parse(new String(Files.readAllBytes(new File(h, "ajuste.json").toPath()), StandardCharsets.UTF_8));
         long[] sent = {0}, total = {0}; int[] calls = {0}; List<String> answered = new ArrayList<>();
-        try (SpeechEngines.Recognizer real = SherpaVoice.parakeet(new File(m, "parakeet-tdt-0.6b-v3-int8.d"), 4); SpeechEngines.Vad vad = SherpaVoice.silero(new File(m, "silero-vad-v5.bin"), 1)) {
+        try (SpeechEngines.Recognizer real = installed(new File(m)); SpeechEngines.Vad vad = SherpaVoice.silero(new File(m, "silero-vad-v5.bin"), 1)) {
             SpeechEngines.Recognizer asr = new SpeechEngines.Recognizer() {
                 @Override public String id() { return real.id(); }
                 @Override public String transcribe(float[] p, int r) { sent[0] += p.length; calls[0]++; return real.transcribe(p, r); }
+                @Override public String transcribe(float[] p, int r, String n) { sent[0] += p.length; calls[0]++; return real.transcribe(p, r, n); }
+                @Override public boolean usesNames() { return real.usesNames(); }
                 @Override public void close() { }
             };
             Endpointer.Config cfg = new Endpointer.Config();
             Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(null), new VoiceDiagnostics(), (t, d) -> answered.add(t), () -> 0L, cfg);
-            l.setWholeOrder(KNOWS::wholeOrder); l.setSettled(KNOWS::knownOrder);
+            l.setWholeOrder(KNOWS::wholeOrder); l.setSettled(KNOWS::understood); l.setNames(HumanCommandsIT::names);
             int k = 0;
             for (Object o : clips) {
                 Wav.Audio a;
@@ -86,7 +88,7 @@ class HumanCommandsIT {
                 @Override public void onWake() { woke.add("?"); }
                 @Override public void onTurn(String t, VoiceDiagnostics.Turn d) { woke.add(d.text); }
             }, () -> now[0], cfg);
-            l.setWholeOrder(KNOWS::wholeOrder); l.setSettled(KNOWS::knownOrder);
+            l.setWholeOrder(KNOWS::wholeOrder); l.setSettled(KNOWS::understood); l.setNames(HumanCommandsIT::names);
             for (File w : wavs) {
                 Wav.Audio a;
                 try (InputStream in = Files.newInputStream(w.toPath())) { a = Wav.read(in); }
@@ -108,9 +110,21 @@ class HumanCommandsIT {
     /** Another recognizer of the same kind to compare, or empty for the one the app installs. */
     private static String asrDir() { return System.getProperty("elx.human.asr", ""); }
 
+    /** The app's recognizer; -Delx.names=false hears without the names, to compare. */
+    static SpeechEngines.Recognizer installed(File models) {
+        boolean on = !"false".equals(System.getProperty("elx.names"));
+        return SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), on ? new File("../../app/src/main/assets/elonext/voz/parakeet.vocab").getAbsolutePath() : null, Integer.getInteger("elx.threads", 4));
+    }
+
+    /** The app's list for the phone of these tests, plus names of people nobody says in the recordings. */
+    static String names() {
+        return SpokenNames.list(WakeWord.names(null), SpokenCommandsIT.APPS.keySet(), Arrays.asList(("Adriana,Alessandra,Anderson,Beatriz,Bento,Breno,Caio,Cecília,Daiane,Débora,Denise,Douglas,Edivaldo,Elaine,Emerson,Érica,Evandro,"
+            + "Fabiana,Gilson,Gisele,Heitor,Hélio,Igor,Irene,Isis,Ivan,Jaqueline,Jéssica,Josué,Júlio,Keila,Laís,Leandro,Lívia,Lorena,Luana,Maicon,Márcia,Mirela,Murilo,Kauã,Thaynara,Wesley,Jhenifer,Dona Lurdes,Seu Zé").split(",")));
+    }
+
     /** The recognizer under test, chosen by the folder's name; only Parakeet and Whisper base are offered by the app. */
     private static SpeechEngines.Recognizer recognizer(File models) {
-        if (asrDir().isEmpty()) return SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), 4);
+        if (asrDir().isEmpty()) return installed(models);
         File d = new File(asrDir());
         if (d.getName().contains("whisper")) return SherpaVoice.whisper(d, d.getName().contains("small") ? "small" : "base", 4);
         if (!d.getName().contains("qwen")) return SherpaVoice.parakeet(d, 4);
@@ -127,6 +141,11 @@ class HumanCommandsIT {
     }
 
     static final tech.elonext.ai.core.Intelligence KNOWS = SpokenCommandsIT.assistant(new ArrayList<>());
+    static {
+        // What an owner tells once; every recording of these names is synthetic, and none is in the human corpus.
+        for (String f : new String[] {"meu amigo se chama Kauã", "minha amiga se chama Thaynara", "meu primo se chama Wesley", "minha prima se chama Jhenifer", "minha avó se chama Dona Lurdes"})
+            KNOWS.handle(tech.elonext.ai.core.Request.text("lembre que " + f), null);
+    }
 
     @SuppressWarnings("unchecked")
     private static void listen(File models, File corpus, String set, File cache) throws IOException {
@@ -147,7 +166,7 @@ class HumanCommandsIT {
                 Listener l = new Listener(vad, asr, new FrontEnd(0), new Endpointer(cfg, 512, 16000), WakeWord.fromList(null), new VoiceDiagnostics(),
                     (t, d) -> { turns.add(t); took.add(d.recognizeMs); }, () -> 0L, cfg);
                 l.setWholeOrder(KNOWS::wholeOrder);
-                l.setSettled(KNOWS::knownOrder);
+                l.setSettled(KNOWS::understood); l.setNames(HumanCommandsIT::names);
                 l.startSession();
                 float[] padded = new float[x.length + 40000];
                 System.arraycopy(x, 0, padded, 8000, x.length);
