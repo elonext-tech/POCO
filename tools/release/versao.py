@@ -29,7 +29,7 @@ def novidades(texto, limite=3500):
 def main():
     servidor, saida = sys.argv[1:]
     with open(os.path.join(RAIZ, "app/VERSION"), encoding="utf-8") as f: atual = [int(x) for x in f.read().strip().split(".")]
-    with urllib.request.urlopen(servidor + "/v1/downloads", timeout=30) as r: itens = json.load(r)["items"]
+    with urllib.request.urlopen(urllib.request.Request(servidor + "/v1/downloads", headers={"user-agent": "elonext-release"}), timeout=30) as r: itens = json.load(r)["items"]
     v = proxima(atual, [i["version_code"] for i in itens if i["platform"] == "android"]); nome, antes = ".".join(map(str, v)), ".".join(map(str, atual))
     if nome != antes:
         for arquivo in ("app/VERSION", "assistant/integration/elonext-bridge.json"):
