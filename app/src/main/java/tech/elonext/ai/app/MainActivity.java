@@ -1513,7 +1513,9 @@ public final class MainActivity extends Activity {
                 if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(new String[] {Manifest.permission.RECORD_AUDIO}, REQ_ENROLL); return; }
                 enrollVoice();
             }));
-            if (gate != null) buttons.add(Ui.button(this, "Apagar cadastro", false, v -> { core.voice().clearSpeaker(); toast("Cadastro de voz apagado."); refresh(); }));
+            if (gate != null) buttons.add(Ui.button(this, "Apagar cadastro", false, v -> Ui.confirm(this, "Apagar o cadastro da voz",
+                "O aplicativo deixa de reconhecer a sua voz. Não dá para desfazer; você pode cadastrar de novo depois.", "Apagar",
+                () -> { core.voice().clearSpeaker(); toast("Cadastro de voz apagado."); refresh(); })));
             Ui.add(col, Ui.actions(this, buttons.toArray(new View[0])));
         }
 
@@ -2464,7 +2466,8 @@ public final class MainActivity extends Activity {
             boolean active = f.length > 3 && "active".equals(f[3]);
             Ui.add(col, Ui.card(this, Ui.body(this, f[2]), Ui.muted(this, kindName(f[1]) + " · " + (active ? "ativo" : "desfeito")), Ui.actions(this,
                 Ui.button(this, "Desfazer", false, v -> { core.ai.learning.rollback(id); refresh(); }),
-                Ui.danger(this, "Apagar", v -> { core.ai.learning.delete(id); refresh(); }))));
+                Ui.danger(this, "Apagar", v -> Ui.confirm(this, "Apagar aprendizado", "Apaga \"" + f[2] + "\". Não dá para desfazer.", "Apagar",
+                    () -> { core.ai.learning.delete(id); refresh(); })))));
         }
         return root[0];
     }
@@ -2523,7 +2526,8 @@ public final class MainActivity extends Activity {
                 b.add(Ui.button(this, on ? "Desativar" : "Ativar", !on, v -> { pluginAction(() -> core.ai.plugins.setEnabled(p.id, !on)); refresh(); }));
                 b.add(Ui.danger(this, "Revogar", v -> { core.ai.plugins.revoke(p.id, null); refresh(); }));
             }
-            b.add(Ui.danger(this, "Remover", v -> { pluginAction(() -> core.ai.plugins.remove(p.id)); refresh(); }));
+            b.add(Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover plugin", "Para usar de novo será preciso instalar outra vez.", "Remover",
+                () -> { pluginAction(() -> core.ai.plugins.remove(p.id)); refresh(); })));
             card.addView(Ui.actions(this, b.toArray(new View[0])));
             Ui.add(col, card);
         }
