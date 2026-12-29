@@ -1,0 +1,56 @@
+# Marco: a versão deste ramo entra por cima das anteriores, num Android emulado, sem perder dados. Não prova celular nem voz: só atualização e migração.
+name: Atualização em emulador
+on:
+  push:
+    branches: ['claude/**', homologacao]
+    paths: ['app/VERSION', 'assistant/intelligence-core/src/main/java/tech/elonext/ai/storage/**', 'tools/homologation/emulador/**', '.github/workflows/emulador.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: emulador-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: Versões antigas e a nova, com a mesma chave descartável
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"; mkdir apks
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;37.0.0" "platforms;android-37.0" > /dev/null || true
+          for v in 0.13.3=61b59b1 0.17.0=35df8f3 0.20.3=237ce78 nova=HEAD; do
+            d="$RUNNER_TEMP/v-${v%%=*}"; git worktree add -q --detach "$d" "${v#*=}"
+            (cd "$d" && ./gradlew --console=plain -q -Ppoco.emulator=true :app:assembleDebug) && cp "$d/app/build/outputs/apk/debug/app-debug.apk" "apks/${v%%=*}.apk"; rm -rf "$d"
+          done; ls -l apks
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: apks-de-teste, path: apks/, retention-days: 3, if-no-files-found: error }
+  atualizar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ de: 0.13.3, api: 35 }, { de: 0.17.0, api: 30 }, { de: 0.20.3, api: 36 }] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: { name: apks-de-teste, path: apks }
+      - name: Android ${{ matrix.api }} emulado, com aceleração
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          i="system-images;android-${{ matrix.api }};google_apis;x86_64"; b="$ANDROID_HOME/cmdline-tools/latest/bin"; yes | "$b/sdkmanager" --install emulator platform-tools "$i" > /dev/null || true
+          echo no | "$b/avdmanager" create avd -n t -k "$i" -d pixel_6 > /dev/null
+          nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulador.log 2>&1 &
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; "$ANDROID_HOME/platform-tools/adb" wait-for-device
+          timeout 600 bash -c 'until [ "$("$ANDROID_HOME/platform-tools/adb" shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+      - name: ${{ matrix.de }} usada e atualizada por cima
+        run: |
+          python3 tools/homologation/emulador/atualizar.py apks/${{ matrix.de }}.apk apks/nova.apk | tee saida.txt; r=${PIPESTATUS[0]}
+          adb exec-out screencap -p > tela.png || true; { echo '```'; cat saida.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; exit "$r"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: { name: "atualizacao-de-${{ matrix.de }}-android-${{ matrix.api }}", path: "saida.txt\ntela.png", retention-days: 7 }
