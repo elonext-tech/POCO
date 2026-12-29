@@ -20,6 +20,8 @@ public final class Backchannel {
         public long delayMs = 1200;
         public int minTurnsBetween = 3;
         public long minGapMs = 45_000;
+        /** Still nothing after this long: said in every turn, because by then silence looks like no answer. */
+        public long lateMs = 9_000;
     }
 
     static final String[] PHRASES = {"Hum, deixa eu ver.", "Um instante.", "Só um momento.", "Deixa eu pensar."};
@@ -30,19 +32,28 @@ public final class Backchannel {
     private long lastAt = Long.MIN_VALUE / 2;
     private int next;
     private long turnStart;
-    private boolean spoken, answered;
+    private boolean spoken, answered, waited;
+    static final String STILL = "Ainda estou vendo isso. Só mais um pouco.";
 
     public Backchannel(Config config) { c = config; }
     public Backchannel() { this(new Config()); }
 
     public long delayMs() { return c.delayMs; }
+    public long lateMs() { return c.lateMs; }
     public synchronized void setEnabled(boolean on) { enabled = on; }
 
     /** The owner's turn was handed to the orchestrator. */
-    public synchronized void turnStarted(long now) { turn++; turnStart = now; spoken = false; answered = false; }
+    public synchronized void turnStarted(long now) { turn++; turnStart = now; spoken = false; answered = false; waited = false; }
 
     /** The first chunk of the answer is about to be queued (or the answer has nothing to say). */
     public synchronized void answerStarted() { answered = true; }
+
+    /** The network or the model is slow and nothing was answered yet: one phrase, not rationed between turns; null otherwise. */
+    public synchronized String late(long now) {
+        if (!enabled || answered || waited || now - turnStart < c.lateMs) return null;
+        waited = true;
+        return STILL;
+    }
 
     /** The acknowledgement to speak now, or null; marks it as spoken. */
     public synchronized String due(long now) {

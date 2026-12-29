@@ -270,8 +270,8 @@ class SpokenOutputTest {
         Thread closer = new Thread(tts::close); closer.start();
         go.countDown(); closer.join(2000);
         tts.close();
-        until(() -> speaking.size() == 2);
-        assertEquals(Arrays.asList(true, false), speaking);
+        until(() -> speaking.size() == 1);
+        assertEquals(Collections.singletonList(false), speaking);     // nothing was heard: only the end is told
         assertEquals(1, closes.get());
         assertEquals(0, afterClose.get());
         assertEquals(0, played.get());
