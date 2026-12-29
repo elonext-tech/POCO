@@ -1,6 +1,6 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-29. Código em 0.19.0 (1900); a última instalação confirmada no celular é a 0.13.2.
+- **Atualizado:** 2026-12-29. Código em 0.20.0 (2000); a última instalação confirmada no celular é a 0.13.2.
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro só como primeiro aparelho de teste (`docs/app/APARELHOS.md`).
 - **Branch:** `claude/intelligent-wright-0x9t47`. O último commit é o topo do branch.
 - **main:** `33b0968`, com o PR 8 (merge por ordem do proprietário em 29/12/2026; não aprova pilar). A 0.18.0 e a 0.18.1 estão só neste branch; novo merge exige outra ordem.
@@ -24,7 +24,8 @@
 - **0.18.2 (29/12/2026, branch `claude/intelligent-wright-0x9t47`):** GHOST ONE com o robô original, atualização pelo aplicativo (`Updates.java`), publicação automática (`.github/workflows/versao.yml`, `tools/release/assinador`) e funções recuperadas sem acesso especial. Evidências e a lista do que ficou de fora por causa do Play Protect: `reports/app/HOMOLOGACAO-0.18.2.md`.
 - **0.18.3 (29/12/2026, branch `claude/intelligent-wright-0x9t47`, sem merge):** voz com segunda escuta por nomes (`voice/SpokenNames`, medição em `reports/app/VOZ-MOTORES-2026-12-29.md`); resposta ao chamado (`voice/WakeReply`, `Listener.Sink.onCalled`) e respostas faladas de fábrica; perfis e tratamentos (`context/Personality`); briefing, clima, notícias e assuntos (`core/DayBriefing`, `knowledge/DayNews`, prova com os sites reais: `DayNewsLiveIT -Delx.live=true`). **Falta no aparelho:** pedido completo com outro aplicativo na frente e com a tela apagada, "IT" e "FF" em voz humana, HyperOS com e sem "abrir janelas em segundo plano". O tempo em que a fala do ELONEXT fecha o microfone também só se mede lá.
 - **0.19.0 (29/12/2026, branch `claude/intelligent-wright-0x9t47`, sem merge):** catálogo de ações nativas. Peças novas: `agent/InsideApps` (endereços públicos dos aplicativos), brilho e Não perturbe com autorização (`AndroidDevice.own`), conversa do WhatsApp por contato (`ContactPick`), estados na Central de Permissões. Leitura de notificações e acessibilidade continuam só na edição restrita (`docs/app/PLAY_PROTECT.md`). Matriz: `reports/app/COMPATIBILIDADE-0.19.0.md`. **Falta:** conferir cada linha no celular.
-- **Próxima ação:** o proprietário roda uma vez `CONFIGURAR.cmd` do assinador no computador que tem a chave e autoriza o código em Painel, Versões. Dali em diante cada versão aprovada é assinada e publicada sozinha. Depois, gravar as animações no POCO com `tools/homologation/GRAVAR.cmd`.
+- **0.20.0 (29/12/2026, PR 9, sem merge):** resposta pelo volume de mídia (`AudioPlayer.attrs`), uma voz de cada vez e troca para a do celular quando a própria falha, sai muda ou passa de 5 segundos (`voice/BackedOutput`), ELONEXT TESTE com pacote, chave e canal próprios (`AppEdition`, `NexusReleases`, assinador), textos revistos. Android 17 emulado: som pela mídia e instalação por cima, com um tom no lugar do modelo de voz, que no emulador passa de 3 minutos por frase. **Não repetir** a prova da TITAN em emulador sem aceleração.
+- **Próxima ação:** o proprietário testa o ELONEXT TESTE no celular (voz, outros aplicativos abertos, tela apagada). Aprovado, merge do PR 9: a `main` compila o oficial, que é assinado no computador dele depois de rodar `CONFIGURAR.cmd` uma vez e autorizar o código em Painel, Versões.
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
