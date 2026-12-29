@@ -11,7 +11,7 @@ class PlainDoubtTest {
             "Não tenho acesso a dados sobre plantas específicas. Se você tiver uma fonte confiável, posso consultá-la para confirmar.",
             "Não tenho acesso a registros históricos sobre isso. Não posso inventar nomes ou fatos que não existam."}) {
             String a = Answers.doubt(s, "qual filosofo tomou cicuta", false);
-            assertNotNull(a, s); assertTrue(a.contains("não sei") && a.contains("Módulos › Conhecimento"), a);
+            assertNotNull(a, s); assertTrue(a.contains("não sei") && a.contains("Capacidades › Conhecimento"), a);
             assertFalse(Answers.doubt(s, "qual filosofo tomou cicuta", true).contains("Central"));
         }
     }

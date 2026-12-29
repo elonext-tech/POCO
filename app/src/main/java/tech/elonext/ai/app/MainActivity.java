@@ -93,6 +93,13 @@ public final class MainActivity extends Activity {
     VoiceScreen voiceMode;
     private AgendaScreen agenda;
     private FrameLayout overlay;
+    private GhostCapsule capsule;
+    /** Under the header: the question that waits for a yes, wherever the owner is. */
+    private FrameLayout asking;
+    private Response pending;
+    private boolean gaming, online = true;
+    /** Ajustes › Movimento reduzido: the app's own switch, besides the one of Android. */
+    static final String CALM = "reduce_motion";
     /** The one character of the app: it moves between the home and the voice screen, never two at once. */
     RobotView robot;
     private final tech.elonext.ai.design.RobotDirector director = new tech.elonext.ai.design.RobotDirector();
@@ -140,10 +147,10 @@ public final class MainActivity extends Activity {
             }
             v.setPadding(l, t, r, b);
             boolean typing = Build.VERSION.SDK_INT >= 30 ? in.isVisible(android.view.WindowInsets.Type.ime()) : b > Ui.dp(this, 120);
-            if (typing != keyboard) { keyboard = typing; v.post(this::showTabs); }
+            if (typing != keyboard) { keyboard = typing; v.post(() -> { showTabs(); sync(); }); }
             return in;
         });
-        LinearLayout root = Ui.column(this);
+        LinearLayout root = Ui.stack(this);
         root.setBackgroundColor(Ui.BG);
         overlay.addView(root, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -163,8 +170,14 @@ public final class MainActivity extends Activity {
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
         header.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         headerEnd = Ui.row(this);
+        capsule = new GhostCapsule(this, this::still);
+        capsule.setOnClickListener(v -> capsuleTapped());
+        header.addView(capsule, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 48)));
         header.addView(headerEnd);
         root.addView(header, Ui.full());
+        asking = new FrameLayout(this);
+        asking.setPadding(m, 0, m, 0);
+        root.addView(asking, Ui.full());
 
         content = new FrameLayout(this);
         root.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
@@ -172,7 +185,7 @@ public final class MainActivity extends Activity {
         root.addView(tabs, Ui.full());
         setContentView(overlay);
 
-        robot = new RobotView(this, () -> effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL);
+        robot = new RobotView(this, this::still);
         core.voice().setView(ears);
         if (saved != null) {
             draft = saved.getString("draft", "");
@@ -220,7 +233,7 @@ public final class MainActivity extends Activity {
         // T64: the core asks for location only when the owner saves a place or creates a place routine; the dialog needs this screen.
         PlaceWatcher.asker = () -> runOnUiThread(this::askLocation);
         if (java.util.Arrays.asList("Assistente do Android", PermissionCenter.SCREEN, Navigation.AGENDA, Navigation.TASKS, Navigation.MUSIC).contains(current)) refresh();
-        robot.restart();   // the power saver or the animation scale may have changed meanwhile
+        motionChanged();   // the power saver or the animation scale may have changed meanwhile
         face();
     }
 
@@ -237,7 +250,7 @@ public final class MainActivity extends Activity {
         // Activity recreated by a theme change (0.6.0 audit).
         core.voice().setView(null);
         if (recognizer != null) recognizer.destroy();
-        if (robot != null) robot.close();
+        if (robot != null) { robot.close(); capsule.close(); }
         super.onDestroy();
     }
 
@@ -330,7 +343,7 @@ public final class MainActivity extends Activity {
         // A locked screen does not stay readable in the list of recent apps.
         getWindow().setFlags(item != null && item.sensitive && OwnerLock.on(core.prefs) ? WindowManager.LayoutParams.FLAG_SECURE : 0, WindowManager.LayoutParams.FLAG_SECURE);
         back.setVisibility(Navigation.TABS.contains(screen) || Navigation.SETUP.equals(screen) && trail.isEmpty() ? View.GONE : View.VISIBLE);
-        heading.setText(atHome ? "" : item == null || Navigation.SETUP.equals(screen) && !core.prefs.getBoolean("setup_done", false) ? screen : item.title);
+        heading.setText(atHome ? "" : Navigation.CHAT.equals(screen) ? "Conversa com IT" : item == null || Navigation.SETUP.equals(screen) && !core.prefs.getBoolean("setup_done", false) ? screen : item.title);
         heading.setContentDescription(atHome ? "ELONEXT" : null);
         heading.setCompoundDrawablesRelativeWithIntrinsicBounds(!atHome ? 0 : Ui.theme.dark ? R.drawable.wordmark : R.drawable.wordmark_light, 0, 0, 0);
         headerEnd.removeAllViews();
@@ -340,16 +353,14 @@ public final class MainActivity extends Activity {
         content.addView(v);
         if (v instanceof ScrollView && ((ScrollView) v).getChildCount() == 1 && ((ScrollView) v).getChildAt(0) instanceof LinearLayout) Ui.breathe((LinearLayout) ((ScrollView) v).getChildAt(0));
         showTabs();
+        asking();
         face();
         Integer y = same || returning ? scrolls.get(screen) : null;
         View now = scroller(v);
         if (y != null && now != null) now.post(() -> now.scrollTo(0, y));
         if (!same) {
             hideKeyboard();
-            // 240 ms fade and a short rise; Android scales or skips it when animations are reduced.
-            v.setAlpha(0f); v.setTranslationY(Ui.dp(this, 8));
-            v.animate().alpha(1f).translationY(0).setDuration(tech.elonext.ai.design.Motion.NAV)
-                .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+            if (!still()) Ui.enter(v, tech.elonext.ai.design.Motion.NAV);
         }
     }
 
@@ -390,6 +401,7 @@ public final class MainActivity extends Activity {
             case Navigation.MUSIC: return MusicScreen.build(this);
             case Navigation.TASKS: headerAction(R.drawable.ic_add, "Criar", v -> TasksScreen.create(this, core)); return TasksScreen.build(this, core);
             case Navigation.ABOUT: return HubScreen.about(this);
+            case Navigation.GHOST: return GhostScreen.build(this, core);
             case "Voz": return voice();
             case "Assistente do Android": return assistant();
             case "Personalidade": return personality();
@@ -489,6 +501,7 @@ public final class MainActivity extends Activity {
         director.live(st);
         tech.elonext.ai.design.RobotState s = director.shown(t);
         robot.show(s, director.serial(), muted);
+        capsule(s, muted);
         long wait = director.pending(t);
         content.removeCallbacks(settle);
         if (wait > 0) content.postDelayed(settle, wait);
@@ -497,12 +510,70 @@ public final class MainActivity extends Activity {
         if (s == tech.elonext.ai.design.RobotState.ERROR) { home.status(s, problem == null ? s.detail : problem); return; }
         if (s != tech.elonext.ai.design.RobotState.IDLE && s != tech.elonext.ai.design.RobotState.SILENT) { home.status(s, s.oneShot() ? s.detail : st.text); return; }
         String lead = st == tech.elonext.ai.design.AssistantState.AGUARDANDO ? "Pronto. É só chamar" : st == tech.elonext.ai.design.AssistantState.PAUSADO ? "Escuta em pausa" : "";
-        home.status(s, join(lead, muted ? "som desligado" : ""));
+        if (home.idle()) home.status(s, join(lead, muted ? "som desligado" : ""));
         core.ioThread.execute(() -> {   // measured off the main thread
             String m = tech.elonext.ai.design.AssistantState.mode(core.ai.budget().effective, core.ai.onlineSearch() && core.online());
             runOnUiThread(() -> { if (home != null && robot.state() == s) home.status(s, join(lead, m, muted ? "som desligado" : "")); });
         });
     }
+
+    /** The capsule says the same fact in two words. The network and the game are read off the main thread, and only at rest. */
+    private void capsule(tech.elonext.ai.design.RobotState s, boolean muted) {
+        capsule.setVisibility(core.prefs.getBoolean(GhostScreen.PREF, true) && !Navigation.VOICE.equals(current) && !Navigation.SETUP.equals(current) ? View.VISIBLE : View.GONE);
+        capsule.show(tech.elonext.ai.design.GhostState.of(s, muted, gaming, online), director.serial(), !Navigation.HOME.equals(current));
+        if (s != tech.elonext.ai.design.RobotState.IDLE && s != tech.elonext.ai.design.RobotState.SILENT) return;
+        core.ioThread.execute(() -> {
+            boolean play = core.ai.budget().effective == ResourceGovernor.Profile.GAMER, net = core.online();
+            runOnUiThread(() -> { if (play != gaming || net != online) { gaming = play; online = net; if (!isDestroyed()) face(); } });
+        });
+    }
+
+    /** What the capsule is saying now, for the screen that explains it. */
+    tech.elonext.ai.design.GhostState ghost() {
+        boolean muted = !core.voice().spokenAnswers();
+        return tech.elonext.ai.design.GhostState.of(director.shown(android.os.SystemClock.uptimeMillis()), muted, gaming, online);
+    }
+
+    private void capsuleTapped() {
+        if (pending != null || busy) { show(Navigation.CHAT); return; }
+        if (now().robot == tech.elonext.ai.design.RobotState.IDLE) talk(true); else show(Navigation.VOICE);
+    }
+
+    /** The capsule grown for a question: what will be done, to whom, and the two answers. In the conversation it is already there. */
+    private void asking() {
+        boolean was = asking.getChildCount() > 0;
+        asking.removeAllViews();
+        if (pending == null || Navigation.CHAT.equals(current)) return;
+        LinearLayout card = Ui.stack(this), head = Ui.row(this), words = Ui.stack(this);
+        card.setBackground(GhostCapsule.shell(this, tech.elonext.ai.design.GhostState.CONFIRM, 22));
+        card.setPadding(Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 14), Ui.dp(this, 12));
+        RobotFace bot = new RobotFace(this, this::still);
+        bot.show(tech.elonext.ai.design.RobotState.ATTENTION, 1);
+        head.setGravity(Gravity.TOP);
+        head.addView(bot, new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40)));
+        words.setPadding(Ui.dp(this, 12), 0, 0, 0);
+        words.addView(Ui.text(this, "Confirmar", 15, tech.elonext.ai.design.Palette.IVORY, true));
+        words.addView(Ui.text(this, Text.clip(pending.text, 240), 14, tech.elonext.ai.design.Palette.ASH, false));
+        head.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        card.addView(head);
+        Button yes = Ui.primary(this, "Confirmar", v -> answerPending("confirmo")), no = Ui.secondary(this, "Cancelar", v -> answerPending("cancela"));
+        yes.setBackground(Ui.pressable(this, tech.elonext.ai.design.Palette.ORANGE, 0)); yes.setTextColor(tech.elonext.ai.design.Palette.ON_ORANGE);
+        no.setBackground(Ui.pressable(this, 0xFF222D27, 0xFF445149)); no.setTextColor(tech.elonext.ai.design.Palette.IVORY);
+        card.addView(Ui.actions(this, yes, no));
+        card.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE);
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = Ui.dp(this, 10);
+        asking.addView(card, lp);
+        if (!was && !still()) Ui.enter(card, tech.elonext.ai.design.Motion.PANEL);
+    }
+
+    private void answerPending(String word) {
+        if (busy) return;
+        if (chatView == null) chat();
+        ask(word);
+    }
+
+    private static boolean waits(Response r) { return r != null && r.route == Response.Route.CLARIFY && r.text.contains("\"confirmo\""); }
 
     private static String join(String... parts) {
         StringBuilder b = new StringBuilder();
@@ -513,7 +584,9 @@ public final class MainActivity extends Activity {
     /** A request ended: the character says how, once, and rests on it for a while. */
     private void ended(Response r) {
         tech.elonext.ai.design.RobotState o = tech.elonext.ai.design.RobotState.outcome(r);
+        pending = waits(r) ? r : null;
         ended(o, o == tech.elonext.ai.design.RobotState.ERROR ? Text.clip(r.text, 120) : null);
+        asking();
     }
 
     private void ended(tech.elonext.ai.design.RobotState o, String why) {
@@ -521,7 +594,8 @@ public final class MainActivity extends Activity {
         director.outcome(o, android.os.SystemClock.uptimeMillis());
         face();
         int event = director.serial();
-        later(() -> { if (director.serial() == event) { director.clear(); problem = null; face(); } }, o == tech.elonext.ai.design.RobotState.ATTENTION ? 120_000 : 12_000);
+        later(() -> { if (director.serial() == event) { director.clear(); problem = null; pending = null; asking(); face(); } },
+            o == tech.elonext.ai.design.RobotState.ATTENTION ? 120_000 : o == tech.elonext.ai.design.RobotState.SUCCESS ? 5_000 : 12_000);
     }
 
     private TextView spokenAnswer;
@@ -530,12 +604,13 @@ public final class MainActivity extends Activity {
     /** Everything the voice engine reports, for whichever screen is open. One listener for the life of this screen. */
     private final VoiceStack.View ears = new VoiceStack.View() {
         @Override public void onState(String st) { runOnUiThread(() -> { if (voiceState != null && "Voz".equals(current)) voiceState.setText(st); face(); }); }
-        @Override public void onLevel(double db, boolean speech) { robot.level((float) ((db + 55) / 40) * (speech ? 1f : 0.35f)); }
-        @Override public void onSpeakLevel(float rms) { robot.level(rms * 4); }
+        @Override public void onLevel(double db, boolean speech) { heardLevel((float) ((db + 55) / 40) * (speech ? 1f : 0.35f)); }
+        @Override public void onSpeakLevel(float rms) { heardLevel(rms * 4); }
         @Override public void onStage(String s) { runOnUiThread(MainActivity.this::face); }
         @Override public void onHearing(String stable, String tentative) { runOnUiThread(() -> words((stable + " " + tentative).trim() + "…", "")); }
         @Override public void onUser(String t) { runOnUiThread(() -> {
             words(t, "");
+            pending = null; asking();
             if (chatList == null) return;
             closeConfirmation();
             bubble(true, t, null);
@@ -554,6 +629,8 @@ public final class MainActivity extends Activity {
             toast(m);
         }
     };
+
+    private void heardLevel(float v) { robot.level(v); capsule.level(v); }
 
     private void words(String said, String answered) {
         heard = said; reply = answered;
@@ -705,7 +782,7 @@ public final class MainActivity extends Activity {
             if (overlay == null || isFinishing()) return;
             if (toastView != null) overlay.removeView(toastView);
             TextView t = Ui.text(this, s, 14, Ui.TEXT, false);
-            t.setBackground(Ui.round(this, Ui.SURFACE_2, 12, Ui.LINE));
+            t.setBackground(Ui.round(this, Ui.SURFACE_2, 16, Ui.SOFT_LINE));
             t.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
             t.setElevation(Ui.dp(this, 6));
             t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -745,7 +822,20 @@ public final class MainActivity extends Activity {
         chatStage.setVisibility(View.GONE);   // only while something is happening
         chatStage.addTextChangedListener(after(() -> chatStage.setVisibility(chatStage.length() == 0 ? View.GONE : View.VISIBLE)));
         col.addView(chatStage);
-        composer = new Composer(this, "Digite uma mensagem", true, this::ask);
+        chips = new android.widget.HorizontalScrollView(this);
+        chips.setHorizontalScrollBarEnabled(false);
+        LinearLayout ideas = Ui.row(this);
+        ideas.setPadding(Ui.margin(this), 0, Ui.margin(this), 0);
+        for (String s : IDEAS) {
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            ip.setMarginEnd(Ui.dp(this, 8));
+            ideas.addView(Ui.chip(this, s, v -> { if (!busy) ask(s); }), ip);
+        }
+        chips.addView(ideas);
+        LinearLayout.LayoutParams hp = Ui.full();
+        hp.bottomMargin = Ui.dp(this, 6);
+        col.addView(chips, hp);
+        composer = new Composer(this, "Fale com o IT…", true, this::ask);
         composer.field.setText(draft);
         LinearLayout.LayoutParams cp = Ui.full();
         cp.setMargins(Ui.margin(this), 0, Ui.margin(this), Ui.dp(this, 12));
@@ -755,6 +845,11 @@ public final class MainActivity extends Activity {
         return col;
     }
 
+    /** Requests that work on any phone, without a model, and change nothing. */
+    private static final String[] IDEAS = {"O que você sabe fazer?", "Quais são meus lembretes?", "Que horas são?", "Como está a bateria?"};
+    private android.widget.HorizontalScrollView chips;
+    /** Stored messages are put back at once; only a new one enters with movement. */
+    private boolean restoring;
     private String stageName;
 
     private void working(String s) {
@@ -763,7 +858,7 @@ public final class MainActivity extends Activity {
         face();
     }
 
-    private void sync() { if (composer != null) composer.sync(); }
+    private void sync() { if (composer != null) { composer.sync(); chips.setVisibility(busy || keyboard ? View.GONE : View.VISIBLE); } }
 
     static android.text.TextWatcher after(Runnable r) {
         return new android.text.TextWatcher() {
@@ -794,6 +889,7 @@ public final class MainActivity extends Activity {
                 if (chatList == null || isFinishing()) return;
                 if (busy) { reload = true; return; }   // a question is being answered: its bubbles stay
                 chatList.removeAllViews();
+                restoring = true;
                 dated = 0;
                 if (ms.isEmpty()) welcome();
                 for (tech.elonext.ai.core.Conversations.Message m : ms) {
@@ -806,6 +902,7 @@ public final class MainActivity extends Activity {
                         meta[0].setVisibility(cited ? View.VISIBLE : View.GONE);
                     }
                 }
+                restoring = false;
                 // The question still open keeps its two buttons when the list is drawn again.
                 if (confirmation != null) {
                     if (!ms.isEmpty() && ms.get(ms.size() - 1).text.contains("\"confirmo\"")) {
@@ -833,7 +930,7 @@ public final class MainActivity extends Activity {
 
     private void welcome() {
         bubble(false, core.engines.installed().isEmpty()
-            ? "Olá! Já respondo perguntas gerais, faço contas, guardo o que você pedir e executo comandos. Para uma conversa mais livre, instale um modelo em Módulos › Modelos de IA."
+            ? "Olá! Já respondo perguntas gerais, faço contas, guardo o que você pedir e executo comandos. Para uma conversa mais livre, instale um modelo em Capacidades › Modelos de IA."
             : "Olá! Pode perguntar ou pedir algo do aparelho, como abrir um aplicativo ou criar um lembrete.", null);
     }
 
@@ -948,25 +1045,28 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams lp = Ui.full();
         lp.topMargin = Ui.dp(this, user ? 16 : 18);
         if (user) {
-            LinearLayout wrap = Ui.column(this);
+            LinearLayout wrap = Ui.stack(this);
             wrap.setGravity(Gravity.END);
             t.setPadding(Ui.dp(this, 16), Ui.dp(this, 12), Ui.dp(this, 16), Ui.dp(this, 12));
-            t.setBackground(Ui.round(this, Ui.SURFACE, 16, 0));
+            t.setBackground(speech(true));
             t.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.76));
             wrap.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             chatList.addView(wrap, lp);
         } else {
-            LinearLayout line = Ui.row(this), say = Ui.column(this);
-            line.setGravity(Gravity.TOP);
+            LinearLayout line = Ui.row(this), say = Ui.stack(this), who = Ui.row(this);
+            say.setBackground(speech(false));
+            say.setPadding(Ui.dp(this, 16), Ui.dp(this, 11), Ui.dp(this, 16), Ui.dp(this, metaOut == null ? 14 : 4));
             ImageView face = new ImageView(this);
             face.setImageBitmap(RobotView.avatar(this));
             face.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 36), Ui.dp(this, 36));
-            fp.setMarginEnd(Ui.dp(this, 12));
-            line.addView(face, fp);
-            say.addView(Ui.text(this, "ELONEXT", 13, Ui.TEXT, true));
-            t.setPadding(0, Ui.dp(this, 3), 0, 0);
-            say.addView(t, Ui.full());
+            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(Ui.dp(this, 20), Ui.dp(this, 20));
+            fp.setMarginEnd(Ui.dp(this, 7));
+            who.addView(face, fp);
+            String name = core.ai.personality().assistantName;
+            who.addView(Ui.text(this, name == null || "ELONEXT".equals(name) ? "IT" : name, 12.5f, Ui.theme.infoText, true));
+            say.addView(who);
+            t.setPadding(0, Ui.dp(this, 5), 0, 0);
+            say.addView(t);
             if (metaOut != null) {
                 TextView meta = Ui.muted(this, "");
                 meta.setPadding(0, Ui.dp(this, 4), 0, 0);
@@ -981,11 +1081,22 @@ public final class MainActivity extends Activity {
                 say.addView(tools);
                 toolbars.put(t, tools);
             }
-            line.addView(say, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            t.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.74));
+            line.addView(say);
             chatList.addView(line, lp);
         }
+        if (!restoring && !still()) Ui.enter(chatList.getChildAt(chatList.getChildCount() - 1), tech.elonext.ai.design.Motion.CHAT);
         chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
         return t;
+    }
+
+    /** A bubble with the corner of who speaks tucked in. */
+    private android.graphics.drawable.GradientDrawable speech(boolean owner) {
+        boolean dark = Ui.theme.dark;
+        android.graphics.drawable.GradientDrawable g = Ui.round(this, owner ? dark ? 0xFF324139 : Ui.SURFACE_2 : dark ? 0xFF1A221F : Ui.SURFACE, 18, owner ? 0 : dark ? 0xFF2D3931 : Ui.LINE);
+        float r = Ui.dp(this, 18), s = Ui.dp(this, 5);
+        g.setCornerRadii(new float[] {r, r, r, r, owner ? s : r, owner ? s : r, owner ? r : s, owner ? r : s});
+        return g;
     }
 
     private final Map<TextView, View> toolbars = new java.util.WeakHashMap<>();
@@ -1015,7 +1126,7 @@ public final class MainActivity extends Activity {
     /** What waits for a "confirmo" can also be answered by touch: the two buttons say exactly those words. */
     private void confirmation(Response r) {
         closeConfirmation();
-        if (r.route != Response.Route.CLARIFY || !r.text.contains("\"confirmo\"")) return;
+        if (!waits(r)) return;
         LinearLayout head = Ui.row(this);
         LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24));
         ip.setMarginEnd(Ui.dp(this, 12));
@@ -1101,6 +1212,7 @@ public final class MainActivity extends Activity {
         final boolean silent = quiet;
         problem = null;
         director.clear();
+        pending = null; asking();
         closeConfirmation();
         sync();
         dateLine(System.currentTimeMillis());
@@ -1206,7 +1318,7 @@ public final class MainActivity extends Activity {
         recognizer.setRecognitionListener(new RecognitionListener() {
             @Override public void onReadyForSpeech(Bundle b) { phoneEars = "ouvindo"; face(); }
             @Override public void onBeginningOfSpeech() { }
-            @Override public void onRmsChanged(float db) { robot.level((db + 2) / 12); }   // Android documents roughly -2 to 10 dB
+            @Override public void onRmsChanged(float db) { heardLevel((db + 2) / 12); }   // Android documents roughly -2 to 10 dB
             @Override public void onBufferReceived(byte[] b) { }
             @Override public void onEndOfSpeech() { phoneEars = "reconhecendo"; face(); }
             @Override public void onError(int e) {
@@ -1353,6 +1465,18 @@ public final class MainActivity extends Activity {
         }
     }
 
+    static final float[] SPEEDS = {0.85f, 1f, 1.2f};
+
+    /** The preview is always the engine that will answer, never a recording. */
+    void hear(tech.elonext.ai.voice.VoiceProfile p, float speed) {
+        core.ioThread.execute(() -> {
+            boolean ok;
+            try { ok = core.voice().preview(p, speed, core.ai.personality().ownerTreatment); }
+            catch (RuntimeException | UnsatisfiedLinkError e) { ok = false; }
+            if (!ok) toast(core.voice().speechInstalled() ? "A voz instalada não tem o perfil " + p.name() + "." : "As vozes TITAN e NOVA ainda não estão neste celular.");
+        });
+    }
+
     private void voiceSettings(LinearLayout col) {
         VoiceStack vs = core.voice();
         EditText wake = Ui.input(this, "Palavras de ativação, separadas por vírgula", false); wake.setText(vs.wakeNames());
@@ -1366,16 +1490,18 @@ public final class MainActivity extends Activity {
         CheckBox ack = Ui.target(new CheckBox(this)); ack.setText("Confirmação curta quando a resposta demora (\"um instante\"), com moderação"); ack.setTextColor(Ui.TEXT);
         ack.setChecked(core.prefs.getBoolean("voice_backchannel", true));
         Ui.add(col, ack);
-        final String fast = VoiceStack.TTS_ORDER.get(0), natural = "kokoro-82m-int8-v1.0";
-        RadioGroup speaker = choice(new String[] {"Cadu (masculina), começa a falar mais rápido", "Dora (feminina), mais natural e mais lenta", "Alex (masculina), mais natural e mais lenta", "Santa (masculina), mais natural e mais lenta"},
-            natural.equals(core.prefs.getString("voice_tts", null)) ? 1 + Math.max(0, core.prefs.getInt("voice_speaker", 42) - 42) : 0);
-        col.addView(Ui.muted(this, "Voz (cada uma quando instalada)")); Ui.add(col, speaker);
+        final tech.elonext.ai.voice.VoiceProfile[] voices = tech.elonext.ai.voice.VoiceProfile.values();
+        String[] names = new String[voices.length];
+        for (int i = 0; i < voices.length; i++) names[i] = voices[i].name() + ". " + voices[i].detail;
+        RadioGroup speaker = choice(names, vs.profile().ordinal());
+        col.addView(Ui.muted(this, "Voz")); Ui.add(col, speaker);
         RadioGroup speed = choice(new String[] {"Lenta", "Normal", "Rápida"}, core.prefs.getFloat("voice_speed", 1f) < 0.95f ? 0 : core.prefs.getFloat("voice_speed", 1f) > 1.05f ? 2 : 1);
         col.addView(Ui.muted(this, "Velocidade")); Ui.add(col, speed);
-        Ui.add(col, Ui.actions(this, Ui.button(this, "Salvar ajustes da voz", true, v -> {
+        Ui.add(col, Ui.actions(this, Ui.button(this, "Ouvir esta voz", false, v -> hear(voices[checkedIndex(speaker)], SPEEDS[checkedIndex(speed)])), Ui.button(this, "Salvar ajustes da voz", true, v -> {
             String w = wake.getText().toString().trim();
             (w.isEmpty() ? core.prefs.edit().remove("voice_wake") : core.prefs.edit().putString("voice_wake", w)).putBoolean("voice_aec", aec.isChecked()).putBoolean("voice_backchannel", ack.isChecked())
-                .putString("voice_tts", checkedIndex(speaker) == 0 ? fast : natural).putInt("voice_speaker", checkedIndex(speaker) == 0 ? core.prefs.getInt("voice_speaker", 42) : 41 + checkedIndex(speaker)).putFloat("voice_speed", new float[] {0.85f, 1f, 1.2f}[checkedIndex(speed)]).apply();
+                .putFloat("voice_speed", SPEEDS[checkedIndex(speed)]).apply();
+            vs.setProfile(voices[checkedIndex(speaker)]);
             toast("Ajustes salvos; valem na próxima escuta.");
         })));
 
@@ -1493,7 +1619,7 @@ public final class MainActivity extends Activity {
         voiceState = Ui.muted(this, "");
         col.addView(voiceState);
         if (!vs.speakerInstalled()) {
-            Ui.add(col, Ui.card(this, Ui.body(this, "Para o ELONEXT reconhecer a sua voz e ignorar as outras, instale o reconhecimento de voz pessoal em Módulos › Modelos.")));
+            Ui.add(col, Ui.card(this, Ui.body(this, "Para o ELONEXT reconhecer a sua voz e ignorar as outras, instale o reconhecimento de voz pessoal em Capacidades › Modelos.")));
         } else {
             SpeakerGate gate = vs.speakerGate();
             Ui.add(col, Ui.card(this, Ui.body(this, (gate == null ? "Voz não cadastrada. O cadastro é uma gravação só: fique em silêncio um instante e fale naturalmente por cerca de 10 segundos." : "Voz cadastrada (" + gate.enrollmentSamples() + " trechos" + (gate.adaptedSamples() > 0 ? ", " + gate.adaptedSamples() + " melhorias autorizadas" : "") + "). O perfil fica protegido no Keystore do aparelho.")
@@ -1622,19 +1748,7 @@ public final class MainActivity extends Activity {
     /** T64 (objetivo 47): rotinas por lugar, recolhidas; o interruptor, a permissão, os lugares e o limite do Android. */
     private void placeRoutines(LinearLayout col) {
         boolean granted = PlaceWatcher.granted(this), on = PlaceWatcher.enabled(core);
-        TextView head = Ui.label(this, "Rotinas por lugar  ›");
-        head.setMinHeight(Ui.dp(this, 48));
-        LinearLayout body = Ui.column(this);
-        LinearLayout box = Ui.card(this, body);
-        box.setVisibility(View.GONE);
-        head.setContentDescription("Rotinas por lugar, fechada");
-        head.setOnClickListener(v -> {
-            boolean open = box.getVisibility() != View.VISIBLE;
-            box.setVisibility(open ? View.VISIBLE : View.GONE);
-            head.setText(open ? "Rotinas por lugar  ⌄" : "Rotinas por lugar  ›");
-            head.setContentDescription("Rotinas por lugar, " + (open ? "aberta" : "fechada"));
-        });
-        col.addView(head);
+        Ui.add(col, Ui.fold(this, R.drawable.ic_place, "Rotinas por lugar", on ? "Ligadas" : "Desligadas", body -> {
         Switch sw = Ui.target(new Switch(this));
         sw.setText("Avaliar rotinas por lugar"); sw.setTextColor(Ui.TEXT);
         sw.setChecked(on);
@@ -1651,13 +1765,13 @@ public final class MainActivity extends Activity {
             + "\nA localização é lida pela rede, a cada poucos minutos, só enquanto a escuta do ELONEXT (notificação fixa) está ligada. Esse serviço é do tipo microfone e o ELONEXT não pede localização em segundo plano, então o Android só entrega a posição com uma tela do ELONEXT aberta; com a tela desligada a rotina não dispara."
             + "\nAs coordenadas ficam só neste aparelho, não entram nas cópias e somem em \"Apagar todos os meus dados\"." + (PlaceWatcher.watching() ? "\nOuvindo a localização agora." : "")));
         if (!granted) body.addView(Ui.button(this, "Liberar localização", false, v -> askLocation()));
-        Ui.add(col, box);
+        }));
     }
 
     /** T31 (objetivos 7 e 8): projetos, tarefas, relações e procedimentos já guardados, cada um com o seu jeito de mudar. */
     private void workspace(LinearLayout col) {
         tech.elonext.ai.core.WorkspaceOverview o = tech.elonext.ai.core.WorkspaceOverview.of(core.ai, 20);
-        col.addView(Ui.label(this, "Projetos, tarefas, relações e rotinas"));
+        col.addView(Ui.section(this, "Projetos, tarefas, relações e rotinas"));
         if (o.isEmpty() && core.ai.routines.count() == 0) {
             col.addView(Ui.muted(this, "Nada ainda. Na conversa: \"estou trabalhando no projeto …\", \"me lembre de …\", \"lembre que minha irmã se chama …\", \"quando eu disser modo foco, silencia o som e abre o Spotify\" ou \"todo dia às 7h abre o Spotify\"."));
             return;
@@ -2433,7 +2547,7 @@ public final class MainActivity extends Activity {
         pause.setText("Pausar aprendizado"); pause.setTextColor(Ui.TEXT);
         pause.setChecked(core.ai.learning.paused());
         pause.setOnCheckedChangeListener((CompoundButton b, boolean on) -> { core.ai.learning.setPaused(on); core.prefs.edit().putBoolean("learning_paused", on).apply(); });
-        Ui.add(col, pause);
+        Ui.add(col, Ui.card(this, pause));
         Ui.add(col, Ui.fold(this, "Como funciona", d -> d.addView(Ui.muted(this, "Só aprendo o que você ensina explicitamente (\"quando eu disser X, quero dizer Y\", ou \"não, isso era um lembrete\" logo após um pedido) e padrões de uso para sugestões. Correções que contradizem o que eu sabia pedem confirmação; as que me fariam errar frases de verificação são recusadas. Nada aprendido executa ações sozinho; tudo pode ser desfeito."))));
         learningDiagnostics(col);
         learnedVocabulary(col);
@@ -2628,6 +2742,11 @@ public final class MainActivity extends Activity {
         if (core.safeMode) Ui.add(col, Ui.card(this, Ui.body(this, "Modo seguro: o app falhou " + core.crashes.recent().size()
                 + " vezes em 10 minutos. Pacotes de conhecimento, indexação e cópias não iniciaram sozinhos. Conversa, ferramentas e modelos continuam disponíveis."),
             Ui.button(this, "Sair do modo seguro", true, v -> { core.leaveSafeMode(); refresh(); })));
+        tech.elonext.ai.governor.DeviceSnapshot now = core.device.snapshot();
+        Ui.grid(col, Ui.tile(this, now.totalRamMb <= 0 ? "Não medida" : String.format(Ui.PT, "%.1f de %.1f GB", now.availRamMb / 1024.0, now.totalRamMb / 1024.0), "Memória livre"),
+            Ui.tile(this, now.batteryPct < 0 ? "Não medida" : now.batteryPct + "%" + (now.charging ? ", carregando" : ""), "Bateria"),
+            Ui.tile(this, now.thermal <= 0 ? "Normal" : now.thermal == 1 ? "Morno" : now.thermal == 2 ? "Quente" : "Muito quente", "Temperatura, segundo o Android"),
+            Ui.tile(this, Ui.size(getFilesDir().getUsableSpace()), "Espaço livre"));
         LinearLayout health = Ui.column(this);
         Ui.add(col, health);
         core.ioThread.execute(() -> {   // measured now, off the main thread; the technical part stays folded
@@ -2656,7 +2775,7 @@ public final class MainActivity extends Activity {
         tech.elonext.ai.governor.DeviceSnapshot snap = core.device.snapshot();
         tech.elonext.ai.governor.ModelRouting.Pick route = core.ai.lastRouting;
         if (route != null) b.append("Último modelo escolhido: ").append(route.model.id).append(" · pedido ").append(route.demand).append(" · ").append(route.reason).append('\n');
-        b.append("Personagem: ").append(effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL ? "parado para poupar o aparelho" : robot.moving() ? "animado" : "fora da tela ou em repouso").append(", ").append(robot.drawing()).append('\n');
+        b.append("Personagem: ").append(effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL ? "parado para poupar o aparelho" : robot.moving() ? "animado" : "fora da tela ou em repouso").append(", ").append(robot.drawing()).append("\n");
         b.append("Efeitos visuais: ").append(effects(false)).append(" (").append(tech.elonext.ai.governor.VisualPolicy.why(snap, reduceMotion(), false)).append(")\n");
         b.append("Segurança: ").append(Security.atRest(this)).append(" · auditoria: ").append(core.ai.audit.verify()).append('\n');
         b.append("Proteções (Guardian):\n");
@@ -2684,14 +2803,23 @@ public final class MainActivity extends Activity {
         return root[0];
     }
 
+    /** What was really done, newest first: when and what, from the audit record. */
+    List<String[]> activity(int n) {
+        java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("dd/MM HH:mm", Ui.PT);
+        List<String[]> out = new ArrayList<>();
+        for (String line : core.ai.audit.recent(n)) {   // "time kind actor detail"
+            String[] f = line.split(" ", 4);
+            out.add(new String[] {when.format(new java.util.Date(Long.parseLong(f[0]))), f.length > 3 && !f[3].isEmpty() ? f[3].replace("COMPLETED", "concluído") : f[1]});
+        }
+        return out;
+    }
+
     private View executions() {
         View[] root = new View[1];
         LinearLayout col = page(root);
-        java.text.SimpleDateFormat when = new java.text.SimpleDateFormat("dd/MM HH:mm", Ui.PT);
         List<TextView> done = new ArrayList<>();
-        for (String line : core.ai.audit.recent(40)) {   // "time kind actor detail"
-            String[] f = line.split(" ", 4);
-            TextView t = Ui.muted(this, when.format(new java.util.Date(Long.parseLong(f[0]))) + "  " + (f.length > 3 && !f[3].isEmpty() ? f[3].replace("COMPLETED", "concluído") : f[1]));
+        for (String[] f : activity(40)) {
+            TextView t = Ui.muted(this, f[0] + "  " + f[1]);
             t.setPadding(0, 0, 0, Ui.dp(this, 6));
             done.add(t);
         }
@@ -2724,7 +2852,13 @@ public final class MainActivity extends Activity {
     }
 
     /** Owner's Android setting: animations off (developer scale 0 or "remove animations" in accessibility). */
-    private static boolean reduceMotion() { return !android.animation.ValueAnimator.areAnimatorsEnabled(); }
+    private boolean reduceMotion() { return !android.animation.ValueAnimator.areAnimatorsEnabled() || core.prefs.getBoolean(CALM, false); }
+
+    /** Nothing may move now: the owner's choice, a game, heat, battery saver or little memory. */
+    boolean still() { return effects(false) == tech.elonext.ai.governor.VisualPolicy.Effects.STILL; }
+
+    /** What moves on the screen asks again whether it may. */
+    void motionChanged() { robot.restart(); capsule.restart(); }
 
     /** Visual richness from the measured device state (§17); never more than the device can spare. */
     private tech.elonext.ai.governor.VisualPolicy.Effects effects(boolean generating) {
@@ -2771,7 +2905,7 @@ public final class MainActivity extends Activity {
         LinearLayout col = page(root);
         col.addView(Ui.body(this, "Você só pede. O coordenador escolhe quem trabalha em cada pedido, e um comando simples vai direto para a execução."));
         List<tech.elonext.ai.agent.Team.Run> runs = core.ai.team.recent(12);
-        col.addView(Ui.label(this, "Últimos pedidos"));
+        col.addView(Ui.section(this, "Últimos pedidos"));
         if (runs.isEmpty()) col.addView(Ui.muted(this, "Nenhum desde que o aplicativo abriu."));
         java.text.DateFormat hm = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT, Ui.PT);
         for (tech.elonext.ai.agent.Team.Run r : runs) {
@@ -2842,7 +2976,8 @@ public final class MainActivity extends Activity {
             if (core.ai.profile().name().equals(p[0])) rb.setChecked(true);
         }
         prof.setOnCheckedChangeListener((g, id) -> core.setProfile(ResourceGovernor.Profile.valueOf((String) g.findViewById(id).getTag())));
-        Ui.add(col, prof);
+        col.addView(Ui.section(this, "Perfil de uso"));
+        Ui.add(col, Ui.card(this, prof));
         Ui.add(col, Ui.fold(this, "O que muda em cada perfil", d -> d.addView(Ui.muted(this, "Trabalho: contexto longo para documentos e sem efeitos. Descanso: só modelos leves e indexação só carregando. Também por voz (\"modo trabalho\", \"volta ao modo automático\") ou numa rotina (\"de segunda a sexta às 9h modo trabalho\"). O calor sempre tem prioridade.\nAgora: " + core.ai.budget()))));
 
         Ui.add(col, Ui.fold(this, "Jogos", this::gameSettings));
@@ -2946,8 +3081,7 @@ public final class MainActivity extends Activity {
         web.setText("Oferecer pesquisa na Wikipédia online quando nada offline responder"); web.setTextColor(Ui.TEXT);
         web.setChecked(core.ai.onlineSearch());
         web.setOnCheckedChangeListener((b, on) -> core.ioThread.execute(() -> core.ai.setOnlineSearch(on)));
-        Ui.add(col, web);
-        col.addView(Ui.muted(this, "Desligada por padrão. Mesmo ligada, cada pesquisa pergunta antes e mostra as palavras que vão sair; só segue com \"pode pesquisar\". Só com internet, só para você (nunca para outros apps), e só as palavras da pergunta saem do aparelho: memórias, documentos e conversas não. A página é conferida antes de ser usada, a resposta cita a fonte e a data, e o trecho fica guardado para responder depois sem internet."));
+        Ui.add(col, Ui.card(this, web, Ui.muted(this, "Desligada por padrão. Mesmo ligada, cada pesquisa pergunta antes e mostra as palavras que vão sair; só segue com \"pode pesquisar\". Só com internet, só para você (nunca para outros apps), e só as palavras da pergunta saem do aparelho: memórias, documentos e conversas não. A página é conferida antes de ser usada, a resposta cita a fonte e a data, e o trecho fica guardado para responder depois sem internet.")));
 
         core.nexus.show(this, col);
         return root[0];
@@ -3083,7 +3217,7 @@ public final class MainActivity extends Activity {
             String name = displayName(u);
             bubble(true, "📎 " + name, null);
             if (type != null && type.startsWith("image/")) {
-                if (!core.vision().understandingAvailable() && core.vision().ocrModel() == null) { attachFromChat = false; bubble(false, "Para entender imagens, instale o modelo de visão ou o OCR offline em Módulos › Modelos. Nada foi enviado para fora do aparelho.", null); return; }
+                if (!core.vision().understandingAvailable() && core.vision().ocrModel() == null) { attachFromChat = false; bubble(false, "Para entender imagens, instale o modelo de visão ou o OCR offline em Capacidades › Modelos. Nada foi enviado para fora do aparelho.", null); return; }
                 chooseVisualTask(u);
             } else if (type != null && type.startsWith("video/")) {
                 onActivityResult(REQ_VIDEO, res, data);

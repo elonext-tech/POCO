@@ -30,7 +30,7 @@ final class SetupFlow {
         step = Math.min(STEPS - 1, core.prefs.getInt("setup_step", 0));
         scroll = new ScrollView(a);
         scroll.setFillViewport(true);
-        box = Ui.column(a);
+        box = Ui.stack(a);
         box.setGravity(Gravity.CENTER_VERTICAL);
         box.setPadding(Ui.dp(a, 28), Ui.dp(a, 16), Ui.dp(a, 28), Ui.dp(a, 32));
         scroll.addView(box);

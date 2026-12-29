@@ -138,8 +138,8 @@ final class Engines implements LlmProvider, IdleModels {
         ModelInstaller.Repair r = installer.repair(s);
         if (r == ModelInstaller.Repair.RESTORED_PREVIOUS) guardian.failure("model." + s.id, "arquivo danificado; versão anterior restaurada");
         else if (r == ModelInstaller.Repair.NEEDS_REINSTALL) {
-            guardian.failure("model." + s.id, "arquivo danificado e sem cópia anterior; reinstale em Módulos › Modelos");
-            throw new IOException(s.name + " está danificado: reinstale em Módulos › Modelos");
+            guardian.failure("model." + s.id, "arquivo danificado e sem cópia anterior; reinstale em Capacidades › Modelos");
+            throw new IOException(s.name + " está danificado: reinstale em Capacidades › Modelos");
         }
     }
 

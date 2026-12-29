@@ -14,7 +14,7 @@ import android.widget.ScrollView;
 import tech.elonext.ai.agent.PhoneMaker;
 
 /**
- * Módulos › Permissões: every access the assistant can use, one by one, with what it is for, how it is now and how to
+ * Capacidades › Permissões: every access the assistant can use, one by one, with what it is for, how it is now and how to
  * give or take it back. None is needed to start. Only Android's public screens are opened; the owner does the switching.
  */
 final class PermissionCenter {

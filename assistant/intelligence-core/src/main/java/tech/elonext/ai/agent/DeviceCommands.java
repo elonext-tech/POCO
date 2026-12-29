@@ -48,7 +48,7 @@ public final class DeviceCommands {
 
     /** "mostra a conversa", "abre minhas memórias", "abre configurações", "fecha tudo": the ELONEXT's own screens. */
     private static final Pattern SCREEN = Pattern.compile("^(?:(?:abre|abra|abrir|mostra|mostre|mostrar|me mostra|quero ver|deixa eu ver|exibe|exibir) (?:a |as |o |os |minhas? |meus? |nossa )?"
-        + "(conversa|conversa escrita|chat|memorias|modelos|modulos|central|central de controle|configuracoes|ajustes|configuracoes do elonext|ajustes do elonext|biblioteca|pacotes(?: de conhecimento)?|diagnostico|aprendizado|agentes|privacidade)"
+        + "(conversa|conversa escrita|chat|memorias|modelos|modulos|capacidades|ghost one|central|central de controle|configuracoes|ajustes|configuracoes do elonext|ajustes do elonext|biblioteca|pacotes(?: de conhecimento)?|diagnostico|aprendizado|agentes|privacidade)"
         + "|(fecha tudo|feche tudo|fechar tudo|fecha a conversa|fecha a central|fecha as configuracoes|fecha isso|volta (?:para|pra|pro|ao) (?:o |a )?(?:inicio|tela inicial|principal)|tela inicial))$");
 
     // ---- IA PRO: direct phone actions. Free text (place, title, message) is matched on the text without digit conversion.
@@ -100,7 +100,7 @@ public final class DeviceCommands {
             case "aprendizado": return "Aprendizado";
             case "agentes": return "Agentes";
             case "privacidade": return "Privacidade";
-            default: return word.startsWith("pacotes") ? "Pacotes" : word.startsWith("central") || word.equals("modulos") ? "Módulos" : "Ajustes";
+            default: return word.startsWith("pacotes") ? "Pacotes" : word.startsWith("central") || word.equals("modulos") || word.equals("capacidades") ? "Capacidades" : word.equals("ghost one") ? "GHOST ONE" : "Ajustes";
         }
     }
 

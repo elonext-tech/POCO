@@ -123,7 +123,7 @@ class OrchestratorTest {
         llm.installed = false;
         Response r = ask("escreva um poema sobre o mar");
         assertEquals(Response.Route.REFUSE, r.route);
-        assertTrue(r.text.contains("Módulos › Modelos"), r.text);
+        assertTrue(r.text.contains("Capacidades › Modelos"), r.text);
     }
 
     @Test void heatBlocksGeneration() {

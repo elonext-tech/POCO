@@ -85,7 +85,7 @@ final class VoiceStack {
      * The voices, the one used without a choice first. Measured on the POCO (T67): Cadu starts a sentence in 0.2 to 0.7 s;
      * Kokoro takes longer to make a sentence than to say it (5.1 s for 3.5 s of speech), so it is a choice of the owner.
      */
-    static final List<String> TTS_ORDER = Arrays.asList("piper-pt-br-cadu-medium", "piper-pt-br-faber-medium", "kokoro-82m-int8-v1.0");
+    static final List<String> TTS_ORDER = Arrays.asList("supertonic-3-int8", "piper-pt-br-cadu-medium", "piper-pt-br-faber-medium", "kokoro-82m-int8-v1.0");
 
     private final Core core;
     private final SharedPreferences prefs;
@@ -231,13 +231,51 @@ final class VoiceStack {
 
     /** Own recognition needs the detector and one recognizer; speech needs a voice and the phoneme data. */
     boolean recognitionInstalled() { return installed(VAD) != null && firstInstalled(recognizers(), null) != null && core.ai.guardian.allow("asr"); }
-    boolean speechInstalled() { return installed(ESPEAK) != null && firstInstalled(TTS_ORDER, null) != null && core.ai.guardian.allow("tts"); }
+    boolean speechInstalled() { return voiceInUse() != null && core.ai.guardian.allow("tts"); }
+
+    /** The older voices need the phoneme data; TITAN and NOVA do not. */
+    private boolean speaks(String id) { return installed(id) != null && (id.startsWith("supertonic") || installed(ESPEAK) != null); }
+
+    /** The voice engine the owner chose, or the best one on this phone; null when there is none. */
+    String voiceInUse() {
+        String chosen = prefs.getString("voice_tts", null);
+        if (chosen != null && TTS_ORDER.contains(chosen) && speaks(chosen)) return chosen;
+        for (String id : TTS_ORDER) if (speaks(id)) return id;
+        return null;
+    }
+
+    static final String PROFILE = "voice_profile";
+    tech.elonext.ai.voice.VoiceProfile profile() { return tech.elonext.ai.voice.VoiceProfile.of(prefs.getString(PROFILE, null)); }
+
+    /** From the next sentence on. The wake word and the name of the assistant do not change with the voice. */
+    void setProfile(tech.elonext.ai.voice.VoiceProfile p) {
+        SharedPreferences.Editor e = prefs.edit().putString(PROFILE, p.name());
+        if (speaks(TTS_ORDER.get(0))) e.putString("voice_tts", TTS_ORDER.get(0));
+        e.apply();
+    }
+
+    private int speaker(String engine) {
+        if (engine.startsWith("kokoro") && !prefs.contains(PROFILE)) return prefs.getInt("voice_speaker", 42);
+        return profile().speaker(engine);
+    }
+
+    /** Says the sample with the engine that will really answer. False: that voice is not on this phone. */
+    boolean preview(tech.elonext.ai.voice.VoiceProfile p, float speed, String owner) {
+        if (!speechInstalled()) return false;
+        loadVoice();
+        SpeechOutput o = output;
+        if (o == null || !p.fits(ttsId)) return false;
+        o.setSpeaker(p.speaker(ttsId)); o.setSpeed(speed);      // the saved choice comes back with the next answer
+        long gen = o.begin();
+        for (SpeechPlanner.Chunk c : planner().plan(p.sample(owner))) o.enqueue(gen, c);
+        return true;
+    }
 
     String status() {
         StringBuilder b = new StringBuilder();
         b.append("reconhecimento: ").append(recognitionInstalled() ? firstInstalled(recognizers(), prefs.getString("voice_asr", null)) : "modelos próprios não instalados (usa o do sistema)");
         AudioCapture capture = this.capture; Listener listener = this.listener;
-        b.append("\nvoz: ").append(speechInstalled() ? firstInstalled(TTS_ORDER, prefs.getString("voice_tts", null)) : "voz neural não instalada (usa a do sistema)");
+        b.append("\nvoz: ").append(speechInstalled() ? profile().name() + " em " + voiceInUse() : "voz neural não instalada (usa a do sistema)");
         if (capture != null) b.append("\nmicrofone: ").append(String.join(", ", capture.effects()));
         if (listener != null) b.append("\nmodo: ").append(listener.mode()).append(" · ganho ")
                 .append(Math.round(listener.frontEnd().gainDb())).append(" dB · ruído ").append(Math.round(listener.frontEnd().noiseDb()))
@@ -285,13 +323,13 @@ final class VoiceStack {
 
     private synchronized void loadVoice() {
         lastUse = android.os.SystemClock.elapsedRealtime();
-        String t = firstInstalled(TTS_ORDER, prefs.getString("voice_tts", null));
-        if (t != null && installed(ESPEAK) != null && core.ai.guardian.allow("tts") && !t.equals(ttsId)) {
+        String t = voiceInUse();
+        if (t != null && core.ai.guardian.allow("tts") && !t.equals(ttsId)) {
             if (output != null) { output.close(); output = null; }
             if (tts != null) { tts.close(); tts = null; ttsId = ""; }
-            File dir = new File(installed(t)), esp = new File(installed(ESPEAK));
+            File dir = new File(installed(t)), esp = t.startsWith("supertonic") ? null : new File(installed(ESPEAK));
             try {
-                tts = t.startsWith("kokoro") ? SherpaVoice.kokoro(dir, esp, 2) : SherpaVoice.piper(dir, esp, 2);
+                tts = esp == null ? SherpaVoice.supertonic(dir, 2) : t.startsWith("kokoro") ? SherpaVoice.kokoro(dir, esp, 2) : SherpaVoice.piper(dir, esp, 2);
                 core.ai.guardian.success("tts");
             } catch (RuntimeException | UnsatisfiedLinkError e) {
                 // The own voice failed: report and back off; answers are spoken by the system voice meanwhile.
@@ -305,7 +343,7 @@ final class VoiceStack {
         }
         if (output != null) {
             output.setSpeed(prefs.getFloat("voice_speed", 1.0f));
-            output.setSpeaker(t != null && t.startsWith("kokoro") ? prefs.getInt("voice_speaker", 42) : 0);
+            output.setSpeaker(speaker(ttsId));
             player.setVolume(prefs.getFloat("voice_volume", 1.0f));
         }
     }
@@ -1035,7 +1073,7 @@ final class VoiceStack {
      * is kept (sealed in the Keystore), never the audio.
      */
     void enrollSpeaker(EnrollStep ui) throws InterruptedException {
-        if (!speakerInstalled()) { ui.onProblem("Falta o modelo de locutor (CAM++). Instale em Módulos › Modelos e volte aqui.", null); return; }
+        if (!speakerInstalled()) { ui.onProblem("Falta o modelo de locutor (CAM++). Instale em Capacidades › Modelos e volte aqui.", null); return; }
         boolean wasListening = listening() && handsFree;
         recording = true;
         try {

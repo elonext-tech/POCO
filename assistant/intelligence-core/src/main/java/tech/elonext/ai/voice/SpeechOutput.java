@@ -5,8 +5,8 @@ import java.util.Deque;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Streaming speech output: chunks are queued as soon as they are known, a single worker synthesizes the
- * next chunk while the current one plays, and {@link #cancel()} (barge-in, "pare", a new request) drops
+ * Streaming speech output: chunks are queued as soon as they are known, the next chunk is synthesized
+ * while the current one plays (only one ahead, so memory stays small), and {@link #cancel()} (barge-in, "pare", a new request) drops
  * the queue and stops playback at once. Every chunk carries the generation it belongs to, so audio
  * synthesized for a cancelled answer is never played.
  */
@@ -42,8 +42,12 @@ public final class SpeechOutput implements SpokenOutput {
 
     private static final class Item {
         final long gen; final SpeechPlanner.Chunk chunk;
+        /** The audio being made ahead of time; null until someone needs it. */
+        java.util.concurrent.FutureTask<float[]> audio;
         Item(long gen, SpeechPlanner.Chunk chunk) { this.gen = gen; this.chunk = chunk; }
     }
+
+    private boolean playing;
 
     public SpeechOutput(SpeechEngines.Synthesizer tts, Player player, Listener listener) {
         this.tts = tts; this.player = player; this.listener = listener;
@@ -63,6 +67,7 @@ public final class SpeechOutput implements SpokenOutput {
     public synchronized void enqueue(long gen, SpeechPlanner.Chunk c) {
         if (closed || gen != generation.get()) return;
         queue.addLast(new Item(gen, c));
+        if (playing) ahead();
         ensureWorker();
         notifyAll();
     }
@@ -73,6 +78,33 @@ public final class SpeechOutput implements SpokenOutput {
 
     /** The voice may be closed right after: a sentence being synthesized ends on its own and is not played. */
     public synchronized void close() { closed = true; cancel(); }
+
+    /** Starts the next sentence while the current one is heard. Called with the lock. */
+    private void ahead() {
+        Item next = queue.peekFirst();
+        if (closed || next == null || next.audio != null) return;
+        next.audio = new java.util.concurrent.FutureTask<>(() -> next.gen == generation.get() ? pcm(next.chunk) : new float[0]);
+        Thread t = new Thread(next.audio, "elx-tts-next");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    private float[] pcm(SpeechPlanner.Chunk c) {    // the owner's speed times the style's; the owner's voice unless one was chosen for the style
+        float[] pcm = tts.synthesize(c.text, c.speaker >= 0 ? c.speaker : speaker, effectiveSpeed(speed, c.speedFactor));
+        if (pcm.length > 0 && Intonation.isQuestion(c.text)) pcm = Intonation.questionRise(pcm, tts.sampleRate());   // the voice alone barely rises (ProsodyIT)
+        if (volume < 1f) for (int i = 0; i < pcm.length; i++) pcm[i] *= volume;
+        return pcm;
+    }
+
+    private float[] audio(Item it) {
+        if (it.audio == null) return pcm(it.chunk);
+        try { return it.audio.get(); }
+        catch (InterruptedException e) { Thread.currentThread().interrupt(); return new float[0]; }
+        catch (java.util.concurrent.ExecutionException e) {
+            if (e.getCause() instanceof UnsatisfiedLinkError) throw (UnsatisfiedLinkError) e.getCause();
+            throw e.getCause() instanceof RuntimeException ? (RuntimeException) e.getCause() : new IllegalStateException(e.getCause());
+        }
+    }
 
     private void ensureWorker() {
         if (worker != null && worker.isAlive()) return;
@@ -95,19 +127,19 @@ public final class SpeechOutput implements SpokenOutput {
             }
             if (first) listener.onSpeaking(true);
             try {
-                SpeechPlanner.Chunk c = it.chunk;    // the owner's speed times the style's; the owner's voice unless one was chosen for the style
-                float[] pcm = tts.synthesize(c.text, c.speaker >= 0 ? c.speaker : speaker, effectiveSpeed(speed, c.speedFactor));
+                float[] pcm = audio(it);
                 if (pcm.length == 0) continue;
-                if (Intonation.isQuestion(c.text)) pcm = Intonation.questionRise(pcm, tts.sampleRate());   // the voice alone barely rises (ProsodyIT)
-                if (volume < 1f) for (int i = 0; i < pcm.length; i++) pcm[i] *= volume;
                 synchronized (this) {
                     if (it.gen != generation.get()) continue;          // cancelled while synthesizing
                     player.arm();
+                    playing = true;
+                    ahead();
                 }
                 listener.onChunk(it.chunk.text);
                 player.play(pcm, tts.sampleRate());
                 if (it.gen == generation.get()) player.pause(it.chunk.pauseAfterMs);
             } catch (RuntimeException | UnsatisfiedLinkError e) { listener.onError("síntese falhou: " + e.getMessage()); }
+            finally { synchronized (this) { playing = false; } }
         }
     }
 

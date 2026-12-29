@@ -23,6 +23,6 @@ final class Launcher {
 
     /** How the owner lets it open things directly, as the end of an answer; "" when there is nothing to offer. */
     static String how(Context c) {
-        return AssistantRole.available(c) && !AssistantRole.held(c) ? " Para eu abrir direto, escolha o ELONEXT como assistente do celular, em Módulos › Assistente." : "";
+        return AssistantRole.available(c) && !AssistantRole.held(c) ? " Para eu abrir direto, escolha o ELONEXT como assistente do celular, em Capacidades › Assistente." : "";
     }
 }

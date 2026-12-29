@@ -32,7 +32,7 @@ final class Robot3D implements Choreographer.FrameCallback {
     /** Half of what the camera sees, in units of the model: the body and the highest jump of a clip fit in it. */
     static final float HALF = 1.22f;
     private static final float[] EYE = {-4.25f, 0.85f, 7.2f}, TARGET = {0, -0.04f, 0};   // "Câmera • produto" of the studio file
-    private static final long FRAME = 28, QUIET = 60, HEAVY = 120;   // plus the wait for the next refresh of the screen
+    private static final long LIVELY = 12, FRAME = 28, QUIET = 60, HEAVY = 120;   // plus the wait for the next refresh of the screen
     private static HandlerThread thread;
 
     private final Context app;
@@ -51,15 +51,18 @@ final class Robot3D implements Choreographer.FrameCallback {
     private int smoothSide;
     private GlbModel model;
     private float[] pose, world, root = new float[GlbModel.STRIDE], from = new float[GlbModel.STRIDE];
-    private boolean[] visible, listen, speak;
+    private boolean[] visible, listen, speak, face;
     private int rootNode;
     private final float[] normal = new float[9];
-    private GlbModel.Clip clip, after;
+    private GlbModel.Clip clip, after, leaving;   // leaving: the face whose eyes are closing
+    private float leftAt;
     private boolean once, moving, running, drawn;
     private long started, levelAt;
     private float cost;   // running mean of the time a picture takes, in ms
     private int pictures;
-    private float level, shownLevel;
+    private float level;
+    private final float[] bars = new float[8];
+    private long barsAt;
     private Choreographer clock;
     private Runnable waiting;
 
@@ -124,7 +127,18 @@ final class Robot3D implements Choreographer.FrameCallback {
 
     void close() { gl.post(() -> { release(); closed = true; }); }
 
-    private void start(GlbModel.Clip c, boolean one, long at) { clip = c; once = one; started = at; shownLevel = 0; }
+    /** The next face opens where the last one closed; standing still, or before the first picture, it simply appears. */
+    private void start(GlbModel.Clip c, boolean one, long at) {
+        long now = SystemClock.uptimeMillis();
+        leaving = moving && drawn && clip != null && at != 0 ? clip : null;
+        if (leaving != null) { leftAt = moment(clip, (now - started) / 1000f); at = now + Motion.CLOSE; }
+        clip = c; once = one; started = at; java.util.Arrays.fill(bars, 0);
+    }
+
+    private float moment(GlbModel.Clip c, float t) { return t <= 0 ? 0 : once ? Math.min(t, c.seconds) : t % c.seconds; }
+
+    /** Movement the owner is looking for: a change of state, a voice, work. At rest the character takes half the pictures. */
+    private boolean lively(long now) { return once || now - started < 600 || "LISTENING".equals(clip.name) || "SPEAKING".equals(clip.name) || "EXECUTING".equals(clip.name); }
 
     private GlbModel.Clip clip(String name) {
         GlbModel.Clip c = model.clips.get(name);
@@ -144,7 +158,7 @@ final class Robot3D implements Choreographer.FrameCallback {
             moving = false; draw();
         }
         if (running && moving && surface != EGL14.EGL_NO_SURFACE && clip != null && !over(SystemClock.uptimeMillis()))
-            clock.postFrameCallbackDelayed(this, Math.max("SILENT".equals(clip.name) ? QUIET : FRAME, Math.round(cost * 2)));
+            clock.postFrameCallbackDelayed(this, Math.max(lively(SystemClock.uptimeMillis()) ? LIVELY : "SILENT".equals(clip.name) ? QUIET : FRAME, Math.round(cost * 2)));
     }
 
     @Override public void doFrame(long nanos) {
@@ -167,10 +181,16 @@ final class Robot3D implements Choreographer.FrameCallback {
             start(after, false, now); after = null; t = 0;
         }
         // Standing still uses the moment the studio chose for its own pictures: eyes open, sign visible.
-        model.pose(clip, !moving ? clip.seconds * 0.37f : once ? Math.min(t, clip.seconds) : t % clip.seconds, pose);
+        boolean closing = moving && leaving != null && t < 0;
+        if (closing) model.pose(leaving, leftAt, pose);
+        else { model.pose(clip, moving ? moment(clip, t) : clip.seconds * 0.37f, pose); if (!moving || t * 1000 >= Motion.OPEN) leaving = null; }
+        if (leaving != null) {
+            float lid = Math.max(0.05f, closing ? -t * 1000 / Motion.CLOSE : t * 1000 / Motion.OPEN);
+            if (lid < 1) for (int i = 0; i < face.length; i++) if (face[i]) pose[i * GlbModel.STRIDE + 8] *= lid;
+        }
         int r = rootNode * GlbModel.STRIDE;
-        float k = moving ? Motion.easeInOut(t * 1000 / Motion.STATE) : 1;
-        if (k < 1 && drawn) for (int i = 0; i < 7; i++) pose[r + i] = from[i] + (pose[r + i] - from[i]) * k;   // the body glides; the face changes at once
+        float k = moving ? Motion.easeInOut(Math.max(0, t) * 1000 / Motion.STATE) : 1;
+        if (k < 1 && drawn) for (int i = 0; i < 7; i++) pose[r + i] = from[i] + (pose[r + i] - from[i]) * k;   // the body glides to the new posture
         System.arraycopy(pose, r, root, 0, root.length);
         waves(now);
         model.world(pose, world, visible);
@@ -221,13 +241,22 @@ final class Robot3D implements Choreographer.FrameCallback {
         smoothSide = side;
     }
 
-    /** The bars follow the measured voice; without a measure they stay low instead of pretending to hear something. */
+    /**
+     * The bars follow the measured voice; without a measure they stay low instead of pretending to hear something.
+     * They rise faster than they fall, and the ones away from the middle answer a little later, whatever the picture rate.
+     */
     private void waves(long now) {
         boolean l = "LISTENING".equals(clip.name), s = "SPEAKING".equals(clip.name);
-        if (!l && !s) return;
-        shownLevel += ((now - levelAt < 400 ? level : 0) - shownLevel) * 0.35f;
-        float k = 0.22f + 0.98f * Math.min(1, shownLevel);
-        for (int i = 0; i < visible.length; i++) if (l ? listen[i] : speak[i]) pose[i * GlbModel.STRIDE + 8] *= k;
+        if (!l && !s || leaving != null && now < started) return;
+        float target = now - levelAt < 400 ? Math.min(1, level) : 0, passed = Math.min(100, now - barsAt);
+        barsAt = now;
+        int count = l ? 7 : 5, bar = 0;
+        for (int i = 0; i < visible.length; i++) if (l ? listen[i] : speak[i]) {
+            int b = Math.min(bar++, count - 1);
+            float slow = (target > bars[b] ? 35 : 110) * (1 + 0.45f * Math.abs(b - count / 2));
+            bars[b] += (target - bars[b]) * (1 - (float) Math.exp(-passed / slow));
+            pose[i * GlbModel.STRIDE + 8] *= 0.22f + 0.98f * bars[b];
+        }
     }
 
     private void load() {
@@ -267,8 +296,8 @@ final class Robot3D implements Choreographer.FrameCallback {
         GLES30.glEnable(GLES30.GL_DEPTH_TEST);
 
         int n = m.nodes.length;
-        pose = new float[n * GlbModel.STRIDE]; world = new float[n * 16]; visible = new boolean[n]; listen = new boolean[n]; speak = new boolean[n];
-        for (int i = 0; i < n; i++) { listen[i] = m.nodes[i].name.startsWith("Listen_"); speak[i] = m.nodes[i].name.startsWith("Speak_"); }
+        pose = new float[n * GlbModel.STRIDE]; world = new float[n * 16]; visible = new boolean[n]; listen = new boolean[n]; speak = new boolean[n]; face = new boolean[n];
+        for (int i = 0; i < n; i++) { listen[i] = m.nodes[i].name.startsWith("Listen_"); speak[i] = m.nodes[i].name.startsWith("Speak_"); face[i] = m.nodes[i].face(); }
         rootNode = m.node("ELONEXT_Root");
         if (rootNode < 0) throw new IllegalStateException("modelo sem o nó raiz");
         model = m;
@@ -325,7 +354,7 @@ final class Robot3D implements Choreographer.FrameCallback {
     private void release() {
         running = false; stop(); dropSurface();
         if (context != EGL14.EGL_NO_CONTEXT) EGL14.eglDestroyContext(display, context);   // frees the buffers and the program with it
-        context = EGL14.EGL_NO_CONTEXT; model = null; clip = null; after = null; drawn = false; smooth[0] = 0; smoothSide = 0;
+        context = EGL14.EGL_NO_CONTEXT; model = null; clip = null; after = null; leaving = null; drawn = false; smooth[0] = 0; smoothSide = 0;
         EGL14.eglReleaseThread();
     }
 }

@@ -26,6 +26,9 @@ public final class GlbModel {
         public int parent = -1;
         public final List<Part> parts = new ArrayList<>();
         final float[] rest = {0, 0, 0, 0, 0, 0, 1, 1, 1, 1};   // translation, rotation, scale
+        private static final java.util.regex.Pattern FACE = java.util.regex.Pattern.compile("(Smile|Think|Listen|Speak|Progress|Error|Silent)_.*|Success|Warning|Mute");
+        /** Part of an expression: what closes and opens when the character changes face. */
+        public boolean face() { return FACE.matcher(name).matches(); }
     }
 
     private static final class Track { int node, at, size; float[] times, values; }

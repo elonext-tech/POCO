@@ -18,7 +18,7 @@ class TitaniumTokensTest {
     void committedTokensEqualTheCode() throws Exception {
         String file = new String(Files.readAllBytes(Paths.get("..", "docs", "design", "titanium-tokens.json")), StandardCharsets.UTF_8);
         assertEquals(TitaniumTokens.json(), file, "docs/design/titanium-tokens.json ficou diferente do código: gere de novo");
-        assertTrue(file.contains("\"laranja\": {\"$type\": \"color\", \"$value\": \"#FF8A24\"}"));
+        assertTrue(file.contains("\"laranja\": {\"$type\": \"color\", \"$value\": \"#FF973F\"}"));
         assertTrue(file.contains("\"navegacao\": {\"$type\": \"duration\", \"$value\": \"" + Motion.NAV + "ms\"}"));
     }
 
@@ -31,7 +31,7 @@ class TitaniumTokensTest {
     @Test
     void aBrandThatBreaksARuleIsNamed() {
         TitaniumTokens.Brand weak = new TitaniumTokens.Brand("fraca", Palette.INK, Palette.GRAPHITE, Palette.GRAPHITE_RAISED,
-            Palette.RULE, Palette.ASH, Palette.RULE, Palette.BLUE, Palette.BLUE_SOFT, Palette.IVORY);
+            Palette.RULE, Palette.LIGHT.textMuted, Palette.RULE, Palette.LIGHT.info, Palette.ORBITAL, Palette.IVORY);
         List<String> v = TitaniumTokens.violations(weak);
         assertTrue(v.stream().anyMatch(s -> s.startsWith("texto sobre superfície:")), v.toString());
         assertTrue(v.stream().anyMatch(s -> s.startsWith("secundário sobre superfície elevada")), v.toString());

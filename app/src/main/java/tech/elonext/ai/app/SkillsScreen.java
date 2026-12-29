@@ -16,7 +16,7 @@ import tech.elonext.ai.agent.Routines;
 import tech.elonext.ai.agent.Skills;
 
 /**
- * Módulos › Automações › Comandos ensinados: everything the owner taught in one list, with what each one needs, a trial
+ * Capacidades › Automações › Comandos ensinados: everything the owner taught in one list, with what each one needs, a trial
  * that carries nothing out, earlier versions and the file to take them elsewhere; below, what was left halfway and the
  * rules for speaking first. The same things can be asked by voice.
  */
@@ -28,7 +28,7 @@ final class SkillsScreen {
     static View build(MainActivity a, Core core) {
         ScrollView sv = new ScrollView(a);
         LinearLayout col = Ui.column(a);
-        col.setPadding(Ui.dp(a, 16), Ui.dp(a, 4), Ui.dp(a, 16), Ui.dp(a, 24));
+        col.setPadding(Ui.margin(a), 0, Ui.margin(a), Ui.dp(a, 24));
         sv.addView(col);
         // The database may be busy with an answer: read it off the main thread.
         core.ioThread.execute(() -> {
@@ -56,13 +56,13 @@ final class SkillsScreen {
             a.startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), MainActivity.REQ_SKILLS_IN))));
 
         if (!half.isEmpty()) {
-            Ui.add(col, Ui.title(a, "Pela metade"));
+            Ui.add(col, Ui.section(a, "Pela metade"));
             for (OpenTasks.Task t : half) Ui.add(col, Ui.card(a, Ui.body(a, t.describe()), Ui.actions(a, Ui.button(a, "Descartar", false, v ->
                 Ui.confirm(a, "Descartar", "O que já foi feito fica como está; o resto não será feito.", "Descartar", () -> change(a, core, () -> { core.ai.openTasks.state(t.id, OpenTasks.CANCELLED); return null; }, true))))));
             Ui.add(col, Ui.muted(a, "Para continuar, diga \"continua o que ficou pela metade\"."));
         }
 
-        Ui.add(col, Ui.title(a, "Avisos por minha conta"));
+        Ui.add(col, Ui.section(a, "Avisos por minha conta"));
         Switch speak = Ui.target(new Switch(a));
         speak.setText("Me avisar quando algo precisar de mim");
         speak.setTextColor(Ui.TEXT);
@@ -101,7 +101,7 @@ final class SkillsScreen {
         });
     }
 
-    private interface Work { String run() throws Exception; }
+    interface Work { String run() throws Exception; }
 
     private static void show(MainActivity a, Core core, String title, Work w) {
         core.ioThread.execute(() -> {

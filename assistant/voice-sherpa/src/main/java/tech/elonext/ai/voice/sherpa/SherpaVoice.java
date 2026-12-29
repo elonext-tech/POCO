@@ -6,6 +6,7 @@ import com.k2fsa.sherpa.onnx.AudioTaggingConfig;
 import com.k2fsa.sherpa.onnx.AudioTaggingModelConfig;
 import com.k2fsa.sherpa.onnx.DenoisedAudio;
 import com.k2fsa.sherpa.onnx.FeatureConfig;
+import com.k2fsa.sherpa.onnx.GenerationConfig;
 import com.k2fsa.sherpa.onnx.OfflineModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineRecognizer;
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig;
@@ -19,6 +20,7 @@ import com.k2fsa.sherpa.onnx.OfflineTts;
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsKokoroModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig;
+import com.k2fsa.sherpa.onnx.OfflineTtsSupertonicModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineWhisperModelConfig;
 import com.k2fsa.sherpa.onnx.OnlineStream;
@@ -201,6 +203,28 @@ public final class SherpaVoice {
                 .setDataDir(espeak(espeakBundle)).setLang("pt-br").build();
         OfflineTtsModelConfig m = OfflineTtsModelConfig.builder().setKokoro(k).setNumThreads(threads).setDebug(false).build();
         return tts("kokoro-" + dir.getName().replace(".d", ""), m);
+    }
+
+    /** Supertonic 3 (int8): several voices in one file, 44.1 kHz, no phoneme data. Its own speed 1.05 is the natural one. */
+    public static SpeechEngines.Synthesizer supertonic(File dir, int threads) {
+        OfflineTtsSupertonicModelConfig s = OfflineTtsSupertonicModelConfig.builder().setDurationPredictor(need(dir, "duration_predictor.int8.onnx"))
+                .setTextEncoder(need(dir, "text_encoder.int8.onnx")).setVectorEstimator(need(dir, "vector_estimator.int8.onnx"))
+                .setVocoder(need(dir, "vocoder.int8.onnx")).setTtsJson(need(dir, "tts.json")).setUnicodeIndexer(need(dir, "unicode_indexer.bin"))
+                .setVoiceStyle(need(dir, "voice.bin")).build();
+        final OfflineTts t = new OfflineTts(OfflineTtsConfig.builder().setModel(OfflineTtsModelConfig.builder().setSupertonic(s)
+                .setNumThreads(threads).setDebug(false).build()).setMaxNumSentences(1).build());
+        return Guarded.synthesizer(new SpeechEngines.Synthesizer() {
+            @Override public String id() { return "supertonic-3-int8"; }
+            @Override public int sampleRate() { return t.getSampleRate(); }
+            @Override public float[] synthesize(String text, int speakerId, float speed) {
+                String say = tech.elonext.ai.voice.SpokenText.safe(text);
+                if (say.isEmpty()) return new float[0];
+                GenerationConfig g = new GenerationConfig();
+                g.setSid(speakerId); g.setSpeed(speed * 1.05f); g.setNumSteps(5); g.setExtra(java.util.Collections.singletonMap("lang", "pt"));
+                return t.generateWithConfigAndCallback(say, g, (java.util.function.Consumer<float[]>) x -> { }).getSamples();
+            }
+            @Override public void close() { t.release(); }
+        });
     }
 
     private static SpeechEngines.Synthesizer tts(final String id, OfflineTtsModelConfig m) {

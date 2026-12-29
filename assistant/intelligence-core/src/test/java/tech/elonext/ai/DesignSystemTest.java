@@ -5,14 +5,14 @@ import tech.elonext.ai.design.*;
 import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Design System V4: tokens and contrast, four tabs that keep every former screen, and a character driven only by real states. */
+/** Universal Motion design: tokens and contrast, four tabs that keep every former screen, and a character driven only by real states. */
 class DesignSystemTest {
     static final Palette.Theme[] THEMES = {Palette.DARK, Palette.LIGHT};
 
-    @Test void brandPrimitivesAreTheOwnersV4Tokens() {
+    @Test void brandPrimitivesAreTheOwnersTokens() {
         Palette.Theme d = Palette.DARK;
         int[] got = {d.bg, d.surface, d.text, d.textMuted, d.accent, d.onAccent, d.info, d.line, d.success, d.danger};
-        int[] want = {0xFF111214, 0xFF25272B, 0xFFF4F2ED, 0xFFA6A8AD, 0xFFFF8A24, 0xFF111214, 0xFF426B9A, 0xFF34363A, 0xFF8CC7A0, 0xFFF29999};
+        int[] want = {0xFF101514, 0xFF161C1B, 0xFFF2F4F1, 0xFFA3AFA9, 0xFFFF973F, 0xFF191B18, 0xFFA0CCEF, 0xFF2B3431, 0xFF9ED0B1, 0xFFF19986};
         assertArrayEquals(want, got);
     }
 
@@ -40,7 +40,9 @@ class DesignSystemTest {
     }
 
     @Test void motionTokensStayInTheOwnersRanges() {
-        assertTrue(Motion.NAV >= 200 && Motion.NAV <= 300 && Motion.NAV_EXIT >= 200 && Motion.NAV_EXIT < Motion.NAV);
+        assertArrayEquals(new int[] {370, 300, 350, 550, 280},
+            new int[] {Motion.NAV, Motion.PANEL, Motion.CHAT, Motion.CAPSULE, Motion.SWITCH}, "DESIGN_SYSTEM.json");
+        assertArrayEquals(new float[] {.2f, .8f, .2f, 1f}, Motion.EASE);
         assertTrue(Motion.PRESS >= 100 && Motion.PRESS <= 150);
         assertTrue(Motion.PANEL >= 250 && Motion.PANEL <= 350 && Motion.PANEL_EXIT < Motion.PANEL);
         assertTrue(Motion.STATE >= 120 && Motion.STATE <= 220 && Motion.ONCE == 900 && Motion.LOOP == 3000);
@@ -51,14 +53,15 @@ class DesignSystemTest {
     }
 
     @Test void fourTabsKeepEveryFormerScreen() {
-        assertEquals(Arrays.asList("Início", "Conversa", "Módulos", "Ajustes"), Navigation.TABS);
+        assertEquals(Arrays.asList("Início", "Conversa", "Capacidades", "Ajustes"), Navigation.TABS);
         List<String> all = Navigation.screens();
         for (String old : Navigation.LEGACY_SCREENS) assertTrue(all.contains(Navigation.resolve(old)) && !Navigation.HOME.equals(Navigation.resolve(old)), "perdeu a tela " + old);
         for (String s : new String[] {"Voz", "Conversa", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execuções", "Desempenho", "Diagnóstico", "Pacotes", "Biblioteca",
             "Pesquisa online", "Memórias", "Aprendizado", "Minha voz", "Meu rosto", "Imagens", "Rotinas", "Habilidades", "Casa inteligente", "Permissões", "Privacidade", "Proteção", "Integrações", "Aparência", "Cópias", "Configuração"})
             assertEquals(s, Navigation.resolve(s), "tela da 0.13");
         assertEquals("Notas e tarefas", Navigation.resolve("Lembretes"));
-        assertEquals("Módulos", Navigation.resolve("Central de controle"));
+        assertEquals("Capacidades", Navigation.resolve("Central de controle"));
+        assertEquals("Capacidades", Navigation.resolve("Módulos"), "atalho criado antes da 0.18");
         assertEquals(Navigation.HOME, Navigation.resolve("desconhecida"));
         for (String s : all) {   // back always ends at the home
             String b = s; int steps = 0;
@@ -85,7 +88,7 @@ class DesignSystemTest {
     }
 
     @Test void theOwnerNavigatesByVoice() {
-        String[][] cases = {{"mostra a conversa", "Conversa"}, {"abre minhas memórias", "Memórias"}, {"mostra os modelos", "Modelos"}, {"abre configurações", "Ajustes"}, {"abre a central", "Módulos"}, {"fecha tudo", "Início"}};
+        String[][] cases = {{"mostra a conversa", "Conversa"}, {"abre minhas memórias", "Memórias"}, {"mostra os modelos", "Modelos"}, {"abre configurações", "Ajustes"}, {"abre a central", "Capacidades"}, {"abre os módulos", "Capacidades"}, {"abre as capacidades", "Capacidades"}, {"abre o ghost one", "GHOST ONE"}, {"fecha tudo", "Início"}};
         for (String[] c : cases) {
             tech.elonext.ai.agent.DeviceCommands.Command k = tech.elonext.ai.agent.DeviceCommands.parse(c[0]);
             assertNotNull(k, c[0]); assertEquals(tech.elonext.ai.agent.DeviceCommands.Kind.SCREEN, k.kind, c[0]); assertEquals(c[1], k.arg("screen"));
@@ -175,5 +178,21 @@ class DesignSystemTest {
         assertEquals(RobotState.ERROR, RobotState.outcome(answer(tech.elonext.ai.core.Response.Route.REFUSE, "Isso eu não faço.")));
         assertEquals(RobotState.IDLE, RobotState.outcome(answer(tech.elonext.ai.core.Response.Route.GENERATIVE, "Fotossíntese é…")));
         assertEquals(RobotState.IDLE, RobotState.outcome(null));
+    }
+
+    @Test void theCapsuleOnlySaysWhatIsTrue() {
+        for (AssistantState a : AssistantState.values()) if (a.robot != RobotState.IDLE)   // work is never hidden by a game or by the network
+            assertEquals(a.robot, GhostState.of(a.robot, true, true, false).face(), a.name());
+        assertEquals(GhostState.IDLE, GhostState.of(RobotState.IDLE, false, false, true));
+        assertEquals(GhostState.SILENT, GhostState.of(RobotState.SILENT, true, false, true));
+        assertEquals(GhostState.OFFLINE, GhostState.of(RobotState.IDLE, true, false, false));
+        assertEquals(GhostState.GAME, GhostState.of(RobotState.IDLE, false, true, false));
+        assertEquals(GhostState.IDLE, GhostState.of(null, false, false, true));
+        assertEquals(GhostState.DONE, GhostState.of(RobotState.outcome(answer(tech.elonext.ai.core.Response.Route.TOOL, "Lanterna ligada.", "device")), false, false, true));
+        for (GhostState g : GhostState.values()) {
+            assertTrue(g.label.length() <= 15, g.label);
+            assertFalse((g.label + g.detail).matches(".*[%\\d].*"), "nenhum número que ninguém mediu");
+            assertEquals(g.face() != RobotState.IDLE && g.face() != RobotState.SILENT, g.open(), g.name());
+        }
     }
 }

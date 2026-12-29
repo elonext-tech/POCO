@@ -8,16 +8,16 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Information architecture of the Design System V4: four tabs (Início, Conversa, Módulos, Ajustes), sections of plain
- * rows inside Módulos and Ajustes, and a few hubs one level below for what is used less. Every screen of the older
+ * Information architecture of the interface: four tabs (Início, Conversa, Capacidades, Ajustes), sections of plain
+ * rows inside Capacidades and Ajustes, and a few hubs one level below for what is used less. Every screen of the older
  * versions is still here (the tests check it), so the redesign moves things and removes none.
  */
 public final class Navigation {
     private Navigation() {}
 
-    public static final String HOME = "Início", CHAT = "Conversa", MODULES = "Módulos", SETTINGS = "Ajustes",
+    public static final String HOME = "Início", CHAT = "Conversa", MODULES = "Capacidades", SETTINGS = "Ajustes",
         SETUP = "Configuração", VOICE = "Modo de voz", TASKS = "Notas e tarefas", APPS = "Aplicativos", AGENDA = "Agenda",
-        MUSIC = "Música", ABOUT = "Sobre", MEMORY = "Memórias";
+        MUSIC = "Música", ABOUT = "Sobre", MEMORY = "Memórias", GHOST = "GHOST ONE";
     /** The four tabs, always in this order. */
     public static final List<String> TABS = Collections.unmodifiableList(Arrays.asList(HOME, CHAT, MODULES, SETTINGS));
 
@@ -57,6 +57,7 @@ public final class Navigation {
             item("Automações", "Automações", "Rotinas, comandos ensinados e casa"),
             item("Identidade", "Identidade", "Aprendizado, sua voz e seu rosto")),
         new Section(SETTINGS, "Experiência",
+            item(GHOST, "GHOST ONE", "Cápsula, expressões e modo jogo"),
             item("Aparência", "Aparência", "Tema e animações"),
             item("Voz", "Voz e fala", "Reconhecimento e ativação")),
         new Section(SETTINGS, "Sistema",
@@ -97,7 +98,7 @@ public final class Navigation {
         if (screen == null) return HOME;
         if (TABS.contains(screen) || VOICE.equals(screen)) return screen;
         switch (screen) {
-            case "Central de controle": return MODULES;
+            case "Central de controle": case "Módulos": return MODULES;   // the name of this tab until 0.17
             case "Sistema": case "Configurações": return SETTINGS;
             case "Lembretes": case "Notas": return TASKS;
             case "Memória": return MEMORY;

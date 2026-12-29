@@ -109,7 +109,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
         still.setVisibility(View.GONE);
         root.addView(still, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        LinearLayout bar = Ui.column(this);
+        LinearLayout bar = Ui.stack(this);
         bar.setBackgroundColor(tech.elonext.ai.design.Palette.alpha(Ui.BG, 0xD9));
         int p = Ui.dp(this, 16);
         bar.setPadding(p, p, p, p);
@@ -409,7 +409,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
         if (looking) core.vision().cancel();
         ui.removeCallbacks(idle);
         OwnerRecognition owner = new OwnerRecognition(core);
-        String no = !front ? "Para conferir sua presença eu uso a câmera da frente." : owner.model() == null ? "Para isso, instale o reconhecimento do dono em Módulos › Modelos."
+        String no = !front ? "Para conferir sua presença eu uso a câmera da frente." : owner.model() == null ? "Para isso, instale o reconhecimento do dono em Capacidades › Modelos."
             : !owner.store.exists() ? tech.elonext.ai.vision.owner.OwnerMatcher.Verdict.NOT_ENROLLED.message : null;
         action = "look";
         question = null;
@@ -451,8 +451,8 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
     /** Starts the enrollment once the front camera is on: consent first, the model installed, then five taps. */
     private void beginEnrollment() {
         String why = null;
-        if (consentAt <= 0) why = "O cadastro do rosto começa em Módulos › Identidade › Meu rosto, depois que você concorda.";
-        else if (new OwnerRecognition(core).model() == null) why = "Para cadastrar seu rosto, instale o reconhecimento do dono em Módulos › Modelos.";
+        if (consentAt <= 0) why = "O cadastro do rosto começa em Capacidades › Identidade › Meu rosto, depois que você concorda.";
+        else if (new OwnerRecognition(core).model() == null) why = "Para cadastrar seu rosto, instale o reconhecimento do dono em Capacidades › Modelos.";
         if (why != null) { action = "look"; state.setText(why); String w = why; core.ioThread.execute(() -> VisionAnswer.speak(core, w)); rest(); return; }
         enrolling = new OwnerEnrollment(OwnerConsent.given(consentAt), OwnerRecognition.modelId(new OwnerRecognition(core).model()), OwnerEnrollment.SAMPLES);
         String first = "Cadastro do rosto: 5 fotos, só você na imagem. " + enrolling.prompt() + " Toque na imagem para cada foto.";
@@ -485,7 +485,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
                     OwnerProfile p = en.finish(System.currentTimeMillis());
                     try { owner.store.save(p); } finally { p.wipe(); }
                     core.ai.audit.record("vision", "app", "rosto do dono cadastrado com consentimento (versão " + OwnerConsent.VERSION + "): " + OwnerEnrollment.SAMPLES + " vetores cifrados, nenhuma foto");
-                    text = "Pronto, seu rosto está cadastrado. Quando você disser \"olha para mim\", eu digo se reconheço você. Para apagar, vá em Módulos › Identidade › Meu rosto.";
+                    text = "Pronto, seu rosto está cadastrado. Quando você disser \"olha para mim\", eu digo se reconheço você. Para apagar, vá em Capacidades › Identidade › Meu rosto.";
                     done = true;
                 }
             } catch (IllegalStateException e) {

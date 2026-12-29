@@ -30,17 +30,18 @@ import tech.elonext.ai.design.Motion;
 import tech.elonext.ai.design.Palette;
 
 /**
- * ELONEXT Design System V4 on Android Views (assistant/docs/DESIGN_SYSTEM.md). Every screen builds only with these
+ * ELONEXT Design System (Universal Motion) on Android Views (assistant/docs/DESIGN_SYSTEM.md). Every screen builds only with these
  * components, and they read only the semantic roles of {@link Palette.Theme}; the light theme changes roles, nothing else.
  * <p>Type: Manrope for titles, Inter for the interface, IBM Plex Mono only for technical data; sp, so it follows the
- * owner's font size: display 32/36, title 22/28, row 16, body 15/22, caption 12/16. Rows are flat with a 1 dp rule;
- * filled panels are only for fields, bubbles and confirmations. Touch targets 48 dp, radius 12 to 16.</p>
+ * owner's font size: display 32/36, title 22/28, row 16, body 15/22, caption 12/16. Subjects
+ * are filled panels, radius 22, and the rows inside them are parted by a 1 dp rule. Touch targets 48 dp, buttons 13.</p>
  */
 final class Ui {
     /** Dates read in Portuguese whatever the language of the phone. */
     static final java.util.Locale PT = new java.util.Locale("pt", "BR");
     // Semantic roles of the current theme (set by apply()); the names predate the redesign and every screen uses them.
-    static int BG, SURFACE, SURFACE_2, LINE, TEXT, MUTED, ACCENT, ACCENT_ACTIVE, ON_ACCENT, DANGER, WARN, SCRIM;
+    static int BG, SURFACE, SURFACE_2, LINE, TEXT, MUTED, ACCENT, ACCENT_ACTIVE, ON_ACCENT, DANGER, WARN, SCRIM,
+        SOFT, SOFT_LINE, TILE, FIELD, FIELD_LINE;   // secondary buttons, icon tiles and fields
     static Palette.Theme theme;
     static { apply(Palette.DARK); }
 
@@ -68,7 +69,12 @@ final class Ui {
         theme = t;
         BG = t.bg; SURFACE = t.surface; SURFACE_2 = t.surfaceRaised; LINE = t.line; TEXT = t.text; MUTED = t.textMuted;
         ACCENT = t.accent; ACCENT_ACTIVE = t.accentActive; ON_ACCENT = t.onAccent; DANGER = t.danger; WARN = t.warn; SCRIM = t.scrim;
+        SOFT = t.dark ? 0xFF222D27 : t.surface; SOFT_LINE = t.dark ? 0xFF445149 : t.line; TILE = t.dark ? 0xFF24312A : t.surfaceRaised;
+        FIELD = t.dark ? 0xFF1D2721 : t.surface; FIELD_LINE = t.dark ? 0xFF3B4B42 : t.line;
     }
+
+    /** The one curve of the interface (DESIGN_SYSTEM.json). */
+    static android.view.animation.Interpolator ease() { return new android.view.animation.PathInterpolator(Motion.EASE[0], Motion.EASE[1], Motion.EASE[2], Motion.EASE[3]); }
 
     /** Theme from the owner's choice: "escuro", "claro" or "auto" (follows Android's dark mode). */
     static Palette.Theme choose(Context c, String pref) {
@@ -93,7 +99,7 @@ final class Ui {
 
     /** A page whose main action stays at the bottom, always at hand. */
     static View withFooter(Context c, View page, View action) {
-        LinearLayout l = column(c);
+        LinearLayout l = stack(c);
         l.addView(page, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         LinearLayout.LayoutParams lp = full();
         lp.setMargins(margin(c), dp(c, 8), margin(c), dp(c, 14));
@@ -184,7 +190,7 @@ final class Ui {
     static TextView title(Context c, CharSequence s) { TextView t = brand(text(c, s, 22, TEXT, true), 22, 28); t.setPadding(0, dp(c, 16), 0, dp(c, 8)); heading(t); return t; }
     static TextView label(Context c, CharSequence s) { TextView t = brand(text(c, s, 16, TEXT, true), 16, 22); t.setPadding(0, dp(c, 4), 0, dp(c, 4)); return t; }
     /** Name of a group of rows. */
-    static TextView section(Context c, CharSequence s) { TextView t = text(c, s, 13, MUTED, true); t.setPadding(0, dp(c, 22), 0, dp(c, 4)); heading(t); return t; }
+    static TextView section(Context c, CharSequence s) { TextView t = brand(text(c, s, 18, TEXT, true), 18, 24); t.setPadding(0, dp(c, 22), 0, dp(c, 10)); heading(t); return t; }
     /** Opening of a screen: one short sentence and what the screen is for. */
     static void intro(LinearLayout col, String title, String detail) {
         Context c = col.getContext();
@@ -232,7 +238,7 @@ final class Ui {
     static Button primary(Context c, String s, View.OnClickListener l) {
         Button b = base(c, s, l);
         b.setTextColor(ON_ACCENT);
-        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), round(c, ACCENT, 12, 0), null));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), round(c, ACCENT, 13, 0), null));
         return b;
     }
 
@@ -251,7 +257,7 @@ final class Ui {
     static Button secondary(Context c, String s, View.OnClickListener l) {
         Button b = base(c, s, l);
         b.setTextColor(TEXT);
-        b.setBackground(new RippleDrawable(ColorStateList.valueOf(Palette.alpha(ACCENT, 0x40)), round(c, BG, 12, LINE), null));
+        b.setBackground(new RippleDrawable(ColorStateList.valueOf(Palette.alpha(ACCENT, 0x40)), round(c, SOFT, 13, SOFT_LINE), null));
         return b;
     }
 
@@ -278,7 +284,7 @@ final class Ui {
         i.setScaleType(ImageView.ScaleType.CENTER);
         i.setContentDescription(name);
         i.setMinimumWidth(dp(c, 48)); i.setMinimumHeight(dp(c, 48));
-        Drawable bg = filled ? round(c, ACCENT, 12, 0) : round(c, SURFACE, 12, 0);
+        Drawable bg = filled ? round(c, ACCENT, 13, 0) : round(c, SOFT, 13, SOFT_LINE);
         i.setBackground(new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), bg, null));
         i.setStateListAnimator(press(i));
         i.setOnClickListener(l);
@@ -297,17 +303,14 @@ final class Ui {
     static LinearLayout fold(Context c, String title, java.util.function.Consumer<LinearLayout> fill) { return fold(c, 0, title, null, fill); }
 
     static LinearLayout fold(Context c, int icon, String title, String detail, java.util.function.Consumer<LinearLayout> fill) {
-        LinearLayout box = new Flat(c), head = row(c), body = column(c);
-        head.setMinimumHeight(dp(c, 56)); body.setPadding(0, 0, 0, dp(c, 12));
+        LinearLayout box = new Card(c), head = row(c), body = column(c);
+        box.setPadding(dp(c, 16), 0, dp(c, 16), 0);
+        head.setMinimumHeight(dp(c, 56)); body.setPadding(0, 0, 0, dp(c, 16));
         ImageView arrow = new ImageView(c);
         arrow.setImageResource(R.drawable.ic_chevron); arrow.setImageTintList(ColorStateList.valueOf(MUTED));
         arrow.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        if (icon != 0) {
-            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(c, 24), dp(c, 24));
-            ip.setMarginEnd(dp(c, 16));
-            head.addView(glyph(c, icon, MUTED), ip);
-        }
-        LinearLayout words = column(c);
+        if (icon != 0) head.addView(tile(c, icon));
+        LinearLayout words = stack(c);
         words.setPadding(0, dp(c, 11), 0, dp(c, 12));
         words.addView(brand(text(c, title, 16, TEXT, true), 16, 21));
         if (detail != null) { TextView d = muted(c, detail); d.setPadding(0, dp(c, 1), 0, 0); words.addView(d); }
@@ -320,16 +323,60 @@ final class Ui {
             boolean on = body.getVisibility() != View.VISIBLE;
             if (on && body.getChildCount() == 0) fill.accept(body);
             body.setVisibility(on ? View.VISIBLE : View.GONE);
-            arrow.animate().rotation(on ? 90 : 0).setDuration(Motion.PRESS).start();
+            if (on) enter(body, Motion.PANEL);
+            arrow.animate().rotation(on ? 90 : 0).setDuration(Motion.SWITCH).setInterpolator(ease()).start();
             head.setContentDescription(title + (on ? ", aberto" : ", fechado"));
         });
         box.addView(head); box.addView(body);
-        return ruled(box);
+        return box;
     }
 
     // ------------------------------------------------------------------ layout
 
-    static LinearLayout column(Context c) { LinearLayout l = new LinearLayout(c); l.setOrientation(LinearLayout.VERTICAL); return l; }
+    static LinearLayout column(Context c) { return new Column(c); }
+
+    /** Pieces one under the other whose distances are all given by who builds them. */
+    static LinearLayout stack(Context c) { LinearLayout l = new LinearLayout(c); l.setOrientation(LinearLayout.VERTICAL); return l; }
+
+    /**
+     * Pieces one under the other. The column itself keeps the air between two blocks and tells each row its place in the
+     * run, so a piece that arrives later (many are read off the main thread) is never glued to the one above.
+     */
+    static class Column extends LinearLayout {
+        Column(Context c) { super(c); setOrientation(VERTICAL); }
+
+        private static boolean framed(View v) { return v.getBackground() != null && !(v instanceof Flat); }
+
+        /** Panels, fields, buttons and rows; not words, nor a bare switch, whose background is only its ripple. */
+        private static boolean block(View v) {
+            if (v instanceof Flat || v instanceof Flow.Row) return true;
+            if (v.getBackground() == null || v instanceof android.widget.CompoundButton) return false;
+            return !(v.getClass() == LinearLayout.class && v.getBackground() instanceof RippleDrawable);
+        }
+
+        @Override protected void onMeasure(int w, int h) {
+            View before = null;
+            int want = dp(getContext(), 12);
+            for (int i = 0; i < getChildCount(); i++) {
+                View v = getChildAt(i);
+                if (v.getVisibility() == GONE) continue;
+                boolean run = v instanceof Flat && before instanceof Flat;
+                if (before instanceof Flat) ((Flat) before).last(!run);
+                if (v instanceof Flat) ((Flat) v).first(!run);
+                if (before != null && !run && (block(v) || block(before))) {
+                    LayoutParams lp = (LayoutParams) v.getLayoutParams(), up = (LayoutParams) before.getLayoutParams();
+                    int has = up.bottomMargin + lp.topMargin + (framed(before) ? 0 : before.getPaddingBottom()) + (framed(v) ? 0 : v.getPaddingTop())
+                        + (v instanceof Flow.Row ? dp(getContext(), 8) : 0);
+                    if (before instanceof Flat && !(before.getParent() instanceof Card)) has -= before.getPaddingBottom();
+                    if (v instanceof Flat && !(v.getParent() instanceof Card)) has -= v.getPaddingTop();
+                    if (has < want) lp.topMargin += want - has;
+                }
+                before = v;
+            }
+            if (before instanceof Flat) ((Flat) before).last(true);
+            super.onMeasure(w, h);
+        }
+    }
 
     static LinearLayout row(Context c) {
         LinearLayout l = new LinearLayout(c);
@@ -357,20 +404,68 @@ final class Ui {
         if (b instanceof android.widget.Switch) {
             android.widget.Switch w = (android.widget.Switch) b;
             GradientDrawable thumb = round(b.getContext(), 0xFFFFFFFF, 14, 0), track = round(b.getContext(), 0xFFFFFFFF, 14, 0);
-            thumb.setSize(dp(b.getContext(), 28), dp(b.getContext(), 28)); thumb.setStroke(dp(b.getContext(), 8), 0);   // the clear stroke is the gap to the track
+            thumb.setSize(dp(b.getContext(), 28), dp(b.getContext(), 28)); thumb.setStroke(dp(b.getContext(), 3), 0);   // the clear stroke is the gap to the track
             track.setSize(dp(b.getContext(), 48), dp(b.getContext(), 28));
             w.setThumbDrawable(thumb);
             w.setTrackDrawable(track); w.setSwitchMinWidth(dp(b.getContext(), 48)); w.setShowText(false);
-            w.setThumbTintList(new ColorStateList(on, new int[] {ON_ACCENT, MUTED}));
-            w.setTrackTintList(new ColorStateList(on, new int[] {ACCENT, theme.dark ? 0xFF5A5D63 : 0xFF9A9CA1}));
+            w.setThumbTintList(new ColorStateList(on, new int[] {theme.dark ? 0xFF111715 : 0xFFFFFFFF, theme.dark ? 0xFFC0CCC4 : 0xFFFFFFFF}));
+            w.setTrackTintList(new ColorStateList(on, new int[] {ACCENT, theme.dark ? 0xFF303A35 : 0xFF8A918D}));
             w.setTrackTintMode(android.graphics.PorterDuff.Mode.SRC_IN);
         } else b.setButtonTintList(new ColorStateList(on, new int[] {ACCENT, MUTED}));
         return b;
     }
 
-    /** Marks the blocks that carry their own rule and need no margin between them. */
+    static boolean inCard(View v) {
+        for (android.view.ViewParent p = v.getParent(); p != null; p = p.getParent()) if (p instanceof Card) return true;
+        return false;
+    }
+
+    /** A row parted from the next one by a 1 dp rule. Rows that are not in a panel draw their own, all of them together. */
     static final class Flat extends LinearLayout {
+        private static final android.graphics.Paint INK = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private boolean first = true, last = true, alone, padded;
+
         Flat(Context c) { super(c); setOrientation(VERTICAL); }
+        void first(boolean on) { if (on != first) { first = on; invalidate(); } }
+        void last(boolean on) { if (on != last) { last = on; invalidate(); } }
+
+        @Override protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            alone = !inCard(this);
+            setWillNotDraw(!alone);
+            if (alone && !padded) { padded = true; int p = dp(getContext(), 16); setPadding(getPaddingLeft() + p, getPaddingTop(), getPaddingRight() + p, getPaddingBottom()); }
+        }
+
+        @Override public void draw(android.graphics.Canvas c) {
+            if (alone) {
+                float line = Math.max(1, dp(getContext(), 1)), half = line / 2, r = dp(getContext(), 22), w = getWidth(), h = getHeight();
+                c.save();
+                c.clipRect(0, 0, w, h);
+                for (int i = 0; i < 2; i++) {
+                    INK.setStyle(i == 0 ? android.graphics.Paint.Style.FILL : android.graphics.Paint.Style.STROKE);
+                    INK.setStrokeWidth(line); INK.setColor(i == 0 ? SURFACE : LINE);
+                    c.drawRoundRect(half, first ? half : -2 * r, w - half, last ? h - half : h + 2 * r, r, r, INK);
+                }
+                c.restore();
+            }
+            super.draw(c);
+        }
+
+        @Override protected void dispatchDraw(android.graphics.Canvas c) {
+            super.dispatchDraw(c);
+            if (last) return;
+            INK.setStyle(android.graphics.Paint.Style.FILL); INK.setColor(LINE);
+            c.drawRect(alone ? getPaddingLeft() : 0, getHeight() - Math.max(1, dp(getContext(), 1)), getWidth() - (alone ? getPaddingRight() : 0), getHeight(), INK);
+        }
+    }
+
+    /** A filled panel; inside another one it takes the raised tone, so the two do not melt together. */
+    static final class Card extends Column {
+        Card(Context c) { super(c); setBackground(round(c, SURFACE, 22, LINE)); }
+        @Override protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (inCard(this)) setBackground(round(getContext(), SURFACE_2, 16, LINE));
+        }
     }
 
     /** A 1 dp line at the bottom. */
@@ -384,26 +479,97 @@ final class Ui {
         @Override public int getOpacity() { return android.graphics.PixelFormat.TRANSLUCENT; }
     }
 
-    static <T extends View> T ruled(T v) { v.setBackground(new Rule(v.getContext())); return v; }
+    static <T extends View> T ruled(T v) { if (!(v instanceof Flat)) v.setBackground(new Rule(v.getContext())); return v; }
 
     static Drawable rowBackground(Context c) {
-        return new RippleDrawable(ColorStateList.valueOf(Palette.alpha(TEXT, 0x22)), new Rule(c), new ColorDrawable(0xFFFFFFFF));
+        return new RippleDrawable(ColorStateList.valueOf(Palette.alpha(TEXT, 0x22)), null, round(c, 0xFFFFFFFF, 12, 0));
     }
 
-    /** One subject of a page: flat, closed by a rule. */
+    /** One subject of a page. */
     static LinearLayout card(Context c, View... children) {
-        LinearLayout l = ruled(new Flat(c));
-        l.setPadding(0, dp(c, 14), 0, dp(c, 16));
+        LinearLayout l = new Card(c);
+        l.setPadding(dp(c, 16), dp(c, 14), dp(c, 16), dp(c, 16));
         for (View v : children) if (v != null) l.addView(v);
-        // A list row at the end already closes with its own line.
-        if (l.getChildCount() > 0 && l.getChildAt(l.getChildCount() - 1) instanceof Flat) { l.setBackground(null); l.setPadding(0, dp(c, 14), 0, 0); }
         return l;
+    }
+
+    /** A named group of rows in one panel, added to the page. */
+    static LinearLayout group(LinearLayout page, String name) {
+        Context c = page.getContext();
+        if (name != null && !name.isEmpty()) page.addView(section(c, name));
+        LinearLayout l = new Card(c);
+        l.setPadding(dp(c, 16), dp(c, 4), dp(c, 16), dp(c, 4));
+        LinearLayout.LayoutParams lp = full();
+        lp.bottomMargin = dp(c, 4);
+        page.addView(l, lp);
+        return l;
+    }
+
+    /** What just appeared because of the owner or of the assistant: a short rise, once. Nothing with animations off. */
+    static void enter(View v, int ms) {
+        v.setAlpha(0f); v.setTranslationY(dp(v.getContext(), 8));
+        v.animate().alpha(1f).translationY(0).setDuration(ms).setInterpolator(ease()).start();
+    }
+
+    /** The icon of a row in its own little tile. */
+    static View tile(Context c, int icon) {
+        ImageView i = glyph(c, icon, theme.infoText);
+        i.setBackground(round(c, TILE, 13, 0));
+        i.setPadding(dp(c, 10), dp(c, 10), dp(c, 10), dp(c, 10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(c, 42), dp(c, 42));
+        lp.setMarginEnd(dp(c, 13));
+        i.setLayoutParams(lp);
+        return i;
+    }
+
+    /** A place in the grid of a screen: icon, name and one line. */
+    static LinearLayout quick(Context c, int icon, String name, String detail, View.OnClickListener l) {
+        LinearLayout t = column(c);
+        t.setMinimumHeight(dp(c, 100));
+        t.setPadding(dp(c, 14), dp(c, 14), dp(c, 14), dp(c, 14));
+        t.setBackground(new RippleDrawable(ColorStateList.valueOf(Palette.alpha(TEXT, 0x22)), round(c, SURFACE, 17, LINE), null));
+        t.addView(glyph(c, icon, ACCENT), new LinearLayout.LayoutParams(dp(c, 24), dp(c, 24)));
+        TextView n = brand(text(c, name, 15, TEXT, true), 15, 20);
+        n.setPadding(0, dp(c, 10), 0, dp(c, 2));
+        t.addView(n);
+        t.addView(text(c, detail, 12, MUTED, false));
+        t.setContentDescription(name + ". " + detail);
+        t.setStateListAnimator(press(t));
+        t.setOnClickListener(l);
+        return t;
+    }
+
+    /** One measured value and what it is. */
+    static LinearLayout tile(Context c, String value, String name) {
+        LinearLayout t = stack(c);
+        t.setBackground(round(c, theme.dark ? 0xFF1E2A23 : SURFACE, 15, theme.dark ? 0xFF35483B : LINE));
+        t.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 13));
+        TextView v = brand(text(c, value, 19, TEXT, true), 19, 25);
+        v.setFontFeatureSettings("tnum");
+        t.addView(v);
+        t.addView(text(c, name, 12.5f, MUTED, false));
+        t.setContentDescription(name + ": " + value);
+        return t;
+    }
+
+    /** Two columns; one when the letters are large, so no name is broken. */
+    static void grid(LinearLayout page, View... cells) {
+        Context c = page.getContext();
+        Configuration k = c.getResources().getConfiguration();
+        int columns = k.fontScale > 1.45f ? 1 : k.screenWidthDp >= 600 ? 4 : 2, gap = dp(c, 9);
+        LinearLayout r = null;
+        for (int i = 0; i < cells.length || i % columns != 0; i++) {
+            if (i % columns == 0) { r = row(c); r.setGravity(Gravity.FILL_VERTICAL); LinearLayout.LayoutParams rp = full(); rp.bottomMargin = gap; page.addView(r, rp); }
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            if (i % columns > 0) lp.setMarginStart(gap);
+            r.addView(i < cells.length ? cells[i] : new View(c), lp);
+        }
     }
 
     /** Filled panel: confirmations and what must stand out of the page. */
     static LinearLayout panel(Context c, View... children) {
         LinearLayout l = column(c);
-        l.setBackground(round(c, SURFACE, 16, LINE));
+        l.setBackground(round(c, SURFACE, 22, LINE));
         l.setPadding(dp(c, 16), dp(c, 16), dp(c, 16), dp(c, 16));
         for (View v : children) if (v != null) l.addView(v);
         return l;
@@ -411,7 +577,7 @@ final class Ui {
 
     static void add(LinearLayout parent, View v) {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = v instanceof Flat ? 0 : dp(parent.getContext(), 10);
+        lp.bottomMargin = v instanceof Flat ? 0 : dp(parent.getContext(), 12);
         int n = parent.getChildCount();
         if (n > 0 && !(v instanceof Flat) && parent.getChildAt(n - 1).getClass() == TextView.class) lp.topMargin = dp(parent.getContext(), 10);   // text just above
         parent.addView(v, lp);
@@ -420,18 +586,15 @@ final class Ui {
     /** Side of the character: smaller with the phone on its side, so that the field and the microphone stay in sight. */
     static int stage(Context c, int side) { return dp(c, c.getResources().getConfiguration().screenHeightDp < 480 ? 104 : side); }
 
-    /** Air at the top of a page and below each ruled block, for screens whose first or next piece brings none of its own. */
+    /** Air at the top of a page whose first piece brings none of its own. */
     static void breathe(LinearLayout page) {
-        int air = dp(page.getContext(), 12);
         for (int i = 0; i < page.getChildCount(); i++) {
-            View v = page.getChildAt(i), before = i == 0 ? null : page.getChildAt(i - 1);
-            if (v instanceof Flat && ((Flat) v).getChildCount() > 1 && ((Flat) v).getChildAt(((Flat) v).getChildCount() - 1) instanceof Flat) {   // filled after card(): one line, not two
-                v.setBackground(null); v.setPadding(0, v.getPaddingTop(), 0, 0);
-            }
-            if (v.getVisibility() == View.GONE || before != null && (!(before instanceof Flat) || v instanceof Flat)) continue;
+            View v = page.getChildAt(i);
+            if (v.getVisibility() == View.GONE) continue;
             LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) v.getLayoutParams();
-            int has = lp.topMargin + (v.getBackground() == null || v instanceof Flat ? v.getPaddingTop() : 0);
+            int has = lp.topMargin + page.getPaddingTop() + (v.getBackground() == null && !(v instanceof Flat) ? v.getPaddingTop() : 0), air = dp(page.getContext(), 16);
             if (has < air) { lp.topMargin += air - has; v.setLayoutParams(lp); }
+            return;
         }
     }
 
@@ -442,11 +605,7 @@ final class Ui {
         r.setPadding(0, dp(c, 11), 0, dp(c, 12));
         r.setMinimumHeight(dp(c, 64));
         r.setBackground(rowBackground(c));
-        if (icon != 0) {
-            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(c, 24), dp(c, 24));
-            ip.setMarginEnd(dp(c, 16));
-            r.addView(glyph(c, icon, MUTED), ip);
-        }
+        if (icon != 0) r.addView(tile(c, icon));
         LinearLayout texts = column(c);
         texts.addView(brand(text(c, title, 16, TEXT, true), 16, 21));
         if (detail != null && detail.length() > 0) { TextView d = muted(c, detail); d.setPadding(0, dp(c, 1), 0, 0); texts.addView(d); }
@@ -490,6 +649,19 @@ final class Ui {
         return i;
     }
 
+    static Drawable pressable(Context c, int color, int line) { return new RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), round(c, color, 13, line), null); }
+
+    /** A short suggestion to touch. */
+    static TextView chip(Context c, String s, View.OnClickListener l) {
+        TextView t = text(c, s, 13, TEXT, false);
+        t.setSingleLine(true); t.setGravity(Gravity.CENTER);
+        t.setMinHeight(dp(c, 48));
+        t.setBackground(new android.graphics.drawable.InsetDrawable(new RippleDrawable(ColorStateList.valueOf(Palette.alpha(ACCENT, 0x40)), round(c, SOFT, 20, SOFT_LINE), null), 0, dp(c, 5), 0, dp(c, 5)));
+        t.setPadding(dp(c, 14), 0, dp(c, 14), 0);   // after the background, which brings its own
+        t.setOnClickListener(l);
+        return t;
+    }
+
     /** Choices of one thing, side by side: the chosen one is filled. */
     static LinearLayout segmented(Context c, String[] items, String selected, java.util.function.Consumer<String> onPick) {
         View[] chips = new View[items.length];
@@ -499,7 +671,7 @@ final class Ui {
             TextView t = text(c, s, 14, on ? ON_ACCENT : MUTED, on);
             t.setGravity(Gravity.CENTER);
             t.setMinHeight(dp(c, 48)); t.setMinWidth(dp(c, 56));
-            t.setBackground(new android.graphics.drawable.InsetDrawable(on ? round(c, ACCENT, 12, 0) : round(c, BG, 12, LINE), 0, dp(c, 4), 0, dp(c, 4)));
+            t.setBackground(new android.graphics.drawable.InsetDrawable(on ? round(c, ACCENT, 20, 0) : round(c, SOFT, 20, SOFT_LINE), 0, dp(c, 4), 0, dp(c, 4)));
             t.setPadding(dp(c, 18), 0, dp(c, 18), 0);   // after the background, which brings its own
             t.setSelected(on);
             t.setContentDescription(s + (on ? ", selecionado" : ""));
@@ -515,7 +687,7 @@ final class Ui {
         EditText e = new EditText(c);
         e.setHint(hint); e.setHintTextColor(MUTED); e.setTextColor(TEXT); e.setTextSize(15);
         fonts(c); e.setTypeface(inter);
-        e.setBackground(round(c, SURFACE, 14, LINE));
+        e.setBackground(round(c, FIELD, 15, FIELD_LINE));
         e.setPadding(dp(c, 14), dp(c, 12), dp(c, 14), dp(c, 12));
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | (multiline ? InputType.TYPE_TEXT_FLAG_MULTI_LINE : 0));
         e.setMinHeight(dp(c, 52));
@@ -569,7 +741,7 @@ final class Ui {
     static LinearLayout error(Context c, String what, String recovery, String action, View.OnClickListener l) { return error(c, what, recovery, secondary(c, action, l)); }
     static LinearLayout error(Context c, String what, String recovery, View action) {
         LinearLayout l = column(c);
-        l.setBackground(round(c, SURFACE, 16, Palette.alpha(DANGER, 0x99)));
+        l.setBackground(round(c, SURFACE, 22, Palette.alpha(DANGER, 0x99)));
         l.setPadding(dp(c, 16), dp(c, 14), dp(c, 16), dp(c, 14));
         TextView t = text(c, what, 15, DANGER, true);
         l.addView(t);
@@ -628,7 +800,7 @@ final class Ui {
             w.setWindowAnimations(android.R.style.Animation_InputMethod);
         }
         box.setTranslationY(dp(a, 24)); box.setAlpha(0f);
-        box.animate().translationY(0).alpha(1f).setDuration(Motion.PANEL).setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+        box.animate().translationY(0).alpha(1f).setDuration(Motion.PANEL).setInterpolator(ease()).start();
         d.show();
         return d;
     }

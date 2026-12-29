@@ -12,7 +12,7 @@ import tech.elonext.ai.home.HomeDevice;
 import tech.elonext.ai.home.HomeStore;
 
 /**
- * Módulos › Casa inteligente: turning the house on, where it is, its key, and which devices may be used. Off by default;
+ * Capacidades › Casa inteligente: turning the house on, where it is, its key, and which devices may be used. Off by default;
  * the key is written once, kept sealed and never shown again. Belongs behind the Control Center lock.
  */
 final class HomeDevicesScreen {
@@ -23,7 +23,7 @@ final class HomeDevicesScreen {
     static View build(MainActivity a, Core core) {
         ScrollView sv = new ScrollView(a);
         LinearLayout col = Ui.column(a);
-        col.setPadding(Ui.dp(a, 16), Ui.dp(a, 4), Ui.dp(a, 16), Ui.dp(a, 24));
+        col.setPadding(Ui.margin(a), 0, Ui.margin(a), Ui.dp(a, 24));
         sv.addView(col);
         HomeControl home = core.ai.home();
         // The file is sealed by the Keystore, so it is opened off the main thread.
@@ -40,7 +40,7 @@ final class HomeDevicesScreen {
         on.setOnCheckedChangeListener((v, yes) -> save(a, core, () -> store.setEnabled(yes)));
         Ui.add(col, Ui.card(a, on, Ui.muted(a, "Falo só com a central da sua casa, no endereço que você informar. Nada passa por servidores do ELONEXT. Só mexo nos aparelhos que você liberar abaixo; portão, fechadura, garagem e alarme pedem sua confirmação toda vez.")));
 
-        Ui.add(col, Ui.title(a, "Home Assistant"));
+        Ui.add(col, Ui.section(a, "Home Assistant"));
         EditText at = field(a, "Endereço, como 192.168.0.10", store.homeAssistant(), false);
         EditText key = field(a, store.homeAssistant().isEmpty() ? "Chave de acesso" : "Chave guardada (escreva só para trocar)", "", true);
         Ui.add(col, Ui.card(a, at, key, Ui.muted(a, "A chave é criada no Home Assistant: seu perfil, Segurança, Tokens de acesso de longa duração."),
@@ -70,7 +70,7 @@ final class HomeDevicesScreen {
         })));
 
         List<HomeDevice> devices = store.devices();
-        Ui.add(col, Ui.title(a, "Aparelhos"));
+        Ui.add(col, Ui.section(a, "Aparelhos"));
         if (devices.isEmpty()) col.addView(Ui.muted(a, "Nenhum ainda. Conecte uma central para ver a lista."));
         for (HomeDevice d : devices) {
             Switch s = Ui.target(new Switch(a));

@@ -317,7 +317,7 @@ public final class Intelligence implements AutoCloseable {
         Personality before = personality;
         Personality next = StyleFeedback.apply(before, c);
         if (next == null)
-            return reply(req, t0, Response.Route.RULE, "Já estou usando " + StyleFeedback.describe(before, c.dimension) + ". Dá para ajustar também em Módulos › Assistente › Personalidade.", "style", 1, null, null);
+            return reply(req, t0, Response.Route.RULE, "Já estou usando " + StyleFeedback.describe(before, c.dimension) + ". Dá para ajustar também em Capacidades › Assistente › Personalidade.", "style", 1, null, null);
         String what = StyleFeedback.describe(next, c.dimension);
         synchronized (this) {
             List<Map<String, Object>> steps = styleLog();
@@ -328,7 +328,7 @@ public final class Intelligence implements AutoCloseable {
             setPersonality(next);
         }
         audit.record("personality", req.client, "estilo ajustado pela conversa: " + what);
-        return reply(req, t0, Response.Route.RULE, "Combinado: daqui para frente, " + what + ". Para voltar, diga \"volte ao estilo anterior\" ou mude em Módulos › Assistente › Personalidade.", "style", 1, null, null);
+        return reply(req, t0, Response.Route.RULE, "Combinado: daqui para frente, " + what + ". Para voltar, diga \"volte ao estilo anterior\" ou mude em Capacidades › Assistente › Personalidade.", "style", 1, null, null);
     }
 
     public void cancel() {
@@ -2161,7 +2161,7 @@ public final class Intelligence implements AutoCloseable {
             LlmProvider p = llm;
             String name = ReplyLanguage.name(lang);
             return reply(req, t0, Response.Route.RULE, "pt".equals(lang) ? "Certo, voltei para o português."
-                : p == null || p.installed().isEmpty() ? "Anotado para esta conversa, mas para falar " + name + " eu preciso da inteligência de conversa, que você instala em Módulos › Modelos."
+                : p == null || p.installed().isEmpty() ? "Anotado para esta conversa, mas para falar " + name + " eu preciso da inteligência de conversa, que você instala em Capacidades › Modelos."
                 : "Certo, nesta conversa respondo em " + name + ". Contas, datas e comandos continuam em português. Meu " + name + " ainda não foi avaliado, então confira o que for importante.", "language", 1, null, null);
         }
         return null;
@@ -2286,8 +2286,8 @@ public final class Intelligence implements AutoCloseable {
         for (KnowledgeBase.Evidence e : topics)
             if (!last.contains(Text.clip(e.text, 60).replace("…", ""))) return extractive(req, t0, Collections.singletonList(e), prev.intent, 0.5, "tema próximo do anterior");
         if (aboutShared)   // objetivo 18: the text the owner shared, not something ELONEXT said
-            return reply(req, t0, Response.Route.CLARIFY, "Do texto que você compartilhou, sei o que ele diz; não achei mais nada sobre esse assunto aqui no aparelho. Para eu comentar ou explicar, instale a inteligência de conversa em Módulos › Modelos, ou peça \"resume isso\", \"traduz isso\" ou \"me lembra disso amanhã\".", "dialogue", 1, null, null);
-        return reply(req, t0, Response.Route.CLARIFY, "O que eu sei sobre isso é o que acabei de dizer. Para eu explicar de outros jeitos, instale a inteligência de conversa em Módulos › Modelos, ou me pergunte uma parte específica.", "dialogue", 1, null, null);
+            return reply(req, t0, Response.Route.CLARIFY, "Do texto que você compartilhou, sei o que ele diz; não achei mais nada sobre esse assunto aqui no aparelho. Para eu comentar ou explicar, instale a inteligência de conversa em Capacidades › Modelos, ou peça \"resume isso\", \"traduz isso\" ou \"me lembra disso amanhã\".", "dialogue", 1, null, null);
+        return reply(req, t0, Response.Route.CLARIFY, "O que eu sei sobre isso é o que acabei de dizer. Para eu explicar de outros jeitos, instale a inteligência de conversa em Capacidades › Modelos, ou me pergunte uma parte específica.", "dialogue", 1, null, null);
     }
 
     Response deterministic(Request req, long t0, String original, String norm, String intent, double conf, ZonedDateTime now) throws Exception {

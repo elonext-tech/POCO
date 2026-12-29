@@ -11,7 +11,7 @@ import java.util.function.BooleanSupplier;
  * is read again, and "está acesa" is said only when the house says so; otherwise the answer is that it was not confirmed.
  */
 public final class HomeControl {
-    public static final String SETUP = "Sua casa ainda não está ligada ao ELONEXT: abra Casa inteligente, em Módulos › Automações, e informe o endereço do Home Assistant ou do MQTT.";
+    public static final String SETUP = "Sua casa ainda não está ligada ao ELONEXT: abra Casa inteligente, em Capacidades › Automações, e informe o endereço do Home Assistant ou do MQTT.";
 
     /** What happened. {@code ask}: the owner has to say which one. {@code detail} is for the diagnostics. */
     public static final class Result {

@@ -25,7 +25,7 @@ final class VoiceScreen {
         this.a = a;
         view = new ScrollView(a);
         view.setFillViewport(true);
-        LinearLayout col = Ui.column(a);
+        LinearLayout col = Ui.stack(a);
         int m = Ui.margin(a);
         col.setPadding(m, Ui.dp(a, 12), m, Ui.dp(a, 12));
         view.addView(col);
@@ -78,7 +78,7 @@ final class VoiceScreen {
     }
 
     private View side(ImageView icon, TextView name) {
-        LinearLayout c = Ui.column(a);
+        LinearLayout c = Ui.stack(a);
         c.setGravity(Gravity.CENTER_HORIZONTAL);
         c.addView(icon, new LinearLayout.LayoutParams(Ui.dp(a, 48), Ui.dp(a, 48)));
         name.setGravity(Gravity.CENTER);
