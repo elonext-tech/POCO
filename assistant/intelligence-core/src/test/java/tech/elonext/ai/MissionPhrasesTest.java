@@ -92,7 +92,7 @@ class MissionPhrasesTest {
     @Test void whatIDoNotKnowIsNotInvented() {
         assertTrue(say("qual a capital da Austrália?").text.contains("Camberra"), "a tabela de países sabe desde a 0.9.0");
         Response r = say("quem ganhou o campeonato de bocha de Xapuri em 1987?");
-        assertTrue(r.text.startsWith("Ainda não sei"), r.text);
+        assertTrue(r.text.startsWith("Essa pergunta depende da NEXUS"), r.text);
     }
 
     /** 0.9.0: wrong answers found by the second independent set and by the facts review. */

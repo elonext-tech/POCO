@@ -94,13 +94,13 @@ public final class DeviceCommands {
         switch (word) {
             case "conversa": case "conversa escrita": case "chat": return "Conversa";
             case "memorias": return "Memórias";
-            case "modelos": return "Modelos";
+            case "modelos": return "Armazenamento";
             case "biblioteca": return "Biblioteca";
             case "diagnostico": return "Diagnóstico";
             case "aprendizado": return "Aprendizado";
             case "agentes": return "Agentes";
             case "privacidade": return "Privacidade";
-            default: return word.startsWith("pacotes") ? "Pacotes" : word.startsWith("central") || word.equals("modulos") || word.equals("capacidades") ? "Capacidades" : word.equals("ghost one") ? "GHOST ONE" : "Ajustes";
+            default: return word.startsWith("pacotes") ? "Armazenamento" : word.startsWith("central") || word.equals("modulos") || word.equals("capacidades") ? "Capacidades" : word.equals("ghost one") ? "GHOST ONE" : "Ajustes";
         }
     }
 

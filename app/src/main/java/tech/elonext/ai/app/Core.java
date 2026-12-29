@@ -34,7 +34,8 @@ final class Core {
     /** What this edition uses on the phone, and everything the project knows (the Lite app leaves the heavy part out). */
     final List<ModelSpec> catalog, fullCatalog;
     final ModelInstaller installer;
-    final List<KnowledgePackSpec> packCatalog, fullPackCatalog;
+    /** Empty: the encyclopedias stay in the central. What the owner brought in a file still opens. */
+    final List<KnowledgePackSpec> packCatalog = java.util.Collections.emptyList();
     final KnowledgePackManager packs;
     final Engines engines;
     final DeviceMonitor device;
@@ -135,11 +136,11 @@ final class Core {
         ai.setCentral(new tech.elonext.ai.nexus.CentralChain(central.client, nexus.central()));
         ai.day.setWeb(WikipediaOnline.pages(c));     // weather and news, when asked for or allowed in the briefing
         ai.setOnlineSource(new WikipediaOnline(c));   // used only if the owner turns online search on (off by default)
-        fullCatalog = new java.util.ArrayList<>(Central.models(c, asset(c, "models.json")));
+        fullCatalog = new java.util.ArrayList<>(Edition.light(Central.models(c, asset(c, "models.json"))));
         List<String> carried = carried(c);
         fullCatalog.removeIf(s -> s.inApp && !carried.contains(s.fileName()));   // an edition without them does not offer what cannot be downloaded
         tech.elonext.ai.voice.sherpa.SherpaVoice.assets(c.getAssets());
-        catalog = new Edition.Live<>(Edition.models(fullCatalog, BuildConfig.LITE, heavyToo()));
+        catalog = java.util.Collections.unmodifiableList(fullCatalog);
         installer = new ModelInstaller(db, modelsDir(c, prefs.getString("models_dir", null)), System::currentTimeMillis);
         engines = new Engines(c, catalog, installer, ai.guardian);
         device = new DeviceMonitor(c, new GameWatcher(c, prefs));
@@ -147,6 +148,7 @@ final class Core {
         engines.deviceSource(device::snapshot);
         // The POCO pillars: device recognition, heat, memory and battery. They only tighten what is measured here.
         factory = factory(c, carried);
+        ioThread.execute(this::makeRoom);
         ioThread.execute(() -> device.runtime = PocoRuntime.start(c, engines, why -> ai.guardian.failure("runtime", why)));
         systemEvents = new SystemEvents(c, ai.events);
         systemEvents.start();
@@ -196,8 +198,6 @@ final class Core {
         ai.knowledge.setRerankLimit(LIBRARY_RERANK_MS);
         ai.packs.setEmbedder(engines.lazyEmbedder);   // T64: semantic half of the hybrid search over the installed packs; without the model, lexical as before
         // Offline knowledge packs (§09): built on the device from verified licensed sources; registered here if present.
-        fullPackCatalog = Central.packs(c, asset(c, "knowledge-packs.json"));
-        packCatalog = new Edition.Live<>(Edition.packs(fullPackCatalog, BuildConfig.LITE, heavyToo()));
         packs = new KnowledgePackManager(installer, new File(c.getFilesDir(), "packs"), AndroidDb::new, ai.packs);
         // The knowledge that comes with the app: built once, on the first start (and again when its text changes).
         ioThread.execute(() -> {
@@ -291,28 +291,21 @@ final class Core {
 
     final tech.elonext.ai.memory.Snapshots snapshots;
 
-    /** Lite: the owner chose to use also the heavy models and encyclopedias that are already on this phone. */
-    boolean heavyToo() { return prefs.getBoolean("lite_heavy", false); }
+    static final String ROOM = "sem_pesados";
 
-    void setHeavyToo(boolean on) {
-        prefs.edit().putBoolean("lite_heavy", on).apply();
-        ((Edition.Live<ModelSpec>) catalog).set(Edition.models(fullCatalog, BuildConfig.LITE, on));
-        ((Edition.Live<KnowledgePackSpec>) packCatalog).set(Edition.packs(fullPackCatalog, BuildConfig.LITE, on));
-        engines.unloadAll();
-        ioThread.execute(() -> { if (on) packs.loadInstalled(packCatalog); else for (KnowledgePackSpec p : fullPackCatalog) if (Edition.heavy(p)) packs.unload(p); });
-    }
-
-    /** Heavy models and packs that are on the phone and out of use in this edition. */
-    List<ModelSpec> restingModels() {
-        List<ModelSpec> out = new java.util.ArrayList<>();
-        if (BuildConfig.LITE) for (ModelSpec s : fullCatalog) if (Edition.heavy(s) && installer.state(s.id) == ModelInstaller.State.INSTALLED) out.add(s);
-        return out;
-    }
-
-    List<KnowledgePackSpec> restingPacks() {
-        List<KnowledgePackSpec> out = new java.util.ArrayList<>();
-        if (BuildConfig.LITE) for (KnowledgePackSpec s : fullPackCatalog) if (Edition.heavy(s) && packs.bytesOnDisk(s) > 0) out.add(s);
-        return out;
+    /** The first start without the large models and encyclopedias erases their files, once; every start keeps the temporary folder under its ceiling. */
+    void makeRoom() {
+        try {
+            tech.elonext.ai.storage.TempFiles.trim(context.getCacheDir(), tech.elonext.ai.storage.TempFiles.LIMIT, System.currentTimeMillis(), false);
+            if (safeMode) return;
+            java.util.List<File> folders = new java.util.ArrayList<>(modelFolders(context).values());
+            folders.add(installer.dir());
+            tech.elonext.ai.models.Retired.Freed f = tech.elonext.ai.models.Retired.once(prefs.getBoolean(ROOM, false), folders, new File(context.getFilesDir(), "packs"), db,
+                () -> prefs.edit().putBoolean(ROOM, true).remove("lite_heavy").apply());
+            if (f == null || f.entries == 0 && f.stayed.isEmpty()) return;
+            ai.audit.record("models", "app", "espaço liberado: " + Ui.size(f.bytes) + " de modelos e enciclopédias que passaram para a central"
+                + (f.stayed.isEmpty() ? "" : "; não saíram: " + String.join(", ", f.stayed)));
+        } catch (RuntimeException e) { ai.audit.record("models", "app", "liberar espaço falhou: " + e.getClass().getSimpleName()); }
     }
 
     /** Read-only integrity check; a problem is reported to the owner, never repaired or deleted automatically. */

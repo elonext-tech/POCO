@@ -61,6 +61,10 @@ public final class Intelligence implements AutoCloseable {
     /** T29: the question waiting for the owner's yes to one online lookup (text, expiry), and that one yes. */
     private volatile Object[] pendingOnline;
     private volatile boolean onlineGrantOnce;
+    /** A text with a personal item, waiting for the owner's yes before the rest of it goes to the central: {text, norm, until}. */
+    private volatile Object[] pendingSend;
+    /** What the central was asked and answered in this conversation, {question, answer, when}: the only history it ever gets. */
+    private final Deque<Object[]> talked = new ArrayDeque<>();
     private static final Pattern ONLINE_YES = Pattern.compile("^(?:pode pesquisar|pode procurar|pode buscar|pesquisa|pesquise|pesquisar|procura|procure|busca|busque|pode|sim(?: pode)?(?: pesquisar| procurar)?|confirmo|autorizo)(?: na internet| online)?$");
 
     /** The owner's central on their own computer (docs/CENTRAL.md), asked when nothing on the phone answers. */
@@ -169,6 +173,8 @@ public final class Intelligence implements AutoCloseable {
         String heardAs;
         /** What this turn was about, when the words said only pointed to it ("me explica melhor"). */
         String about;
+        /** The central was already asked in this turn: it is not asked the same twice. */
+        boolean asked;
         /** Extra system instruction for this turn only (programming requests). */
         String instruction;
     }
@@ -759,6 +765,23 @@ public final class Intelligence implements AutoCloseable {
             Response dr = directDevice(req, t0, original);
             if (dr != null) return dr;
         }
+        Object[] send = req.owner() ? pendingSend : null;
+        if (send != null) {   // the answer to "posso enviar o texto sem esse dado?"; anything else leaves it
+            pendingSend = null;
+            String said = normalizer.normalize(original);
+            if ((Long) send[2] >= clock.getAsLong()) {
+                if (SEND_YES.matcher(said).matches()) {
+                    Response r = canTalk(req) ? send(req, sink, t0, (String) send[0], (String) send[1], Intents.CHAT, 1) : null;
+                    return r != null ? r : needs(req, t0, Intents.CHAT, 1);
+                }
+                if (said.matches("nao|nao pode|nao envia|nao envie|deixa|deixa pra la|cancela|esquece|melhor nao")) return reply(req, t0, Response.Route.RULE, "Certo, o texto ficou só no celular.", "central", 1, null, null);
+            }
+        }
+        // "deixa mais curto" right after a text of the central is about that text, not "deixa" (never mind).
+        if (talking() && canTalk(req) && REWORK.matcher(normalizer.normalize(original)).matches() && !said().isEmpty()) {
+            Response r = talk(req, sink, t0, original, normalizer.normalize(original), Intents.CHAT, 1);
+            if (r != null) return r;
+        }
         Matcher moved = MOVE_IT.matcher(Text.foldSameLength(original));
         if (req.owner() && moved.matches()) {   // "muda para as 10" right after a reminder says the same as "na verdade, às 10"
             if (turn.previous != null && turn.previous.reminderId != null) original = "na verdade, " + original.substring(moved.start(1), moved.end(1));
@@ -796,7 +819,7 @@ public final class Intelligence implements AutoCloseable {
         // Objetivo 18: "traduz isso" right after the owner shared a text translates that text (Translator job).
         tech.elonext.ai.context.SharedSubject subject = req.owner() ? sharedSubject() : null;
         Matcher translateThat = TRANSLATE_THAT.matcher(norm);
-        if (subject != null && translateThat.matches() && subject.text.length() <= 600) {
+        if (subject != null && translateThat.matches() && subject.text.length() <= (canTalk(req) ? 3500 : 600)) {
             String lang = translateThat.group(1) != null ? translateThat.group(1) : ENGLISH_TEXT.matcher(" " + Text.fold(subject.text) + " ").find() ? "português" : "inglês";
             original = "traduz para o " + lang + ": " + subject.text;
             norm = normalizer.normalize(original);
@@ -851,8 +874,8 @@ public final class Intelligence implements AutoCloseable {
         if (code != null && code.instruction == null) return reply(req, t0, Response.Route.TOOL, code.answer, "code", 1, null, Collections.singletonList("code.read"));
         if (code != null && req.can(Request.CHAT)) {   // write, fix or translate code: the local model, with what was found in the text
             LlmProvider p = llm;
-            if (code.answer != null && (!req.allowGeneration || p == null || p.installed().isEmpty()))
-                return reply(req, t0, Response.Route.TOOL, "Para reescrever o código eu preciso da inteligência de conversa, que você instala em Capacidades › Modelos. O que já consigo dizer:\n" + code.answer, "code", 1, null, Collections.singletonList("code.read"));
+            if (code.answer != null && (!req.allowGeneration || (p == null || p.installed().isEmpty()) && !canTalk(req)))
+                return reply(req, t0, Response.Route.TOOL, "Reescrever o código depende da NEXUS, que não está conectada agora. O que já consigo dizer:\n" + code.answer, "code", 1, null, Collections.singletonList("code.read"));
             turn.instruction = code.instruction;
             return generate(req, sink, t0, req.text.trim(), normalizer.normalize(req.text), "code", new IntentClassifier.Prediction("code", 1, null, 1, 1), Collections.<KnowledgeBase.Evidence>emptyList(), now);
         }
@@ -1078,13 +1101,22 @@ public final class Intelligence implements AutoCloseable {
             else if (own && asks) evidence = tech.elonext.ai.knowledge.Sources.join(evidence, direct ? topics : Collections.<KnowledgeBase.Evidence>emptyList(), packs.search(original, 1), 4);
         }
         // 6c0. The owner's central, connected once by the owner: no question again for each lookup. Only the question goes, redacted.
-        if (evidence.isEmpty() && asks && req.owner() && req.can(Request.KNOWLEDGE_READ) && central != null && central.ready() && !Answers.aboutOwnDocuments(norm)) {
+        if (evidence.isEmpty() && asks && req.owner() && req.can(Request.KNOWLEDGE_READ) && central != null && central.ready() && !Answers.aboutOwnDocuments(norm)
+                && original.length() <= 400 && tech.elonext.ai.language.Translator.parse(original) == null) {   // a long text or a translation goes whole, below
             tech.elonext.ai.knowledge.CentralSource.Answer far;
-            try { far = askCentral(original, sink); }
+            turn.asked = true;
+            try { far = askCentral(original, norm, sink); }
             catch (java.util.concurrent.CancellationException e) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", Intents.KNOWLEDGE, 1, null, null); }
             if (far != null) {
                 if ("ask".equals(far.doubt)) return new Response(req.id, Response.Route.CLARIFY, Text.clip(far.text, 600), Intents.KNOWLEDGE, pred.confidence, null, Collections.singletonList("central"), null, null, clock.getAsLong() - t0, "pergunta de volta da central");
-                evidence = centralEvidence(far);
+                if ("free".equals(far.doubt)) return written(req, t0, far, Collections.<String>emptyList(), intent, pred.confidence);
+                if ("unsourced".equals(far.doubt)) {   // the central itself found no source; a lookup the owner has just allowed still comes first
+                    if (onlineGrantOnce && onlineAllowed && online != null) { onlineGrantOnce = false; evidence = searchOnline(norm, sink); }
+                    if (evidence.isEmpty()) {
+                        if (!far.ref.isEmpty()) contestable.put(req.id, new Contest(far.ref, forCentral(original), Text.clip(far.text, 1500), 0));
+                        return written(req, t0, far, Collections.<String>emptyList(), Intents.KNOWLEDGE, pred.confidence);
+                    }
+                } else evidence = centralEvidence(far);
                 // Kept for the next time, without the central; what is in doubt is shown once, with the warning, and never learned.
                 long kept = far.doubt.isEmpty() ? acquired.consolidate(norm, evidence, tech.elonext.ai.knowledge.AcquiredKnowledge.ONLINE) : 0;
                 if (!evidence.isEmpty() && !far.ref.isEmpty())
@@ -1142,7 +1174,7 @@ public final class Intelligence implements AutoCloseable {
 
     /** Another question was answered or asked: an older confirmation does not stay behind it. */
     private void dropPending(String client, Response r) {
-        pendingDevice.remove(client); pendingForget.remove(client); pendingAsk.remove(client); pendingOnline = null; pendingGoal.remove(client);
+        pendingDevice.remove(client); pendingForget.remove(client); pendingAsk.remove(client); pendingOnline = null; pendingSend = null; pendingGoal.remove(client);
         synchronized (pendingPlan) { pendingPlan.remove(client); }
         if (r.route != Response.Route.CLARIFY) contextFor(Request.text("")).setPending(null);
     }
@@ -2201,7 +2233,7 @@ public final class Intelligence implements AutoCloseable {
             LlmProvider p = llm;
             String name = ReplyLanguage.name(lang);
             return reply(req, t0, Response.Route.RULE, "pt".equals(lang) ? "Certo, voltei para o português."
-                : p == null || p.installed().isEmpty() ? "Anotado para esta conversa, mas para falar " + name + " eu preciso da inteligência de conversa, que você instala em Capacidades › Modelos."
+                : (p == null || p.installed().isEmpty()) && !canTalk(req) ? "Anotado para esta conversa, mas falar " + name + " depende da NEXUS, que não está conectada agora."
                 : "Certo, nesta conversa respondo em " + name + ". Contas, datas e comandos continuam em português. Meu " + name + " ainda não foi avaliado, então confira o que for importante.", "language", 1, null, null);
         }
         return null;
@@ -2326,8 +2358,8 @@ public final class Intelligence implements AutoCloseable {
         for (KnowledgeBase.Evidence e : topics)
             if (!last.contains(Text.clip(e.text, 60).replace("…", ""))) return extractive(req, t0, Collections.singletonList(e), prev.intent, 0.5, "tema próximo do anterior");
         if (aboutShared)   // objetivo 18: the text the owner shared, not something ELONEXT said
-            return reply(req, t0, Response.Route.CLARIFY, "Do texto que você compartilhou, sei o que ele diz; não achei mais nada sobre esse assunto aqui no aparelho. Para eu comentar ou explicar, instale a inteligência de conversa em Capacidades › Modelos, ou peça \"resume isso\", \"traduz isso\" ou \"me lembra disso amanhã\".", "dialogue", 1, null, null);
-        return reply(req, t0, Response.Route.CLARIFY, "O que eu sei sobre isso é o que acabei de dizer. Para eu explicar de outros jeitos, instale a inteligência de conversa em Capacidades › Modelos, ou me pergunte uma parte específica.", "dialogue", 1, null, null);
+            return reply(req, t0, Response.Route.CLARIFY, "Do texto que você compartilhou, sei o que ele diz; não achei mais nada sobre esse assunto aqui no aparelho. Se quiser, peça \"resume isso\", \"traduz isso\" ou \"me lembra disso amanhã\".", "dialogue", 1, null, null);
+        return reply(req, t0, Response.Route.CLARIFY, "O que eu sei sobre isso é o que acabei de dizer. Para saber mais, me pergunte uma parte específica.", "dialogue", 1, null, null);
     }
 
     Response deterministic(Request req, long t0, String original, String norm, String intent, double conf, ZonedDateTime now) throws Exception {
@@ -2592,6 +2624,8 @@ public final class Intelligence implements AutoCloseable {
     private static String doubt(String why) {
         switch (why) {
             case "": return "";
+            case "free": return "";
+            case "unsourced": return "Sem fonte conferida: ";
             case "stale": return "Atenção: isto pode estar desatualizado. ";
             case "under_review": return "Atenção: esta resposta foi contestada e está em revisão. ";
             default: return "Não tenho certeza; isto é o mais próximo que encontrei. ";
@@ -2620,30 +2654,131 @@ public final class Intelligence implements AutoCloseable {
     }
 
     /** Null when the central did not answer in time or has nothing: the phone goes on with what it has. */
-    private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(String original, Sink sink) {
+    private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(String original, String norm, Sink sink) {
         String q = forCentral(original);
         if (q.contains("[removido]")) return null;   // a question about somebody's number or password stays on the phone
-        sink.stage("consultando a central");
-        // In its own thread: "cancela" must not wait for the network, and an answer that takes too long is no answer.
         tech.elonext.ai.knowledge.CentralSource source = central;
-        java.util.concurrent.FutureTask<tech.elonext.ai.knowledge.CentralSource.Answer> f = new java.util.concurrent.FutureTask<>(() -> source.ask(q, null));
+        List<String[]> before = leans(original, norm) ? said() : Collections.<String[]>emptyList();
+        tech.elonext.ai.knowledge.CentralSource.Answer a = askCentral(before.isEmpty() ? () -> source.ask(q, null) : () -> source.follow(q, before, "pt"), CENTRAL_MS, sink, "consultando a central");
+        if (a != null) talked(q, a);
+        return a;
+    }
+
+    private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(java.util.concurrent.Callable<tech.elonext.ai.knowledge.CentralSource.Answer> call, long waitMs, Sink sink, String stage) {
+        sink.stage(stage);
+        // In its own thread: "cancela" must not wait for the network, and an answer that takes too long is no answer.
+        java.util.concurrent.FutureTask<tech.elonext.ai.knowledge.CentralSource.Answer> f = new java.util.concurrent.FutureTask<>(call);
         Thread t = new Thread(f, "elx-central");
         t.setDaemon(true);
         asking = f;
         t.start();
         try {
             tech.elonext.ai.knowledge.CentralSource.Answer a;
-            try { a = f.get(CENTRAL_MS, java.util.concurrent.TimeUnit.MILLISECONDS); }
+            try { a = f.get(waitMs, java.util.concurrent.TimeUnit.MILLISECONDS); }
             catch (java.util.concurrent.TimeoutException e) { f.cancel(true); throw new java.io.IOException("demorou demais"); }
             catch (InterruptedException e) { f.cancel(true); Thread.currentThread().interrupt(); throw new java.util.concurrent.CancellationException(); }
             catch (java.util.concurrent.ExecutionException e) { throw e.getCause() instanceof java.io.IOException ? (java.io.IOException) e.getCause() : new java.io.IOException(e.getCause()); }
-            audit.record("central", "app", a.pages.isEmpty() ? "consultada: nada encontrado" : "consultada: " + a.pages.get(0).title);
-            boolean back = "ask".equals(a.doubt) && !a.text.isEmpty() && !tech.elonext.ai.security.InjectionGuard.suspicious(a.text);
+            audit.record("central", "app", a.pages.isEmpty() ? a.text.isEmpty() ? "consultada: nada encontrado" : "consultada: texto sem fonte" : "consultada: " + a.pages.get(0).title);
+            boolean back = ("ask".equals(a.doubt) || "free".equals(a.doubt) || "unsourced".equals(a.doubt)) && !a.text.isEmpty() && !tech.elonext.ai.security.InjectionGuard.suspicious(a.text);
             return back || !a.pages.isEmpty() && !"ask".equals(a.doubt) ? a : null;
         } catch (java.io.IOException e) {
             audit.record("central", "app", "sem resposta: " + Text.clip(Redactor.redact(String.valueOf(e.getMessage())), 80));
             return null;
         } finally { asking = null; }
+    }
+
+    private static final Pattern SEND_YES = Pattern.compile("^(?:sim|pode|ok|certo|claro|envia|envie|manda|mande)(?:[, ]+(?:sim|pode|pode enviar|pode mandar|enviar|envia|envie|mandar|manda|mande|por favor))*$");
+    /** The longest a written text may take: a translation of a page is slower than a lookup. */
+    static final long TALK_MS = 30_000;
+    /** Writing asked for by name: it is done, not looked up in the owner's passages. */
+    private static final Pattern WRITE = Pattern.compile("^(?:(?:me|por favor|pode|voce pode) )*(?:traduz\\w*|reescrev\\w*|reformul\\w*|parafrase\\w*|escrev[ae]\\w*|redij\\w*|invent[ae]\\w*|cri[ae] (?:um|uma) (?:poema|poesia|historia|conto|texto|frase|legenda|mensagem|musica|letra|rima|piada))\\b.*");
+    /** A change to the text just written; louder, brighter and the like are orders to the phone. */
+    private static final Pattern REWORK = Pattern.compile("^(?:agora )?(?:deixa|deixe|faz|faca|refaz|refaca)(?: (?:isso|ele|ela|o texto))? (?:bem )?(?:mais|menos) (?!alto|baixo|claro|escuro|rapido|devagar|lento|brilho|volume).*");
+    /** Words that only make sense with what came before. */
+    private static final Pattern LEANS = Pattern.compile("^(?:e|mas|entao|continua|continue|agora|deixa|deixe|refaz|refaca|mais|menos|outr[ao]s?)\\b.*|.*\\b(?:isso|isto|disso|disto|nisso|ele|ela|eles|elas|dele|dela|deles|delas|esse|essa|desse|dessa|anterior|de novo)\\b.*");
+
+    /** Connected to a central and it is the owner speaking: free conversation, translation and writing are possible. */
+    boolean canTalk(Request req) { tech.elonext.ai.knowledge.CentralSource c = central; return req.owner() && c != null && c.talks(); }
+
+    /** The text to work on came in the request itself after ":", or it is a sentence of its own: then nothing before it is needed. */
+    private static boolean leans(String original, String norm) {
+        int colon = original.indexOf(':');
+        return (colon < 0 || original.length() - colon < 12) && (LEANS.matcher(norm).matches() || norm.split(" ").length <= 2);
+    }
+
+    /** The last exchanges with the central itself, while they are recent; nothing the phone answered alone is ever in it. */
+    private List<String[]> said() {
+        List<String[]> out = new ArrayList<>();
+        synchronized (talked) {
+            for (Object[] t : talked) if (clock.getAsLong() - (Long) t[2] <= 10 * 60_000L) { out.add(new String[] {"user", (String) t[0]}); out.add(new String[] {"assistant", (String) t[1]}); }
+        }
+        return out;
+    }
+
+    private void talked(String question, tech.elonext.ai.knowledge.CentralSource.Answer a) {
+        String text = a.text.isEmpty() && !a.pages.isEmpty() ? String.valueOf(a.pages.get(0).text) : a.text;
+        synchronized (talked) { talked.addLast(new Object[] {Text.clip(question, 1200), Text.clip(text, 1200), clock.getAsLong()}); while (talked.size() > 3) talked.removeFirst(); }
+    }
+
+    private void forgetTalk() { synchronized (talked) { talked.clear(); } pendingSend = null; }
+
+    /** Conversation, translation or writing by the central; null when it is not the case or it did not work. */
+    private Response talk(Request req, Sink sink, long t0, String original, String norm, String intent, double conf) {
+        if (!canTalk(req) || turn.asked || Answers.aboutOwnDocuments(norm)) return null;
+        // As it was written, line breaks included, unless the conversation completed it.
+        String text = original.equals(normalizer.expandKeepingCase(req.text)) ? req.text.trim() : original.trim();
+        if (!Redactor.redact(text).equals(text)) {
+            if (isQuestion(original, norm) && tech.elonext.ai.language.Translator.parse(original) == null) return null;   // "essa pergunta tem um dado pessoal"
+            pendingSend = new Object[] {text, norm, clock.getAsLong() + 120_000L};
+            return reply(req, t0, Response.Route.CLARIFY, "Esse texto tem um dado pessoal, como senha, documento, telefone ou e-mail. Posso enviar à NEXUS só o resto do texto e colocar esse dado de volta aqui no celular? Diga \"sim\" ou \"não\".", "central", 1, null, null);
+        }
+        return send(req, sink, t0, text, norm, intent, conf);
+    }
+
+    private Response send(Request req, Sink sink, long t0, String text, String norm, String intent, double conf) {
+        turn.asked = true;
+        List<String> kept = new ArrayList<>();
+        String q = Redactor.hide(text, kept), language = contextFor(req).language();
+        if (q.length() > 3900) return reply(req, t0, Response.Route.CLARIFY, "Esse texto é longo demais para uma vez só. Mande em partes de até 3.900 letras.", "central", 1, null, null);
+        boolean own = language == null || "en".equals(language) || "es".equals(language);
+        String full = own ? q : q + "\n\nResponda em " + tech.elonext.ai.language.ReplyLanguage.name(language) + ".";
+        List<String[]> before = leans(text, norm) ? said() : Collections.<String[]>emptyList();
+        if (before.isEmpty() && TRANSLATE_THAT.matcher(norm).matches()) return reply(req, t0, Response.Route.CLARIFY, "Qual texto? Escreva ou cole depois do pedido, por exemplo: \"traduz para o inglês: bom dia\".", "central", 1, null, null);
+        tech.elonext.ai.knowledge.CentralSource source = central;
+        tech.elonext.ai.knowledge.CentralSource.Answer far;
+        try { far = askCentral(() -> source.talk(full, before, language == null || !own ? "pt" : language), TALK_MS, sink, "escrevendo"); }
+        catch (java.util.concurrent.CancellationException e) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", intent, 1, null, null); }
+        if (far == null) return null;
+        talked(q, far);
+        if ("ask".equals(far.doubt)) return reply(req, t0, Response.Route.CLARIFY, Text.clip(far.text, 600), "central", 1, null, null);
+        if (!far.pages.isEmpty()) {   // taken as a question there: the passage, with its source and its doubt
+            List<KnowledgeBase.Evidence> e = centralEvidence(far);
+            if (e.isEmpty() || tech.elonext.ai.language.Translator.parse(text) != null) return null;
+            Response r = extractive(req, t0, far.direct ? e.subList(0, 1) : e, Intents.KNOWLEDGE, conf, "central");
+            return r.withText(doubt(far.doubt) + (far.text.isEmpty() ? r.text : far.text));
+        }
+        return written(req, t0, far, kept, intent, conf);
+    }
+
+    /** Text the central wrote without a source: a fact says so first, on the screen and in the voice. Never learned. */
+    private Response written(Request req, long t0, tech.elonext.ai.knowledge.CentralSource.Answer far, List<String> kept, String intent, double conf) {
+        String text = Redactor.show(far.text, kept);
+        for (int i = 1; i <= kept.size(); i++) if (!text.contains(kept.get(i - 1))) { text += "\n\n(Um dado pessoal do texto não voltou para o lugar. Confira antes de usar.)"; break; }
+        return new Response(req.id, Response.Route.GENERATIVE, doubt(far.doubt) + text, intent == null ? Intents.CHAT : intent, conf, null, Collections.singletonList("central"), null, null,
+            clock.getAsLong() - t0, "texto da central" + ("unsourced".equals(far.doubt) ? ", sem fonte" : ""));
+    }
+
+    /** What is missing for a request only the central does. The mark "nexus" lets the app show the button that connects. */
+    private Response needs(Request req, long t0, String intent, double conf) {
+        tech.elonext.ai.knowledge.CentralSource far = central;
+        return dependsOnCentral(req, t0, Answers.needs(far == null ? tech.elonext.ai.knowledge.CentralSource.Reach.OFF : far.reach()), intent, conf);
+    }
+
+    private Response dependsOnCentral(Request req, long t0, String text, String intent, double conf) {
+        tech.elonext.ai.knowledge.CentralSource far = central;
+        boolean off = far == null || far.reach() == tech.elonext.ai.knowledge.CentralSource.Reach.OFF;
+        audit.record("answer", req.client, "sem resposta: depende da central");
+        return new Response(req.id, Response.Route.REFUSE, heardWas(req) + text, intent, conf, null, off ? Collections.singletonList("nexus") : null, null, null, clock.getAsLong() - t0, "nada no aparelho nem na central");
     }
 
     private static List<KnowledgeBase.Evidence> centralEvidence(tech.elonext.ai.knowledge.CentralSource.Answer a) {
@@ -2714,7 +2849,7 @@ public final class Intelligence implements AutoCloseable {
     /** ASSISTANT_PROFILE: the assistant's identity, from its settings only. */
     public Identity.AssistantProfile assistantProfile() {
         Personality p = personality;
-        return new Identity.AssistantProfile(p.assistantName, "Sou " + p.assistantName + ", o assistente deste celular. Abro aplicativos, crio lembretes, faço contas, guardo o que você pedir e procuro nos seus documentos. Funciono aqui mesmo, sem internet.");
+        return new Identity.AssistantProfile(p.assistantName, "Sou " + p.assistantName + ", o assistente deste celular. Abro aplicativos, crio lembretes, faço contas, guardo o que você pedir e procuro nos seus documentos. Tudo isso funciona aqui mesmo, sem internet. As perguntas de conhecimento eu levo à NEXUS, a central do ELONEXT, quando você conecta.");
     }
 
     /** USER_PROFILE: the owner as stored in local memory. */
@@ -3247,9 +3382,20 @@ public final class Intelligence implements AutoCloseable {
         if (!req.can(Request.CHAT)) return denied(req, t0, "conversar com o modelo de linguagem");
         if (!req.allowGeneration) return reply(req, t0, Response.Route.CLARIFY, "Não entendi o pedido como um comando conhecido.", intent, pred.confidence, null, null);
         List<Router.Model> models = provider == null ? Collections.<Router.Model>emptyList() : provider.installed();
+        if (models.isEmpty() && (evidence.isEmpty() || WRITE.matcher(norm).matches())) {
+            Response far = talk(req, sink, t0, original, norm, intent, pred.confidence);
+            if (far != null) return far;
+        }
         if (models.isEmpty() && !evidence.isEmpty())
             return extractive(req, t0, evidence, intent, pred.confidence, "nenhum modelo instalado");
-        if (models.isEmpty()) return unable(req, t0, Answers.Unable.NO_MODEL, "nenhum modelo de linguagem instalado", norm, intent, pred.confidence);
+        if (models.isEmpty()) {
+            tech.elonext.ai.knowledge.CentralSource far = central;
+            if (!req.owner() || Answers.aboutOwnDocuments(norm)) return unable(req, t0, Answers.Unable.NO_MODEL, "nada no aparelho nem na central", norm, intent, pred.confidence);
+            boolean question = tech.elonext.ai.language.Translator.parse(original) == null && !WRITE.matcher(norm).matches() && (isQuestion(original, norm) || TELL.matcher(norm).matches() || Intents.KNOWLEDGE.equals(intent));
+            if (!question) return needs(req, t0, intent, pred.confidence);
+            if (forCentral(original).contains("[removido]")) return unable(req, t0, Answers.Unable.NO_MODEL, "pergunta com dado pessoal", norm, intent, pred.confidence).withText(heardWas(req) + Answers.KEPT);
+            return dependsOnCentral(req, t0, Answers.depends(far == null ? tech.elonext.ai.knowledge.CentralSource.Reach.OFF : far.reach()), intent, pred.confidence);
+        }
         DeviceSnapshot d = device.get().withExtraRam(provider.reclaimableMb());
         ResourceGovernor.Budget budget = governor.budget(d, profile);
         // §21: the device decides what is affordable, the question decides how much model it deserves.
@@ -3576,6 +3722,7 @@ public final class Intelligence implements AutoCloseable {
     public synchronized void openConversation(long id) {
         conversations.open(id);
         context.clear();
+        forgetTalk();
         LlmEngine e = active;
         if (e != null) e.reset();
         for (Conversations.Message m : conversations.messages(id, 24)) context.add(m.user() ? "user" : "assistant", m.text, m.created);
@@ -3584,6 +3731,7 @@ public final class Intelligence implements AutoCloseable {
     /** Starts a new, empty conversation: no context carried over. */
     public synchronized long newConversation() {
         context.clear();
+        forgetTalk();
         LlmEngine e = active;
         if (e != null) e.reset();
         return conversations.start();
@@ -3603,6 +3751,7 @@ public final class Intelligence implements AutoCloseable {
         routines.resetPlaceState();
         if (home != null) home.store.erase();
         context.clear();
+        forgetTalk();
         answers.clear();
         LlmEngine e = active;
         if (e != null) e.reset();
@@ -3612,6 +3761,7 @@ public final class Intelligence implements AutoCloseable {
 
     public void clearConversation() {
         context.clear();
+        forgetTalk();
         conversations.forgetCurrent();
         try {
             db.exec("DELETE FROM messages WHERE conversation IN (SELECT id FROM conversations WHERE client = 'app')");

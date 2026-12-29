@@ -56,10 +56,11 @@ class DesignSystemTest {
         assertEquals(Arrays.asList("Início", "Conversa", "Capacidades", "Ajustes"), Navigation.TABS);
         List<String> all = Navigation.screens();
         for (String old : Navigation.LEGACY_SCREENS) assertTrue(all.contains(Navigation.resolve(old)) && !Navigation.HOME.equals(Navigation.resolve(old)), "perdeu a tela " + old);
-        for (String s : new String[] {"Voz", "Conversa", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execuções", "Desempenho", "Diagnóstico", "Pacotes", "Biblioteca",
+        for (String s : new String[] {"Voz", "Conversa", "Assistente do Android", "Personalidade", "Ferramentas", "Armazenamento", "NEXUS", "Agentes", "Execuções", "Desempenho", "Diagnóstico", "Biblioteca",
             "Pesquisa online", "Memórias", "Aprendizado", "Minha voz", "Meu rosto", "Imagens", "Rotinas", "Habilidades", "Casa inteligente", "Permissões", "Privacidade", "Proteção", "Integrações", "Aparência", "Cópias", "Configuração"})
             assertEquals(s, Navigation.resolve(s), "tela da 0.13");
         assertEquals("Notas e tarefas", Navigation.resolve("Lembretes"));
+        for (String gone : new String[] {"Modelos", "Pacotes"}) { assertEquals("Armazenamento", Navigation.resolve(gone)); assertFalse(all.contains(gone), gone); }
         assertEquals("Capacidades", Navigation.resolve("Central de controle"));
         assertEquals("Capacidades", Navigation.resolve("Módulos"), "atalho criado antes da 0.18");
         assertEquals(Navigation.HOME, Navigation.resolve("desconhecida"));
@@ -88,7 +89,7 @@ class DesignSystemTest {
     }
 
     @Test void theOwnerNavigatesByVoice() {
-        String[][] cases = {{"mostra a conversa", "Conversa"}, {"abre minhas memórias", "Memórias"}, {"mostra os modelos", "Modelos"}, {"abre configurações", "Ajustes"}, {"abre a central", "Capacidades"}, {"abre os módulos", "Capacidades"}, {"abre as capacidades", "Capacidades"}, {"abre o ghost one", "GHOST ONE"}, {"fecha tudo", "Início"}};
+        String[][] cases = {{"mostra a conversa", "Conversa"}, {"abre minhas memórias", "Memórias"}, {"mostra os modelos", "Armazenamento"}, {"abre configurações", "Ajustes"}, {"abre a central", "Capacidades"}, {"abre os módulos", "Capacidades"}, {"abre as capacidades", "Capacidades"}, {"abre o ghost one", "GHOST ONE"}, {"fecha tudo", "Início"}};
         for (String[] c : cases) {
             tech.elonext.ai.agent.DeviceCommands.Command k = tech.elonext.ai.agent.DeviceCommands.parse(c[0]);
             assertNotNull(k, c[0]); assertEquals(tech.elonext.ai.agent.DeviceCommands.Kind.SCREEN, k.kind, c[0]); assertEquals(c[1], k.arg("screen"));

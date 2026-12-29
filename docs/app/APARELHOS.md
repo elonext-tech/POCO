@@ -15,7 +15,7 @@ O nome do repositório é histórico: o ELONEXT AI UNIVERSAL é para qualquer An
 
 ## Perfil escolhido sozinho
 
-Em Modelos › Perfil do aparelho. É automático, pode ser mudado e volta ao automático com um toque.
+Em Ajustes › Avançado › Controle de recursos › Perfil do aparelho. É automático, pode ser mudado e volta ao automático com um toque.
 
 | Perfil | Quando | Reconhecimento de voz | Conversa local |
 |---|---|---|---|

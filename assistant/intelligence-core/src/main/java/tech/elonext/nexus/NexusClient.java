@@ -75,11 +75,11 @@ public final class NexusClient {
             requireReady();
             Map<String, Object> m = listener == null ? json("POST", "/v1/ask", q.body(), q, null) : stream(q, listener);
             NexusAnswer a = new NexusAnswer(m, false);
-            if (cache != null && a.answered() && a.verified && q.history.isEmpty()) cache.put(q.text, MiniJson.write(m), clock.getAsLong() + KEEP_MS);
+            if (cache != null && a.answered() && a.verified && q.plain()) cache.put(q.text, MiniJson.write(m), clock.getAsLong() + KEEP_MS);
             return a;
         } catch (IOException e) {
             if (q.cancelled()) { InterruptedIOException x = new InterruptedIOException("cancelado"); x.initCause(e); throw x; }
-            String kept = cache == null || !q.history.isEmpty() ? null : cache.get(q.text, clock.getAsLong());
+            String kept = cache == null || !q.plain() ? null : cache.get(q.text, clock.getAsLong());
             if (kept == null) throw e;
             NexusAnswer a = new NexusAnswer(MiniJson.object(kept), true);
             if (listener != null) listener.piece(a.text);
@@ -179,7 +179,7 @@ public final class NexusClient {
     private HttpURLConnection open(String method, String path, Map<String, ?> body, NexusQuestion q, String key, String accept) throws IOException {
         HttpURLConnection c = (HttpURLConnection) URI.create(base + path).toURL().openConnection();
         if (q != null) q.using(c);
-        c.setConnectTimeout(connectMs); c.setReadTimeout(readMs); c.setUseCaches(false); c.setInstanceFollowRedirects(false);
+        c.setConnectTimeout(connectMs); c.setReadTimeout(q != null && q.waitMs > 0 ? q.waitMs : readMs); c.setUseCaches(false); c.setInstanceFollowRedirects(false);
         // HttpURLConnection não conhece PATCH; a central aceita o método pelo cabeçalho.
         if ("PATCH".equals(method)) { c.setRequestMethod("POST"); c.setRequestProperty("X-HTTP-Method-Override", "PATCH"); } else c.setRequestMethod(method);
         c.setRequestProperty("Accept", accept);

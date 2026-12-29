@@ -492,7 +492,7 @@ public class ModelInstaller {
         if (covered.contains("tts")) covered.add("phonemes");
         List<ModelSpec> out = new ArrayList<>();
         for (ModelSpec s : catalog)
-            if (!comesInApp(s.id) && installedPath(s.id) != null && (covered.contains(s.role) || Edition.heavy(s) || "fast".equals(s.role))) out.add(s);
+            if (!comesInApp(s.id) && installedPath(s.id) != null && (covered.contains(s.role) || Edition.heavy(s))) out.add(s);
         return out;
     }
 

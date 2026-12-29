@@ -109,7 +109,7 @@ try {
     $r.abertura_ms = $tempos; Prova "abre tres vezes" ($tempos.Count -eq 3) "$($tempos -join ', ') ms"
     Phone shell am start -n $Main | Out-Null; Start-Sleep -Seconds 60
     Medir "aberto, em repouso" | Out-Null
-    foreach ($tela in "Modelos", "Voz", "conversa") { Livre; Phone shell am start -n $Main --es screen $tela | Out-Null; Start-Sleep -Seconds 4 }
+    foreach ($tela in "Armazenamento", "Voz", "conversa") { Livre; Phone shell am start -n $Main --es screen $tela | Out-Null; Start-Sleep -Seconds 4 }
     Prova "troca de telas" ([bool](Phone shell pidof $Pkg)) ""
     Phone shell input keyevent KEYCODE_HOME | Out-Null; $script:minha = $false
     Phone shell input keyevent KEYCODE_SLEEP | Out-Null

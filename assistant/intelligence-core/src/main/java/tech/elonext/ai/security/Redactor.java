@@ -17,6 +17,25 @@ public final class Redactor {
         Pattern.compile("\\+?\\d{2}\\s?\\(?\\d{2}\\)?\\s?9?\\d{4}-?\\d{4}\\b"),     // BR phone
     };
 
+    /** The text with each personal item changed for a mark ("DADO1"); the items go to {@code kept}, in order, and never leave the phone. */
+    public static String hide(String s, java.util.List<String> kept) {
+        String out = s;
+        for (Pattern p : PATTERNS) {
+            java.util.regex.Matcher m = p.matcher(out);
+            StringBuffer b = new StringBuffer();
+            while (m.find()) { kept.add(m.group()); m.appendReplacement(b, "DADO" + kept.size()); }
+            out = m.appendTail(b).toString();
+        }
+        return out;
+    }
+
+    /** The items back in their places. */
+    public static String show(String s, java.util.List<String> kept) {
+        String out = s;
+        for (int i = kept.size(); i > 0; i--) out = out.replaceAll("(?i)\\bDADO ?" + i + "\\b", java.util.regex.Matcher.quoteReplacement(kept.get(i - 1)));
+        return out;
+    }
+
     public static String redact(String s) {
         if (s == null) return "";
         String out = s;

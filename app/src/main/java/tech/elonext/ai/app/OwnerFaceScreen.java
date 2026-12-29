@@ -25,7 +25,7 @@ final class OwnerFaceScreen {
         boolean enrolled = owner.store.exists();
         if (owner.model() == null) {
             Ui.add(col, Ui.card(a, Ui.body(a, (enrolled ? "Seu rosto está cadastrado, mas falta instalar a parte que o reconhece. " : "")
-                + "Para eu reconhecer você pelo rosto quando você pedir \"olha para mim\", instale \"" + ModelNames.FACE + "\" em Capacidades › Modelos (cerca de 10 MB).")));
+                + "Para eu reconhecer você pelo rosto quando você pedir \"olha para mim\", baixe \"" + ModelNames.FACE + "\" em Ajustes › Armazenamento (cerca de 10 MB).")));
             if (enrolled) Ui.add(col, Ui.actions(a, erase(a, core, owner)));
             return sv;
         }

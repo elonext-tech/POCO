@@ -118,7 +118,7 @@ final class DailyRequests {
         LlmProvider p = ai.llm();
         List<String> names = new ArrayList<>();
         if (p != null) for (tech.elonext.neural.core.Router.Model m : p.installed()) names.add(m.id);
-        if (names.isEmpty()) return "Nenhum modelo de conversa instalado. Contas, datas, lembretes, memórias e comandos do celular já funcionam sem ele. Para instalar, abra Capacidades › Modelos.";
+        if (names.isEmpty()) return "Nenhum: a inteligência de conversa não fica guardada neste celular. Comandos, contas, lembretes, memórias, voz e leitura funcionam aqui, e as perguntas de conhecimento vão para a NEXUS quando você conecta, em Ajustes.";
         return (names.size() == 1 ? "Modelo de conversa instalado: " : "Modelos de conversa instalados: ") + String.join(", ", names) + ". Ele roda no próprio celular, sem internet.";
     }
 

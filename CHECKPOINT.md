@@ -1,6 +1,6 @@
 # Checkpoint do aplicativo
 
-- **Atualizado:** 2026-12-29. Código em 0.20.3 (2003); a última instalação confirmada no celular é a 0.13.2.
+- **Atualizado:** 2026-12-29. Código em 0.21.0 (2100); a última instalação confirmada no celular é a 0.13.2.
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro só como primeiro aparelho de teste (`docs/app/APARELHOS.md`).
 - **Branch:** `claude/intelligent-wright-0x9t47`. O último commit é o topo do branch.
 - **main:** `33b0968`, com o PR 8 (merge por ordem do proprietário em 29/12/2026; não aprova pilar). A 0.18.0 e a 0.18.1 estão só neste branch; novo merge exige outra ordem.
@@ -27,6 +27,7 @@
 - **0.20.1 (29/12/2026, PR 9, integrada na `main`):** resposta pelo volume de mídia (`AudioPlayer.attrs`), uma voz de cada vez e troca para a do celular quando a própria falha, sai muda ou demora demais (`voice/BackedOutput`), ELONEXT TESTE com pacote, chave e canal próprios (`AppEdition`, `NexusReleases`, assinador), textos revistos. Android 17 emulado: som pela mídia e instalação por cima, com um tom no lugar do modelo de voz, que no emulador passa de 3 minutos por frase. **Não repetir** a prova da TITAN em emulador sem aceleração.
 - **0.20.3 (29/12/2026, PR 10):** `OtherEdition`: só uma edição ouve por vez; quem cedeu só volta sozinha quando o dono pede. Microfone mudo aparece como "Não estou ouvindo". Robô oculto em repouso fora do aplicativo. Cartão de resposta em `GhostOverlay.result`. Notícias navegáveis em `DayBriefing`. Falta medir em aparelho.
 - **Assinador no celular (29/12/2026):** `tools/release/assinador/celular` roda no Termux o mesmo `Assinador.java`; kit com `montar.sh SAIDA CHAVE_DO_TESTE celular`. A chave oficial não sai do celular. Testado em Linux com chave de teste; falta rodar no Termux.
+- **0.21.0 (29/12/2026):** só a edição leve. Os modelos de conversa, busca e visão pesados e as enciclopédias saíram do celular (`models/Retired` apaga os antigos uma vez, por nome exato). Conversa, tradução, reescrita e imagem passam pela NEXUS (`nexus/NexusCentral.talk`, `NexusTalkTest`), com autorização para imagem. Conexão em `nexus/NexusLink`, com cinco estados; "Ativo" exige resposta autenticada. APK de 384 MB. Núcleo 1.190 (23 pulados), aplicativo 113, 0 falhas, lint sem erro, revisão independente sem impedimento. **Não testado:** celular, login Google e central reais pelo aplicativo.
 - **Próxima ação:** o proprietário testa o ELONEXT TESTE no celular (voz, outros aplicativos abertos, tela apagada). Aprovado, merge do PR 9: a `main` compila o oficial, que é assinado no computador dele depois de rodar `CONFIGURAR.cmd` uma vez e autorizar o código em Painel, Versões.
 
 ```bash
@@ -38,3 +39,4 @@
 ```
 
 Emulador: acrescente `-Ppoco.emulator=true` para incluir x86_64. Sem isso o APK só instala em arm64.
+- **0.21.0 (29/12/2026):** conversa, vetores, visão generativa e enciclopédias saíram do celular; a central NEXUS responde. Conversa livre, tradução, reescrita, texto criativo e descrição de imagem passam por `CentralSource.talk` e `NexusCentral.look`; fato sem fonte sai com "Sem fonte conferida"; imagem só com autorização guardada (`nexus_images`). `models/Edition` corta os pesados de qualquer catálogo, `models/Retired` apaga os arquivos antigos uma vez, `storage/TempFiles` limita os temporários, `nexus/NexusLink` são os cinco estados. O catálogo antigo ficou só nos testes (`catalogo-0.20`). **Falta:** instalar por cima no aparelho e conferir o espaço liberado e o login.

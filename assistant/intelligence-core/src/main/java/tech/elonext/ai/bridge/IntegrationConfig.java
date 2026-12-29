@@ -74,10 +74,10 @@ public final class IntegrationConfig {
         m.put("jarvis", j);
 
         Map<String, Object> caps = new LinkedHashMap<>();
-        caps.put(Request.CHAT, "conversar com o modelo local do ELONEXT (inclui tradução e raciocínio com o modelo)");
+        caps.put(Request.CHAT, "usar as ferramentas exatas do ELONEXT; a conversa livre, pela NEXUS, é só do proprietário");
         caps.put(Request.MEMORY_READ, "perguntar sobre as memórias do proprietário (\"qual é meu nome?\")");
         caps.put(Request.MEMORY_WRITE, "pedir que o ELONEXT guarde ou apague memórias; um app nunca substitui uma memória do proprietário que contradiz");
-        caps.put(Request.KNOWLEDGE_READ, "consultar os pacotes offline (Wikipédia) e o conhecimento adquirido com fonte");
+        caps.put(Request.KNOWLEDGE_READ, "consultar o conhecimento essencial e o adquirido com fonte");
         caps.put(Request.DOCUMENTS_READ, "consultar a Biblioteca de documentos do proprietário (junto com knowledge.read)");
         caps.put(Request.REMINDERS, "criar, listar e cancelar lembretes do ELONEXT");
         caps.put(Request.LEARNING, "ensinar significados (\"quando eu disser X, quero dizer Y\") e sugerir vocabulário, que espera a confirmação do proprietário");
@@ -88,20 +88,20 @@ public final class IntegrationConfig {
         m.put("capabilities", caps);
 
         List<Object> res = new ArrayList<>();
-        res.add(resource("conversa", "disponível", "ask", Request.CHAT, "modelo local do ELONEXT, com resposta em partes (onPiece)"));
+        res.add(resource("conversa", "disponível", "ask", Request.CHAT, "ferramentas, comandos e conhecimento do aparelho; conversa livre, reescrita e texto criativo passam pela NEXUS e são só do proprietário, no próprio ELONEXT"));
         res.add(resource("memória persistente", "disponível", "ask", Request.MEMORY_READ + ", " + Request.MEMORY_WRITE, "em linguagem natural (\"lembre que…\", \"qual é meu…\"); não há listagem estruturada de memórias"));
         res.add(resource("contexto", "disponível", "ask com sessionId, currentSubject", "aprovação; " + Request.CONTEXT_READ + " para o assunto", "24 turnos por app e sessão, em memória, separados da conversa do proprietário; somem quando o processo do ELONEXT encerra. currentSubject() entrega o assunto que o proprietário compartilhou com o ELONEXT (Compartilhar ou Perguntar ao ELONEXT), redigido e com prazo, nunca de qual app veio"));
-        res.add(resource("Wikipédia", "disponível com pacote instalado", "ask", Request.KNOWLEDGE_READ, "pacotes offline e conhecimento adquirido com fonte; a pesquisa online é só do proprietário"));
+        res.add(resource("Wikipédia", "indisponível no aparelho desde a 0.21.0", "ask", Request.KNOWLEDGE_READ, "sem enciclopédia no aparelho; a central NEXUS e a pesquisa online são só do proprietário"));
         res.add(resource("Biblioteca de documentos", "disponível", "ask", Request.KNOWLEDGE_READ + " + " + Request.DOCUMENTS_READ, "consulta com citação; importar documento pela ponte não existe"));
         res.add(resource("aprendizado contínuo", "parcial", "ask, suggestVocabulary", Request.LEARNING, "o app ensina significados e sugere vocabulário; o aprendizado pelo estilo, pela avaliação e pelos hábitos é só do proprietário"));
         res.add(resource("gírias e abreviações", "disponível", "ask, vocabulary", "aprovação; " + Request.VOCABULARY_READ + " para exportar", "o vocabulário do proprietário expande o texto de todo pedido de app aprovado"));
         res.add(resource("vocabulário compartilhado", "disponível", "vocabulary, suggestVocabulary", Request.VOCABULARY_READ + ", " + Request.LEARNING, "JSON versionado com as preferências de nome; vale para qualquer app aprovado, não só o JARVIS; o que o app sugere espera a confirmação do proprietário"));
         res.add(resource("perfil e preferências", "parcial", "ask", Request.MEMORY_READ, "fatos do proprietário por pergunta; o estilo de resposta e os ajustes não saem pela ponte"));
-        res.add(resource("raciocínio", "disponível", "ask", "aprovação; " + Request.CHAT + " para o modelo", "cálculos, datas e conversões sem modelo; o resto pelo modelo"));
+        res.add(resource("raciocínio", "disponível", "ask", "aprovação; " + Request.CHAT + " para o modelo", "cálculos, datas e conversões, sem modelo"));
         res.add(resource("planejamento", "parcial", "ask", "a de cada passo", "pedidos compostos (\"X e depois Y\") passo a passo; planos com confirmação, procedimentos, rotinas e automações são só do proprietário"));
-        res.add(resource("tradução", "disponível", "ask", Request.CHAT, "\"traduz para o inglês: …\"; o modelo traduz sem histórico nem memórias"));
-        res.add(resource("visão computacional", "disponível com modelo de visão", "askImage", Request.VISION, "PNG, JPEG ou WebP até 16 MB, por descritor de arquivo"));
-        res.add(resource("modelos locais", "uso indireto", "ask, health, status", "nenhuma para health e status", "o app usa o modelo que o ELONEXT carrega; não escolhe, baixa nem carrega modelos; sem API de embeddings"));
+        res.add(resource("tradução", "indisponível para outros aplicativos desde a 0.21.0", "ask", Request.CHAT, "feita pela NEXUS, só para o proprietário no próprio ELONEXT, com a conta dele"));
+        res.add(resource("visão computacional", "indisponível para outros aplicativos desde a 0.21.0: askImage responde unavailable", "askImage", Request.VISION, "PNG, JPEG ou WebP até 16 MB, por descritor de arquivo; a descrição pela NEXUS é só do proprietário, no próprio ELONEXT, com autorização dele"));
+        res.add(resource("modelos locais", "indisponível desde a 0.21.0", "ask, health, status", "nenhuma para health e status", "não há modelo de conversa no aparelho; a NEXUS responde só ao proprietário; health e status continuam respondendo"));
         res.add(resource("lembretes", "disponível", "ask", Request.REMINDERS, "o ELONEXT agenda e notifica"));
         res.add(resource("comandos Android", "por delegação", "ask", Request.DEVICE, "o ELONEXT entende e devolve route DELEGATE com action; o próprio app executa com a confirmação dele; os comandos que o ELONEXT executa sozinho são só do proprietário"));
         m.put("resources", res);

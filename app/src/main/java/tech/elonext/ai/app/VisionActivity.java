@@ -362,6 +362,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
         CameraSession c = camera;
         if (c == null) return;
         if ("presence".equals(what)) { presence(c); return; }
+        if (core.nexus.undecided() && VisionAnswer.goesOut(core, what, front, ask)) { core.nexus.consent(this, () -> look(what, ask)); return; }
         int mine = ++turn;
         if (looking) core.vision().cancel();
         looking = true;
@@ -387,7 +388,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
                 core.ai.audit.record("vision", "app", "uma imagem da câmera vista a pedido e descartada");
             } catch (Exception e) {
                 core.ai.audit.record("vision", "app", "imagem da câmera não analisada: " + e.getMessage());
-                text = "Não consegui entender a imagem agora. Tente de novo.";
+                text = e instanceof Nexus.Unseen ? e.getMessage() : "Não consegui entender a imagem agora. Tente de novo.";
             } finally {
                 java.util.Arrays.fill(image, (byte) 0);
                 if (earlier != null) java.util.Arrays.fill(earlier, (byte) 0);
@@ -409,7 +410,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
         if (looking) core.vision().cancel();
         ui.removeCallbacks(idle);
         OwnerRecognition owner = new OwnerRecognition(core);
-        String no = !front ? "Para conferir sua presença eu uso a câmera da frente." : owner.model() == null ? "Para isso, instale o reconhecimento do dono em Capacidades › Modelos."
+        String no = !front ? "Para conferir sua presença eu uso a câmera da frente." : owner.model() == null ? "Para isso, baixe o reconhecimento do dono em Ajustes › Armazenamento."
             : !owner.store.exists() ? tech.elonext.ai.vision.owner.OwnerMatcher.Verdict.NOT_ENROLLED.message : null;
         action = "look";
         question = null;
@@ -452,7 +453,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
     private void beginEnrollment() {
         String why = null;
         if (consentAt <= 0) why = "O cadastro do rosto começa em Capacidades › Identidade › Meu rosto, depois que você concorda.";
-        else if (new OwnerRecognition(core).model() == null) why = "Para cadastrar seu rosto, instale o reconhecimento do dono em Capacidades › Modelos.";
+        else if (new OwnerRecognition(core).model() == null) why = "Para cadastrar seu rosto, baixe o reconhecimento do dono em Ajustes › Armazenamento.";
         if (why != null) { action = "look"; state.setText(why); String w = why; core.ioThread.execute(() -> VisionAnswer.speak(core, w)); rest(); return; }
         enrolling = new OwnerEnrollment(OwnerConsent.given(consentAt), OwnerRecognition.modelId(new OwnerRecognition(core).model()), OwnerEnrollment.SAMPLES);
         String first = "Cadastro do rosto: 5 fotos, só você na imagem. " + enrolling.prompt() + " Toque na imagem para cada foto.";
@@ -517,6 +518,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
     private void showPicture() {
         android.net.Uri uri = picture;
         if (uri == null) return;
+        if (core.nexus.undecided() && VisionAnswer.goesOut(core, "look", false, "O que tem nesta imagem")) { core.nexus.consent(this, this::showPicture); return; }
         int mine = ++turn;
         if (looking) core.vision().cancel();
         looking = true;
@@ -535,13 +537,13 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
                     android.graphics.Bitmap shown = android.graphics.BitmapFactory.decodeByteArray(image, 0, image.length, o);
                     if (mine != turn) return;
                     if (shown != null) ui.post(() -> { if (mine == turn) { still.setImageBitmap(shown); still.setVisibility(View.VISIBLE); } });
-                    text = VisionAnswer.camera(core, image, null, "look", false, null);
+                    text = VisionAnswer.camera(core, image, null, "look", false, "O que tem nesta imagem");
                     answered = true;
                     core.ai.audit.record("vision", "app", "uma imagem compartilhada vista a pedido e descartada" + (pictureType == null ? "" : " (" + pictureType + ")"));
                 }
             } catch (Exception e) {
                 core.ai.audit.record("vision", "app", "imagem compartilhada não analisada: " + e.getClass().getSimpleName());
-                text = "Não consegui abrir ou entender a imagem compartilhada.";
+                text = e instanceof Nexus.Unseen ? e.getMessage() : "Não consegui abrir ou entender a imagem compartilhada.";
             } finally {
                 if (image != null) java.util.Arrays.fill(image, (byte) 0);
             }

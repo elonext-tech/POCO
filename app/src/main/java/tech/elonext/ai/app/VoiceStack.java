@@ -1177,7 +1177,7 @@ final class VoiceStack {
      * is kept (sealed in the Keystore), never the audio.
      */
     void enrollSpeaker(EnrollStep ui) throws InterruptedException {
-        if (!speakerInstalled()) { ui.onProblem("Falta a parte que reconhece vozes. Baixe em Capacidades › Modelos e volte aqui.", null); return; }
+        if (!speakerInstalled()) { ui.onProblem("Falta a parte que reconhece vozes. Baixe em Ajustes › Armazenamento e volte aqui.", null); return; }
         boolean wasListening = listening() && handsFree;
         recording = true;
         try {

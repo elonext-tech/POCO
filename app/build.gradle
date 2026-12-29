@@ -6,8 +6,6 @@ def signing = new Properties()
 def signingFile = rootProject.file('keystore.properties')   // só na máquina do proprietário, nunca no Git
 def signRelease = signingFile.exists() && !project.hasProperty('elonextUnsigned')
 if (signRelease) signingFile.withInputStream { signing.load(it) }
-// -PelonextLite: mesmo pacote e mesmo código, sem o motor de GPU e sem o motor de processadores antigos.
-def lite = project.hasProperty('elonextLite')
 def appVersion = file('VERSION').text.trim()
 // Leitura de notificações e acessibilidade ficam fora do APK: o Play Protect bloqueia arquivo que as declare (docs/app/PLAY_PROTECT.md).
 def restricted = providers.gradleProperty('elonextRestrito').orNull == 'true'
@@ -23,8 +21,7 @@ android {
         // versionCode segue VERSION (maior*10000 + menor*100 + correção): sempre acima da 0.11.0 já publicada.
         def v = appVersion.tokenize('.-')
         versionCode = v[0].toInteger() * 10000 + v[1].toInteger() * 100 + v[2].toInteger()
-        versionName = appVersion + (lite ? '-lite' : '')
-        buildConfigField 'boolean', 'LITE', "${lite}"
+        versionName = appVersion
         // Nome público completo nas telas do Android; o curto na tela inicial, onde o completo seria cortado.
         manifestPlaceholders['appLabel'] = 'ELONEXT AI UNIVERSAL'
         manifestPlaceholders['homeLabel'] = 'ELONEXT AI'
@@ -64,10 +61,9 @@ android {
             if (signRelease) signingConfig = signingConfigs.release
         }
     }
-    // O motor é um executável com nome lib*.so: precisa ser extraído para rodar.
     packaging { jniLibs {
         useLegacyPackaging = true
-        if (lite) excludes += ['**/libelxengine_vk.so', '**/libelxengine.so']
+        excludes += ['**/libelxengine*.so']   // motor de conversa: os modelos dele ficam na central, então nada aqui o abre
     } }
     buildFeatures { buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
