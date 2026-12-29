@@ -148,6 +148,40 @@ class SpokenOutputTest {
         o.close();
     }
 
+    /** The watcher decided it was late, and then the sound came or the sentence failed: never two voices, never a lost sentence. */
+    @Test
+    void theHandOverLooksAgainBeforeTakingTheAnswer() throws Exception {
+        CountDownLatch go = new CountDownLatch(1), playing = new CountDownLatch(1), end = new CountDownLatch(1);
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { try { go.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } return t.startsWith("Falha") ? new float[0] : new float[] {1}; }
+            public void close() { }
+        };
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { playing.countDown(); try { end.await(3, TimeUnit.SECONDS); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } } public void pause(int ms) { } public void stop() { } };
+        List<String> lost = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput o = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onUnsaid(long gen, SpeechPlanner.Chunk c, String why) { lost.add(c.text); } });
+        long g = o.begin();
+        o.enqueue(g, chunk("Um.")); o.enqueue(g, chunk("Dois."));
+        until(() -> o.late(20, 0));
+        assertFalse(o.late(20, 1000));    // a long sentence is given more time
+        go.countDown();
+        assertTrue(playing.await(2, TimeUnit.SECONDS));
+        assertTrue(o.handOver(g, 20, 0).isEmpty());      // it is being heard now
+        end.countDown();
+        until(() -> !o.speaking());
+        // The failure is reported with the sentence still in hand, whoever takes the answer first.
+        List<String> taken = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput[] f = new SpeechOutput[1];
+        f[0] = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onUnsaid(long gen, SpeechPlanner.Chunk c, String why) { for (SpeechPlanner.Chunk x : f[0].handOver(gen, -1, 0)) taken.add(x.text); } });
+        long h = f[0].begin();
+        f[0].enqueue(h, chunk("Falha.")); f[0].enqueue(h, chunk("Resto."));
+        until(() -> !taken.isEmpty());
+        assertEquals("Falha.", taken.get(0));
+        assertTrue(lost.isEmpty());
+        o.close(); f[0].close();
+    }
+
     /** The next sentence is made while the current one is heard, only one ahead, and an interruption drops it. */
     @Test
     void theNextSentenceIsReadyBeforeTheCurrentOneEnds() throws Exception {

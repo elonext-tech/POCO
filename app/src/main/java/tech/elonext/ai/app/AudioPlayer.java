@@ -95,7 +95,11 @@ final class AudioPlayer implements SpeechOutput.Player {
 
     @Override public void arm() { stopped = false; }
 
-    @Override public void idle() { checked = false; am.abandonAudioFocusRequest(focus); }
+    @Override public void idle() {
+        checked = false;
+        synchronized (this) { if (track != null) try { track.pause(); } catch (IllegalStateException ignored) { } }    // left playing, it would count as music
+        am.abandonAudioFocusRequest(focus);
+    }
 
     @Override public void play(float[] pcm, int rate) {
         playing.lock();
@@ -118,7 +122,7 @@ final class AudioPlayer implements SpeechOutput.Player {
             if (why != null && c != null) c.accept(why);
         }
         t.setVolume(volume);
-        t.play();
+        try { t.play(); } catch (IllegalStateException e) { drop(t); throw e; }
         long start = t.getPlaybackHeadPosition() & 0xffffffffL;
         int block = rate / 20;
         // The level follows the playback head, not the writer (which runs up to one buffer ahead of the sound).

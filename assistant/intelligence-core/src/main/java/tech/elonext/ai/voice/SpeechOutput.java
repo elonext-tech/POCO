@@ -27,6 +27,8 @@ public final class SpeechOutput implements SpokenOutput {
         default void onSpeaking(boolean speaking) {}
         default void onChunk(String text) {}
         default void onError(String message) {}
+        /** A sentence is about to be heard: for how long its sound was waited for, and how long it lasts. */
+        default void onMade(int waitedMs, int soundMs) {}
         /** This voice could not make a sentence of the answer in progress: another one has to say it, or it would be lost in silence. */
         default void onUnsaid(long generation, SpeechPlanner.Chunk c, String why) { onError(why); }
     }
@@ -142,7 +144,9 @@ public final class SpeechOutput implements SpokenOutput {
             }
             if (first) listener.onSpeaking(true);
             try {
+                long began = System.nanoTime();
                 float[] pcm = audio(it);
+                int tookMs = (int) ((System.nanoTime() - began) / 1_000_000);
                 if (pcm.length == 0) { unsaid(it, "a voz não gerou som"); continue; }
                 synchronized (this) {
                     if (it.gen != generation.get() || it.gen == handed) continue;          // cancelled or given to another voice while synthesizing
@@ -151,6 +155,7 @@ public final class SpeechOutput implements SpokenOutput {
                     playing = true;
                     ahead();
                 }
+                listener.onMade(tookMs, (int) (pcm.length * 1000L / tts.sampleRate()));
                 listener.onChunk(it.chunk.text);
                 player.play(pcm, tts.sampleRate());
                 if (it.gen == generation.get()) player.pause(it.chunk.pauseAfterMs);
@@ -161,20 +166,23 @@ public final class SpeechOutput implements SpokenOutput {
 
     /** Nothing to say about an answer already dropped, nor about a sentence without words. */
     private void unsaid(Item it, String why) {
-        synchronized (this) { if (closed || it.gen != generation.get() || it.gen == handed) return; making = null; }
+        synchronized (this) { if (closed || it.gen != generation.get() || it.gen == handed) return; making = it; }
         if (it.chunk.text.chars().anyMatch(Character::isLetterOrDigit)) listener.onUnsaid(it.gen, it.chunk, why);
     }
 
-    /** For how long the answer has been waiting for the sound of its next sentence; 0 while it is heard or has nothing to say. */
-    synchronized long waitingMs() {
-        boolean waits = making != null && making.gen == generation.get() && making.gen != handed || !playing && !queue.isEmpty();
-        return waits ? (System.nanoTime() - waitingSince) / 1_000_000 : 0;
+    /** Whether the next sentence is taking more than {@code baseMs} plus {@code perCharMs} for each letter: a long one takes longer in any voice. */
+    synchronized boolean late(int baseMs, int perCharMs) {
+        Item next = making != null && making.gen == generation.get() ? making : playing ? null : queue.peekFirst();
+        return next != null && next.gen != handed && (System.nanoTime() - waitingSince) / 1_000_000 > baseMs + (long) perCharMs * next.chunk.text.length();
     }
 
-    /** Gives up what is still queued of that answer, in order, so that another voice says it. The answer stays the current one. */
-    synchronized java.util.List<SpeechPlanner.Chunk> handOver(long gen) {
+    /**
+     * Gives up the sentence not heard yet and what is still queued of that answer, in order, so that another voice says it.
+     * The answer stays the current one. With {@code baseMs} >= 0 only if it is still {@link #late}: the sound may have come meanwhile.
+     */
+    synchronized java.util.List<SpeechPlanner.Chunk> handOver(long gen, int baseMs, int perCharMs) {
         java.util.List<SpeechPlanner.Chunk> rest = new java.util.ArrayList<>();
-        if (gen != generation.get() || gen == handed) return rest;
+        if (gen != generation.get() || gen == handed || baseMs >= 0 && !late(baseMs, perCharMs)) return rest;
         handed = gen;
         if (making != null && making.gen == gen) rest.add(making.chunk);
         for (Item it : queue) if (it.gen == gen) rest.add(it.chunk);

@@ -249,7 +249,7 @@ final class VoiceStack {
 
     /** Own recognition needs the detector and one recognizer; speech needs a voice and the phoneme data. */
     boolean recognitionInstalled() { return installed(VAD) != null && firstInstalled(recognizers(), null) != null && core.ai.guardian.allow("asr"); }
-    boolean speechInstalled() { return voiceInUse() != null && core.ai.guardian.allow("tts"); }
+    boolean speechInstalled() { return voiceInUse() != null ; }
 
     /** The older voices need the phoneme data; TITAN and NOVA do not. */
     private boolean speaks(String id) { return installed(id) != null && (id.startsWith("supertonic") || installed(ESPEAK) != null); }
@@ -284,7 +284,7 @@ final class VoiceStack {
         BackedOutput o = output;
         if (o == null || !p.fits(ttsId)) return false;
         o.setSpeaker(p.speaker(ttsId)); o.setSpeed(speed);      // the saved choice comes back with the next answer
-        long gen = o.begin();
+        long gen = begin(o);
         for (SpeechPlanner.Chunk c : planner().plan(p.sample(owner))) o.enqueue(gen, c);
         return true;
     }
@@ -293,7 +293,7 @@ final class VoiceStack {
         StringBuilder b = new StringBuilder();
         b.append("reconhecimento: ").append(recognitionInstalled() ? firstInstalled(recognizers(), prefs.getString("voice_asr", null)) : "modelos próprios não instalados (usa o do sistema)");
         AudioCapture capture = this.capture; Listener listener = this.listener;
-        b.append("\nvoz: ").append(speechInstalled() ? profile().name() + " em " + voiceInUse() : "voz neural não instalada (usa a do sistema)");
+        b.append("\nvoz: ").append(speechInstalled() ? profile().name() + " em " + voiceInUse() : "voz neural não instalada (usa a do sistema)").append(made.isEmpty() ? "" : " · " + made);
         if (capture != null) b.append("\nmicrofone: ").append(String.join(", ", capture.effects()));
         if (listener != null) b.append("\nmodo: ").append(listener.mode()).append(" · ganho ")
                 .append(Math.round(listener.frontEnd().gainDb())).append(" dB · ruído ").append(Math.round(listener.frontEnd().noiseDb()))
@@ -342,7 +342,7 @@ final class VoiceStack {
     private synchronized void loadVoice() {
         lastUse = android.os.SystemClock.elapsedRealtime();
         String t = voiceInUse();
-        if (t != null && core.ai.guardian.allow("tts") && !t.equals(ttsId)) {
+        if (t != null && !t.equals(ttsId) && core.ai.guardian.allow("tts")) {
             if (output != null) { output.close(); output = null; }
             if (tts != null) { tts.close(); tts = null; ttsId = ""; }
             File dir = new File(installed(t)), esp = t.startsWith("supertonic") ? null : new File(installed(ESPEAK));
@@ -369,12 +369,18 @@ final class VoiceStack {
     private final SpeechOutput.Listener voiceListener = new SpeechOutput.Listener() {
         @Override public void onSpeaking(boolean on) { speakingChanged(on); }
         @Override public void onError(String m) { view.onError(m); }
+        @Override public void onMade(int waitedMs, int soundMs) {
+            core.ai.guardian.success("tts");
+            made = String.format(java.util.Locale.ROOT, "%.1f s de fala após %.1f s de espera", soundMs / 1000f, waitedMs / 1000f);
+        }
     };
+    /** How long the last sentence of the own voice took; only in the status text. */
+    private volatile String made = "";
 
     /** The own voice could not make a sentence: the phone's says it and the rest of the answer. */
     private void handedOver(String why) {
         core.ai.audit.record("voice", "app", "voz própria não falou, usei a do aparelho: " + why);
-        core.ai.guardian.failure("tts", why);
+        if (!BackedOutput.LATE.equals(why)) core.ai.guardian.failure("tts", why);
     }
 
     /** Starts an answer in that voice; the phone's, still finishing the one before, stops. */
