@@ -118,26 +118,32 @@ public final class NexusClient {
      * Baixa para {@code target}, continuando de onde parou, e só devolve o arquivo com o tamanho e a soma certos. O parcial leva a soma no nome,
      * para uma versão nunca continuar a outra. Falso quando {@code progress} mandou parar.
      */
-    public boolean download(NexusUpdate u, File target, Progress progress) throws IOException {
-        File part = new File(target.getParentFile(), target.getName() + "." + u.sha256.substring(0, 16) + ".part");
+    public boolean download(NexusUpdate u, File target, Progress progress) throws IOException { return download(u.path, u.sha256, u.size, target, progress); }
+    /** Baixa um pacote opcional do aplicativo, com as mesmas regras de {@link #download}. O tamanho e a soma vêm do aplicativo, nunca da central. */
+    public boolean pack(String name, String sha256, long size, File target, Progress progress) throws IOException {
+        if (tokens.load() == null) throw new IOException("aparelho não cadastrado na central");
+        return download("/v1/packs/" + enc(name), sha256, size, target, progress);
+    }
+    private boolean download(String path, String sha256, long size, File target, Progress progress) throws IOException {
+        File part = new File(target.getParentFile(), target.getName() + "." + sha256.substring(0, 16) + ".part");
         for (boolean again = true; ; again = false) {
-            if (part.length() > u.size) Files.delete(part.toPath());
-            if (part.length() < u.size && !fetch(u, part, progress)) return false;
-            if (part.length() != u.size) throw new EOFException("o download parou antes do fim");
-            if (u.sha256.equals(sum(part))) break;
+            if (part.length() > size) Files.delete(part.toPath());
+            if (part.length() < size && !fetch(path, sha256, size, part, progress)) return false;
+            if (part.length() != size) throw new EOFException("o download parou antes do fim");
+            if (sha256.equals(sum(part))) break;
             Files.delete(part.toPath());   // corrompido ou adulterado: não sobra nada para instalar
             if (!again) throw new IOException("o arquivo baixado não confere com a versão oficial");
         }
         Files.move(part.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING); return true;
     }
-    private boolean fetch(NexusUpdate u, File part, Progress progress) throws IOException {
+    private boolean fetch(String path, String sha256, long size, File part, Progress progress) throws IOException {
         HttpURLConnection c = null; long have = part.length();
         try {
-            c = open("GET", u.path, null, null, null, "*/*"); if (have > 0) { c.setRequestProperty("Range", "bytes=" + have + "-"); c.setRequestProperty("If-Range", "\"" + u.sha256 + "\""); }
+            c = open("GET", path, null, null, null, "*/*"); if (have > 0) { c.setRequestProperty("Range", "bytes=" + have + "-"); c.setRequestProperty("If-Range", "\"" + sha256 + "\""); }
             check(c); boolean resumed = c.getResponseCode() == 206; if (!resumed) have = 0;
             try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(part, resumed)) {
                 byte[] b = new byte[64 << 10];
-                for (int n; (n = in.read(b)) > 0; ) { if ((have += n) > u.size) throw new IOException("o arquivo veio maior que o anunciado"); out.write(b, 0, n); if (progress != null && !progress.at(have, u.size)) return false; }
+                for (int n; (n = in.read(b)) > 0; ) { if ((have += n) > size) throw new IOException("o arquivo veio maior que o anunciado"); out.write(b, 0, n); if (progress != null && !progress.at(have, size)) return false; }
             }
             worked(); return true;
         } catch (IOException e) { failed(e, null); throw e; }
@@ -172,18 +178,37 @@ public final class NexusClient {
     /** Apaga a conta e tudo o que foi sincronizado, e esquece a credencial. */
     public void deleteAccount() throws IOException { json("DELETE", "/v1/account", null, null, null); tokens.save(null); if (cache != null) cache.clear(); }
 
+    /** Segundos de som que cabem em {@link #transcribe}. */
+    public static final int TRANSCRIBE_SECONDS = 15;
+    /** Escreve o que foi dito: WAV PCM de 16 bits, 16 kHz, mono, até 15 segundos. Vazio quando não entendeu. Só com a autorização do dono, e só do que ele falou para o assistente. */
+    public String transcribe(byte[] wav, int waitMs) throws IOException {
+        requireReady();
+        if (wav.length > 44 + TRANSCRIBE_SECONDS * 32_000) throw new IOException("a fala passou de " + TRANSCRIBE_SECONDS + " segundos");
+        HttpURLConnection c = null;
+        try {
+            c = connect("POST", "/v1/transcribe", "application/json", waitMs); c.setDoOutput(true); c.setRequestProperty("Content-Type", "audio/wav"); c.setFixedLengthStreamingMode(wav.length);
+            try (OutputStream o = c.getOutputStream()) { o.write(wav); }
+            check(c); String t = MiniJson.text(MiniJson.object(all(c.getInputStream())).get("text")); worked(); return t.trim();
+        } catch (IOException e) { failed(e, null); throw e; }
+        finally { if (c != null) c.disconnect(); }
+    }
+
     private void requireReady() throws IOException {
         if (tokens.load() == null) throw new IOException("aparelho não cadastrado na central");
         if (clock.getAsLong() < restUntil) throw new IOException("a central está em descanso depois de uma falha");
     }
-    private HttpURLConnection open(String method, String path, Map<String, ?> body, NexusQuestion q, String key, String accept) throws IOException {
+    private HttpURLConnection connect(String method, String path, String accept, int wait) throws IOException {
         HttpURLConnection c = (HttpURLConnection) URI.create(base + path).toURL().openConnection();
-        if (q != null) q.using(c);
-        c.setConnectTimeout(connectMs); c.setReadTimeout(q != null && q.waitMs > 0 ? q.waitMs : readMs); c.setUseCaches(false); c.setInstanceFollowRedirects(false);
+        c.setConnectTimeout(connectMs); c.setReadTimeout(wait); c.setUseCaches(false); c.setInstanceFollowRedirects(false);
         // HttpURLConnection não conhece PATCH; a central aceita o método pelo cabeçalho.
         if ("PATCH".equals(method)) { c.setRequestMethod("POST"); c.setRequestProperty("X-HTTP-Method-Override", "PATCH"); } else c.setRequestMethod(method);
         c.setRequestProperty("Accept", accept);
         String token = tokens.load(); if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
+        return c;
+    }
+    private HttpURLConnection open(String method, String path, Map<String, ?> body, NexusQuestion q, String key, String accept) throws IOException {
+        HttpURLConnection c = connect(method, path, accept, q != null && q.waitMs > 0 ? q.waitMs : readMs);
+        if (q != null) q.using(c);
         if (key != null) c.setRequestProperty("Idempotency-Key", key);
         java.util.function.Supplier<String> p = proof;
         if (p != null && (path.equals("/v1/devices/register") || path.startsWith("/v1/ask"))) {   // só onde a central confere

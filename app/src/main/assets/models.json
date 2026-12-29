@@ -4,7 +4,7 @@
  "models": [
   {
    "id": "parakeet-v3-compacto",
-   "name": "Reconhecimento de voz (Parakeet v3 compacto)",
+   "name": "Voz sem internet",
    "family": "nemo-parakeet",
    "version": "v3",
    "source": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8@47ae16ffe8296c615b38407145d645adf5f9e8c0, compactado em tools/release/modelos",
@@ -13,7 +13,6 @@
    "modality": "audio",
    "runtime": "sherpa-onnx",
    "role": "asr",
-   "inApp": true,
    "ramMb": 950,
    "packs": [],
    "languages": [
@@ -26,7 +25,7 @@
    "capabilities": [
     "asr"
    ],
-   "notes": "Pesos do original da NVIDIA guardados em 4 bits. Vem no aplicativo e é lido direto dele, sem segunda cópia.",
+   "notes": "Pesos do original da NVIDIA guardados em 4 bits. Pacote opcional, baixado da NEXUS quando o dono pede.",
    "files": [
     {
      "path": "encoder.int8.onnx",
@@ -48,11 +47,16 @@
      "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
      "sizeBytes": 93939
     }
-   ]
+   ],
+   "pack": {
+    "name": "voz-sem-internet",
+    "sizeBytes": 246341555,
+    "sha256": "8e4683828c271ed988efa126fca425bcf93dfe934cbf9c1342d2c9ef313919ca"
+   }
   },
   {
    "id": "supertonic-3-compacto",
-   "name": "Vozes TITAN e NOVA (compactas)",
+   "name": "Vozes TITAN e NOVA",
    "family": "supertonic",
    "version": "3",
    "source": "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11@cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4, compactado em tools/release/modelos",
@@ -61,7 +65,6 @@
    "modality": "audio",
    "runtime": "sherpa-onnx",
    "role": "tts",
-   "inApp": true,
    "ramMb": 320,
    "packs": [],
    "languages": [
@@ -72,7 +75,7 @@
     "tts",
     "multi-speaker"
    ],
-   "notes": "Quatro perfis no mesmo arquivo (TITAN, NOVA, ATLAS e LUNA). Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo. Vem no aplicativo e é lida direto dele, sem segunda cópia.",
+   "notes": "Quatro perfis no mesmo arquivo (TITAN, NOVA, ATLAS e LUNA). Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo. Pacote opcional, baixado da NEXUS quando o dono pede.",
    "files": [
     {
      "path": "duration_predictor.int8.onnx",
@@ -109,7 +112,12 @@
      "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
      "sizeBytes": 517168
     }
-   ]
+   ],
+   "pack": {
+    "name": "vozes-titan-nova",
+    "sizeBytes": 86896781,
+    "sha256": "a1665d1a4eceabdc22208fceaba0143f1d0b65acca85925da85e77320b310338"
+   }
   },
   {
    "id": "ocr-ppocr-latin",
