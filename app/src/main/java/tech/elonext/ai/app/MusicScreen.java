@@ -23,9 +23,11 @@ import java.util.List;
 final class MusicScreen {
     private MusicScreen() {}
 
+    private static boolean playing(AudioManager am) { Core c = Core.existing(); return AudioPlayer.othersPlaying(am, c != null && c.voice().speaking()); }
+
     static View build(MainActivity a) {
         AudioManager am = a.getSystemService(AudioManager.class);
-        boolean playing = am != null && am.isMusicActive();
+        boolean playing = am != null && playing(am);
         View[] root = new View[1];
         LinearLayout col = a.page(root);
         Ui.intro(col, null, "Controle o que está tocando no celular.");
@@ -71,7 +73,7 @@ final class MusicScreen {
         am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN, code));
         am.dispatchMediaKeyEvent(new KeyEvent(KeyEvent.ACTION_UP, code));
         a.later(() -> {
-            if (!active && !am.isMusicActive()) a.toast("Nenhum tocador respondeu. Toque em Abrir tocador.");
+            if (!active && !playing(am)) a.toast("Nenhum tocador respondeu. Toque em Abrir tocador.");
             a.refresh();
         }, 900);
     }
@@ -85,7 +87,7 @@ final class MusicScreen {
         private ObjectAnimator turn;
         private final AudioManager.AudioPlaybackCallback changed = new AudioManager.AudioPlaybackCallback() {
             @Override public void onPlaybackConfigChanged(List<AudioPlaybackConfiguration> now) {
-                a.later(() -> { if (isAttachedToWindow() && am.isMusicActive() != playing) a.refresh(); }, 400);
+                a.later(() -> { if (isAttachedToWindow() && playing(am) != playing) a.refresh(); }, 400);
             }
         };
 

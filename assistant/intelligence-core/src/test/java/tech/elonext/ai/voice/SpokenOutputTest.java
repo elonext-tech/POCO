@@ -81,6 +81,37 @@ class SpokenOutputTest {
         o.close();
     }
 
+    /** From the first sentence the own voice cannot make, the whole rest of the answer is the other's: never two at once, never out of order. */
+    @Test
+    void onceHandedOverTheRestOfTheAnswerStaysWithTheOtherVoice() throws Exception {
+        List<String> own = Collections.synchronizedList(new ArrayList<>());
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { if (t.startsWith("Muda")) return new float[0]; own.add(t); return new float[] {1}; }
+            public void close() { }
+        };
+        List<String> played = Collections.synchronizedList(new ArrayList<>());
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { played.add("som"); } public void pause(int ms) { } public void stop() { } };
+        Phone p = new Phone();
+        UtteranceOutput spare = new UtteranceOutput(p, new SpeechOutput.Listener() { });
+        BackedOutput o = new BackedOutput(tts, player, new SpeechOutput.Listener() { }, () -> spare, why -> { });
+        long g = o.begin();
+        for (String t : new String[] {"Muda.", "Dois.", "Três."}) o.enqueue(g, chunk(t));
+        until(() -> p.texts.size() == 3);
+        o.enqueue(g, chunk("Quatro."));
+        assertEquals(Arrays.asList("Muda.", "Dois.", "Três.", "Quatro."), new ArrayList<>(p.texts));
+        assertEquals(0, played.size());
+        assertTrue(o.speaking());
+        // A new answer silences the other voice before the own one starts again.
+        g = o.begin();
+        assertFalse(spare.speaking());
+        o.enqueue(g, chunk("Nova."));
+        until(() -> played.size() == 1);
+        assertEquals(4, p.texts.size());
+        o.close();
+    }
+
     /** The next sentence is made while the current one is heard, only one ahead, and an interruption drops it. */
     @Test
     void theNextSentenceIsReadyBeforeTheCurrentOneEnds() throws Exception {

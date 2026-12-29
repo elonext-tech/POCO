@@ -47,15 +47,19 @@ final class SystemVoice implements UtteranceOutput.Engine {
     private volatile UtteranceOutput output;
     private volatile SpeechOutput.Listener listener;
 
-    private SystemVoice(Context c, Runnable onFocusLost) {
-        context = c;
+    /** Told once per answer when Android is going to swallow it, as in {@link AudioPlayer}. */
+    private final java.util.function.Consumer<String> onUnheard;
+    private boolean checked;
+
+    private SystemVoice(Context c, Runnable onFocusLost, java.util.function.Consumer<String> onUnheard) {
+        context = c; this.onUnheard = onUnheard;
         am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         focus = new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(AudioPlayer.attrs())
             .setOnAudioFocusChangeListener(change -> { if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) onFocusLost.run(); }).build();
     }
 
-    static UtteranceOutput create(Context c, SpeechOutput.Listener l, Runnable onFocusLost) {
-        SystemVoice v = new SystemVoice(c, onFocusLost);
+    static UtteranceOutput create(Context c, SpeechOutput.Listener l, Runnable onFocusLost, java.util.function.Consumer<String> onUnheard) {
+        SystemVoice v = new SystemVoice(c, onFocusLost, onUnheard);
         UtteranceOutput o = new UtteranceOutput(v, l);
         v.listener = l; v.output = o;
         return o;
@@ -65,7 +69,9 @@ final class SystemVoice implements UtteranceOutput.Engine {
         if (closed) return false;
         if (tts == null) open();
         Said s = new Said(text, pauseAfterMs, speed, volume);
-        am.requestAudioFocus(focus);
+        String why = AudioPlayer.unheard(am, am.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_FAILED);
+        if (why != null && !checked) main.post(() -> onUnheard.accept(why));
+        checked = true;
         silentChecks = 0;
         main.removeCallbacks(check); main.postDelayed(check, CHECK_MS);
         if (!ready) { waiting.put(id, s); return true; }
@@ -165,12 +171,12 @@ final class SystemVoice implements UtteranceOutput.Engine {
     }
 
     @Override public synchronized void stop() {
-        waiting.clear(); asked.clear();
+        waiting.clear(); asked.clear(); checked = false;
         if (tts != null && ready) tts.stop();
         am.abandonAudioFocusRequest(focus);
     }
 
-    @Override public synchronized void idle() { am.abandonAudioFocusRequest(focus); }
+    @Override public synchronized void idle() { checked = false; am.abandonAudioFocusRequest(focus); }
 
     @Override public synchronized void close() { closed = true; main.removeCallbacks(check); drop(); }
 }

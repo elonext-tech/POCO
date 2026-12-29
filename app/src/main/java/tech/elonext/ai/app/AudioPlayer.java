@@ -39,9 +39,27 @@ final class AudioPlayer implements SpeechOutput.Player {
      * own that those keys do not reach: with it at zero every answer was written to the speaker and none was heard.
      */
     static AudioAttributes attrs() {
-        return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
+        AudioAttributes.Builder b = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH);
+        // Media can be recorded by other apps, and an answer may carry what is in the memory. Android's own captions still work.
+        if (android.os.Build.VERSION.SDK_INT >= 29) b.setAllowedCapturePolicy(AudioAttributes.ALLOW_CAPTURE_BY_SYSTEM);
+        return b.build();
     }
+
+    /** Whether something else is playing: the assistant's own answer is media too and does not count while it speaks. */
+    static boolean othersPlaying(AudioManager am, boolean speaking) {
+        if (!am.isMusicActive()) return false;
+        if (!speaking) return true;
+        int voices = 0;
+        for (android.media.AudioPlaybackConfiguration c : am.getActivePlaybackConfigurations()) {
+            AudioAttributes a = c.getAudioAttributes();
+            if (a.getUsage() != AudioAttributes.USAGE_MEDIA && a.getUsage() != AudioAttributes.USAGE_GAME && a.getUsage() != AudioAttributes.USAGE_UNKNOWN) continue;
+            if (a.getContentType() != AudioAttributes.CONTENT_TYPE_SPEECH || ++voices > 1) return true;
+        }
+        return false;
+    }
+
+    /** A track that failed does not come back: the next sentence gets a new one. */
+    private synchronized void drop(AudioTrack t) { if (track == t) { track = null; t.release(); } }
 
     private synchronized AudioTrack track(int rate) {
         if (released) return null;
@@ -107,7 +125,7 @@ final class AudioPlayer implements SpeechOutput.Player {
         tech.elonext.ai.design.SpeechEnvelope env = new tech.elonext.ai.design.SpeechEnvelope(pcm, block, volume);
         for (int off = 0; off < pcm.length && !stopped; off += block) {
             int n = Math.min(block, pcm.length - off);
-            if (t.write(pcm, off, n, AudioTrack.WRITE_BLOCKING) < 0) throw new IllegalStateException("o alto-falante parou");
+            if (t.write(pcm, off, n, AudioTrack.WRITE_BLOCKING) < 0 && !stopped) { drop(t); throw new IllegalStateException("o alto-falante parou"); }
             report(env, (t.getPlaybackHeadPosition() & 0xffffffffL) - start);
         }
         if (stopped) { t.pause(); t.flush(); }

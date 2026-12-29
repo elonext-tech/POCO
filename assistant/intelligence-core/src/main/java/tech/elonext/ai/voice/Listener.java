@@ -523,7 +523,7 @@ public final class Listener {
         d.noiseDb = frontEnd.noiseDb(); d.gainDb = frontEnd.gainDb();
         d.speechDb = segmentLevelFrames == 0 ? Levels.FLOOR_DB : 10 * Math.log10(segmentLevelSum / segmentLevelFrames);
         captured(d).cutEnd = tooLong;
-        d.speechMs = len * 1000 / SpeechEngines.SAMPLE_RATE;
+        d.speechMs = len * 1000 / SpeechEngines.SAMPLE_RATE; d.voicedMs = segmentVoicedMs;
         d.endSilenceMs = endpointer.lastEndSilenceMs();
         d.recognizer = asr.id();
         SpeechEngines.SpeakerEmbedder speakerEmbedder = this.speakerEmbedder;   // another thread may turn the check off meanwhile

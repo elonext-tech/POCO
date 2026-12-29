@@ -547,7 +547,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case "next": key = android.view.KeyEvent.KEYCODE_MEDIA_NEXT; break;
             default: key = android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS;
         }
-        boolean wasPlaying = am.isMusicActive();
+        boolean wasPlaying = AudioPlayer.othersPlaying(am, Core.existing() != null && Core.existing().voice().speaking());
         if (key == android.view.KeyEvent.KEYCODE_MEDIA_PAUSE && !wasPlaying) return new DeviceCommands.Result(true, "Não há nada tocando agora.");
         am.dispatchMediaKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_DOWN, key));
         am.dispatchMediaKeyEvent(new android.view.KeyEvent(android.view.KeyEvent.ACTION_UP, key));

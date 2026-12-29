@@ -25,6 +25,8 @@ public final class VoiceDiagnostics {
         public long at;
         public double speechDb = Levels.FLOOR_DB, noiseDb = Levels.FLOOR_DB, gainDb;
         public int clipped, speechMs, endSilenceMs;
+        /** The part of the segment that was voice, without the recording kept before it nor the pause after. */
+        public int voicedMs;
         /** Before our gain: share of samples at full scale, and speech that began before the microphone or went past the limit. */
         public double clippedShare;
         public boolean cutStart, cutEnd, muted;

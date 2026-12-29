@@ -151,6 +151,15 @@ public final class SpeechOutput implements SpokenOutput {
         if (it.chunk.text.chars().anyMatch(Character::isLetterOrDigit)) listener.onUnsaid(it.gen, it.chunk, why);
     }
 
+    /** Gives up what is still queued of that answer, in order, so that another voice says it. The answer stays the current one. */
+    synchronized java.util.List<SpeechPlanner.Chunk> handOver(long gen) {
+        java.util.List<SpeechPlanner.Chunk> rest = new java.util.ArrayList<>();
+        if (gen != generation.get()) return rest;
+        for (Item it : queue) if (it.gen == gen) rest.add(it.chunk);
+        queue.clear();
+        return rest;
+    }
+
     private synchronized boolean hasNext() { return !closed && !queue.isEmpty(); }
 
     private synchronized boolean awaitNext() {

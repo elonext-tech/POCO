@@ -24,11 +24,11 @@ def usados(central, pacote):
     return [central["last_codes"][pacote]] if pacote in central.get("last_codes", {}) else [i["version_code"] for i in central["items"] if i["package"] == pacote]
 
 
-def novidades(texto, limite=3500):
-    """Os itens da primeira versão do aplicativo no histórico, sem o que está entre crases, que é para quem desenvolve."""
+def novidades(texto, teste=False, limite=3500):
+    """Os itens da primeira versão do aplicativo no histórico, sem o que está entre crases, que é para quem desenvolve. O que fala do ELONEXT TESTE só sai nele."""
     m = re.search(r"^## Aplicativo.*?\n(.*?)(?=^## |\Z)", texto, re.S | re.M)
     linhas = [re.sub(r"\s*\([^()]*`[^()]*\)", "", l) for l in (m.group(1) if m else "").strip().splitlines() if l.startswith("- ")]
-    return "\n".join(l for l in linhas if "`" not in l)[:limite].strip()
+    return "\n".join(l for l in linhas if "`" not in l and (teste or "elonext teste" not in l.lower()))[:limite].strip()
 
 
 def main():
@@ -42,7 +42,7 @@ def main():
             with open(p, encoding="utf-8") as f: t = f.read()
             with open(p, "w", encoding="utf-8") as f: f.write(t.replace(antes, nome))
     os.makedirs(saida, exist_ok=True)
-    with open(os.path.join(RAIZ, "CHANGELOG.md"), encoding="utf-8") as f: notas = novidades(f.read())
+    with open(os.path.join(RAIZ, "CHANGELOG.md"), encoding="utf-8") as f: notas = novidades(f.read(), pacote.endswith(".homologacao"))
     with open(os.path.join(saida, "versao.json"), "w", encoding="utf-8") as f: json.dump({"platform": "android", "version_code": codigo(v), "version_name": nome, "notes": notas}, f, ensure_ascii=False)
     print("versão", nome, codigo(v))
 

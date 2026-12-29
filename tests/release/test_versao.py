@@ -14,5 +14,8 @@ class Versao(unittest.TestCase):
         s.assertEqual(usados(c, "a"), [5]); s.assertEqual(usados(c, "z"), []); c["last_codes"] = {"a": 9}; s.assertEqual(usados(c, "a"), [9]); s.assertEqual(usados(c, "b"), [7])
     def test_novidades_so_da_versao_atual_e_sem_termo_tecnico(s): s.assertEqual(novidades("# H\n\n## Aplicativo X 2\n\n- Um (`a/b.md`).\n- Dois `cmd`.\n- Três.\n\n## Aplicativo X 1\n\n- Velho.\n"), "- Um.\n- Três.")
 
+    def test_novidades_do_teste_nao_saem_no_oficial(s):
+        t = "## Aplicativo X 2\n\n- Um.\n- O ELONEXT TESTE precisa ser desinstalado.\n"; s.assertEqual(novidades(t), "- Um."); s.assertIn("TESTE", novidades(t, True))
+
 
 if __name__ == "__main__": unittest.main()

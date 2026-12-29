@@ -4,11 +4,14 @@
 
 - As respostas saem pelo volume de mídia, o mesmo das teclas do celular. O Android 17 separou um volume só para assistentes, que as teclas não alcançam: com ele baixo, a resposta saía sem ser ouvida.
 - Se o volume estiver no zero, ou se o Android recusar o som, o ELONEXT avisa na tela em vez de parecer que não respondeu.
-- Uma frase que a voz TITAN ou NOVA não consiga dizer passa para a voz do celular na hora. Antes ela sumia em silêncio.
+- Se a voz TITAN ou NOVA falhar, a voz do celular assume o resto da resposta. Antes a frase sumia em silêncio.
+- Outros aplicativos não conseguem gravar o que o ELONEXT fala.
+- "Pausa a música" não confunde mais a voz do ELONEXT com música tocando.
 - "Ouvindo" aparece só quando você chama ou toca no robô. Antes aparecia com qualquer conversa por perto, sem que houvesse pedido a responder.
-- Quando você chama e o pedido não é entendido, o ELONEXT diz "Não entendi. Pode repetir?", uma vez só.
+- Quando você chama e o pedido não é entendido, o ELONEXT diz "Não entendi. Pode repetir?" ou "Toque e fale de novo", uma vez só.
 - O nome que você dá ao assistente na configuração passa a acordá-lo. Voltar ou pular a configuração não apaga mais o que foi preenchido.
-- Textos mais simples em todo o aplicativo. Ferramentas de teste e dados técnicos ficam só no ELONEXT TESTE; a versão aparece em Ajustes › Sobre.
+- Textos mais simples em todo o aplicativo. A versão aparece em Ajustes › Sobre.
+- Ferramentas de teste e dados técnicos ficam só no ELONEXT TESTE.
 - Novo botão "Enviar diagnóstico", que mostra o texto antes de enviar e não leva conversas nem memórias.
 - Uma imagem enviada por outro aplicativo só é analisada depois que você confirma.
 - O ELONEXT TESTE passa a ter sempre a mesma assinatura e atualiza por cima, sem perder dados. Quem tem um ELONEXT Teste anterior precisa desinstalar o de teste uma última vez; o ELONEXT oficial não é afetado.
