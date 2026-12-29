@@ -2657,8 +2657,8 @@ public final class Intelligence implements AutoCloseable {
     private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(String original, String norm, Sink sink) {
         String q = forCentral(original);
         if (q.contains("[removido]")) return null;   // a question about somebody's number or password stays on the phone
-        List<String[]> before = leans(original, norm) ? said() : Collections.<String[]>emptyList();
         tech.elonext.ai.knowledge.CentralSource source = central;
+        List<String[]> before = source.talks() && leans(original, norm) ? said() : Collections.<String[]>emptyList();   // a library is asked again, not talked to
         tech.elonext.ai.knowledge.CentralSource.Answer a = askCentral(before.isEmpty() ? () -> source.ask(q, null) : () -> source.talk(q, before, "pt"), CENTRAL_MS, sink, "consultando a central");
         if (a != null) talked(q, a);
         return a;

@@ -134,4 +134,12 @@ class CentralSourceTest {
         Fake writer = new Fake(); writer.ready = true;
         assertTrue(new tech.elonext.ai.nexus.CentralChain(library, writer).talks());
     }
+
+    @Test void aLibraryIsAskedAgainInsteadOfTalkedTo() {
+        Fake f = new Fake() { @Override public boolean talks() { return false; } };
+        Intelligence ai = ai(f);
+        handle(ai, Request.text("Quando foi aberta a ponte Zelandir?"));
+        handle(ai, Request.text("efeito estufa"));
+        assertEquals(2, f.asked.size(), f.asked.toString());
+    }
 }
