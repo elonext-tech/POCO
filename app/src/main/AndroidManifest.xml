@@ -15,6 +15,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Android 16: the listening notice may be shown as a chip at the top (Live Update). Not a runtime permission. -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
+    <!-- Cápsula animada do GHOST ONE sobre outros aplicativos. Só vale se o dono ligar "Sobrepor a outros apps" na tela do Android. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Gamer automático: só funciona se o proprietário ativar "Acesso ao uso" nas configurações do Android
          (o app abre a tela e nunca concede a si mesmo). Lê apenas qual app está em primeiro plano. -->

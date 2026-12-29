@@ -1,5 +1,15 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.18.2 (em homologação)
+
+- Cápsula GHOST ONE animada com o robô original, no lugar do ícone X: pulso ao acordar, respiração em espera, barras azuis que seguem o microfone, pontos ao pensar, anel ao executar, barras laranja que seguem a voz, confirmação breve e "tentar de novo".
+- Fica logo abaixo da barra de status, no tamanho de um indicador de música, sobre qualquer aplicativo. Precisa da permissão "Sobrepor a outros apps", pedida em GHOST ONE. Arraste para mudar de lugar; some em repouso com o celular deitado ou em tela cheia; pode ser desligada.
+- Só abre um cartão quando algo espera o seu "sim".
+- Sem a permissão, continua o aviso compacto do Android, agora com o robô.
+- GHOST ONE › Ver todas as animações mostra cada estado, sem microfone nem som, para conferir e gravar (`tools/homologation/GRAVAR.cmd`).
+- Movimento reduzido, economia de bateria e celular quente param as animações.
+- Instala por cima da 0.18.1: mesmo pacote, certificado e dados.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.18.1 (em homologação)
 
 - Leve de novo: ouvir, falar com TITAN e NOVA, ler textos, reconhecer o seu rosto, sons e gestos vêm no APK. O reconhecimento e a voz são lidos direto do APK, sem segunda cópia. Nada é baixado sozinho.

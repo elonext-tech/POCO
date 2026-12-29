@@ -832,6 +832,9 @@ final class VoiceStack {
         core.ai.cancel();
     }
 
+    /** One of the two answers to a question that waits, given by touch in the capsule: the same way as if it had been said. */
+    void reply(String word) { if (!busy) control(() -> answer(word, new VoiceDiagnostics.Turn())); }
+
     private void speakingChanged(boolean on) {
         Listener l = listener;
         AudioCapture mic = capture;

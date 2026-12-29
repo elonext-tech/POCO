@@ -573,7 +573,7 @@ public final class MainActivity extends Activity {
         ask(word);
     }
 
-    private static boolean waits(Response r) { return r != null && r.route == Response.Route.CLARIFY && r.text.contains("\"confirmo\""); }
+    static boolean waits(Response r) { return r != null && r.route == Response.Route.CLARIFY && r.text.contains("\"confirmo\""); }
 
     private static String join(String... parts) {
         StringBuilder b = new StringBuilder();

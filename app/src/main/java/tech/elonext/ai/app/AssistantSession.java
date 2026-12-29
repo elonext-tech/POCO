@@ -57,6 +57,8 @@ final class AssistantSession extends VoiceInteractionSession {
         return root;
     }
 
+    private void big(boolean yes) { if (card != null) card.setVisibility(yes ? View.VISIBLE : View.GONE); }
+
     /** Only the bar takes touches; the app behind goes on. */
     @Override public void onComputeInsets(Insets out) {
         super.onComputeInsets(out);
@@ -65,18 +67,21 @@ final class AssistantSession extends VoiceInteractionSession {
         card.getLocationInWindow(at);
         out.contentInsets.top = at[1];
         out.touchableInsets = Insets.TOUCHABLE_INSETS_REGION;
-        out.touchableRegion.set(new Rect(at[0], at[1], at[0] + card.getWidth(), at[1] + card.getHeight()));
+        if (card.getVisibility() != View.VISIBLE) out.touchableRegion.setEmpty();
+        else out.touchableRegion.set(new Rect(at[0], at[1], at[0] + card.getWidth(), at[1] + card.getHeight()));
     }
 
     @Override public void onShow(Bundle args, int flags) {
         super.onShow(args, flags);
         showing = true; lastState = "";
+        big(true);
         main.removeCallbacks(leave);
         said.setText("");
         VoiceStack voice = core.voice();
         if (!VoiceService.mayListen(getContext())) { state.setText("Preciso do microfone. Toque em Abrir para permitir."); return; }
         if (!voice.recognitionInstalled()) { state.setText("Falta instalar o reconhecimento de voz. Toque em Abrir."); return; }
         state.setText("Um instante…");
+        big(!GhostOverlay.on(getContext()));   // the capsule says the state: nothing big opens by itself
         voice.addView(view);
         // With the service the conversation has its notification, and goes on if this bar leaves to open an app.
         try { VoiceService.start(getContext(), true); }
@@ -113,8 +118,8 @@ final class AssistantSession extends VoiceInteractionSession {
             });
         }
         @Override public void onUser(String t) { ui(() -> said.setText(Text.clip(t, 200))); }
-        @Override public void onAnswer(Response r) { ui(() -> said.setText(Text.clip(r.text, 400))); }
-        @Override public void onError(String m) { ui(() -> said.setText(m)); }
+        @Override public void onAnswer(Response r) { ui(() -> { said.setText(Text.clip(r.text, 400)); if (!core.voice().spokenAnswers() && !MainActivity.waits(r)) big(true); }); }   // an answer in text only has to be read
+        @Override public void onError(String m) { ui(() -> { said.setText(m); big(true); }); }
     };
 
     /** The state in two words, or null when the voice is at rest. */

@@ -9,6 +9,7 @@ import android.graphics.RectF;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 import java.util.function.BooleanSupplier;
+import tech.elonext.ai.design.GhostClip;
 import tech.elonext.ai.design.Motion;
 import tech.elonext.ai.design.RobotState;
 
@@ -25,6 +26,7 @@ final class RobotFace extends View {
     private ValueAnimator change, work;
     private float fade = 1, turn, level;
     private int serial;
+    private long since;
 
     RobotFace(Context c, BooleanSupplier still) {
         super(c);
@@ -35,7 +37,7 @@ final class RobotFace extends View {
     void show(RobotState next, int event) {
         if (next == state && (event == serial || !next.oneShot())) { serial = event; return; }
         before = next == state ? null : state;
-        state = next; serial = event; level = 0;
+        state = next; serial = event; level = 0; since = android.os.SystemClock.uptimeMillis();
         restart();
     }
 
@@ -61,7 +63,8 @@ final class RobotFace extends View {
         change.setInterpolator(new LinearInterpolator());
         change.addUpdateListener(a -> { fade = (float) a.getAnimatedValue(); invalidate(); });
         change.start();
-        if (state != RobotState.THINKING && state != RobotState.EXECUTING) return;
+        if (small()) GhostFrames.ready(getContext(), GhostClip.of(state), this::invalidate);
+        if (state != RobotState.THINKING && state != RobotState.EXECUTING && !state.audible()) return;
         work = ValueAnimator.ofFloat(0, 1).setDuration(state == RobotState.THINKING ? Motion.TILT : Motion.NOD);
         work.setInterpolator(new LinearInterpolator()); work.setRepeatCount(ValueAnimator.INFINITE);
         work.addUpdateListener(a -> { turn = (float) a.getAnimatedValue(); invalidate(); });
@@ -88,10 +91,18 @@ final class RobotFace extends View {
         c.restore();
     }
 
+    private boolean small() { return Math.min(getWidth(), getHeight()) <= 1.4f * GhostClip.SIDE; }
+
     private void picture(Canvas c, RobotState s, float alpha) {
-        Bitmap b = RobotView.small(getContext(), s);
-        if (b == null || alpha <= 0) return;
+        if (alpha <= 0) return;
         paint.setAlpha(Math.round(255 * alpha));
+        // At the size of an icon it plays the movement of the original model; larger, the studio picture is sharper.
+        if (s == state && small() && (change != null || work != null)) {
+            GhostClip clip = GhostClip.of(s);
+            if (GhostFrames.draw(c, clip, clip.frame(android.os.SystemClock.uptimeMillis() - since, level), at, paint)) return;
+        }
+        Bitmap b = RobotView.small(getContext(), s);
+        if (b == null) return;
         c.drawBitmap(b, null, at, paint);
     }
 }

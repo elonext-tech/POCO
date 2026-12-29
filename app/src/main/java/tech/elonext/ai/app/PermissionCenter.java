@@ -49,6 +49,8 @@ final class PermissionCenter {
 
         boolean usage = usage(a);
         card(a, col, "Uso de aplicativos", usage, "Saber se um jogo está aberto, para gastar menos memória e calor.", "Modo jogo automático", usage ? "Mudar" : "Liberar", v -> open(a, new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS), app(a)));
+        boolean over = GhostOverlay.allowed(a);
+        card(a, col, "Sobrepor a outros apps", over, "Mostrar a cápsula pequena do GHOST ONE enquanto a escuta está ligada. Não leio o que está embaixo.", "O robô animado fora do aplicativo", over ? "Mudar" : "Liberar", v -> open(a, GhostOverlay.settings(a), app(a)));
         card(a, col, "Assistente do celular", assistant(a), "Chamar o ELONEXT pelo gesto ou botão do aparelho, mesmo em outro aplicativo.", "Abrir aplicativos por voz com a tela em outro lugar", "Abrir", v -> a.show("Assistente do Android"));
         runtime(a, core, col, "Localização", Manifest.permission.ACCESS_COARSE_LOCATION, "Rotinas por lugar, como \"quando eu chegar em casa\".", "Só rotinas por lugar");
 
@@ -62,7 +64,7 @@ final class PermissionCenter {
             if (!ScreenTouch.PRESENT) col.addView(Ui.listRow(a, R.drawable.ic_hand, "Toques em outros apps", "Esta versão não tem esse acesso", Ui.muted(a, "Indisponível"), null));
         }
         col.addView(Ui.section(a, "O que eu não peço"));
-        Ui.add(col, Ui.muted(a, "Contatos: você escolhe a pessoa na lista do Android.\nChamadas: eu abro o discador; quem liga é você.\nArquivos: você escolhe cada arquivo.\nSMS e sobreposição de tela: não uso."));
+        Ui.add(col, Ui.muted(a, "Contatos: você escolhe a pessoa na lista do Android.\nChamadas: eu abro o discador; quem liga é você.\nArquivos: você escolhe cada arquivo.\nSMS: abro a mensagem pronta; quem envia é você."));
         Ui.add(col, Ui.muted(a, "Nenhuma permissão será concedida sem ação sua. O Play Protect permanece ativo."));
         if (NoticeReader.PRESENT && Build.VERSION.SDK_INT >= 33) Ui.add(col, Ui.card(a, Ui.label(a, "O Android bloqueou a chave?"), Ui.body(a, "Em aplicativo instalado por arquivo, o Android protege notificações e acessibilidade. Se você confia nesta instalação: tela do aplicativo › menu ⋮ › \"Permitir configurações restritas\". Depois volte aqui."),
             Ui.actions(a, Ui.button(a, "Abrir a tela do aplicativo", false, v -> open(a, app(a))))));
@@ -86,6 +88,7 @@ final class PermissionCenter {
             case "Microfone": return R.drawable.ic_mic;
             case "Agenda": return R.drawable.ic_calendar;
             case "Câmera": return R.drawable.ic_camera;
+            case "Sobrepor a outros apps": return R.drawable.robot_line;
             case "Avisos do ELONEXT": case "Ler notificações": return R.drawable.ic_bell;
             case "Localização": return R.drawable.ic_place;
             case "Uso de aplicativos": return R.drawable.ic_modules;

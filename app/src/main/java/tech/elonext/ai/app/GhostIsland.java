@@ -12,8 +12,8 @@ import tech.elonext.ai.design.Island;
 
 /**
  * GHOST ONE at the top of the phone: the notification the listening already has, asking Android 16 to show it as a Live
- * Update (status bar chip). Where the phone does not do that, the same notification stays compact in the shade. No window
- * over other apps, no fake music player and no private interface of a manufacturer.
+ * Update (status bar chip). Where the phone does not do that, the same notification stays compact in the shade. A chip takes
+ * an icon and a text, never a drawing of the app: the character moves in {@link GhostOverlay}. No fake music player and no private interface of a manufacturer.
  */
 final class GhostIsland {
     private GhostIsland() {}

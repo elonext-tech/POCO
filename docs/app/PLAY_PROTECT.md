@@ -41,12 +41,15 @@ Nenhuma é obrigatória para começar.
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | rotinas por lugar, raio de 150 m; nunca em segundo plano | ao salvar um lugar |
 | `POST_NOTIFICATIONS` | lembretes e escuta ligada | em Lembretes |
 | `POST_PROMOTED_NOTIFICATIONS` | a escuta ligada no topo da tela (Android 16 ou mais novo) | normal, sem pedido; a pessoa desliga em Ghost One |
+| `SYSTEM_ALERT_WINDOW` | cápsula animada GHOST ONE sobre outros aplicativos (0.18.2, a pedido do proprietário) | só se o dono ligar nas configurações; desliga em GHOST ONE |
 | `PACKAGE_USAGE_STATS` | saber se um jogo está aberto | só se o dono ligar nas configurações |
 | `INTERNET`, `ACCESS_NETWORK_STATE` | baixar modelos escolhidos | não pergunta |
 | `FOREGROUND_SERVICE` e tipos microfone e captura de tela | escuta ligada e captura pedida | com notificação visível |
 | `RECEIVE_BOOT_COMPLETED`, `SET_ALARM`, `USE_BIOMETRIC` | lembretes após reiniciar, alarme, trava de telas | não pergunta |
 
-Contatos, chamadas, SMS, sobreposição de tela, instalar aplicativos e lista completa de aplicativos: não são pedidos.
+Contatos, chamadas, SMS, instalar aplicativos e lista completa de aplicativos: não são pedidos.
+
+**Risco aberto da sobreposição.** O bloqueio de 28/12 foi atribuído à leitura de notificações e à acessibilidade, que continuam fora. A sobreposição é outra permissão sensível: não há prova, no celular, de como o Play Protect reage a ela. Se bloquear, retire a permissão do `AndroidManifest.xml`: a cápsula some e o aviso compacto do Android volta sozinho. No Android 15 ou mais novo, com APK instalado fora da loja, a chave pode aparecer cinza até a pessoa abrir as informações do aplicativo › três pontos › Permitir configurações restritas.
 
 ## Resto da auditoria
 

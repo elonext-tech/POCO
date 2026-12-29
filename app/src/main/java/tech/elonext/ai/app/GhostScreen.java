@@ -71,19 +71,35 @@ final class GhostScreen {
         HubScreen.game(a, core, box);
         HubScreen.calm(a, core, box);
         LinearLayout over = Ui.group(col, "Sobre outros aplicativos");
+        boolean may = GhostOverlay.allowed(a);
+        over.addView(Ui.switchRow(a, R.drawable.robot_line, "Cápsula animada", on -> !on ? "Só o aviso do Android" : may ? "Aparece com a escuta ligada. Arraste para mudar de lugar" : "Falta a sua permissão",
+            core.prefs.getBoolean(GhostOverlay.PREF, true), on -> { core.prefs.edit().putBoolean(GhostOverlay.PREF, on).apply(); ElxApp.changed(); }));
+        if (may) {
+            over.addView(Ui.switchRow(a, R.drawable.ic_bell, "Ficar visível na espera", on -> on ? "O robô respira no canto até você chamar" : "Só aparece durante a conversa",
+                core.prefs.getBoolean(GhostOverlay.RESTING, true), on -> { core.prefs.edit().putBoolean(GhostOverlay.RESTING, on).apply(); ElxApp.changed(); }));
+            Ui.add(over, Ui.button(a, "Ver todas as animações", false, v -> { GhostOverlay.demonstrate(a, null); a.toast("Demonstração de um minuto. Nada é ouvido nem executado."); a.moveTaskToBack(true); }));
+        } else {
+            Ui.add(over, Ui.button(a, "Permitir a cápsula animada", true, v -> permit(a)));
+            Ui.add(over, Ui.muted(a, "O Android abre a tela “Sobrepor a outros apps”. Se a chave estiver bloqueada: tela do aplicativo, menu ⋮, “Permitir configurações restritas”."));
+        }
         GhostIsland.Support how = GhostIsland.support(a);
-        over.addView(Ui.switchRow(a, R.drawable.robot_line, "No topo do celular", on -> !on ? "Só o aviso comum da escuta"
-                : how == GhostIsland.Support.CHIP ? "Aparece durante a conversa e sai sozinho" : how == GhostIsland.Support.BLOCKED ? "O Android está bloqueando: toque em Permitir" : "Este Android mostra na área de avisos",
+        over.addView(Ui.switchRow(a, R.drawable.robot_line, "Aviso no topo do Android", on -> !on ? "Só o aviso comum da escuta"
+                : how == GhostIsland.Support.CHIP ? "Usado quando a cápsula animada está desligada" : how == GhostIsland.Support.BLOCKED ? "O Android está bloqueando: toque em Permitir" : "Este Android mostra na área de avisos",
             core.prefs.getBoolean(GhostIsland.PREF, true), on -> core.prefs.edit().putBoolean(GhostIsland.PREF, on).apply()));
         if (how == GhostIsland.Support.BLOCKED) Ui.add(over, Ui.button(a, "Permitir no topo", false, v -> {
             try { a.startActivity(GhostIsland.settings(a)); } catch (android.content.ActivityNotFoundException e) { a.toast("Este celular não tem essa opção. O aviso compacto continua."); }
         }));
         boolean held = AssistantRole.held(a);
         over.addView(Ui.listRow(a, R.drawable.ic_modules, held ? "Pronto para aparecer" : "Falta escolher o ELONEXT como assistente",
-            held ? "Use o gesto de assistente do Android em qualquer aplicativo" : "Assim o Android o mostra sem permissão de sobreposição", v -> a.show("Assistente do Android")));
-        TextView why = Ui.muted(a, "O topo do celular pertence ao Android: ele escolhe o lugar e dá a vez à música e a outros avisos. O que você diz e as respostas não aparecem ali. Não uso a permissão de sobrepor aplicativos.");
+            held ? "Use o gesto de assistente do Android em qualquer aplicativo" : "Para chamar pelo gesto do celular", v -> a.show("Assistente do Android")));
+        TextView why = Ui.muted(a, "A ilha do sistema mostra um ícone e um texto e não aceita animação de aplicativos. Por isso a cápsula é uma janela pequena do ELONEXT, abaixo da barra de status, que não cobre os indicadores do Android. Um toque chama ou interrompe; segurar abre o aplicativo. O que você diz e as respostas não aparecem nela.");
         why.setPadding(0, Ui.dp(a, 10), 0, 0);
         col.addView(why);
         return root[0];
+    }
+
+    private static void permit(MainActivity a) {
+        try { a.startActivity(GhostOverlay.settings(a)); }
+        catch (android.content.ActivityNotFoundException e) { a.toast("Este celular não tem essa tela. O aviso do Android continua."); }
     }
 }

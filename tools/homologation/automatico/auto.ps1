@@ -317,8 +317,8 @@ try {
     $q = Shell "dumpsys package $Pkg"
     $serv = (Shell "cmd package query-services --components -a android.accessibilityservice.AccessibilityService") + (Shell "cmd package query-services --components -a android.service.notification.NotificationListenerService")
     Add-Result "19" "O ELONEXT Teste nao aparece em Acessibilidade nem em Acesso a notificacoes" $(if ($serv -match [regex]::Escape("$Pkg/")) { "reprovado" } else { "aprovado" }) ""
-    $proib = @([regex]::Matches($q, "android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|READ_CONTACTS|READ_CALL_LOG|CALL_PHONE|SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|ACCESS_BACKGROUND_LOCATION|QUERY_ALL_PACKAGES)") | ForEach-Object { $_.Value } | Select-Object -Unique)
-    Add-Result "P1" "Nenhuma permissao de SMS, contatos, chamadas ou sobreposicao" $(if ($proib.Count) { "reprovado" } else { "aprovado" }) ($proib -join ", ")
+    $proib = @([regex]::Matches($q, "android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|READ_CONTACTS|READ_CALL_LOG|CALL_PHONE|REQUEST_INSTALL_PACKAGES|ACCESS_BACKGROUND_LOCATION|QUERY_ALL_PACKAGES)") | ForEach-Object { $_.Value } | Select-Object -Unique)
+    Add-Result "P1" "Nenhuma permissao de SMS, contatos, chamadas ou instalacao de aplicativos" $(if ($proib.Count) { "reprovado" } else { "aprovado" }) ($proib -join ", ")
     $r.permissoes = @([regex]::Matches($q, "android\.permission\.(\w+): granted=(true|false)") | ForEach-Object { "$($_.Groups[1].Value)=$($_.Groups[2].Value)" } | Select-Object -Unique)
     Add-Result "P2" "Aplicativo fechado para copia de dados e para depuracao" $(if ($q -match "flags=\[[^\]]*(DEBUGGABLE|ALLOW_BACKUP)") { "reprovado" } elseif ($q -match "flags=\[") { "aprovado" } else { "pendente" }) "conferido no registro do Android"
     $pp = Shell "settings get global package_verifier_user_consent"; $loja = (Shell "pm path com.android.vending") -match "package:"
