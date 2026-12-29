@@ -43,6 +43,7 @@ final class HubScreen {
             case "Privacidade e dados": case "Privacidade": case "Proteção": return R.drawable.ic_lock;
             case "Avançado": case "Desempenho": return R.drawable.ic_gauge;
             case Updates.SCREEN: return R.drawable.ic_download;
+            case PhoneTest.SCREEN: return R.drawable.ic_check;
             case Navigation.ABOUT: case "Diagnóstico": return R.drawable.ic_info;
             case "Integrações": return R.drawable.ic_modules;
             case "Aprendizado": case "Habilidades": return R.drawable.ic_check;
@@ -201,6 +202,7 @@ final class HubScreen {
         version.addView(Ui.listRow(a, R.drawable.ic_download, "Atualizações", "Versões novas do ELONEXT", v -> a.show(Updates.SCREEN)));
         LinearLayout more = Ui.group(col, "Mais informações");
         more.addView(Ui.listRow(a, R.drawable.ic_chat, "Ajuda", "O que fazer quando algo não funciona", v -> help(a)));
+        more.addView(Ui.listRow(a, R.drawable.ic_check, PhoneTest.SCREEN, "Três minutos, falando comigo", v -> a.show(PhoneTest.SCREEN)));
         more.addView(Ui.listRow(a, R.drawable.ic_info, "Diagnóstico", "Como estou e o que fazer", v -> a.show("Diagnóstico")));
         more.addView(Ui.listRow(a, R.drawable.robot_line, "Estados do GHOST ONE", "O que cada sinal quer dizer", v -> a.show(Navigation.GHOST)));
         more.addView(Ui.listRow(a, R.drawable.ic_info, "Licenças", "Vozes, modelos e letras de terceiros", v -> licences(a)));
