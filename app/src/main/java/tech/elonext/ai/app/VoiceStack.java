@@ -1010,7 +1010,7 @@ final class VoiceStack {
         /** Waiting for the name, "ouvindo" at every voice in the room looked like a request that got no answer. */
         private boolean addressed() { Listener l = listener; return l != null && l.addressed(); }
         @Override public void onWake() { askedAgain = false; states.to(State.LISTENING, "palavra de ativação"); view.onState("conversa aberta"); }
-        @Override public void onCalled() { final long at = android.os.SystemClock.elapsedRealtime(); greeter.execute(() -> greet(at));
+        @Override public void onCalled() { final long at = android.os.SystemClock.elapsedRealtime(); greeter.execute(() -> { try { greet(at); } catch (RuntimeException | UnsatisfiedLinkError e) { core.ai.audit.record("voice", "app", "não respondi ao chamado: " + e.getMessage()); } });
             if (busy || speaking()) working("chamado durante a resposta");     // the answer in progress goes on, and so does its face
             else { states.to(State.LISTENING, "chamado"); view.onState("conversa aberta"); }     // the name inside a conversation left "entendendo" for good
         }
@@ -1080,8 +1080,9 @@ final class VoiceStack {
 
     private void answer(String text, VoiceDiagnostics.Turn d) {
         askedAgain = false;
-        final long turn = turns.incrementAndGet();
+        final long turn;
         synchronized (speechLock) {
+            turn = turns.incrementAndGet();
             if (busy) core.ai.cancel();
             busy = true;
             greeting = false;
@@ -1170,10 +1171,10 @@ final class VoiceStack {
                 if (r == null) view.onError(FAILED);
                 else {
                     view.onAnswer(r);
-                    told = r;
+                    synchronized (speechLock) { if (turns.get() == turn) told = r; }
                     if (lost || out == null) view.onUnheard(r);
                 }
-            } finally { busy = false; }           // after it was handed over: before, the service could end with the answer still on its way
+            } finally { synchronized (speechLock) { if (turns.get() == turn) busy = false; } }     // a newer request keeps it; after it was handed over: before, the service could end with the answer still on its way
             core.warm(false);                     // this turn is read now, while the answer is spoken
             if (!speaking()) settle(r != null ? "resposta entregue" : "falha ao responder");
             Reminders.schedule(core.context);
