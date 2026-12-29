@@ -51,6 +51,9 @@ jobs:
         run: |
           python3 tools/homologation/emulador/atualizar.py apks/${{ matrix.de }}.apk apks/nova.apk | tee saida.txt; r=${PIPESTATUS[0]}
           adb exec-out screencap -p > tela.png || true; { echo '```'; cat saida.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; exit "$r"
+      - name: Estados do robô e telas principais
+        if: matrix.de == '0.20.3'
+        run: python3 tools/homologation/emulador/telas.py telas | tee -a saida.txt; exit "${PIPESTATUS[0]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
-        with: { name: "atualizacao-de-${{ matrix.de }}-android-${{ matrix.api }}", path: "saida.txt\ntela.png", retention-days: 7 }
+        with: { name: "atualizacao-de-${{ matrix.de }}-android-${{ matrix.api }}", path: "saida.txt\ntela.png\ntelas", retention-days: 7 }
