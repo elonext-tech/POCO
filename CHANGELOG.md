@@ -7,6 +7,7 @@
 - Para abrir aplicativos com outra tela na frente, o Android exige "Sobrepor a outros apps" ou ser o assistente do celular. O ELONEXT pede isso uma vez, ao ligar a escuta e na configuração inicial.
 - Personalidades: Signature, Companheiro, Bem-humorado, Executivo, Gamer, Carinhoso, Mínimo e Do meu jeito. Você escolhe os tratamentos (senhor, meu rei, chefe, rainha...) e pode escrever as próprias respostas ao chamado.
 - "Bom dia, IT" traz agenda, lembretes e tarefas; "Boa noite, IT" mostra o que foi concluído e o dia seguinte. Clima e notícias entram só se você permitir.
+- "O que temos para hoje?", "organiza meu dia" e "aprenda essa informação:" são entendidos sem modelo de conversa.
 - "Vai chover hoje?", "me atualiza sobre o mundo", "notícias de economia": dados da internet com fonte, data e hora. Sem resposta da fonte, o ELONEXT diz que não conseguiu.
 - "Me avise quando houver novidades sobre" um assunto: confere de hora em hora e avisa uma vez por notícia, fora do horário de silêncio.
 - Entende melhor com barulho: o reconhecedor compara mais de uma hipótese antes de escrever a frase.

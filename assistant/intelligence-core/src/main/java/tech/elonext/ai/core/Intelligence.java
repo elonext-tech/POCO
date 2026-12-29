@@ -1293,6 +1293,11 @@ public final class Intelligence implements AutoCloseable {
     /** The app's executor of device commands (§25); null leaves every device request to authorized clients. */
     public void setDeviceExecutor(DeviceCommands.Executor e) { deviceExec = e; }
 
+    /** Asked to be quiet: said in one breath, without pretending that something was undone. */
+    private static String cancelled(String said) {
+        return Text.fold(said).matches(".*\\b(?:cal[ae](?: a)? boca|fi(?:ca|que) (?:quiet[oa]|calad[oa])|silencio)\\b.*") ? "Fico quieto. É só me chamar." : "Tudo bem, cancelado.";
+    }
+
     private volatile OtherWords otherWords;
     public void setOtherWords(OtherWords w) { otherWords = w; }
 
@@ -1304,7 +1309,7 @@ public final class Intelligence implements AutoCloseable {
         if (r.kind == OtherWords.Reading.Kind.REFUSED) return reply(req, t0, Response.Route.RULE, "Tudo bem, não vou fazer isso.", Intents.DEVICE, 1, null, null);
         if (r.kind == OtherWords.Reading.Kind.STOP) {
             pendingDevice.remove(req.client); pendingForget.remove(req.client);   // as "cancela" does
-            return reply(req, t0, Response.Route.RULE, "Tudo bem, cancelado.", Intents.CANCEL, 1, null, null);
+            return reply(req, t0, Response.Route.RULE, cancelled(req.text), Intents.CANCEL, 1, null, null);
         }
         DeviceCommands.Command c = DeviceCommands.parse(normalizer.normalize(r.order));
         return c == null || c.sensitive ? null : deviceRequest(req, t0, dx, c);
@@ -2381,7 +2386,7 @@ public final class Intelligence implements AutoCloseable {
         if (DROP_IT.matcher(norm).matches() || Intents.CANCEL.equals(intent) && conf >= 0.5 && norm.split(" ").length <= 4) {
             pendingDevice.remove(req.client);   // a later "confirmo" must not run what was just cancelled
             pendingForget.remove(req.client);
-            return reply(req, t0, Response.Route.RULE, DROP_IT.matcher(norm).matches() ? "Tudo bem, deixei pra lá." : "Tudo bem, cancelado.", Intents.CANCEL, Math.max(conf, 0.5), null, null);
+            return reply(req, t0, Response.Route.RULE, DROP_IT.matcher(norm).matches() ? "Tudo bem, deixei pra lá." : cancelled(req.text), Intents.CANCEL, Math.max(conf, 0.5), null, null);
         }
 
         // A device command that asked for confirmation (§25) runs only on an explicit "confirmo" within two minutes.

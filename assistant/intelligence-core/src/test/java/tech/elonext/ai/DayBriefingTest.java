@@ -115,4 +115,17 @@ class DayBriefingTest {
         assertEquals("Bom dia! Em que posso ajudar?", say("bom dia"));
         assertEquals(0, asked.size());
     }
+
+    @Test void asFrasesDoDono() {
+        ai.reminders.create("Dentista", now[0] + 3 * 3600_000L, "teste");
+        for (String s : new String[]{"o que temos para hoje?", "o que a gente tem pra hoje?", "organiza meu dia", "organize o meu dia"}) assertTrue(say(s).contains("Dentista"), s + ": " + say(s));
+        assertTrue(say("aprenda essa informação").startsWith("Qual?"));
+        say("aprenda essa informação: o portão da garagem abre com o controle azul");
+        assertTrue(say("como abre o portão da garagem?").contains("controle azul"), say("como abre o portão da garagem?"));
+        assertEquals("Fico quieto. É só me chamar.", say("cala a boca"));
+        assertEquals("Tudo bem, cancelado.", say("cancela"));
+        assertTrue(say("você dorme?").contains("cochilo") && say("quem manda aqui?").startsWith("Você manda"));
+        tech.elonext.ai.context.Personality p = ai.personality(); p.humor = 0; ai.setPersonality(p);
+        assertTrue(say("você dorme?").startsWith("Não.") && say("quem manda aqui?").startsWith("Você. "));
+    }
 }

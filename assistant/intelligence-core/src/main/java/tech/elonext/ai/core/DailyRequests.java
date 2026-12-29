@@ -12,7 +12,10 @@ import java.util.regex.*;
  * what to call the assistant. Exact sentences only; anything else goes on to the rest of the assistant.
  */
 final class DailyRequests {
-    private static final Pattern DAY = Pattern.compile("^(?:(?:me )?(?:da|de|faz|faca|manda|conta|diz|diga|fala) )?(?:o |um |meu )*resumo (?:do|de) (?:meu )?(?:dia|hoje)$|^como (?:esta|ta|vai ser|vai estar) (?:o )?meu dia$|^(?:o )?que (?:eu )?tenho (?:para|pra) (?:fazer )?hoje$|^meu dia$");
+    private static final Pattern DAY = Pattern.compile("^(?:(?:me )?(?:da|de|faz|faca|manda|conta|diz|diga|fala) )?(?:o |um |meu )*resumo (?:do|de) (?:meu )?(?:dia|hoje)$|^como (?:esta|ta|vai ser|vai estar) (?:o )?meu dia$|^(?:o )?que (?:eu )?tenho (?:para|pra) (?:fazer )?hoje$|^meu dia$|^(?:o )?que (?:(?:a gente|nos) )?(?:tem|temos|ha) (?:para|pra) (?:fazer )?hoje$");
+    private static final Pattern ORGANIZE = Pattern.compile("^(?:me ajuda a )?(?:organiz|planej)(?:a|e|ar) (?:o )?(?:meu )?dia(?: (?:de )?hoje)?(?: (?:para|pra) mim)?$");
+    private static final Pattern SLEEPS = Pattern.compile("^(?:voce|vc|tu) (?:nao )?(?:dorme|descansa|cansa)(?: nunca)?$");
+    private static final Pattern BOSS = Pattern.compile("^quem (?:e que )?manda (?:aqui|nessa casa|nesta casa|em voce)$|^quem e (?:o |a )?(?:seu |sua )?chefe(?: aqui)?$");
     private static final Pattern NEW_TASK = Pattern.compile("^(?:cri[ae]|criar|adicion[ae]|anot[ae]|coloc[ae]|nova)(?: uma| a)?(?: nova)? tarefa(?: de| para| pra| chamada)?[ :,]+(.{2,200})$");
     private static final Pattern TASKS = Pattern.compile("^(?:(?:quais|que)(?: sao)?(?: as)?|lista|liste|mostra|mostre|le|leia|ver)(?: as)?(?: minhas)? tarefas(?: (?:eu )?(?:tenho|pendentes|abertas|faltam))*$|^minhas tarefas$");
     private static final Pattern DONE = Pattern.compile("^(?:conclu[ia]|concluir|termin(?:ei|a)|finaliz(?:a|ei)|complet(?:a|ei)|(?:ja )?fiz|marca como feita)(?: a)?(?: minha)? tarefa(?: de| do| da)? (.{2,120})$");
@@ -55,6 +58,12 @@ final class DailyRequests {
         if (note != null) return say(req, t0, "notes", note);
         Matcher m;
         if (DAY.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate()));
+        if (ORGANIZE.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate())
+            + "\nPara encaixar mais alguma coisa, diga \"me lembra de\" e o horário, ou \"cria uma tarefa\" e o que é.");
+        if (t.matches("(?:aprend[ae]|guard[ae]|memoriz[ae]) (?:ess|est)a informacao")) return say(req, t0, "memory", "Qual? Diga \"aprenda que\" e a informação, tudo na mesma frase.");
+        boolean serious = ai.personality().humor == 0;
+        if (SLEEPS.matcher(t).matches()) return say(req, t0, "humor", serious ? "Não. Em espera, só o meu nome me acorda." : "Só cochilo com um ouvido aberto: em espera, só o meu nome me acorda.");
+        if (BOSS.matcher(t).matches()) return say(req, t0, "humor", serious ? "Você. Eu só faço o que você pede ou permite." : "Você manda. Eu só finjo que a ideia foi minha.");
         if (TASKS.matcher(t).matches()) {
             List<Reminders.Item> open = undated();
             return say(req, t0, "tasks", open.isEmpty() ? "Você não tem tarefas abertas. Diga \"cria uma tarefa\" e o que é." : "Suas tarefas:" + bullets(open));
