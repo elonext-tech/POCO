@@ -125,7 +125,7 @@ class HumanCommandsIT {
         return 0;
     }
 
-    private static final tech.elonext.ai.core.Intelligence KNOWS = SpokenCommandsIT.assistant(new ArrayList<>());
+    static final tech.elonext.ai.core.Intelligence KNOWS = SpokenCommandsIT.assistant(new ArrayList<>());
 
     @SuppressWarnings("unchecked")
     private static void listen(File models, File corpus, String set, File cache) throws IOException {
@@ -197,7 +197,7 @@ class HumanCommandsIT {
     }
 
     /** What each command of the corpus must do; the sentence itself read wrong by the assistant counts as wrong too. */
-    private static final Map<String, String> DOES = new HashMap<>();
+    static final Map<String, String> DOES = new HashMap<>();
     static {
         String[][] d = {{"app.open", "(?:OPEN_APP|Não encontrei um aplicativo chamado \"firefox).*"}, {"util.time", "Agora são.*"}, {"util.date", "Hoje é.*"}, {"util.calc", "O resultado é.*"},
             {"media.next", "MEDIA \\{action=next.*"}, {"media.play", "(?:MEDIA \\{action=play|Não tem nada pela metade).*"}, {"control.cancel", "Tudo bem.*"}, {"volume.up", "VOLUME \\{direction=up.*"},

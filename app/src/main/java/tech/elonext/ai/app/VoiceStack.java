@@ -90,6 +90,10 @@ final class VoiceStack {
     private final Core core;
     private final SharedPreferences prefs;
     final VoiceDiagnostics diagnostics = new VoiceDiagnostics();
+    private static final String TURNS = "voice_turns";
+    private void keepTurns() { prefs.edit().putString(TURNS, diagnostics.kept()).apply(); }
+    /** The owner erased the conversation or everything: the words heard go too. */
+    void forgetTurns() { diagnostics.clear(); prefs.edit().remove(TURNS).apply(); }
     final Pronunciation pronunciation = new Pronunciation();
     private volatile View screen = new View() {};
     private final java.util.concurrent.CopyOnWriteArrayList<View> others = new java.util.concurrent.CopyOnWriteArrayList<>();
@@ -157,6 +161,7 @@ final class VoiceStack {
         this.core = core;
         prefs = core.prefs;
         states = core.background;
+        diagnostics.restore(prefs.getString(TURNS, null));     // Android may have ended the app: what failed before is still explained
         String p = prefs.getString("voice_pron", "");
         if (!p.isEmpty()) try { pronunciation.load(p); } catch (IllegalArgumentException ignored) { }
         // Older versions stored "Elonext" whenever any voice setting was saved: that was the default, not a choice.
@@ -402,7 +407,7 @@ final class VoiceStack {
     static final String NOISE_SUPPRESSION = "voice_ns";
     private AudioCapture newCapture() { return new AudioCapture(removesOwnVoice(), prefs.getBoolean("voice_platform_agc", false), prefs.getBoolean(NOISE_SUPPRESSION, true)); }
 
-    /** Android moved to another microphone (headset in or out): each one has its own learned gain. Capture thread, the one that feeds. */
+    /** Android moved to another microphone (headset in or out): each one has its own learned gain. On the thread that feeds. */
     private void routed(AudioCapture mic, Listener l, String now) {
         String before = microphone;
         boolean changed = !now.equals(before.isEmpty() ? "celular" : before);
@@ -566,11 +571,13 @@ final class VoiceStack {
             final Listener feeding = listener;   // never the field: it changes on other threads
             capture = mic;
             mic.start(new AudioCapture.Sink() {
-                @Override public void onAudio(float[] f, int n) {
-                    if (muted && System.currentTimeMillis() < mutedUntil + 300) return;
+                @Override public void onAudio(float[] f, int n) { feeding.feed(f, 0, n); }
+                @Override public boolean deaf() {
+                    if (muted && System.currentTimeMillis() < mutedUntil + 300) return true;
                     if (muted) muted = false;
-                    feeding.feed(f, 0, n);
+                    return false;
                 }
+                @Override public void onDropped(int samples) { feeding.dropped(samples); }
                 @Override public void onLost(String why) { control(() -> microphoneLost(mic, why)); }
                 @Override public void onRoute(String now) { routed(mic, feeding, now); }
                 @Override public void onMuted(boolean on) { silencedByAndroid(feeding, on); }
@@ -676,7 +683,7 @@ final class VoiceStack {
         muted = false;
     }
 
-    /** The capture thread may still be recognizing with it: closed, it hears and answers nothing more; the next one is new. */
+    /** The feeding thread may still be recognizing with it: closed, it hears and answers nothing more; the next one is new. */
     private void dropListener() {
         Listener l = listener;
         if (l == null) return;
@@ -812,6 +819,7 @@ final class VoiceStack {
             // Homologação 0.3.0: ignored speech left no trace on screen. Say why, and what was heard.
             Dictation asked = dictation;
             if (asked != null) { asked.measured(d); dictationFailed(true); }
+            keepTurns();
             if (!busy && !speaking()) states.to(restingState(), "fala ignorada");
             String heard = d.text == null || d.text.isEmpty() ? "" : " (ouvi: \u201c" + (d.text.length() > 40 ? d.text.substring(0, 40) + "…" : d.text) + "\u201d)";
             view.onState("não respondi: " + d.reason + heard);
@@ -821,8 +829,8 @@ final class VoiceStack {
             Dictation t = dictation;
             Listener l = listener;
             if (l != null) keepGain(l);     // Android may end the app without telling it
-            if (t != null) { dictation = null; t.measured(d); t.text(text); }
-            else answer(text, d);
+            if (t != null) { dictation = null; d.reason = "ditado"; t.measured(d); t.text(text); }
+            else { keepTurns(); answer(text, d); }
             control(() -> { closeAfterTurn(); settleNow("turno entregue"); });
         }
         @Override public void onPartial(String stable, String tentative) { view.onHearing(stable, tentative); }
@@ -893,6 +901,7 @@ final class VoiceStack {
                 say(out, gen, planner.plan("Não consegui responder agora. Tente de novo."));
                 r = null;
             }
+            keepTurns();
             endOfAnswer(ack);
             if (listening() && !asr.loaded()) asr.preload();   // it gave its place to the model: back before the next sentence
             if (turns.get() != turn) return;      // the newer turn owns the state and the screens

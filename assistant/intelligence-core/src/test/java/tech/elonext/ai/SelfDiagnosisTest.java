@@ -40,6 +40,10 @@ class SelfDiagnosisTest {
         broken(f -> f.recognitionInstalled = false, q, "falta o reconhecimento de voz");
         broken(f -> f.recognitionPaused = true, q, "falhou várias vezes");
         broken(f -> f.serviceRunning = false, "você parou de me ouvir", "devesse estar ligada");
+        broken(f -> { f.serviceRunning = false; f.lastEnd = 3; }, "você parou de me ouvir", "por falta de memória");
+        broken(f -> { f.serviceRunning = false; f.lastEnd = 2; }, "você parou de me ouvir", "sem dizer o motivo");
+        broken(f -> { f.serviceRunning = false; f.lastEnd = 2; }, "você parou de me ouvir", "Início automático");
+        broken(f -> { f.serviceRunning = false; f.lastEnd = 10; }, "você parou de me ouvir", "devesse estar ligada");
         broken(f -> { f.serviceRunning = false; f.serviceWanted = false; }, q, "a escuta está desligada");
         broken(f -> f.servicePausedBy = "uma ligação", q, "por causa de uma ligação");
         broken(f -> f.backgroundRestricted = true, q, "tela fechada");

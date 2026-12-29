@@ -64,8 +64,17 @@ final class AndroidProbes implements SelfDiagnosis.Probes {
         f.recognitionPaused = core.ai.guardian.health("asr") == Guardian.Health.DOWN;
         VoiceStack v = core.voice();
         f.serviceRunning = v.state() != BackgroundEngine.State.STOPPED;
+        f.lastEnd = lastEnd(c);
         f.serviceWanted = v.handsFree() || core.prefs.getBoolean(VoiceService.WANTED, false);
         for (BackgroundEngine.PauseReason r : core.background.pausedBy()) f.servicePausedBy = words(r);
+    }
+
+    /** Why the app ended before this process, as Android recorded it (11+); null when unknown. */
+    static Integer lastEnd(Context c) {
+        if (Build.VERSION.SDK_INT < 30) return null;
+        for (android.app.ApplicationExitInfo e : c.getSystemService(ActivityManager.class).getHistoricalProcessExitReasons(c.getPackageName(), 0, 8))
+            if (c.getPackageName().equals(e.getProcessName())) return e.getReason();      // the main process: the engine ends by our own choice
+        return null;
     }
 
     private static String words(BackgroundEngine.PauseReason r) {

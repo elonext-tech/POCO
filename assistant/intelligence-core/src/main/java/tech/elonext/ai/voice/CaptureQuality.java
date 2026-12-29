@@ -7,6 +7,7 @@ package tech.elonext.ai.voice;
 public enum CaptureQuality {
     GOOD("", ""),
     MUTED("microfone mudo", "O Android está entregando silêncio: outro aplicativo está gravando ou o acesso ao microfone está desligado nos ajustes rápidos."),
+    LOST("parte do som perdida", "O celular demorou demais para ouvir e parte da fala se perdeu. Feche o que estiver pesado e repita."),
     CLIPPED("som estourado", "O som chegou estourado. Afaste um pouco o celular ou tire o que cobre o microfone."),
     CUT_START("começo cortado", "Você começou antes de o microfone abrir. Espere o \"Pode falar\"."),
     CUT_END("final cortado", "A frase passou do tempo máximo. Fale em partes menores."),
@@ -22,6 +23,7 @@ public enum CaptureQuality {
 
     public static CaptureQuality of(VoiceDiagnostics.Turn t) {
         if (t.muted) return MUTED;
+        if (t.lostMs > 0) return LOST;
         if (t.clippedShare >= CLIPPED_SHARE) return CLIPPED;
         if (t.cutStart) return CUT_START;
         if (t.cutEnd) return CUT_END;

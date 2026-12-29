@@ -164,4 +164,54 @@ class CaptureTest {
         assertEquals(3, f.gainDb());
         assertTrue(Double.isNaN(f.speechDb()));
     }
+
+    @Test void soundThatWasDroppedIsTheReasonGiven() {
+        Listener l = listener();
+        l.pushToTalk();
+        feed(l, new float[16000]);
+        feed(l, tone(300, 16000, 1, 0.3));
+        l.dropped(8000);
+        feed(l, new float[16000]);
+        assertEquals(500, turns.get(0).lostMs);
+        assertEquals(CaptureQuality.LOST, CaptureQuality.of(turns.get(0)));
+        l.pushToTalk();
+        feed(l, tone(300, 16000, 1, 0.3));
+        feed(l, new float[16000]);
+        assertEquals(0, turns.get(1).lostMs, "o próximo pedido não herda a perda");
+    }
+
+    /** Android ends the app at will: what failed before that must still be there to be explained. */
+    @Test void theRecordOfTheTurnsSurvivesTheProcess() {
+        VoiceDiagnostics before = new VoiceDiagnostics();
+        VoiceDiagnostics.Turn a = new VoiceDiagnostics.Turn();
+        a.at = 7; a.text = "abre o zap"; a.speechDb = -31.5; a.noiseDb = -60; a.lostMs = 500; a.recognizeMs = 640; a.muted = true; a.clippedShare = 0.02; a.capture = "celular";
+        a.failedAt = VoiceDiagnostics.Stage.EXECUTION; a.reason = "o aplicativo não abriu"; a.intent = "app.open"; a.result = "ERROR";
+        VoiceDiagnostics.Turn other = new VoiceDiagnostics.Turn();
+        other.at = 8; other.text = "conversa de outra pessoa"; other.failedAt = VoiceDiagnostics.Stage.WAKE; other.reason = "sem palavra de ativação";
+        before.add(a); before.add(other);
+        String kept = before.kept();
+        assertFalse(kept.contains("conversa de outra pessoa"), "o que não era para o assistente não é guardado");
+        VoiceDiagnostics after = new VoiceDiagnostics();
+        after.restore(kept);
+        assertEquals(2, after.recent().size());
+        VoiceDiagnostics.Turn b = after.recent().get(0);
+        assertEquals(a.toMap(), b.toMap());
+        assertEquals(VoiceDiagnostics.Stage.WAKE, after.last().failedAt);
+        assertEquals("", after.last().text);
+        after.restore("{quebrado");
+        after.restore(null);
+        assertEquals(2, after.recent().size(), "registro ilegível não derruba nada");
+    }
+
+    @Test void anOrderCutByTheEndOfTheProcessIsSaidSo() {
+        VoiceDiagnostics before = new VoiceDiagnostics();
+        VoiceDiagnostics.Turn asked = new VoiceDiagnostics.Turn(), done = new VoiceDiagnostics.Turn();
+        done.text = "que horas são"; done.result = "DETERMINISTIC"; asked.text = "abre o zap";
+        before.add(done); before.add(asked);
+        VoiceDiagnostics after = new VoiceDiagnostics();
+        after.restore(before.kept());
+        assertEquals(VoiceDiagnostics.Stage.OK, after.recent().get(0).failedAt);
+        assertEquals(VoiceDiagnostics.Stage.EXECUTION, after.last().failedAt);
+        assertEquals("o aplicativo foi encerrado antes de responder", after.last().reason);
+    }
 }

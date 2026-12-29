@@ -11,6 +11,7 @@ import android.media.audiofx.AutomaticGainControl;
 import android.media.audiofx.NoiseSuppressor;
 import android.os.Build;
 
+import tech.elonext.ai.voice.AudioPipe;
 import tech.elonext.ai.voice.CapturePlan;
 import tech.elonext.ai.voice.Resampler;
 
@@ -24,20 +25,25 @@ import java.util.List;
  * VOICE_COMMUNICATION, which routes through the device's echo canceller; otherwise VOICE_RECOGNITION,
  * the source meant for recognizers. Platform noise suppression is attached when the device has it;
  * the platform AGC is left off by default because the own front end controls gain (both together pump).
- * The 4 s internal buffer absorbs recognition time on the reading thread without losing audio.
+ * Reading only reads: detection and recognition happen on the thread of {@link AudioPipe}, so a recognizer still loading
+ * or a slow phone delays the answer and never cuts the next words.
  *
  * <p>One owner at a time: starting a capture stops the one that was open. Stopping silences the microphone at once and
- * does not wait; the reading thread, which may still be recognizing the last turn, releases the recorder when it ends,
+ * does not wait; the reading thread releases the recorder when it ends,
  * so it is released once and never under a read in progress.
  */
 final class AudioCapture {
     interface Sink {
         void onAudio(float[] samples, int n);
-        /** The microphone stopped by itself (taken by a call or another app, or an error while listening). Capture thread. */
+        /** The microphone stopped by itself (taken by a call or another app, or an error while listening). */
         default void onLost(String why) {}
-        /** The microphone in use, at the start and whenever Android moves to another one. Capture thread. */
+        /** True while what arrives must not be heard (the assistant is speaking and this phone cannot remove its voice). Reading thread. */
+        default boolean deaf() { return false; }
+        /** Sound that waited too long to be heard was dropped; {@code samples} at 16 kHz. */
+        default void onDropped(int samples) {}
+        /** The microphone in use, at the start and whenever Android moves to another one. In order with the sound. */
         default void onRoute(String microphone) {}
-        /** Android started or stopped delivering silence instead of the sound (another app, or the access is off). Capture thread. */
+        /** Android started or stopped delivering silence instead of the sound (another app, or the access is off). In order with the sound. */
         default void onMuted(boolean muted) {}
     }
 
@@ -50,6 +56,9 @@ final class AudioCapture {
     private int rate;
     private AudioRecord rec;
     private volatile boolean running;
+    /** By whoever opened it, not by a failure. */
+    private volatile boolean stopped;
+    private AudioPipe pipe;
     private final List<String> effects = new ArrayList<>();
     private AcousticEchoCanceler aec;
     private NoiseSuppressor ns;
@@ -124,7 +133,17 @@ final class AudioCapture {
         if (rec.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) { release(); throw new IllegalStateException("outro app está usando o microfone"); }
         running = true;
         final AudioRecord r = rec;
+        final AudioPipe line = pipe = new AudioPipe(AudioPipe.CAPACITY, new AudioPipe.Out() {
+            @Override public void onAudio(float[] f, int n) { sink.onAudio(f, n); }
+            @Override public void onLost(int samples) { sink.onDropped(samples); }
+            @Override public void onFailed(Throwable e) {      // the recognizer failed: this capture ends and says so
+                boolean asked = stopped;
+                AudioCapture.this.stop();
+                if (!asked) sink.onLost(reason(e));
+            }
+        });
         Thread thread = new Thread(() -> {
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO);     // only reads: short and never late
             final int block = rate / 10;
             final Resampler to16 = rate == 16000 ? null : new Resampler(rate, 16000);
             short[] s = new short[block];
@@ -145,29 +164,31 @@ final class AudioCapture {
                     samples += n;
                     if (reads++ % 10 == 0) {      // once a second, on the thread that already reads
                         String now = microphone(r);
-                        if (!now.isEmpty() && !now.equals(mic)) { mic = now; sink.onRoute(mic); }
+                        if (!now.isEmpty() && !now.equals(mic)) { mic = now; line.run(() -> sink.onRoute(now)); }
                         boolean quiet = silenced(r, anySound, samples);
-                        if (quiet != muted) { muted = quiet; sink.onMuted(muted); }
+                        if (quiet != muted) { muted = quiet; line.run(() -> sink.onMuted(quiet)); }
                     }
-                    if (to16 == null) sink.onAudio(f, n);
-                    else { float[] y = to16.process(f, n); sink.onAudio(y, y.length); }
+                    float[] y = to16 == null ? f : to16.process(f, n);
+                    if (!sink.deaf()) line.write(y, to16 == null ? n : y.length);
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             } catch (RuntimeException | UnsatisfiedLinkError e) {
-                lost = e.getClass().getSimpleName() + (e.getMessage() == null ? "" : ": " + e.getMessage());
+                lost = reason(e);
             }
-            boolean gone = lost != null && running;
+            final String why = lost != null && running ? lost : null;
             release();
-            if (gone) sink.onLost(lost);
+            if (why == null) line.close(); else line.end(() -> sink.onLost(why));
         }, "elx-mic");
-        thread.setPriority(Thread.MAX_PRIORITY);
         thread.start();
     }
 
+    private static String reason(Throwable e) { return e.getClass().getSimpleName() + (e.getMessage() == null ? "" : ": " + e.getMessage()); }
+
     /** Silences the microphone now; safe from any thread, the reading one included, and more than once. */
     synchronized void stop() {
-        running = false;
+        running = false; stopped = true;
+        if (pipe != null) pipe.close();
         if (rec != null) try { rec.stop(); } catch (IllegalStateException ignored) { }
     }
 

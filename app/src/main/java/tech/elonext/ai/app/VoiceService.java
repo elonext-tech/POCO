@@ -125,8 +125,11 @@ public final class VoiceService extends Service {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
         PendingIntent tap = PendingIntent.getActivity(c, 9, new Intent(c, ListenActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        Integer end = AndroidProbes.lastEnd(c);
+        String why = end == null ? null : tech.elonext.ai.diagnostics.ProcessEnd.words(end);
+        String text = why == null ? "Toque para voltar a ouvir." : Character.toUpperCase(why.charAt(0)) + why.substring(1) + ". Toque para voltar a ouvir.";
         nm.notify(OFFER, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_mark).setContentTitle("A escuta foi interrompida")
-            .setContentText("Toque para voltar a ouvir.").setContentIntent(tap).setAutoCancel(true).setShowWhen(false).build());
+            .setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(tap).setAutoCancel(true).setShowWhen(false).build());
     }
 
     private String key() {

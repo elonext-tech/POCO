@@ -74,7 +74,7 @@ public final class Listener {
     private int segmentVoicedMs;
     private Boolean lastSpeech;
     /** Of the raw sound of the turn: samples at full scale, and all of them. */
-    private long rawClipped, rawSamples, openedFrames;
+    private long rawClipped, rawSamples, openedFrames, lostSamples;
     private boolean cutStart, tooLong;
     private volatile String capture = "";
     private volatile boolean muted;
@@ -84,8 +84,12 @@ public final class Listener {
     /** Android is delivering silence (another app records, or the access is off): "nothing heard" gets its real reason. */
     public void setMuted(boolean on) { muted = on; }
 
+    /** Sound that never got here because it waited too long ({@link AudioPipe}); said in the turn it belongs to. Feeding thread. */
+    public void dropped(int samples) { lostSamples += samples; }
+
     private VoiceDiagnostics.Turn captured(VoiceDiagnostics.Turn d) {
         d.capture = capture; d.muted = muted; d.cutStart = cutStart;
+        d.lostMs = (int) (lostSamples * 1000 / SpeechEngines.SAMPLE_RATE); lostSamples = 0;
         d.clipped = (int) Math.min(Integer.MAX_VALUE, rawClipped);
         d.clippedShare = rawSamples == 0 ? 0 : rawClipped / (double) rawSamples;
         return d;
@@ -551,7 +555,7 @@ public final class Listener {
         } else {
             // In a session the owner may still say the name; drop it so it does not reach the intent.
             WakeWord.Match m = wake.find(text);
-            if (m.found && m.score >= 0.85) { if (m.command.isEmpty()) { lastActivity = clock.now(); diagnostics.add(d); return; } text = m.command; }
+            if (m.found && m.score >= 0.85) { if (m.command.isEmpty()) { lastActivity = clock.now(); d.reason = "só o nome"; diagnostics.add(d); return; } text = m.command; }
             lastActivity = clock.now();
         }
         diagnostics.add(d);

@@ -2965,7 +2965,7 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.actions(this,
             Ui.danger(this, "Apagar todo o histórico", v -> Ui.confirm(this, "Apagar todo o histórico de conversas",
                 "Apaga todas as conversas salvas no aparelho. As memórias aprendidas, a biblioteca e os lembretes continuam. Não dá para desfazer.", "Apagar", () ->
-                core.ioThread.execute(() -> { core.ai.clearConversation(); runOnUiThread(() -> { chatView = null; toast("Histórico de conversas apagado (memórias continuam)."); }); })))));
+                core.ioThread.execute(() -> { core.ai.clearConversation(); core.voice().forgetTurns(); runOnUiThread(() -> { chatView = null; toast("Histórico de conversas apagado (memórias continuam)."); }); })))));
 
         Ui.add(col, Ui.danger(this, "Apagar todos os meus dados", v -> guarded("Apagar todos os seus dados", () -> Ui.confirm(this, "Apagar todos os meus dados",
             "Apaga conversas, memórias e o histórico delas, documentos da biblioteca, aprendizados, lembretes, os cadastros da sua voz e do seu rosto e as cópias locais cifradas. "
@@ -2974,6 +2974,7 @@ public final class MainActivity extends Activity {
                 int n = core.ai.eraseAllPersonalData("dono");
                 PlaceWatcher.sync(this, core);   // T64: no place routine left, the location updates stop
                 core.voice().clearSpeaker();
+                core.voice().forgetTurns();
                 new OwnerFaceStore(this).erase();
                 int copies = 0;
                 for (File f : core.snapshots.list()) if (f.delete()) copies++;
