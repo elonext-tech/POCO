@@ -22,7 +22,7 @@ O APK `-homologacao` usa o pacote `tech.elonext.ai.homologacao` e o nome **ELONE
 
 1. Copie o APK para o celular e abra pelo Gerenciador de arquivos. Autorize "instalar apps desconhecidos" só para ele.
 2. Abra o **ELONEXT TESTE** e siga a configuração. As permissões são pedidas no uso; negar uma não trava o resto.
-3. Em Central › Inteligência › Modelos, instale o conjunto indicado para o aparelho, de preferência no Wi-Fi e carregando. Cada arquivo é conferido por SHA-256.
+3. Conecte à NEXUS no fim da configuração ou em Ajustes › NEXUS para as perguntas de conhecimento. É opcional; comandos, contas, lembretes, memórias e voz funcionam sem ela.
 4. Para chamar com a tela apagada, ative a escuta em Central › Assistente › Voz. A notificação fixa mostra quando o microfone está ligado e tem os botões de pausar e parar.
 5. Central › Permissões mostra o que cada acesso faz e como liberar.
 6. No HyperOS, em Configurações › Apps › ELONEXT TESTE, ligue o início automático e escolha "Sem restrições" na bateria. O app não faz isso sozinho.
@@ -57,6 +57,6 @@ Confira antes de instalar por cima da 0.11.0. O SHA-256 do certificado precisa s
 apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
 ```
 
-Sem a chave, o mesmo comando gera `app-release-unsigned.apk`, que não instala até ser assinado. `-PelonextLite` gera a edição leve.
+Sem a chave, o mesmo comando gera `app-release-unsigned.apk`, que não instala até ser assinado.
 
 A biblioteca de voz inclui o espeak-ng (GPL-3.0). O uso próprio não cria obrigação; entregar o APK a outras pessoas exige cumprir a GPL.

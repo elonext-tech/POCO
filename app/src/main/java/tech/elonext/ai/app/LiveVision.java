@@ -50,7 +50,7 @@ final class LiveVision {
 
     /** What is missing for gestures to work now, in words; null when nothing is. */
     static String missing(Core core) {
-        if (SceneEyes.installed(core, "hands") == null) return "Para usar gestos, instale \"Gestos da mão\" em Capacidades › Modelos.";
+        if (SceneEyes.installed(core, "hands") == null) return "Para usar gestos, baixe \"Gestos da mão\" em Ajustes › Armazenamento.";
         return LivePace.blocked(core.device.snapshot());
     }
 

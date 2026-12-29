@@ -96,7 +96,7 @@ public final class ScreenCapture extends Service {
             String text;
             try {
                 if (action != null || !core.vision().understandingAvailable()) {
-                    text = VisionAnswer.screen(core, bytes, action == null ? "read" : action);
+                    text = (action == null ? "Só leio o texto da tela; não descrevo o que aparece nela. " : "") + VisionAnswer.screen(core, bytes, action == null ? "read" : action);
                     core.ai.audit.record("vision", "app", "tela lida uma vez com consentimento do Android; imagem não guardada");
                     show(text);
                     if (action == null) finish(null, id); else speakAndFinish(core, text, id);

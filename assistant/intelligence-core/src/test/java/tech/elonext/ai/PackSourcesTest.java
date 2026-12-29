@@ -208,7 +208,7 @@ class PackSourcesTest {
     /** T64: the shipped law pack has a "cue"; questions of other fields never reach it, legal ones still do. */
     @Test
     void aPackOfOneFieldAnswersOnlyItsField() throws Exception {
-        String json = new String(java.nio.file.Files.readAllBytes(Bench.fixtures().resolve("../../app/src/main/assets/knowledge-packs.json")), java.nio.charset.StandardCharsets.UTF_8);
+        String json = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/test/resources/catalogo-0.20/knowledge-packs.json")), java.nio.charset.StandardCharsets.UTF_8);
         KnowledgePackSpec law = null;
         for (KnowledgePackSpec s : KnowledgePackSpec.parse(json)) if (s.id.startsWith("legislacao")) law = s;
         assertNotNull(law);

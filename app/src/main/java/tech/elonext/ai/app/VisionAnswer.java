@@ -16,14 +16,23 @@ final class VisionAnswer {
     private VisionAnswer() {}
 
     static final int SPOKEN = 420;
-    private static final String NO_NAMES = " Se aparecer uma pessoa, não diga quem é nem tente adivinhar.";
+    static final String NO_NAMES = " Se aparecer uma pessoa, não diga quem é nem tente adivinhar.";
 
     /** What has to be installed before this can work, in one sentence; null when nothing is missing. */
     static String missing(Core core, String action) {
+        if (!"read".equals(action) && core.nexus.connected()) return null;
         boolean read = "read".equals(action), reads = core.vision().ocrModel() != null;
         if (core.vision().understandingAvailable() || (read ? reads : SceneEyes.installed(core, "objects") != null)) return null;
-        return "read".equals(action) ? "Para eu ler o que está escrito, instale a leitura de textos em Capacidades › Modelos."
-            : "Para eu entender o que vejo, instale a visão em Capacidades › Modelos.";
+        return "read".equals(action) ? "Para eu ler o que está escrito, baixe a leitura de textos em Ajustes › Armazenamento."
+            : "Para eu descrever o que vejo, conecte à NEXUS em Ajustes. Para reconhecer objetos sem internet, baixe \"Objetos pela câmera\" em Ajustes › Armazenamento.";
+    }
+
+    /**
+     * Whether this look would go to the central: the owner asked something, or there is nothing on the phone to look
+     * with. A picture of the front camera shows the owner, and never goes.
+     */
+    static boolean goesOut(Core core, String action, boolean front, String question) {
+        return !front && "look".equals(action) && core.nexus.connected() && (question != null || SceneEyes.installed(core, "objects") == null);
     }
 
     /**
@@ -40,13 +49,15 @@ final class VisionAnswer {
             String quick = SceneEyes.answer(core, image, earlier, front, q);
             if (quick != null) return quick;
         }
+        if (goesOut(core, action, front, question) && (core.nexus.images() || SceneEyes.installed(core, "objects") == null))
+            return core.nexus.look(image, (question == null ? "O que aparece nesta imagem? Comece pelo objeto principal e responda em até duas frases curtas." : question + "?") + NO_NAMES);
         // "o que é isso?": the detector answers only when sure, or agreeing with the image classifier when that is installed
         // (PointedObject, in SceneEyes); then the visual model describes the main
         // object as before, or, without it, the doubt is said.
         boolean identify = q != null && q.kind == tech.elonext.ai.vision.scene.SceneQuestion.Kind.IDENTIFY;
         String owner = front ? new OwnerRecognition(core).verifyLine(image) : null;
         String seen = identify && no == null && !core.vision().understandingAvailable()
-            ? tech.elonext.ai.vision.scene.PointedObject.UNSURE + " Para eu descrever melhor o que vejo, instale a visão em Capacidades › Modelos."
+            ? tech.elonext.ai.vision.scene.PointedObject.UNSURE
             : see(core, image, front, identify ? null : question, no, owner != null);
         return owner == null ? seen : seen.isEmpty() ? owner : owner + " " + seen;
     }
@@ -55,8 +66,7 @@ final class VisionAnswer {
         if (no == null && !core.vision().understandingAvailable()) {   // only the object detector: it still says what it recognizes
             tech.elonext.ai.vision.scene.SceneQuestion q = SceneEyes.parse(question);
             String quick = question == null ? SceneEyes.answer(core, image, null, front, SceneEyes.parse("o que tem aqui")) : null;
-            return quick != null ? quick : (question == null || q != null && q.a < 0 && q.word == null ? "Não reconheci nada com clareza." : "Isso eu ainda não sei responder só olhando.")
-                + " Para eu descrever melhor o que vejo, instale a visão em Capacidades › Modelos.";
+            return quick != null ? quick : (question == null || q != null && q.a < 0 && q.word == null ? "Não reconheci nada com clareza." : "Isso eu ainda não sei responder só olhando.");
         }
         if (no != null) return !front || ownerSaid ? no : (facePresent(image) ? "Tem alguém na frente da câmera." : "Não achei um rosto de frente na imagem.") + " " + no;
         VisualAssistant.Result r = question != null

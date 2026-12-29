@@ -24,11 +24,12 @@ final class HubScreen {
         switch (screen) {
             case Navigation.AGENDA: return R.drawable.ic_calendar;
             case Navigation.TASKS: case "Biblioteca": case "Execuções": return R.drawable.ic_note;
-            case Navigation.MEMORY: case "Pacotes": return R.drawable.ic_memory;
+            case Navigation.MEMORY: return R.drawable.ic_memory;
             case Navigation.APPS: case "Ferramentas": return R.drawable.ic_modules;
             case Navigation.GHOST: return R.drawable.robot_line;
             case Navigation.MUSIC: return R.drawable.ic_music;
-            case "Modelos": return R.drawable.ic_model;
+            case Navigation.STORAGE: return R.drawable.ic_model;
+            case Navigation.NEXUS: return R.drawable.ic_wifi;
             case "Cópias": return R.drawable.ic_download;
             case "Permissões": return R.drawable.ic_shield;
             case "Assistente": case "Personalidade": return R.drawable.ic_chat;
@@ -66,6 +67,7 @@ final class HubScreen {
                 String t = core.prefs.getString("theme", "escuro");
                 detail = "claro".equals(t) ? "Tema claro" : "auto".equals(t) ? "Tema automático" : "Tema escuro";
             }
+            if (Navigation.NEXUS.equals(i.screen)) detail = core.nexus.link().text;
             to.addView(Ui.listRow(a, icon(i.screen), i.title, detail, v -> a.show(i.screen)));
         }
     }
@@ -86,8 +88,8 @@ final class HubScreen {
         list.addView(Ui.listRow(a, R.drawable.ic_modules, "Comandos", able + " prontos para usar agora", v -> a.show("Ferramentas")));
         list.addView(Ui.listRow(a, R.drawable.ic_calendar, "Agenda", PhoneRead.calendar(a) ? "Lê os compromissos do celular" : "Lembretes prontos; falta permitir a agenda", v -> a.show(Navigation.AGENDA)));
         list.addView(Ui.listRow(a, R.drawable.ic_music, "Música", "Controla o tocador do celular", v -> a.show(Navigation.MUSIC)));
-        list.addView(Ui.listRow(a, R.drawable.ic_repeat, "Sincronização", core.nexus.client.registered() ? "Conectada à sua conta" : "Só neste celular", v -> a.show("Pesquisa online")));
-        switchable(a, list, R.drawable.ic_search, "Pesquisa online", core.ai.onlineSearch() ? "Pergunta antes de cada pesquisa" : "Desligada; nada sai do celular", core.ai.onlineSearch(),
+        list.addView(Ui.listRow(a, R.drawable.ic_repeat, "NEXUS", core.nexus.link().text, v -> a.show(Navigation.NEXUS)));
+        switchable(a, list, R.drawable.ic_search, "Pesquisa online", core.ai.onlineSearch() ? "Se a NEXUS não souber, pergunto antes de pesquisar" : "Desligada", core.ai.onlineSearch(),
             on -> core.ioThread.execute(() -> { core.ai.setOnlineSearch(on); a.refresh(); }), "Pesquisa online");
 
         col.addView(Ui.section(a, "Suas ferramentas"));

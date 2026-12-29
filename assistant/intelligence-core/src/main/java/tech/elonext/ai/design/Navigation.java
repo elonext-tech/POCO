@@ -17,7 +17,7 @@ public final class Navigation {
 
     public static final String HOME = "Início", CHAT = "Conversa", MODULES = "Capacidades", SETTINGS = "Ajustes",
         SETUP = "Configuração", VOICE = "Modo de voz", TASKS = "Notas e tarefas", APPS = "Aplicativos", AGENDA = "Agenda",
-        MUSIC = "Música", ABOUT = "Sobre", MEMORY = "Memórias", GHOST = "GHOST ONE";
+        MUSIC = "Música", NEXUS = "NEXUS", STORAGE = "Armazenamento", ABOUT = "Sobre", MEMORY = "Memórias", GHOST = "GHOST ONE";
     /** The four tabs, always in this order. */
     public static final List<String> TABS = Collections.unmodifiableList(Arrays.asList(HOME, CHAT, MODULES, SETTINGS));
 
@@ -39,7 +39,7 @@ public final class Navigation {
     private static Item item(String screen, String title, String detail) { return new Item(screen, title, detail, false); }
     private static Item locked(String screen, String title, String detail) { return new Item(screen, title, detail, true); }
 
-    private static final Item PERMISSIONS = item("Permissões", "Permissões", "Controle de acesso"), MODELS = item("Modelos", "Modelos", "O que está instalado e o que baixar");
+    private static final Item PERMISSIONS = item("Permissões", "Permissões", "Controle de acesso");
 
     public static final List<Section> SECTIONS = Collections.unmodifiableList(Arrays.asList(
         new Section(MODULES, "Organização",
@@ -49,19 +49,22 @@ public final class Navigation {
         new Section(MODULES, "Dispositivo",
             item(APPS, "Aplicativos", "Apps instalados"),
             item(MUSIC, "Música", "Controles disponíveis"),
-            MODELS, PERMISSIONS),
+            PERMISSIONS),
         new Section(MODULES, "Mais recursos",
             item("Assistente", "Assistente", "Personalidade, comandos e histórico"),
-            item("Conhecimento", "Conhecimento", "Pacotes, documentos e pesquisa"),
+            item("Conhecimento", "Conhecimento", "Documentos e pesquisa"),
             item("Imagens", "Visão", "Imagens, vídeos e tela"),
             item("Automações", "Automações", "Rotinas, comandos ensinados e casa"),
             item("Identidade", "Identidade", "Aprendizado, sua voz e seu rosto")),
+        new Section(SETTINGS, "Inteligência",
+            item(NEXUS, "NEXUS", "A central que responde suas perguntas")),
         new Section(SETTINGS, "Experiência",
             item(GHOST, "GHOST ONE", "Cápsula, expressões e modo jogo"),
             item("Aparência", "Aparência", "Tema e animações"),
             item("Voz", "Voz e fala", "Reconhecimento e ativação")),
         new Section(SETTINGS, "Sistema",
-            PERMISSIONS, MODELS,
+            PERMISSIONS,
+            item(STORAGE, "Armazenamento", "Espaço usado e limpeza"),
             item("Privacidade e dados", "Privacidade", "Microfone, bloqueio e cópias"),
             item("Avançado", "Avançado", "Desempenho e diagnóstico")),
         new Section(SETTINGS, "Sobre",
@@ -74,7 +77,6 @@ public final class Navigation {
             item("Agentes", "Divisão do trabalho", "Qual parte cuidou de cada pedido"),
             item("Execuções", "Histórico de execução", "O que foi feito e quando")),
         new Section("Conhecimento", "",
-            item("Pacotes", "Pacotes de conhecimento", "Enciclopédias e bases sem internet"),
             item("Biblioteca", "Meus documentos", "Importar, pesquisar e comparar"),
             item("Pesquisa online", "Pesquisa online", "Só quando você autorizar")),
         new Section("Automações", "",
@@ -104,6 +106,7 @@ public final class Navigation {
             case "Sistema": case "Configurações": return SETTINGS;
             case "Lembretes": case "Notas": return TASKS;
             case "Memória": return MEMORY;
+            case "Modelos": case "Pacotes": return STORAGE;   // screens until 0.20
             default: return find(screen) == null ? HOME : screen;
         }
     }

@@ -311,6 +311,8 @@ public final class CentralClient implements CentralSource {
 
     // ------------------------------------------------------------------ questions
 
+    /** The computer keeps a library; it does not write. */
+    @Override public boolean talks() { return false; }
     @Override public boolean ready() { return System.nanoTime() - quietUntil >= 0 && allows(Licence.ASK); }
 
     /** Looks for the central in the background when a question could need it, so the first one does not wait. */

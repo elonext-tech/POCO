@@ -61,9 +61,9 @@ final class SceneEyes {
         boolean body = q.kind == SceneQuestion.Kind.POSTURE || q.kind == SceneQuestion.Kind.MOVEMENT;
         ModelSpec s = installed(core, body ? "body" : "objects");
         // One picture says nothing about movement or change, so these are never left to the visual model.
-        if (s == null && q.kind == SceneQuestion.Kind.CHANGED) return "Para eu perceber o que mudou, instale \"Objetos pela câmera\" em Capacidades › Modelos.";
+        if (s == null && q.kind == SceneQuestion.Kind.CHANGED) return "Para eu perceber o que mudou, baixe \"Objetos pela câmera\" em Ajustes › Armazenamento.";
         if (s == null) return q.kind == SceneQuestion.Kind.MOVEMENT || body && !core.vision().understandingAvailable()
-            ? "Para eu perceber a postura e o movimento, instale \"Presença e postura\" em Capacidades › Modelos." : null;
+            ? "Para eu perceber a postura e o movimento, baixe \"Presença e postura\" em Ajustes › Armazenamento." : null;
         if (!core.ai.guardian.allow("vision-scene")) return null;
         try {
             String text = body ? body(core, s, jpeg, earlier, q) : objects(core, s, jpeg, front, q);

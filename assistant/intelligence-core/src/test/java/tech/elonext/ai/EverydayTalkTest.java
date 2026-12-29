@@ -139,7 +139,7 @@ class EverydayTalkTest {
         assertEquals("pt", d.detect("você pode me dizer como fazer isso").language);
         assertEquals("ht", ReplyLanguage.noticed("Mwen pa konnen kijan pou m fe sa"));
         assertNull(ReplyLanguage.noticed("o que é isso aqui"));
-        assertTrue(say("responde em inglês").text.contains("preciso da inteligência de conversa"));
+        assertTrue(say("responde em inglês").text.contains("depende da NEXUS"));
         llm.installed = true;
         assertTrue(say("responde em francês").text.contains("ainda não foi avaliado"));
         say("me conta uma curiosidade sobre pontes suspensas antigas do interior");

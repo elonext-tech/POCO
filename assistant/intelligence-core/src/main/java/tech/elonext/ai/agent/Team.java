@@ -34,7 +34,7 @@ public final class Team {
         SUPERVISOR(Kind.SPECIALIST, "Supervisor", "Confere resultado, segurança e falhas"),
         MEMORIA(Kind.SUBAGENT, "Memória", "Guarda e encontra o que você contou"),
         APRENDIZADO(Kind.SUBAGENT, "Aprendizado", "Aprende com as suas correções"),
-        CONHECIMENTO(Kind.SUBAGENT, "Conhecimento", "Consulta os pacotes instalados"),
+        CONHECIMENTO(Kind.SUBAGENT, "Conhecimento", "Consulta o que sei e a NEXUS"),
         MATEMATICA(Kind.SUBAGENT, "Matemática", "Contas, conversões e datas exatas"),
         PROGRAMACAO(Kind.SUBAGENT, "Programação", "Explica e revisa código"),
         DOCUMENTOS(Kind.SUBAGENT, "Documentos", "Lê e compara os seus arquivos"),

@@ -6,8 +6,8 @@
     "package": "tech.elonext.ai",
     "service": "tech.elonext.ai.app.BridgeService",
     "action": "tech.elonext.ai.action.NEURAL_BRIDGE",
-    "versionName": "0.20.3",
-    "versionCode": 2003,
+    "versionName": "0.21.0",
+    "versionCode": 2100,
     "certSha256": "83d622d4d5dfe863a9df56ed645c404360606044a9af91d621c85b1aa7cf79a5",
     "certSha256Colons": "83:D6:22:D4:D5:DF:E8:63:A9:DF:56:ED:64:5C:40:43:60:60:60:44:A9:AF:91:D6:21:C8:5B:1A:A7:CF:79:A5"
   },
@@ -31,10 +31,10 @@
     "declareRevision": "rev:5"
   },
   "capabilities": {
-    "chat": "conversar com o modelo local do ELONEXT (inclui tradução e raciocínio com o modelo)",
+    "chat": "usar as ferramentas exatas do ELONEXT; a conversa livre, pela NEXUS, é só do proprietário",
     "memory.read": "perguntar sobre as memórias do proprietário (\"qual é meu nome?\")",
     "memory.write": "pedir que o ELONEXT guarde ou apague memórias; um app nunca substitui uma memória do proprietário que contradiz",
-    "knowledge.read": "consultar os pacotes offline (Wikipédia) e o conhecimento adquirido com fonte",
+    "knowledge.read": "consultar o conhecimento essencial e o adquirido com fonte",
     "documents.read": "consultar a Biblioteca de documentos do proprietário (junto com knowledge.read)",
     "reminders": "criar, listar e cancelar lembretes do ELONEXT",
     "learning.write": "ensinar significados (\"quando eu disser X, quero dizer Y\") e sugerir vocabulário, que espera a confirmação do proprietário",
@@ -49,7 +49,7 @@
       "state": "disponível",
       "via": "ask",
       "capability": "chat",
-      "note": "modelo local do ELONEXT, com resposta em partes (onPiece)"
+      "note": "ferramentas, comandos e conhecimento do aparelho; conversa livre, reescrita e texto criativo passam pela NEXUS e são só do proprietário, no próprio ELONEXT"
     },
     {
       "name": "memória persistente",
@@ -67,10 +67,10 @@
     },
     {
       "name": "Wikipédia",
-      "state": "disponível com pacote instalado",
+      "state": "indisponível no aparelho desde a 0.21.0",
       "via": "ask",
       "capability": "knowledge.read",
-      "note": "pacotes offline e conhecimento adquirido com fonte; a pesquisa online é só do proprietário"
+      "note": "sem enciclopédia no aparelho; a central NEXUS e a pesquisa online são só do proprietário"
     },
     {
       "name": "Biblioteca de documentos",
@@ -112,7 +112,7 @@
       "state": "disponível",
       "via": "ask",
       "capability": "aprovação; chat para o modelo",
-      "note": "cálculos, datas e conversões sem modelo; o resto pelo modelo"
+      "note": "cálculos, datas e conversões, sem modelo"
     },
     {
       "name": "planejamento",
@@ -123,24 +123,24 @@
     },
     {
       "name": "tradução",
-      "state": "disponível",
+      "state": "indisponível para outros aplicativos desde a 0.21.0",
       "via": "ask",
       "capability": "chat",
-      "note": "\"traduz para o inglês: …\"; o modelo traduz sem histórico nem memórias"
+      "note": "feita pela NEXUS, só para o proprietário no próprio ELONEXT, com a conta dele"
     },
     {
       "name": "visão computacional",
-      "state": "disponível com modelo de visão",
+      "state": "indisponível para outros aplicativos desde a 0.21.0: askImage responde unavailable",
       "via": "askImage",
       "capability": "vision",
-      "note": "PNG, JPEG ou WebP até 16 MB, por descritor de arquivo"
+      "note": "PNG, JPEG ou WebP até 16 MB, por descritor de arquivo; a descrição pela NEXUS é só do proprietário, no próprio ELONEXT, com autorização dele"
     },
     {
       "name": "modelos locais",
-      "state": "uso indireto",
+      "state": "indisponível desde a 0.21.0",
       "via": "ask, health, status",
       "capability": "nenhuma para health e status",
-      "note": "o app usa o modelo que o ELONEXT carrega; não escolhe, baixa nem carrega modelos; sem API de embeddings"
+      "note": "não há modelo de conversa no aparelho; a NEXUS responde só ao proprietário; health e status continuam respondendo"
     },
     {
       "name": "lembretes",

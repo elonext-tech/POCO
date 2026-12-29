@@ -47,7 +47,7 @@ class CasualRequestsTest {
 
     @Test void questionsAboutTheAppAnswerWithoutTheModelAndMoneyIsRefused() {
         RoutinesTest.Env e = new RoutinesTest.Env();
-        assertTrue(e.say("qual modelo você tá usando").text.startsWith("Nenhum modelo de conversa instalado"));
+        assertTrue(e.say("qual modelo você tá usando").text.startsWith("Nenhum: a inteligência de conversa não fica guardada"));
         assertTrue(e.say("quanto de memória tá livre").route != Response.Route.REFUSE);
         assertTrue(e.say("transfere 50 reais pro João").text.startsWith("Eu não faço pagamentos"));
         assertTrue(e.fx.ran.stream().noneMatch(x -> x.startsWith("OPEN_APP")), e.fx.ran.toString());

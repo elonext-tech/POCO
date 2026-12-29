@@ -12,8 +12,6 @@ import tech.elonext.ai.agent.DeviceCommands;
 import tech.elonext.ai.central.CentralClient;
 import tech.elonext.ai.central.Manifest;
 import tech.elonext.ai.central.Payloads;
-import tech.elonext.ai.knowledge.packs.KnowledgePackSpec;
-import tech.elonext.ai.knowledge.packs.PackSource;
 import tech.elonext.ai.models.ModelSpec;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -77,21 +75,13 @@ final class Central {
 
     private void apply(Manifest.Item i, File f) throws Exception {
         switch (i.type) {
-            case Manifest.PACK: {
-                PackSource s = PackSource.of(f);
-                core.packs.importPack(new PackSource() {
-                    @Override public String name() { return i.id + ".elxpack"; }
-                    @Override public long size() { return s.size(); }
-                    @Override public InputStream open(long offset) throws IOException { return s.open(offset); }
-                }, null, () -> false);
-                break;
-            }
+            // Encyclopedias stay in the central: neither the pack nor a list of packs is kept on the phone.
+            case Manifest.PACK: case Manifest.PACKS: core.ai.audit.record("central", "app", "não guardado no celular: " + i.id); return;
             // Arrives switched off, like any plugin: the owner turns it on once and its updates keep that choice.
             case Manifest.PLUGIN: core.ai.plugins.install(read(f)); break;
             case Manifest.VOCABULARY: { String t = read(f); Payloads.vocabulary(t); put(i.type, t); useNames(); break; }
             case Manifest.SETTINGS: { String t = read(f); Payloads.settings(t); put(i.type, t); useSettings(); break; }
             case Manifest.MODELS: { String t = read(f); Payloads.models(Core.asset(core.context, "models.json"), t); put(i.type, t); break; }
-            case Manifest.PACKS: { String t = read(f); Payloads.packs(Core.asset(core.context, "knowledge-packs.json"), t); put(i.type, t); break; }
             default: throw new IOException("esta versão do ELONEXT não conhece este tipo de atualização");
         }
         core.ai.audit.record("central", "app", "atualizado: " + i.id + " " + i.version);
@@ -117,12 +107,6 @@ final class Central {
         File f = new File(new File(c.getNoBackupFilesDir(), "central"), Manifest.MODELS + ".json");
         try { if (f.isFile()) return Payloads.models(base, read(f)); } catch (IOException | RuntimeException e) { /* the app's own list */ }
         return ModelSpec.parseManifest(base);
-    }
-
-    static List<KnowledgePackSpec> packs(Context c, String base) {
-        File f = new File(new File(c.getNoBackupFilesDir(), "central"), Manifest.PACKS + ".json");
-        try { if (f.isFile()) return Payloads.packs(base, read(f)); } catch (IOException | RuntimeException e) { /* the app's own list */ }
-        return KnowledgePackSpec.parse(base);
     }
 
     // ------------------------------------------------------------------ when

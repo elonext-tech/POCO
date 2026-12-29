@@ -1,5 +1,22 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.21.0 (em homologação)
+
+- O ELONEXT ficou leve. A conversa e as enciclopédias que ocupavam gigabytes saíram do celular: quem responde às perguntas de conhecimento é a NEXUS, a central do ELONEXT.
+- Na primeira abertura, os arquivos grandes das versões anteriores são apagados sozinhos, uma vez. Suas memórias, conversas, documentos, conta, ajustes e as vozes não são tocados.
+- Novo botão "Conectar à NEXUS" na primeira configuração e em Ajustes, com a sua conta Google. A tela mostra se está Desconectado, Conectando, Verificando conta, Ativo ou Temporariamente indisponível. "Ativo" só aparece depois que a central confirma.
+- Sem conta ou sem internet, o ELONEXT diz que a pergunta depende da NEXUS. Comandos, contas, lembretes, memórias e voz continuam funcionando.
+- A pesquisa na Wikipédia fica como complemento, só quando a NEXUS não responde e você deixou ligada.
+- "Modelos" e "Pacotes" deram lugar a Ajustes › Armazenamento, que mostra quanto o ELONEXT ocupa e limpa os temporários. Sozinho, ele mantém até 32 MB de temporários e 20 MB de respostas guardadas.
+- Conversa livre, tradução, reescrita e textos criativos passam a ser feitos pela NEXUS. Vai a ela só o pedido e, quando ele depende disso, o que vocês acabaram de conversar.
+- Quando a NEXUS responde sem ter achado uma fonte, a resposta começa com "Sem fonte conferida", na tela e na voz.
+- Descrever uma imagem também passa pela NEXUS: só quando você pergunta e depois de permitir. Vai uma cópia reduzida, sem o local da foto. Dá para desligar em Ajustes › NEXUS. Ler textos e reconhecer o seu rosto continuam no celular.
+- Para traduzir ou reescrever um texto com senha, documento, telefone ou e-mail, o ELONEXT pergunta antes. O dado fica no celular e volta para o lugar no resultado.
+- Conta suspensa aparece como suspensa, e não como falha de entrada.
+- Mudou: sem conta ou sem internet não há conversa livre, tradução, reescrita nem descrição de imagem. O ELONEXT diz isso e mostra o botão para conectar.
+- Mudou: a busca nas suas memórias e nos seus documentos procura pelas palavras que você usou, e a resposta sobre um documento seu mostra o trecho em vez de redigir um texto. "Descrever a tela" agora lê só o texto que aparece nela.
+- Instala por cima da 0.20.3: mesmo pacote, certificado e dados.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.20.3 (em homologação)
 
 - Dois ELONEXT no mesmo celular não disputam mais o microfone: ouve o que você ativou por último e o outro pausa. Se o outro for antigo e não souber pausar, o ELONEXT avisa e leva você até ele.

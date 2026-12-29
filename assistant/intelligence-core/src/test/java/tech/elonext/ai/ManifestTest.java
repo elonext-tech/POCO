@@ -32,6 +32,7 @@ class ManifestTest {
             assertTrue(s.ramMb > 0 && s.contextLength > 0, s.id);
             assertFalse(s.license.isEmpty(), s.id);
         }
-        assertTrue(roles.containsAll(Arrays.asList("fast", "main", "embedding", "vad", "asr", "tts", "phonemes", "speaker")));
+        assertTrue(roles.containsAll(Arrays.asList("vad", "asr", "tts", "phonemes", "speaker", "ocr", "face", "sounds", "objects")));
+        for (ModelSpec s : specs) assertFalse(tech.elonext.ai.models.Edition.heavy(s), s.id + " fica na central, não no celular");
     }
 }

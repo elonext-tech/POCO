@@ -71,13 +71,38 @@ public final class Answers {
         return b.toString();
     }
 
+    private static final String STAYS = " Comandos, contas, lembretes e memórias continuam funcionando no celular.";
+
+    /** A question nothing on the phone answers: what the central has to do with it, and what still works without it. */
+    public static String depends(tech.elonext.ai.knowledge.CentralSource.Reach reach) {
+        switch (reach) {
+            case OFF: return "Essa pergunta depende da NEXUS, a central do ELONEXT. Conecte à NEXUS em Ajustes e pergunte de novo." + STAYS;
+            case UNREACHABLE: return "Essa pergunta depende da NEXUS, e não consegui falar com ela agora. Confira a internet e pergunte de novo daqui a pouco." + STAYS;
+            case SUSPENDED: return SUSPENDED + STAYS;
+            default: return "A NEXUS não encontrou uma resposta confiável para isso. Tente perguntar de outro jeito." + STAYS;
+        }
+    }
+
+    private static final String SUSPENDED = "O acesso da sua conta à NEXUS está suspenso. Fale com o suporte.";
+
+    /** The same for a request: conversation, translation and writing are done by the central. */
+    public static String needs(tech.elonext.ai.knowledge.CentralSource.Reach reach) {
+        switch (reach) {
+            case OFF: return "Ainda não consigo fazer isso sozinho. Conversa, tradução e textos dependem da NEXUS, a central do ELONEXT. Conecte à NEXUS em Ajustes e peça de novo." + STAYS;
+            case UNREACHABLE: return "Isso depende da NEXUS, e não consegui falar com ela agora. Confira a internet e peça de novo daqui a pouco." + STAYS;
+            case SUSPENDED: return SUSPENDED + STAYS;
+            default: return "A NEXUS não conseguiu fazer isso agora. Peça de outro jeito ou tente de novo daqui a pouco." + STAYS;
+        }
+    }
+
+    /** The question has a number or a secret of somebody, so it was not sent. */
+    public static final String KEPT = "Essa pergunta tem um dado pessoal, então ela não sai do celular, e aqui eu não tenho a resposta. Pergunte de novo sem esse dado.";
+
     /** An honest "not now", said once, with what works meanwhile. */
     public static String unable(Unable why, boolean question) {
         switch (why) {
             case NO_MODEL:
-                return question
-                    ? "Ainda não sei responder isso. Para eu conversar sobre qualquer assunto, instale a inteligência de conversa em Capacidades › Modelos; depois de baixada, ela funciona sem internet."
-                    : "Para isso eu preciso da inteligência de conversa, que você instala em Capacidades › Modelos; depois de baixada, ela funciona sem internet. Contas, datas, lembretes, memórias e comandos do celular já funcionam.";
+                return (question ? "Não sei responder isso." : "Ainda não consigo fazer isso.") + STAYS;
             case HOT:
                 return "O celular está quente, então prefiro não forçar agora. Pergunte de novo quando ele esfriar um pouco; contas, lembretes e comandos do celular continuam funcionando.";
             case BUSY:
@@ -102,7 +127,7 @@ public final class Answers {
         for (int i = 0; i < all.length; i++) all[i] = Text.fold(all[i]).trim();
         if (all.length == 0 || !DOUBT.matcher(all[0]).matches()) return null;
         for (String x : all) { if (!x.isEmpty() && (!DOUBT.matcher(x).matches() && !EXCUSE.matcher(x).matches() || x.matches(".*\\b(?:mas|porem|geralmente|costuma\\w*|em geral|normalmente)\\b.*"))) return null; }
-        return "Isso eu não sei com certeza, e prefiro não chutar." + (encyclopedia ? "" : " Com a Wikipédia instalada em Capacidades › Conhecimento, eu procuro a resposta sem internet.");
+        return "Isso eu não sei com certeza, e prefiro não chutar." + (encyclopedia ? "" : " Com a NEXUS conectada, em Ajustes, eu procuro a resposta.");
     }
 
     private static final Pattern OWN_DOCUMENT = Pattern.compile(

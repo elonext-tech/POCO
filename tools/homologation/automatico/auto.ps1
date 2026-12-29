@@ -410,7 +410,7 @@ try {
     }
     elseif (-not $passo) { Add-Result "1" "Configuracao inicial" "pendente" "ja tinha sido concluida antes; o modelo do celular e conferido no item 9" }
 
-    $telas = @("In\u00edcio", "Conversa", "Capacidades", "Ajustes", "Modo de voz", "Agenda", "M\u00fasica", "Aplicativos", "Notas e tarefas", "Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Modelos", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Pacotes", "Biblioteca", "Pesquisa online", "Imagens", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia", "Sobre") | ForEach-Object { [regex]::Unescape($_) }
+    $telas = @("In\u00edcio", "Conversa", "Capacidades", "Ajustes", "Modo de voz", "Agenda", "M\u00fasica", "Aplicativos", "Notas e tarefas", "Voz", "Assistente do Android", "Personalidade", "Ferramentas", "Armazenamento", "NEXUS", "Agentes", "Execu\u00e7\u00f5es", "Desempenho", "Diagn\u00f3stico", "Biblioteca", "Pesquisa online", "Imagens", "Rotinas", "Habilidades", "Permiss\u00f5es", "Privacidade", "Apar\u00eancia", "Sobre") | ForEach-Object { [regex]::Unescape($_) }
     $ruins = @(); $semLer = @(); $permTela = ""; $modelosTela = ""
     if (-not (Want "T1")) { $telas = $telas | Where-Object { (Plain $_) -eq "permissoes" } }
     foreach ($t in $telas) {
@@ -421,7 +421,7 @@ try {
         if ($script:frente -ne $Pkg) { $semLer += "$(Plain $t): na frente $($script:frente)" } elseif ($script:falhaLeitura) { $semLer += "$(Plain $t): $($script:falhaLeitura)" }
         elseif (@($l | Where-Object { $_.t.Length -gt 2 }).Count -lt 3) { $ruins += "$(Plain $t): $(@($l).Count) itens" }
         if ((Plain $t) -eq "permissoes") { $permTela = Plain (($l | ForEach-Object { $_.t }) -join " ") }
-        if ((Plain $t) -eq "modelos") { $modelosTela = Plain (($l | ForEach-Object { $_.t }) -join " ") }
+        if ((Plain $t) -eq "armazenamento") { $modelosTela = Plain (($l | ForEach-Object { $_.t }) -join " ") }
     }
     Add-Result "T1" "As $(@($telas).Count) telas do visual novo abrem com conteudo" $(if ($ruins.Count) { "reprovado" } elseif ($semLer.Count) { "pendente" } else { "aprovado" }) ((@($ruins) + @($semLer)) -join "; ")
     Add-Result "2" "Tela Permissoes explica os acessos" $(if ($permTela -match "microfone") { "aprovado" } else { "reprovado" }) "conceder e retirar pela tela do Android depende de voce; microfone $(if ($mic) { 'ja liberado' } else { 'ainda nao liberado' })"
@@ -452,8 +452,8 @@ try {
         $x = Test-Reply "K3" "Que dia e hoje" "que dia e hoje" "hoje e"
         $x = Test-Reply "K4" "Continuar a pergunta anterior" "e amanha" "sera "
 
-        $x = Test-Reply "G1" "Dizer qual modelo esta em uso" "qual modelo voce ta usando" "modelos? de conversa instalad"
-        Add-Result "G2" "Tela Modelos mostra o que esta e o que nao esta instalado" $(if ($modelosTela -match "instalad|instalar") { "aprovado" } else { "reprovado" }) ""
+        $x = Test-Reply "G1" "Dizer qual modelo esta em uso" "qual modelo voce ta usando" "nao fica guardada neste celular"
+        Add-Result "G2" "Tela Armazenamento mostra o que o aplicativo ocupa" $(if ($modelosTela -match "ocupa|tempor") { "aprovado" } else { "reprovado" }) ""
 
         $x = Test-Reply "F1" "Informal: hora" "que horas sao ai mano" "\d{1,2}[:h]\s?\d{2}|\d{1,2} horas"
         $x = Test-Reply "F2" "Informal: bateria" "quanto ta a bateria ai" "^.{0,40}\d{1,3} ?%"
@@ -573,7 +573,7 @@ try {
             $x = Test-Reply "21a" "Sem internet: responde e calcula" "quanto e 17 vezes 23" "391"
             $antesLocal = (Read-Latency)["modelo local"]
             $a = Ask "escreve uma frase curta sobre o mar e o vento" 120 -Id "21b"
-            if ((Plain $a.resposta) -match "instale|(modulos|capacidades|ajustes) . modelos") { Add-Result "21b" "Conversa com o modelo local, sem internet" "pendente" "modelo de conversa nao instalado; o download e grande e depende da sua autorizacao em Modulos > Modelos" }
+            if ((Plain $a.resposta) -match "ainda nao consigo") { Add-Result "21b" "Pedido de conversa livre, sem internet" "aprovado" "diz que nao faz e o que continua funcionando; a conversa fica na central desde a 0.21.0" }
             elseif (-not $a.ok -or -not $a.resposta) { Add-Result "21b" "Conversa com o modelo local, sem internet" "reprovado" $a.motivo }
             else {
                 $ger = @($a.ms)

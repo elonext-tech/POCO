@@ -12,7 +12,7 @@ cópia no celular; como foram gerados está em tools/release/modelos/. Os demais
 import argparse, hashlib, json, os, shutil, sys, zipfile
 from concurrent.futures import ThreadPoolExecutor
 
-# Ouvir, falar, ler, reconhecer o dono, sons e gestos. O resto continua em Modelos, só quando a pessoa pedir.
+# Ouvir, falar, ler, reconhecer o dono, sons e gestos. Os outros, pequenos, ficam em Ajustes › Armazenamento, só quando a pessoa pedir.
 FABRICA = ["silero-vad-v5", "parakeet-v3-compacto", "supertonic-3-compacto", "ocr-ppocr-latin", "face-owner-yunet-sface-int8",
            "sounds-ced-tiny-int8", "vision-hands-mediapipe"]
 

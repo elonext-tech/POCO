@@ -218,15 +218,9 @@ final class SetupFlow {
                 break;
             }
             default: {
-                List<ModelSpec> missing = a.recommendedParts();
-                if (core.factory.complete()) question("Tudo pronto", "Ouvir, falar, comandos, memória e leitura já vieram no aplicativo. Nada precisa ser baixado." + (core.factory.busy() ? " Ainda estou colocando as últimas partes no lugar, sem internet." : ""));
-                else if (missing.isEmpty()) question("Tudo pronto", "O que este celular precisa já está instalado.");
-                else {
-                    question("Tudo pronto para começar", (a.voiceParts().isEmpty() && !core.factory.busy() ? "Comandos, agenda, memória e voz já funcionam." : "Comandos, agenda e memória já funcionam.") + " Para conversar livremente sem internet existe um conjunto maior, opcional (" + Ui.size(ModelPacks.bytes(missing)) + ").");
-                    Ui.add(box, Ui.button(a, "Baixar a conversa livre", false, v -> a.installAll(missing, "Conversa livre")));
-                }
-                Ui.add(box, Ui.button(a, "Conectar à internet (opcional)", false, v -> leave("Pesquisa online")));
-                Ui.add(box, Ui.muted(a, "A central do ELONEXT responde o que o celular não sabe e pode sincronizar suas notas e lembretes. Tudo aqui funciona sem ela."));
+                question("Tudo pronto", "Comandos, agenda, memória e leitura funcionam no celular, sem internet. " + (core.factory.busy() ? "Ainda estou colocando as últimas partes no lugar. " : "") + "Para perguntas de conhecimento, conecte à NEXUS, a central do ELONEXT.");
+                core.nexus.card(a, box);
+                Ui.add(box, Ui.muted(a, "É opcional. Você pode conectar depois em Ajustes › NEXUS."));
                 next = "Concluir";
             }
         }

@@ -1,0 +1,1196 @@
+{
+ "schema": 1,
+ "note": "Manifesto embarcado no APK (não baixado da rede). Cada arquivo é conferido por tamanho e SHA-256 antes de ser ativado. URLs fixadas em commits específicos do Hugging Face.",
+ "models": [
+  {
+   "id": "parakeet-v3-compacto",
+   "name": "Reconhecimento de voz (Parakeet v3 compacto)",
+   "family": "nemo-parakeet",
+   "version": "v3",
+   "source": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8@47ae16ffe8296c615b38407145d645adf5f9e8c0, compactado em tools/release/modelos",
+   "license": "CC-BY-4.0",
+   "licenseUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+   "modality": "audio",
+   "runtime": "sherpa-onnx",
+   "role": "asr",
+   "inApp": true,
+   "ramMb": 950,
+   "packs": [],
+   "languages": [
+    "pt",
+    "en",
+    "es",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "asr"
+   ],
+   "notes": "Pesos do original da NVIDIA guardados em 4 bits. Vem no aplicativo e é lido direto dele, sem segunda cópia.",
+   "files": [
+    {
+     "path": "encoder.int8.onnx",
+     "sha256": "af0f2e6f402433164bdd3e6d5d05875351348d68b062448db449c112d4a751f7",
+     "sizeBytes": 394304222
+    },
+    {
+     "path": "decoder.int8.onnx",
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+     "sizeBytes": 11845274
+    },
+    {
+     "path": "joiner.int8.onnx",
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98",
+     "sizeBytes": 6355277
+    },
+    {
+     "path": "tokens.txt",
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+     "sizeBytes": 93939
+    }
+   ]
+  },
+  {
+   "id": "supertonic-3-compacto",
+   "name": "Vozes TITAN e NOVA (compactas)",
+   "family": "supertonic",
+   "version": "3",
+   "source": "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11@cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4, compactado em tools/release/modelos",
+   "license": "OpenRAIL-M (pesos) · MIT (código)",
+   "licenseUrl": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
+   "modality": "audio",
+   "runtime": "sherpa-onnx",
+   "role": "tts",
+   "inApp": true,
+   "ramMb": 320,
+   "packs": [],
+   "languages": [
+    "pt-BR",
+    "multi"
+   ],
+   "capabilities": [
+    "tts",
+    "multi-speaker"
+   ],
+   "notes": "Quatro perfis no mesmo arquivo (TITAN, NOVA, ATLAS e LUNA). Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo. Vem no aplicativo e é lida direto dele, sem segunda cópia.",
+   "files": [
+    {
+     "path": "duration_predictor.int8.onnx",
+     "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+     "sizeBytes": 3700147
+    },
+    {
+     "path": "text_encoder.int8.onnx",
+     "sha256": "d6b03f167a3e063ca11df24698aec7808afd9359f03749006480dd5945eec592",
+     "sizeBytes": 9701410
+    },
+    {
+     "path": "vector_estimator.int8.onnx",
+     "sha256": "532b8abcd45d8b792ef2d33214f27a214a823c11200e357850fcff3b7b778fb6",
+     "sizeBytes": 65619955
+    },
+    {
+     "path": "vocoder.int8.onnx",
+     "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+     "sizeBytes": 25991073
+    },
+    {
+     "path": "tts.json",
+     "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+     "sizeBytes": 8253
+    },
+    {
+     "path": "unicode_indexer.bin",
+     "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+     "sizeBytes": 262144
+    },
+    {
+     "path": "voice.bin",
+     "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+     "sizeBytes": 517168
+    }
+   ]
+  },
+  {
+   "id": "qwen3.5-0.8b-q4km",
+   "name": "Qwen3.5 0.8B (rápido)",
+   "family": "qwen3.5",
+   "version": "Q4_K_M",
+   "source": "unsloth/Qwen3.5-0.8B-GGUF@6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+   "modality": "text",
+   "architecture": "qwen35 (híbrido)",
+   "quantization": "Q4_K_M",
+   "runtime": "llama.cpp",
+   "template": "chatml",
+   "role": "fast",
+   "url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf",
+   "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+   "sizeBytes": 532517120,
+   "ramMb": 750,
+   "contextLength": 4096,
+   "quality": 1,
+   "languages": [
+    "pt",
+    "en",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "chat",
+    "summarize",
+    "rewrite"
+   ],
+   "notes": "RSS medido no host x86_64 com contexto 4096: 911 MB. Qualidade limitada: confunde entidades em respostas longas.",
+   "packs": [
+    "lite"
+   ]
+  },
+  {
+   "id": "qwen3.5-2b-q4km",
+   "name": "Qwen3.5 2B (principal)",
+   "family": "qwen3.5",
+   "version": "Q4_K_M",
+   "source": "unsloth/Qwen3.5-2B-GGUF@f6d5376be1edb4d416d56da11e5397a961aca8ae",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "modality": "text",
+   "architecture": "qwen35 (híbrido)",
+   "quantization": "Q4_K_M",
+   "runtime": "llama.cpp",
+   "template": "chatml",
+   "role": "main",
+   "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf",
+   "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+   "sizeBytes": 1280835840,
+   "ramMb": 1500,
+   "contextLength": 4096,
+   "quality": 2,
+   "languages": [
+    "pt",
+    "en",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "chat",
+    "summarize",
+    "rewrite",
+    "reason"
+   ],
+   "notes": "RSS medido no host x86_64 com contexto 4096: 1961 MB; 13 tok/s com 4 threads x86. Não confundiu o proprietário com entidades da memória no teste em que o 0.8B confundiu.",
+   "packs": [
+    "standard",
+    "pro",
+    "ultra"
+   ]
+  },
+  {
+   "id": "qwen3.5-4b-q4km",
+   "name": "Qwen3.5 4B (avançado)",
+   "family": "qwen3.5",
+   "version": "Q4_K_M",
+   "source": "unsloth/Qwen3.5-4B-GGUF@e87f176479d0855a907a41277aca2f8ee7a09523",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/Qwen/Qwen3.5-4B",
+   "modality": "text",
+   "architecture": "qwen35 (híbrido)",
+   "quantization": "Q4_K_M",
+   "runtime": "llama.cpp",
+   "template": "chatml",
+   "role": "advanced",
+   "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf",
+   "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+   "sizeBytes": 2740937888,
+   "ramMb": 3400,
+   "contextLength": 4096,
+   "quality": 3,
+   "languages": [
+    "pt",
+    "en",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "chat",
+    "summarize",
+    "rewrite",
+    "reason",
+    "code"
+   ],
+   "notes": "RAM estimada (não medida). Carregado apenas no perfil Avançado ou quando o orçamento permitir.",
+   "packs": [
+    "pro",
+    "ultra"
+   ]
+  },
+  {
+   "id": "qwen3.5-9b-q4km",
+   "name": "Qwen3.5 9B (experimental)",
+   "family": "qwen3.5",
+   "version": "Q4_K_M",
+   "source": "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/Qwen/Qwen3.5-9B",
+   "modality": "text",
+   "architecture": "qwen35 (híbrido)",
+   "quantization": "Q4_K_M",
+   "runtime": "llama.cpp",
+   "template": "chatml",
+   "role": "advanced",
+   "experimental": true,
+   "url": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
+   "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+   "sizeBytes": 5680522464,
+   "ramMb": 6600,
+   "contextLength": 4096,
+   "quality": 4,
+   "languages": [
+    "pt",
+    "en",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "chat",
+    "summarize",
+    "rewrite",
+    "reason",
+    "code"
+   ],
+   "notes": "Provavelmente incompatível com 8 GB: o governador mantém reserva de 2,2 GB para o Android. Só roda se a RAM livre medida permitir.",
+   "packs": [
+    "ultra"
+   ],
+   "minDeviceRamMb": 12000
+  },
+  {
+   "id": "embeddinggemma-300m-q8",
+   "name": "EmbeddingGemma 300M (memória semântica)",
+   "family": "gemma-embedding",
+   "version": "Q8_0",
+   "source": "ggml-org/embeddinggemma-300M-GGUF@0f741b5a6585bd53aeb15cd1372c56f2a0f65e12",
+   "license": "Gemma Terms of Use",
+   "licenseUrl": "https://ai.google.dev/gemma/terms",
+   "modality": "embedding",
+   "architecture": "gemma-embedding",
+   "quantization": "Q8_0",
+   "runtime": "llama.cpp",
+   "template": "embeddinggemma",
+   "role": "embedding",
+   "url": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF/resolve/0f741b5a6585bd53aeb15cd1372c56f2a0f65e12/embeddinggemma-300M-Q8_0.gguf",
+   "sha256": "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
+   "sizeBytes": 333590944,
+   "ramMb": 450,
+   "contextLength": 2048,
+   "quality": 1,
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "embedding"
+   ],
+   "notes": "768 dimensões. Memória híbrida no conjunto de desenvolvimento: Recall@5 0,90 com 0 recuperações indevidas (limiar 0,50 escolhido nesse mesmo conjunto).",
+   "packs": [
+    "lite",
+    "standard",
+    "pro",
+    "ultra"
+   ]
+  },
+  {
+   "id": "ocr-ppocr-latin",
+   "direct": true,
+   "name": "OCR offline PP-OCR (latino: pt, en, fr, ht)",
+   "family": "pp-ocr",
+   "version": "PP-OCRv6 tiny det + latin PP-OCRv5 mobile rec + PP-LCNet doc ori",
+   "source": "PaddlePaddle/PP-OCRv6_tiny_det_onnx@2ba1506c0380b8f0b03dd142459aac66d4421f6c · PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx@89d3a50e2c27e2e7cceeab0e944c25c807d5db4f · PaddlePaddle/PP-LCNet_x1_0_doc_ori_onnx@7330ab7039123e46af2dc03154b9969aa412c61d",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx",
+   "modality": "image",
+   "runtime": "onnxruntime",
+   "role": "ocr",
+   "ramMb": 180,
+   "packs": [
+    "lite",
+    "standard",
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "pt",
+    "en",
+    "fr",
+    "ht",
+    "es",
+    "latin"
+   ],
+   "capabilities": [
+    "ocr",
+    "document-reading",
+    "page-orientation"
+   ],
+   "notes": "Escolhido por medida (OcrIT, linhas pt-BR sintéticas em 7 fontes × 3 tamanhos × 4 degradações): reconhecedor latino v5 CER 0,31 %, v6 small 0,37 %, v6 tiny 1,26 %; detector v6 tiny com o mesmo CER de página (0,07–0,10 %) dos maiores. Executado no ONNX Runtime 1.28.2 já embarcado (libelxort, ADR-021). RAM estimada; medição no aparelho pendente.",
+   "files": [
+    {
+     "path": "det.onnx",
+     "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_tiny_det_onnx/resolve/2ba1506c0380b8f0b03dd142459aac66d4421f6c/inference.onnx",
+     "sha256": "193bab7a04fca699a6c82e6abb5b81bdb28177f0abd4062552b04908dafb19f8",
+     "sizeBytes": 1780590
+    },
+    {
+     "path": "rec.onnx",
+     "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx/resolve/89d3a50e2c27e2e7cceeab0e944c25c807d5db4f/inference.onnx",
+     "sha256": "7888113072263cb471b93f66dd5e2ad70548dc526fa1ace760d0d973dd121498",
+     "sizeBytes": 8042023
+    },
+    {
+     "path": "rec.yml",
+     "url": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx/resolve/89d3a50e2c27e2e7cceeab0e944c25c807d5db4f/inference.yml",
+     "sha256": "0bbe984570f597af3638e50bdf2e8276f3ab26a61966096538b3b0d1849f5c84",
+     "sizeBytes": 6817
+    },
+    {
+     "path": "ori.onnx",
+     "url": "https://huggingface.co/PaddlePaddle/PP-LCNet_x1_0_doc_ori_onnx/resolve/7330ab7039123e46af2dc03154b9969aa412c61d/inference.onnx",
+     "sha256": "af9a0a4f317ff0709ce752067807f819cb15d883f8ecad89f28df1c6ee2d9c92",
+     "sizeBytes": 6788069
+    }
+   ]
+  },
+  {
+   "id": "reranker-mminilm-l12-int8",
+   "name": "Reranker compacto multilíngue (mMiniLMv2-L12, mMARCO)",
+   "family": "xlm-roberta-cross-encoder",
+   "version": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1, int8 (arm64)",
+   "source": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1@1427fd652930e4ba29e8149678df786c240d8825",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+   "modality": "text",
+   "runtime": "onnxruntime",
+   "role": "reranker",
+   "ramMb": 350,
+   "quality": 1,
+   "threshold": -1.48,
+   "packs": [
+    "lite",
+    "standard"
+   ],
+   "languages": [
+    "pt",
+    "en",
+    "es",
+    "fr",
+    "multilingual"
+   ],
+   "capabilities": [
+    "reranking",
+    "rag-abstention"
+   ],
+   "notes": "Segundo estágio do RAG: aberto a cada consulta e fechado em seguida (nunca residente). rag-bench (host x86-64, híbrido + reranker): Recall@5 0,867, precisão 0,956; validação cruzada em 2 dobras 0,853 / 0,955. Limiar −1,48 (logit) escolhido no mesmo conjunto. Pico de RAM medido no host com lote 16×200: +499 MB; o app pontua em lotes de 8. Medição no aparelho pendente.",
+   "files": [
+    {
+     "path": "model.onnx",
+     "url": "https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/1427fd652930e4ba29e8149678df786c240d8825/onnx/model_qint8_arm64.onnx",
+     "sha256": "1825907d6c1a9001ff78124780bbde20a614a8c3df3b63409cf3c72c6fe5c8b4",
+     "sizeBytes": 118620017
+    },
+    {
+     "path": "tokenizer.json",
+     "url": "https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/1427fd652930e4ba29e8149678df786c240d8825/tokenizer.json",
+     "sha256": "62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626",
+     "sizeBytes": 17082660
+    }
+   ]
+  },
+  {
+   "id": "reranker-bge-m3-int8",
+   "name": "Reranker multilíngue de alta precisão (BGE-reranker-v2-m3)",
+   "family": "xlm-roberta-cross-encoder",
+   "version": "BAAI/bge-reranker-v2-m3, int8 (conversão ONNX onnx-community)",
+   "source": "onnx-community/bge-reranker-v2-m3-ONNX@6f5ff65298512715a1e669753bc754d2bc8f367b (base BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e)",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+   "modality": "text",
+   "runtime": "onnxruntime",
+   "role": "reranker",
+   "ramMb": 1100,
+   "quality": 2,
+   "minDeviceRamMb": 7500,
+   "threshold": -1.65,
+   "packs": [
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "pt",
+    "en",
+    "es",
+    "fr",
+    "multilingual"
+   ],
+   "capabilities": [
+    "reranking",
+    "rag-abstention"
+   ],
+   "notes": "Usado só quando o Governador de Recursos tem memória livre para ele naquela consulta; senão o app usa o compacto ou a ordem RRF. rag-bench (host, híbrido + reranker): Recall@5 0,973, precisão 0,960; validação cruzada em 2 dobras 0,973 / 0,935. Limiar −1,65 escolhido no mesmo conjunto. 1,2 s por consulta no host (16 candidatos); pico +1072 MB no host. Medição no aparelho pendente.",
+   "files": [
+    {
+     "path": "model.onnx",
+     "url": "https://huggingface.co/onnx-community/bge-reranker-v2-m3-ONNX/resolve/6f5ff65298512715a1e669753bc754d2bc8f367b/onnx/model_int8.onnx",
+     "sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+     "sizeBytes": 570727094
+    },
+    {
+     "path": "tokenizer.json",
+     "url": "https://huggingface.co/onnx-community/bge-reranker-v2-m3-ONNX/resolve/6f5ff65298512715a1e669753bc754d2bc8f367b/tokenizer.json",
+     "sha256": "8bf8afbfd11306bd872018c53bfdf2e160a56f8edbcf49933324404791c148d3",
+     "sizeBytes": 17082900
+    }
+   ]
+  },
+  {
+   "id": "qwen3.5-0.8b-vision",
+   "name": "Visão Qwen3.5 0.8B (projetor de imagem)",
+   "family": "qwen3.5",
+   "version": "mmproj F16",
+   "source": "unsloth/Qwen3.5-0.8B-GGUF@6ab461498e2023f6e3c1baea90a8f0fe38ab64d0",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/Qwen/Qwen3.5-0.8B",
+   "modality": "image",
+   "architecture": "qwen3vl_merger (codificador de imagem ViT + projetor)",
+   "quantization": "F16",
+   "runtime": "llama.cpp",
+   "role": "vision",
+   "dependsOn": [
+    "qwen3.5-0.8b-q4km"
+   ],
+   "url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/mmproj-F16.gguf",
+   "sha256": "56e4c6cfe73b0c82e3e82bc518d7591997e61d81f723fc41a586f4fa69ea2453",
+   "sizeBytes": 204987232,
+   "ramMb": 270,
+   "contextLength": 4096,
+   "languages": [
+    "pt",
+    "en",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "image-description",
+    "visual-qa",
+    "document-understanding",
+    "chart-reading",
+    "video-frames"
+   ],
+   "notes": "Projetor carregado só durante cada imagem (elxengine IMG, liberado em seguida). Medido no host x86-64: +266 MB de pico sobre o modelo 0.8B; imagem até 256 tokens. Resultados por categoria em VISION.md.",
+   "packs": [
+    "lite"
+   ]
+  },
+  {
+   "id": "qwen3.5-2b-vision",
+   "name": "Visão Qwen3.5 2B (projetor de imagem)",
+   "family": "qwen3.5",
+   "version": "mmproj F16",
+   "source": "unsloth/Qwen3.5-2B-GGUF@f6d5376be1edb4d416d56da11e5397a961aca8ae",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "modality": "image",
+   "architecture": "qwen3vl_merger (codificador de imagem ViT + projetor)",
+   "quantization": "F16",
+   "runtime": "llama.cpp",
+   "role": "vision",
+   "dependsOn": [
+    "qwen3.5-2b-q4km"
+   ],
+   "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/mmproj-F16.gguf",
+   "sha256": "7035e9cb8d7c6a9681d07eef9a364783e86ea4cd73faab2eabb4f43a101830c7",
+   "sizeBytes": 668227264,
+   "ramMb": 740,
+   "contextLength": 4096,
+   "languages": [
+    "pt",
+    "en",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "image-description",
+    "visual-qa",
+    "document-understanding",
+    "chart-reading",
+    "video-frames"
+   ],
+   "notes": "Projetor carregado só durante cada imagem (elxengine IMG, liberado em seguida). Medido no host x86-64: +737 MB de pico sobre o modelo 2B; imagem até 256 tokens. Mais preciso que o 0.8B nas mesmas imagens (VISION.md).",
+   "packs": [
+    "standard",
+    "pro",
+    "ultra"
+   ]
+  },
+  {
+   "id": "silero-vad-v5",
+   "name": "Detector de voz Silero VAD",
+   "family": "silero-vad",
+   "version": "sherpa-onnx asr-models",
+   "source": "k2-fsa/sherpa-onnx release asr-models (silero_vad.onnx)",
+   "license": "MIT",
+   "licenseUrl": "https://github.com/snakers4/silero-vad",
+   "modality": "audio",
+   "runtime": "sherpa-onnx",
+   "role": "vad",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+   "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+   "sizeBytes": 643854,
+   "ramMb": 20,
+   "packs": [
+    "lite",
+    "standard",
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "vad"
+   ],
+   "notes": "Escolhido por medida: em fala distante sintética (FLEURS pt_br dev, −30 dB + reverberação) o pipeline com este arquivo teve WER 8,1 %; com silero_vad_v5.onnx (csukuangfj/vad) 28,4 %. O release não tem commit fixo; a integridade é garantida pelo SHA-256 e pelo tamanho."
+  },
+  {
+   "id": "espeak-ng-data-pt",
+   "name": "Dados de fonemas espeak-ng (português)",
+   "family": "espeak-ng",
+   "version": "1.52",
+   "source": "csukuangfj/vits-piper-pt_BR-faber-medium@4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167",
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/espeak-ng/espeak-ng",
+   "runtime": "sherpa-onnx",
+   "role": "phonemes",
+   "ramMb": 5,
+   "packs": [],
+   "languages": [
+    "pt"
+   ],
+   "capabilities": [
+    "g2p"
+   ],
+   "notes": "Subconjunto só do português (7 arquivos), compartilhado pelas vozes Piper e Kokoro: sem cópia duplicada.",
+   "files": [
+    {
+     "path": "espeak-ng-data/phontab",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/espeak-ng-data/phontab",
+     "sha256": "886f3fa402cb0ba73d483aa8ad000af47a6b7cc06293c75a97913fba68a530f6",
+     "sizeBytes": 55796
+    },
+    {
+     "path": "espeak-ng-data/phonindex",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/espeak-ng-data/phonindex",
+     "sha256": "3ca7b8fa3b42624e4b0f152707e7a39245fce569aa99ea47c055d9e622fcf0c4",
+     "sizeBytes": 39074
+    },
+    {
+     "path": "espeak-ng-data/phondata",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/espeak-ng-data/phondata",
+     "sha256": "4e0288957874029a8c3c9f41a8f517ad4bf18127046decbdd4b9d1d6807ce3a3",
+     "sizeBytes": 550424
+    },
+    {
+     "path": "espeak-ng-data/intonations",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/espeak-ng-data/intonations",
+     "sha256": "3f8af65fd3eda9759a10f021d61361c120871f463515229c925995c7f90918cc",
+     "sizeBytes": 2040
+    },
+    {
+     "path": "espeak-ng-data/pt_dict",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/espeak-ng-data/pt_dict",
+     "sha256": "7e8398f15fa4a21db39a213381f28ec0d302b22663c644e865abb61a09c1b004",
+     "sizeBytes": 67817
+    },
+    {
+     "path": "espeak-ng-data/lang/roa/pt-BR",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/espeak-ng-data/lang/roa/pt-BR",
+     "sha256": "84dd4e34c970fadbe32211eadecfdfaab52432479c0911e43300da88a33398ba",
+     "sizeBytes": 109
+    },
+    {
+     "path": "espeak-ng-data/lang/roa/pt",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/espeak-ng-data/lang/roa/pt",
+     "sha256": "a44060072f790e41912c57b7d52f7b6438c4383e0dabdb052f6fdb7aacc23493",
+     "sizeBytes": 95
+    }
+   ],
+   "modality": "audio"
+  },
+  {
+   "id": "supertonic-3-int8",
+   "name": "Vozes TITAN e NOVA (Supertonic 3)",
+   "family": "supertonic",
+   "version": "3",
+   "source": "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11@cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4",
+   "license": "OpenRAIL-M (pesos) · MIT (código)",
+   "licenseUrl": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
+   "modality": "audio",
+   "runtime": "sherpa-onnx",
+   "role": "tts",
+   "ramMb": 320,
+   "packs": [
+    "lite",
+    "standard",
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "pt-BR",
+    "multi"
+   ],
+   "capabilities": [
+    "tts",
+    "multi-speaker"
+   ],
+   "notes": "Quatro perfis no mesmo arquivo (TITAN, NOVA, ATLAS e LUNA). Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo.",
+   "files": [
+    {
+     "path": "duration_predictor.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/duration_predictor.int8.onnx",
+     "sha256": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+     "sizeBytes": 3700147
+    },
+    {
+     "path": "text_encoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/text_encoder.int8.onnx",
+     "sha256": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+     "sizeBytes": 36416150
+    },
+    {
+     "path": "vector_estimator.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vector_estimator.int8.onnx",
+     "sha256": "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd",
+     "sizeBytes": 78400833
+    },
+    {
+     "path": "vocoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/vocoder.int8.onnx",
+     "sha256": "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152",
+     "sizeBytes": 25991073
+    },
+    {
+     "path": "tts.json",
+     "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/tts.json",
+     "sha256": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09",
+     "sizeBytes": 8253
+    },
+    {
+     "path": "unicode_indexer.bin",
+     "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/unicode_indexer.bin",
+     "sha256": "8402ca48e5189a8950138580b0fff64db6f072f24ac07cd54ba8b2fbb9883b30",
+     "sizeBytes": 262144
+    },
+    {
+     "path": "voice.bin",
+     "url": "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4/voice.bin",
+     "sha256": "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8",
+     "sizeBytes": 517168
+    }
+   ]
+  },
+  {
+   "id": "piper-pt-br-cadu-medium",
+   "name": "Voz Piper pt-BR Cadu (média)",
+   "family": "piper-vits",
+   "version": "medium",
+   "source": "csukuangfj/vits-piper-pt_BR-cadu-medium@eb2a3d3b4184b5aa21dd5bfd9216225e6946284f",
+   "license": "Ver MODEL_CARD (dados CC0; ajuste fino a partir da voz lessac)",
+   "licenseUrl": "https://huggingface.co/rhasspy/piper-voices",
+   "runtime": "sherpa-onnx",
+   "role": "tts",
+   "ramMb": 180,
+   "dependsOn": [
+    "espeak-ng-data-pt"
+   ],
+   "packs": [],
+   "languages": [
+    "pt-BR"
+   ],
+   "capabilities": [
+    "tts"
+   ],
+   "files": [
+    {
+     "path": "pt_BR-cadu-medium.onnx",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-cadu-medium/resolve/eb2a3d3b4184b5aa21dd5bfd9216225e6946284f/pt_BR-cadu-medium.onnx",
+     "sha256": "b6318f52e2c7ed8a9ac90caec529180aad581958b31e90f99cf3690a830a8ed7",
+     "sizeBytes": 62950207
+    },
+    {
+     "path": "tokens.txt",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-cadu-medium/resolve/eb2a3d3b4184b5aa21dd5bfd9216225e6946284f/tokens.txt",
+     "sha256": "e8a50ae0c75612d18cfcf3f90800dca79f961e3ed97f9574f3535194469187fd",
+     "sizeBytes": 968
+    },
+    {
+     "path": "MODEL_CARD",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-cadu-medium/resolve/eb2a3d3b4184b5aa21dd5bfd9216225e6946284f/MODEL_CARD",
+     "sha256": "b867e819f48365b592c7789f71bba5ca79e1cb3b8a499853485db417d8031427",
+     "sizeBytes": 278
+    }
+   ],
+   "modality": "audio",
+   "notes": "Voz leve padrão entre a 0.9.0 e a 0.17.0. Continua funcionando para quem já instalou."
+  },
+  {
+   "id": "piper-pt-br-faber-medium",
+   "name": "Voz Piper pt-BR Faber (média)",
+   "family": "piper-vits",
+   "version": "medium",
+   "source": "csukuangfj/vits-piper-pt_BR-faber-medium@4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167",
+   "license": "Ver MODEL_CARD (dados CC0; ajuste fino a partir da voz lessac)",
+   "licenseUrl": "https://huggingface.co/rhasspy/piper-voices",
+   "runtime": "sherpa-onnx",
+   "role": "tts",
+   "ramMb": 180,
+   "dependsOn": [
+    "espeak-ng-data-pt"
+   ],
+   "packs": [],
+   "languages": [
+    "pt-BR"
+   ],
+   "capabilities": [
+    "tts"
+   ],
+   "files": [
+    {
+     "path": "pt_BR-faber-medium.onnx",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/pt_BR-faber-medium.onnx",
+     "sha256": "39fb6b580d6d40a3230b7a9d0851d282074537b9694892b5b3cd90ff87c6cbb3",
+     "sizeBytes": 63201428
+    },
+    {
+     "path": "tokens.txt",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/tokens.txt",
+     "sha256": "2619c1a9de1bcf928162f40c583caf39368cfd6b2340c7bcad51dc634411ec36",
+     "sizeBytes": 907
+    },
+    {
+     "path": "MODEL_CARD",
+     "url": "https://huggingface.co/csukuangfj/vits-piper-pt_BR-faber-medium/resolve/4f385076a8f9d5bc7b4cd9fea4dc77e6e8ca8167/MODEL_CARD",
+     "sha256": "624fc8c611d29643ba30c0c1a1a0167d8dc1341cd2514ae0a0085bfed2b4741d",
+     "sizeBytes": 278
+    }
+   ],
+   "modality": "audio",
+   "notes": "Voz alternativa desde a 0.9.0: menos clara que a Cadu no começo de frases curtas. Continua funcionando para quem já instalou."
+  },
+  {
+   "id": "kokoro-82m-int8-v1.0",
+   "name": "Voz Kokoro 82M int8 (multilíngue, pt-BR)",
+   "family": "kokoro",
+   "version": "1.0",
+   "source": "csukuangfj/kokoro-int8-multi-lang-v1_0@57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
+   "runtime": "sherpa-onnx",
+   "role": "tts",
+   "ramMb": 420,
+   "dependsOn": [
+    "espeak-ng-data-pt"
+   ],
+   "packs": [],
+   "languages": [
+    "pt-BR",
+    "en",
+    "multi"
+   ],
+   "capabilities": [
+    "tts",
+    "multi-speaker"
+   ],
+   "files": [
+    {
+     "path": "model.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/model.int8.onnx",
+     "sha256": "75635ea3b85a32d00094dcdd61a258aba87c160f7c264c304a7b3ae9d734195e",
+     "sizeBytes": 114202993
+    },
+    {
+     "path": "voices.bin",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/voices.bin",
+     "sha256": "1c5a5b983d3d50d8586d437a51f3faa2da7919ce76a013c081e65671a3447c29",
+     "sizeBytes": 28200960
+    },
+    {
+     "path": "tokens.txt",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/tokens.txt",
+     "sha256": "6ebb6bb288f20f3ae8d004d3c2ca27697da27c037d75e81a60e2a6a663f95425",
+     "sizeBytes": 687
+    },
+    {
+     "path": "LICENSE",
+     "url": "https://huggingface.co/csukuangfj/kokoro-int8-multi-lang-v1_0/resolve/57adb37fc0e8d4bd430cfc1b8f8c2294945b9af2/LICENSE",
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+     "sizeBytes": 11358
+    }
+   ],
+   "modality": "audio"
+  },
+  {
+   "id": "parakeet-tdt-0.6b-v3-int8",
+   "name": "Reconhecimento Parakeet TDT 0.6B v3 int8",
+   "family": "nemo-parakeet",
+   "version": "v3",
+   "source": "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8@47ae16ffe8296c615b38407145d645adf5f9e8c0",
+   "license": "CC-BY-4.0",
+   "licenseUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+   "runtime": "sherpa-onnx",
+   "role": "asr",
+   "ramMb": 1350,
+   "packs": [
+    "standard",
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "pt",
+    "en",
+    "es",
+    "fr",
+    "multi"
+   ],
+   "capabilities": [
+    "asr"
+   ],
+   "files": [
+    {
+     "path": "encoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/encoder.int8.onnx",
+     "sha256": "269c3819b33395c9a85b68afa6378d76cb52ccb2f38cb9e657285c23e0a1ebe8",
+     "sizeBytes": 653312901
+    },
+    {
+     "path": "decoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/decoder.int8.onnx",
+     "sha256": "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+     "sizeBytes": 11845274
+    },
+    {
+     "path": "joiner.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/joiner.int8.onnx",
+     "sha256": "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98",
+     "sizeBytes": 6355277
+    },
+    {
+     "path": "tokens.txt",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/47ae16ffe8296c615b38407145d645adf5f9e8c0/tokens.txt",
+     "sha256": "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+     "sizeBytes": 93939
+    }
+   ],
+   "modality": "audio"
+  },
+  {
+   "id": "whisper-base-int8",
+   "name": "Reconhecimento Whisper base int8 (leve)",
+   "family": "whisper",
+   "version": "base",
+   "source": "csukuangfj/sherpa-onnx-whisper-base@bb53ee204431c90d314c1cc08d28d23e5b7927cc",
+   "license": "MIT",
+   "licenseUrl": "https://github.com/openai/whisper",
+   "runtime": "sherpa-onnx",
+   "role": "asr",
+   "ramMb": 350,
+   "packs": [
+    "lite"
+   ],
+   "languages": [
+    "pt",
+    "multi"
+   ],
+   "capabilities": [
+    "asr"
+   ],
+   "files": [
+    {
+     "path": "base-encoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-encoder.int8.onnx",
+     "sha256": "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11",
+     "sizeBytes": 29120534
+    },
+    {
+     "path": "base-decoder.int8.onnx",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-decoder.int8.onnx",
+     "sha256": "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d",
+     "sizeBytes": 130672026
+    },
+    {
+     "path": "base-tokens.txt",
+     "url": "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc/base-tokens.txt",
+     "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126",
+     "sizeBytes": 816730
+    }
+   ],
+   "modality": "audio"
+  },
+  {
+   "id": "campplus-sv-en-16k",
+   "name": "Verificação de locutor CAM++ (3D-Speaker)",
+   "family": "3d-speaker",
+   "version": "voxceleb",
+   "source": "csukuangfj/speaker-embedding-models@7829dca2f727a909e19d85983779c16db91a8f98",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://github.com/modelscope/3D-Speaker",
+   "runtime": "sherpa-onnx",
+   "role": "speaker",
+   "ramMb": 60,
+   "packs": [
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "speaker-verification"
+   ],
+   "files": [
+    {
+     "path": "speaker.onnx",
+     "url": "https://huggingface.co/csukuangfj/speaker-embedding-models/resolve/7829dca2f727a909e19d85983779c16db91a8f98/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx",
+     "sha256": "98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5",
+     "sizeBytes": 29596979
+    }
+   ],
+   "modality": "audio"
+  },
+  {
+   "id": "face-owner-yunet-sface-int8",
+   "name": "Reconhecimento do dono pelo rosto (YuNet + SFace)",
+   "family": "opencv-zoo",
+   "version": "YuNet 2023mar (detecção) + SFace 2021dec int8 (vetor do rosto)",
+   "source": "opencv/face_detection_yunet@3cc26e7f1014a5ee5d74a42acee58bafc9d0a310 · opencv/face_recognition_sface@3d7082438a6e4551e840c9b2bb60b71e8da4b524",
+   "license": "MIT (YuNet) · Apache-2.0 (SFace)",
+   "licenseUrl": "https://huggingface.co/opencv/face_recognition_sface",
+   "modality": "image",
+   "quantization": "fp32 (YuNet) · int8 (SFace)",
+   "runtime": "onnxruntime",
+   "role": "face",
+   "ramMb": 80,
+   "packs": [
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "face-detection",
+    "owner-verification"
+   ],
+   "notes": "Só responde se o rosto é o do dono cadastrado; não identifica terceiros. Limiar de cosseno 0,363 publicado pelo OpenCV Zoo (sface.py), não ajustado. OwnerFaceIT no host x86 com rostos sintéticos já pré-filtrados por outro modelo facial (CC BY 4.0): dono reconhecido em todas as fotos aceitas pela qualidade (as recusadas não entram na conta), outra pessoa aceita em ≈ 3,6 % das comparações; números do host, não do aparelho (TEST_REPORT, T64). RAM estimada; medição no aparelho pendente.",
+   "files": [
+    {
+     "path": "yunet.onnx",
+     "url": "https://huggingface.co/opencv/face_detection_yunet/resolve/3cc26e7f1014a5ee5d74a42acee58bafc9d0a310/face_detection_yunet_2023mar.onnx",
+     "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+     "sizeBytes": 232589
+    },
+    {
+     "path": "sface.onnx",
+     "url": "https://huggingface.co/opencv/face_recognition_sface/resolve/3d7082438a6e4551e840c9b2bb60b71e8da4b524/face_recognition_sface_2021dec_int8.onnx",
+     "sha256": "2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a",
+     "sizeBytes": 9896933
+    }
+   ]
+  },
+  {
+   "id": "sounds-ced-tiny-int8",
+   "name": "Sons do ambiente (CED tiny)",
+   "family": "ced",
+   "version": "tiny 2024-04-19 int8",
+   "source": "k2-fsa/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19@efe3a5cfad74e56598d855d055006903adc00e38",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/mispeech/ced-tiny",
+   "runtime": "sherpa-onnx",
+   "role": "sounds",
+   "ramMb": 60,
+   "packs": [
+    "standard",
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "sound-tagging"
+   ],
+   "notes": "Dá nome a sons comuns (AudioSet) só quando o dono pede; grava 6 s, não guarda nada.",
+   "files": [
+    {
+     "path": "model.int8.onnx",
+     "url": "https://huggingface.co/k2-fsa/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/resolve/efe3a5cfad74e56598d855d055006903adc00e38/model.int8.onnx",
+     "sha256": "73aa22e783115f6a4ae169b36089907e07d0fd44795595eddea9c1bfc74cc945",
+     "sizeBytes": 6133417
+    },
+    {
+     "path": "class_labels_indices.csv",
+     "url": "https://huggingface.co/k2-fsa/sherpa-onnx-ced-tiny-audio-tagging-2024-04-19/resolve/efe3a5cfad74e56598d855d055006903adc00e38/class_labels_indices.csv",
+     "sha256": "cdd1049833c4b86127c2773ac0d14a2754b6a6d0d1798002ed5c66e699708429",
+     "sizeBytes": 14675
+    }
+   ],
+   "modality": "audio"
+  },
+  {
+   "id": "vision-objects-yolox-tiny",
+   "name": "Objetos pela câmera (YOLOX)",
+   "family": "yolox",
+   "version": "0.1.1rc0 (tiny, 416×416)",
+   "source": "Megvii-BaseDetection/YOLOX, versão 0.1.1rc0",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://github.com/Megvii-BaseDetection/YOLOX/blob/0.1.1rc0/LICENSE",
+   "modality": "image",
+   "quantization": "fp32",
+   "runtime": "onnxruntime",
+   "role": "objects",
+   "ramMb": 90,
+   "packs": [
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "object-detection",
+    "counting",
+    "image-classification"
+   ],
+   "notes": "Reconhece 80 tipos de objeto (classes do COCO) e só conta pessoas, sem identificar ninguém. ObjectsIT no host x86, 300 fotos do COCO val2017 fora do treino: acima de 0,65 de confiança 84 % a 97 % das detecções certas; entre 0,35 e 0,65, 41 % a 69 %, ditas como dúvida; objeto presente encontrado em 602 de 864 casos (457 com certeza). Memória medida no host ≈ 68 MB; no aparelho, pendente. Também responde \"o que é isso?\" (capacidade 77, PointedObject): ImageClassifyIT no host com 379 fotos de teste do COCO val2017 sob CC BY/BY-SA, objeto recortado: top-1 74,4 %, top-5 82,1 %; com o limite 0,85 escolhido na outra metade, responde 54,9 % e acerta 82,7 % das respostas; abaixo dele, o modelo de visão ou \"não tenho certeza\".",
+   "files": [
+    {
+     "path": "objects-tiny.onnx",
+     "url": "https://github.com/Megvii-BaseDetection/YOLOX/releases/download/0.1.1rc0/yolox_tiny.onnx",
+     "sha256": "427cc366d34e27ff7a03e2899b5e3671425c262ea2291f88bb942bc1cc70b0f7",
+     "sizeBytes": 20219662
+    }
+   ]
+  },
+  {
+   "id": "vision-classify-mobilenetv3",
+   "name": "Classificação de imagens (MobileNetV3)",
+   "family": "mobilenetv3",
+   "version": "timm mobilenetv3_large_100, ONNX opset 17 (224×224)",
+   "source": "onnxmodelzoo/mobilenetv3_large_100_Opset17@3324b67e0f03a32fefd3dfaf9617758670d5001c",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://huggingface.co/onnxmodelzoo/mobilenetv3_large_100_Opset17/blob/3324b67e0f03a32fefd3dfaf9617758670d5001c/README.md",
+   "modality": "image",
+   "quantization": "fp32",
+   "runtime": "onnxruntime",
+   "role": "classify",
+   "ramMb": 60,
+   "packs": [
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "image-classification"
+   ],
+   "notes": "Opcional: com \"Objetos pela câmera\" instalado, confirma \"o que é isso?\" (capacidade 77). Classes do ImageNet-1k; só as 312 com uma classe do COCO inequívoca dão nome (61 classes). ImageClassifyIT no host x86, 379 fotos de teste do COCO val2017 sob CC BY/BY-SA, objeto recortado: com os limites escolhidos na outra metade, responde 60,9 % e acerta 91,3 % das respostas (detector sozinho: 54,9 % e 82,7 %); 13 ms por foto no host. Memória e tempo no aparelho: pendentes.",
+   "files": [
+    {
+     "path": "mobilenetv3_large_100_Opset17.onnx",
+     "url": "https://huggingface.co/onnxmodelzoo/mobilenetv3_large_100_Opset17/resolve/3324b67e0f03a32fefd3dfaf9617758670d5001c/mobilenetv3_large_100_Opset17.onnx",
+     "sha256": "b0b785f44a068dee4ff35bd88b114d4fd17a8bd635816f8f0ee46fa8b196c29f",
+     "sizeBytes": 21919274
+    }
+   ]
+  },
+  {
+   "id": "vision-hands-mediapipe",
+   "direct": true,
+   "name": "Gestos da mão pela câmera (MediaPipe)",
+   "family": "opencv-zoo",
+   "version": "palma e mão 2023feb",
+   "source": "opencv/opencv_zoo@48b10fa505aeb51fbd127fc60a5c660040e823b7",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/handpose_estimation_mediapipe/LICENSE",
+   "modality": "image",
+   "quantization": "fp32",
+   "runtime": "onnxruntime",
+   "role": "hands",
+   "ramMb": 50,
+   "packs": [
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "hand-landmarks",
+    "gestures"
+   ],
+   "notes": "Quatro gestos (mão aberta, joia, punho, dois dedos) só com a câmera aberta pelo dono; nenhum autoriza ação sensível. GesturesIT no host x86, 372 mãos desenhadas: mão aberta 124/124, dois dedos 118/124, punho visto de costas 62/124 e nenhum gesto trocado; 9 fotos reais. Memória medida no host ≈ 30 MB; no aparelho, pendente.",
+   "files": [
+    {
+     "path": "palm.onnx",
+     "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/palm_detection_mediapipe/palm_detection_mediapipe_2023feb.onnx",
+     "sha256": "78ff51c38496b7fc8b8ebdb6cc8c1abb02fa6c38427c6848254cdaba57fcce7c",
+     "sizeBytes": 3905734
+    },
+    {
+     "path": "hand.onnx",
+     "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/handpose_estimation_mediapipe/handpose_estimation_mediapipe_2023feb.onnx",
+     "sha256": "db0898ae717b76b075d9bf563af315b29562e11f8df5027a1ef07b02bef6d81c",
+     "sizeBytes": 4099621
+    }
+   ]
+  },
+  {
+   "id": "vision-body-mediapipe",
+   "name": "Presença e postura pela câmera (MediaPipe)",
+   "family": "opencv-zoo",
+   "version": "pessoa e pose 2023mar",
+   "source": "opencv/opencv_zoo@48b10fa505aeb51fbd127fc60a5c660040e823b7",
+   "license": "Apache-2.0",
+   "licenseUrl": "https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/pose_estimation_mediapipe/LICENSE",
+   "modality": "image",
+   "quantization": "fp32",
+   "runtime": "onnxruntime",
+   "role": "body",
+   "ramMb": 90,
+   "packs": [
+    "pro",
+    "ultra"
+   ],
+   "languages": [
+    "multi"
+   ],
+   "capabilities": [
+    "body-landmarks",
+    "posture"
+   ],
+   "notes": "Presença, movimento e postura aproximada; nada de emoção, saúde ou intenção. BodyIT no host x86, 45 fotos marcadas à mão: em pé 14 certas, 1 errada e 2 sem resposta; sentado 3 certas e 3 sem resposta; amostra pequena. Memória medida no host ≈ 52 MB; no aparelho, pendente.",
+   "files": [
+    {
+     "path": "person.onnx",
+     "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/person_detection_mediapipe/person_detection_mediapipe_2023mar.onnx",
+     "sha256": "47fd5599d6fa17608f03e0eb0ae230baa6e597d7e8a2c8199fe00abea55a701f",
+     "sizeBytes": 11990159
+    },
+    {
+     "path": "pose.onnx",
+     "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/pose_estimation_mediapipe/pose_estimation_mediapipe_2023mar.onnx",
+     "sha256": "9d89c599319a18fb7d2e28451a883476164543182bafca5f09eb2cf767ed2f3f",
+     "sizeBytes": 5557238
+    }
+   ]
+  }
+ ]
+}

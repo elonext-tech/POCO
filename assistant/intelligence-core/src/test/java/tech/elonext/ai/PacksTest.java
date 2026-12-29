@@ -13,10 +13,10 @@ import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** Packs of the shipped manifest on the target (8 GB): storage limit, hardware gate and RAM residency. */
+/** Planning rules over the catalog of 0.20, kept here because it has every role: packs of that manifest on the target (8 GB): storage limit, hardware gate and RAM residency. */
 class PacksTest {
     static List<ModelSpec> manifest() throws Exception {
-        return ModelSpec.parseManifest(new String(Files.readAllBytes(Paths.get("..", "..", "app", "src", "main", "assets", "models.json")), StandardCharsets.UTF_8));
+        return ModelSpec.parseManifest(new String(Files.readAllBytes(Paths.get("src", "test", "resources", "catalogo-0.20", "models.json")), StandardCharsets.UTF_8));
     }
 
     @Test void packsFitStorageAndTheEightGigabyteBudget() throws Exception {
