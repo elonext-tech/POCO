@@ -154,4 +154,23 @@ class Assinador(unittest.TestCase):
         finally: r = subprocess.run([*ps, kit + "/configurar.ps1", "-Teste", "-Retirar", "-Pasta", casa], capture_output=True, text=True, env=env); s.assertFalse(os.path.exists(casa), r.stderr)
 
 
+    @unittest.skipIf(os.name == "nt", "é do Termux")
+    def test_no_celular_configura_uma_vez_e_depois_roda_sozinho(s):
+        kit, casa = s.d.name + "/kit-celular", s.d.name + "/casa"; os.makedirs(kit, exist_ok=True); os.makedirs(casa, exist_ok=True); s.poe(s.leve_de_teste()); origem = RAIZ + "/tools/release/assinador/celular/"
+        subprocess.run(["jar", "--create", "--file", kit + "/assinador.jar", "-C", s.d.name + "/c", "."], check=True, capture_output=True)
+        for f in (JAR, origem + "configurar.sh", origem + "rodar.sh", s.d.name + "/teste.keystore"): shutil.copy(f, kit)
+        with open(kit + "/SHA256SUMS", "w") as l: subprocess.run(["sha256sum", "assinador.jar", "apksigner.jar"], cwd=kit, check=True, stdout=l)
+        env = {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")} | {"HOME": casa, "ELX_SERVIDOR": s.url, "ELX_ALIAS": "teste", "ELX_OPCOES": f"-Delx.cert={s.cert} -Delx.cert.teste={s.cert_teste} -Delx.jwks={s.url}/jwks"}
+        os.makedirs(casa + "/bin", exist_ok=True); agenda = casa + "/bin/termux-job-scheduler"; env["PATH"] = casa + "/bin:" + env["PATH"]
+        with open(agenda, "w") as l: l.write('#!/bin/bash\n[ -x "$4" ] && echo "Scheduling Job $2: $4 - response 1"\n')
+        os.chmod(agenda, 0o700)
+        def roda(*a, senha=SENHA): return subprocess.run(["bash", *a], input=senha + "\n", capture_output=True, text=True, env=env)
+        r = roda(kit + "/configurar.sh", s.d.name + "/k.jks", s.d.name + "/base.apk", senha="errada"); s.assertNotEqual(r.returncode, 0); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))
+        r = roda(kit + "/configurar.sh", s.d.name + "/k.jks", s.d.name + "/base.apk"); tudo = r.stdout + r.stderr
+        s.assertEqual(r.returncode, 0, tudo); s.assertIn("ABCD-2345", tudo); s.assertEqual(len(s.publicadas), 1, tudo); s.assertNotIn(SENHA, tudo); s.assertNotIn(TOKEN, tudo); s.assertIn("Ligada.", tudo)
+        for f in ("senha", "credencial", "config"): s.assertEqual(os.stat(f"{casa}/.elonext-assinador/{f}").st_mode & 0o077, 0, f)
+        r = roda(casa + "/.elonext-assinador/rodar.sh"); s.assertEqual(r.returncode, 0, r.stderr); s.assertEqual(len(s.publicadas), 2)
+        r = roda(kit + "/configurar.sh", "--retirar"); s.assertEqual(r.returncode, 0, r.stderr); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))
+
+
 if __name__ == "__main__": unittest.main()
