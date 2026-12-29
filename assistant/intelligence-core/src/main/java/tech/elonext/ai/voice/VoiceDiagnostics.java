@@ -54,6 +54,8 @@ public final class VoiceDiagnostics {
         public boolean backchannel;
         public Stage failedAt = Stage.OK;
         public String reason = "";
+        /** No engine could listen to this turn, and why; empty when one did. Only for the screen of the moment. */
+        public String trouble = "";
 
         public double snrDb() { return speechDb - noiseDb; }
         public double realTimeFactor() { return speechMs <= 0 ? 0 : recognizeMs / (double) speechMs; }
