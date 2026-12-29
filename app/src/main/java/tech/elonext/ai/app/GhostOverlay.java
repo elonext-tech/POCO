@@ -233,7 +233,7 @@ final class GhostOverlay {
         clear();
         LinearLayout card = shell(GhostState.IDLE);
         android.widget.TextView top = Ui.text(c, heading, 12, Palette.ORBITAL, true), words = Ui.text(c, Text.clip(text, 900), 14, Palette.IVORY, false);
-        top.setAccessibilityHeading(true);
+        if (Build.VERSION.SDK_INT >= 28) top.setAccessibilityHeading(true);
         words.setMaxLines(8); words.setMovementMethod(new android.text.method.ScrollingMovementMethod());
         words.setPadding(0, Ui.dp(c, 4), 0, Ui.dp(c, 6));
         words.setImportantForAccessibility(core.voice().spokenAnswers() ? View.IMPORTANT_FOR_ACCESSIBILITY_YES : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);

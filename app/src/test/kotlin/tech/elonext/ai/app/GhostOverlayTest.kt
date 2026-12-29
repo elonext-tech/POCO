@@ -18,6 +18,7 @@ import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowSettings
 import org.robolectric.shadows.ShadowWindowManagerImpl
 import tech.elonext.ai.core.Response
+import tech.elonext.ai.design.GhostClip
 import tech.elonext.ai.design.GhostState
 import java.time.Duration
 
@@ -34,7 +35,11 @@ class GhostOverlayTest {
     private fun windows(): List<View> = (Shadow.extract(app.getSystemService(WindowManager::class.java)) as ShadowWindowManagerImpl).views
     private fun all(v: View): List<View> = listOf(v) + if (v is ViewGroup) (0 until v.childCount).flatMap { all(v.getChildAt(it)) } else emptyList()
 
-    @After fun clean() { GhostOverlay.stopDemonstration(); over.hide() }
+    /** As folhas ainda sendo lidas terminam aqui: o próximo teste começa com outra fila e nunca saberia delas. */
+    @After fun clean() {
+        for (c in GhostClip.values()) for (i in 0 until 500) { if (GhostFrames.ready(app, c) { }) break; Thread.sleep(5); shadowOf(Looper.getMainLooper()).idle() }
+        GhostOverlay.stopDemonstration(); over.hide()
+    }
 
     @Test fun offWithoutThePermissionAndWithTheOwnersSwitch() {
         ShadowSettings.setCanDrawOverlays(false); assertFalse(GhostOverlay.on(app))
