@@ -11,19 +11,27 @@ import java.util.*;
 
 /**
  * Versões oficiais publicadas, sem conta e sem identificar o aparelho. Reaproveita do aplicativo instalado os pedaços que não mudaram, e
- * confere cada pedaço e o arquivo inteiro. Quem instala ainda confere o certificado: o Android recusa um arquivo de outra assinatura.
+ * confere cada pedaço e o arquivo inteiro. O ELONEXT TESTE não é público: com a credencial de um aparelho ligado a uma conta, usa as rotas dela. Quem instala ainda confere o certificado: o Android recusa um arquivo de outra assinatura.
  */
 public final class NexusReleases {
     /** Até este tanto, os pedaços baixados ficam guardados para continuar depois de uma queda. Acima, custaria o dobro do espaço. */
     static final long KEEP = 120L << 20;
-    private final String base;
-    public NexusReleases(String baseUrl) {
+    private final String base; private final java.util.function.Supplier<String> token;
+    public NexusReleases(String baseUrl) { this(baseUrl, null); }
+    /** {@code token}: a credencial do aparelho, só na edição de teste. Null: tudo é público e nada identifica quem pede. */
+    public NexusReleases(String baseUrl, java.util.function.Supplier<String> token) {
+        this.token = token;
         URI u = URI.create(baseUrl); boolean here = "127.0.0.1".equals(u.getHost());
         if (!"https".equals(u.getScheme()) && !("http".equals(u.getScheme()) && here)) throw new IllegalArgumentException("a central exige https"); base = baseUrl.replaceAll("/+$", "");
     }
     /** Do mais novo ao mais antigo, só o que serve a este pacote e a este aparelho. Quem está no Beta também vê as Stable. */
     public List<NexusUpdate> published(String packageName, int sdk, String[] abis, boolean beta) throws IOException {
         List<NexusUpdate> out = new ArrayList<>();
+        if (token != null) {
+            if (token.get() == null) throw new NexusException(401, "", "Ligue este celular à sua conta para receber versões de teste.", 0);
+            Object u = MiniJson.object(new String(get("/v1/updates?platform=android&package=" + packageName + "&channel=" + (beta ? "beta" : "stable") + "&version_code=0&sdk=" + sdk + "&abi=" + String.join(",", abis), null, 1 << 20), StandardCharsets.UTF_8)).get("update");
+            if (u instanceof Map) out.add(new NexusUpdate(MiniJson.map(u))); return out;
+        }
         for (Object o : MiniJson.list(MiniJson.object(new String(get("/v1/downloads", null, 1 << 20), StandardCharsets.UTF_8)).get("items"))) {
             Map<String, Object> m = MiniJson.map(o); if (!"android".equals(m.get("platform")) || !packageName.equals(m.get("package")) || !beta && !"stable".equals(m.get("channel"))) continue;
             List<?> has = MiniJson.list(m.get("abis")); NexusUpdate u = new NexusUpdate(m); if (u.minSdk <= sdk && (has.isEmpty() || !Collections.disjoint(has, Arrays.asList(abis)))) out.add(u);
@@ -72,14 +80,14 @@ public final class NexusReleases {
     }
     private static File[] files(File d) { File[] f = d.listFiles(); return f == null ? new File[0] : f; }
     private byte[] fetch(NexusUpdate u, long from, int n) throws IOException {
-        for (int i = 0; ; i++) try { byte[] b = get("/v1/downloads/" + u.id, "bytes=" + from + "-" + (from + n - 1), n); if (b.length != n) throw new EOFException("o download parou antes do fim"); return b; }
+        for (int i = 0; ; i++) try { byte[] b = get((token == null ? "/v1/downloads/" : "/v1/updates/") + u.id, "bytes=" + from + "-" + (from + n - 1), n); if (b.length != n) throw new EOFException("o download parou antes do fim"); return b; }
             catch (NexusException e) { if (e.status < 500 || i == 3) throw e; pause(i); } catch (IOException e) { if (i == 3) throw e; pause(i); }
     }
     private static void pause(int i) throws IOException { try { Thread.sleep(500L << i); } catch (InterruptedException e) { Thread.currentThread().interrupt(); throw new InterruptedIOException(); } }
     private byte[] get(String path, String range, int max) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(base + path).openConnection();
         try {
-            c.setConnectTimeout(8000); c.setReadTimeout(30_000); c.setInstanceFollowRedirects(false); c.setUseCaches(false); if (range != null) c.setRequestProperty("Range", range);
+            c.setConnectTimeout(8000); c.setReadTimeout(30_000); c.setInstanceFollowRedirects(false); c.setUseCaches(false); if (range != null) c.setRequestProperty("Range", range); String t = token == null ? null : token.get(); if (t != null) c.setRequestProperty("Authorization", "Bearer " + t);
             int code = c.getResponseCode(); if (code != (range == null ? 200 : 206)) throw new NexusException(code, code == 429 ? "rate_limited" : "", code == 404 ? "Esta versão não está mais disponível." : code == 429 ? "O limite de downloads de hoje acabou. Tente amanhã." : "A central não entregou a versão.", 0);
             ByteArrayOutputStream o = new ByteArrayOutputStream(Math.min(max, 2 << 20)); byte[] b = new byte[64 << 10]; try (InputStream in = c.getInputStream()) { for (int n; (n = in.read(b)) > 0; ) { if (o.size() + n > max) throw new IOException("a resposta veio maior que o anunciado"); o.write(b, 0, n); } } return o.toByteArray();
         } finally { c.disconnect(); }

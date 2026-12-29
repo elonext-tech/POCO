@@ -34,8 +34,12 @@ final class AudioPlayer implements SpeechOutput.Player {
 
     void setOnFocusLost(Runnable r) { onFocusLost = r; }
 
+    /**
+     * The media volume, the one the volume keys and "aumenta o volume" change. Android 17 gave USAGE_ASSISTANT a volume of its
+     * own that those keys do not reach: with it at zero every answer was written to the speaker and none was heard.
+     */
     static AudioAttributes attrs() {
-        return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANT)
+        return new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
     }
 
@@ -56,13 +60,24 @@ final class AudioPlayer implements SpeechOutput.Player {
 
     interface Levels { void onLevel(float rms); }
     private volatile Levels levels;
+    /** Told once per answer when Android is going to swallow it: {@link #SILENT} or {@link #REFUSED}. */
+    static final String SILENT = "volume no zero", REFUSED = "som recusado pelo Android";
+    private volatile java.util.function.Consumer<String> onUnheard;
+    private volatile boolean checked;
+    void setOnUnheard(java.util.function.Consumer<String> c) { onUnheard = c; }
+
+    /** Null when it will be heard. {@code granted} is Android's answer to the request for the sound. */
+    static String unheard(AudioManager am, boolean granted) {
+        if (am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0 || am.isStreamMute(AudioManager.STREAM_MUSIC)) return SILENT;
+        return granted ? null : REFUSED;
+    }
 
     /** Receives the RMS of each block as it is written (the character shows the voice actually played). */
     void setLevels(Levels l) { levels = l; }
 
     @Override public void arm() { stopped = false; }
 
-    @Override public void idle() { am.abandonAudioFocusRequest(focus); }
+    @Override public void idle() { checked = false; am.abandonAudioFocusRequest(focus); }
 
     @Override public void play(float[] pcm, int rate) {
         playing.lock();
@@ -77,7 +92,13 @@ final class AudioPlayer implements SpeechOutput.Player {
     private void playLocked(float[] pcm, int rate) {
         AudioTrack t = track(rate);
         if (t == null || stopped) return;
-        am.requestAudioFocus(focus);
+        boolean granted = am.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_FAILED;
+        if (!checked) {
+            checked = true;
+            String why = unheard(am, granted);
+            java.util.function.Consumer<String> c = onUnheard;
+            if (why != null && c != null) c.accept(why);
+        }
         t.setVolume(volume);
         t.play();
         long start = t.getPlaybackHeadPosition() & 0xffffffffL;
@@ -109,7 +130,7 @@ final class AudioPlayer implements SpeechOutput.Player {
     @Override public void pause(int ms) { long end = System.currentTimeMillis() + ms; while (!stopped && System.currentTimeMillis() < end) sleep(10); }
 
     @Override public void stop() {
-        stopped = true;
+        stopped = true; checked = false;
         synchronized (this) { if (track != null) { try { track.pause(); track.flush(); } catch (IllegalStateException ignored) { } } }
         am.abandonAudioFocusRequest(focus);
     }

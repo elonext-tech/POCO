@@ -1,5 +1,14 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.20.0 (em homologação)
+
+- As respostas saem pelo volume de mídia, o mesmo das teclas do celular. O Android 17 separou um volume só para assistentes, que as teclas não alcançam: com ele baixo, a resposta saía sem ser ouvida.
+- Se o volume estiver no zero, ou se o Android recusar o som, o ELONEXT avisa na tela em vez de parecer que não respondeu.
+- Uma frase que a voz TITAN ou NOVA não consiga dizer passa para a voz do celular na hora. Antes ela sumia em silêncio.
+- "Ouvindo" aparece só quando você chama ou toca no robô. Antes aparecia com qualquer conversa por perto, sem que houvesse pedido a responder.
+- Quando você chama e o pedido não é entendido, o ELONEXT diz "Não entendi. Pode repetir?", uma vez só.
+- O ELONEXT TESTE passa a ter sempre a mesma assinatura e atualiza por cima, sem perder dados. Quem tem um ELONEXT Teste anterior precisa desinstalar o de teste uma última vez; o ELONEXT oficial não é afetado.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.19.0 (em homologação)
 
 - Busca, perfil e mensagens dentro dos aplicativos: "procura receitas no Instagram", "abre o perfil da nasa no TikTok", "abre minhas mensagens do Instagram". Vale para Instagram, TikTok, Facebook, X, Telegram, Pinterest, LinkedIn, Netflix, Mercado Livre, Shopee, Amazon, Play Store e mapa. Sem o aplicativo, abre no navegador e diz isso.

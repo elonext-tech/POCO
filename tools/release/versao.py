@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Escolhe a versão da compilação e tira as novidades do CHANGELOG. Uso: versao.py SERVIDOR PASTA_DE_SAIDA
+"""Escolhe a versão da compilação e tira as novidades do CHANGELOG. Uso: versao.py SERVIDOR PASTA_DE_SAIDA PACOTE
 
-Vale a de app/VERSION. Se ela já foi publicada em qualquer canal, usa a seguinte, sem ninguém editar nada: o Android só aceita número maior.
+Vale a de app/VERSION. Se ela já foi publicada para o mesmo pacote, usa a seguinte, sem ninguém editar nada: o Android só aceita número maior.
 """
 import json, os, re, sys, urllib.request
 
@@ -19,6 +19,11 @@ def proxima(v, publicadas):
     return v
 
 
+def usados(central, pacote):
+    """last_codes traz o maior número de cada pacote, mesmo retirado; a lista pública, só o que está no ar."""
+    return [central["last_codes"][pacote]] if pacote in central.get("last_codes", {}) else [i["version_code"] for i in central["items"] if i["package"] == pacote]
+
+
 def novidades(texto, limite=3500):
     """Os itens da primeira versão do aplicativo no histórico, sem o que está entre crases, que é para quem desenvolve."""
     m = re.search(r"^## Aplicativo.*?\n(.*?)(?=^## |\Z)", texto, re.S | re.M)
@@ -27,10 +32,10 @@ def novidades(texto, limite=3500):
 
 
 def main():
-    servidor, saida = sys.argv[1:]
+    servidor, saida, pacote = sys.argv[1:]
     with open(os.path.join(RAIZ, "app/VERSION"), encoding="utf-8") as f: atual = [int(x) for x in f.read().strip().split(".")]
-    with urllib.request.urlopen(urllib.request.Request(servidor + "/v1/downloads", headers={"user-agent": "elonext-release"}), timeout=30) as r: itens = json.load(r)["items"]
-    v = proxima(atual, [i["version_code"] for i in itens if i["platform"] == "android"]); nome, antes = ".".join(map(str, v)), ".".join(map(str, atual))
+    with urllib.request.urlopen(urllib.request.Request(servidor + "/v1/downloads", headers={"user-agent": "elonext-release"}), timeout=30) as r: central = json.load(r)
+    v = proxima(atual, usados(central, pacote)); nome, antes = ".".join(map(str, v)), ".".join(map(str, atual))
     if nome != antes:
         for arquivo in ("app/VERSION", "assistant/integration/elonext-bridge.json"):
             p = os.path.join(RAIZ, arquivo)

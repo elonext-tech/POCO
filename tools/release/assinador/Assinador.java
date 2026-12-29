@@ -25,13 +25,16 @@ import java.util.zip.*;
  * Antes de assinar, confere sem confiar na central: a declaração assinada pelo GitHub diz qual repositório, ramo e fluxo produziram exatamente
  * este arquivo. Depois confere pacote, versão, depuração, cada modelo com o catálogo de dentro do APK e, no fim, o certificado oficial.
  *
+ * O Stable é o ELONEXT, com a chave oficial. O Beta é o ELONEXT TESTE, outro aplicativo, com a chave só dele, que fica em teste.keystore ao
+ * lado da pasta: uma chave nunca assina o pacote da outra.
+ *
  * preparar BASE PASTA: guarda os modelos do último APK completo, para não baixá-los nem enviá-los de novo.
  * parear SERVIDOR NOME: pede a autorização; escreve o código em stderr e a credencial em stdout.
  * conferir: lê de stdin o caminho da chave, o alias e a senha. esperar SERVIDOR: lê a credencial e espera o dono autorizar.
  * rodar SERVIDOR PASTA: lê de stdin, uma por linha, a credencial, o caminho da chave, o alias e a senha.
  */
 public final class Assinador {
-    static final String CERT = System.getProperty("elx.cert", "83d622d4d5dfe863a9df56ed645c404360606044a9af91d621c85b1aa7cf79a5"), PACOTE = "tech.elonext.ai", MODELOS = "assets/modelos/";
+    static final String CERT = System.getProperty("elx.cert", "83d622d4d5dfe863a9df56ed645c404360606044a9af91d621c85b1aa7cf79a5"), CERT_TESTE = System.getProperty("elx.cert.teste", "fbadd5b3231cad41519cdf119d9ddf2aef961229a377e3783e8ed265537b6aff"), PACOTE = "tech.elonext.ai", PACOTE_TESTE = PACOTE + ".homologacao", MODELOS = "assets/modelos/";
     static final String EMISSOR = "https://token.actions.githubusercontent.com", CHAVES = System.getProperty("elx.jwks", EMISSOR + "/.well-known/jwks");
     static final Map<String, String[]> ORIGENS = Map.of("android", new String[] {"1507911531", "elonext-tech/poco/.github/workflows/versao.yml"}, "windows", new String[] {"1515089211", "elonext-tech/elonext-nexus/.github/workflows/versao-computador.yml"});
     static final Map<String, String> RAMOS = Map.of("stable", "refs/heads/main", "beta", "refs/heads/claude/intelligent-wright-0x9t47");
@@ -67,35 +70,40 @@ public final class Assinador {
     static String[] linhas(int n) throws IOException { BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)); String[] l = new String[n]; for (int i = 0; i < n; i++) if ((l[i] = in.readLine()) == null) throw new Recusa("Faltam dados na entrada."); l[0] = l[0].replace("\ufeff", ""); return l; }
     static void rodar(String servidor, Path pasta) throws Exception {
         registro = pasta.resolve("registro.txt"); if (Files.exists(registro) && Files.size(registro) > 200_000) Files.delete(registro);
-        String[] l = linhas(4); String credencial = l[0]; ApkSigner.SignerConfig quem = chave(Path.of(l[1]), l[2], l[3].toCharArray());   // confere a chave antes de baixar qualquer coisa
+        String[] l = linhas(4); String credencial = l[0]; ApkSigner.SignerConfig oficial = chave(Path.of(l[1]), l[2], l[3].toCharArray());   // confere a chave antes de baixar qualquer coisa
         boolean falhou = false;
         for (String plataforma : List.of("android", "windows")) {
             Map<?, ?> estado = objeto(pede(servidor + "/v1/publisher?platform=" + plataforma, "GET", credencial, null)); if (!"on".equals(estado.get("state"))) throw new Recusa("O painel ainda não autorizou este computador.");
-            for (Object o : (List<?>) estado.get("builds")) try { publica(servidor, credencial, pasta, (Map<?, ?>) o, quem); } catch (Recusa x) { falhou = true; diz("RECUSADA " + ((Map<?, ?>) o).get("version_name") + ": " + x.getMessage()); }
+            for (Object o : (List<?>) estado.get("builds")) try { publica(servidor, credencial, pasta, (Map<?, ?>) o, oficial); } catch (Recusa x) { falhou = true; diz("RECUSADA " + ((Map<?, ?>) o).get("version_name") + ": " + x.getMessage()); }
         }
         diz(falhou ? "Terminou com recusa." : "Em dia."); if (falhou) System.exit(1);
     }
-    static ApkSigner.SignerConfig chave(Path arquivo, String alias, char[] senha) throws Exception {
+    static ApkSigner.SignerConfig chave(Path arquivo, String alias, char[] senha) throws Exception { return chave(arquivo, alias, senha, CERT, "Esta não é a chave oficial. Nada foi assinado."); }
+    /** A senha desta é a padrão do Android: quem guarda o aplicativo de teste é o arquivo, que não vai para o repositório. */
+    static ApkSigner.SignerConfig deTeste(Path pasta) throws Exception {
+        Path f = pasta.toAbsolutePath().resolveSibling("teste.keystore"); if (!Files.exists(f)) throw new Recusa("falta a chave do ELONEXT TESTE neste computador. Rode a configuração do kit mais recente.");
+        return chave(f, "androiddebugkey", "android".toCharArray(), CERT_TESTE, "Esta não é a chave do ELONEXT TESTE. Nada foi assinado.");
+    }
+    static ApkSigner.SignerConfig chave(Path arquivo, String alias, char[] senha, String certificado, String outra) throws Exception {
         KeyStore k; try { k = KeyStore.getInstance(arquivo.toFile(), senha); } catch (IOException x) { throw new Recusa("A chave não abriu. Confira o arquivo e a senha."); }
         PrivateKey p; try { p = (PrivateKey) k.getKey(alias, senha); } catch (UnrecoverableKeyException x) { throw new Recusa("A senha não abre a chave " + alias + "."); } X509Certificate c = (X509Certificate) k.getCertificate(alias);
-        if (p == null || c == null) throw new Recusa("O arquivo não tem a chave " + alias + "."); if (!hex(c.getEncoded()).equals(CERT)) throw new Recusa("Esta não é a chave oficial. Nada foi assinado.");
+        if (p == null || c == null) throw new Recusa("O arquivo não tem a chave " + alias + "."); if (!hex(c.getEncoded()).equals(certificado)) throw new Recusa(outra);
         return new ApkSigner.SignerConfig.Builder("ELONEXT", new KeyConfig.Jca(p), List.of(c)).build();
     }
-    static void publica(String servidor, String credencial, Path pasta, Map<?, ?> b, ApkSigner.SignerConfig quem) throws Exception {
-        String plataforma = (String) b.get("platform"), canal = (String) b.get("channel"), nome = (String) b.get("version_name"), soma = (String) b.get("sha256"); long codigo = (Long) b.get("version_code"), tamanho = (Long) b.get("size");
+    static void publica(String servidor, String credencial, Path pasta, Map<?, ?> b, ApkSigner.SignerConfig oficial) throws Exception {
+        String plataforma = (String) b.get("platform"), canal = (String) b.get("channel"), nome = (String) b.get("version_name"), soma = (String) b.get("sha256"), pacote = canal.equals("stable") ? PACOTE : PACOTE_TESTE; long codigo = (Long) b.get("version_code"), tamanho = (Long) b.get("size");
         diz("Conferindo " + plataforma + " " + nome + " (" + canal + ").");
         origem((String) b.get("proof"), plataforma, canal, soma);
-        Path leve = pasta.resolve("entrada.tmp"), junto = pasta.resolve("junto.tmp"), pronto = pasta.resolve("ELONEXT-" + nome + (plataforma.equals("android") ? "-oficial-arm64.apk" : "-setup.exe"));
+        Path leve = pasta.resolve("entrada.tmp"), junto = pasta.resolve("junto.tmp"), pronto = pasta.resolve(!plataforma.equals("android") ? "ELONEXT.exe" : canal.equals("stable") ? "ELONEXT.apk" : "ELONEXT-TESTE.apk");
         try {
             try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(leve))) { for (Object h : (List<?>) b.get("hashes")) { byte[] p = bytes(servidor + "/v1/publisher/builds/" + h, credencial); if (!hex(p).equals(h)) throw new Recusa("um pedaço chegou diferente."); out.write(p); } }
             if (Files.size(leve) != tamanho || !hex(leve).equals(soma)) throw new Recusa("o arquivo não é o que o GitHub declarou.");
             if (plataforma.equals("android")) {
-                Zip z = new Zip(leve); ByteBuffer m = z.manifesto(); if (!PACOTE.equals(ApkUtils.getPackageNameFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)))) throw new Recusa("o pacote não é o oficial.");
+                Zip z = new Zip(leve); ByteBuffer m = z.manifesto(); if (!pacote.equals(ApkUtils.getPackageNameFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)))) throw new Recusa("o aplicativo de dentro não é o deste canal.");
                 if (ApkUtils.getLongVersionCodeFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)) != codigo) throw new Recusa("a versão de dentro do APK é outra."); if (ApkUtils.getDebuggableFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN))) throw new Recusa("é uma compilação de depuração.");
-                juntar(leve, pasta, junto); assina(junto, pronto, quem);
+                juntar(leve, pasta, junto); if (canal.equals("stable")) assina(junto, pronto, oficial, CERT); else assina(junto, pronto, deTeste(pasta), CERT_TESTE);
             } else Files.move(leve, pronto, StandardCopyOption.REPLACE_EXISTING);
             envia(servidor, credencial, pronto, plataforma, canal, nome, (String) b.get("notes")); diz("PUBLICADA " + plataforma + " " + nome + " no canal " + canal + ". SHA-256 " + hex(pronto));
-            try (DirectoryStream<Path> d = Files.newDirectoryStream(pasta, plataforma.equals("android") ? "ELONEXT-*-oficial-arm64.apk" : "ELONEXT-*-setup.exe")) { for (Path p : d) if (!p.equals(pronto)) Files.delete(p); }   // só os que este programa gravou, na pasta dele
         } finally { Files.deleteIfExists(leve); Files.deleteIfExists(junto); }
     }
     static void envia(String servidor, String credencial, Path f, String plataforma, String canal, String nome, String novidades) throws Exception {
@@ -175,9 +183,9 @@ public final class Assinador {
         for (Entrada e : modelos.entradas) { Map<?, ?> f = catalogo.get(e.nome); MessageDigest d = MessageDigest.getInstance("SHA-256"); long n = 0; try (InputStream in = modelos.abre(e)) { byte[] b = new byte[1 << 16]; for (int k; (k = in.read(b)) > 0; n += k) d.update(b, 0, k); }
             if (f == null || !hexa(d.digest()).equals(f.get("sha256")) || !Objects.equals(f.get("sizeBytes"), n)) throw new Recusa("o modelo " + e.nome.substring(MODELOS.length()) + " não é o do catálogo desta versão. Rode a configuração de novo com o APK completo mais recente."); }
     }
-    static void assina(Path entra, Path sai, ApkSigner.SignerConfig quem) throws Exception {
+    static void assina(Path entra, Path sai, ApkSigner.SignerConfig quem, String certificado) throws Exception {
         try { new ApkSigner.Builder(List.of(quem)).setInputApk(entra.toFile()).setOutputApk(sai.toFile()).setV1SigningEnabled(false).setV2SigningEnabled(true).setV3SigningEnabled(true).setV4SigningEnabled(false).setDebuggableApkPermitted(false).build().sign();
-            ApkVerifier.Result r = new ApkVerifier.Builder(sai.toFile()).build().verify(); if (!r.isVerified() || r.getSignerCertificates().size() != 1 || !hex(r.getSignerCertificates().get(0).getEncoded()).equals(CERT)) throw new Recusa("a assinatura não passou na conferência.");
+            ApkVerifier.Result r = new ApkVerifier.Builder(sai.toFile()).build().verify(); if (!r.isVerified() || r.getSignerCertificates().size() != 1 || !hex(r.getSignerCertificates().get(0).getEncoded()).equals(certificado)) throw new Recusa("a assinatura não passou na conferência.");
         } catch (Exception x) { Files.deleteIfExists(sai); throw x; }
     }
 

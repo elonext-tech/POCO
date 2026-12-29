@@ -40,7 +40,11 @@ class OtherAppsTest {
         val ours = app.packageName
         for (address in listOf("file:///data/data/$ours/databases/elonext.db", "file:///sdcard/a.png", "content://$ours.files/rosto.bin", "content://10@$ours.files/rosto.bin", "http://exemplo.com/a.png"))
             assertNull(address, image(address))
-        assertEquals("content://media/external/images/1", image("content://media/external/images/1")?.dataString)
+        assertNull("a imagem abriu sem o dono confirmar", image("content://media/external/images/1"))
+        val ask = org.robolectric.shadows.ShadowDialog.getLatestDialog() as android.app.AlertDialog
+        ask.getButton(android.app.AlertDialog.BUTTON_POSITIVE).performClick()
+        shadowOf(android.os.Looper.getMainLooper()).idle()
+        assertEquals("content://media/external/images/1", shadowOf(app).nextStartedActivity?.dataString)
     }
 
     @Test fun sharedTextWaitsForTheOwner() =

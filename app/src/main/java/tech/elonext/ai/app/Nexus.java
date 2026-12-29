@@ -35,7 +35,7 @@ final class Nexus {
 
     final NexusClient client;
     private final Core core;
-    private final NexusTokenStore tokens;
+    final NexusTokenStore tokens;
     private final NexusSync sync;
     private volatile String problem = "";
 

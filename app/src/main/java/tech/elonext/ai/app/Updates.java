@@ -32,11 +32,11 @@ import tech.elonext.nexus.NexusUpdate;
 /**
  * New versions of the app itself, from the official centre: it says there is one, downloads only what changed, checks every piece and
  * hands the file to Android, which asks the owner whatever it wants to ask and refuses another signature. No account is needed and
- * nothing about the phone is sent. Memories, settings and accounts are not touched: it installs over the current version.
+ * nothing about the phone is sent. The test edition is another app with its own channel, seen only by a phone linked to an account. Memories, settings and accounts are not touched: it installs over the current version.
  */
 final class Updates {
     static final String SCREEN = "Atualizações", CHANNEL = "updates", ACTION = "tech.elonext.ai.app.INSTALLED";
-    private static final String BETA = "update_beta", TELL = "update_tell", TOLD = "update_told";
+    private static final String TELL = "update_tell", TOLD = "update_told";
     static final int NOTE = 4106;
     enum Step { IDLE, LOOKING, DOWNLOADING, INSTALLING }
 
@@ -50,11 +50,9 @@ final class Updates {
     private volatile boolean stop, looked;
     private volatile Runnable onChange;
 
-    Updates(Core core, Context c, String server) { this.core = core; app = c.getApplicationContext(); releases = new NexusReleases(server); }
+    Updates(Core core, Context c, String server) { this.core = core; app = c.getApplicationContext(); releases = official(app) ? new NexusReleases(server) : new NexusReleases(server, () -> core.nexus.tokens.load()); }
 
-    boolean beta() { return core.prefs.getBoolean(BETA, false); }
     boolean tells() { return core.prefs.getBoolean(TELL, true); }
-    /** The test edition has another package: the centre has nothing to offer it. */
     static boolean official(Context c) { return "tech.elonext.ai".equals(c.getPackageName()); }
     NexusUpdate newer() { return NexusReleases.newer(all, BuildConfig.VERSION_CODE); }
     private void change(Step s, String text) { step = s; said = text; changed(); }
@@ -62,7 +60,7 @@ final class Updates {
 
     /** Blocks: only off the screen's thread. */
     NexusUpdate look() throws IOException {
-        all = releases.published(app.getPackageName(), Build.VERSION.SDK_INT, Build.SUPPORTED_ABIS, beta()); looked = true;
+        all = releases.published(app.getPackageName(), Build.VERSION.SDK_INT, Build.SUPPORTED_ABIS, !official(app)); looked = true;
         return newer();
     }
 
@@ -71,6 +69,7 @@ final class Updates {
         change(Step.LOOKING, "Procurando...");
         core.ioThread.execute(() -> {
             try { change(Step.IDLE, look() == null ? "Você já está na versão mais nova." : ""); }
+            catch (tech.elonext.nexus.NexusException e) { change(Step.IDLE, e.status == 401 ? "Entre na sua conta para receber versões de teste." : "Não consegui falar com a central. Tente de novo."); }
             catch (IOException e) { change(Step.IDLE, "Não consegui falar com a central. Confira a internet e tente de novo."); }
         });
     }
@@ -170,7 +169,7 @@ final class Updates {
     // ------------------------------------------------------------------ once a day, a notice
     static void schedule(Context c) {
         JobScheduler js = c.getSystemService(JobScheduler.class);
-        if (js == null || !official(c) || js.getPendingJob(Check.ID) != null) return;
+        if (js == null || js.getPendingJob(Check.ID) != null) return;
         js.schedule(new JobInfo.Builder(Check.ID, new ComponentName(c, Check.class)).setPeriodic(24 * 3_600_000L).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setRequiresBatteryNotLow(true).setPersisted(true).build());
     }
     public static final class Check extends JobService {
@@ -207,7 +206,6 @@ final class Updates {
         col.addView(now);
         LinearLayout set = Ui.group(col, "Como receber");
         set.addView(Ui.switchRow(a, R.drawable.ic_bell, "Avisar quando sair versão nova", on -> on ? "Procuro uma vez por dia, sem enviar nada seu" : "Só quando você procurar", u.tells(), on -> core.prefs.edit().putBoolean(TELL, on).apply()));
-        set.addView(Ui.switchRow(a, R.drawable.ic_info, "Receber versões Beta", on -> on ? "Chegam antes e podem ter falhas" : "Só as versões estáveis", u.beta(), on -> { core.prefs.edit().putBoolean(BETA, on).apply(); u.all = Collections.emptyList(); u.lookNow(); }));
         Runnable[] draw = new Runnable[1];
         draw[0] = () -> { if (!a.isDestroyed()) { now.removeAllViews(); u.state(a, now); } };
         java.util.concurrent.atomic.AtomicLong last = new java.util.concurrent.atomic.AtomicLong();
@@ -222,13 +220,13 @@ final class Updates {
             @Override public void onViewDetachedFromWindow(View v) { u.onChange = null; }
         });
         draw[0].run();
-        if (!u.looked && official(a)) u.lookNow();
+        if (!u.looked) u.lookNow();
         return root[0];
     }
 
     private void state(MainActivity a, LinearLayout col) {
         Ui.intro(col, "ELONEXT " + BuildConfig.VERSION_NAME, "A versão instalada neste celular.");
-        if (!official(a)) { Ui.add(col, Ui.card(a, Ui.label(a, "Versão de teste"), Ui.body(a, "Esta edição fica ao lado da oficial e não se atualiza sozinha."))); return; }
+        if (!official(a)) Ui.add(col, Ui.body(a, "Este é o ELONEXT TESTE. Ele fica ao lado do oficial, com dados separados."));
         NexusUpdate n = newer();
         if (step == Step.DOWNLOADING || step == Step.INSTALLING) {
             ProgressBar bar = Ui.progress(a);

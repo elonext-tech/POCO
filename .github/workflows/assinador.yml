@@ -18,5 +18,5 @@ jobs:
         run: |
           export JAVA_HOME="$JAVA_HOME_21_X64"; export PATH="$(cygpath "$JAVA_HOME")/bin:/c/Program Files/Git/usr/bin:$PATH"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" --install "build-tools;37.0.0" "platforms;android-37.0" > /dev/null || true
-          ./gradlew --console=plain :app:assembleRelease
-          python -m unittest discover -v -s tests/release
+          ./gradlew --console=plain -PelonextUnsigned :app:assembleRelease :app:assembleDebug
+          for tipo in release debug; do ELX_APK="app/build/outputs/apk/$tipo/app-$tipo-unsigned.apk" python -m unittest discover -v -s tests/release; done

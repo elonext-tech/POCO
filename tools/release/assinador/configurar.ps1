@@ -18,6 +18,7 @@ if (-not $java) { $c = Get-Command java -ErrorAction SilentlyContinue; if ($c) {
 if (-not $java) { throw "Falta o Java 11 ou mais novo neste computador." }
 New-Item -ItemType Directory -Force "$Pasta/versoes" | Out-Null
 foreach ($f in "assinador.jar", "apksigner.jar", "rodar.ps1") { Copy-Item "$PSScriptRoot/$f" $Pasta -Force }
+if (Test-Path "$PSScriptRoot/teste.keystore") { Copy-Item "$PSScriptRoot/teste.keystore" $Pasta -Force }
 $OutputEncoding = New-Object System.Text.UTF8Encoding $false
 $cp = "$Pasta/apksigner.jar$([IO.Path]::PathSeparator)$Pasta/assinador.jar"
 function Assinador { $input | & $java -Xmx768m -cp $cp Assinador @args; if ($LASTEXITCODE -ne 0) { throw "Parou no passo '$($args[0])'. Nada foi publicado." } }
@@ -31,7 +32,7 @@ $senha | ConvertFrom-SecureString | Set-Content "$Pasta/senha.dat" -Encoding asc
 
 "2 de 4. Guardando os modelos do ultimo APK completo, para enviar so o que mudar."
 if (-not $Base) {
-    $achei = Get-ChildItem $PSScriptRoot, "$HOME/Downloads", "$HOME/Desktop" -Recurse -File -Filter "ELONEXT-*.apk" -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 200MB } | Sort-Object LastWriteTime | Select-Object -Last 1
+    $achei = Get-ChildItem $PSScriptRoot, "$HOME/Downloads", "$HOME/Desktop" -Recurse -File -Filter "ELONEXT*.apk" -ErrorAction SilentlyContinue | Where-Object { $_.Length -gt 200MB } | Sort-Object LastWriteTime | Select-Object -Last 1
     if ($achei) { $Base = $achei.FullName }
 }
 if (-not $Base) {

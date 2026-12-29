@@ -11,8 +11,8 @@ import android.widget.Toast;
  * Objetivo 18: continuidade entre aplicativos iniciada pelo proprietário, só com APIs oficiais do Android (nenhum
  * serviço de acessibilidade). Recebe "Compartilhar" de texto ou imagem e "Perguntar ao ELONEXT" no menu do texto
  * selecionado (ACTION_PROCESS_TEXT). O texto vira o assunto da conversa ({@code Intelligence.noteShared}: limitado,
- * segredos redigidos, só na conversa); a imagem abre a visão sem câmera. O texto só entra
- * depois que o dono o vê e confirma: outro aplicativo em primeiro plano pode abrir esta tela sozinho.
+ * segredos redigidos, só na conversa); a imagem abre a visão sem câmera. Os dois só entram
+ * depois que o dono confirma: outro aplicativo em primeiro plano pode abrir esta tela sozinho.
  */
 public final class ShareEntry extends Activity {
     @Override protected void onCreate(Bundle saved) {
@@ -26,8 +26,10 @@ public final class ShareEntry extends Activity {
         String type = i.getType() == null ? "" : i.getType();
         Uri image = Intent.ACTION_SEND.equals(i.getAction()) && type.startsWith("image/") ? stream(i) : null;
         if (image != null) {   // the vision flow with this picture, no camera
-            startActivity(VisionActivity.picture(this, image, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
-            return false;
+            Ui.dialog(this).setTitle("Analisar esta imagem?").setMessage("Ela foi enviada por outro aplicativo. A análise acontece no celular.")
+                .setPositiveButton("Analisar", (d, w) -> startActivity(VisionActivity.picture(this, image, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)))
+                .setNegativeButton("Descartar", null).setOnDismissListener(d -> finish()).show();
+            return true;
         }
         CharSequence text = Intent.ACTION_PROCESS_TEXT.equals(i.getAction()) ? i.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
             : Intent.ACTION_SEND.equals(i.getAction()) ? i.getCharSequenceExtra(Intent.EXTRA_TEXT) : null;

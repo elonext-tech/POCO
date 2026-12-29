@@ -31,25 +31,31 @@ class UpdatesTest {
     @Before fun up() {
         server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
         server.createContext("/") { x -> asked = x.requestURI.toString() + (x.requestHeaders.getFirst("Authorization") ?: "")
-            val b = """{"items":[${item(99990, "99.9.0", "stable")},${item(99991, "99.9.1", "beta")}]}""".toByteArray(); x.sendResponseHeaders(200, b.size.toLong()); x.responseBody.write(b); x.close() }
+            val b = if (x.requestURI.path == "/v1/updates") """{"update":${item(99991, "99.9.1", "beta")}}""".toByteArray() else """{"items":[${item(99990, "99.9.0", "stable")},${item(99991, "99.9.1", "beta")}]}""".toByteArray(); x.sendResponseHeaders(200, b.size.toLong()); x.responseBody.write(b); x.close() }
         server.start()
     }
-    @After fun down() { server.stop(0); core.prefs.edit().clear().commit() }
+    @After fun down() { server.stop(0); core.nexus.tokens.save(null); core.prefs.edit().clear().commit() }
     private fun updates() = Updates(core, app, "http://127.0.0.1:${server.address.port}")
 
-    @Test fun findsWithoutAnAccountAndRespectsTheChannel() {
+    @Test fun eachEditionSeesOnlyItsOwnChannel() {
         val u = updates()
-        assertEquals("99.9.0", u.look()!!.versionName)
-        assertEquals("nada sobre o aparelho sai no pedido", "/v1/downloads", asked)
-        core.prefs.edit().putBoolean("update_beta", true).commit()
-        assertEquals("99.9.1", u.look()!!.versionName)
+        if (Updates.official(app)) {
+            assertEquals("99.9.0", u.look()!!.versionName)
+            assertEquals("nada sobre o aparelho sai no pedido", "/v1/downloads", asked)
+        } else {
+            assertThrows(java.io.IOException::class.java) { u.look() }
+            assertNull("sem conta, a edição de teste nem pergunta", asked)
+            core.nexus.tokens.save("nxd_teste")
+            assertEquals("99.9.1", u.look()!!.versionName)
+            assertTrue(asked, asked!!.contains("channel=beta") && asked!!.endsWith("Bearer nxd_teste"))
+        }
     }
 
     @Test fun announcesEachVersionOnce() {
         if (android.os.Build.VERSION.SDK_INT >= 33) shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
-        val u = updates(); val nm = shadowOf(app.getSystemService(NotificationManager::class.java)); val v = u.look()!!
+        val u = updates(); val nm = shadowOf(app.getSystemService(NotificationManager::class.java)); if (!Updates.official(app)) core.nexus.tokens.save("nxd_teste"); val v = u.look()!!
         u.tell(v); assertEquals(1, nm.size())
-        nm.getNotification(Updates.NOTE)!!.let { assertTrue(it.extras.getString("android.title")!!.contains("99.9.0")) }
+        nm.getNotification(Updates.NOTE)!!.let { assertTrue(it.extras.getString("android.title")!!.contains(v.versionName)) }
         app.getSystemService(NotificationManager::class.java).cancelAll(); u.tell(v); assertEquals("repetiu o aviso", 0, nm.size())
     }
 
@@ -66,7 +72,7 @@ class UpdatesTest {
     @Test fun oneCheckADayAndTheNoticeOpensTheScreen() {
         Updates.schedule(app); Updates.schedule(app)
         val jobs = app.getSystemService(JobScheduler::class.java).allPendingJobs.filter { it.id == Updates.Check.ID }
-        assertEquals(if (Updates.official(app)) 1 else 0, jobs.size)
+        assertEquals(1, jobs.size)
         assertEquals(Updates.SCREEN, MainActivity.screenFor(Intent().putExtra("screen", "atualizacoes")))
         assertNotNull(Navigation.find(Updates.SCREEN))
     }

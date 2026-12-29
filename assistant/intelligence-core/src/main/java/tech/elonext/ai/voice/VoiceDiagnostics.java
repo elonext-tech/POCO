@@ -20,6 +20,8 @@ public final class VoiceDiagnostics {
     public enum Stage { CAPTURE, DETECTION, SPEAKER, RECOGNITION, WAKE, INTERPRETATION, EXECUTION, OK }
 
     public static final class Turn {
+        /** Said to the assistant (an open conversation or a tap), not just heard while waiting for the name. Not stored. */
+        public boolean addressed;
         public long at;
         public double speechDb = Levels.FLOOR_DB, noiseDb = Levels.FLOOR_DB, gainDb;
         public int clipped, speechMs, endSilenceMs;

@@ -62,6 +62,25 @@ class SpokenOutputTest {
         assertFalse(p.texts.contains("Depois."));
     }
 
+    /** A sentence the own voice could not make is handed over with its answer, never lost in silence. */
+    @Test
+    void whatTheOwnVoiceCannotSayIsHandedOver() throws Exception {
+        List<String> heard = Collections.synchronizedList(new ArrayList<>()), handed = Collections.synchronizedList(new ArrayList<>());
+        SpeechEngines.Synthesizer tts = new SpeechEngines.Synthesizer() {
+            public String id() { return "teste"; }
+            public int sampleRate() { return 16000; }
+            public float[] synthesize(String t, int sid, float speed) { if (t.startsWith("Muda")) return new float[0]; if (t.startsWith("Quebra")) throw new IllegalStateException("sem memória"); return new float[] {1}; }
+            public void close() { }
+        };
+        SpeechOutput.Player player = new SpeechOutput.Player() { public void play(float[] pcm, int rate) { heard.add("som"); } public void pause(int ms) { } public void stop() { } };
+        SpeechOutput o = new SpeechOutput(tts, player, new SpeechOutput.Listener() { public void onUnsaid(long gen, SpeechPlanner.Chunk c, String why) { handed.add(gen + c.text); } });
+        long g = o.begin();
+        for (String t : new String[] {"Um.", "Muda.", "Quebra.", "Dois."}) o.enqueue(g, chunk(t));
+        until(() -> heard.size() == 2 && handed.size() == 2 && !o.speaking());
+        assertEquals(Arrays.asList(g + "Muda.", g + "Quebra."), new ArrayList<>(handed));
+        o.close();
+    }
+
     /** The next sentence is made while the current one is heard, only one ahead, and an interruption drops it. */
     @Test
     void theNextSentenceIsReadyBeforeTheCurrentOneEnds() throws Exception {

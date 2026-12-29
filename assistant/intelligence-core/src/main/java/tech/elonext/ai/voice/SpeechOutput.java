@@ -27,6 +27,8 @@ public final class SpeechOutput implements SpokenOutput {
         default void onSpeaking(boolean speaking) {}
         default void onChunk(String text) {}
         default void onError(String message) {}
+        /** This voice could not make a sentence of the answer in progress: another one has to say it, or it would be lost in silence. */
+        default void onUnsaid(long generation, SpeechPlanner.Chunk c, String why) { onError(why); }
     }
 
     private final SpeechEngines.Synthesizer tts;
@@ -128,7 +130,7 @@ public final class SpeechOutput implements SpokenOutput {
             if (first) listener.onSpeaking(true);
             try {
                 float[] pcm = audio(it);
-                if (pcm.length == 0) continue;
+                if (pcm.length == 0) { unsaid(it, "a voz não gerou som"); continue; }
                 synchronized (this) {
                     if (it.gen != generation.get()) continue;          // cancelled while synthesizing
                     player.arm();
@@ -138,9 +140,15 @@ public final class SpeechOutput implements SpokenOutput {
                 listener.onChunk(it.chunk.text);
                 player.play(pcm, tts.sampleRate());
                 if (it.gen == generation.get()) player.pause(it.chunk.pauseAfterMs);
-            } catch (RuntimeException | UnsatisfiedLinkError e) { listener.onError("síntese falhou: " + e.getMessage()); }
+            } catch (RuntimeException | UnsatisfiedLinkError e) { unsaid(it, "síntese falhou: " + e.getMessage()); }
             finally { synchronized (this) { playing = false; } }
         }
+    }
+
+    /** Nothing to say about an answer already dropped, nor about a sentence without words. */
+    private void unsaid(Item it, String why) {
+        synchronized (this) { if (closed || it.gen != generation.get()) return; }
+        if (it.chunk.text.chars().anyMatch(Character::isLetterOrDigit)) listener.onUnsaid(it.gen, it.chunk, why);
     }
 
     private synchronized boolean hasNext() { return !closed && !queue.isEmpty(); }

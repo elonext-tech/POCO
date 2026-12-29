@@ -269,6 +269,8 @@ public final class Listener {
     public void setPartialEveryMs(int ms) { partialEveryMs = Math.max(0, ms); }
     public void setSessionMs(long ms) { sessionMs = ms; }
     public Mode mode() { return mode; }
+    /** Whether who speaks now is talking to the assistant. Waiting for the name, a voice in the room is not a reason to say "listening". */
+    public boolean addressed() { return mode == Mode.SESSION || mode == Mode.PUSH_TO_TALK; }
     /** Push-to-talk gives up after this long without speech; the microphone does not stay open waiting. */
     static final long PUSH_TO_TALK_MS = 12_000;
 
@@ -564,6 +566,7 @@ public final class Listener {
 
     private void deliver(String text, VoiceDiagnostics.Turn d) {
         d.heldMs = heldTotalMs;
+        d.addressed = addressed();
         heldTotalMs = 0; holds = 0;
         if (closed || mode == Mode.PAUSED) return;   // switched off or paused while this was being recognized
         if (text.isEmpty() && mode == Mode.PUSH_TO_TALK) setMode(idleMode);
