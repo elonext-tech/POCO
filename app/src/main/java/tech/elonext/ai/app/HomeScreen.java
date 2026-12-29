@@ -54,10 +54,10 @@ final class HomeScreen {
         hello = Ui.display(a, "");
         hello.setTextColor(Palette.IVORY);
         copy.addView(hello);
-        TextView sub = Ui.text(a, "Seu assistente, suas tarefas e sua rotina. Tudo em um só lugar.", 15, Palette.ASH, false);
+        TextView sub = Ui.text(a, "Toque para falar ou escreva abaixo.", 15, Palette.ASH, false);
         sub.setPadding(0, Ui.dp(a, 10), 0, Ui.dp(a, 8));
         copy.addView(sub);
-        Button call = Ui.primary(a, "Chamar IT", v -> a.talk(true)), write = Ui.secondary(a, "Conversar", v -> a.show(Navigation.CHAT));
+        Button call = Ui.primary(a, "Chamar " + a.assistantName(), v -> a.talk(true)), write = Ui.secondary(a, "Conversar", v -> a.show(Navigation.CHAT));
         call.setTextColor(Palette.ON_ORANGE); call.setBackground(Ui.pressable(a, Palette.ORANGE, 0));
         write.setTextColor(Palette.IVORY); write.setBackground(Ui.pressable(a, 0xFF222D27, 0xFF445149));
         copy.addView(Ui.actions(a, call, write));

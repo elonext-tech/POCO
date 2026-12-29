@@ -30,7 +30,7 @@ final class Launcher {
     static void offer(MainActivity a, android.content.SharedPreferences p) {
         if (Build.VERSION.SDK_INT < 29 || AssistantRole.held(a) || Settings.canDrawOverlays(a) || p.getBoolean("asked_outside", false)) return;
         p.edit().putBoolean("asked_outside", true).apply();
-        Ui.confirm(a, "Usar fora do aplicativo", "Para \"IT, abre o Zap\" funcionar com outro aplicativo na tela, o Android pede um acesso: \"Sobrepor a outros apps\". "
+        Ui.confirm(a, "Usar fora do aplicativo", "Para \"" + Core.get(a).assistantName() + ", abre o Zap\" funcionar com outro aplicativo na tela, o Android pede um acesso: \"Sobrepor a outros apps\". "
             + "Ele também mostra o robô pequeno no topo. " + PhoneRead.maker().guide(), "Abrir o Android", () -> PermissionCenter.open(a, GhostOverlay.settings(a), PermissionCenter.app(a)));
     }
 }

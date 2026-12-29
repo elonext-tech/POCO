@@ -39,7 +39,7 @@ public final class Navigation {
     private static Item item(String screen, String title, String detail) { return new Item(screen, title, detail, false); }
     private static Item locked(String screen, String title, String detail) { return new Item(screen, title, detail, true); }
 
-    private static final Item PERMISSIONS = item("Permissões", "Permissões", "Controle de acesso"), MODELS = item("Modelos", "Modelos de IA", "Gerenciar arquivos locais");
+    private static final Item PERMISSIONS = item("Permissões", "Permissões", "Controle de acesso"), MODELS = item("Modelos", "Modelos", "O que está instalado e o que baixar");
 
     public static final List<Section> SECTIONS = Collections.unmodifiableList(Arrays.asList(
         new Section(MODULES, "Organização",
@@ -64,14 +64,14 @@ public final class Navigation {
             PERMISSIONS, MODELS,
             item("Privacidade e dados", "Privacidade", "Microfone, bloqueio e cópias"),
             item("Avançado", "Avançado", "Desempenho e diagnóstico")),
-        new Section(SETTINGS, "Versão",
-            item("Atualizações", "Atualizações", "Versão instalada e novidades"),
+        new Section(SETTINGS, "Sobre",
+            item("Atualizações", "Atualizações", "Versões novas do ELONEXT"),
             item(ABOUT, "Sobre o ELONEXT", "Versão e informações")),
         new Section("Assistente", "",
             item("Personalidade", "Personalidade", "Nome, tom e tamanho das respostas"),
             item("Assistente do Android", "Assistente do Android", "Chamar o ELONEXT pelo próprio celular"),
             item("Ferramentas", "Comandos e ferramentas", "O que posso executar"),
-            item("Agentes", "Agentes", "Quem trabalha em cada pedido"),
+            item("Agentes", "Divisão do trabalho", "Qual parte cuidou de cada pedido"),
             item("Execuções", "Histórico de execução", "O que foi feito e quando")),
         new Section("Conhecimento", "",
             item("Pacotes", "Pacotes de conhecimento", "Enciclopédias e bases sem internet"),
@@ -92,8 +92,8 @@ public final class Navigation {
             locked("Integrações", "Aplicativos conectados", "Quem pode usar o ELONEXT")),
         new Section("Avançado", "",
             item("Desempenho", "Controle de recursos", "Perfis, jogos e economia"),
-            item("Diagnóstico", "Diagnóstico", "Medidas e saúde do aplicativo"),
-            item(SETUP, "Refazer a configuração", "Voz, permissões e componentes"))));
+            item("Diagnóstico", "Diagnóstico", "Como estou e o que fazer"),
+            item(SETUP, "Refazer a configuração", "Nomes, voz e permissões"))));
 
     /** The screen a name opens: known screens as they are, names of older versions where they live now, the rest at home. */
     public static String resolve(String screen) {

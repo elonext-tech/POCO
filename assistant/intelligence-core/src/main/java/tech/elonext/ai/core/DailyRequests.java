@@ -54,7 +54,7 @@ final class DailyRequests {
                 return r.withText(kept + "\n" + r.text);
             }
         }
-        if (PAY.matcher(t).matches()) return say(req, t0, "payment", "Eu não faço pagamentos, transferências nem Pix. Se quiser, diga \"abre o banco\" e você mesmo conclui por lá.");
+        if (PAY.matcher(t).matches()) return say(req, t0, "payment", "Eu não faço pagamentos, transferências nem Pix. Se quiser, diga \"abre o banco\" e conclua por lá.");
         if (MODEL.matcher(t).matches()) return say(req, t0, "models", models());
         String note = req.can(Request.MEMORY_WRITE) ? notes.handle(original) : null;
         if (note != null) return say(req, t0, "notes", note);
@@ -65,8 +65,8 @@ final class DailyRequests {
         if (TOMORROW.matcher(t).matches()) return say(req, t0, "day", summary(Instant.ofEpochMilli(ai.now()).atZone(ai.zone()).toLocalDate().plusDays(1)));
         if ((m = CARD.matcher(t)).matches() && ai.deviceExec() != null) {
             String who = m.group(2) == null ? null : Text.capitalize(typed(raw, t, m, 2)), k = m.group(1), to = who == null ? "" : ", " + who;
-            String text = k.contains("aniversario") ? "Feliz aniversário" + to + "! Muita saúde, paz e alegria. Aproveite o seu dia!" : k.equals("parabens") ? "Parabéns" + to + "! Você merece."
-                : k.equals("bom dia") ? "Bom dia" + to + "! Que o seu dia seja leve e cheio de coisas boas." : k.equals("boa noite") ? "Boa noite" + to + "! Durma bem." : "Obrigado de coração" + to + "! Sua ajuda fez diferença.";
+            String text = k.contains("aniversario") ? "Feliz aniversário" + to + "! Muita saúde e alegria. Aproveite o seu dia!" : k.equals("parabens") ? "Parabéns" + to + "! Você merece."
+                : k.equals("bom dia") ? "Bom dia" + to + "! Tenha um ótimo dia." : k.equals("boa noite") ? "Boa noite" + to + "! Durma bem." : "Muito obrigado" + to + "! Sua ajuda fez diferença.";
             return ai.deviceRequest(req, t0, ai.deviceExec(), t.matches(".*(?:whatsapp|zap)$") ? DeviceCommands.chat(who, text) : DeviceCommands.share(text));
         }
         if (t.matches("(?:aprend[ae]|guard[ae]|memoriz[ae]) (?:ess|est)a informacao")) return say(req, t0, "memory", "Qual? Diga \"aprenda que\" e a informação, tudo na mesma frase.");

@@ -316,7 +316,7 @@ try {
 
     $q = Shell "dumpsys package $Pkg"
     $serv = (Shell "cmd package query-services --components -a android.accessibilityservice.AccessibilityService") + (Shell "cmd package query-services --components -a android.service.notification.NotificationListenerService")
-    Add-Result "19" "O ELONEXT Teste nao aparece em Acessibilidade nem em Acesso a notificacoes" $(if ($serv -match [regex]::Escape("$Pkg/")) { "reprovado" } else { "aprovado" }) ""
+    Add-Result "19" "O ELONEXT TESTE nao aparece em Acessibilidade nem em Acesso a notificacoes" $(if ($serv -match [regex]::Escape("$Pkg/")) { "reprovado" } else { "aprovado" }) ""
     $proib = @([regex]::Matches($q, "android\.permission\.(READ_SMS|RECEIVE_SMS|SEND_SMS|READ_CONTACTS|READ_CALL_LOG|CALL_PHONE|ACCESS_BACKGROUND_LOCATION|QUERY_ALL_PACKAGES)") | ForEach-Object { $_.Value } | Select-Object -Unique)
     Add-Result "P1" "Nenhuma permissao de SMS, contatos ou chamadas" $(if ($proib.Count) { "reprovado" } else { "aprovado" }) ($proib -join ", ")
     $r.permissoes = @([regex]::Matches($q, "android\.permission\.(\w+): granted=(true|false)") | ForEach-Object { "$($_.Groups[1].Value)=$($_.Groups[2].Value)" } | Select-Object -Unique)

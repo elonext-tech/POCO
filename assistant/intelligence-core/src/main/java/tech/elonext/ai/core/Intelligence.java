@@ -675,7 +675,7 @@ public final class Intelligence implements AutoCloseable {
 
     private Response denied(Request req, long t0, String what) {
         audit.record("bridge.denied", req.client, what);
-        return reply(req, t0, Response.Route.REFUSE, "O aplicativo " + req.client + " não tem permissão para " + what + ". O proprietário pode conceder em Integrações.", null, 1, null, null);
+        return reply(req, t0, Response.Route.REFUSE, "O aplicativo " + req.client + " não tem permissão para " + what + ". Quem usa este celular pode liberar em Ajustes › Privacidade › Aplicativos conectados.", null, 1, null, null);
     }
 
     Response reply(Request req, long t0, Response.Route route, String text, String intent, double conf, List<String> sources, List<String> tools) {
@@ -717,7 +717,7 @@ public final class Intelligence implements AutoCloseable {
         // (interp/MiniPy: its own small language, no system access, hard limits); never what a model suggested.
         String snippet = tech.elonext.ai.interp.CodeRunner.codeIn(original);
         if (snippet != null) {
-            if (!req.owner()) return reply(req, t0, Response.Route.REFUSE, "Só o proprietário pode executar código no interpretador isolado.", "code.run", 1, null, null);
+            if (!req.owner()) return reply(req, t0, Response.Route.REFUSE, "Só quem usa este celular pode executar código por aqui.", "code.run", 1, null, null);
             tech.elonext.ai.interp.CodeRunner.Reply run = tech.elonext.ai.interp.CodeRunner.run(snippet);
             Response.Route how = run.kind == tech.elonext.ai.interp.CodeRunner.Kind.REFUSED ? Response.Route.REFUSE
                 : run.kind == tech.elonext.ai.interp.CodeRunner.Kind.EMPTY ? Response.Route.CLARIFY : Response.Route.RULE;
@@ -852,7 +852,7 @@ public final class Intelligence implements AutoCloseable {
         if (code != null && req.can(Request.CHAT)) {   // write, fix or translate code: the local model, with what was found in the text
             LlmProvider p = llm;
             if (code.answer != null && (!req.allowGeneration || p == null || p.installed().isEmpty()))
-                return reply(req, t0, Response.Route.TOOL, "Para reescrever o código eu preciso de um modelo instalado (veja em Modelos). O que já consigo dizer:\n" + code.answer, "code", 1, null, Collections.singletonList("code.read"));
+                return reply(req, t0, Response.Route.TOOL, "Para reescrever o código eu preciso da inteligência de conversa, que você instala em Capacidades › Modelos. O que já consigo dizer:\n" + code.answer, "code", 1, null, Collections.singletonList("code.read"));
             turn.instruction = code.instruction;
             return generate(req, sink, t0, req.text.trim(), normalizer.normalize(req.text), "code", new IntentClassifier.Prediction("code", 1, null, 1, 1), Collections.<KnowledgeBase.Evidence>emptyList(), now);
         }
@@ -974,7 +974,7 @@ public final class Intelligence implements AutoCloseable {
             // Isolation (§16): each plugin has its own breaker; one that keeps failing pauses alone, with backoff.
             String comp = "plugin:" + pm.plugin.id;
             if (!guardian.allow(comp))
-                return reply(req, t0, Response.Route.REFUSE, "O plugin " + pm.plugin.name + " está em pausa depois de falhas seguidas. Tente de novo em instantes ou rearme as proteções no Diagnóstico.", "plugin", 1, null, null);
+                return reply(req, t0, Response.Route.REFUSE, "A extensão " + pm.plugin.name + " parou depois de falhas seguidas. Diga \"tenta de novo\" para eu religar.", "plugin", 1, null, null);
             sink.stage("executando");
             Workflow.Report rep = pm.run();   // audited and counted for the circuit breaker inside Plugins
             lastWorkflow = rep;
@@ -1281,7 +1281,7 @@ public final class Intelligence implements AutoCloseable {
     public tech.elonext.ai.home.HomeControl home() { return home; }
 
     private Response house(Request req, long t0, DeviceCommands.Command c) {
-        if (!req.owner()) return reply(req, t0, Response.Route.REFUSE, "Só o dono mexe na casa.", Intents.DEVICE, 1, null, null);
+        if (!req.owner()) return reply(req, t0, Response.Route.REFUSE, "Só quem usa este celular controla a casa.", Intents.DEVICE, 1, null, null);
         tech.elonext.ai.home.HomeControl h = home;
         if (h == null) return reply(req, t0, Response.Route.CLARIFY, tech.elonext.ai.home.HomeControl.SETUP, Intents.DEVICE, 1, null, null);
         tech.elonext.ai.home.HomeControl.Result r = h.run(c.args);
@@ -1929,7 +1929,7 @@ public final class Intelligence implements AutoCloseable {
     /** Runs a device command and reports only what the system accepted (never claims success before it). */
     Response runDevice(Request req, long t0, DeviceCommands.Executor dx, DeviceCommands.Command c) {
         if (c.kind == DeviceCommands.Kind.PROFILE) {   // T40: the ELONEXT's own resource profile, not an Android action
-            if (!req.owner()) return reply(req, t0, Response.Route.REFUSE, "Só o dono muda o perfil de recursos.", Intents.DEVICE, 1, null, null);
+            if (!req.owner()) return reply(req, t0, Response.Route.REFUSE, "Só quem usa este celular muda o modo de uso.", Intents.DEVICE, 1, null, null);
             ResourceGovernor.Profile p = ResourceGovernor.Profile.valueOf(c.arg("profile"));
             ResourceGovernor.Profile before = profile;
             setProfile(p);
@@ -2077,7 +2077,7 @@ public final class Intelligence implements AutoCloseable {
         MemoryStore.Stored s = memory.remember(x.fact, "usuário:" + req.client, req.owner());
         if (s.refused) {
             audit.record("memory", req.client, "recusada alteração da memória #" + s.memory.id);
-            return reply(req, t0, Response.Route.REFUSE, "Já existe uma memória diferente sobre isso. Só o dono pode alterá-la, pelo próprio ELONEXT.", Intents.REMEMBER, 1, null, null);
+            return reply(req, t0, Response.Route.REFUSE, "Já existe uma memória diferente sobre isso. Só quem usa este celular pode mudá-la, no próprio ELONEXT.", Intents.REMEMBER, 1, null, null);
         }
         turn.memoryId = s.memory.id;
         turn.memoryCreated = s.created;
@@ -2714,7 +2714,7 @@ public final class Intelligence implements AutoCloseable {
     /** ASSISTANT_PROFILE: the assistant's identity, from its settings only. */
     public Identity.AssistantProfile assistantProfile() {
         Personality p = personality;
-        return new Identity.AssistantProfile(p.assistantName, "Sou " + p.assistantName + ", sua inteligência artificial pessoal. Funciono no próprio celular, sem depender de serviços pagos: converso, guardo e consulto memórias, pesquiso na sua biblioteca, faço cálculos e conversões exatas, crio lembretes e aprendo vocabulário e preferências que você autorizar.");
+        return new Identity.AssistantProfile(p.assistantName, "Sou " + p.assistantName + ", o assistente deste celular. Abro aplicativos, crio lembretes, faço contas, guardo o que você pedir e procuro nos seus documentos. Funciono aqui mesmo, sem internet.");
     }
 
     /** USER_PROFILE: the owner as stored in local memory. */
@@ -2737,7 +2737,7 @@ public final class Intelligence implements AutoCloseable {
                 if (u.name != null) evidence.add("perfil do proprietário: nome");
                 break;
             case WHO: {
-                StringBuilder b = new StringBuilder(u.name == null ? "Ainda não sei seu nome." : "Você é " + u.name + ", o dono deste aparelho e com quem eu converso.");
+                StringBuilder b = new StringBuilder(u.name == null ? "Ainda não sei seu nome." : "Você é " + u.name + ", quem usa este celular e com quem eu converso.");
                 int n = 0;
                 for (Memory m : u.facts) {
                     if (n == 3) break;

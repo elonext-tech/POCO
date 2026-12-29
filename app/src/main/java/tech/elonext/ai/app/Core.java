@@ -83,6 +83,20 @@ final class Core {
     /** Only the pictures the owner asked to keep. */
     final KeptPictures pictures;
 
+    /** A new name joins the ones that already wake the assistant, however it was given: speaking, in the setup or in Personalidade. */
+    void answersTo(String name) {
+        java.util.List<String> names = new java.util.ArrayList<>(tech.elonext.ai.voice.WakeWord.names(prefs.getString("voice_wake", null)));
+        names.removeIf(n -> n.equalsIgnoreCase(name));
+        names.add(0, name);
+        prefs.edit().putString("voice_wake", String.join(", ", names)).apply();
+    }
+
+    /** How the screens call the assistant: the name the owner gave, or the short name it comes with. */
+    String assistantName() {
+        String name = ai.personality().assistantName;
+        return name == null || name.trim().isEmpty() || "ELONEXT".equals(name) ? "IT" : name;
+    }
+
     private Core(Context c) {
         context = c;
         prefs = c.getSharedPreferences("elonext", Context.MODE_PRIVATE);
@@ -103,12 +117,7 @@ final class Core {
         ai.setWakeNames(prefs.getString("voice_wake", null));
         wakeNamesChanged = (p, key) -> { if ("voice_wake".equals(key)) ai.setWakeNames(p.getString("voice_wake", null)); };
         prefs.registerOnSharedPreferenceChangeListener(wakeNamesChanged);
-        ai.setRenamed(name -> {   // "seu nome agora é Fênix": the new name joins the ones that already wake the assistant
-            java.util.List<String> names = new java.util.ArrayList<>(tech.elonext.ai.voice.WakeWord.names(prefs.getString("voice_wake", null)));
-            names.removeIf(n -> n.equalsIgnoreCase(name));
-            names.add(0, name);
-            prefs.edit().putString("voice_wake", String.join(", ", names)).apply();
-        });
+        ai.setRenamed(this::answersTo);   // "seu nome agora é Fênix"
         ai.setSpokenReplies(new Intelligence.SpokenReplies() {   // "me responde por voz", "fala mais devagar"
             @Override public void set(boolean on) { prefs.edit().putBoolean("speak", on).putBoolean("voice_speak", on).apply(); }
             @Override public boolean adjust(String how) {

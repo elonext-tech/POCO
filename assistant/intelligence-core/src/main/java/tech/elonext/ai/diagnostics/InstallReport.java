@@ -46,7 +46,7 @@ public final class InstallReport {
             + (expected == f.versionCode ? "" : " (esperado " + expected + ")")));
         if (f.schemaVersion == f.schemaLatest) out.add(new Item(Verdict.OK, "Banco migrado: esquema " + f.schemaVersion + " de " + f.schemaLatest));
         else if (f.schemaVersion > f.schemaLatest) out.add(new Item(Verdict.FAIL, "Banco de uma versão mais nova (" + f.schemaVersion + " > " + f.schemaLatest + "): não volte a versão do app"));
-        else out.add(new Item(Verdict.FAIL, "Migração incompleta: esquema " + f.schemaVersion + " de " + f.schemaLatest + " (reabra o app; se persistir, exporte o diagnóstico)"));
+        else out.add(new Item(Verdict.FAIL, "Migração incompleta: esquema " + f.schemaVersion + " de " + f.schemaLatest + " (reabra o app; se persistir, envie o diagnóstico)"));
         boolean arm64 = !f.abis.isEmpty() && "arm64-v8a".equals(f.abis.get(0));
         out.add(new Item(arm64 ? Verdict.OK : Verdict.WARN, "ABI principal " + (f.abis.isEmpty() ? "desconhecida" : f.abis.get(0)) + (arm64 ? "" : " (o motor nativo é só arm64-v8a)")));
         out.add(new Item(f.pageSize == 4096 || f.pageSize == 16384 ? Verdict.OK : Verdict.WARN, "Página de memória " + f.pageSize + " bytes"

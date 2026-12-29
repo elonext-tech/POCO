@@ -98,7 +98,7 @@ class PluginsTest {
         assertEquals(1, ai.plugins.install(v1).api);
         String v2 = kitchen("1.0.1", "\"math.evaluate\"", "{n} * 120").replace("\"version\"", "\"api\": 2, \"version\"");
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> ai.plugins.install(v2));
-        assertTrue(e.getMessage().contains("API 2"), e.getMessage());
+        assertTrue(e.getMessage().contains("versão mais nova do ELONEXT"), e.getMessage());
         assertThrows(IllegalArgumentException.class, () -> ai.plugins.install(kitchen("1.0.1", "\"math.evaluate\"", "{n}").replace("\"version\"", "\"api\": \"x\", \"version\"")));
         StringBuilder big = new StringBuilder(kitchen("1.0.2", "\"math.evaluate\"", "{n}"));
         big.insert(1, "\"pad\": \"" + new String(new char[Plugins.MAX_MANIFEST_BYTES]).replace('\0', 'a') + "\", ");

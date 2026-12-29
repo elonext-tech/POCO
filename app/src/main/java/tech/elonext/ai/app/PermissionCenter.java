@@ -27,7 +27,7 @@ final class PermissionCenter {
         LinearLayout col = Ui.column(a);
         col.setPadding(Ui.margin(a), 0, Ui.margin(a), Ui.dp(a, 24));
         sv.addView(col);
-        Ui.intro(col, "Você decide.", "Cada acesso tem uma finalidade.");
+        Ui.intro(col, null, "Para que serve cada acesso e o que falta liberar.");
         col.addView(Ui.section(a, "Acessos configuráveis"));
 
         runtime(a, core, col, "Microfone", Manifest.permission.RECORD_AUDIO, "Ouvir seus pedidos. O som é processado no aparelho e não é guardado.", "Voz, palavra de ativação e sons do ambiente");

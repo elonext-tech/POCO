@@ -53,7 +53,7 @@ final class Updates {
     Updates(Core core, Context c, String server) { this.core = core; app = c.getApplicationContext(); releases = official(app) ? new NexusReleases(server) : new NexusReleases(server, () -> core.nexus.tokens.load()); }
 
     boolean tells() { return core.prefs.getBoolean(TELL, true); }
-    static boolean official(Context c) { return "tech.elonext.ai".equals(c.getPackageName()); }
+    static boolean official(Context c) { return AppEdition.isOfficial(c.getPackageName()); }
     NexusUpdate newer() { return NexusReleases.newer(all, BuildConfig.VERSION_CODE); }
     private void change(Step s, String text) { step = s; said = text; changed(); }
     private void changed() { Runnable r = onChange; if (r != null) r.run(); }
@@ -225,7 +225,7 @@ final class Updates {
     }
 
     private void state(MainActivity a, LinearLayout col) {
-        Ui.intro(col, "ELONEXT " + BuildConfig.VERSION_NAME, "A versão instalada neste celular.");
+        Ui.intro(col, null, "Versões novas do ELONEXT. A instalada está em Ajustes › Sobre o ELONEXT.");
         if (!official(a)) Ui.add(col, Ui.body(a, "Este é o ELONEXT TESTE. Ele fica ao lado do oficial, com dados separados."));
         NexusUpdate n = newer();
         if (step == Step.DOWNLOADING || step == Step.INSTALLING) {
@@ -246,6 +246,6 @@ final class Updates {
         if (n == null) Ui.add(col, Ui.actions(a, Ui.button(a, "Procurar atualização", step == Step.IDLE, v -> lookNow())));
         if (all.isEmpty()) return;
         LinearLayout old = Ui.group(col, "Histórico");
-        for (NexusUpdate h : all) old.addView(Ui.listRow(a, 0, h.versionName + ("beta".equals(h.channel) ? " Beta" : ""), Ui.size(h.size) + (h.versionCode == BuildConfig.VERSION_CODE ? " · instalada" : ""), v -> Ui.confirm(a, "ELONEXT " + h.versionName, (h.notes.isEmpty() ? "" : h.notes.replaceAll("(?m)^- ", "• ") + "\n\n") + "SHA-256\n" + h.sha256, "Fechar", () -> { })));
+        for (NexusUpdate h : all) old.addView(Ui.listRow(a, 0, h.versionName + ("beta".equals(h.channel) ? " Beta" : ""), Ui.size(h.size) + (h.versionCode == BuildConfig.VERSION_CODE ? " · instalada" : ""), v -> Ui.confirm(a, "ELONEXT " + h.versionName, (h.notes.isEmpty() ? "Sem notas para esta versão." : h.notes.replaceAll("(?m)^- ", "• ")) + (AppEdition.test() ? "\n\nSHA-256\n" + h.sha256 : ""), "Fechar", () -> { })));
     }
 }

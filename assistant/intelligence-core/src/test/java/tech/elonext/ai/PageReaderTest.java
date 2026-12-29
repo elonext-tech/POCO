@@ -100,7 +100,7 @@ class PageReaderTest {
         assertEquals(1, r.parsed.sections.size());
         assertEquals(2, r.stats.skipped);
         assertEquals(0, src.rendered, "sem OCR nada é renderizado");
-        assertTrue(r.stats.warnings.get(0).contains("instale o OCR"));
+        assertTrue(r.stats.warnings.get(0).contains("instale a leitura de textos"));
     }
 
     @Test

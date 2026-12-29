@@ -40,6 +40,14 @@ final class SetupFlow {
 
     View view() { return scroll; }
 
+    /** What was typed in this step is never lost, whichever way the person leaves it. */
+    private Runnable keep;
+
+    private void keep() { if (keep != null) keep.run(); }
+
+    /** To a screen of the app and back: the setup reopens in this same step. */
+    private void leave(String screen) { keep(); a.show(screen); }
+
     private void go(int to) {
         step = to;
         if (step >= STEPS) { core.prefs.edit().putBoolean("setup_done", true).remove("setup_step").apply(); a.show(tech.elonext.ai.design.Navigation.HOME); return; }
@@ -112,32 +120,35 @@ final class SetupFlow {
             case 0: {
                 List<ModelSpec> missing = a.voiceParts();
                 if (core.factory.busy()) {
-                    question("Sua voz é o controle", "As vozes e o reconhecimento já vieram no aplicativo. Estou colocando tudo no lugar, sem internet, e você pode seguir a configuração.");
+                    question("Ouvir e falar", "As vozes e o reconhecimento já vieram no aplicativo. Estou colocando tudo no lugar, sem internet, e você pode seguir a configuração.");
                     TextView done = Ui.muted(a, "");
                     Ui.add(box, done);
                     progress(done);
-                } else if (missing.isEmpty()) question("Sua voz é o controle", "A voz já está instalada. Falta só você liberar o microfone; o som fica no aparelho.");
+                } else if (missing.isEmpty()) question("Ouvir e falar", "A voz já está instalada. Falta só você liberar o microfone; o som fica no aparelho.");
                 else {
-                    question("Sua voz é o controle", "Para ouvir e falar sem internet, baixo as partes de voz uma vez (" + Ui.size(ModelPacks.bytes(missing)) + ").");
+                    question("Ouvir e falar", "Para ouvir e falar sem internet, baixo as partes de voz uma vez (" + Ui.size(ModelPacks.bytes(missing)) + ").");
                     Ui.add(box, Ui.button(a, "Baixar a voz", true, v -> { a.installAll(missing, "Voz"); a.toast("Baixando. Pode continuar a configuração."); }));
                 }
-                Ui.add(box, Ui.muted(a, "Este celular: " + PhoneRead.about(a, "model", java.util.Collections.emptyMap()).text));
                 if (!a.hasMic()) Ui.add(box, Ui.button(a, "Liberar o microfone", missing.isEmpty(), v -> a.withMic(this::draw)));
                 break;
             }
             case 1: {
                 question("Vamos nos apresentar", "Tudo aqui fica neste celular e pode mudar depois em Ajustes.");
-                EditText owner = Ui.input(a, "Como devo te chamar? (opcional)", false), mine = Ui.input(a, "Que nome você me dá?", false), wake = Ui.input(a, "Palavras de ativação, separadas por vírgula", false), ways = Ui.input(a, "senhor, meu rei, chefe, rainha…", false);
+                EditText owner = Ui.input(a, "Como devo te chamar? (opcional)", false), mine = Ui.input(a, "Que nome você me dá?", false), wake = Ui.input(a, "Palavras de ativação, separadas por vírgula", false), ways = Ui.input(a, "senhor, senhora, meu rei, princesa…", false);
                 owner.setText(now.ownerTreatment); mine.setText(now.assistantName); wake.setText(core.voice().wakeNames());
                 ways.setText(String.join(", ", now.treatments));
-                named("Seu nome", owner); named("Tratamentos de que você gosta (opcional)", ways); named("Nome do assistente", mine); named("Palavras de ativação", wake);
-                Ui.add(box, Ui.muted(a, "O nome aparece nas respostas. A palavra de ativação é o que você diz para eu começar a ouvir. " + VoiceStack.NAMES_HINT));
+                named("Seu nome", owner); named("Como gosta de ser tratado ou tratada (opcional)", ways);
+                Ui.add(box, Ui.muted(a, "Escreva o que quiser, separado por vírgula. Em branco, uso só o seu nome."));
+                named("Nome do assistente", mine); named("Palavras de ativação", wake);
+                Ui.add(box, Ui.muted(a, "As palavras de ativação são o que você diz para eu começar a ouvir. O nome que você me der já entra nelas. " + VoiceStack.NAMES_HINT));
                 save = () -> {
                     now.ownerTreatment = text(owner);
                     now.treatments = tech.elonext.ai.context.Personality.list(ways.getText().toString(), 8, 40);
                     now.assistantName = text(mine).isEmpty() ? "ELONEXT" : text(mine);
+                    String before = core.ai.personality().assistantName;
                     core.ai.setPersonality(now);
                     if (!text(wake).isEmpty()) core.prefs.edit().putString("voice_wake", wake.getText().toString().trim()).apply();
+                    if (!now.assistantName.equals(before)) core.answersTo(now.assistantName);
                 };
                 break;
             }
@@ -198,30 +209,31 @@ final class SetupFlow {
                 Ui.add(box, web); named("Cidade para o clima", city);
                 Ui.add(box, Ui.muted(a, "Vêm da internet: Agência Brasil, ONU News e MET Norway. Só a posição aproximada da cidade sai do celular."));
                 save = () -> { core.ai.day.setOnline(web.isChecked()); core.ai.day.setCity(text(city)); };
-                Ui.add(box, Ui.button(a, "Escolher como assistente do celular", true, v -> a.show("Assistente do Android")));
+                Ui.add(box, Ui.button(a, "Escolher como assistente do celular", true, v -> leave("Assistente do Android")));
                 if (!GhostOverlay.allowed(a)) {
-                    Ui.add(box, Ui.button(a, "Permitir abrir aplicativos por voz", false, v -> PermissionCenter.open(a, GhostOverlay.settings(a), PermissionCenter.app(a))));
+                    Ui.add(box, Ui.button(a, "Permitir abrir aplicativos por voz", false, v -> { keep(); PermissionCenter.open(a, GhostOverlay.settings(a), PermissionCenter.app(a)); }));
                     Ui.add(box, Ui.muted(a, "Sem ser o assistente do celular nem ter \"Sobrepor a outros apps\", ouço fora do aplicativo, mas o Android não me deixa abrir nada."));
                 }
-                Ui.add(box, Ui.button(a, "Ver permissões", false, v -> a.show(PermissionCenter.SCREEN)));
+                Ui.add(box, Ui.button(a, "Ver permissões", false, v -> leave(PermissionCenter.SCREEN)));
                 break;
             }
             default: {
                 List<ModelSpec> missing = a.recommendedParts();
                 if (core.factory.complete()) question("Tudo pronto", "Ouvir, falar, comandos, memória e leitura já vieram no aplicativo. Nada precisa ser baixado." + (core.factory.busy() ? " Ainda estou colocando as últimas partes no lugar, sem internet." : ""));
-                else if (missing.isEmpty()) question("Tudo pronto", "Os componentes recomendados para este celular já estão instalados.");
+                else if (missing.isEmpty()) question("Tudo pronto", "O que este celular precisa já está instalado.");
                 else {
                     question("Tudo pronto para começar", (a.voiceParts().isEmpty() && !core.factory.busy() ? "Comandos, agenda, memória e voz já funcionam." : "Comandos, agenda e memória já funcionam.") + " Para conversar livremente sem internet existe um conjunto maior, opcional (" + Ui.size(ModelPacks.bytes(missing)) + ").");
-                    Ui.add(box, Ui.button(a, "Baixar a conversa livre", false, v -> a.installAll(missing, "Componentes essenciais")));
+                    Ui.add(box, Ui.button(a, "Baixar a conversa livre", false, v -> a.installAll(missing, "Conversa livre")));
                 }
-                Ui.add(box, Ui.button(a, "Ligar à minha conta NEXUS (opcional)", false, v -> a.show("Pesquisa online")));
+                Ui.add(box, Ui.button(a, "Conectar à internet (opcional)", false, v -> leave("Pesquisa online")));
+                Ui.add(box, Ui.muted(a, "A central do ELONEXT responde o que o celular não sabe e pode sincronizar suas notas e lembretes. Tudo aqui funciona sem ela."));
                 next = "Concluir";
             }
         }
-        final Runnable keep = save;
-        LinearLayout nav = Ui.actions(a, Ui.button(a, next, false, v -> { if (keep != null) keep.run(); go(step + 1); }),
-            step == 0 ? null : Ui.tertiary(a, "Voltar", v -> go(step - 1)),
-            Ui.tertiary(a, "Pular tudo", v -> go(STEPS)));
+        keep = save;
+        LinearLayout nav = Ui.actions(a, Ui.button(a, next, false, v -> { keep(); go(step + 1); }),
+            step == 0 ? null : Ui.tertiary(a, "Voltar", v -> { keep(); go(step - 1); }),
+            Ui.tertiary(a, "Pular tudo", v -> { keep(); go(STEPS); }));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = Ui.dp(a, 24);
         box.addView(nav, lp);

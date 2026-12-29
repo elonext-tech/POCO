@@ -313,7 +313,7 @@ final class VoiceStack {
             vad = new tech.elonext.ai.voice.GuardedVad(SherpaVoice.silero(new File(v), 1));
         }
         String a = firstInstalled(recognizers(), prefs.getString("voice_asr", null));
-        if (a == null) throw new IllegalStateException("nenhum reconhecedor instalado");
+        if (a == null) throw new IllegalStateException("a parte que entende a fala não está instalada");
         final String den = USE_DENOISER ? installed(DENOISER) : null;
         String key = den == null ? a : a + "+" + DENOISER;
         if (!key.equals(asrId)) {
@@ -420,7 +420,7 @@ final class VoiceStack {
      */
     java.util.List<tech.elonext.ai.voice.FileTranscriber.Segment> transcribeFile(tech.elonext.ai.voice.FileTranscriber.PcmSource src,
             tech.elonext.ai.voice.FileTranscriber.Progress progress, java.util.function.BooleanSupplier cancelled) throws java.io.IOException {
-        if (!recognitionInstalled()) throw new java.io.IOException("instale o detector de voz e um reconhecedor na tela Modelos");
+        if (!recognitionInstalled()) throw new java.io.IOException("baixe a voz em Ajustes › Voz e fala");
         recording = true;
         try { return transcribeLoaded(src, progress, cancelled); } finally { recorded(); }
     }
@@ -1115,7 +1115,7 @@ final class VoiceStack {
             byte[] box = new KeystoreSealer().seal(g.toJson().getBytes(java.nio.charset.StandardCharsets.UTF_8));
             prefs.edit().putString("voice_speaker_gate_sealed", android.util.Base64.encodeToString(box, android.util.Base64.NO_WRAP)).remove("voice_speaker_gate").apply();
         } catch (Exception e) {
-            throw new IllegalStateException("não consegui proteger o perfil de voz no Keystore deste aparelho", e);
+            throw new IllegalStateException("não consegui guardar o perfil de voz com segurança neste celular", e);
         }
     }
 
@@ -1161,7 +1161,7 @@ final class VoiceStack {
      * is kept (sealed in the Keystore), never the audio.
      */
     void enrollSpeaker(EnrollStep ui) throws InterruptedException {
-        if (!speakerInstalled()) { ui.onProblem("Falta o modelo de locutor (CAM++). Instale em Capacidades › Modelos e volte aqui.", null); return; }
+        if (!speakerInstalled()) { ui.onProblem("Falta a parte que reconhece vozes. Baixe em Capacidades › Modelos e volte aqui.", null); return; }
         boolean wasListening = listening() && handsFree;
         recording = true;
         try {

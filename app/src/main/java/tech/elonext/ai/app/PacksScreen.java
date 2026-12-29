@@ -138,7 +138,7 @@ final class PacksScreen {
 
     private void open(PackView p) {
         StringBuilder b = new StringBuilder();
-        for (String[] l : core.packs.details(p.id, core.packCatalog)) if (l[1] != null && !l[1].isEmpty()) b.append(b.length() == 0 ? "" : "\n").append(l[0]).append(": ").append(l[1]);
+        for (String[] l : core.packs.details(p.id, core.packCatalog)) if (l[1] != null && !l[1].isEmpty() && (AppEdition.test() || !l[0].startsWith("SHA-256"))) b.append(b.length() == 0 ? "" : "\n").append(l[0]).append(": ").append(l[1]);
         List<String> names = new ArrayList<>();
         List<Runnable> acts = new ArrayList<>();
         KnowledgePackSpec s = spec(p.id);

@@ -20,7 +20,7 @@ final class GhostScreen {
     static View build(MainActivity a, Core core) {
         View[] root = new View[1];
         LinearLayout col = a.page(root);
-        Ui.intro(col, "GHOST ONE", "Mostra em um olhar o que estou fazendo.");
+        Ui.intro(col, null, "O robô que mostra o que estou fazendo.");
 
         FrameLayout frame = new FrameLayout(a);
         frame.setBackground(Ui.round(a, 0xFF121917, 22, 0xFF2B3431));
@@ -92,7 +92,7 @@ final class GhostScreen {
         boolean held = AssistantRole.held(a);
         over.addView(Ui.listRow(a, R.drawable.ic_modules, held ? "Pronto para aparecer" : "Falta escolher o ELONEXT como assistente",
             held ? "Use o gesto de assistente do Android em qualquer aplicativo" : "Para chamar pelo gesto do celular", v -> a.show("Assistente do Android")));
-        TextView why = Ui.muted(a, "A ilha do sistema mostra um ícone e um texto e não aceita animação de aplicativos. Por isso a cápsula é uma janela pequena do ELONEXT, abaixo da barra de status, que não cobre os indicadores do Android. Um toque chama ou interrompe; segurar abre o aplicativo. O que você diz e as respostas não aparecem nela.");
+        TextView why = Ui.muted(a, "Toque na cápsula para chamar ou interromper; segure para abrir o aplicativo. O que você diz e as respostas não aparecem nela.");
         why.setPadding(0, Ui.dp(a, 10), 0, 0);
         col.addView(why);
         return root[0];

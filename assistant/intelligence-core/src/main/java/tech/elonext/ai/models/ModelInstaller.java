@@ -270,7 +270,7 @@ public class ModelInstaller {
                 long got = fetch(s, source(s, f), part, f.sizeBytes, stop, progress, base, s.sizeBytes);
                 if (got != f.sizeBytes) throw new IOException(f.path + ": tamanho incorreto " + got + " ≠ " + f.sizeBytes);
                 setState(s, State.VERIFYING, null, null);
-                if (!sha256(part).equals(f.sha256)) { Files.deleteIfExists(part.toPath()); throw new IOException(f.path + ": SHA-256 não confere; arquivo descartado"); }
+                if (!sha256(part).equals(f.sha256)) { Files.deleteIfExists(part.toPath()); throw new IOException("um arquivo chegou com defeito e foi descartado; tente de novo"); }
                 Files.move(part.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 setState(s, State.DOWNLOADING, null, null);
             }
@@ -320,7 +320,7 @@ public class ModelInstaller {
         if (!sha.equals(s.sha256)) {
             Files.deleteIfExists(part.toPath());
             failed(s);
-            throw new IOException("SHA-256 não confere; arquivo descartado");
+            throw new IOException("o arquivo chegou com defeito e foi descartado; tente de novo");
         }
         File target = fileFor(s), previous = previousFor(s);
         if (target.isFile()) Files.move(target.toPath(), previous.toPath(), StandardCopyOption.REPLACE_EXISTING);

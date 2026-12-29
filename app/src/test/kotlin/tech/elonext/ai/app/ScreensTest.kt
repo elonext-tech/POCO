@@ -69,7 +69,7 @@ class ScreensTest {
         assertEquals(tech.elonext.ai.context.Personality.Profile.CUSTOM, core.ai.personality().profile)
         assertEquals(listOf("chefe", "minha rainha"), core.ai.personality().treatments)
         assertEquals("Recife", core.ai.day.city()); assertTrue(core.ai.day.online())
-        assertEquals("assistente", prefs.getString("voice_wake", null))
+        assertEquals("o nome dado também acorda", "Lia, assistente", prefs.getString("voice_wake", null))
         assertEquals(tech.elonext.ai.voice.VoiceProfile.NOVA, core.voice().profile())
         assertEquals(1.2f, prefs.getFloat("voice_speed", 1f), 0.001f)
         assertTrue(prefs.getBoolean("voice_speak", false))
@@ -84,6 +84,29 @@ class ScreensTest {
         assertEquals(tech.elonext.ai.voice.VoiceProfile.NOVA, core.voice().profile())
         assertEquals("jarvis", prefs.getString("voice_wake", null))
         prefs.edit().putBoolean("setup_done", true).commit()
+    }
+
+    /** Going back, or out to a permission screen, neither loses what was typed nor leaves the setup behind. */
+    @Test fun theSetupKeepsWhatWasTypedWhenLeft() {
+        val app = RuntimeEnvironment.getApplication()
+        app.applicationInfo.nativeLibraryDir = app.cacheDir.path
+        val core = Core.get(app)
+        core.prefs.edit().clear().commit()
+        core.ai.setPersonality(tech.elonext.ai.context.Personality())
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        fun settle() = repeat(4) { Thread.sleep(40); shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(300)) }
+        fun tap(name: String) { settle(); val v = clickable(a.window.decorView, name); assertTrue("falta $name em ${texts(a.window.decorView)}", v != null); v!!.performClick(); settle() }
+        fun type(hint: String, t: String) { settle(); fields(a.window.decorView).first { it.hint.toString().startsWith(hint) }.setText(t) }
+        tap("Continuar"); type("Como devo", "Ana"); tap("Voltar")
+        assertEquals("Ana", core.ai.personality().ownerTreatment)
+        assertTrue("nada imposto", core.ai.personality().treatments.isEmpty())
+        assertEquals("sem nome novo, as palavras não mudam", tech.elonext.ai.voice.WakeWord.names(null), tech.elonext.ai.voice.WakeWord.names(core.prefs.getString("voice_wake", null)))
+        tap("Continuar"); tap("Continuar"); tap("Continuar"); tap("Continuar")
+        type("Sua cidade", "Recife"); tap("Ver permissões")
+        assertEquals("Recife", core.ai.day.city())
+        a.onBackPressed(); settle()
+        assertTrue("volta ao mesmo passo: ${texts(a.window.decorView)}", texts(a.window.decorView).contains("Passo 5 de 6"))
+        core.prefs.edit().putBoolean("setup_done", true).commit()
     }
 
     private fun clickable(v: View, name: String): View? = when {

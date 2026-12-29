@@ -109,7 +109,7 @@ public final class KnowledgePackManager {
         List<Official.Pin> pins = new ArrayList<>();
         StringBuilder b = new StringBuilder();
         for (String url : s.official) {
-            if (listener != null) listener.status("Conferindo tamanho e SHA-256 oficiais de " + url.substring(url.lastIndexOf('/') + 1) + "…");
+            if (listener != null) listener.status("Conferindo com a fonte oficial: " + url.substring(url.lastIndexOf('/') + 1) + "…");
             Official.Pin p = Official.resolve(url, f);
             pins.add(p);
             b.append(p.line()).append('\n');

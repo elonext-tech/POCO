@@ -28,7 +28,7 @@ final class MusicScreen {
         boolean playing = am != null && am.isMusicActive();
         View[] root = new View[1];
         LinearLayout col = a.page(root);
-        Ui.intro(col, "Seu áudio", "Controle o que o Android disponibilizar.");
+        Ui.intro(col, null, "Controle o que está tocando no celular.");
         FrameLayout art = new FrameLayout(a);
         art.setBackground(Ui.round(a, Ui.SURFACE, 22, Ui.LINE));
         art.addView(new Record(a, am, playing), new FrameLayout.LayoutParams(Ui.dp(a, 152), Ui.dp(a, 152), Gravity.CENTER));

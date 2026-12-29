@@ -98,7 +98,7 @@ public final class SelfDiagnosis {
         j.add(false, "bateria", f.batteryPercent == null || f.charging == null ? null : f.batteryPercent <= 15 && !f.charging || Boolean.TRUE.equals(f.powerSaving), Level.WARNING,
             Boolean.TRUE.equals(f.powerSaving) ? "a economia de bateria está ligada e me deixa mais lento" : "a bateria está no fim e eu reduzo o que faço", Boolean.TRUE.equals(f.powerSaving) ? "Desligue a economia de bateria se quiser respostas mais rápidas." : "Coloque o celular para carregar.",
             f.batteryPercent + "%, economia " + f.powerSaving + ", otimização de bateria " + f.batteryOptimized);
-        j.add(false, "quedas", f.recentCrashes == null ? null : f.recentCrashes > 0 && !Boolean.TRUE.equals(f.safeMode), Level.WARNING, "fechei sozinho há pouco", "Se acontecer de novo, exporte o diagnóstico em Ajustes › Avançado › Diagnóstico.", "quedas nos últimos minutos: " + f.recentCrashes);
+        j.add(false, "quedas", f.recentCrashes == null ? null : f.recentCrashes > 0 && !Boolean.TRUE.equals(f.safeMode), Level.WARNING, "fechei sozinho há pouco", "Se acontecer de novo, envie o diagnóstico em Ajustes › Avançado › Diagnóstico.", "quedas nos últimos minutos: " + f.recentCrashes);
         j.add(false, "recuperação", f.databaseRecovered, Level.WARNING, "o que eu guardava foi recuperado de uma cópia, então o mais recente pode faltar", "Confira suas memórias; o arquivo antigo foi guardado, não apagado.", "banco anterior preservado");
         // "Escuta desligada" is the owner's choice: only an answer to "why don't you hear me", not a problem of a general check.
         List<Item> items = new ArrayList<>();

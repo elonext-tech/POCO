@@ -28,7 +28,7 @@ final class AppsScreen {
         list.setPadding(m, 0, m, Ui.dp(a, 16));
         list.setSelector(new android.graphics.drawable.ColorDrawable(0));
         LinearLayout head = Ui.column(a);
-        Ui.intro(head, "Seus aplicativos", "Abra os apps instalados neste aparelho.");
+        Ui.intro(head, null, "Os aplicativos instalados neste celular.");
         EditText q = Ui.search(a, "Buscar aplicativo");
         LinearLayout.LayoutParams lp = Ui.full();
         lp.topMargin = Ui.dp(a, 12);

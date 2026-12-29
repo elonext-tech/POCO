@@ -194,9 +194,8 @@ final class Ui {
     /** Opening of a screen: one short sentence and what the screen is for. */
     static void intro(LinearLayout col, String title, String detail) {
         Context c = col.getContext();
-        TextView t = display(c, title); t.setPadding(0, dp(c, 24), 0, 0);
-        col.addView(t);
-        TextView d = text(c, detail, 15, MUTED, false); d.setPadding(0, dp(c, 6), 0, dp(c, 4));
+        if (title != null) { TextView t = display(c, title); t.setPadding(0, dp(c, 24), 0, 0); col.addView(t); }   // null: the header already says it
+        TextView d = text(c, detail, 15, MUTED, false); d.setPadding(0, dp(c, title == null ? 14 : 6), 0, dp(c, 4));
         col.addView(d);
     }
     static TextView body(Context c, CharSequence s) { TextView t = text(c, s, 15, TEXT, false); t.setTextIsSelectable(true); return t; }

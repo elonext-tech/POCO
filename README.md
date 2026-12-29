@@ -1,30 +1,33 @@
 # ELONEXT
 
-Assistente pessoal em português que mora no celular: conversa, organiza o dia e executa pedidos no próprio aparelho.
+Assistente pessoal em português para Android. Conversa, organiza o dia e executa pedidos no próprio celular.
 
 ## O que faz
 
-- Abre aplicativos, controla mídia, lanterna, volume e alarmes.
+- Abre aplicativos e controla música, lanterna, volume e alarmes.
 - Cuida de notas, tarefas, agenda e lembretes.
 - Responde contas, conversões e datas sem internet.
-- Memória sob controle da pessoa: ver, corrigir, exportar e apagar.
-- Voz, escuta pelo nome e robô GHOST ONE, em Beta.
+- Guarda o que você pedir. Você vê, corrige, exporta e apaga quando quiser.
+- Atende por voz, pelo nome que você escolher (em Beta).
 
-## Plataformas
+## Instalar e atualizar
 
-Android 8.1 ou mais novo, com processador ARM de 64 bits. Desenvolvido primeiro para aparelhos POCO.
+Precisa de Android 8.1 ou mais novo, com processador ARM de 64 bits. Foi feito primeiro para aparelhos POCO.
 
-## Links oficiais
+1. Baixe na [página de downloads](https://elonext-nexus.junhodorval649.workers.dev/baixar).
+2. Abra o arquivo e confirme a instalação no Android.
+3. Na primeira abertura, escolha os nomes, a voz e as permissões. Tudo pode mudar depois em Ajustes.
 
-- [Site](https://elonext-nexus.junhodorval649.workers.dev/)
-- [Downloads](https://elonext-nexus.junhodorval649.workers.dev/baixar)
-- [Novidades](https://elonext-nexus.junhodorval649.workers.dev/novidades)
-- [Privacidade](https://elonext-nexus.junhodorval649.workers.dev/privacidade)
+As versões novas aparecem em Ajustes › Atualizações. Suas memórias e ajustes continuam. Veja as [novidades](https://elonext-nexus.junhodorval649.workers.dev/novidades).
+
+## Privacidade e suporte
+
+Conversas, memórias e gravações ficam no celular. A pesquisa na internet e a sincronização começam desligadas. Leia a [política de privacidade](https://elonext-nexus.junhodorval649.workers.dev/privacidade).
+
+Precisa de ajuda? Abra a [página de suporte](https://elonext-nexus.junhodorval649.workers.dev/suporte) ou use Ajustes › Avançado › Diagnóstico › Enviar diagnóstico.
 
 ## Licença
 
 © ELONEXT. Todos os direitos reservados. O uso do código depende de autorização. Componentes de terceiros mantêm as próprias licenças, em [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
-## Suporte
-
-[Página de suporte](https://elonext-nexus.junhodorval649.workers.dev/suporte). Quem mantém o projeto começa por [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md).
+Para quem mantém o projeto: [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md).

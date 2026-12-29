@@ -7,6 +7,10 @@
 - Uma frase que a voz TITAN ou NOVA não consiga dizer passa para a voz do celular na hora. Antes ela sumia em silêncio.
 - "Ouvindo" aparece só quando você chama ou toca no robô. Antes aparecia com qualquer conversa por perto, sem que houvesse pedido a responder.
 - Quando você chama e o pedido não é entendido, o ELONEXT diz "Não entendi. Pode repetir?", uma vez só.
+- O nome que você dá ao assistente na configuração passa a acordá-lo. Voltar ou pular a configuração não apaga mais o que foi preenchido.
+- Textos mais simples em todo o aplicativo. Ferramentas de teste e dados técnicos ficam só no ELONEXT TESTE; a versão aparece em Ajustes › Sobre.
+- Novo botão "Enviar diagnóstico", que mostra o texto antes de enviar e não leva conversas nem memórias.
+- Uma imagem enviada por outro aplicativo só é analisada depois que você confirma.
 - O ELONEXT TESTE passa a ter sempre a mesma assinatura e atualiza por cima, sem perder dados. Quem tem um ELONEXT Teste anterior precisa desinstalar o de teste uma última vez; o ELONEXT oficial não é afetado.
 
 ## Aplicativo ELONEXT AI UNIVERSAL 0.19.0 (em homologação)

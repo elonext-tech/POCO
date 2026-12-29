@@ -122,7 +122,7 @@ public final class LearningEngine {
 
     private Result guard(String source) {
         if (paused) return new Result(false, 0, "O aprendizado está pausado.");
-        if (!source.startsWith("usuário")) return new Result(false, 0, "Só aprendo com pedidos diretos do proprietário.");
+        if (!source.startsWith("usuário")) return new Result(false, 0, "Só aprendo com o que você me pede diretamente.");
         long since = clock.getAsLong() - 3_600_000L;
         long recent = db.count("SELECT COUNT(*) FROM learned_skills WHERE created > ? AND kind != 'routine'", since)
             + db.count("SELECT COUNT(*) FROM learning_candidates WHERE created > ? AND status IN ('pending','rejected')", since);
