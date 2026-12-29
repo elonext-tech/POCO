@@ -54,6 +54,27 @@ class OtherEditionTest {
         assertEquals(listOf(other), sent().map { it.component!!.packageName })
     }
 
+    @Test fun `quem cedeu o microfone so volta quando o dono pede`() {
+        val prefs = app.getSharedPreferences("elonext", 0)
+        prefs.edit().putBoolean("voice_gave_way", true).commit()
+        assertFalse("a outra foi desinstalada", OtherEdition.gaveWay(app))
+        install(OtherEdition.UNDERSTANDS)
+        assertTrue(OtherEdition.gaveWay(app))
+        OtherEdition.hush(app)
+        assertFalse(OtherEdition.gaveWay(app))
+    }
+
+    @Test fun `microfone mudo nunca vira Ouvindo`() {
+        assertEquals("Não estou ouvindo", AssistantSession.brief("microfone mudo: o ELONEXT pode estar ouvindo ao mesmo tempo. Desligue a escuta dele"))
+        assertEquals("Ouvindo…", AssistantSession.brief("ouvindo"))
+    }
+
+    @Test fun `retomar avisa a outra edicao`() {
+        install(OtherEdition.UNDERSTANDS)
+        Core.get(app).voice().resume()
+        assertEquals(1, sent().size)
+    }
+
     @Test fun `quem nao se identifica como a outra edicao e ignorado`() {
         OtherEdition().onReceive(app, Intent(OtherEdition.TAKEN))   // no sender: must not even look for the running voice
         assertTrue(sent().isEmpty())

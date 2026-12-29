@@ -504,6 +504,7 @@ public final class MainActivity extends Activity {
         if (busy) return tech.elonext.ai.design.AssistantState.ofStage(stageName);
         if (phoneEars != null) return "ouvindo".equals(phoneEars) ? tech.elonext.ai.design.AssistantState.ESCUTANDO : tech.elonext.ai.design.AssistantState.INTERPRETANDO;
         VoiceStack v = core.voice();
+        if (v.muted() && !v.speaking()) return tech.elonext.ai.design.AssistantState.PAUSADO;
         tech.elonext.ai.design.AssistantState st = tech.elonext.ai.design.AssistantState.of(v.state().name(), v.sessionOpen(), v.stage());
         // "Listening" only once audio is really coming in.
         return st == tech.elonext.ai.design.AssistantState.ESCUTANDO && !v.listening() ? tech.elonext.ai.design.AssistantState.INICIALIZANDO : st;

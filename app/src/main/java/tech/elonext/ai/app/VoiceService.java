@@ -67,7 +67,7 @@ public final class VoiceService extends Service {
         last = startId;
         ended = false;
         // Android ended the app and brings the service back by itself. It may use the microphone again only as the assistant.
-        if (intent == null && !AssistantService.active() && !ElxApp.visible) { ended = true; offer(this); stopSelf(startId); return START_NOT_STICKY; }
+        if (intent == null && !ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(this))) { ended = true; offer(this); stopSelf(startId); return START_NOT_STICKY; }
         getSystemService(NotificationManager.class).cancel(OFFER);
         core = Core.get(this);
         String action = intent == null ? null : intent.getAction();
@@ -77,7 +77,7 @@ public final class VoiceService extends Service {
             voice.control(voice::stop); end(); return START_NOT_STICKY;
         }
         if (PAUSE.equals(action)) { voice.pause(); return sticky(); }
-        if (RESUME.equals(action)) { OtherEdition.hush(this); voice.resume(); return sticky(); }
+        if (RESUME.equals(action)) { voice.resume(); return sticky(); }
         if (TYPED.equals(action)) { typed(intent); return sticky(); }
 
         boolean session = SESSION.equals(action);
@@ -127,7 +127,7 @@ public final class VoiceService extends Service {
         if (!c.getSharedPreferences("elonext", Context.MODE_PRIVATE).getBoolean(WANTED, false) || !mayListen(c)) return;
         Core running = Core.existing();
         if (running != null && running.voice().state() != State.STOPPED) return;
-        if (!ElxApp.visible && !AssistantService.active()) { offer(c); return; }
+        if (!ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(c))) { offer(c); return; }
         Core core = Core.get(c);
         core.ioThread.execute(() -> {
             if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
@@ -192,7 +192,7 @@ public final class VoiceService extends Service {
             switch (s) {
                 case THINKING: case EXECUTING: case RESPONDING: v.interrupt(); break;
                 case LISTENING: v.endSession(); break;
-                case SILENT: OtherEdition.hush(VoiceService.this); v.resume(); break;
+                case SILENT: v.resume(); break;
                 default:   // resting, or something to try again: the microphone is already with this service
                     v.control(() -> { try { v.openSession(); } catch (RuntimeException | UnsatisfiedLinkError e) { v.failed("Não consegui ouvir agora."); } });
             }

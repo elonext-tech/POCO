@@ -123,7 +123,8 @@ final class AssistantSession extends VoiceInteractionSession {
     };
 
     /** The state in two words, or null when the voice is at rest. */
-    private static String brief(String st) {
+    static String brief(String st) {
+        if (st.startsWith("microfone mudo")) return "Não estou ouvindo";
         if (st.startsWith("pensando")) return "Pensando…";
         if (st.startsWith("falando")) return "Falando…";
         if (st.startsWith("não respondi")) return "Não entendi. Pode repetir?";

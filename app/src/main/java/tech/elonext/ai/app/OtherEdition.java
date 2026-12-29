@@ -38,8 +38,14 @@ public final class OtherEdition extends BroadcastReceiver {
         return v >= 0 && (v < UNDERSTANDS || Build.VERSION.SDK_INT < 34);
     }
 
-    /** This one starts to listen now. */
+    /** This one paused for the other: Android bringing it back by itself must not take the microphone again. */
+    private static final String GAVE_WAY = "voice_gave_way";
+    private static android.content.SharedPreferences prefs(Context c) { return c.getSharedPreferences("elonext", Context.MODE_PRIVATE); }
+    static boolean gaveWay(Context c) { return prefs(c).getBoolean(GAVE_WAY, false) && installed(c); }
+
+    /** This one starts to listen now, because the owner asked. */
     static void hush(Context c) {
+        prefs(c).edit().remove(GAVE_WAY).apply();
         if (Build.VERSION.SDK_INT < 34 || !installed(c)) return;
         c.sendBroadcast(new Intent(TAKEN).setClassName(name(c.getPackageName()), OtherEdition.class.getName()), null,
             BroadcastOptions.makeBasic().setShareIdentityEnabled(true).toBundle());
@@ -47,6 +53,8 @@ public final class OtherEdition extends BroadcastReceiver {
 
     @Override public void onReceive(Context c, Intent i) {
         if (Build.VERSION.SDK_INT < 34 || !TAKEN.equals(i.getAction()) || !name(c.getPackageName()).equals(getSentFromPackage())) return;
+        // Also when Android had ended this one: brought back later, it must not take the microphone.
+        if (prefs(c).getBoolean(VoiceService.WANTED, false)) prefs(c).edit().putBoolean(GAVE_WAY, true).apply();
         Core core = Core.existing();
         if (core == null || !core.voice().inUse() && !core.voice().handsFree()) return;
         core.ai.audit.record("voice", "app", "escuta pausada: o " + label() + " começou a ouvir");

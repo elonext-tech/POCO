@@ -216,7 +216,7 @@ final class VoiceStack {
 
     /** The owner closes the microphone without turning the listening off. */
     void pause() { control(() -> pauseFor(PauseReason.OWNER)); }
-    void resume() { control(() -> resumeFrom(PauseReason.OWNER)); }
+    void resume() { OtherEdition.hush(core.context); control(() -> resumeFrom(PauseReason.OWNER)); }
     /** Ends the open conversation: back to waiting for the name, or microphone closed. */
     void endSession() {
         Listener l = listener;
@@ -779,6 +779,7 @@ final class VoiceStack {
         if (capture != null) { capture.stop(); capture = null; }
         dropListener();
         muted = false;
+        silencedNow = false;   // closed is not silenced
     }
 
     /** The feeding thread may still be recognizing with it: closed, it hears and answers nothing more; the next one is new. */
