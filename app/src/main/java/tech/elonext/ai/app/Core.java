@@ -228,7 +228,7 @@ final class Core {
             try {
                 java.util.List<String> found = installer.recover(fullCatalog);
                 if (!found.isEmpty()) ai.audit.record("models", "app", "recuperados na pasta (SHA-256 conferido): " + String.join(", ", found));
-            } catch (java.io.IOException e) { ai.audit.record("models", "app", "recuperação na pasta falhou: " + e.getMessage()); }
+            } catch (java.io.IOException | RuntimeException e) { ai.audit.record("models", "app", "recuperação na pasta falhou: " + e.getMessage()); }
             Thread t = new Thread(this::unpack, "elx-fabrica");      // its own thread: copying the recognizer takes a while
             t.setPriority(Thread.MIN_PRIORITY + 1);
             t.start();

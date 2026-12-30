@@ -58,7 +58,7 @@ class VoiceOutcomeTest {
         o.enqueue(o.begin(), chunk("Nova."));
         SpokenOutputTest.until(() -> v.log.contains("calou"));
         v.make.release();
-        SpokenOutputTest.until(() -> Collections.frequency(v.log, "som") == 2);
+        SpokenOutputTest.until(() -> Collections.frequency(new ArrayList<>(v.log), "som") == 2);
         assertEquals(Arrays.asList("falando", "som", "calou", "falando", "som"), new ArrayList<>(v.log));
         o.close();
     }

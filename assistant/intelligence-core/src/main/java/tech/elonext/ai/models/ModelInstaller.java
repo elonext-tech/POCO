@@ -176,8 +176,11 @@ public class ModelInstaller {
         Map<String, Object> manifest = new LinkedHashMap<>();
         manifest.put("id", s.id); manifest.put("name", s.name); manifest.put("role", s.role); manifest.put("sizeBytes", s.sizeBytes);
         manifest.put("ramMb", s.ramMb); manifest.put("license", s.license); manifest.put("source", s.source); manifest.put("quantization", s.quantization);
-        db.exec("INSERT INTO model_registry(id, manifest, state, path, sha256, installed) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET manifest = excluded.manifest, state = excluded.state, path = COALESCE(excluded.path, path), sha256 = COALESCE(excluded.sha256, sha256), installed = COALESCE(excluded.installed, installed)",
-            s.id, Json.write(manifest), st.name(), path, sha, st == State.INSTALLED ? clock.getAsLong() : null);
+        // Two steps in place of "ON CONFLICT ... DO UPDATE", which the SQLite of Android 10 and older does not have.
+        String text = Json.write(manifest); Long at = st == State.INSTALLED ? clock.getAsLong() : null;
+        db.exec("INSERT OR IGNORE INTO model_registry(id, manifest, state) VALUES (?,?,?)", s.id, text, st.name());
+        db.exec("UPDATE model_registry SET manifest = ?, state = ?, path = COALESCE(?, path), sha256 = COALESCE(?, sha256), installed = COALESCE(?, installed) WHERE id = ?",
+            text, st.name(), path, sha, at, s.id);
     }
 
     /** Where to download from. The manifest only admits HTTPS; tests override this to serve from loopback. */

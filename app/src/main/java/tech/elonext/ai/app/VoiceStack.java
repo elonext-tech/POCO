@@ -1094,6 +1094,8 @@ final class VoiceStack {
 
     private synchronized void settleNow(String why) {
         State now = states.state();
+        // No sound from the microphone yet: the state stays, and the capsule still has to know that the answer is over.
+        if (!busy && !speaking() && (now == State.STARTING || now == State.RECOVERING)) view.onStage(stage);
         if (busy || speaking() || live != null || now == State.STOPPED || now == State.PAUSED || now == State.RECOVERING || now == State.STARTING) return;
         if (liveSession || handsFree && !capturing() && !pauseAfterTurn) { afterLive(why); return; }
         if (capturing()) {

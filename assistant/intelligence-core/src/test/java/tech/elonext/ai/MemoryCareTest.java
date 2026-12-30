@@ -130,7 +130,7 @@ class MemoryCareTest {
     @Test void oldDatabaseKeepsEveryRowAndGainsTheRelations() {
         JdbcDb old = JdbcDb.memory();
         Schema.migrate(old);
-        for (String c : new String[] {"DROP INDEX relations_memory", "DROP INDEX relations_object", "ALTER TABLE relations DROP COLUMN memory", "ALTER TABLE memories DROP COLUMN merged"}) old.exec(c);
+        for (String c : new String[] {"DROP INDEX relations_memory", "DROP INDEX relations_object", "ALTER TABLE relations DROP COLUMN memory", "ALTER TABLE memories DROP COLUMN merged"}) old.workshop(c);
         old.exec("PRAGMA user_version = 9");
         long id = old.insert("INSERT INTO memories(layer, entity, attribute, value, context, source, created, updated, confidence, importance, version, key, contradictions) VALUES (3, 'usuário', 'irmã', 'Carla', 'Minha irmã se chama Carla.', 'usuário:app', 1, 2, 0.9, 0.5, 2, 'usuario|irma', 1)");
         old.insert("INSERT INTO memory_history(memory, version, value, changed, reason) VALUES (?, 1, 'Ana', 2, 'substituído por usuário:app')", id);

@@ -124,7 +124,13 @@ class VoiceStatesTest {
         val sounds = VoiceStack::class.java.getDeclaredMethod("sounds", Boolean::class.java, Boolean::class.java).apply { isAccessible = true }
         sounds.invoke(voice, true, true)
         assertEquals("fala e ninguém vê", tech.elonext.ai.design.AssistantState.RESPONDENDO, voice.shows(false))
-        sounds.invoke(voice, true, false)
+        fun flush() { val l = java.util.concurrent.CountDownLatch(1); voice.control { l.countDown() }; assertTrue(l.await(5, java.util.concurrent.TimeUnit.SECONDS)) }
+        val told = java.util.concurrent.CopyOnWriteArrayList<String>()
+        val w = object : VoiceStack.View { override fun onStage(s: String?) { told += "etapa $s" }; override fun onState(s: String?) { told += "estado $s" } }
+        flush(); voice.addView(w)
+        sounds.invoke(voice, true, false); flush()
+        assertTrue("a cápsula ficou aberta: ninguém avisou que a fala acabou", told.isNotEmpty())
+        voice.removeView(w)
         assertEquals(tech.elonext.ai.design.AssistantState.INICIALIZANDO, voice.shows(false))
         level = 50; until("o som chegou") { core.background.state() == State.IDLE }
         assertTrue(key(), key().startsWith("on "))

@@ -135,7 +135,7 @@ class Aparelho:
     def fatos(self):
         """Uma linha para o registro da máquina: o que explicaria a falha sem precisar baixar a evidência."""
         e = self.estado()
-        return json.dumps({**{k: e.get(k) for k in ("estado", "etapa", "continua", "microfone", "mudo", "falando", "visivel", "sobrepor", "pode_abrir")}, "real": self.microfone(), "capsula": self.capsula(), "frente": self.frente()[0], "avisos": self.avisos()}, ensure_ascii=False)
+        return json.dumps({**{k: e.get(k) for k in ("estado", "etapa", "continua", "microfone", "mudo", "falando", "visivel", "sobrepor", "pode_abrir")}, "na_tela": self.textos(), "real": self.microfone(), "capsula": self.capsula(), "frente": self.frente()[0], "avisos": self.avisos()}, ensure_ascii=False)
 
     def microfone(self):
         """Quem o Android diz que está gravando por este aplicativo: "aberto", "mudo" ou "fechado"."""
@@ -158,6 +158,11 @@ class Aparelho:
     def tela(self):
         self.sh("rm", "-f", "/data/local/tmp/tela.xml"); self.sh("uiautomator", "dump", "/data/local/tmp/tela.xml", prazo=60)
         return L.nos(self.sh("cat", "/data/local/tmp/tela.xml"))
+
+    def textos(self):
+        """Os primeiros textos à vista: diz qual janela está por cima quando um controle não é achado."""
+        try: return [t[:40] for t in dict.fromkeys(n["texto"] or n["fala"] for n in self.tela()) if t][:8]
+        except Falha: return []
 
     def achar(self, *nomes, segundos=20):
         """O primeiro controle com um destes textos, descrições ou identificações."""
@@ -207,5 +212,5 @@ class Aparelho:
     def quedas(self):
         """Erros e travamentos do aplicativo que o Android registrou desde a última limpeza do registro."""
         t = self.adb("logcat", "-d", "-b", "crash,main,system", "-v", "brief")
-        achados = re.findall(r"(?:FATAL EXCEPTION.*\n(?:.*\n){0,3}?.*Process: " + re.escape(PACOTE) + r"(?!\.).*|ANR in " + re.escape(PACOTE) + r"(?!\.).*|Fatal signal .*" + re.escape(PACOTE[-15:]) + ".*)", t)
-        return [a.strip()[:500] for a in achados]
+        achados = re.findall(r"(?:FATAL EXCEPTION.*\n(?:.*\n){0,3}?.*Process: " + re.escape(PACOTE) + r"(?!\.).*(?:\n.*){0,6}|ANR in " + re.escape(PACOTE) + r"(?!\.).*|Fatal signal .*" + re.escape(PACOTE[-15:]) + ".*)", t)
+        return [a.strip()[:900] for a in achados]

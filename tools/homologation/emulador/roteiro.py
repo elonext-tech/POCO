@@ -415,11 +415,12 @@ def volume(a):
 def abertura(a):
     pronto(a); desligar(a); tempos = []
     for _ in range(10):
-        a.sh("am", "force-stop", PACOTE); a.inicio(); time.sleep(1)
+        a.sh("am", "force-stop", PACOTE); a.inicio(); time.sleep(1); antes = a.pid()
         bruto = a.abrir(); ms = L.abertura_ms(bruto)
         if ms: tempos.append(ms)
         time.sleep(2)
-    if len(tempos) < 10: raise SemProva("só %d de 10 aberturas foram a frio; a última: %s" % (len(tempos), " ".join(bruto.split())[-220:]))
+    if len(tempos) < 10: raise SemProva("só %d de 10 aberturas foram a frio; já ligado antes de abrir: %s; quem ligou: %s; a última: %s" % (
+        len(tempos), antes or "não", " | ".join(re.findall(r"Start proc \d+:" + re.escape(PACOTE) + r"/\S+ for (.{0,110})", a.registro("-b", "system,main"))[-3:]), " ".join(bruto.split())[-120:]))
     a.medidas["abertura_fria_ms"] = {"mediana": L.percentil(tempos, 50), "p95": L.percentil(tempos, 95), "todas": tempos}
     return "mediana %d ms, a mais lenta %d ms" % (L.percentil(tempos, 50), max(tempos)), "medido"
 
