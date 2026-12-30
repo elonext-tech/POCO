@@ -94,7 +94,7 @@ class PhoneEarsTest {
     @Test fun theLadderCancelsWhoHangsAndGoesOn() {
         install("com.google.voz", true); ears.allow(true)
         val real = ears.ear(false)
-        val slow = object : EarLadder.Ear by real { override fun cancel() = real.cancel(); override fun patienceMs(audioMs: Int) = 80L; override fun missing(): String? = null }
+        val slow = object : EarLadder.Ear by real { override fun cancel() = real.cancel(); override fun patienceMs(audioMs: Int) = 1_500L; override fun missing(): String? = null }
         val next = object : EarLadder.Ear { override fun id() = "outro"; override fun local() = true; override fun missing(): String? = null; override fun hear(p: FloatArray, r: Int, n: String) = "ouvi" }
         val ladder = EarLadder({ true }, System::currentTimeMillis, slow, next)
         val f = CompletableFuture.supplyAsync { ladder.transcribe(FloatArray(1600), 16000) }
