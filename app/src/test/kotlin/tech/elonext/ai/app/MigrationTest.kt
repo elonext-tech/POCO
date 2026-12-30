@@ -28,12 +28,15 @@ class MigrationTest {
     /** O que é do dono, em tabelas; o registro de modelos e a auditoria mudam com a atualização, e as cópias em memória não contam. */
     private val changes = setOf("model_registry", "audit_log", "audit", "android_metadata", "sqlite_sequence")
 
-    private fun open(): Core { app.applicationInfo.nativeLibraryDir = app.cacheDir.path; return Core.get(app) }
+    private fun open(): Core { app.applicationInfo.nativeLibraryDir = app.cacheDir.path; return Core.get(app).also { c -> assertEquals("o banco é o desta instalação", app.getDatabasePath("elonext.db").path, c.db.query("SELECT file AS f FROM pragma_database_list WHERE name = 'main'").first().str("f")) } }
+
+    /** Outro teste do mesmo processo pode ter deixado o dele aberto, com o banco em outra pasta. */
+    @org.junit.Before fun forget() = Core::class.java.getDeclaredField("instance").apply { isAccessible = true }.set(null, null)
 
     /** O processo termina: nada continua em memória, só o que está em disco. */
     private fun end(c: Core) {
         settle(c); c.db.close()
-        Core::class.java.getDeclaredField("instance").apply { isAccessible = true }.set(null, null)
+        forget()
     }
     private fun settle(c: Core) { repeat(4) { c.ioThread.submit {}.get(); c.aiThread.submit {}.get(); Thread.sleep(150); shadowOf(android.os.Looper.getMainLooper()).idle() } }
 
