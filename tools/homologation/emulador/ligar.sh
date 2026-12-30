@@ -7,7 +7,9 @@ avd="elonext-$api"
 casa="${ANDROID_AVD_HOME:?defina ANDROID_AVD_HOME}"
 log="${EMULADOR_LOG:?defina EMULADOR_LOG}"
 adb="$ANDROID_HOME/platform-tools/adb"
+idioma=()
 if [ ! -f "$casa/$avd.avd/config.ini" ]; then
+  idioma=(-change-locale pt-BR)   # fica gravado no AVD; repetir em toda partida reinicia o Android logo depois de ligar
   mkdir -p "$casa"
   echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --force --name "$avd" --package "system-images;android-$api;google_apis;x86_64" --path "$casa/$avd.avd"
   cat >> "$casa/$avd.avd/config.ini" <<FIM
@@ -24,11 +26,18 @@ disk.dataPartition.size=4G
 FIM
 fi
 nohup "$ANDROID_HOME/emulator/emulator" -avd "$avd" -port 5554 -no-window -no-boot-anim -no-snapshot -no-metrics \
-  -gpu swiftshader_indirect -camera-back none -camera-front none -change-locale pt-BR "$@" > "$log" 2>&1 &
+  -gpu swiftshader_indirect -camera-back none -camera-front none "${idioma[@]}" "$@" > "$log" 2>&1 &
 emulador=$!
+# Ligado é o sistema respondendo por 30 segundos seguidos: a troca de idioma derruba os serviços depois do primeiro aviso de pronto.
+responde() {
+  [ "$(timeout 10 "$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] &&
+    timeout 10 "$adb" -s emulator-5554 shell pm path android 2>/dev/null | grep -q '^package:'
+}
+seguidas=0
 for _ in $(seq 180); do
   if ! kill -0 "$emulador" 2>/dev/null; then tail -n 30 "$log"; echo "o emulador fechou"; exit 1; fi
-  if [ "$(timeout 10 "$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ]; then echo "Android $api ligado"; exit 0; fi
+  if responde; then seguidas=$((seguidas + 1)); else seguidas=0; fi
+  if [ "$seguidas" -ge 10 ]; then echo "Android $api ligado, em $("$adb" -s emulator-5554 shell getprop persist.sys.locale | tr -d '\r')"; exit 0; fi
   sleep 3
 done
 tail -n 30 "$log"; echo "o Android $api não terminou de iniciar em 9 minutos"; exit 1
