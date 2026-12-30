@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.22.2
+
+- Entrada com Google: quando o Google recusa a entrada, o aplicativo diz isso e oferece o navegador, em vez de avisar que você cancelou.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.22.1
 
 - Ajustes em oito categorias: Assistente, Voz e personalidade, Comandos e automações, Inteligência e memória, Sincronização NEXUS, Privacidade e permissões, Dispositivos e atualizações e Ajuda. Nada foi retirado; atalhos antigos abrem o lugar novo.
