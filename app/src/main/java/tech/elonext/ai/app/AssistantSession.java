@@ -79,7 +79,7 @@ final class AssistantSession extends VoiceInteractionSession {
         said.setText("");
         VoiceStack voice = core.voice();
         if (!VoiceService.mayListen(getContext())) { state.setText("Preciso do microfone. Toque em Abrir para permitir."); return; }
-        if (!voice.recognitionInstalled()) { state.setText("Falta instalar o reconhecimento de voz. Toque em Abrir."); return; }
+        if (!voice.canHear()) { state.setText("Ainda não consigo ouvir. Toque em Abrir para resolver ou escrever."); return; }
         state.setText("Um instante…");
         big(!GhostOverlay.on(getContext()));   // the capsule says the state: nothing big opens by itself
         voice.addView(view);
@@ -125,6 +125,7 @@ final class AssistantSession extends VoiceInteractionSession {
     /** The state in two words, or null when the voice is at rest. */
     static String brief(String st) {
         if (st.startsWith("microfone mudo")) return "Não estou ouvindo";
+        if (st.startsWith("abrindo") || st.startsWith("reconectando")) return "Um instante…";
         if (st.startsWith("pensando")) return "Pensando…";
         if (st.startsWith("falando")) return "Falando…";
         if (st.startsWith("não respondi")) return "Não entendi. Pode repetir?";

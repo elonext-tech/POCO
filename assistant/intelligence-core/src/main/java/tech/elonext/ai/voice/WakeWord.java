@@ -32,8 +32,15 @@ public final class WakeWord {
         final String key; final int maxDistance;
         /** A short name must be one spoken word near the start: "já vi" is not "Javis". */
         final boolean oneWord, afterGreetingOnly;
-        Name(String key, double rel) {
+        /** How many words the owner wrote it with: "Seu Zé" is short and still two. */
+        final int words;
+        /** One or two sounds ("Zé" sounds like "se" in the key): only the name as it is written. Null for the others. */
+        final String exact;
+        Name(String name, String key, double rel) {
             this.key = key;
+            List<String> w = Text.words(name);
+            words = w.size();
+            exact = key.length() <= 2 ? String.join("", w) : null;
             oneWord = key.length() < 6;
             maxDistance = oneWord ? (key.length() == 5 ? 1 : 0) : (int) Math.floor(key.length() * rel);
             afterGreetingOnly = key.length() < 7;
@@ -47,22 +54,30 @@ public final class WakeWord {
     private final List<Name> names = new ArrayList<>();
     private boolean it;
     private final int maxStartWord;
+    /** Words joined when looking for a name: three (recognizers split "Elo next"), or as many as the longest one has. */
+    private final int joined;
 
     /** @param names the wake phrase and accepted variants; maxStartWord = how many leading words may precede it ("ei", "olá"). */
     public WakeWord(List<String> names, double maxRelDistance, int maxStartWord) {
         for (String n : names) {
             if (ShortIt.NAME.equals(String.join("", Text.words(n)))) { it = true; continue; }
             String k = key(n.replace(" ", ""));
-            if (!k.isEmpty()) this.names.add(new Name(k, maxRelDistance));
+            if (!k.isEmpty()) this.names.add(new Name(n, k, maxRelDistance));
         }
         if (this.names.isEmpty() && !it) throw new IllegalArgumentException("wake word: no names");
         this.maxStartWord = maxStartWord;
+        int most = 3;
+        for (Name n : this.names) most = Math.max(most, n.words);
+        joined = most;
     }
 
     public static WakeWord defaults() { return new WakeWord(Collections.singletonList("Elonext"), 0.25, 2); }
 
     /** From the stored preference: names separated by commas (a single name, as older versions stored, still works). */
-    public static WakeWord fromList(String csv) { return new WakeWord(names(csv), 0.25, 2); }
+    public static WakeWord fromList(String csv) {
+        try { return new WakeWord(names(csv), 0.25, 2); }
+        catch (IllegalArgumentException e) { return new WakeWord(names(DEFAULT_NAMES), 0.25, 2); }   // no name with a sound to look for: the listening opens all the same
+    }
 
     /** The names of a comma-separated list, trimmed and without repetition; the default names when there is none. */
     public static List<String> names(String csv) {
@@ -74,8 +89,8 @@ public final class WakeWord {
         return out.isEmpty() ? names(DEFAULT_NAMES) : new ArrayList<>(out.values());
     }
 
-    /** Words from the start that {@link #find} may use (it starts at the third at the latest and joins up to three), with one to spare. */
-    static final int LOOKED_AT = 6;
+    /** Words from the start that {@link #find} may use (it starts at the third at the latest and joins at least three), with one to spare. */
+    int lookedAt() { return 3 + joined; }
 
     /**
      * Whether the first words could still be the name badly written ("É honesto", "Pelo Neste"). Never enough to answer:
@@ -87,7 +102,7 @@ public final class WakeWord {
         if (w.size() < 2) return true;
         for (int s = 0; s < w.size() && s <= maxStartWord; s++) {
             StringBuilder joined = new StringBuilder();
-            for (int e = s; e < Math.min(w.size(), s + 3); e++) {
+            for (int e = s; e < Math.min(w.size(), s + this.joined); e++) {
                 String k = key(joined.append(w.get(e)).toString());
                 for (Name n : names) {
                     int far = n.key.length() / 2;
@@ -117,13 +132,14 @@ public final class WakeWord {
         for (int s = 0; s < w.size() && s <= maxStartWord; s++) {
             boolean greeted = ShortIt.greeting(w, s);
             StringBuilder joined = new StringBuilder();
-            for (int e = s; e < Math.min(w.size(), s + 3); e++) {
+            for (int e = s; e < Math.min(w.size(), s + this.joined); e++) {
                 joined.append(w.get(e));
                 String k = key(joined.toString());
                 if (k.isEmpty()) continue;
                 for (Name n : names) {
                     if (n.afterGreetingOnly && !greeted) continue;
-                    if (n.oneWord ? e > s || !consonants(k).equals(consonants(n.key)) : n.afterGreetingOnly && e > s && k.charAt(0) != n.key.charAt(0)) continue;
+                    if (n.exact != null && !n.exact.contentEquals(joined)) continue;
+                    if (n.oneWord ? e - s != n.words - 1 || !consonants(k).equals(consonants(n.key)) : n.afterGreetingOnly && e > s && k.charAt(0) != n.key.charAt(0)) continue;
                     int d = Text.distance(k, n.key, n.maxDistance);
                     if (d <= n.maxDistance) {
                         double score = 1.0 - (double) d / Math.max(1, n.key.length());

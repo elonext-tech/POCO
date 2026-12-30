@@ -70,6 +70,14 @@ class BackgroundEngineTest {
         assertFalse(e.pause(PauseReason.CALL), "parado não pausa");
     }
 
+    @Test void aPauseBeforeTheMicrophoneOpensCountsAndComingBackDoesNotSayItHears() {
+        BackgroundEngine e = engine();
+        e.to(State.STARTING, "abrindo");
+        assertTrue(e.pause(PauseReason.CALL), "a ligação chegou enquanto o microfone abria");
+        assertEquals(State.RECOVERING, e.resume(PauseReason.CALL, State.RECOVERING), "só volta a ouvir quando o som chegar");
+        assertTrue(e.to(State.LISTENING, "primeiro som"));
+    }
+
     @Test void historyIsBounded() {
         BackgroundEngine e = new BackgroundEngine(() -> 0, 3);
         e.to(State.STARTING, ""); e.to(State.IDLE, ""); e.to(State.LISTENING, ""); e.to(State.IDLE, "");

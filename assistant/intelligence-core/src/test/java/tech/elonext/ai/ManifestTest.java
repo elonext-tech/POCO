@@ -13,10 +13,13 @@ class ManifestTest {
         Path p = Paths.get("..", "..", "app", "src", "main", "assets", "models.json");
         List<ModelSpec> specs = ModelSpec.parseManifest(new String(Files.readAllBytes(p), StandardCharsets.UTF_8));
         assertTrue(specs.size() >= 5);
-        Set<String> roles = new HashSet<>();
+        Set<String> roles = new HashSet<>(), packs = new HashSet<>();
         for (ModelSpec s : specs) {
             roles.add(s.role);
-            if (s.inApp) {   // compacted here and read from the app: no address, but the origin is still one fixed revision
+            assertFalse(s.inApp, s.id + ": nada pesado vem preso ao aplicativo");
+            if (s.pack != null) {   // compacted here and served by the central: no address, but the origin is still one fixed revision
+                assertTrue(s.pack.sizeBytes < s.sizeBytes && s.pack.sizeBytes == s.downloadBytes(), s.id);
+                packs.add(s.pack.name);
                 for (ModelSpec.FileSpec f : s.files) assertTrue(f.url.isEmpty() && f.sizeBytes > 0, s.id);
                 assertTrue(s.source.matches("[^/]+/[^/@]+@[0-9a-f]{40}, compactado em tools/release/modelos"), s.source);
                 assertTrue(s.packs.isEmpty() && s.ramMb > 0 && !s.license.isEmpty(), s.id);
@@ -32,6 +35,7 @@ class ManifestTest {
             assertTrue(s.ramMb > 0 && s.contextLength > 0, s.id);
             assertFalse(s.license.isEmpty(), s.id);
         }
+        assertEquals(new HashSet<>(Arrays.asList("voz-sem-internet", "vozes-titan-nova")), packs);
         assertTrue(roles.containsAll(Arrays.asList("vad", "asr", "tts", "phonemes", "speaker", "ocr", "face", "sounds", "objects")));
         for (ModelSpec s : specs) assertFalse(tech.elonext.ai.models.Edition.heavy(s), s.id + " fica na central, não no celular");
     }

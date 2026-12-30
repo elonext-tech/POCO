@@ -101,6 +101,7 @@ final class Core {
     private Core(Context c) {
         context = c;
         prefs = c.getSharedPreferences("elonext", Context.MODE_PRIVATE);
+        packsMoved();
         crashes = ElxApp.crashLoop(c);
         safeMode = crashes.safeMode();
         File dbFile = c.getDatabasePath("elonext.db");
@@ -141,7 +142,7 @@ final class Core {
         fullCatalog.removeIf(s -> s.inApp && !carried.contains(s.fileName()));   // an edition without them does not offer what cannot be downloaded
         tech.elonext.ai.voice.sherpa.SherpaVoice.assets(c.getAssets());
         catalog = java.util.Collections.unmodifiableList(fullCatalog);
-        installer = new ModelInstaller(db, modelsDir(c, prefs.getString("models_dir", null)), System::currentTimeMillis);
+        installer = new ModelInstaller(db, modelsDir(c, prefs.getString("models_dir", null)), System::currentTimeMillis).packs(this::pack);
         engines = new Engines(c, catalog, installer, ai.guardian);
         device = new DeviceMonitor(c, new GameWatcher(c, prefs));
         device.conversation = this::conversing;
@@ -236,6 +237,20 @@ final class Core {
         ai.learning.setPaused(prefs.getBoolean("learning_paused", false));
         // Interrupted downloads are left PAUSED (resumable), never INSTALLED.
         for (ModelSpec s : fullCatalog) if (installer.state(s.id) == ModelInstaller.State.DOWNLOADING || installer.state(s.id) == ModelInstaller.State.VERIFYING) installer.markPaused(s);
+    }
+
+    /** An optional pack, only by a tap of the owner: data of the central, checked against the size and digest inside this app. */
+    private boolean pack(ModelSpec.Pack p, File target, ModelInstaller.PackSource.Progress progress) throws IOException {
+        if (!nexus.client.registered()) throw new IOException("conecte à NEXUS em Ajustes para baixar este pacote");
+        try { return nexus.client.pack(p.name, p.sha256, p.sizeBytes, target, progress::at); }
+        catch (tech.elonext.nexus.NexusException e) { throw new IOException(e.status == 404 ? "este pacote ainda não está na NEXUS" : Nexus.words(e), e); }
+    }
+
+    /** The voice used to come inside the app and now is optional: said once to whoever already used it, and nothing of theirs changed. */
+    static final String PACKS_MOVED = "voz_virou_pacote", PACKS_SEEN = "pacotes_conhecidos";
+    private void packsMoved() {
+        if (prefs.getBoolean(PACKS_SEEN, false)) return;
+        prefs.edit().putBoolean(PACKS_SEEN, true).putBoolean(PACKS_MOVED, prefs.getBoolean("setup_done", false) || prefs.contains("voice_last")).apply();
     }
 
     /** What came inside this app; empty in an edition without models. */

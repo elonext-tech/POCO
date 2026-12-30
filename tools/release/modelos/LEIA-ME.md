@@ -16,3 +16,10 @@ python3 enxugar_voz.py text_encoder.int8.onnx saida/text_encoder.int8.onnx
 
 A calibração usa o FLEURS `dev` (CC-BY-4.0). As falas da prova nunca entram nela. Cada resultado só vale depois da
 mesma prova do original: `HumanCommandsIT` para ouvir e `OwnVoicesIT` para falar. Medidas em `reports/app/`.
+
+## Por que existe um conserto
+
+A mesma receita dá um arquivo com alguns milhares de valores diferentes, em 608 milhões, quando o processador muda (AVX-512 e AVX2 arredondam
+diferente). A taxa de erro é a mesma, mas o arquivo deixa de ser o que foi medido. `encoder-conserto.npz` guarda somas do arquivo certo;
+`conserto.py` acha os bytes trocados e os corrige. O catálogo não muda e o SHA-256 continua decidindo. Trocou o modelo, refaça com
+`conserto.py fazer ENCODER_CERTO encoder-conserto.npz`.

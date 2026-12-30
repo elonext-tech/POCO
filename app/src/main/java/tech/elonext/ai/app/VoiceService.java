@@ -56,10 +56,11 @@ public final class VoiceService extends Service {
     private final VoiceStack.View view = new VoiceStack.View() {
         @Override public void onState(String st) { main.post(VoiceService.this::refresh); }
         @Override public void onStage(String s) { main.post(VoiceService.this::refresh); }
-        @Override public void onAnswer(tech.elonext.ai.core.Response r) { main.post(() -> { question = MainActivity.waits(r) ? r.text : null; card(r); }); outcome(tech.elonext.ai.design.RobotState.outcome(r)); }
+        @Override public void onAnswer(tech.elonext.ai.core.Response r) { main.post(() -> { trouble = null; question = MainActivity.waits(r) ? r.text : null; card(r); }); outcome(tech.elonext.ai.design.RobotState.outcome(r)); }
         @Override public void onLevel(double db, boolean speech) { GhostOverlay o = over; if (o != null) o.level((float) ((db + 55) / 40) * (speech ? 1f : 0.35f)); }
         @Override public void onSpeakLevel(float rms) { GhostOverlay o = over; if (o != null) o.level(rms * 4); }
-        @Override public void onError(String m) { outcome(tech.elonext.ai.design.RobotState.ERROR); }
+        @Override public void onError(String m) { outcome(tech.elonext.ai.design.RobotState.ERROR); main.post(() -> notice(m)); }
+        @Override public void onUnheard(tech.elonext.ai.core.Response r) { main.post(() -> unheard(r)); }
         private void outcome(tech.elonext.ai.design.RobotState o) { main.post(() -> { island.outcome(o, android.os.SystemClock.uptimeMillis()); refresh(); }); }
     };
 
@@ -74,7 +75,7 @@ public final class VoiceService extends Service {
         VoiceStack voice = core.voice();
         if (STOP.equals(action) || !opened && (PAUSE.equals(action) || RESUME.equals(action) || TYPED.equals(action))) {
             if (STOP.equals(action)) core.prefs.edit().putBoolean(WANTED, false).apply();   // the only end that is the owner's
-            voice.control(voice::stop); end(); return START_NOT_STICKY;
+            voice.control(voice::stop); end(true); return START_NOT_STICKY;
         }
         if (PAUSE.equals(action)) { voice.pause(); return sticky(); }
         if (RESUME.equals(action)) { voice.resume(); return sticky(); }
@@ -88,8 +89,10 @@ public final class VoiceService extends Service {
         } catch (IllegalStateException | SecurityException e) {
             // Started from where Android does not allow it: say so instead of ending the app.
             core.ai.audit.record("voice", "app", "o Android não deixou a escuta ficar aberta: " + e.getClass().getSimpleName());
-            voice.failed("O Android não deixou começar a ouvir agora. Abra o ELONEXT e tente de novo.");
-            end();
+            String why = "O Android não deixou começar a ouvir agora. Abra o ELONEXT e tente de novo.";
+            voice.failed(why);
+            toast(why);     // the screen may not be in front, and this service watches nothing yet
+            end(true);
             return START_NOT_STICKY;
         }
         OtherEdition.hush(this);
@@ -106,8 +109,8 @@ public final class VoiceService extends Service {
                 main.post(() -> { opened = true; refresh(); });
             } catch (RuntimeException | UnsatisfiedLinkError e) {
                 core.ai.audit.record("voice", "app", "a escuta não começou: " + e.getMessage());
-                voice.failed("A escuta não começou: " + e.getMessage());
-                main.post(this::end);
+                voice.failed("A escuta não começou: " + e.getMessage());     // reaches notice(), before the end
+                main.post(() -> end(false));
             }
         });
         return session ? sticky() : START_STICKY;
@@ -130,36 +133,41 @@ public final class VoiceService extends Service {
         if (!ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(c))) { offer(c); return; }
         Core core = Core.get(c);
         core.ioThread.execute(() -> {
-            if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
+            if (core.voice().state() != State.STOPPED) return;
+            if (!core.voice().canBeCalled()) { offer(c, "Para me chamar pelo nome de novo, instale o pacote Voz sem internet. Ele deixou de vir dentro do aplicativo."); return; }
             try { start(c.getApplicationContext(), false); }
             catch (RuntimeException e) { core.ai.audit.record("voice", "app", "a escuta não voltou sozinha: " + e.getClass().getSimpleName()); offer(c); }
         });
     }
 
     private static void offer(Context c) {
+        Integer end = AndroidProbes.lastEnd(c);
+        String why = end == null ? null : tech.elonext.ai.diagnostics.ProcessEnd.words(end);
+        offer(c, why == null ? "Toque para voltar a ouvir." : Character.toUpperCase(why.charAt(0)) + why.substring(1) + ". Toque para voltar a ouvir.");
+    }
+
+    private static void offer(Context c, String text) {
         if (!Reminders.canNotify(c)) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
         PendingIntent tap = PendingIntent.getActivity(c, 9, new Intent(c, ListenActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        Integer end = AndroidProbes.lastEnd(c);
-        String why = end == null ? null : tech.elonext.ai.diagnostics.ProcessEnd.words(end);
-        String text = why == null ? "Toque para voltar a ouvir." : Character.toUpperCase(why.charAt(0)) + why.substring(1) + ". Toque para voltar a ouvir.";
         nm.notify(OFFER, new Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_ghost).setContentTitle("A escuta foi interrompida")
             .setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(tap).setAutoCancel(true).setShowWhen(false).build());
     }
 
     private String key() {
         VoiceStack v = core.voice();
-        return v.pausedByOwner() ? "paused" : v.state() == State.PAUSED ? "held" : v.muted() ? "muted" : v.handsFree() || !opened ? "on" : "session";
+        return v.pausedByOwner() ? "paused" : v.state() == State.PAUSED ? "held" : v.muted() ? "muted" : v.handsFree() || !opened ? "on " + v.wakeNames() : "session";
     }
 
     private void refresh() {
         if (ended || destroyed) return;
         VoiceStack v = core.voice();
-        if (opened && v.state() == State.STOPPED && !v.inUse()) { end(); return; }   // the conversation is over
+        // The conversation is over. After what is already on its way to this thread: the answer itself may still be there.
+        if (opened && over(v)) { main.post(() -> { if (opened && over(v)) end(false); }); return; }
         long now = android.os.SystemClock.uptimeMillis();
         boolean own = opened && GhostOverlay.on(this);
-        island.live(opened && (own || GhostIsland.on(this)) ? v.muted() && !v.speaking() ? AssistantState.PAUSADO : AssistantState.of(v.state().name(), v.sessionOpen() || !v.handsFree(), v.stage()) : AssistantState.DESATIVADO);
+        island.live(opened && (own || GhostIsland.on(this)) ? live(v) : AssistantState.DESATIVADO);
         main.removeCallbacks(again);
         capsule(own, now);
         long wait = own ? -1 : island.delay(now), change = island.pending(now);   // with the capsule, Android's chip would say the same twice
@@ -173,6 +181,15 @@ public final class VoiceService extends Service {
         top = s != GhostState.IDLE;
         getSystemService(NotificationManager.class).notify(ID, s == GhostState.IDLE ? notification()
             : GhostIsland.build(this, builder(), s, v.stage(), action(s == GhostState.ERROR ? "Tentar de novo" : "Encerrar", s == GhostState.ERROR ? SESSION : v.handsFree() ? PAUSE : STOP, s == GhostState.ERROR ? 4 : 6)));
+    }
+
+    private static boolean over(VoiceStack v) { return v.state() == State.STOPPED && !v.inUse(); }
+
+    /** "Ouvindo" only with the microphone really open and Android delivering its sound. */
+    private static AssistantState live(VoiceStack v) {
+        if (v.muted() && !v.speaking()) return AssistantState.PAUSADO;
+        AssistantState s = AssistantState.of(v.state().name(), v.sessionOpen() || !v.handsFree(), v.stage());
+        return s == AssistantState.ESCUTANDO && !v.listening() ? AssistantState.INICIALIZANDO : s;
     }
 
     /** The animated capsule, only outside the app: inside it the app has its own. */
@@ -198,7 +215,7 @@ public final class VoiceService extends Service {
             }
         }
         @Override public void closed() { refresh(); }
-        @Override public void answer(String word) { question = null; if (over != null) over.ask(null); core.voice().reply(word); }
+        @Override public void answer(String word) { if (core.voice().reply(word)) { question = null; if (over != null) over.ask(null); } else toast("Ainda estou no pedido anterior. Toque de novo em instantes."); }
     };
 
     /** What was asked, to read over the other app. Never over the lock screen. */
@@ -208,7 +225,43 @@ public final class VoiceService extends Service {
         over.result(heading, r.text);
     }
 
-    private void uncover() { ElxApp.watcher = null; if (over != null) over.show(null); over = null; }
+    /** The answer nobody heard: the whole of it to read or, where a card cannot be, where to find it. */
+    private void unheard(tech.elonext.ai.core.Response r) {
+        if (ElxApp.visible || r == null || MainActivity.waits(r)) return;     // the question that waits has its own card
+        // The app that was opened took the sound: what was asked is on the screen.
+        if (core.voice().lost() && tech.elonext.ai.design.RobotState.outcome(r) == tech.elonext.ai.design.RobotState.SUCCESS) return;
+        boolean own = r.route == tech.elonext.ai.core.Response.Route.MEMORY;     // what is remembered about the owner is not shown over other apps
+        if (own || !cards()) { notice("Já respondi. Abra o ELONEXT para ler."); trouble = null; return; }
+        String heading = GhostOverlay.heading(r);
+        over.result(heading == null ? "Resposta" : heading, r.text);
+    }
+
+    /** The place for a card, also when the capsule was resting out of the screen. */
+    private boolean place() {
+        if (ended || destroyed || !GhostOverlay.on(this) || getSystemService(android.app.KeyguardManager.class).isDeviceLocked()) return false;
+        if (over == null) over = new GhostOverlay(this, touch);
+        if (!over.attached()) over.show(island.now(android.os.SystemClock.uptimeMillis()));
+        return over.attached();
+    }
+
+    private boolean cards() { return core.prefs.getBoolean(GhostOverlay.CARDS, true) && place(); }
+
+    private String trouble;   // the last problem told and not followed by an answer: what the notification says if the listening ends with it
+
+    /** A problem said where the owner is: over the app in front or, without the capsule or with the phone locked, in the notification. Never what was said or answered. */
+    private void notice(String m) {
+        if (ElxApp.visible || m == null || m.isEmpty()) return;     // the app shows it by itself
+        trouble = m;
+        if (place()) { over.result("Aviso", m); return; }
+        String[] w = {"Aviso", m};
+        show(w);
+        main.postDelayed(() -> { if (written == w) show(null); }, 60_000);
+        toast(m);
+    }
+
+    private void toast(String m) { if (!ElxApp.visible) android.widget.Toast.makeText(getApplicationContext(), m, android.widget.Toast.LENGTH_LONG).show(); }
+
+    private void uncover(boolean now) { ElxApp.watcher = null; if (over != null) { if (now) over.show(null); else over.leave(); } over = null; }
 
     private Notification.Builder builder() {
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(CHANNEL, "Escuta por voz", NotificationManager.IMPORTANCE_LOW));
@@ -275,11 +328,15 @@ public final class VoiceService extends Service {
         return b.toString();
     }
 
-    private void end() {
+    /** @param asked by the owner, or never begun: nothing to explain */
+    private void end(boolean asked) {
         if (ended) return;
         ended = true; opened = false;
         main.removeCallbacks(again);
-        uncover();
+        uncover(asked);
+        // The listening the owner left on ended by a problem: it is said and stays, with the tap that brings it back.
+        if (!asked && trouble != null && !ElxApp.visible && core.prefs.getBoolean(WANTED, false)) offer(this, trouble);
+        trouble = null;
         PlaceWatcher.serviceForeground = false;
         if (core != null) { core.voice().removeView(view); PlaceWatcher.sync(this, core); }
         stopForeground(STOP_FOREGROUND_REMOVE);
@@ -291,7 +348,7 @@ public final class VoiceService extends Service {
     @Override public void onDestroy() {
         destroyed = true;
         main.removeCallbacks(again);
-        uncover();
+        uncover(true);
         PlaceWatcher.serviceForeground = false;
         if (core != null) PlaceWatcher.sync(this, core);
         // Ended by Android and not by the owner: the microphone goes with the service that announced it.
