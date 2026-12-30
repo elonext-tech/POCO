@@ -188,22 +188,22 @@ final class AndroidDevice implements DeviceCommands.Executor {
         boolean doubt = Launcher.mayBeDropped(context);
         if (inFront()) {
             context.startActivity(i);
-            if (doubt) dropped.set(ask(i));     // this maker may have thrown it away without a word: a tap on the notice always works
+            if (doubt) dropped.set(ask(i, "Não abriu? Toque aqui"));     // this maker may have thrown it away without a word: a tap on the notice always works
             return;
         }
         // A notice for an app that is not installed would do nothing when tapped: the caller tries the next option.
         if (i.getPackage() != null && i.resolveActivity(context.getPackageManager()) == null) throw new ActivityNotFoundException(i.getPackage());
-        throw new InBackground(ask(i));
+        throw new InBackground(ask(i, "Toque para continuar"));
     }
 
     /** A notice to tap that opens it; false when notices are off. */
-    private boolean ask(Intent i) {
+    private boolean ask(Intent i, String title) {
         android.app.NotificationManager nm = context.getSystemService(android.app.NotificationManager.class);
         boolean can = nm.areNotificationsEnabled();
         if (can) {
             nm.createNotificationChannel(new android.app.NotificationChannel("pedidos", "Pedidos por voz", android.app.NotificationManager.IMPORTANCE_HIGH));
             android.app.PendingIntent tap = android.app.PendingIntent.getActivity(context, 12, i, android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT);
-            nm.notify(12, new android.app.Notification.Builder(context, "pedidos").setSmallIcon(R.drawable.ic_mark).setContentTitle("Toque para continuar")
+            nm.notify(12, new android.app.Notification.Builder(context, "pedidos").setSmallIcon(R.drawable.ic_mark).setContentTitle(title)
                 .setContentText("O ELONEXT vai " + asked.get() + ".").setContentIntent(tap).setAutoCancel(true).setTimeoutAfter(120_000).build());
         }
         return can;

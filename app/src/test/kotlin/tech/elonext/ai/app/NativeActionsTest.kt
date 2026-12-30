@@ -54,7 +54,7 @@ class NativeActionsTest {
             val nm = app.getSystemService(NotificationManager::class.java); shadowOf(nm).setNotificationsEnabled(true)
             val r = run("procura receitas no instagram")
             assertNotNull("também tenta abrir", opened())
-            assertEquals("Toque para continuar", shadowOf(nm).allNotifications.single().extras.getString(android.app.Notification.EXTRA_TITLE))
+            assertEquals("Não abriu? Toque aqui", shadowOf(nm).allNotifications.single().extras.getString(android.app.Notification.EXTRA_TITLE))
             assertTrue(r.text, r.ok && !r.verified && r.text.startsWith("Pedi para ") && !r.text.contains("Abri ") && r.text.contains("toque no aviso") && r.text.contains("segundo plano"))
             assertFalse(run("procura receitas no instagram").text.contains("segundo plano"))
             shadowOf(nm).setNotificationsEnabled(false); assertFalse(run("procura receitas no instagram").text.contains("toque no aviso"))
