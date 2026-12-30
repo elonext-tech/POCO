@@ -772,6 +772,7 @@ public final class MainActivity extends Activity {
     }
 
     void refresh() { runOnUiThread(() -> show(current)); }
+    boolean showing(String screen) { return screen.equals(current); }
     void refreshIf(String screen) { if (screen.equals(current)) refresh(); }
 
     /** Scrollable page with padding. Returns the inner column. */

@@ -25,6 +25,7 @@ public final class ElxApp extends Application {
             crashes.record(e);
             if (previous != null) previous.uncaughtException(t, e);   // Android's own handler ends the process as usual
         });
+        PhoneTest.afterRestart(this);   // before anything may bring the listening back
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             private int started;
             @Override public void onActivityStarted(android.app.Activity a) { started++; hiddenAt = 0; visible = true; changed(); }

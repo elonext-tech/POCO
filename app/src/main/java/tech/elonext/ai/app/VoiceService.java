@@ -67,6 +67,8 @@ public final class VoiceService extends Service {
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         last = startId;
         ended = false;
+        // The listening was only of the guided test, and the test ended with the process: nothing to bring back.
+        if (intent == null && !getSharedPreferences("elonext", Context.MODE_PRIVATE).getBoolean(WANTED, false)) { ended = true; stopSelf(startId); return START_NOT_STICKY; }
         // Android ended the app and brings the service back by itself. It may use the microphone again only as the assistant.
         if (intent == null && !ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(this))) { ended = true; offer(this); stopSelf(startId); return START_NOT_STICKY; }
         getSystemService(NotificationManager.class).cancel(OFFER);

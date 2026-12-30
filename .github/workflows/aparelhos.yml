@@ -7,17 +7,17 @@ on:
         description: Só estas provas, separadas por vírgula (vazio roda todas)
         default: ''
   push:
-    branches: [claude/intelligent-wright-0x9t47]
-    paths: ['app/**', 'assistant/**', 'tools/homologation/emulador/**', 'tests/aparelhos/**', '.github/workflows/aparelhos.yml']
+    branches: ['claude/**']   # só roda com [aparelhos] na mensagem do último commit enviado
 permissions:
   contents: read
 concurrency:
-  group: aparelhos-${{ github.ref }}
+  group: aparelhos-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[aparelhos]') }}
   cancel-in-progress: true
 env:
   ANTERIOR: 74ac316e267e4846b9f96f479900caa36a3547af
 jobs:
   apks:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[aparelhos]')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:

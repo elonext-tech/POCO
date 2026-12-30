@@ -40,13 +40,12 @@ public final class PhoneTrial {
         Line(Item i, Verdict v, String w) { item = i; verdict = v; why = w; }
     }
 
-    private static final class Said { Place place; boolean right, sound; long actMs, waitMs; }
+    private static final class Said { Place place; boolean right, sound; long actMs, waitMs; int offS; }
 
     private final List<Said> said = new ArrayList<>();
     private final Map<Place, Boolean> confirmed = new EnumMap<>(Place.class);
     private long began, ended, process;
     private Boolean listening;
-    private int screenOffS = -1;
     private String restarted;
     private int memoryFirst = -1, memoryLast = -1;
     private boolean lowMemory;
@@ -63,8 +62,14 @@ public final class PhoneTrial {
 
     /** One request read by the owner. {@code sound}: the answer really left as sound, by its measured level. */
     public synchronized void said(Place p, boolean right, long actMs, long waitMs, boolean sound) {
+        add(p, right, actMs, waitMs, sound, 0);
+    }
+    /** The same with the screen off, and for how long it had been off when the owner spoke. */
+    public synchronized void saidOff(int offS, boolean right, long actMs, long waitMs, boolean sound) { add(Place.SCREEN_OFF, right, actMs, waitMs, sound, offS); }
+
+    private void add(Place p, boolean right, long actMs, long waitMs, boolean sound, int offS) {
         Said s = new Said();
-        s.place = p; s.right = right; s.actMs = actMs; s.waitMs = waitMs; s.sound = sound;
+        s.place = p; s.right = right; s.actMs = actMs; s.waitMs = waitMs; s.sound = sound; s.offS = offS;
         said.add(s);
     }
     /** The owner spoke and nothing was understood in the time given. */
@@ -72,7 +77,8 @@ public final class PhoneTrial {
 
     /** What only the person knows: it was heard (or it opened). */
     public synchronized void confirm(Place p, boolean yes) { confirmed.put(p, yes); }
-    public synchronized void screenOff(int seconds) { screenOffS = Math.max(screenOffS, seconds); }
+    /** The test was left and is going on: the time in between proves nothing. */
+    public synchronized void resumedAfter(long ms) { began += Math.max(0, ms); }
 
     /** Another process answers now: Android or the phone maker ended the app in the middle. */
     public synchronized void resumed(long process, String why) {
@@ -114,9 +120,11 @@ public final class PhoneTrial {
             case HEARD: {
                 Boolean yes = confirmed.get(Place.FRONT);
                 if (yes == null) return new Line(i, Verdict.NOT_TESTED, "");
+                if (count(Place.FRONT, true) == 0) return new Line(i, Verdict.NOT_TESTED, "não provado: nenhum pedido foi atendido");
                 boolean out = false;
-                for (Said s : said) out |= s.sound;
-                return new Line(i, yes ? Verdict.PASSED : Verdict.FAILED, yes ? "você ouviu" : out ? "o som saiu, mas você não ouviu" : "o som não saiu");
+                for (Said s : said) out |= s.place == Place.FRONT && s.right && s.sound;
+                if (yes && !out) return new Line(i, Verdict.NOT_TESTED, "não provado: o som da resposta não foi registrado");
+                return new Line(i, yes ? Verdict.PASSED : Verdict.FAILED, yes ? "o som saiu e você ouviu" : out ? "o som saiu, mas você não ouviu" : "o som não saiu");
             }
             case COMMANDS: {
                 int all = count(null, false), ok = count(null, true);
@@ -130,9 +138,13 @@ public final class PhoneTrial {
                 return new Line(i, middle <= SPEED_GOAL_MS ? Verdict.PASSED : Verdict.FAILED, "metade em até " + seconds(middle) + ", o mais lento em " + seconds(t.get(t.size() - 1)) + "; meta: " + seconds(SPEED_GOAL_MS));
             }
             case OTHER_APP: return away(i, Place.OTHER_APP, "não atendeu com outro aplicativo na frente");
-            case SCREEN_OFF:
-                if (count(Place.SCREEN_OFF, false) > 0 && screenOffS < SCREEN_OFF_S) return new Line(i, Verdict.NOT_TESTED, "a tela ficou apagada só " + Math.max(0, screenOffS) + " s; são " + SCREEN_OFF_S);
-                return away(i, Place.SCREEN_OFF, "não atendeu depois de " + screenOffS + " s com a tela apagada");
+            case SCREEN_OFF: {
+                int most = -1, ok = -1;
+                for (Said s : said) if (s.place == Place.SCREEN_OFF) { most = Math.max(most, s.offS); if (s.right) ok = Math.max(ok, s.offS); }
+                if (most >= 0 && most < SCREEN_OFF_S) return new Line(i, Verdict.NOT_TESTED, "a tela ficou apagada só " + most + " s; são " + SCREEN_OFF_S);
+                if (most >= 0 && ok < SCREEN_OFF_S) return new Line(i, Verdict.FAILED, "não atendeu depois de " + most + " s com a tela apagada");
+                return away(i, Place.SCREEN_OFF, "");
+            }
             case ALIVE: {
                 if (restarted != null) return new Line(i, Verdict.FAILED, restarted);
                 if (listening == null || !listening || !finished()) return new Line(i, Verdict.NOT_TESTED, "");
@@ -178,7 +190,6 @@ public final class PhoneTrial {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("began", began); m.put("ended", ended); m.put("process", process);
         if (listening != null) m.put("listening", listening);
-        m.put("screenOff", (long) screenOffS);
         if (restarted != null) m.put("restarted", restarted);
         m.put("m0", (long) memoryFirst); m.put("m1", (long) memoryLast); m.put("low", lowMemory);
         m.put("c0", (long) chargeFirst); m.put("c1", (long) chargeLast); m.put("charged", charged);
@@ -186,7 +197,7 @@ public final class PhoneTrial {
         List<Object> l = new ArrayList<>();
         for (Said s : said) {
             Map<String, Object> x = new LinkedHashMap<>();
-            x.put("place", s.place.name()); x.put("right", s.right); x.put("sound", s.sound); x.put("act", s.actMs); x.put("wait", s.waitMs);
+            x.put("place", s.place.name()); x.put("right", s.right); x.put("sound", s.sound); x.put("act", s.actMs); x.put("wait", s.waitMs); x.put("off", (long) s.offS);
             l.add(x);
         }
         m.put("said", l);
@@ -201,14 +212,13 @@ public final class PhoneTrial {
             PhoneTrial t = new PhoneTrial();
             t.began = Json.num(m, "began", 0); t.ended = Json.num(m, "ended", 0); t.process = Json.num(m, "process", 0);
             if (m.containsKey("listening")) t.listening = Json.bool(m, "listening", false);
-            t.screenOffS = (int) Json.num(m, "screenOff", -1);
             t.restarted = Json.str(m, "restarted", null);
             t.memoryFirst = (int) Json.num(m, "m0", -1); t.memoryLast = (int) Json.num(m, "m1", -1); t.lowMemory = Json.bool(m, "low", false);
             t.chargeFirst = (int) Json.num(m, "c0", -1); t.chargeLast = (int) Json.num(m, "c1", -1); t.charged = Json.bool(m, "charged", false);
             for (Place p : Place.values()) if (m.containsKey("yes" + p.name())) t.confirmed.put(p, Json.bool(m, "yes" + p.name(), false));
             for (Object o : Json.list(m, "said")) {
                 Map<String, Object> x = (Map<String, Object>) o;
-                t.said(Place.valueOf(Json.str(x, "place", "")), Json.bool(x, "right", false), Json.num(x, "act", 0), Json.num(x, "wait", 0), Json.bool(x, "sound", false));
+                t.add(Place.valueOf(Json.str(x, "place", "")), Json.bool(x, "right", false), Json.num(x, "act", 0), Json.num(x, "wait", 0), Json.bool(x, "sound", false), (int) Json.num(x, "off", 0));
             }
             return t.begun() ? t : null;
         } catch (RuntimeException e) { return null; }

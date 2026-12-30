@@ -13,6 +13,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 import tech.elonext.ai.diagnostics.PhoneTrial
 import tech.elonext.ai.diagnostics.PhoneTrial.Item
 import tech.elonext.ai.diagnostics.PhoneTrial.Verdict
@@ -27,6 +28,7 @@ class PhoneTestTest {
         val app = RuntimeEnvironment.getApplication()
         app.applicationInfo.nativeLibraryDir = app.cacheDir.path
         shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
+        PhoneTest.live = null
         val core = Core.get(app)
         core.prefs.edit().putBoolean("setup_done", true).remove("teste_celular").commit()
         core.ai.setPersonality(tech.elonext.ai.context.Personality().apply { ownerTreatment = "Fulana de Teste" })
@@ -48,6 +50,65 @@ class PhoneTestTest {
         assertFalse(text, text.contains("Fulana") || Regex("\\d{7,}").containsMatchIn(text))
         core.ai.setPersonality(tech.elonext.ai.context.Personality())
         core.prefs.edit().remove("teste_celular").commit()
+    }
+
+    private fun open(): Pair<Core, MainActivity> {
+        val app = RuntimeEnvironment.getApplication()
+        app.applicationInfo.nativeLibraryDir = app.cacheDir.path
+        shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
+        PhoneTest.live = null
+        val core = Core.get(app)
+        core.prefs.edit().clear().putBoolean("setup_done", true).commit()
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        a.show(PhoneTest.SCREEN); settle()
+        return core to a
+    }
+
+    private fun ask(live: PhoneTest, sound: () -> Unit) {
+        live.ears.onUser("que horas são"); settle(100); sound()
+        live.ears.onAnswer(tech.elonext.ai.core.Response("1", tech.elonext.ai.core.Response.Route.TOOL, "São dez horas.", "time", 1.0, emptyList(), emptyList(), null, null, 5, null)); repeat(12) { settle(1000) }
+    }
+
+    @Test fun `ouvir a resposta so passa com pedido atendido e som tocado`() {
+        for ((som, veredito) in listOf(false to Verdict.NOT_TESTED, true to Verdict.PASSED)) {
+            val (core, a) = open()
+            tap(a, "Começar"); a.show(PhoneTest.SCREEN); val live = PhoneTest.live!!
+            live.go(PhoneTest.Step.HOUR); ElxApp.visible = true
+            ask(live) { if (som) live.ears.onState("falando") }
+            live.go(PhoneTest.Step.HEARD); settle(); a.show(PhoneTest.SCREEN); settle(200); tap(a, "Sim"); settle(200)
+            ElxApp.visible = false
+            val kept = PhoneTrial.of(core.prefs.getString("teste_celular", null))!!
+            assertEquals("${kept.lines().map { it.item.name + " " + it.why }}", Verdict.PASSED, kept.lines()[Item.CALL.ordinal].verdict)
+            assertEquals("som $som", veredito, kept.lines()[Item.HEARD.ordinal].verdict)
+        }
+    }
+
+    @Test fun `sair do teste devolve a escuta como estava`() {
+        for (dono in listOf(false, true)) {
+            val (core, a) = open()
+            core.prefs.edit().putBoolean(VoiceService.WANTED, dono).commit()
+            tap(a, "Começar"); a.show(PhoneTest.SCREEN); settle(200)
+            PhoneTest.live!!.go(PhoneTest.Step.HOUR); core.prefs.edit().putBoolean(VoiceService.WANTED, true).commit()   // como o serviço faz
+            settle(1500); assertTrue(core.prefs.getBoolean(VoiceService.WANTED, false))
+            a.show("Ajustes"); settle(2000)
+            assertEquals(dono, core.prefs.getBoolean(VoiceService.WANTED, false)); assertFalse(core.prefs.contains(PhoneTest.BORROWED))
+            a.show(PhoneTest.SCREEN); settle(); assertTrue(texts(a.window.decorView).any { it.startsWith("Você saiu do teste") })
+        }
+    }
+
+    @Test fun `processo encerrado no meio devolve a escuta e terminar depois nao desliga a do dono`() {
+        for (dono in listOf(false, true)) {
+            val (core, a) = open()
+            core.prefs.edit().putBoolean(VoiceService.WANTED, dono).commit()
+            tap(a, "Começar"); a.show(PhoneTest.SCREEN); settle(200)
+            PhoneTest.live!!.go(PhoneTest.Step.HOUR); core.prefs.edit().putBoolean(VoiceService.WANTED, true).commit()
+            // O Core sobrevive entre os testes com as preferências do aplicativo anterior; o processo novo tem de ler as mesmas.
+            val base = object : android.content.ContextWrapper(RuntimeEnvironment.getApplication()) { override fun getSharedPreferences(n: String, m: Int) = core.prefs }
+            PhoneTest.live = null; ElxApp().apply { ReflectionHelpers.callInstanceMethod<Void>(this, "attachBaseContext", ReflectionHelpers.ClassParameter.from(android.content.Context::class.java, base)) }.onCreate()
+            assertEquals(dono, core.prefs.getBoolean(VoiceService.WANTED, false))
+            a.show(PhoneTest.SCREEN); settle(); tap(a, "Terminar"); repeat(3) { settle() }
+            assertEquals("depois de terminar", dono, core.prefs.getBoolean(VoiceService.WANTED, false))
+        }
     }
 
     private fun tap(a: MainActivity, name: String) { val v = find(a.window.decorView, name); assertTrue("falta $name em ${texts(a.window.decorView)}", v != null); v!!.performClick() }

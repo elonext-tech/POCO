@@ -24,7 +24,7 @@ class PhoneTrialTest {
         for (int ms : new int[] {200, 900, 400}) t.said(Place.FRONT, true, ms, 1200, true);
         t.confirm(Place.FRONT, true);
         t.said(Place.OTHER_APP, true, 300, 1100, true); t.confirm(Place.OTHER_APP, true);
-        t.screenOff(25); t.said(Place.SCREEN_OFF, true, 250, 1300, true); t.confirm(Place.SCREEN_OFF, true);
+        t.saidOff(25, true, 250, 1300, true); t.confirm(Place.SCREEN_OFF, true);
         t.memory(340, false); t.battery(3_990_000, false);
         t.end(T + 180_000);
         return t;
@@ -72,14 +72,33 @@ class PhoneTrialTest {
         assertEquals(Verdict.NOT_TESTED, of(asked, Item.OTHER_APP), "sem a confirmação não passa");
     }
 
+    @Test void hearingNeedsARealRequestAndRealSound() {
+        PhoneTrial none = new PhoneTrial(); none.begin(T, 1); none.confirm(Place.FRONT, true);
+        assertEquals(Verdict.NOT_TESTED, of(none, Item.HEARD)); assertTrue(line(none, Item.HEARD).why.startsWith("não provado"));
+        none.said(Place.FRONT, false, 0, 0, true);
+        assertEquals(Verdict.NOT_TESTED, of(none, Item.HEARD), "pedido não entendido não vale");
+        none.said(Place.FRONT, true, 100, 0, false);
+        assertEquals(Verdict.NOT_TESTED, of(none, Item.HEARD), "atendeu sem som"); assertTrue(line(none, Item.HEARD).why.startsWith("não provado"));
+        none.said(Place.OTHER_APP, true, 100, 0, true);
+        assertEquals(Verdict.NOT_TESTED, of(none, Item.HEARD), "o som tem de ser do que a pessoa confirmou");
+        none.said(Place.FRONT, true, 100, 0, true);
+        assertEquals(Verdict.PASSED, of(none, Item.HEARD));
+    }
+
     @Test void theScreenMustReallyStayOff() {
         for (int s : new int[] {19, 20}) {
             PhoneTrial t = new PhoneTrial(); t.begin(T, 1);
-            t.said(Place.SCREEN_OFF, true, 10, 0, true); t.confirm(Place.SCREEN_OFF, true); t.screenOff(s);
+            t.saidOff(s, true, 10, 0, true); t.confirm(Place.SCREEN_OFF, true);
             assertEquals(s == 20 ? Verdict.PASSED : Verdict.NOT_TESTED, of(t, Item.SCREEN_OFF));
         }
-        PhoneTrial deaf = new PhoneTrial(); deaf.begin(T, 1); deaf.screenOff(40); deaf.nothing(Place.SCREEN_OFF);
+        PhoneTrial deaf = new PhoneTrial(); deaf.begin(T, 1); deaf.saidOff(40, false, 0, 0, false);
         assertEquals(Verdict.FAILED, of(deaf, Item.SCREEN_OFF));
+        // Failed after 30 s and answered after 5 s: the time of one attempt never counts for the other.
+        PhoneTrial mixed = new PhoneTrial(); mixed.begin(T, 1);
+        mixed.saidOff(30, false, 0, 0, false); mixed.saidOff(5, true, 10, 0, true); mixed.confirm(Place.SCREEN_OFF, true);
+        assertEquals(Verdict.FAILED, of(mixed, Item.SCREEN_OFF)); assertEquals(Verdict.FAILED, of(PhoneTrial.of(mixed.toJson()), Item.SCREEN_OFF));
+        PhoneTrial unknown = new PhoneTrial(); unknown.begin(T, 1); unknown.said(Place.SCREEN_OFF, true, 10, 0, true); unknown.confirm(Place.SCREEN_OFF, true);
+        assertEquals(Verdict.NOT_TESTED, of(unknown, Item.SCREEN_OFF), "sem saber há quanto tempo a tela estava apagada");
     }
 
     @Test void beingEndedByThePhoneIsNoticedAfterwards() {

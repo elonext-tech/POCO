@@ -36,20 +36,25 @@ import tech.elonext.ai.voice.WakeWord;
 final class PhoneTest {
     static final String SCREEN = "Testar neste celular";
     private static final String KEPT = "teste_celular", STEP = "teste_celular_passo";
+    /** Whether the listening was the owner's before the test turned it on; present only while the test is using it. */
+    static final String BORROWED = "teste_celular_escuta";
     /** Speaking again is part of it: only this long without being understood counts as a failure. */
-    private static final int PATIENCE_MS = 30_000, OPENING_MS = 25_000, AWAY_MS = 10_000;
+    private static final int PATIENCE_MS = 30_000, OPENING_MS = 25_000, AWAY_MS = 10_000, LEFT_MS = 180_000, SOUND_MS = 8_000;
 
-    private enum Step { INTRO, OPENING, HOUR, SUM, DAY, HEARD, OTHER, OTHER_ASK, OFF, OFF_ASK, DONE }
+    enum Step { INTRO, OPENING, HOUR, SUM, DAY, HEARD, OTHER, OTHER_ASK, OFF, OFF_ASK, DONE }
 
-    private static PhoneTest live;
+    static PhoneTest live;
 
     private final Core core;
     private final Handler main = new Handler(Looper.getMainLooper());
     private PhoneTrial trial = new PhoneTrial();
     private Step step = Step.INTRO;
     private String note = "";
-    private long stepAt, awayAt, offAt;
-    private boolean wrong, wasOn, watching;
+    private long stepAt, awayAt, hiddenAt, pausedAt;
+    private volatile long offAt;
+    private boolean wrong, watching;
+    /** Where the test goes on after the listening opens again. */
+    private Step resumeAt;
     private WeakReference<MainActivity> screen = new WeakReference<>(null);
     private WeakReference<TextView> status = new WeakReference<>(null);
 
@@ -57,7 +62,9 @@ final class PhoneTest {
     private String asked;
     private long heardAt, waitMs;
     private Place where;
-    private boolean right, sound;
+    private int offS;
+    private boolean right;
+    private volatile boolean sound;
 
     private PhoneTest(Core core) {
         this.core = core;
@@ -68,9 +75,9 @@ final class PhoneTest {
         Integer end = AndroidProbes.lastEnd(core.context);
         trial.resumed(process(), end == null ? null : ProcessEnd.words(end));
         try { step = Step.valueOf(core.prefs.getString(STEP, "")); } catch (IllegalArgumentException e) { step = Step.INTRO; }
-        note = "O aplicativo foi encerrado no meio do teste, e isso já ficou anotado. Pode continuar.";
-        if (step == Step.INTRO || step == Step.DONE) step = Step.OPENING;
-        watch(true);
+        note = "O aplicativo foi encerrado no meio do teste, e isso já ficou anotado. Para continuar, toque em “Tentar de novo”.";
+        if (step.ordinal() > Step.OPENING.ordinal() && step != Step.DONE) resumeAt = step;
+        step = Step.OPENING; wrong = true;   // the microphone opens again only by a tap
     }
 
     private static long process() { return android.os.Process.getStartElapsedRealtime(); }
@@ -181,15 +188,63 @@ final class PhoneTest {
     private void begin() {
         trial = new PhoneTrial();
         trial.begin(System.currentTimeMillis(), process());
-        wasOn = core.voice().handsFree();
+        resumeAt = null; pausedAt = 0;
         measure();
         go(Step.OPENING);
-        watch(true);
+    }
+
+    /** From here on the listening is the test's; how the owner had it is written down before anything else. */
+    private void borrow() {
+        if (core.prefs.contains(BORROWED)) return;
+        core.prefs.edit().putBoolean(BORROWED, core.voice().handsFree() || core.prefs.getBoolean(VoiceService.WANTED, false)).commit();
+    }
+
+    /** As it was before the test: a listening that only the test wanted does not stay on. What the owner had is left alone. */
+    private void giveBack() {
+        if (!settle(core.prefs)) return;
+        VoiceStack v = core.voice();
+        if (!v.handsFree()) return;
+        try { core.context.startService(new Intent(core.context, VoiceService.class).setAction(VoiceService.STOP)); }
+        catch (IllegalStateException e) { v.control(v::stop); }
+    }
+
+    /** True when the listening has to be turned off. */
+    private static boolean settle(android.content.SharedPreferences p) {
+        if (!p.contains(BORROWED)) return false;
+        boolean owners = p.getBoolean(BORROWED, true);
+        android.content.SharedPreferences.Editor e = p.edit().remove(BORROWED);
+        if (!owners) e.putBoolean(VoiceService.WANTED, false);
+        e.commit();
+        return !owners;
+    }
+
+    /** The process of the test is gone, by Android, by the owner or by a restart of the phone: the listening of the test goes with it. */
+    static void afterRestart(Context c) { settle(c.getSharedPreferences("elonext", Context.MODE_PRIVATE)); }
+
+    /** The owner left in the middle: another screen of the app, the app closed or too long away. */
+    private boolean left(long now) {
+        MainActivity a = screen.get();
+        if (ElxApp.visible) hiddenAt = 0; else if (hiddenAt == 0) hiddenAt = now;
+        if (step == Step.OPENING && !wrong) return false;   // turning the listening on may pass by the setup
+        return a != null && (a.isFinishing() || !a.isDestroyed() && !a.showing(SCREEN)) || hiddenAt > 0 && now - hiddenAt > LEFT_MS;
+    }
+
+    private void pause() {
+        watch(false);
+        giveBack();
+        if (step != Step.OPENING) resumeAt = step;
+        if (!wrong) note = "Você saiu do teste, e a escuta voltou a ficar como antes. Para continuar, toque em “Tentar de novo”.";
+        step = Step.OPENING; wrong = true; asked = null; pausedAt = System.currentTimeMillis();
+        keep(); redraw();
     }
 
     private void advance(Step next) { if (next == Step.DONE) finish(); else go(next); }
 
-    private void go(Step next) {
+    void go(Step next) {
+        if (next == Step.OPENING) {
+            if (pausedAt > 0) { trial.resumedAfter(System.currentTimeMillis() - pausedAt); pausedAt = 0; }
+            borrow(); hiddenAt = 0; watch(true);
+        }
         step = next; wrong = false; asked = null; awayAt = offAt = 0;
         stepAt = SystemClock.elapsedRealtime();
         keep();
@@ -199,16 +254,14 @@ final class PhoneTest {
         redraw();
     }
 
-    private void keep() { core.prefs.edit().putString(KEPT, trial.begun() ? trial.toJson() : null).putString(STEP, step.name()).apply(); }
+    private void keep() { core.prefs.edit().putString(KEPT, trial.begun() ? trial.toJson() : null).putString(STEP, (step == Step.OPENING && resumeAt != null ? resumeAt : step).name()).apply(); }
 
     private boolean open() { VoiceStack v = core.voice(); return v.handsFree() && v.listening() && !v.muted(); }
 
     private void finish() {
         watch(false);
         measure();
-        MainActivity a = screen.get();
-        // As it was before the test: a listening that only the test wanted does not stay on.
-        if (!wasOn && core.voice().handsFree() && a != null) a.startService(new Intent(a, VoiceService.class).setAction(VoiceService.STOP));
+        giveBack();
         core.ioThread.execute(() -> main.post(() -> { trial.end(System.currentTimeMillis()); step = Step.DONE; wrong = false; note = ""; keep(); redraw(); }));   // after the last measure, on the same thread
     }
 
@@ -254,10 +307,11 @@ final class PhoneTest {
             if (!watching) return;
             main.postDelayed(this, 500);
             long now = SystemClock.elapsedRealtime();
+            if (left(now)) { pause(); return; }
             if (wrong || asked != null && now - heardAt < PATIENCE_MS) return;
             switch (step) {
                 case OPENING:
-                    if (open()) { trial.listening(true); go(Step.HOUR); }
+                    if (open()) { trial.listening(true); Step n = resumeAt == null ? Step.HOUR : resumeAt; resumeAt = null; go(n); }
                     else if (now - stepAt > OPENING_MS) { trial.listening(false); fail(core.voice().muted() ? "O microfone abriu, mas veio mudo. Feche outros aplicativos que gravam." : "A escuta não ligou."); }
                     break;
                 case HOUR: case SUM: case DAY:
@@ -279,7 +333,7 @@ final class PhoneTest {
         offAt = 0;
         if (asked != null || step != Step.OFF) return;
         if (s < PhoneTrial.SCREEN_OFF_S) { tell("A tela ficou apagada só " + s + " segundos. Tente de novo, esperando um pouco mais."); return; }
-        trial.screenOff(s); trial.nothing(Place.SCREEN_OFF);
+        trial.saidOff(s, false, 0, 0, false);
         fail("Não atendi com a tela apagada.");
     }
 
@@ -296,19 +350,23 @@ final class PhoneTest {
 
     private Place wanted() { return step == Step.OTHER ? Place.OTHER_APP : step == Step.OFF ? Place.SCREEN_OFF : step == Step.HOUR || step == Step.SUM || step == Step.DAY ? Place.FRONT : null; }
 
-    private final VoiceStack.View ears = new VoiceStack.View() {
+    final VoiceStack.View ears = new VoiceStack.View() {
         @Override public void onUser(String text) {
             final long at = SystemClock.elapsedRealtime();
             final Place p = place();
+            final long off = offAt;
+            final int s = p == Place.SCREEN_OFF && off > 0 ? (int) ((at - off) / 1000) : 0;
+            sound = false;
             VoiceDiagnostics.Turn d = core.voice().diagnostics.last();
             final long waited = d == null ? 0 : d.endSilenceMs + (d.ahead ? 0 : d.recognizeMs);
             main.post(() -> {
                 if (wanted() != p || wrong || asked != null) return;
-                if (p == Place.SCREEN_OFF && offAt > 0) trial.screenOff((int) ((at - offAt) / 1000));
-                asked = text; heardAt = at; where = p; waitMs = waited; sound = false; right = understood(text);
+                asked = text; heardAt = at; where = p; waitMs = waited; offS = s; right = understood(text);
                 tell("Entendi. Respondendo…");
             });
         }
+        // Only what the voice engine reports as being played: asking for the sound is not the sound.
+        @Override public void onState(String s) { if ("falando".equals(s)) sound = true; }
         @Override public void onSpeakLevel(float rms) { if (rms > 0.01f) sound = true; }
         @Override public void onAnswer(Response r) {
             final long at = SystemClock.elapsedRealtime();
@@ -316,16 +374,19 @@ final class PhoneTest {
                 if (asked == null) return;
                 final boolean ok = right && r.route != Response.Route.ERROR && r.route != Response.Route.REFUSE && r.route != Response.Route.CLARIFY;
                 final long took = Math.max(1, at - heardAt);
-                sound |= core.voice().speaking();
-                main.postDelayed(() -> answered(ok, took), 2500);   // the sound starts together with the answer or a little after it
+                main.postDelayed(new Runnable() {   // the sound starts together with the answer or a little after it
+                    @Override public void run() {
+                        if (!sound && ok && SystemClock.elapsedRealtime() - at < SOUND_MS) main.postDelayed(this, 500); else answered(ok, took);
+                    }
+                }, 2500);
             });
         }
     };
 
     private void answered(boolean ok, long took) {
         if (asked == null) return;
-        sound |= core.voice().speaking();
-        trial.said(where, ok, took, waitMs, sound);
+        boolean played = sound && !core.voice().lost();   // muted, refused by Android or cut: nobody heard it
+        if (where == Place.SCREEN_OFF) trial.saidOff(offS, ok, took, waitMs, played); else trial.said(where, ok, took, waitMs, played);
         asked = null;
         if (!ok) { fail("Entendi outra coisa. Isso já ficou anotado."); return; }
         switch (step) {
@@ -333,7 +394,10 @@ final class PhoneTest {
             case SUM: go(Step.DAY); break;
             case DAY: go(Step.HEARD); break;
             case OTHER: go(Step.OTHER_ASK); break;
-            case OFF: go(Step.OFF_ASK); break;
+            case OFF:
+                if (offS >= PhoneTrial.SCREEN_OFF_S) go(Step.OFF_ASK);
+                else { keep(); tell("A tela estava apagada só há " + offS + " segundos. Tente de novo, esperando um pouco mais."); }
+                break;
             default:
         }
     }
