@@ -72,6 +72,8 @@ def ouvir(todos, obra, faltam):
                 os.replace(pasta + ".tmp", pasta); os.remove(t)
             falas.append(f"{pasta}:{n}")
         h = os.path.join(obra, "H"); roda("calibrar.py", f"{de}/encoder.int8.onnx", h, *falas); roda("quantizar.py", f"{de}/encoder.int8.onnx", h, f"{sai}/encoder.int8.onnx", 3, 3, 3); shutil.rmtree(h)
+        # Cada processador arredonda um pouco diferente; o conserto devolve os bytes do arquivo medido. Quem aprova continua sendo o SHA-256.
+        print("saiu da compactação:", sha(f"{sai}/encoder.int8.onnx"), flush=True); roda("conserto.py", "aplicar", f"{sai}/encoder.int8.onnx", os.path.join(AQUI, "encoder-conserto.npz"))
     return [sai, de]
 
 

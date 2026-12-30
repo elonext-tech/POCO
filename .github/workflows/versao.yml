@@ -64,6 +64,7 @@ jobs:
       - name: Modelos conferidos com o catálogo
         run: |
           pip install --quiet -r tools/release/modelos/requisitos.txt
+          python3 -m unittest tests/modelos/test_conserto.py
           python3 tools/release/modelos/refazer.py modelos obra && rm -rf obra
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         if: steps.guardados.outputs.cache-hit != 'true'
