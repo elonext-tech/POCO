@@ -64,6 +64,7 @@ final class AudioCapture {
     private volatile boolean stopped;
     /** Real sound came in at least once. */
     private volatile boolean alive;
+    private volatile int since;
     private AudioPipe pipe;
     private final List<String> effects = new ArrayList<>();
     private AcousticEchoCanceler aec;
@@ -162,6 +163,7 @@ final class AudioCapture {
             // An exception here used to end the whole app; now it ends this capture and is reported.
             try {
                 while (running) {
+                    final int mark = since;
                     int n = r.read(s, 0, s.length);
                     if (!running) break;
                     if (n < 0) { lost = "leitura do microfone falhou (" + n + ")"; break; }
@@ -176,7 +178,7 @@ final class AudioCapture {
                     }
                     if (!alive && anySound && !muted) { alive = true; line.run(sink::onAlive); }
                     float[] y = to16 == null ? f : to16.process(f, n);
-                    if (!sink.deaf()) line.write(y, to16 == null ? n : y.length);
+                    if (mark == since && !sink.deaf()) line.write(y, to16 == null ? n : y.length);
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -191,6 +193,9 @@ final class AudioCapture {
     }
 
     private static String reason(Throwable e) { return e.getClass().getSimpleName() + (e.getMessage() == null ? "" : ": " + e.getMessage()); }
+
+    /** Nothing recorded until now is delivered: neither what waits nor the block being read. */
+    void fromNow() { since++; AudioPipe p = pipe; if (p != null) p.clear(); }
 
     /** Silences the microphone now; safe from any thread, the reading one included, and more than once. */
     synchronized void stop() {

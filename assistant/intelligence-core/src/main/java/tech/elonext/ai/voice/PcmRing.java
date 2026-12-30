@@ -16,6 +16,9 @@ public final class PcmRing {
 
     public int capacity() { return buf.length; }
 
+    /** What was kept is gone. */
+    public void clear() { written = 0; java.util.Arrays.fill(buf, 0f); }
+
     public long written() { return written; }
 
     public void write(float[] src, int off, int len) {

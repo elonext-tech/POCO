@@ -320,7 +320,12 @@ public final class Listener {
     /** The assistant's voice is playing: turns need stronger evidence and a new turn is a barge-in. */
     public void setSpeaking(boolean on) { speaking = on; endpointer.setStrict(on); }
 
-    public void startSession() { lastActivity = clock.now(); setMode(Mode.SESSION); }
+    /** By a tap: what the room said before it was not said to the assistant. The mark comes before the mode, so nothing heard until then is ever taken as addressed. */
+    private void fromTheTap() { if (mode == Mode.WAKE) discard = true; }
+    /** The sound being recognized right now was said to the assistant; false for what was already being heard when the owner tapped. */
+    public boolean forUs() { return !discard && addressed(); }
+
+    public void startSession() { fromTheTap(); lastActivity = clock.now(); setMode(Mode.SESSION); }
     private volatile boolean adaptOwner;
     /** When on, a push-to-talk turn that clearly matches the owner improves the profile (never other voices). */
     public void setAdaptOwner(boolean on) { adaptOwner = on; }
@@ -331,7 +336,7 @@ public final class Listener {
     /** Stops for good: nothing more is heard, and a turn still being recognized is dropped. */
     public void close() { closed = true; }
 
-    public void pushToTalk() { lastActivity = clock.now(); setMode(Mode.PUSH_TO_TALK); }
+    public void pushToTalk() { fromTheTap(); lastActivity = clock.now(); setMode(Mode.PUSH_TO_TALK); }
     public void endSession() { setMode(idleMode); }
 
     private void setMode(Mode m) {
@@ -343,6 +348,7 @@ public final class Listener {
 
     public void feed(float[] samples, int off, int len) {
         for (int k = 0; k < len && !closed; ) {
+            if (discard) { startOver(); if (k > 0) return; }     // the rest of this block is as old as its beginning
             int take = Math.min(frame - pendingLen, len - k);
             System.arraycopy(samples, off + k, pending, pendingLen, take);
             pendingLen += take; k += take;
@@ -350,8 +356,12 @@ public final class Listener {
         }
     }
 
+    private void startOver() {
+        discard = false; endNow = false; vad.reset(); endpointer.reset(); lastSpeech = null; dropHold();
+        pendingLen = 0; ring.clear(); named = -1; notForUs = false; forgetAhead();
+    }
+
     private void onFrame(float[] f) {
-        if (discard) { discard = false; endNow = false; vad.reset(); endpointer.reset(); lastSpeech = null; dropHold(); }
         if (mode == Mode.PAUSED) return;
         if (mode == Mode.PUSH_TO_TALK && !endpointer.inSpeech() && heldText == null && clock.now() - lastActivity > PUSH_TO_TALK_MS) { nothingHeard(); return; }
         if (mode == Mode.SESSION && !speaking && clock.now() - lastActivity > sessionMs && !endpointer.inSpeech() && heldText == null) setMode(idleMode);
@@ -587,6 +597,7 @@ public final class Listener {
                 return;
             }
             d.speakerScore = speakerGate.score(emb);
+            d.ownerChecked = d.speakerScore >= speakerGate.threshold();
             // Only speech the owner started (button) and that already clearly matches can improve the profile.
             if (mode == Mode.PUSH_TO_TALK && adaptOwner && speakerGate.adapt(emb)) sink.onSpeakerAdapted(speakerGate);
             if (mode != Mode.PUSH_TO_TALK && d.speakerScore < speakerGate.threshold()) {
@@ -601,6 +612,7 @@ public final class Listener {
         long t0 = System.nanoTime();
         boolean onlyName = onlyName();
         String text = onlyName ? "" : ahead != null ? ahead : hear(pcm);
+        if (discard) { dropHold(); return; }     // closed, or the owner tapped meanwhile: this was from before
         String trouble = onlyName || ahead != null || !text.isEmpty() ? null : asr.trouble();
         d.trouble = trouble == null ? "" : trouble;
         d.recognizer = asr.id();

@@ -32,12 +32,19 @@ public final class Request {
     public final boolean allowGeneration;
     public final int maxTokens;
     public final Set<String> grants;
+    /** Said by a voice that should have been compared with the owner's and was not: its yes does not act, erase or send. */
+    public final boolean unchecked;
 
     public Request(String id, String text, String client, String session, boolean allowGeneration, int maxTokens) {
         this(id, text, client, session, allowGeneration, maxTokens, ALL);
     }
 
     public Request(String id, String text, String client, String session, boolean allowGeneration, int maxTokens, Set<String> grants) {
+        this(id, text, client, session, allowGeneration, maxTokens, grants, false);
+    }
+
+    private Request(String id, String text, String client, String session, boolean allowGeneration, int maxTokens, Set<String> grants, boolean unchecked) {
+        this.unchecked = unchecked;
         this.id = id; this.text = text == null ? "" : text; this.client = client == null ? "app" : client;
         this.session = session == null ? "default" : session; this.allowGeneration = allowGeneration;
         this.maxTokens = Math.max(16, Math.min(maxTokens, 2048));
@@ -45,6 +52,8 @@ public final class Request {
         g.retainAll(ALL);
         this.grants = Collections.unmodifiableSet(g);
     }
+
+    public Request withVoiceUnchecked() { return new Request(id, text, client, session, allowGeneration, maxTokens, grants, true); }
 
     public boolean can(String capability) { return grants.contains(capability); }
     public boolean owner() { return "app".equals(client); }

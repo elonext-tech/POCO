@@ -67,7 +67,8 @@ android {
     } }
     buildFeatures { buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
-    testOptions { unitTests { includeAndroidResources = true } }
+    // Os testes abrem várias versões do Android, que não cabem nos 512 MB de costume.
+    testOptions { unitTests { includeAndroidResources = true; all { maxHeapSize = '1g' } } }
     lint { abortOnError = true; checkReleaseBuilds = true; disable 'GradleDependency', 'OldTargetApi', 'SetTextI18n', 'HardcodedText', 'UseCompoundDrawables', 'ObsoleteSdkInt', 'AndroidGradlePluginVersion', 'NewerVersionAvailable' }
 }
 kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17; allWarningsAsErrors = true } }

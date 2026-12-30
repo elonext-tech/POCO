@@ -21,6 +21,8 @@ public final class Navigation {
     /** The four tabs, always in this order. */
     public static final List<String> TABS = Collections.unmodifiableList(Arrays.asList(HOME, CHAT, MODULES, SETTINGS));
 
+    public static final String WAKE_NAMES = "Nomes que me chamam";
+
     /** The eleven screens of 0.4.0. */
     public static final String[] LEGACY_SCREENS = {"Conversa", "Voz", "Memórias", "Biblioteca", "Modelos", "Lembretes", "Aprendizado", "Integrações", "Ferramentas", "Diagnóstico", "Ajustes"};
 
@@ -62,6 +64,8 @@ public final class Navigation {
             item(GHOST, "GHOST ONE", "Cápsula, expressões e modo jogo"),
             item("Aparência", "Aparência", "Tema e animações"),
             item("Voz", "Voz e fala", "Reconhecimento e ativação")),
+        new Section("Voz", "",
+            item(WAKE_NAMES, WAKE_NAMES, "Quais ouço e gravação do seu")),
         new Section(SETTINGS, "Sistema",
             PERMISSIONS,
             item(STORAGE, "Armazenamento", "Espaço usado e limpeza"),
@@ -123,7 +127,7 @@ public final class Navigation {
         return out;
     }
 
-    public static boolean isHub(String screen) { return !TABS.contains(screen) && !of(screen).isEmpty(); }
+    public static boolean isHub(String screen) { return !TABS.contains(screen) && !"Voz".equals(screen) && !of(screen).isEmpty(); }     // Voz draws its own rows
 
     /** Where "back" goes when the screen was opened from outside: up one level, a tab to the home, the home out of the app (null). */
     public static String backFrom(String screen) {
