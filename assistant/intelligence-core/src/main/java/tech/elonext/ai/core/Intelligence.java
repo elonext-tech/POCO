@@ -41,6 +41,8 @@ public final class Intelligence implements AutoCloseable {
         default void piece(String text) {}
         /** Real fraction 0..1 of the finished steps of a running plan; never sent for a one-step request. */
         default void progress(float done) {}
+        /** The one who asked gave up on it, or asked something else: nothing more is carried out for this request. */
+        default boolean cancelled() { return false; }
     }
 
     public final Db db;
@@ -166,6 +168,7 @@ public final class Intelligence implements AutoCloseable {
 
     /** What the request being handled was understood as and did (one request at a time: handle() holds the lock). */
     private static final class TurnState {
+        Sink sink = new Sink() {};
         Dialogue.Understanding understanding;
         ContextEngine.Frame previous;
         Long reminderId, memoryId;
@@ -475,6 +478,7 @@ public final class Intelligence implements AutoCloseable {
         synchronized (lock) {
             long t0 = clock.getAsLong();
             turn = new TurnState();
+            if (sink != null) turn.sink = sink;
             List<Asked> before = req.owner() ? questions(req.client, "") : Collections.<Asked>emptyList();
             Response r;
             boolean outer = unchecked;
@@ -2094,6 +2098,7 @@ public final class Intelligence implements AutoCloseable {
     }
 
     private Response bulkForget(Request req, long t0, String norm, ZonedDateTime now) {
+        if (stopped()) return stopped(req, t0, Intents.DEVICE);
         String who = req.client;
         Object[] pending = pendingForget.remove(who);
         if (pending != null && clock.getAsLong() <= (Long) pending[1] && CONFIRM.matcher(norm).matches()) {
@@ -2168,6 +2173,10 @@ public final class Intelligence implements AutoCloseable {
 
     private static final Pattern MOVE_IT = Pattern.compile("^(?:mud[ae]|troc[ae]|troque|pass[ae]|adi[ae]|remarc[ae]|remarque|coloc[ae]|bot[ae])(?: isso| ele| o lembrete| esse lembrete| o horario| a hora)?(?: ai)? (?:para|pra|pras|pro) ((?:as |a )?(?:\\d|uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|meio|meia|amanha|depois|segunda|terca|quarta|quinta|sexta|sabado|domingo).{0,40}?)[ .!]*$");
     private static final Pattern WEEKDAY = Pattern.compile("(?i)\\s*\\b(?:(?:n[ao]|para|pra|ess[ae]|pr[oó]xim[ao])\\s+)+(?:segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)(?:[- ]feira)?(?:\\s+que vem)?(?=\\s|$)");
+    /** The last look before something is done: a request cancelled while it was being understood does nothing. */
+    boolean stopped() { return turn.sink.cancelled(); }
+    Response stopped(Request req, long t0, String intent) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", intent, 1, null, null); }
+
     private static final Pattern MEMORY_FIX = Pattern.compile("^(?:(?:nao|errado|ta errado|esta errado|voce errou|na verdade|corrija|corrige|corrigindo|ops|opa)\\s*[,:;.!-]?\\s+)+(?:e que |eh que |e |que )?(.{6,})$");
 
     /** "não, minha irmã se chama X": corrects the memory about the same thing (the old value stays in its history). */
@@ -2627,6 +2636,7 @@ public final class Intelligence implements AutoCloseable {
             Matcher created = Pattern.compile("lembrete #(\\d+)").matcher(o.detail);
             if (created.find()) turn.reminderId = Long.parseLong(created.group(1));
             return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + title + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
+            if (stopped()) return stopped(req, t0, Intents.REMINDER);
                 Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
         }
         if (Intents.GREETING.equals(intent) && conf >= 0.5 && norm.split(" ").length <= 4) {

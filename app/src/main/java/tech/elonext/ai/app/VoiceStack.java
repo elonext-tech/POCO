@@ -680,8 +680,8 @@ final class VoiceStack {
     java.util.List<tech.elonext.ai.voice.FileTranscriber.Segment> transcribeFile(tech.elonext.ai.voice.FileTranscriber.PcmSource src,
             tech.elonext.ai.voice.FileTranscriber.Progress progress, java.util.function.BooleanSupplier cancelled) throws java.io.IOException {
         if (!recognitionInstalled()) throw new java.io.IOException("instale o pacote Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento");
-        recording = true;
-        try { return transcribeLoaded(src, progress, cancelled); } finally { recorded(); }
+        recording = transcribing = true;
+        try { return transcribeLoaded(src, progress, cancelled); } finally { transcribing = false; recorded(); }
     }
 
     private java.util.List<tech.elonext.ai.voice.FileTranscriber.Segment> transcribeLoaded(tech.elonext.ai.voice.FileTranscriber.PcmSource src,
@@ -803,6 +803,7 @@ final class VoiceStack {
     }
 
     private void open(boolean hands, Listener.Mode first) {
+        if (recording && !transcribing) throw new IllegalStateException("Estou gravando a sua voz agora. Espere terminar.");     // one owner of the microphone at a time
         // Asking to talk lifts the owner's own pause; a call or heat does not give way.
         if (states.paused(PauseReason.OWNER)) {
             pauseAfterTurn = !hands && handsFree;
@@ -1049,8 +1050,7 @@ final class VoiceStack {
         pauseAfterTurn = false;
         liveSession = false;
         closeMicrophone();
-        silence();
-        if (busy) core.ai.cancel();
+        if (busy) interrupt(); else silence();
         dictationFailed(false);
         stopped("microfone desligado");
     }
@@ -1191,8 +1191,7 @@ final class VoiceStack {
         if (!states.pause(reason)) return;
         core.ai.events.publish(tech.elonext.ai.core.EventBus.VOICE_PAUSED, "voz", "reason", reason.name().toLowerCase(java.util.Locale.ROOT));
         closeMicrophone();
-        silence();
-        if (busy) core.ai.cancel();
+        if (busy) interrupt(); else silence();
         dictationFailed(false);
         view.onState("pausado" + (reason == PauseReason.OWNER ? "" : ": " + pauseText(java.util.EnumSet.of(reason))));
         if (reason == PauseReason.CALL && Build.VERSION.SDK_INT < 31) timer.postDelayed(callRecheck, 10_000);
@@ -1248,6 +1247,8 @@ final class VoiceStack {
     /** Listening, answering or speaking right now: its models must stay. */
     boolean inUse() { return listening() || busy || speaking() || recording; }
     private volatile boolean recording;
+    /** Recording without the microphone: the sound comes from a file. */
+    private volatile boolean transcribing;
 
     /** Before a recording of its own. A pause of the owner already has the microphone closed and stays a pause: turned into "stopped", coming back to the app would open it. */
     private void makeRoom() { if (pausedByOwner() && !listening()) silence(); else stop(); }
@@ -1450,7 +1451,7 @@ final class VoiceStack {
         // Moderate backchannel: one short acknowledgement if nothing is ready to be spoken after a while.
         Runnable ack = () -> {
             synchronized (speechLock) {
-                String p = backchannel.due(System.currentTimeMillis());
+                String p = over(turn) ? null : backchannel.due(System.currentTimeMillis());
                 if (p == null) return;
                 d.backchannel = true;
                 for (SpeechPlanner.Chunk c : planner.plan(p)) out.enqueue(gen, c);
@@ -1458,7 +1459,7 @@ final class VoiceStack {
         };
         Runnable still = () -> {
             synchronized (speechLock) {
-                String p = turns.get() == turn && ended != turn ? backchannel.late(System.currentTimeMillis()) : null;
+                String p = !over(turn) ? backchannel.late(System.currentTimeMillis()) : null;
                 if (p != null) for (SpeechPlanner.Chunk c : planner.plan(p)) out.enqueue(gen, c);
             }
         };
@@ -1472,12 +1473,13 @@ final class VoiceStack {
                 final long began = android.os.SystemClock.elapsedRealtime();
                 // With "only my voice" on, the core is told of a voice that was not compared: its yes does not act, erase or send.
                 Request heard = Request.spoken(text);
-                r = core.ai.handle(!touched && !d.ownerChecked && speakerFilterOn() ? heard.withVoiceUnchecked() : heard, new Intelligence.Sink() {
+                r = over(turn) ? enough("") : core.ai.handle(!touched && !d.ownerChecked && speakerFilterOn() ? heard.withVoiceUnchecked() : heard, new Intelligence.Sink() {
                     private boolean accepted;
+                    @Override public boolean cancelled() { return over(turn); }
                     @Override public void stage(String s) {
                         boolean acting = "executando".equals(s);
                         // Only that it was heard and started; what happened is said at the end, by whoever did it.
-                        if (acting && !accepted && turns.get() == turn) { accepted = true; String ok = replies.accepted(core.ai.personality()); if (!ok.isEmpty()) say(out, gen, planner.plan(ok)); }
+                        if (acting && !accepted && turns.get() == turn) { accepted = true; String ok = replies.accepted(core.ai.personality()); if (!ok.isEmpty()) say(turn, out, gen, planner.plan(ok)); }
                         spoken.acting(acting);
                         if (acting) states.to(State.EXECUTING, "executando um comando");
                         else if (states.state() == State.EXECUTING) states.to(State.THINKING, s);
@@ -1487,7 +1489,7 @@ final class VoiceStack {
                     @Override public void piece(String t) {
                         streamed.append(t);
                         view.onPartialAnswer(streamed.toString());
-                        for (String sentence : spoken.piece(t)) say(out, gen, planner.plan(sentence));
+                        for (String sentence : spoken.piece(t)) say(turn, out, gen, planner.plan(sentence));
                     }
                 });
                 if (r.text == null || r.text.trim().isEmpty()) throw new IllegalStateException("resposta vazia");
@@ -1503,11 +1505,11 @@ final class VoiceStack {
                 // T35: the grounding note (or correction) came after the streamed sentences; it is said too.
                 boolean grounded = false;
                 for (String t : r.tools) grounded |= t.startsWith("grounding:");
-                if (!r.needsTouch()) for (String t : spoken.finish(r.text, grounded)) say(out, gen, planner.plan(t));
+                if (!r.needsTouch()) for (String t : spoken.finish(r.text, grounded)) say(turn, out, gen, planner.plan(t));
             } catch (RuntimeException | UnsatisfiedLinkError e) {
                 d.failedAt = VoiceDiagnostics.Stage.EXECUTION; d.reason = "erro: " + e.getMessage();
                 if (ended == turn) r = enough("");
-                else { say(out, gen, planner.plan(FAILED)); r = null; }
+                else { say(turn, out, gen, planner.plan(FAILED)); r = null; }
             }
             if (r != null && r.needsTouch()) { d.failedAt = VoiceDiagnostics.Stage.SPEAKER; d.reason = "confirmação pede toque"; }
             keepTurns();
@@ -1538,11 +1540,14 @@ final class VoiceStack {
         });
     }
 
+    /** Stopped by the owner, or another request took its place: from here on it says nothing and does nothing. */
+    private boolean over(long turn) { return ended == turn || turns.get() != turn; }
+
     /** Queues answer chunks; the backchannel is closed first, under the same lock, so it can never follow them. */
-    private void say(SpokenOutput out, long gen, List<SpeechPlanner.Chunk> chunks) {
+    private void say(long turn, SpokenOutput out, long gen, List<SpeechPlanner.Chunk> chunks) {
         synchronized (speechLock) {
             backchannel.answerStarted();
-            if (out != null) for (SpeechPlanner.Chunk c : chunks) out.enqueue(gen, c);
+            if (out != null && !over(turn)) for (SpeechPlanner.Chunk c : chunks) out.enqueue(gen, c);
         }
     }
 

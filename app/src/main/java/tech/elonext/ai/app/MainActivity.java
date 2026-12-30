@@ -1251,6 +1251,7 @@ public final class MainActivity extends Activity {
     private void ask(String text) {
         busy = true;
         final boolean silent = quiet;
+        if (!silent) core.voice().hush();     // the answer before does not talk over this one
         problem = null;
         director.clear();
         pending = null; asking();
@@ -1501,7 +1502,6 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private void voiceSettings(LinearLayout col) {
     /** Which voice answers now, without calling TITAN what is not. */
     static String voiceNow(VoiceStack v) {
         String n = v.voiceName();
@@ -1509,6 +1509,7 @@ public final class MainActivity extends Activity {
             : VoiceStack.PHONE_VOICE.equals(n) ? "A última resposta saiu na voz do celular: a voz instalada não falou." : "Agora uso uma voz adicional instalada, não a TITAN.";
     }
 
+    private void voiceSettings(LinearLayout col) {
         VoiceStack vs = core.voice();
         EditText wake = Ui.input(this, "Palavras de ativação, separadas por vírgula", false); wake.setText(vs.wakeNames());
         Ui.add(col, wake); Ui.add(col, Ui.muted(this, VoiceStack.NAMES_HINT));

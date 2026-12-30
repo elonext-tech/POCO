@@ -128,6 +128,67 @@ class VoiceOutcomeAppTest {
         set("busy", false)
     }
 
+    private var done = 0
+    private val muted get() = done > 0
+
+    /** The request waits its turn; what the owner does meanwhile decides whether it is carried out. */
+    private fun waiting(meanwhile: () -> Unit) {
+        core.prefs.edit().putBoolean("voice_speak", false).commit()
+        val phone = core.ai.javaClass.getDeclaredField("deviceExec").apply { isAccessible = true }.get(core.ai) as tech.elonext.ai.agent.DeviceCommands.Executor?
+        core.ai.setDeviceExecutor(object : tech.elonext.ai.agent.DeviceCommands.Executor {
+            override fun launchableApps() = emptyMap<String, String>()
+            override fun execute(c: tech.elonext.ai.agent.DeviceCommands.Command, pkg: String?): tech.elonext.ai.agent.DeviceCommands.Result { done++; return tech.elonext.ai.agent.DeviceCommands.Result(true, "Feito.") }
+        })
+        val go = java.util.concurrent.CountDownLatch(1)
+        core.aiThread.execute { go.await() }
+        try {
+            sink.onTurn("silencia o som", turn()); meanwhile(); go.countDown()
+            until("não terminou") { field("busy").get(voice) == false }
+            core.aiThread.submit { }.get(5, java.util.concurrent.TimeUnit.SECONDS); settle()
+        } finally { go.countDown(); core.ai.setDeviceExecutor(phone) }
+    }
+
+    @Test fun `parado antes de comecar, o pedido nao e executado`() {
+        waiting { voice.interrupt() }
+        assertFalse("a ação cancelada foi feita: $log", muted)
+        assertTrue("$log", log.any { it.startsWith("ler: Tudo bem") })
+    }
+
+    @Test fun `desligar o microfone cancela o pedido que espera`() {
+        waiting { voice.stop() }
+        assertFalse("a ação cancelada foi feita: $log", muted)
+    }
+
+    @Test fun `sem cancelar, o mesmo pedido e executado`() { waiting { }; assertTrue("$log", muted) }
+
+    @Test fun `um pedido novo toma o lugar do que esperava`() {
+        waiting { sink.onTurn("que horas são", turn()) }
+        assertFalse("o pedido trocado foi feito", muted)
+        assertEquals("$log", 1, log.count { it == "resposta" })
+    }
+
+    @Test fun `durante uma gravacao ninguem mais abre o microfone`() {
+        set("recording", true)
+        for (ask in listOf<() -> Unit>({ voice.start(true) }, { voice.openSession() })) {
+            val e = assertThrows(IllegalStateException::class.java) { ask() }
+            assertTrue(e.message!!, "gravando" in e.message!!)
+        }
+        assertFalse(voice.listening())
+        set("recording", false)
+    }
+
+    @Test fun `a voz do celular nunca aparece como TITAN`() {
+        assertEquals("voz do celular", voice.voiceName())
+        val states = mutableListOf<String>()
+        val v = object : VoiceStack.View { override fun onState(s: String) { states += s } }
+        voice.addView(v); open(State.LISTENING)
+        sounds(true, true); sounds(true, false); sounds(false, true); sounds(false, false)
+        voice.removeView(v)
+        assertEquals(listOf("falando com a voz do celular", "falando"), states.filter { it.startsWith("falando") })
+        assertEquals("Falando com a voz do celular…", AssistantSession.brief(states.first { it.startsWith("falando") }))
+        assertFalse("sem o pacote", "TITAN:" in MainActivity.voiceNow(voice))
+    }
+
     @Test fun `o nome novo vale com o servico ligado e o aplicativo fechado`() {
         var heard = "Aurora Boreal"
         val l = ears { heard }

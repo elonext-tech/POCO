@@ -164,6 +164,7 @@ final class DailyRequests {
             c = DeviceCommands.openApp(banks.keySet().iterator().next());
             return ai.runDevice(req, t0, dx, c);
         }
+        if (ai.stopped()) return ai.stopped(req, t0, tech.elonext.ai.language.Intents.DEVICE);
         DeviceCommands.Result r = DeviceTools.run(dx, c, "role:" + role);
         ai.audit.record("device", req.client, c.describe() + (r.ok ? ": aceito pelo sistema" : ": falhou"));
         return ai.reply(req, t0, r.ok ? Response.Route.TOOL : Response.Route.ERROR, r.text, tech.elonext.ai.language.Intents.DEVICE, 1, null, Collections.singletonList("device:open_app"));
