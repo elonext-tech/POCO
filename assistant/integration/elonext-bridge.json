@@ -6,8 +6,8 @@
     "package": "tech.elonext.ai",
     "service": "tech.elonext.ai.app.BridgeService",
     "action": "tech.elonext.ai.action.NEURAL_BRIDGE",
-    "versionName": "0.22.1",
-    "versionCode": 2201,
+    "versionName": "0.22.2",
+    "versionCode": 2202,
     "certSha256": "83d622d4d5dfe863a9df56ed645c404360606044a9af91d621c85b1aa7cf79a5",
     "certSha256Colons": "83:D6:22:D4:D5:DF:E8:63:A9:DF:56:ED:64:5C:40:43:60:60:60:44:A9:AF:91:D6:21:C8:5B:1A:A7:CF:79:A5"
   },

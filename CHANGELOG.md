@@ -1,11 +1,16 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.22.2
+
+- Entrada com Google: quando o Google recusa a entrada, o aplicativo diz isso e oferece o navegador, em vez de avisar que você cancelou.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.22.1
 
 - Ajustes em oito categorias: Assistente, Voz e personalidade, Comandos e automações, Inteligência e memória, Sincronização NEXUS, Privacidade e permissões, Dispositivos e atualizações e Ajuda. Nada foi retirado; atalhos antigos abrem o lugar novo.
 - Ajuda responde às dúvidas comuns na própria tela. Textos repetidos e avisos sem utilidade saíram.
 - Títulos longos cabem na barra em telas estreitas.
 - Aplicativos conectados: um pedido em andamento é encerrado na hora quando o serviço para, e o ELONEXT deixa de acompanhar quem já terminou.
+- Novo endereço da NEXUS, com a marca ELONEXT. Conta, conversas e atualizações continuam iguais, e o endereço anterior segue funcionando para versões antigas.
 
 ## Aplicativo ELONEXT AI UNIVERSAL 0.22.0 (em homologação)
 

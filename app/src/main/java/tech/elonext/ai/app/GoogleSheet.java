@@ -42,6 +42,12 @@ final class GoogleSheet {
 
     private GoogleSheet() {}
 
+    /** Google answers a refusal of the app (certificate not registered, project not ready) with the same exception of who closes the sheet; only the text differs. */
+    static boolean refused(String said) {
+        String t = said == null ? "" : said.toLowerCase(Locale.ROOT);
+        return !t.isEmpty() && (!t.contains("cancel") || t.contains("blocked"));
+    }
+
     static void open(Activity a, String clientId, Executor ex, Result r) {
         GetCredentialRequest ask = new GetCredentialRequest.Builder().addCredentialOption(new GetSignInWithGoogleOption.Builder(clientId).build()).build();
         CredentialManager.create(a).getCredentialAsync(a, ask, new CancellationSignal(), ex, new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
@@ -54,7 +60,9 @@ final class GoogleSheet {
                 r.token(t);
             }
             @Override public void onError(GetCredentialException e) {
-                if (e instanceof GetCredentialCancellationException) r.cancelled();
+                CharSequence said = e.getErrorMessage();
+                if (e instanceof GetCredentialCancellationException && !refused(said == null ? null : said.toString())) r.cancelled();
+                else if (e instanceof GetCredentialCancellationException) r.unavailable("o Google recusou este aplicativo: " + said);
                 else r.unavailable(e instanceof NoCredentialException ? "nenhuma conta do Google disponível para este aplicativo" : e.getClass().getSimpleName());
             }
         });
