@@ -473,12 +473,21 @@ public final class Intelligence implements AutoCloseable {
             turn = new TurnState();
             List<Asked> before = req.owner() ? questions(req.client, "") : Collections.<Asked>emptyList();
             Response r;
+            boolean outer = unchecked;
+            unchecked = outer || req.unchecked;
+            Runnable asItWas = unchecked && !outer ? waiting() : null;
             try {
                 r = afterDialogue(req, route(req, sink == null ? new Sink() {} : sink, t0));
+            } catch (NeedsTouch e) {
+                if (asItWas == null) throw e;     // the request that brought this one answers
+                asItWas.run();
+                asked = questions(req.client, "");
+                audit.record("voice", req.client, "o sim de uma voz não conferida pede toque");
+                return new Response(req.id, Response.Route.CLARIFY, "Para confirmar, toque em Confirmar na tela.", Response.TOUCH, 1, null, null, null, null, clock.getAsLong() - t0, null).withAsked(kept(asked, e.held));
             } catch (Exception e) {
                 guardian.failure("orchestrator", e.toString());
                 r = unable(req, t0, Answers.Unable.FAILED, "erro no processamento: " + e, normalizer.normalize(req.text), null, 0);
-            }
+            } finally { unchecked = outer; }
             askedBack = req.owner() && r.route == Response.Route.CLARIFY && pendingHeard == null && r.text.contains("?") && !r.text.endsWith("O que você quer fazer?");
             record(req, r);
             team.record(clock.getAsLong(), r, turn.dispatch);
@@ -528,40 +537,34 @@ public final class Intelligence implements AutoCloseable {
         return old;
     }
 
-    /**
-     * The open question to which these words would be a yes that acts, erases or sends; null when there is none. Fast: for
-     * a voice that nobody could check, before it is answered.
-     */
-    public Asked touchFor(String said) {
-        if (said == null || said.trim().isEmpty() || said.length() > 120) return null;
-        List<Asked> l = asked;
-        boolean any = false;
-        for (Asked q : l) any |= q.kind.touch && left(q) > 0;
-        if (!any) return null;
-        String named = withoutName(names, said), t = named == null ? said : named;
-        Set<String> ways = new LinkedHashSet<>(Arrays.asList(t, tech.elonext.ai.voice.HeardRepair.trimmed(t), String.valueOf(tech.elonext.ai.language.SaidOrders.heard(t)), String.valueOf(lexicon.heard(t))));
-        for (Asked q : l)   // "você quis dizer …?": the yes says that order
-            if (q.kind == Asked.Kind.HEARD && left(q) > 0 && HEARD_YES.matcher(tech.elonext.ai.language.SaidOrders.key(t)).matches()) { ways.clear(); ways.add((String) ((Object[]) q.held)[1]); }
-        for (int i = l.size() - 1; i >= 0; i--) {
-            Asked q = l.get(i);
-            if (!q.kind.touch || left(q) <= 0) continue;
-            Pattern yes = accepts(q.kind);
-            for (String w : ways) for (String v : new String[] {w, tech.elonext.ai.language.SaidOrders.canonical(tech.elonext.ai.language.Casual.core(w))})
-                if (yes.matcher(normalizer.normalize(normalizer.expandKeepingCase(v)).replaceAll("[\"“”?!.,;: ]+$", "").trim()).matches()) return q;
-        }
-        return null;
+    /** The request being handled, or the one that led to it, came from a voice nobody checked. */
+    private boolean unchecked;
+
+    /** Ends the turn at once and leaves every question as it was. Not an Exception: nothing on the way may take it for a failure. */
+    private static final class NeedsTouch extends Error {
+        private static final long serialVersionUID = 1;
+        final transient Object held;
+        NeedsTouch(Object held) { super("toque", null, false, false); this.held = held; }
     }
 
-    private static Pattern accepts(Asked.Kind k) {
-        switch (k) {
-            case FORGET: return CONFIRM;
-            case PLAN: return CONFIRM_PLAN;
-            case ONLINE: return ONLINE_YES;
-            case SEND: return SEND_YES;
-            case LESSON: return OwnerRequests.YES;
-            default: return CONFIRM_DEVICE;
-        }
+    /** Every yes that acts, erases or sends passes here, after the words were understood and before anything is done. */
+    void yesTo(Object held) { if (unchecked) throw new NeedsTouch(held); }
+
+    /** All that waits for an answer, to put back as it was. */
+    private Runnable waiting() {
+        Map<String, Object[]> ask = new HashMap<>(pendingAsk), forget = new HashMap<>(pendingForget), device = new HashMap<>(pendingDevice), goal = new HashMap<>(pendingGoal), plan;
+        synchronized (pendingPlan) { plan = new HashMap<>(pendingPlan); }
+        Object[] online = pendingOnline, send = pendingSend, heard = pendingHeard;
+        boolean back = askedBack;
+        Runnable steps = owner.runner.waiting(), lesson = owner.waiting();
+        return () -> {
+            again(pendingAsk, ask); again(pendingForget, forget); again(pendingDevice, device); again(pendingGoal, goal);
+            synchronized (pendingPlan) { again(pendingPlan, plan); }
+            pendingOnline = online; pendingSend = send; pendingHeard = heard; askedBack = back;
+            steps.run(); lesson.run();
+        };
     }
+    private static <T> void again(Map<String, T> now, Map<String, T> before) { now.clear(); now.putAll(before); }
 
     /** Names the owner calls the assistant by ({@link WakeWord#DEFAULT_NAMES} until the app sets the chosen ones). */
     private volatile tech.elonext.ai.voice.WakeWord names = tech.elonext.ai.voice.WakeWord.fromList(null);
@@ -849,6 +852,7 @@ public final class Intelligence implements AutoCloseable {
             String said = normalizer.normalize(original);
             if ((Long) send[2] >= clock.getAsLong()) {
                 if (SEND_YES.matcher(said).matches()) {
+                    yesTo(send);
                     Response r = canTalk(req) ? send(req, sink, t0, (String) send[0], (String) send[1], Intents.CHAT, 1) : null;
                     return r != null ? r : needs(req, t0, Intents.CHAT, 1);
                 }
@@ -984,6 +988,7 @@ public final class Intelligence implements AutoCloseable {
             Object[] p = pendingOnline;
             pendingOnline = null;
             if ((Long) p[1] >= clock.getAsLong() && ONLINE_YES.matcher(norm).matches()) {
+                yesTo(p);
                 audit.record("online", req.client, "pesquisa online autorizada pelo dono para esta pergunta");
                 onlineGrantOnce = true;
                 try { return handle(Request.text((String) p[0]), sink); } finally { onlineGrantOnce = false; }
@@ -1594,6 +1599,7 @@ public final class Intelligence implements AutoCloseable {
             audit.record("device", req.client, "não confirmado: " + c.describe());
             return null;   // anything else (including "cancela") drops it
         }
+        yesTo(pending);
         return runDevice(req, t0, dx, c);
     }
 
@@ -2088,6 +2094,7 @@ public final class Intelligence implements AutoCloseable {
         Object[] pending = pendingForget.remove(who);
         if (pending != null && clock.getAsLong() <= (Long) pending[1] && CONFIRM.matcher(norm).matches()) {
             if (!req.can(Request.MEMORY_WRITE)) return denied(req, t0, "apagar memórias");
+            yesTo(pending);
             @SuppressWarnings("unchecked") List<Memory> list = (List<Memory>) pending[0];
             int n = memory.forgetAll(list);
             audit.record("memory", req.client, n + " memórias esquecidas em lote (confirmado)");
@@ -3223,6 +3230,7 @@ public final class Intelligence implements AutoCloseable {
             audit.record("plan", req.client, "não confirmado");
             return DECLINE_PLAN.matcher(norm).matches() ? reply(req, t0, Response.Route.RULE, "Tudo bem, não executei o plano.", "plan", 1, null, null) : null;
         }
+        yesTo(pending);
         if (pending[0] instanceof GoalPlanner.Goal) return runGoal(req, t0, (GoalPlanner.Goal) pending[0], sink);
         GoalPlanner.Plan gp = (GoalPlanner.Plan) pending[0];
         final DeviceCommands.Executor dx = deviceExec;

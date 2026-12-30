@@ -1,5 +1,6 @@
 package tech.elonext.ai.voice;
 
+import java.io.DataInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -61,6 +62,19 @@ public final class LightWakeSpotter implements WakeSpotter {
     }
 
     private static String key(String name) { return String.join("", Text.words(name)).toLowerCase(Locale.ROOT); }
+
+    /** Only the ready-made names of the classifier file: fast, no model is opened. */
+    public static List<String> readyNames(InputStream heads) throws IOException {
+        try (DataInputStream in = new DataInputStream(heads)) {
+            if (in.readInt() != WakeHeads.MAGIC) throw new IOException("arquivo de nomes inválido");
+            List<String> l = new ArrayList<>();
+            for (int n = SmallNet.bounded(in, 64); n > 0; n--) { l.add(in.readUTF()); in.readFloat(); in.readBoolean(); }
+            return l;
+        }
+    }
+
+    /** Whether one of the ready-made names is this one, in any of its spellings. */
+    public static boolean isReady(List<String> ready, String name) { return index(ready, name) >= 0; }
 
     private static int index(List<String> all, String name) {
         String k = key(name).equals("javis") ? "jarvis" : key(name);   // the two spellings the app always accepted

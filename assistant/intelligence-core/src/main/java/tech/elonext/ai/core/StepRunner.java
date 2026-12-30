@@ -31,6 +31,8 @@ final class StepRunner {
     void forget(String client) { waiting.remove(client); }
     boolean waits(String client) { Wait w = waiting.get(client); return w != null && w.until >= ai.now(); }
 
+    Runnable waiting() { Map<String, Wait> was = new HashMap<>(waiting); return () -> { waiting.clear(); waiting.putAll(was); }; }
+
     /** The step that waits: {itself, until, true for a doubt}; null when none. */
     Object[] waitsForYes(String client) { Wait w = waiting.get(client); return w == null ? null : new Object[] {w, w.until, w.doubt}; }
 
@@ -90,6 +92,7 @@ final class StepRunner {
             return run(req, t0, t, -1, sink, true);
         }
         if (!Intelligence.CONFIRM_DEVICE.matcher(norm).matches()) return drop(req);
+        ai.yesTo(w);
         return run(req, t0, t, s.index, sink, true);
     }
 

@@ -40,6 +40,10 @@ public final class Response {
         return new Response(requestId, route, t, intent, confidence, sources, tools, action, model, latencyMs, engineStats, understood, asked);
     }
 
+    static final String TOUCH = "touch";
+    /** Nothing was done: this yes came from a voice nobody checked, and {@link #asked} still waits, for a touch. */
+    public boolean needsTouch() { return TOUCH.equals(intent) && asked != null; }
+
     Response withAsked(Asked q) {
         return q == asked ? this : new Response(requestId, route, text, intent, confidence, sources, tools, action, model, latencyMs, engineStats, understood, q);
     }

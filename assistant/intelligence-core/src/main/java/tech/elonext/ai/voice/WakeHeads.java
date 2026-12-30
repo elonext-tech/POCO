@@ -14,6 +14,7 @@ import java.util.List;
  * compare with). File written by tools/voice/wake/export.py, big endian, starting with "EWK2".
  */
 final class WakeHeads {
+    static final int MAGIC = 0x45574B32;
     final List<String> names;
     final float[] threshold;
     /** Whether a hit on the name may be answered without being confirmed by a recognizer. */
@@ -25,7 +26,7 @@ final class WakeHeads {
 
     WakeHeads(InputStream raw) throws IOException {
         DataInputStream in = new DataInputStream(new BufferedInputStream(raw));
-        if (in.readInt() != 0x45574B32) throw new IOException("arquivo de nomes inválido");
+        if (in.readInt() != MAGIC) throw new IOException("arquivo de nomes inválido");
         int count = SmallNet.bounded(in, 64);
         List<String> list = new ArrayList<>();
         threshold = new float[count];

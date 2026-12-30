@@ -19,9 +19,38 @@ import tech.elonext.ai.voice.WakeWord;
  */
 final class LightNames {
     /** The digit changes when names.bin is trained again: numbers of one do not serve the other. */
-    private static final String NUMBERS = "voice_wake_numbers1:";
+    static final String NUMBERS = "voice_wake_numbers1:";
+
+    /** Turns three recordings of a name into its numbers. The unit tests, without the native runtime, put their own. */
+    interface Learner { WakeExamples learn(Core core, String name, List<float[]> takes) throws IOException; }
+    static volatile Learner learner = LightNames::learn;
+    private static volatile List<String> ready;
 
     private LightNames() {}
+
+    static boolean recorded(Core core, String name) { return core.prefs.contains(key(name)); }
+
+    static boolean isReady(Core core, String name) {
+        List<String> l = ready;
+        if (l == null) try { ready = l = LightWakeSpotter.readyNames(core.context.getAssets().open("wake/names.bin")); } catch (IOException e) { return false; }
+        return LightWakeSpotter.isReady(l, name);
+    }
+
+    /** The recording of a name lives as long as the name. */
+    static void prune(Core core) {
+        java.util.Set<String> keep = new java.util.HashSet<>();
+        for (String n : WakeWord.names(core.prefs.getString("voice_wake", null))) keep.add(key(n));
+        android.content.SharedPreferences.Editor e = null;
+        for (String k : core.prefs.getAll().keySet()) if (k.startsWith(NUMBERS) && !keep.contains(k)) e = (e == null ? core.prefs.edit() : e).remove(k);
+        if (e != null) e.apply();
+    }
+
+    private static WakeExamples learn(Core core, String name, List<float[]> takes) throws IOException {
+        OnnxSession model = OnnxSession.open(file(core), 1, true);
+        try (LightWakeSpotter s = new LightWakeSpotter(model, core.context.getAssets().open("wake/names.bin"), java.util.Collections.singletonList("Elonext"), new ArrayList<>())) {
+            return s.learn(name, takes);
+        }
+    }
 
     /** Null when none of the owner's names can be heard this way; the recognizer then looks for them, as before. */
     static WakeSpotter open(Core core) {
@@ -31,6 +60,9 @@ final class LightNames {
             WakeExamples e = read(core, n);
             if (e != null) own.add(e);
         }
+        boolean any = !own.isEmpty();
+        for (String n : wanted) any |= isReady(core, n);
+        if (!any) return null;
         OnnxSession model = null;
         try {
             model = OnnxSession.open(file(core), 1, true);
@@ -48,9 +80,8 @@ final class LightNames {
         core.prefs.edit().putString(key(e.name), b.toString()).apply();
     }
 
-    static void forget(Core core, String name) { core.prefs.edit().remove(key(name)).apply(); }
-
-    private static String key(String name) { return NUMBERS + WakeWord.key(name); }
+    /** By the letters, not the sound: "Zé" and "Sé" are two names. */
+    private static String key(String name) { return NUMBERS + String.join("", tech.elonext.ai.util.Text.words(name)); }
 
     private static WakeExamples read(Core core, String name) {
         String s = core.prefs.getString(key(name), null);

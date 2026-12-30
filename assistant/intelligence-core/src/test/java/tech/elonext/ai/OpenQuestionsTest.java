@@ -60,8 +60,6 @@ class OpenQuestionsTest {
         assertEquals(k, r.asked.kind, r.toString()); assertEquals(r.text, r.asked.text); assertSame(r.asked, ai.asked());
         assertTrue(ai.left(r.asked) >= 55_000, k + ": " + ai.left(r.asked));
         int done = ran.size() + sent.size() + web.queries.size();
-        assertEquals(k.touch, ai.touchFor(k.yes) != null, k + ": o sim falado");
-        assertNull(ai.touchFor("que horas são"));
         Response a = say(k.yes);
         assertEquals(0, ai.left(r.asked), k + ": a palavra do botão não respondeu: " + a);
         if (k == Asked.Kind.FORGET) assertTrue(a.text.startsWith("Pronto, esqueci"), a.text);
@@ -77,19 +75,60 @@ class OpenQuestionsTest {
         assertFalse(ran.size() + sent.size() + web.queries.size() > done && k != Asked.Kind.DOUBT, k + ": " + ran);   // skipping goes on with the rest
         up(); ran.clear(); sent.clear(); web.queries.clear();
         ask(k); now.addAndGet(k == Asked.Kind.LESSON ? 181_000 : 121_000);
-        assertNull(ai.asked(), k + " passou do prazo"); assertNull(ai.touchFor(k.yes));
+        assertNull(ai.asked(), k + " passou do prazo"); assertFalse(unchecked(k.yes).needsTouch());
     }
 
     @Test void withoutAQuestionNoYesNeedsAnything() {
-        for (String s : new String[] {"sim", "confirmo", "pode apagar", "pode enviar", "pode pesquisar", "faz"}) assertNull(ai.touchFor(s), s);
+        for (String s : new String[] {"sim", "confirmo", "pode apagar", "pode enviar", "pode pesquisar", "faz"}) assertFalse(unchecked(s).needsTouch(), s);
         assertNull(say("quanto é dois mais dois").asked);
         assertNull(say("quando eu disser descanso").asked, "falta dizer o que fazer: não é sim ou não");
     }
 
+    private Response unchecked(String s) { now.addAndGet(2_000); return ai.handle(Request.spoken(s).withVoiceUnchecked(), null); }
+    /** What acted, was erased, learned or left the phone; a sentence of its own sent to the central is another request. */
+    private int done(Response r) {
+        int kept = 0;
+        for (String t : sent) if (t.contains("traduz")) kept++;
+        return ran.size() + kept + web.queries.size() + (r.route == Response.Route.MEMORY && tech.elonext.ai.language.Intents.FORGET.equals(r.intent) || r.text.toLowerCase(Locale.ROOT).startsWith("aprendi o comando") ? 1 : 0);
+    }
+
+    /** Everything the core takes off a sentence before reading it, alone and together. */
+    private static final String[] AROUND = {
+        "%s", "%s.", "Elonext, %s", "Jarvis %s", "uh, %s", "hum %s hum", "%s, por favor", "%s mano", "ei mano, %s", "oxe, %s", "tá bom, %s", "então %s",
+        "mudando de assunto, %s", "mudando o assunto: %s", "trocando de assunto, %s", "em outro assunto, %s", "outro assunto: %s", "sobre outro assunto, %s", "falando em outra coisa, %s",
+        "vamos falar de outra coisa, %s", "agora outra coisa, %s", "outra coisa: %s",
+        "na verdade, %s", "na verdade %s", "quer dizer, %s", "quis dizer, %s", "eu quis dizer %s", "ou melhor, %s", "corrigindo: %s", "digo, %s", "errei, %s", "não, %s", "não é isso, é %s",
+        "responde em maiúsculas: %s", "me diga em letras maiúsculas: %s", "responda só com o número: %s", "responda em até três palavras: %s", "me lembra o que significa %s",
+        "Elonext, mudando de assunto, %s", "Jarvis, responde em maiúsculas: %s", "responde em maiúsculas: mudando de assunto, %s", "responde em maiúsculas: responda só com o número: %s",
+        "mudando de assunto, na verdade, %s", "uh, Elonext, responde em maiúsculas: na verdade, %s", "faz isso: %s", "eu disse %s", "\"%s\""};
+
+    @ParameterizedTest @EnumSource(Asked.Kind.class) void theYesOfAVoiceNobodyCheckedNeverActsWhateverIsSaidAroundIt(Asked.Kind k) {
+        if (!k.touch) { up(); Response q = ask(k); assertFalse(unchecked(k.yes).needsTouch()); assertEquals(0, ai.left(q.asked)); return; }
+        Set<String> acted = new LinkedHashSet<>();
+        for (String way : AROUND) for (String yes : new LinkedHashSet<>(Arrays.asList(k.yes, k == Asked.Kind.SEND ? "pode" : k == Asked.Kind.ONLINE ? "pesquisa" : k == Asked.Kind.LESSON ? "confirmo" : "pode"))) {
+            String said = String.format(way, yes);
+            up(); ask(k); int was = done(NOTHING);
+            boolean acts = done(hear(said)) > was;     // with the filter off, or the voice compared, all is as it was
+            if (acts) acted.add(way);
+            up(); Response q = ask(k); was = done(NOTHING);
+            Response r = unchecked(said);
+            assertEquals(was, done(r), k + " agiu sem toque: " + said + " -> " + r);
+            assertEquals(acts, r.needsTouch(), k + ": " + said + " -> " + r);
+            if (!acts) continue;
+            assertSame(q.asked, r.asked); assertSame(q.asked, ai.asked()); assertTrue(ai.left(q.asked) > 0, said);
+            assertTrue(unchecked(said).needsTouch(), "a segunda vez: " + said);
+            r = say(k.yes);
+            assertTrue(done(r) > was, k + ": o toque não valeu depois de " + said + ": " + r);
+        }
+        assertTrue(acted.containsAll(Arrays.asList("%s", "Elonext, %s", "responde em maiúsculas: %s")), k + ": " + acted);
+        if (k == Asked.Kind.DEVICE || k == Asked.Kind.PLAN || k == Asked.Kind.ONLINE) assertTrue(acted.contains("mudando de assunto, %s"), k + ": " + acted);
+    }
+    private static final Response NOTHING = new Response("", Response.Route.RULE, "", null, 1, null, null, null, null, 0, null);
+
     /** What was asked back is not a way around: the sim of "você quis dizer" is that order, and what is sensitive asks for itself. */
     @Test void theSpokenYesToWhatWasHeardStillAsksForWhatIsSensitive() {
         ask(Asked.Kind.DEVICE);
-        assertNotNull(ai.touchFor("Pode ligar.")); assertNotNull(ai.touchFor("Elonext, confirmo")); assertNull(ai.touchFor("não"));
-        assertTrue(ran.isEmpty());
+        assertTrue(unchecked("Pode ligar.").needsTouch()); assertTrue(ran.isEmpty());
+        assertFalse(unchecked("não").needsTouch()); assertTrue(ran.isEmpty()); assertNull(ai.asked());
     }
 }

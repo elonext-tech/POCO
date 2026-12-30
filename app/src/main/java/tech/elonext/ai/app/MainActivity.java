@@ -327,6 +327,9 @@ public final class MainActivity extends Activity {
         return "conversa".equals(s) ? Navigation.CHAT : Navigation.HOME;
     }
 
+    /** This screen is the one in front of the owner now. */
+    boolean shows(String screen) { return visible && screen.equals(current); }
+
     void show(String name) {
         String asked = Navigation.resolve(name);
         final String screen = AppEdition.shows(asked) ? asked : Navigation.backFrom(asked);
@@ -430,6 +433,7 @@ public final class MainActivity extends Activity {
             case Navigation.MEMORY: headerAction(R.drawable.ic_download, "Exportar ou importar", v -> show("Cópias")); return memories();
             case "Aprendizado": return learning();
             case "Minha voz": return ownVoice();
+            case WakeNamesScreen.SCREEN: return WakeNamesScreen.build(this, core);
             case OwnerFaceScreen.SCREEN: return OwnerFaceScreen.build(this, core);
             case HomeDevicesScreen.SCREEN: return HomeDevicesScreen.build(this, core);
             case SkillsScreen.SCREEN: return SkillsScreen.build(this, core);
@@ -739,8 +743,8 @@ public final class MainActivity extends Activity {
         });
     }
 
-    /** Honest about what this phone does today: without something that recognizes here, the name is not heard. */
-    void callNeedsPack() { Ui.confirm(this, "Chamar pelo nome", VoiceStack.CALL_NEEDS_PACK, "Ver o pacote", () -> show(Navigation.STORAGE)); }
+    /** Honest about what this phone does today: a name that did not come ready is heard by the owner's recording or by the pack. */
+    void callNeedsPack() { Ui.confirm(this, "Chamar pelo nome", VoiceStack.CALL_NEEDS_PACK, "Gravar o nome", () -> show(WakeNamesScreen.SCREEN)); }
 
     boolean hasMic() { return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED; }
 
@@ -1415,6 +1419,7 @@ public final class MainActivity extends Activity {
                     voiceState.setText("Ligando o microfone…");
                 });
             })));
+        col.addView(Ui.listRow(this, R.drawable.ic_mic, "Nomes que me chamam", WakeNamesScreen.summary(vs), v -> show(WakeNamesScreen.SCREEN)));
         Ui.add(col, Ui.fold(this, "Microfone", this::microphone));
         col.addView(Ui.section(this, "Respostas"));
         col.addView(Ui.switchRow(this, 0, "Respostas por voz", on -> on ? "Falo quando você usa a voz" : "Desativadas", vs.spokenAnswers(), this::sound));

@@ -74,6 +74,7 @@ final class OwnerRequests {
     OwnerRequests(Intelligence ai) { this.ai = ai; runner = new StepRunner(ai); }
 
     /** What was taught and waits only for the yes: {draft, until}; null while a part is still missing. */
+    Runnable waiting() { Draft d = draft; return () -> draft = d; }
     Object[] waitsForYes() { Draft d = draft; return d == null || d.name == null || d.parts == null || d.gap() >= 0 ? null : new Object[] {d, d.until}; }
 
     private Response say(Request req, long t0, String intent, String text) { return ai.reply(req, t0, Response.Route.RULE, text, intent, 1, null, null); }
@@ -249,7 +250,9 @@ final class OwnerRequests {
             d.parts = new ArrayList<>(d.parts); d.parts.set(gap, full); d.tries = Math.max(1, d.tries);
             return next(req, t0, d);
         }
-        return YES.matcher(norm).matches() ? store(req, t0, d) : null;   // anything else is a new request; nothing was stored
+        if (!YES.matcher(norm).matches()) return null;   // anything else is a new request; nothing was stored
+        ai.yesTo(d);
+        return store(req, t0, d);
     }
 
     /** One more chance; a question or another command is not an answer and is attended instead. */

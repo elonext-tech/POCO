@@ -78,7 +78,7 @@ class VoiceStatesTest {
         })
         install(VoiceStack.VAD)
     }
-    @After fun down() { voice.stop(); voice.unload(); ShadowAudioRecord.clearSource(); VoiceStack.opener = object : VoiceStack.Opener {}; for (id in listOf(VoiceStack.VAD, PACK)) core.installer.remove(core.catalog.first { it.id == id }) ; core.prefs.edit().remove(PhoneEars.ALLOWED).commit(); voice.earsChanged() }
+    @After fun down() { voice.stop(); voice.unload(); ShadowAudioRecord.clearSource(); VoiceStack.opener = object : VoiceStack.Opener {}; VoiceStack.spotters = java.util.function.Function { LightNames.open(it) }; LightNames.learner = learner; core.prefs.edit().putString("voice_wake", "Jarvis").commit(); for (id in listOf(VoiceStack.VAD, PACK)) core.installer.remove(core.catalog.first { it.id == id }) ; core.prefs.edit().remove(PhoneEars.ALLOWED).commit(); voice.earsChanged() }
 
     /** Arquivos do tamanho certo e vazios (sem ocupar disco): os motores de teste não os leem. */
     private fun install(id: String) {
@@ -221,7 +221,7 @@ class VoiceStatesTest {
             val r = recognizer(); r.triggerOnReadyForSpeech(Bundle())
             r.triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(yes)) })
             until("$yes: sem pedir o toque") { problems.any { it.contains("toque em Confirmar") } }
-            assertTrue("$said", said.isEmpty())
+            assertEquals("agiu sem o toque", tech.elonext.ai.core.Asked.Kind.FORGET, core.ai.asked()?.kind)
             until("não fechou") { core.background.state() == State.STOPPED }
         }
         core.prefs.edit().remove("voice_speaker_filter").commit(); core.installer.remove(core.catalog.first { it.id == VoiceStack.SPEAKER })
@@ -235,7 +235,7 @@ class VoiceStatesTest {
         until("não ouviu") { core.background.state() == State.LISTENING }
         level = 9000; Thread.sleep(80); level = 50
         until("o sim passou sem conferir a voz: $said") { problems.any { it.contains("toque em Confirmar") } }
-        assertTrue("$said", said.isEmpty())
+        assertEquals("agiu sem o toque", tech.elonext.ai.core.Asked.Kind.FORGET, core.ai.asked()?.kind)
         core.prefs.edit().remove("voice_speaker_filter").commit(); core.installer.remove(core.catalog.first { it.id == VoiceStack.SPEAKER })
     }
 
@@ -246,6 +246,105 @@ class VoiceStatesTest {
         level = 9000; Thread.sleep(80); level = 50
         until("nada foi dito") { problems.any { it.contains("escrever o pedido") } }
         assertTrue(said.isEmpty())
+    }
+
+    /** The light detector, without the native runtime: it knows what the real one would, and hears the name when told. */
+    private inner class Spot(private val known: List<String>) : tech.elonext.ai.voice.WakeSpotter {
+        @Volatile var fed = 0; @Volatile var closed = false; @Volatile var call = false
+        override fun names() = known
+        override fun feed(p: FloatArray, n: Int): tech.elonext.ai.voice.WakeSpotter.Hit? { check(!closed) { "usado depois de fechado" }; fed += n; if (!call) return null; call = false; return tech.elonext.ai.voice.WakeSpotter.Hit(known[0], .9, fed.toLong()) }
+        override fun reset() {}
+        override fun close() { closed = true }
+    }
+    private val learner = LightNames.learner
+    private val spots = Collections.synchronizedList(ArrayList<Spot>())
+    private fun light() {
+        VoiceStack.spotters = java.util.function.Function { c -> tech.elonext.ai.voice.WakeWord.names(c.prefs.getString("voice_wake", null)).filter { LightNames.isReady(c, it) || LightNames.recorded(c, it) }.takeIf { it.isNotEmpty() }?.let { n -> Spot(n).also { spots += it } } }
+        rename("Jarvis, IT")
+    }
+    private fun rename(names: String) { core.prefs.edit().putString("voice_wake", names).commit(); val done = java.util.concurrent.CountDownLatch(1); voice.control { done.countDown() }; until("os nomes não mudaram") { done.count == 0L } }
+    private fun speak() { level = 9000; Thread.sleep(80); level = 50 }
+    private fun waitForName() { level = 50; voice.control { voice.start(true) }; until("não ficou à espera") { core.background.state() == State.IDLE } }
+
+    @Test fun whoComesFromTheOldVersionIsStillCalledByNameWithoutDownloadingAnything() {
+        light(); assertFalse(voice.recognitionInstalled()); assertFalse(voice.canHear())
+        assertTrue("deixou de atender pelo nome", voice.canBeCalled())
+        waitForName(); val s = spots.last(); s.call = true; speak()
+        until("chamou e ficou em silêncio") { problems.any { it.startsWith("Ouvi você me chamar") } }
+        until("parou de esperar o nome") { voice.listening() && core.background.state() == State.IDLE }
+    }
+
+    @Test fun calledByTheLightDetectorThePhonesRecognizerTakesTheRequest() {
+        phone(); light(); waitForName(); spots.last().call = true; speak()
+        val r = recognizer(); assertEquals("dois donos do microfone", false, VoiceStack::class.java.getDeclaredMethod("capturing").apply { isAccessible = true }.invoke(voice))
+        r.triggerOnReadyForSpeech(Bundle())
+        r.triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf("que horas são")) })
+        until("o pedido se perdeu") { "que horas são" in said }
+        voice.endSession(); until("não voltou a esperar o nome") { voice.listening() && core.background.state() == State.IDLE }
+    }
+
+    @Test fun aNewNameIsHeardAtOnceAndTheOldDetectorIsLetGo() {
+        light(); waitForName(); val old = spots.last()
+        assertEquals(listOf("Jarvis", "IT"), old.names())
+        rename("Assistente, Jarvis")
+        val now = spots.last(); speak()
+        until("o novo não ouve") { now.fed > 0 }
+        assertTrue(old.closed); assertEquals(listOf("Assistente", "Jarvis"), now.names()); assertTrue(voice.listening())
+        rename("Aurora Boreal")
+        until("espera um nome que não ouve") { !voice.listening() }
+        assertTrue("$problems", problems.any { it.contains("grave 3 vezes") })
+    }
+
+    @Test fun onlyOneLooksForTheNames() {
+        install(PACK); light(); waitForName(); val s = spots.last(); heard = "conversa da sala"; speak()
+        until("o leve não ouve") { s.fed > 0 }
+        Thread.sleep(400); idle()
+        assertTrue("o pacote também procurou o nome", voice.diagnostics.recent().none { it.text == heard })
+        rename("Jarvis, Aurora Boreal")          // the light one does not know the second
+        val alone = spots.last(); assertEquals("os dois procuram nomes", 0, alone.fed)
+        heard = "Aurora Boreal que horas são"; level = 9000; Thread.sleep(80); level = 50
+        until("o pacote não atendeu") { said.isNotEmpty() }
+        assertEquals(0, alone.fed)
+    }
+
+    @Test fun threeRecordingsOfANameLeaveOnlyNumbersAndGoWithTheName() {
+        light(); rename("Jarvis, Aurora"); waitForName(); level = 9000
+        assertEquals("", voice.howCalled("Aurora"))
+        var kept: List<FloatArray> = emptyList(); var problem: String? = "sem fim"; val steps = Collections.synchronizedList(ArrayList<String>())
+        val ui = object : VoiceStack.NameStep {
+            override fun onStep(i: String, now: Boolean) { steps += i }
+            override fun goesOn() = true
+            override fun onDone(p: String?) { problem = p }
+        }
+        LightNames.learner = LightNames.Learner { _, n, t -> kept = t; assertTrue("sem som", t.all { x -> x.any { it != 0f } }); assertFalse("dois donos do microfone", voice.listening()); tech.elonext.ai.voice.WakeExamples(n, FloatArray(96) { .1f }) }
+        voice.recordName("Aurora", 0, ui)
+        assertEquals(null, problem); assertEquals(3, kept.size); assertEquals("$steps", 3, steps.count { it.startsWith("Diga agora") })
+        assertTrue("o som ficou na memória", kept.all { t -> t.all { it == 0f } })
+        until("não voltou a esperar, agora pelos dois") { voice.listening() && spots.last().names() == listOf("Jarvis", "Aurora") }
+        assertEquals("Gravado por você.", voice.howCalled("Aurora"))
+        val saved = core.prefs.all.filterKeys { it.startsWith(LightNames.NUMBERS) }; assertEquals("$saved", 1, saved.size)
+        rename("Jarvis"); assertTrue(core.prefs.all.keys.none { it.startsWith(LightNames.NUMBERS) })
+        LightNames.learner = LightNames.Learner { _, _, _ -> throw IllegalArgumentException("As gravações saíram diferentes.") }
+        rename("Jarvis, Aurora"); voice.recordName("Aurora", 0, ui)
+        assertEquals("As gravações saíram diferentes.", problem); assertEquals("", voice.howCalled("Aurora"))
+        var asked = 0; val left = object : VoiceStack.NameStep { override fun onStep(i: String, now: Boolean) { asked++ }; override fun goesOn() = false; override fun onDone(p: String?) { problem = "terminou" } }
+        voice.recordName("Aurora", 0, left); assertEquals("saiu da tela e continuou gravando", 1, asked)
+    }
+
+    @Test fun theScreenSaysWhichNameNeedsTheRecordingAndTheButtonsAreLargeAndNamed() {
+        light(); rename("Jarvis, IT, Aurora")
+        val a = org.robolectric.Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        a.show(WakeNamesScreen.SCREEN); until("não abriu") { true }
+        fun all(v: android.view.View): List<android.view.View> = listOf(v) + (if (v is android.view.ViewGroup) (0 until v.childCount).flatMap { all(v.getChildAt(it)) } else emptyList())
+        val views = all(a.window.decorView); val words = views.filterIsInstance<android.widget.TextView>().map { it.text.toString() }
+        assertEquals("$words", 1, words.count { it == WakeNamesScreen.NEEDS }); assertTrue("$words", "Pronto. Por ser muito curto, pode precisar ser repetido." in words)
+        val b = views.filter { it.contentDescription != null && (it.contentDescription.startsWith("Gravar 3 vezes o nome") || it.contentDescription.startsWith("Tirar o nome")) }
+        assertEquals("${b.map { it.contentDescription }}", 4, b.size)
+        val d = a.resources.displayMetrics.density
+        for (x in b) { val h = maxOf(x.minimumHeight, x.height, (x as? android.widget.TextView)?.minHeight ?: 0); assertTrue("${x.contentDescription}: ${h / d} dp", h >= 48 * d) }
+        assertTrue(views.any { it.accessibilityLiveRegion == android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE })
+        assertEquals("Falta gravar: Aurora", WakeNamesScreen.summary(voice))
+        assertEquals("Voz", tech.elonext.ai.design.Navigation.backFrom(WakeNamesScreen.SCREEN))
     }
 
     private companion object { const val PACK = "parakeet-v3-compacto" }
