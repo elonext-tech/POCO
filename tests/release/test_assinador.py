@@ -63,7 +63,7 @@ class Assinador(unittest.TestCase):
                 b = json.loads(self.corpo())
                 if self.path == "/v1/publisher/pair": return self.responde({"token": TOKEN, "code": "ABCD-2345"})
                 if self.path.endswith("/releases"): teste.pedido = b; return self.responde({"id": "rl_1", "part_size": PARTE, "have": [i for i, h in enumerate(b["hashes"]) if h in teste.tem]})
-                if teste.pedido in teste.publicadas and teste.unica: return self.responde({"detail": "Já existe uma versão igual ou mais nova publicada."}, 409)
+                if teste.pedido in teste.publicadas and teste.unica: return self.responde({"detail": "O envio ainda não terminou."}, 409)
                 teste.publicadas.append(teste.pedido)
                 if teste.perde: teste.perde = False; return self.responde({}, 502)
                 self.responde({"ok": True})
@@ -154,7 +154,8 @@ class Assinador(unittest.TestCase):
         dado = s.com_modelos(s.leve_de_teste()); r = s.entrega(dado, "0" * 64); s.assertEqual(r.returncode, 1); s.assertIn("não é o que foi conferido", r.stderr); r = s.entrega(dado, cert="0" * 64); s.assertIn("não é a chave oficial", r.stderr); s.assertEqual((s.publicadas, s.envios), ([], {}))
         s.unica = s.perde = True; r = s.entrega(dado)   # a resposta da publicação se perde, e a repetição acha a própria versão no ar
         if s.canal != "stable": s.assertEqual(r.returncode, 1); s.assertIn("não é o deste canal", r.stderr); s.assertEqual(s.envios, {}); return
-        s.assertEqual(r.returncode, 0, r.stderr); p = s.publicadas[0]; s.assertEqual((p["channel"], p["platform"], p["notes"], "version_name" in p), ("stable", "android", "Primeira versão.", False)); f = s.d.name + "/pronto.apk"
+        s.assertEqual(r.returncode, 0, r.stderr); s.assertIn("já está no ar", r.stderr); r = s.entrega(dado); s.assertEqual(r.returncode, 0, r.stderr); s.assertEqual(len(s.publicadas), 1)   # assinar de novo dá o mesmo arquivo
+        p = s.publicadas[0]; s.assertEqual((p["channel"], p["platform"], p["notes"], "version_name" in p), ("stable", "android", "Primeira versão.", False)); f = s.d.name + "/pronto.apk"
         with open(f, "wb") as w: w.write(b"".join(s.envios[i] for i in sorted(s.envios)))
         v = subprocess.run(["java", "-jar", JAR, "verify", "--print-certs", f], capture_output=True, text=True); s.assertIn(s.cert, v.stdout); s.assertFalse([x for x in os.listdir(s.pasta) if x.endswith(".tmp")])
 

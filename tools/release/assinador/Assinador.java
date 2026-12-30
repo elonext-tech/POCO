@@ -118,10 +118,10 @@ public final class Assinador {
             envia(servidor, credencial, pronto, plataforma, canal, nome, (String) b.get("notes")); diz("PUBLICADA " + plataforma + " " + nome + " no canal " + canal + ". SHA-256 " + hex(pronto));
         } finally { Files.deleteIfExists(leve); Files.deleteIfExists(junto); }
     }
-    /** A resposta de um envio pode se perder: se a central recusar porque a versão já existe, vale o que está no ar. */
+    /** A resposta de um envio pode se perder e a repetição ser recusada: aí vale o que está no ar, pela soma. */
     static void envia(String servidor, String credencial, Path f, String plataforma, String canal, String nome, String novidades) throws Exception {
         try { manda(servidor, credencial, f, plataforma, canal, nome, novidades); }
-        catch (Recusa x) { if (!canal.equals("stable") || !x.getMessage().contains("Já existe") || !pede(servidor + "/v1/downloads", "GET", null, null).contains(hex(f))) throw x; diz("Esta mesma versão já está no ar."); }
+        catch (Recusa x) { if (!canal.equals("stable") || !pede(servidor + "/v1/downloads", "GET", null, null).contains(hex(f))) throw x; diz("Esta mesma versão já está no ar."); }
     }
     static void manda(String servidor, String credencial, Path f, String plataforma, String canal, String nome, String novidades) throws Exception {
         long n = Files.size(f); List<Object> somas = new ArrayList<>(); byte[] b;
