@@ -90,6 +90,10 @@ class Sistema(unittest.TestCase):
         v = list(range(1, 21))
         self.assertEqual((10, 19, 20, 7), (L.percentil(v, 50), L.percentil(v, 95), L.percentil(v, 100), L.percentil([7], 95))); self.assertIsNone(L.percentil([], 50))
 
+    def test_uid(self):
+        t = "package:%s.test uid:10191\npackage:%s uid:10190\n" % (P, P)
+        self.assertEqual(10190, L.uid(t, P)); self.assertIsNone(L.uid("package:%s.test uid:10191" % P, P))
+
     def test_aberturas(self):
         self.assertEqual([{"hora": 1767045600.5, "intent": "act=android.settings.SETTINGS cmp=com.android.settings/.Settings"}],
                          L.aberturas("     1767045600.500  540  600 I ActivityTaskManager: START u0 {act=android.settings.SETTINGS cmp=com.android.settings/.Settings} from uid 10190\n"))

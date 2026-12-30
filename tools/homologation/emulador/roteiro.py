@@ -181,8 +181,11 @@ def verdade(a):
             if certo: break
             time.sleep(1)
         achados.append("%s: diz %s, microfone %s" % (momento, diz, real)); a.anotar("momentos.txt", "\n".join(achados))
+        if not certo and diz == "mudo" and not a.sala(): raise SemProva(achados[-1] + "; medido por outro aplicativo, o microfone desta máquina parou de entregar som")
         exigir(certo, achados[-1])
-    pronto(a); desligar(a); conferir("desligado")
+    pronto(a); sala = a.sala(); achados.append("som da sala: %d" % sala)
+    if not sala: raise SemProva("o microfone desta máquina entrega só zeros: dizer que ouve seria mentira")
+    desligar(a); conferir("desligado")
     escutar(a); a.vizinho(); conferir("à espera do nome")
     a.sh("am", "startservice", "-n", PACOTE + "/" + CODIGO + ".VoiceService", "-a", "tech.elonext.ai.action.PAUSE_VOICE"); time.sleep(2); conferir("em pausa")
     a.entrada("--es", "escuta", "continua"); time.sleep(3); conferir("retomado")
@@ -339,14 +342,14 @@ def sem_rede(a):
     a.sh("svc", "wifi", "disable"); a.sh("svc", "data", "disable"); time.sleep(5)
     try:
         exigir("100% packet loss" in a.sh("ping", "-c", "1", "-W", "3", "8.8.8.8") or "unreachable" in a.sh("ping", "-c", "1", "-W", "3", "8.8.8.8"), "a rede não desligou")
-        hora = a.falar("que horas são"); a.calar(); conta = a.falar("quanto é doze mais oito"); a.calar(); fato = a.falar("quem foi Santos Dumont", 60); a.foto("sem-rede")
+        hora = a.falar("que horas são"); a.calar(); conta = a.falar("quanto é doze mais oito"); a.calar(); fato = a.falar("quem ganhou o jogo de ontem", 60); a.foto("sem-rede")   # nada no celular sabe quem ganhou
     except Falha as e:
         if "a rede não desligou" in str(e): raise SemProva(str(e))
         raise
     finally: a.sh("svc", "wifi", "enable"); a.sh("svc", "data", "enable")
     exigir(re.search(r"\d", hora["resposta"]) and hora["som"], "não disse as horas: " + hora["resposta"])
     exigir("20" in conta["resposta"] or "vinte" in conta["resposta"], "não fez a conta: " + conta["resposta"])
-    exigir(re.search(r"internet|NEXUS|conex|conect", fato["resposta"]), "não explicou a falta da central: " + fato["resposta"][:120])
+    exigir("NEXUS" in fato["resposta"], "não explicou a falta da central: " + fato["resposta"][:120])
     return "horas e conta sem rede, com som; no que depende da central, disse: " + fato["resposta"][:90]
 
 
@@ -487,6 +490,9 @@ def executar(a, escolhidas):
             quedas = a.quedas()
             if quedas: a.anotar("quedas.txt", "\n\n".join(quedas)); detalhe, resultado = "o aplicativo fechou ou travou: " + quedas[0][:200] + ". " + detalhe, "falhou"
             if resultado != "passou": a.foto("no-fim")
+            if resultado in ("falhou", "não testado"):
+                try: print("   fatos:", a.fatos(), flush=True)
+                except Exception as e: print("   fatos: não deu para ler:", str(e)[:200], flush=True)
             a.anotar("logcat.txt", a.adb("logcat", "-d", "-v", "threadtime")[-1_500_000:])
         except (subprocess.TimeoutExpired, OSError): pass
         dados["provas"].append({"nome": nome, "titulo": titulo, "resultado": resultado, "detalhe": detalhe, "segundos": round(time.monotonic() - inicio)})

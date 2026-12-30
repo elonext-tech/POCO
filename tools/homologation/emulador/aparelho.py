@@ -116,7 +116,26 @@ class Aparelho:
 
     # ---------------------------------------------------------------- fatos do Android
 
-    def uid(self): return int(re.search(r"userId=(\d+)", self.sh("dumpsys", "package", PACOTE))[1])
+    def uid(self):
+        u = L.uid(self.sh("cmd", "package", "list", "packages", "-U", PACOTE), PACOTE)
+        if u is None: raise SemProva("este Android não disse o número do aplicativo")
+        return u
+
+    def sala(self):
+        """O maior valor que OUTRO aplicativo, na frente, grava em 3 segundos. Zero é microfone mudo da máquina, não do ELONEXT."""
+        self.sh("pm", "grant", VIZINHO, "android.permission.RECORD_AUDIO"); self.adb("logcat", "-c", "-b", "main")
+        self.vizinho("--ez", "grava", "true")
+        def valor():
+            m = re.findall(r"pico=(-?\d+)", self.registro("-s", "ELX-SALA:I"))
+            return m and m[-1]
+        v = self.esperar(valor, 15); self.vizinho()
+        if v is None or int(v) < 0: raise SemProva("o outro aplicativo não conseguiu gravar para medir a sala")
+        return int(v)
+
+    def fatos(self):
+        """Uma linha para o registro da máquina: o que explicaria a falha sem precisar baixar a evidência."""
+        e = self.estado()
+        return json.dumps({**{k: e.get(k) for k in ("estado", "etapa", "continua", "microfone", "mudo", "falando", "visivel", "sobrepor", "pode_abrir")}, "real": self.microfone(), "capsula": self.capsula(), "frente": self.frente()[0], "avisos": self.avisos()}, ensure_ascii=False)
 
     def microfone(self):
         """Quem o Android diz que está gravando por este aplicativo: "aberto", "mudo" ou "fechado"."""

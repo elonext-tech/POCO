@@ -115,7 +115,7 @@ class HeardRepairTest {
     }
 
     @Test void informalOrders() {
-        String[][] c = {{"pula essa", "MEDIA {action=next}"}, {"modo silencioso", "VOLUME {direction=mute}"}, {"tá muito alto", "VOLUME {direction=down}"}, {"ajustes", "SCREEN {screen=Ajustes}"},
+        String[][] c = {{"pula essa", "MEDIA {action=next}"}, {"modo silencioso", "VOLUME {direction=mute}"}, {"tá muito alto", "VOLUME {direction=down}"}, {"ajustes", "SCREEN {screen=Ajustes, whose=either}"},
             {"manda um zap pra Maria dizendo oi", "CHAT {app=whatsapp, name=Maria, text=oi}"}, {"aumenta o volume em 25%", "VOLUME {direction=up, percent=25}"}, {"aumenta o volume para 25%", "VOLUME {direction=set, percent=25}"}};
         for (String[] x : c) { ran.clear(); hear(x[0]); assertEquals("[" + x[1] + "]", ran.toString(), x[0]); }
         assertTrue(hear("para com isso").startsWith("Tudo bem"));

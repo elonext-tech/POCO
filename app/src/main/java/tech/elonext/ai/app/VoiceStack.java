@@ -320,6 +320,21 @@ final class VoiceStack {
     boolean sessionOpen() { if (live != null || liveSession) return true; Listener l = listener; return l != null && listening() && l.mode() == Listener.Mode.SESSION; }
     /** What it is doing while it thinks ("lembrando", "pesquisando"...), or "". */
     String stage() { return stage; }
+
+    /** What the screens and the capsule show. An answer is shown while it is made and spoken also when the microphone has not opened yet or gives no sound. */
+    tech.elonext.ai.design.AssistantState shows(boolean session) {
+        State s = states.state();
+        if (s == State.STARTING || s == State.RECOVERING) {
+            if (sounding) return tech.elonext.ai.design.AssistantState.RESPONDENDO;
+            if (busy) return tech.elonext.ai.design.AssistantState.ofStage(stage);
+        }
+        if (muted() && !busy && !speaking()) return tech.elonext.ai.design.AssistantState.PAUSADO;
+        tech.elonext.ai.design.AssistantState a = tech.elonext.ai.design.AssistantState.of(s.name(), session, stage);
+        return a == tech.elonext.ai.design.AssistantState.ESCUTANDO && !listening() ? tech.elonext.ai.design.AssistantState.INICIALIZANDO : a;
+    }
+
+    /** Asked for the microphone and no sound arrived yet: not hearing, and it must not be said. */
+    boolean opening() { State s = states.state(); return s == State.STARTING || s == State.RECOVERING; }
     /** Listening for the name continues (or will, after a pause) until the owner turns it off. */
     boolean handsFree() { return handsFree && states.state() != State.STOPPED; }
     boolean pausedByOwner() { return states.paused(PauseReason.OWNER); }
@@ -939,7 +954,7 @@ final class VoiceStack {
                 @Override public void onAlive() { if (capture == mic) hearing(); }
                 @Override public void onBroken(String why) { boolean asked = feeding.addressed(); control(() -> recognizerFailed(mic, why, asked)); }
                 @Override public void onRoute(String now) { routed(mic, feeding, now); }
-                @Override public void onMuted(boolean on) { silencedByAndroid(feeding, on); }
+                @Override public void onMuted(boolean on) { if (capture == mic) silencedByAndroid(feeding, on); }
             });
             control.schedule(() -> { if (mic.running()) micRetries = 0; }, 30, java.util.concurrent.TimeUnit.SECONDS);
             control.schedule(() -> { State s = states.state(); if (capture == mic && !silencedNow && (s == State.STARTING || s == State.RECOVERING)) control(() -> microphoneLost(mic, "o microfone abriu e não entregou som")); }, SOUND_WAIT_S, java.util.concurrent.TimeUnit.SECONDS);

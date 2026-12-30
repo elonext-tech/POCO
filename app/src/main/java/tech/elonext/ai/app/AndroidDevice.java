@@ -222,7 +222,8 @@ final class AndroidDevice implements DeviceCommands.Executor {
     /** What the running command does, for the notification text. */
     private final ThreadLocal<String> asked = new ThreadLocal<>();
 
-    @Override public DeviceCommands.Result execute(DeviceCommands.Command c, String pkg) {
+    @Override public DeviceCommands.Result execute(DeviceCommands.Command said, String pkg) {
+        DeviceCommands.Command c = DeviceCommands.where(said, ElxApp.visible);
         asked.set(c.describe());
         try { return honest(c, perform(c, pkg)); }
         catch (InBackground e) {

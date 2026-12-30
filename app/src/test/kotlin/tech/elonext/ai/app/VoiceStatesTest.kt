@@ -72,6 +72,7 @@ class VoiceStatesTest {
         core.context.applicationInfo.nativeLibraryDir = app.cacheDir.path     // Core may come from an earlier test class, with the application of then
         core.prefs.edit().putBoolean("voice_speak", false).putString("voice_wake", "Jarvis").commit()
         voice = core.voice()
+        core.prefs.edit().putBoolean("voice_speak", false).commit()     // the first one of the process moves old settings and drops this
         voice.setView(object : VoiceStack.View {
             override fun onState(s: String) { seen += s }
             override fun onUser(t: String) { said += t }
@@ -106,6 +107,28 @@ class VoiceStatesTest {
         level = 50
         until("o som chegou e nada mudou") { core.background.state() == State.LISTENING }
         assertTrue("$seen", "ouvindo" in seen)
+    }
+
+    /** Another app keeps the microphone, or the phone gives only zeros: what is answered is still shown, and "ready to hear" is not said. */
+    @Test fun anAnswerIsShownAlsoWhileTheMicrophoneGivesNothing() {
+        install(PACK)
+        voice.control { voice.start(true) }
+        until("não abriu") { core.background.state() == State.STARTING }
+        assertTrue(voice.opening()); assertEquals(tech.elonext.ai.design.AssistantState.INICIALIZANDO, voice.shows(false))
+        val s = org.robolectric.Robolectric.buildService(VoiceService::class.java).create().get()
+        fun f(n: String) = VoiceService::class.java.getDeclaredField(n).apply { isAccessible = true }
+        fun key() = VoiceService::class.java.getDeclaredMethod("key").apply { isAccessible = true }.invoke(s) as String
+        f("core").set(s, core); f("opened").set(s, true)
+        assertEquals("opening", key())
+        val sounds = VoiceStack::class.java.getDeclaredMethod("sounds", Boolean::class.java, Boolean::class.java).apply { isAccessible = true }
+        sounds.invoke(voice, true, true)
+        assertEquals("fala e ninguém vê", tech.elonext.ai.design.AssistantState.RESPONDENDO, voice.shows(false))
+        sounds.invoke(voice, true, false)
+        assertEquals(tech.elonext.ai.design.AssistantState.INICIALIZANDO, voice.shows(false))
+        level = 50; until("o som chegou") { core.background.state() == State.IDLE }
+        assertTrue(key(), key().startsWith("on "))
+        s.onDestroy()
+        VoiceStack::class.java.getDeclaredField("soundEnded").apply { isAccessible = true }.set(voice, -1000L)     // the clock of the tests stands still: the 300 ms after a sound would never end
     }
 
     @Test fun oneRequestFromTheTapToTheAnswer() {

@@ -35,6 +35,16 @@ class NativeActionsTest {
         assertTrue(r.text, r.ok && !r.verified && r.text.startsWith("Pedi para abrir a busca por receitas no Instagram"))
     }
 
+    @Test fun `configuracoes sem dizer de quem sao as do celular com outro aplicativo na frente e as do ELONEXT dentro dele`() {
+        ElxApp.visible = false
+        try {
+            for (s in listOf("abre as configurações", "abra os ajustes")) { assertTrue(run(s).ok); assertEquals(s, Settings.ACTION_SETTINGS, opened()!!.action) }
+            assertTrue(run("abre os ajustes do elonext").ok); assertEquals("Ajustes", opened()!!.getStringExtra("open"))
+            ElxApp.visible = true
+            assertTrue(run("abre as configurações").ok); assertEquals("Ajustes", opened()!!.getStringExtra("open"))
+        } finally { ElxApp.visible = false }
+    }
+
     @Test fun `sem o aplicativo abre no navegador e conta`() {
         shadowOf(app).checkActivities(true)
         val site = Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://www.instagram.com/nasa/")).addCategory(Intent.CATEGORY_BROWSABLE)

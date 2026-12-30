@@ -58,6 +58,12 @@ def janela(windows, titulo):
     return None
 
 
+def uid(pacotes, pacote):
+    """cmd package list packages -U: o número do aplicativo; o dumpsys muda de nome para ele entre versões."""
+    m = re.search(r"^package:" + re.escape(pacote) + r" uid:(\d+)", pacotes, re.M)
+    return int(m[1]) if m else None
+
+
 def recortes(displays):
     """dumpsys window displays: os retângulos do recorte da câmera; vazio quando a tela não tem."""
     achados = []

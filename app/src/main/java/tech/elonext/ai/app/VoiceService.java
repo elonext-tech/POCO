@@ -170,7 +170,7 @@ public final class VoiceService extends Service {
 
     private String key() {
         VoiceStack v = core.voice();
-        return opened && over(v) && holds() ? "asking" : v.pausedByOwner() ? "paused" : v.state() == State.PAUSED ? "held" : v.muted() ? "muted" : v.handsFree() || !opened ? "on " + v.wakeNames() : "session";
+        return opened && over(v) && holds() ? "asking" : v.pausedByOwner() ? "paused" : v.state() == State.PAUSED ? "held" : v.muted() ? "muted" : !opened || v.opening() ? "opening" : v.handsFree() ? "on " + v.wakeNames() : "session";
     }
 
     private void refresh() {
@@ -205,11 +205,7 @@ public final class VoiceService extends Service {
     private static boolean over(VoiceStack v) { return v.state() == State.STOPPED && !v.inUse(); }
 
     /** "Ouvindo" only with the microphone really open and Android delivering its sound. */
-    private static AssistantState live(VoiceStack v) {
-        if (v.muted() && !v.speaking()) return AssistantState.PAUSADO;
-        AssistantState s = AssistantState.of(v.state().name(), v.sessionOpen() || !v.handsFree(), v.stage());
-        return s == AssistantState.ESCUTANDO && !v.listening() ? AssistantState.INICIALIZANDO : s;
-    }
+    private static AssistantState live(VoiceStack v) { return v.shows(v.sessionOpen() || !v.handsFree()); }
 
     /** The animated capsule, only outside the app: inside it the app has its own. */
     private void capsule(boolean own, long now) {
@@ -292,6 +288,7 @@ public final class VoiceService extends Service {
     private Notification notification() {
         Notification.Builder b = builder();
         switch (shown) {
+            case "opening": b.setContentTitle("Abrindo o microfone"); break;
             case "paused": b.setContentTitle("Escuta pausada").addAction(action("Retomar", RESUME, 2)); break;
             case "held": b.setContentTitle("Escuta em espera").setContentText("Volta sozinha daqui a pouco."); break;
             case "muted": b.setContentTitle("Não estou ouvindo").setContentText(OtherEdition.installed(this) ? "O " + OtherEdition.label() + " pode estar com o microfone." : "Outro aplicativo está com o microfone."); break;

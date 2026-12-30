@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.TextView;
 
-/** Outro aplicativo, para os testes: "cheia" esconde as barras como um vídeo; "musica" toca um tom baixo até sair da tela. */
+/** Outro aplicativo, para os testes: "cheia" esconde as barras como um vídeo; "grava" mede o som do microfone; "musica" toca um tom baixo até sair da tela. */
 public final class Vizinho extends Activity {
     private TextView text;
     private AudioTrack tone;
@@ -39,6 +39,22 @@ public final class Vizinho extends Activity {
         }
         quiet();
         if (i.getBooleanExtra("musica", false)) play();
+        if (i.getBooleanExtra("grava", false)) new Thread(this::room).start();
+    }
+
+    /** The loudest sample of three seconds, or -1: whether this machine gives any sound, measured without the ELONEXT. */
+    @android.annotation.SuppressLint("MissingPermission")
+    private void room() {
+        int most = -1;
+        android.media.AudioRecord r = null;
+        try {
+            r = new android.media.AudioRecord(android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION, 16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, 32000);
+            r.startRecording();
+            short[] s = new short[1600];
+            for (int n = 0; n < 30; n++) { int got = r.read(s, 0, s.length); if (got > 0) most = Math.max(most, 0); for (int k = 0; k < got; k++) most = Math.max(most, Math.abs(s[k])); }
+        } catch (IllegalStateException | IllegalArgumentException | SecurityException e) { most = -1; }
+        finally { if (r != null) r.release(); }
+        android.util.Log.i("ELX-SALA", "pico=" + most);
     }
 
     private void play() {
