@@ -126,7 +126,7 @@ def nos(xml):
         if not m: continue
         e, t, d, b = _retangulo(m.groups())
         if d > e and b > t:
-            saida.append({"texto": n.get("text", ""), "fala": n.get("content-desc", ""), "id": n.get("resource-id", ""), "pacote": n.get("package", ""), "x": (e + d) // 2, "y": (t + b) // 2,
+            saida.append({"texto": n.get("text", ""), "fala": n.get("content-desc", ""), "id": n.get("resource-id", ""), "pacote": n.get("package", ""), "classe": n.get("class", ""), "x": (e + d) // 2, "y": (t + b) // 2,
                           "ligado": n.get("checked") == "true", "clica": n.get("clickable") == "true"})
     return saida
 
