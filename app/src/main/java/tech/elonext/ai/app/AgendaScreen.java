@@ -84,7 +84,7 @@ final class AgendaScreen {
             a.runOnUiThread(() -> {
                 if (a.isDestroyed()) return;
                 to.removeView(wait);
-                if (found == null) { Ui.add(to, Ui.error(a, "Não consegui ler a agenda.", "Confira a permissão em Ajustes › Permissões.", "Tentar de novo", v -> a.refresh())); reminders(to, from, days); return; }
+                if (found == null) { Ui.add(to, Ui.error(a, "Não consegui ler a agenda.", "Confira a permissão em Ajustes › Privacidade e permissões.", "Tentar de novo", v -> a.refresh())); reminders(to, from, days); return; }
                 boolean any = false;
                 for (int i = 0; i < days; i++) {
                     LocalDate d = from.plusDays(i);

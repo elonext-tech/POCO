@@ -31,6 +31,8 @@ import java.util.zip.*;
  * preparar BASE PASTA: guarda os modelos do último APK completo, para não baixá-los nem enviá-los de novo.
  * parear SERVIDOR NOME: pede a autorização; escreve o código em stderr e a credencial em stdout.
  * conferir: lê de stdin o caminho da chave, o alias e a senha. esperar SERVIDOR: lê a credencial e espera o dono autorizar.
+ * entregar SERVIDOR PASTA APK SOMA NOVIDADES: assina e publica no Stable o APK que veio dentro do kit, só se ele tiver a soma dada. É a primeira
+ * versão oficial, ou uma saída com o GitHub parado: quem responde pela origem é o kit entregue ao dono. Lê de stdin o mesmo que rodar.
  * rodar SERVIDOR PASTA: lê de stdin, uma por linha, a credencial, o caminho da chave, o alias e a senha.
  */
 public final class Assinador {
@@ -50,11 +52,12 @@ public final class Assinador {
                 case "esperar": esperar(a[1]); break;
                 case "conferir": { String[] l = linhas(3); chave(Path.of(l[0]), l[1], l[2].toCharArray()); diz("Chave oficial conferida."); break; }
                 case "juntar": juntar(Path.of(a[1]), Path.of(a[2]), Path.of(a[3])); break;
+                case "entregar": entregar(a[1], Path.of(a[2]), Path.of(a[3]), a[4], a[5]); break;
                 case "rodar": rodar(a[1], Path.of(a[2])); break;
                 default: throw new Recusa("Use: preparar, parear ou rodar.");
             }
         } catch (Recusa x) { diz("PAROU: " + x.getMessage()); System.exit(1); }
-        catch (IOException x) { diz("Sem conexão ou arquivo ilegível (" + x.getClass().getSimpleName() + "). Tento de novo na próxima vez."); System.exit(2); }
+        catch (IOException x) { diz("Sem conexão ou arquivo ilegível (" + x.getClass().getSimpleName() + "). " + (a[0].equals("rodar") ? "Tento de novo na próxima vez." : "Rode de novo quando a internet voltar.")); System.exit(2); }
     }
     static final class Recusa extends RuntimeException { private static final long serialVersionUID = 1; Recusa(String m) { super(m); } }
     static void diz(String t) { System.err.println(t); if (registro != null) try { Files.writeString(registro, LocalDateTime.now().withNano(0) + "  " + t + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND); } catch (IOException ignored) { /* sem registro, continua na tela */ } }
@@ -78,6 +81,16 @@ public final class Assinador {
         }
         diz(falhou ? "Terminou com recusa." : "Em dia."); if (falhou) System.exit(1);
     }
+    static void entregar(String servidor, Path pasta, Path apk, String soma, String novidades) throws Exception {
+        registro = pasta.resolve("registro.txt"); String[] l = linhas(4); ApkSigner.SignerConfig oficial = chave(Path.of(l[1]), l[2], l[3].toCharArray());
+        if (!hex(apk).equals(soma)) throw new Recusa("o APK do kit não é o que foi conferido."); Path junto = pasta.resolve("junto.tmp"), pronto = pasta.resolve("ELONEXT.apk");
+        try { doAndroid(apk, PACOTE, -1); juntar(apk, pasta, junto); assina(junto, pronto, oficial, CERT); envia(servidor, l[0], pronto, "android", "stable", null, novidades); diz("PUBLICADO o ELONEXT oficial. SHA-256 " + hex(pronto)); } finally { Files.deleteIfExists(junto); }
+    }
+    /** O que está dentro do APK: o aplicativo do canal, a versão anunciada (-1 não confere) e nada de depuração. */
+    static void doAndroid(Path apk, String pacote, long codigo) throws Exception {
+        ByteBuffer m = new Zip(apk).manifesto(); if (!pacote.equals(ApkUtils.getPackageNameFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)))) throw new Recusa("o aplicativo de dentro não é o deste canal.");
+        if (codigo >= 0 && ApkUtils.getLongVersionCodeFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)) != codigo) throw new Recusa("a versão de dentro do APK é outra."); if (ApkUtils.getDebuggableFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN))) throw new Recusa("é uma compilação de depuração.");
+    }
     static ApkSigner.SignerConfig chave(Path arquivo, String alias, char[] senha) throws Exception { return chave(arquivo, alias, senha, CERT, "Esta não é a chave oficial. Nada foi assinado."); }
     /** A senha desta é a padrão do Android: quem guarda o aplicativo de teste é o arquivo, que não vai para o repositório. */
     static ApkSigner.SignerConfig deTeste(Path pasta) throws Exception {
@@ -99,14 +112,18 @@ public final class Assinador {
             try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(leve))) { for (Object h : (List<?>) b.get("hashes")) { byte[] p = bytes(servidor + "/v1/publisher/builds/" + h, credencial); if (!hex(p).equals(h)) throw new Recusa("um pedaço chegou diferente."); out.write(p); } }
             if (Files.size(leve) != tamanho || !hex(leve).equals(soma)) throw new Recusa("o arquivo não é o que o GitHub declarou.");
             if (plataforma.equals("android")) {
-                Zip z = new Zip(leve); ByteBuffer m = z.manifesto(); if (!pacote.equals(ApkUtils.getPackageNameFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)))) throw new Recusa("o aplicativo de dentro não é o deste canal.");
-                if (ApkUtils.getLongVersionCodeFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)) != codigo) throw new Recusa("a versão de dentro do APK é outra."); if (ApkUtils.getDebuggableFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN))) throw new Recusa("é uma compilação de depuração.");
+                doAndroid(leve, pacote, codigo);
                 juntar(leve, pasta, junto); if (canal.equals("stable")) assina(junto, pronto, oficial, CERT); else assina(junto, pronto, deTeste(pasta), CERT_TESTE);
             } else Files.move(leve, pronto, StandardCopyOption.REPLACE_EXISTING);
             envia(servidor, credencial, pronto, plataforma, canal, nome, (String) b.get("notes")); diz("PUBLICADA " + plataforma + " " + nome + " no canal " + canal + ". SHA-256 " + hex(pronto));
         } finally { Files.deleteIfExists(leve); Files.deleteIfExists(junto); }
     }
+    /** A resposta de um envio pode se perder e a repetição ser recusada: aí vale o que está no ar, pela soma. */
     static void envia(String servidor, String credencial, Path f, String plataforma, String canal, String nome, String novidades) throws Exception {
+        try { manda(servidor, credencial, f, plataforma, canal, nome, novidades); }
+        catch (Recusa x) { if (!canal.equals("stable") || !pede(servidor + "/v1/downloads", "GET", null, null).contains(hex(f))) throw x; diz("Esta mesma versão já está no ar."); }
+    }
+    static void manda(String servidor, String credencial, Path f, String plataforma, String canal, String nome, String novidades) throws Exception {
         long n = Files.size(f); List<Object> somas = new ArrayList<>(); byte[] b;
         try (InputStream in = Files.newInputStream(f)) { while ((b = in.readNBytes(PEDACO)).length > 0) somas.add(hex(b)); }
         Map<String, Object> c = new LinkedHashMap<>(); c.put("platform", plataforma); c.put("channel", canal); c.put("size", n); c.put("sha256", hex(f)); c.put("hashes", somas); c.put("notes", novidades == null ? "" : novidades); if (!plataforma.equals("android")) c.put("version_name", nome);

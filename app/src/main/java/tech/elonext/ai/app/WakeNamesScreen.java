@@ -10,7 +10,7 @@ import tech.elonext.ai.design.Navigation;
 import tech.elonext.ai.voice.WakeWord;
 import java.util.List;
 
-/** Ajustes › Voz e fala › Nomes que me chamam: what wakes the assistant today, name by name, and the three recordings of a name of the owner. */
+/** Ajustes › Voz e personalidade › Voz e fala › Nomes que me chamam: what wakes the assistant today, name by name, and the three recordings of a name of the owner. */
 final class WakeNamesScreen {
     private WakeNamesScreen() {}
 

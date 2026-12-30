@@ -44,6 +44,33 @@ class ScreensTest {
         }
     }
 
+    /** A long category name shrinks in the bar instead of losing letters, and the next short one is back to full size. */
+    @Test fun theBarNeverCutsATitle() = titlesFit(20f)
+
+    @Test @Config(qualifiers = "w320dp-h640dp-xhdpi") fun theBarNeverCutsATitleOnANarrowPhone() = titlesFit(16f)
+
+    private fun titlesFit(least: Float) {
+        val app = RuntimeEnvironment.getApplication()
+        app.applicationInfo.nativeLibraryDir = app.cacheDir.path
+        app.getSharedPreferences("elonext", 0).edit().putBoolean("setup_done", true).commit()
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val sp = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, 1f, a.resources.displayMetrics)
+        for (s in listOf(Navigation.HELP, Navigation.DEVICE, Navigation.COMMANDS, Navigation.PRIVACY, Navigation.HELP)) {
+            a.show(s)
+            repeat(4) { Thread.sleep(30); shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofMillis(300)) }
+            val t = title(a.window.decorView, s)!!
+            assertEquals("$s perdeu letras em ${t.textSize / sp}sp", 0, t.layout.getEllipsisCount(0))
+            assertTrue("$s não cabe", t.layout.getLineWidth(0) <= t.width && t.layout.height <= t.height)
+            assertTrue("$s ficou em ${t.textSize / sp}sp", t.textSize / sp >= (if (s == Navigation.HELP) 22f else least) - 0.01f)
+        }
+    }
+
+    private fun title(v: View, s: String): android.widget.TextView? = when {
+        v is android.widget.TextView && v.text.toString() == s && v.ellipsize != null -> v
+        v is ViewGroup -> (0 until v.childCount).firstNotNullOfOrNull { title(v.getChildAt(it), s) }
+        else -> null
+    }
+
     /** The first run: every step opens, and what is typed and chosen there is what the app uses afterwards. */
     @Test fun theFirstRunIsAppliedAndSaved() {
         val app = RuntimeEnvironment.getApplication()

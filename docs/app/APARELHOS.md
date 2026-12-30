@@ -15,7 +15,7 @@ O nome do repositório é histórico: o ELONEXT AI UNIVERSAL é para qualquer An
 
 ## Perfil escolhido sozinho
 
-Em Ajustes › Avançado › Controle de recursos › Perfil do aparelho. É automático, pode ser mudado e volta ao automático com um toque.
+Em Ajustes › Dispositivos e atualizações › Desempenho › Perfil do aparelho. É automático, pode ser mudado e volta ao automático com um toque.
 
 | Perfil | Quando | Reconhecimento de voz | Conversa local |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Samsung, Motorola, Xiaomi, Redmi, Realme, Oppo, OnePlus, vivo, Honor, Huawei, AS
 
 ## Como homologar mais um aparelho
 
-1. Instalar o APK e abrir Ajustes › Diagnóstico: anotar perfil, versão do Android e processador.
-2. Fazer o teste de voz do app (Ajustes › Voz) em silêncio, com ruído e a distância.
+1. Instalar o APK e abrir Ajustes › Ajuda › Diagnóstico: anotar perfil, versão do Android e processador.
+2. Fazer o teste de voz do app (Ajustes › Voz e personalidade › Voz e fala) em silêncio, com ruído e a distância.
 3. Exportar o relatório de texto. Ele não leva identificadores nem gravações.
 4. Registrar a classe na tabela acima, só com o que foi medido.

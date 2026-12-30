@@ -147,7 +147,7 @@ public final class VoiceService extends Service {
         Core core = Core.get(c);
         core.ioThread.execute(() -> {
             if (core.voice().state() != State.STOPPED) return;
-            if (!core.voice().canBeCalled()) { offer(c, "Para me chamar pelo nome de novo, grave o nome em Ajustes › Voz e fala ou instale o pacote Voz sem internet."); return; }
+            if (!core.voice().canBeCalled()) { offer(c, "Para me chamar pelo nome de novo, grave o nome em Ajustes › Voz e personalidade › Voz e fala ou instale o pacote Voz sem internet."); return; }
             try { c.getApplicationContext().startForegroundService(new Intent(c, VoiceService.class).putExtra(BY_ITSELF, true)); }
             catch (RuntimeException e) { core.ai.audit.record("voice", "app", "a escuta não voltou sozinha: " + e.getClass().getSimpleName()); offer(c); }
         });

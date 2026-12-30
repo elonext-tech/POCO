@@ -57,7 +57,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
             case TOUCH: return ScreenTouch.PRESENT ? null : "Esta versão do ELONEXT não toca na tela de outros aplicativos. Eu abro o aplicativo ou procuro nele: diga \"procura receita de bolo no YouTube\".";
             case SOUND: {
                 Core core = Core.existing();
-                return core == null || core.voice().soundsInstalled() ? null : "Para reconhecer sons, baixe \"Sons do ambiente\" em Ajustes › Armazenamento.";
+                return core == null || core.voice().soundsInstalled() ? null : "Para reconhecer sons, baixe \"Sons do ambiente\" em Ajustes › Dispositivos e atualizações › Armazenamento.";
             }
             case HOME: { Core core = Core.existing(); return core != null && core.ai.home().ready() ? null : tech.elonext.ai.home.HomeControl.SETUP; }
             default: return null;
@@ -95,7 +95,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
         try {
             start(k == DeviceCommands.Kind.CALENDAR ? AskPermission.of(context, android.Manifest.permission.READ_CALENDAR)
                 : new Intent(context, MainActivity.class).putExtra("open", PermissionCenter.SCREEN).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP));
-        } catch (ActivityNotFoundException | SecurityException e) { return new DeviceCommands.Result(false, why.replace(" na tela que abri", " em Ajustes › Permissões")); }
+        } catch (ActivityNotFoundException | SecurityException e) { return new DeviceCommands.Result(false, why.replace(" na tela que abri", " em Ajustes › Privacidade e permissões")); }
         return new DeviceCommands.Result(false, why);
     }
 

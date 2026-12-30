@@ -77,7 +77,7 @@ class NexusEarTest {
         assertTrue(heads.isEmpty());
         status = 403; refusal = "{\"code\":\"consent_required\"}";
         ladder.transcribe(new float[1600], 16000);
-        assertTrue(ladder.trouble().contains("Ajustes › NEXUS"), ladder.trouble());
+        assertTrue(ladder.trouble().contains("Ajustes › Sincronização NEXUS"), ladder.trouble());
     }
 
     @Test void theProofOfTheAppGoesWithTheVoice() {

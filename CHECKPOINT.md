@@ -1,6 +1,14 @@
 # Checkpoint do aplicativo
 
-## Agora: 0.22.0, operação Premium 9,5 (atualizado em 2026-12-30)
+## Agora: 0.22.1, auditoria final e publicação (atualizado em 2026-12-30)
+
+- **Aprovado pelo proprietário no celular dele:** ELONEXT TESTE 0.22.0. Não vale para outras marcas.
+- **0.22.1:** Ajustes em oito categorias, Ajuda na própria tela, código morto fora, pedido de aplicativo conectado encerrado com o serviço. Aplicativo 199 testes e núcleo 1.284, 0 falhas, 23 pulados. Falta repetir as cinco versões do Android quando o Actions voltar.
+- **Oficial:** o kit do Termux assina e publica o APK que vai dentro dele numa rodada só (`Assinador entregar`), com a soma fixada. A partir da 0.22 não precisa mais do APK completo em Downloads.
+- **Pacotes de voz:** quem publica é a central (`pacotes-de-voz.yml` da NEXUS, ramo `pacotes-de-voz`); `versao.yml` continua pronto como reserva.
+- **Relatório e notas:** privados, em ELONEXT-AI-ULTRA, `docs/OPERACAO_FINAL_2026-12-29.md`.
+
+## Antes: 0.22.0, operação Premium 9,5
 
 - **Branch:** `claude/beautiful-cannon-i7wcnt` (POCO). NEXUS: `main` em `920b22a`, publicada.
 - **Pronto e provado, não refazer:** APK completo com os modelos do Git LFS (execução 52655853269); atualização 0.13.3 → 0.21 sem perder dados, em emulador (52644552975); Windows sem rede, no Actions (NEXUS 52644548103); central publicada, com `/v1/transcribe` e `/v1/packs`.

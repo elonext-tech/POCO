@@ -72,7 +72,7 @@ public final class Intelligence implements AutoCloseable {
     private volatile java.util.function.BooleanSupplier noticesShown = () -> true;
     /** Whether the phone will show a reminder when its time comes; asked when one is created, so the answer does not promise in vain. */
     public void setNoticesShown(java.util.function.BooleanSupplier s) { noticesShown = s; }
-    private String silent(boolean timed) { return !timed || noticesShown.getAsBoolean() ? "" : " Mas o Android ainda não me deixa mostrar avisos. Libere em Ajustes › Permissões, senão ele não aparece na hora."; }
+    private String silent(boolean timed) { return !timed || noticesShown.getAsBoolean() ? "" : " Mas o Android ainda não me deixa mostrar avisos. Libere em Ajustes › Privacidade e permissões, senão ele não aparece na hora."; }
     public void setCentral(tech.elonext.ai.knowledge.CentralSource c) { central = c; }
 
     /** The app's online source (etapa 53); null when the app has none. */
@@ -766,7 +766,7 @@ public final class Intelligence implements AutoCloseable {
 
     private Response denied(Request req, long t0, String what) {
         audit.record("bridge.denied", req.client, what);
-        return reply(req, t0, Response.Route.REFUSE, "O aplicativo " + req.client + " não tem permissão para " + what + ". Quem usa este celular pode liberar em Ajustes › Privacidade › Aplicativos conectados.", null, 1, null, null);
+        return reply(req, t0, Response.Route.REFUSE, "O aplicativo " + req.client + " não tem permissão para " + what + ". Quem usa este celular pode liberar em Ajustes › Privacidade e permissões › Aplicativos conectados.", null, 1, null, null);
     }
 
     Response reply(Request req, long t0, Response.Route route, String text, String intent, double conf, List<String> sources, List<String> tools) {
@@ -1723,7 +1723,7 @@ public final class Intelligence implements AutoCloseable {
         String toolName = "math.evaluate".equals(d.tool) ? "calcular" : "units.convert".equals(d.tool) ? "converter"
             : "memory.search".equals(d.tool) ? "procurar nas suas memórias" : "procurar nos documentos";
         return reply(req, t0, Response.Route.RULE, "Escrevi a automação \"" + d.name + "\": quando você disser \"" + d.phrase.replaceAll("\\{([a-z]+)\\}", "$1")
-            + "\", eu vou " + toolName + ". Ela ficou desativada: revise e ative em Ajustes › Privacidade › Aplicativos conectados.", "automation", 1, null, null);
+            + "\", eu vou " + toolName + ". Ela ficou desativada: revise e ative em Ajustes › Privacidade e permissões › Aplicativos conectados.", "automation", 1, null, null);
     }
 
     Response routine(Request req, long t0, String norm) {

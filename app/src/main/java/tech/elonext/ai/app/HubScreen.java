@@ -32,17 +32,19 @@ final class HubScreen {
             case Navigation.NEXUS: return R.drawable.ic_wifi;
             case "Cópias": return R.drawable.ic_download;
             case "Permissões": return R.drawable.ic_shield;
-            case "Assistente": case "Personalidade": return R.drawable.ic_chat;
-            case "Conhecimento": return R.drawable.ic_library;
+            case Navigation.ASSISTANT: return R.drawable.robot_line;
+            case "Personalidade": case Navigation.HELP: return R.drawable.ic_chat;
+            case Navigation.MIND: return R.drawable.ic_memory;
             case "Pesquisa online": return R.drawable.ic_search;
             case "Imagens": return R.drawable.ic_camera;
-            case "Automações": case "Rotinas": return R.drawable.ic_repeat;
+            case "Rotinas": return R.drawable.ic_repeat;
+            case Navigation.COMMANDS: return R.drawable.ic_modules;
             case "Casa inteligente": return R.drawable.ic_home;
-            case "Identidade": case "Meu rosto": case "Agentes": return R.drawable.ic_person;
-            case "Voz": case "Minha voz": case "Assistente do Android": return R.drawable.ic_mic;
-            case "Privacidade e dados": case "Privacidade": case "Proteção": return R.drawable.ic_lock;
-            case "Avançado": case "Desempenho": return R.drawable.ic_gauge;
-            case Updates.SCREEN: return R.drawable.ic_download;
+            case "Meu rosto": case "Agentes": return R.drawable.ic_person;
+            case Navigation.SPEECH: case "Voz": case "Minha voz": case "Assistente do Android": return R.drawable.ic_mic;
+            case Navigation.PRIVACY: case "Privacidade": case "Proteção": return R.drawable.ic_lock;
+            case "Desempenho": return R.drawable.ic_gauge;
+            case Navigation.DEVICE: case Updates.SCREEN: return R.drawable.ic_download;
             case PhoneTest.SCREEN: return R.drawable.ic_check;
             case Navigation.ABOUT: case "Diagnóstico": return R.drawable.ic_info;
             case "Integrações": return R.drawable.ic_modules;
@@ -55,8 +57,9 @@ final class HubScreen {
         View[] root = new View[1];
         LinearLayout col = a.page(root);
         if (Navigation.MODULES.equals(hub)) { capabilities(a, core, col); return root[0]; }
-        if (Navigation.SETTINGS.equals(hub)) {  preferences(a, core, col); }
-        for (Navigation.Section s : Navigation.of(hub)) rows(a, core, Ui.group(col, s.name), s.items);
+        if (Navigation.HELP.equals(hub)) help(a, Ui.group(col, "Dúvidas comuns"));
+        for (Navigation.Section s : Navigation.of(hub)) rows(a, core, Ui.group(col, Navigation.HELP.equals(hub) ? "Mais ajuda" : s.name.isEmpty() ? null : s.name), s.items);
+        if (Navigation.ASSISTANT.equals(hub)) preferences(a, core, col);
         return root[0];
     }
 
@@ -76,7 +79,7 @@ final class HubScreen {
     // ------------------------------------------------------------------ Capacidades
 
     private static void capabilities(MainActivity a, Core core, LinearLayout col) {
-        Ui.intro(col, "Capacidades", "Ative só o que você quer usar.");
+        Ui.intro(col, null, "Ative só o que você quer usar.");
         ready(a, core, col);
         LinearLayout list = Ui.group(col, null);
         voice(a, list);
@@ -106,20 +109,21 @@ final class HubScreen {
     /** What came with the app and what still has to be fetched, from what is really on the phone. */
     private static void ready(MainActivity a, Core core, LinearLayout col) {
         List<tech.elonext.ai.models.ModelSpec> missing = a.voiceParts();
+        boolean busy = core.factory.busy(), moved = core.prefs.getBoolean(Core.PACKS_MOVED, false);
+        if (!busy && missing.isEmpty()) { a.freeSpace(col); return; }   // nothing to say
         LinearLayout box = Ui.card(a);
         android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
             Ui.theme.dark ? new int[] {0xFF1D322B, 0xFF151C19} : new int[] {Ui.SURFACE, Ui.SURFACE_2});
         g.setCornerRadius(Ui.dp(a, 20)); g.setStroke(Ui.dp(a, 1), Ui.theme.dark ? 0xFF3A5548 : Ui.LINE);
         box.setBackground(g);
         LinearLayout line = Ui.row(a), words = Ui.stack(a);
-        line.addView(Ui.tile(a, missing.isEmpty() ? R.drawable.ic_check : R.drawable.ic_download));
-        boolean busy = core.factory.busy(), moved = core.prefs.getBoolean(Core.PACKS_MOVED, false);
-        words.addView(Ui.label(a, busy ? "Preparando o que veio no aplicativo" : missing.isEmpty() ? "Pronto para ativar" : moved ? "A voz virou um pacote opcional" : "Pronto para usar"));
-        words.addView(Ui.muted(a, busy ? "Só na primeira vez, sem internet: " + core.factory.percent() + "% pronto." : missing.isEmpty() ? "As capacidades deste celular já estão instaladas. Você escolhe o que ligar."
+        line.addView(Ui.tile(a, R.drawable.ic_download));
+        words.addView(Ui.label(a, busy ? "Preparando o aplicativo" : moved ? "A voz virou um pacote opcional" : "Pronto para usar"));
+        words.addView(Ui.muted(a, busy ? "Só na primeira vez, sem internet: " + core.factory.percent() + "% pronto."
             : (moved ? "O aplicativo ficou bem menor. Suas memórias, conversas e ajustes continuam aqui. " : "") + "Ouço e respondo com o que o seu celular oferece. Para entender os pedidos sem internet e ter as vozes próprias, instale os pacotes (" + Ui.size(MainActivity.downloads(missing)) + ")."));
         line.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         box.addView(line);
-        if (!missing.isEmpty()) box.addView(Ui.actions(a, Ui.primary(a, "Ver os pacotes", v -> a.show(Navigation.STORAGE)), moved ? Ui.tertiary(a, "Agora não", v -> { core.prefs.edit().remove(Core.PACKS_MOVED).apply(); a.refresh(); }) : null));
+        if (!busy) box.addView(Ui.actions(a, Ui.primary(a, "Ver os pacotes", v -> a.show(Navigation.STORAGE)), moved ? Ui.tertiary(a, "Agora não", v -> { core.prefs.edit().remove(Core.PACKS_MOVED).apply(); a.refresh(); }) : null));
         Ui.add(col, box);
         if (!busy) a.freeSpace(col);
     }
@@ -199,18 +203,14 @@ final class HubScreen {
         }
         version.addView(Ui.listRow(a, 0, "Android", null, Ui.technical(a, android.os.Build.VERSION.RELEASE), null));
         if (AppEdition.test()) Ui.add(col, Ui.muted(a, "Edição de teste, instalada ao lado da oficial. Não é a versão final."));
-        version.addView(Ui.listRow(a, R.drawable.ic_download, "Atualizações", "Versões novas do ELONEXT", v -> a.show(Updates.SCREEN)));
         LinearLayout more = Ui.group(col, "Mais informações");
-        more.addView(Ui.listRow(a, R.drawable.ic_chat, "Ajuda", "O que fazer quando algo não funciona", v -> help(a)));
-        more.addView(Ui.listRow(a, R.drawable.ic_check, PhoneTest.SCREEN, "Três minutos, falando comigo", v -> a.show(PhoneTest.SCREEN)));
-        more.addView(Ui.listRow(a, R.drawable.ic_info, "Diagnóstico", "Como estou e o que fazer", v -> a.show("Diagnóstico")));
         more.addView(Ui.listRow(a, R.drawable.robot_line, "Estados do GHOST ONE", "O que cada sinal quer dizer", v -> a.show(Navigation.GHOST)));
         more.addView(Ui.listRow(a, R.drawable.ic_info, "Licenças", "Vozes, modelos e letras de terceiros", v -> licences(a)));
         return root[0];
     }
 
     /** The usual problems, each with the screen that solves it. */
-    private static void help(MainActivity a) {
+    private static void help(MainActivity a, LinearLayout to) {
         String[][] all = {
             {"Não respondo quando você chama", "Confira se o microfone está liberado e se o assistente está ativado. Nomes longos funcionam melhor.", "Voz"},
             {"Não falo as respostas", "Ligue as respostas por voz e ouça a amostra da voz escolhida.", "Voz"},
@@ -219,12 +219,7 @@ final class HubScreen {
             {"Quero levar tudo para outro celular", "Faça uma cópia protegida por senha e restaure no celular novo.", "Cópias"},
             {"Quero apagar meus dados", "Apague memórias, histórico ou tudo o que guardei.", "Privacidade"},
             {"O que posso pedir", "Veja os comandos disponíveis neste celular.", "Ferramentas"}};
-        LinearLayout body = Ui.stack(a);
-        android.app.Dialog[] d = new android.app.Dialog[1];
-        for (String[] h : all) body.addView(Ui.listRow(a, 0, h[0], h[1], v -> { d[0].dismiss(); a.show(h[2]); }));
-        android.widget.ScrollView scroll = new android.widget.ScrollView(a);
-        scroll.addView(body);
-        d[0] = Ui.sheet(a, "Ajuda", scroll);
+        for (String[] h : all) to.addView(Ui.listRow(a, 0, h[0], h[1], v -> a.show(h[2])));
     }
 
     /** Who made each model, under which licence, and the texts that must travel with the app. */

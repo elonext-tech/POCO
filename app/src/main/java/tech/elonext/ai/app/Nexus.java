@@ -30,7 +30,7 @@ import tech.elonext.nexus.NexusException;
  */
 final class Nexus {
     private static final String ON = "nexus_on", JOINED = "nexus_joined", LAST = "nexus_last";
-    /** Unset until the owner answers the first time; then the choice, changed in Ajustes › NEXUS. */
+    /** Unset until the owner answers the first time; then the choice, changed in Ajustes › Sincronização NEXUS. */
     static final String IMAGES = "nexus_images";
     /** The voice of a request may go to the central to be written down. Off until the owner says yes; asked again for another account. */
     static final String VOICE = "nexus_voice";
@@ -80,7 +80,7 @@ final class Nexus {
     /** Asked once, before the first picture. {@code then} runs with either answer. */
     void consent(android.app.Activity a, Runnable then) {
         Ui.dialog(a).setTitle("Enviar a imagem à NEXUS?").setCancelable(false)
-            .setMessage("Para descrever uma imagem, o ELONEXT envia à NEXUS uma cópia reduzida dela, sem local nem dados da câmera. Isso só acontece quando você pergunta sobre uma imagem. A central usa um serviço de inteligência para olhar a imagem e não a guarda. Ler textos e reconhecer o seu rosto continuam só no celular.\n\nDá para mudar depois em Ajustes › NEXUS.")
+            .setMessage("Para descrever uma imagem, o ELONEXT envia à NEXUS uma cópia reduzida dela, sem local nem dados da câmera. Isso só acontece quando você pergunta sobre uma imagem. A central usa um serviço de inteligência para olhar a imagem e não a guarda. Ler textos e reconhecer o seu rosto continuam só no celular.\n\nDá para mudar depois em Ajustes › Sincronização NEXUS.")
             .setPositiveButton("Permitir", (d, w) -> { allowImages(true); then.run(); })
             .setNegativeButton("Não enviar", (d, w) -> { allowImages(false); then.run(); }).show();
     }
@@ -96,7 +96,7 @@ final class Nexus {
     /** A permission of its own: the one for pictures or for questions does not cover the voice. */
     void consentVoice(android.app.Activity a, Runnable then) {
         Ui.dialog(a).setTitle("Transcrever a sua voz pela NEXUS?").setCancelable(false)
-            .setMessage("Quando nenhum reconhecimento deste celular conseguir ouvir, o ELONEXT envia à NEXUS o áudio do seu pedido, de até 15 segundos, para virar texto. Só vai o que você fala depois de tocar no microfone ou de me chamar, até a conversa fechar. O som do ambiente nunca é enviado.\n\nFica desligado se você não permitir. Dá para mudar em Ajustes › NEXUS.")
+            .setMessage("Quando nenhum reconhecimento deste celular conseguir ouvir, o ELONEXT envia à NEXUS o áudio do seu pedido, de até 15 segundos, para virar texto. Só vai o que você fala depois de tocar no microfone ou de me chamar, até a conversa fechar. O som do ambiente nunca é enviado.\n\nFica desligado se você não permitir. Dá para mudar em Ajustes › Sincronização NEXUS.")
             .setPositiveButton("Permitir", (d, w) -> { allowVoice(true); then.run(); })
             .setNegativeButton("Não enviar", (d, w) -> { allowVoice(false); then.run(); }).show();
     }
@@ -115,7 +115,7 @@ final class Nexus {
 
     /** What the central says about one picture the owner asked about. Nothing is sent without the owner's permission. Blocks. */
     String look(byte[] picture, String question) throws IOException {
-        if (!images()) throw new Unseen(connected() ? "Não enviei a imagem. Para eu descrever imagens, ligue \"Enviar imagens quando eu pedir\" em Ajustes › NEXUS." : "Descrever imagens depende da NEXUS. Conecte à NEXUS em Ajustes.");
+        if (!images()) throw new Unseen(connected() ? "Não enviei a imagem. Para eu descrever imagens, ligue \"Enviar imagens quando eu pedir\" em Ajustes › Sincronização NEXUS." : "Descrever imagens depende da NEXUS. Conecte à NEXUS em Ajustes.");
         byte[] jpeg = small(picture);
         tech.elonext.ai.knowledge.CentralSource.Answer a;
         try { a = central.look(tech.elonext.ai.security.Redactor.redact(question), android.util.Base64.encodeToString(jpeg, android.util.Base64.NO_WRAP)); }
@@ -276,7 +276,7 @@ final class Nexus {
         return x.getMessage();
     }
 
-    // ------------------------------------------------------------------ screen (Ajustes › NEXUS)
+    // ------------------------------------------------------------------ screen (Ajustes › Sincronização NEXUS)
 
     /** The state, as it is, and the one thing to do about it. In the first setup and in Ajustes. */
     NexusLink card(MainActivity a, LinearLayout to) {

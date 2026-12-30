@@ -42,7 +42,9 @@ public final class BridgeService extends Service {
     private static final int MAX_TEXT = BridgeContract.MAX_TEXT, MAX_TOKENS = BridgeContract.MAX_TOKENS;
     private final Map<String, Future<?>> running = new ConcurrentHashMap<>();
     private final Map<String, IElonextCallback> callbacks = new ConcurrentHashMap<>();
+    private final Map<String, IBinder.DeathRecipient> deaths = new ConcurrentHashMap<>();
     private final RequestTracker tracker = new RequestTracker();
+    private static final String CLOSED = "O ELONEXT encerrou o serviço.";
     private final ScheduledExecutorService timers = Executors.newSingleThreadScheduledExecutor(r -> new Thread(r, "elx-bridge-timeout"));
     /** Revision each client declared in hello() ("rev:3"); onProgress goes only to revision 3 and later. */
     private final Map<String, Integer> revisions = new ConcurrentHashMap<>();
@@ -59,7 +61,7 @@ public final class BridgeService extends Service {
     /** One notice per process: JARVIS repeats hello while it waits. */
     private boolean announced;
 
-    /** The official JARVIS is waiting for the owner: say so instead of leaving the request hidden in Ajustes › Privacidade › Aplicativos conectados. */
+    /** The official JARVIS is waiting for the owner: say so instead of leaving the request hidden in Ajustes › Privacidade e permissões › Aplicativos conectados. */
     private synchronized void announceRequest(String pkg) {
         if (announced || !Reminders.shown(this, CHANNEL)) return;
         announced = true;
@@ -303,15 +305,15 @@ public final class BridgeService extends Service {
             return false;
         }
         callbacks.put(id, cb);
-        try {
-            IBinder b = cb.asBinder();
-            b.linkToDeath(() -> { for (String r : tracker.ofCallback(b)) { stop(r); end(r); } }, 0);
-        } catch (RemoteException e) { stop(id); end(id); return false; }   // already dead
-        timers.schedule(() -> {
+        IBinder.DeathRecipient gone = () -> { stop(id); end(id); };
+        deaths.put(id, gone);
+        try { cb.asBinder().linkToDeath(gone, 0); } catch (RemoteException e) { stop(id); end(id); return false; }   // already dead
+        try { timers.schedule(() -> {
             if (tracker.owner(id) == null) return;
             stop(id);
             fail(id, cb, "timeout", "O pedido passou de " + BridgeContract.TIMEOUT_MS / 1000 + " s e foi cancelado.");
-        }, BridgeContract.TIMEOUT_MS, TimeUnit.MILLISECONDS);
+        }, BridgeContract.TIMEOUT_MS, TimeUnit.MILLISECONDS); }
+        catch (java.util.concurrent.RejectedExecutionException e) { fail(id, cb, "cancelled", CLOSED); return false; }   // the service is ending
         return true;
     }
 
@@ -328,7 +330,9 @@ public final class BridgeService extends Service {
     private boolean end(String id) {
         running.remove(id);
         sessions.remove(id);
-        callbacks.remove(id);
+        IElonextCallback cb = callbacks.remove(id);
+        IBinder.DeathRecipient gone = deaths.remove(id);
+        if (cb != null && gone != null) try { cb.asBinder().unlinkToDeath(gone, 0); } catch (java.util.NoSuchElementException ignored) { /* it died first */ }
         return tracker.finish(id);
     }
 
@@ -336,11 +340,15 @@ public final class BridgeService extends Service {
         if (end(id)) try { cb.onError(id, code, msg); } catch (RemoteException ignored) { }
     }
 
-    @Override public void onDestroy() { timers.shutdownNow(); super.onDestroy(); }
+    @Override public void onDestroy() {
+        timers.shutdownNow();   // first: a request that arrives now is refused by track() instead of staying without an end
+        for (Map.Entry<String, IElonextCallback> e : new java.util.ArrayList<>(callbacks.entrySet())) { stop(e.getKey()); fail(e.getKey(), e.getValue(), "cancelled", CLOSED); }
+        super.onDestroy();
+    }
 
     private static String message(String code) {
         switch (code) {
-            case "not_approved": return "Cliente ainda não aprovado pelo proprietário em ELONEXT › Ajustes › Privacidade › Aplicativos conectados.";
+            case "not_approved": return "Cliente ainda não aprovado pelo proprietário em ELONEXT › Ajustes › Privacidade e permissões › Aplicativos conectados.";
             case "rate_limited": return "Muitas solicitações; tente em um minuto.";
             case "unavailable": return "Esta versão do ELONEXT não descreve imagens.";
             default: return "Pedido inválido (texto vazio, longo demais ou sessão inválida).";

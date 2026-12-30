@@ -95,7 +95,7 @@ public final class MainActivity extends Activity {
     private FrameLayout asking;
     private tech.elonext.ai.core.Asked pending;
     private boolean gaming, online = true;
-    /** Ajustes › Movimento reduzido: the app's own switch, besides the one of Android. */
+    /** Ajustes › Assistente › Movimento reduzido: the app's own switch, besides the one of Android. */
     static final String CALM = "reduce_motion";
     /** The one character of the app: it moves between the home and the voice screen, never two at once. */
     RobotView robot;
@@ -163,7 +163,10 @@ public final class MainActivity extends Activity {
         heading.setPadding(0, 0, 0, 0);
         heading.setSingleLine(true);
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        header.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        heading.setHorizontallyScrolling(false);   // with it on, or without a fixed height, the size is never worked out from the space there is
+        heading.setGravity(Gravity.CENTER_VERTICAL);
+        heading.setAutoSizeTextTypeUniformWithConfiguration(16, Math.round(heading.getTextSize() / getResources().getDisplayMetrics().scaledDensity), 1, android.util.TypedValue.COMPLEX_UNIT_SP);   // a long name shrinks before it is cut
+        header.addView(heading, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
         headerEnd = Ui.row(this);
         capsule = new GhostCapsule(this, this::still);
         capsule.setOnClickListener(v -> capsuleTapped());
@@ -1336,7 +1339,7 @@ public final class MainActivity extends Activity {
     }
 
     private static final String PHONE_ASK = "Usar o reconhecimento do celular?", PHONE_TERMS = "O reconhecimento deste celular pode enviar o som do que você fala pela internet ao fabricante ou ao Google. "
-        + "Vale quando você toca para falar aqui, na bolha ou no atalho, e enquanto a conversa estiver aberta. O som do ambiente antes do toque não vai.\n\nPara ouvir sem internet, instale o pacote Voz sem internet em Ajustes › Armazenamento. Dá para desligar em Ajustes › Voz.";
+        + "Vale quando você toca para falar aqui, na bolha ou no atalho, e enquanto a conversa estiver aberta. O som do ambiente antes do toque não vai.\n\nPara ouvir sem internet, instale o pacote Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento. Dá para desligar em Ajustes › Voz e personalidade.";
 
     /** Nobody can hear yet: what the owner can allow or install, one question at a time, or the reason and writing. */
     private void needEars() {
@@ -1350,7 +1353,7 @@ public final class MainActivity extends Activity {
     }
 
     private void cannotHear() {
-        ended(tech.elonext.ai.design.RobotState.ERROR, "Não consigo ouvir agora: " + core.voice().whyDeaf() + ". Instale Voz sem internet em Ajustes › Armazenamento ou escreva em Texto.");
+        ended(tech.elonext.ai.design.RobotState.ERROR, "Não consigo ouvir agora: " + core.voice().whyDeaf() + ". Instale Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento ou escreva em Texto.");
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
@@ -1358,8 +1361,8 @@ public final class MainActivity extends Activity {
             Runnable then = afterMic;
             afterMic = null;
             if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) { if (then != null) then.run(); }
-            else if (Navigation.VOICE.equals(current)) ended(tech.elonext.ai.design.RobotState.ERROR, "Sem o microfone eu não consigo ouvir. Libere em Ajustes › Permissões ou continue em Texto.");
-            else toast("Sem o microfone eu não consigo ouvir. Você pode escrever na conversa ou liberar em Ajustes › Permissões.");
+            else if (Navigation.VOICE.equals(current)) ended(tech.elonext.ai.design.RobotState.ERROR, "Sem o microfone eu não consigo ouvir. Libere em Ajustes › Privacidade e permissões ou continue em Texto.");
+            else toast("Sem o microfone eu não consigo ouvir. Você pode escrever na conversa ou liberar em Ajustes › Privacidade e permissões.");
         }
         // 0.7.0: granting the microphone from "Cadastrar minha voz" goes on with the enrollment (it used to start listening).
         if (code == REQ_ENROLL && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) enrollVoice();
@@ -1659,7 +1662,7 @@ public final class MainActivity extends Activity {
         voiceState = Ui.muted(this, "");
         col.addView(voiceState);
         if (!vs.speakerInstalled()) {
-            Ui.add(col, Ui.card(this, Ui.body(this, "Para o ELONEXT reconhecer a sua voz e ignorar as outras, baixe \"Reconhecer a sua voz\" em Ajustes › Armazenamento.")));
+            Ui.add(col, Ui.card(this, Ui.body(this, "Para o ELONEXT reconhecer a sua voz e ignorar as outras, baixe \"Reconhecer a sua voz\" em Ajustes › Dispositivos e atualizações › Armazenamento.")));
         } else {
             SpeakerGate gate = vs.speakerGate();
             Ui.add(col, Ui.card(this, Ui.body(this, (gate == null ? "Voz não cadastrada. O cadastro é uma gravação só: fique em silêncio um instante e fale naturalmente por cerca de 10 segundos." : "Voz cadastrada" + (AppEdition.test() ? " (" + gate.enrollmentSamples() + " trechos" + (gate.adaptedSamples() > 0 ? ", " + gate.adaptedSamples() + " melhorias autorizadas" : "") + ")" : "") + ". Ela fica protegida neste celular.")
@@ -1931,7 +1934,7 @@ public final class MainActivity extends Activity {
             startActivityForResult(i, REQ_DOC);
         })));
         Ui.add(col, Ui.fold(this, "O que posso importar", d -> d.addView(Ui.muted(this, "PDF, Word, Excel, EPUB, imagens, páginas da web e arquivos de texto, dados ou código. Tudo fica neste celular. "
-            + (ocr ? "Páginas digitalizadas e imagens também são lidas." : "Para ler imagens e páginas digitalizadas, baixe a leitura de textos em Ajustes › Armazenamento.")))));
+            + (ocr ? "Páginas digitalizadas e imagens também são lidas." : "Para ler imagens e páginas digitalizadas, baixe a leitura de textos em Ajustes › Dispositivos e atualizações › Armazenamento.")))));
         // T43: organize a folder the owner picks; a plan first, nothing moves before "Organizar", and it can be undone.
         Ui.add(col, Ui.fold(this, "Organizar uma pasta", d -> {
             d.addView(Ui.muted(this, "Escolha uma pasta e o ELONEXT sugere pastas por projeto ou tipo e nomes mais claros. Nada é movido antes da sua confirmação, nada é apagado e dá para desfazer."));
@@ -2004,18 +2007,18 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.button(this, "Olhar com a câmera", true, v -> startActivity(VisionActivity.intent(this, VisionAnswer.missing(core, "look") == null ? "look" : "read", "back", null))));
         Ui.add(col, Ui.actions(this, Ui.button(this, "Entender imagem", false, v ->
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), REQ_UNDERSTAND)), Ui.button(this, "Ler texto de imagem", false, v -> {
-            if (!ocr) { Ui.info(this, "Falta instalar", "Para ler imagens, baixe \"" + ModelNames.READING + "\" em Ajustes › Armazenamento."); return; }
+            if (!ocr) { Ui.info(this, "Falta instalar", "Para ler imagens, baixe \"" + ModelNames.READING + "\" em Ajustes › Dispositivos e atualizações › Armazenamento."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), REQ_READ_IMAGE);
         }), Ui.button(this, "Ler a tela", false, v -> {
-            if (!ocr) { Ui.info(this, "Falta instalar", "Para ler a tela, baixe \"" + ModelNames.READING + "\" em Ajustes › Armazenamento."); return; }
+            if (!ocr) { Ui.info(this, "Falta instalar", "Para ler a tela, baixe \"" + ModelNames.READING + "\" em Ajustes › Dispositivos e atualizações › Armazenamento."); return; }
             Ui.info(this, "Ler a tela uma vez", "O Android vai perguntar o que compartilhar. Escolha um app (ou a tela inteira e abra o app em 1 segundo). O ELONEXT tira uma imagem, para a captura na hora e analisa no aparelho; a imagem não é guardada.");
             android.media.projection.MediaProjectionManager pm = getSystemService(android.media.projection.MediaProjectionManager.class);
             startActivityForResult(pm.createScreenCaptureIntent(), REQ_SCREEN);
         }), Ui.button(this, "Transcrever áudio", false, v -> {
-            if (!core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para transcrever, instale o pacote Voz sem internet em Ajustes › Armazenamento."); return; }
+            if (!core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para transcrever, instale o pacote Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), REQ_AUDIO);
         }), Ui.button(this, "Ler vídeo", false, v -> {
-            if (!ocr && !core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para ler vídeos, baixe a leitura de textos ou o pacote Voz sem internet em Ajustes › Armazenamento."); return; }
+            if (!ocr && !core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para ler vídeos, baixe a leitura de textos ou o pacote Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*"), REQ_VIDEO);
         })));
         core.pictures.list(this, col, "Imagens");
@@ -2439,7 +2442,7 @@ public final class MainActivity extends Activity {
             });
         };
         if (cm != null && cm.isActiveNetworkMetered() && core.prefs.getBoolean("models_wifi_only", true))
-            Ui.info(this, "Esperando o Wi-Fi", "\"Baixar só no Wi-Fi\" está ligado e esta rede cobra por uso. Conecte ao Wi-Fi ou desligue a opção em Ajustes › Armazenamento. Faltam " + Ui.size(total) + ".");
+            Ui.info(this, "Esperando o Wi-Fi", "\"Baixar só no Wi-Fi\" está ligado e esta rede cobra por uso. Conecte ao Wi-Fi ou desligue a opção em Ajustes › Dispositivos e atualizações › Armazenamento. Faltam " + Ui.size(total) + ".");
         else if (cm != null && cm.isActiveNetworkMetered())
             Ui.confirm(this, "Rede móvel", "Você está numa rede com cobrança por uso. Baixar " + Ui.size(total) + " mesmo assim?", "Baixar", go);
         else go.run();
@@ -3163,7 +3166,7 @@ public final class MainActivity extends Activity {
 
         Ui.add(col, Ui.danger(this, "Apagar todos os meus dados", v -> guarded("Apagar todos os seus dados", () -> Ui.confirm(this, "Apagar todos os meus dados",
             "Apaga conversas, memórias e o histórico delas, documentos da biblioteca, aprendizados, lembretes, os cadastros da sua voz e do seu rosto e as cópias guardadas aqui. "
-                + "Ficam os recursos instalados, os aplicativos conectados, os ajustes e o registro do que foi feito, com este apagamento. Arquivos que você exportou continuam onde estão" + (core.nexus.client.registered() ? ", e a sua conta na central se apaga em Ajustes › NEXUS" : "") + ". Não dá para desfazer.",
+                + "Ficam os recursos instalados, os aplicativos conectados, os ajustes e o registro do que foi feito, com este apagamento. Arquivos que você exportou continuam onde estão" + (core.nexus.client.registered() ? ", e a sua conta na central se apaga em Ajustes › Sincronização NEXUS" : "") + ". Não dá para desfazer.",
             "Apagar tudo", () -> core.aiThread.execute(() -> {
                 int n = core.ai.eraseAllPersonalData("dono");
                 PlaceWatcher.sync(this, core);   // T64: no place routine left, the location updates stop
@@ -3251,7 +3254,7 @@ public final class MainActivity extends Activity {
             attachFromChat = false;
             boolean account = core.nexus.connected();
             Ui.confirm(this, account ? "O envio de imagens está desligado" : "Descrever imagens depende da NEXUS",
-                (account ? "Ligue \"Enviar imagens quando eu pedir\" em Ajustes › NEXUS." : "Conecte à NEXUS para o ELONEXT descrever imagens.") + " Nada saiu do celular. Ler o texto da imagem continua funcionando aqui.",
+                (account ? "Ligue \"Enviar imagens quando eu pedir\" em Ajustes › Sincronização NEXUS." : "Conecte à NEXUS para o ELONEXT descrever imagens.") + " Nada saiu do celular. Ler o texto da imagem continua funcionando aqui.",
                 account ? "Abrir NEXUS" : "Conectar à NEXUS", () -> open(tech.elonext.ai.design.Navigation.NEXUS, false));
             return;
         }
@@ -3263,7 +3266,7 @@ public final class MainActivity extends Activity {
     }
 
     private void readText(Uri u) {
-        if (core.vision().ocrModel() == null) { attachFromChat = false; Ui.info(this, "Falta instalar", "Para ler imagens, baixe \"" + ModelNames.READING + "\" em Ajustes › Armazenamento."); return; }
+        if (core.vision().ocrModel() == null) { attachFromChat = false; Ui.info(this, "Falta instalar", "Para ler imagens, baixe \"" + ModelNames.READING + "\" em Ajustes › Dispositivos e atualizações › Armazenamento."); return; }
         toast("Lendo a imagem no aparelho…");
         core.ioThread.execute(() -> {
             try (InputStream in = getContentResolver().openInputStream(u)) {
@@ -3436,7 +3439,7 @@ public final class MainActivity extends Activity {
             core.ioThread.execute(() -> {
                 try (InputStream in = getContentResolver().openInputStream(u)) {
                     tech.elonext.ai.agent.Plugins.Plugin p = core.ai.plugins.install(new String(Core.readAll(in, 256 << 10), StandardCharsets.UTF_8));
-                    toast(p.name + " instalada" + (p.state == tech.elonext.ai.agent.Plugins.State.ENABLED ? " e ativa." : ". Para usar, ative em Ajustes › Privacidade › Aplicativos conectados."));
+                    toast(p.name + " instalada" + (p.state == tech.elonext.ai.agent.Plugins.State.ENABLED ? " e ativa." : ". Para usar, ative em Ajustes › Privacidade e permissões › Aplicativos conectados."));
                 } catch (IllegalArgumentException e) { toast("Extensão recusada: " + e.getMessage()); }
                 catch (Exception e) { toast("Extensão não instalada: " + e.getMessage()); }
                 refresh();

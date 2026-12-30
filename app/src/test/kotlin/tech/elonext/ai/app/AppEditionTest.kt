@@ -37,7 +37,7 @@ class AppEditionTest {
         val official = screens("tech.elonext.ai")
         val test = screens("tech.elonext.ai.homologacao")
         val technical = mapOf("Voz" to "Teste de voz", "Diagnóstico" to "Dados técnicos", "Desempenho" to "Aceleração", "Integrações" to "Certificado deste app",
-            Navigation.ABOUT to "Código da versão", "Assistente" to "Divisão do trabalho", "Execuções" to "Tempo de resposta (últimos 30 dias)")
+            Navigation.ABOUT to "Código da versão", Navigation.HELP to "Divisão do trabalho", "Execuções" to "Tempo de resposta (últimos 30 dias)")
         for ((screen, name) in technical) {
             assertTrue("$screen de teste sem $name", test.getValue(screen).any { it.contains(name) })
             assertFalse("$screen oficial com $name", official.getValue(screen).any { it.contains(name) })
@@ -57,7 +57,7 @@ class AppEditionTest {
 
     @Test fun `a tela interna nao abre pelo nome na edicao oficial`() {
         val words = screens("tech.elonext.ai", listOf("Agentes")).values.single()
-        assertTrue("$words", words.contains("Personalidade"))
+        assertTrue("$words", words.contains("Sobre o ELONEXT"))
     }
 
     private fun screens(edition: String, names: List<String> = Navigation.screens() + Navigation.SETUP): Map<String, List<String>> {

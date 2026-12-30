@@ -67,11 +67,15 @@ class DesignSystemTest {
         for (String s : all) {   // back always ends at the home
             String b = s; int steps = 0;
             while (Navigation.backFrom(b) != null) { b = Navigation.backFrom(b); steps++; }
-            assertEquals(Navigation.HOME, b); assertTrue(steps <= 3, s);
+            assertEquals(Navigation.HOME, b); assertTrue(steps <= (Navigation.WAKE_NAMES.equals(s) ? 4 : 3), s);   // the names live inside Voz e fala, one level below the category
             assertTrue(Navigation.TABS.contains(Navigation.tabOf(s)));
         }
         assertEquals("Conversa", Navigation.tabOf(Navigation.VOICE));
-        for (Navigation.Section c : Navigation.SECTIONS) { assertTrue(c.items.size() <= 5, c.name); assertTrue(all.contains(c.parent), c.parent); }
+        for (Navigation.Section c : Navigation.SECTIONS) { assertTrue(c.items.size() <= (Navigation.SETTINGS.equals(c.parent) ? 8 : 5), c.name); assertTrue(all.contains(c.parent), c.parent); }
+        List<String> categories = new java.util.ArrayList<>();
+        for (Navigation.Section c : Navigation.of(Navigation.SETTINGS)) for (Navigation.Item i : c.items) categories.add(i.title);
+        assertEquals(Arrays.asList("Assistente", "Voz e personalidade", "Comandos e automações", "Inteligência e memória", "Sincronização NEXUS", "Privacidade e permissões", "Dispositivos e atualizações", "Ajuda"), categories);
+        for (String hub : new String[] {"Conhecimento", "Automações", "Identidade", "Privacidade e dados", "Avançado"}) assertTrue(Navigation.isHub(Navigation.resolve(hub)), "grupo antigo: " + hub);
         assertFalse(Navigation.find("Voz").sensitive, "a voz nunca pede senha");
         assertFalse(Navigation.find("Privacidade").sensitive, "desligar sensores nunca pede senha");
         assertTrue(Navigation.find("Memórias").sensitive && Navigation.find("Cópias").sensitive && Navigation.find("Proteção").sensitive);

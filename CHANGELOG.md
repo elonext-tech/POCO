@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.22.1
+
+- Ajustes em oito categorias: Assistente, Voz e personalidade, Comandos e automações, Inteligência e memória, Sincronização NEXUS, Privacidade e permissões, Dispositivos e atualizações e Ajuda. Nada foi retirado; atalhos antigos abrem o lugar novo.
+- Ajuda responde às dúvidas comuns na própria tela. Textos repetidos e avisos sem utilidade saíram.
+- Títulos longos cabem na barra em telas estreitas.
+- Aplicativos conectados: um pedido em andamento é encerrado na hora quando o serviço para, e o ELONEXT deixa de acompanhar quem já terminou.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.22.0 (em homologação)
 
 - O aplicativo ficou muito menor: de 384 MB para menos de 50 MB. A leitura de textos e o reconhecimento do seu rosto continuam dentro dele.
