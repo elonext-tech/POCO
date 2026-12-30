@@ -86,6 +86,20 @@ class LightWakeSpotterIT {
         }
     }
 
+    /** The four names the app brings, together, as they are after an update: one hit for each, none for other speech. */
+    @Test void hearsItAmongTheReadyNames() throws IOException {
+        List<String> ready;
+        try (InputStream in = names()) { ready = LightWakeSpotter.readyNames(in); }
+        for (String n : new String[] {"Elonext", "Jarvis", "Assistente", "IT"}) assertTrue(LightWakeSpotter.isReady(ready, n), n);
+        assertFalse(LightWakeSpotter.isReady(ready, "Zeca"));
+        float[] quiet = new float[8000];
+        try (LightWakeSpotter s = new LightWakeSpotter(model(), names(), Arrays.asList("Jarvis", "IT"), Collections.emptyList())) {
+            List<WakeSpotter.Hit> l = hear(s, join(quiet, wav("fala"), quiet, wav("it"), quiet), 512);
+            assertEquals(1, l.size(), l.toString());
+            assertEquals("IT", l.get(0).name);
+        }
+    }
+
     @Test void learnsANameFromThreeRecordings() throws IOException {
         float[] quiet = new float[8000];
         WakeExamples mine;

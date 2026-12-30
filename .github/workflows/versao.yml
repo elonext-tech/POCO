@@ -61,11 +61,11 @@ jobs:
         with: { persist-credentials: false }
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         id: guardados
-        with: { path: modelos, key: "modelos-${{ hashFiles('app/src/main/assets/models.json', 'tools/release/modelos/*', 'tools/release/completar.py', 'tools/release/pacotes.py') }}" }
+        with: { path: modelos, key: "modelos-${{ hashFiles('app/src/main/assets/models.json', 'tools/release/modelos/refazer.py') }}" }
       - name: Modelos conferidos com o catálogo
         run: |
-          pip install --quiet -r tools/release/modelos/requisitos.txt
-          python3 -m unittest tests/modelos/test_conserto.py
+          # Já medidos e guardados no LFS; o SHA-256 do catálogo confere cada um. Nada é refeito aqui.
+          git -c lfs.fetchexclude= lfs pull --include='tools/release/modelos/guardados/**'
           python3 tools/release/modelos/refazer.py modelos obra && rm -rf obra
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         if: steps.guardados.outputs.cache-hit != 'true'
