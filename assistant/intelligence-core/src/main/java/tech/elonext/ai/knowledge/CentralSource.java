@@ -33,6 +33,17 @@ public interface CentralSource {
     /** A question that leans on the ones before: whoever talks gets them, a library is asked the question alone. */
     default Answer follow(String question, List<String[]> before, String language) throws IOException { return talks() ? talk(question, before, language) : ask(question, null); }
 
+    /**
+     * The same request, shown while it is written: {@code draft} gets the whole provisional text each time, "" when the
+     * central took it back. A draft is only for the screen; the answer is what this returns. Without one, nothing is shown early.
+     */
+    default Answer talk(String request, List<String[]> before, String language, Consumer<String> draft) throws IOException { return talk(request, before, language); }
+
+    default Answer ask(String question, List<String[]> before, String language, Consumer<String> draft) throws IOException { return before.isEmpty() ? ask(question, null) : follow(question, before, language); }
+
+    /** The person cancelled, or it took too long: what is being asked now ends there too, instead of going on unread. */
+    default void stop() { }
+
     final class Answer {
         /** Text written by the central over the passages, or "" when the passages are the answer. */
         public final String text;

@@ -20,29 +20,31 @@ public final class CentralChain implements CentralSource {
         return best;
     }
 
+    @Override public Answer talk(String request, java.util.List<String[]> before, String language) throws IOException { return talk(request, before, language, null); }
+
+    @Override public void stop() { for (CentralSource c : all) c.stop(); }
+
     /** Só a que conversa responde; uma biblioteca devolveria trechos no lugar da tradução. */
-    @Override public Answer talk(String request, java.util.List<String[]> before, String language) throws IOException {
+    @Override public Answer talk(String request, java.util.List<String[]> before, String language, Consumer<String> draft) throws IOException {
         IOException last = null;
-        for (CentralSource c : all) if (c.talks()) try { return c.talk(request, before, language); } catch (IOException e) { last = e; }
+        for (CentralSource c : all) if (c.talks()) try { return c.talk(request, before, language, draft); } catch (IOException e) { last = e; }
         throw last != null ? last : new IOException("nenhuma central disponível");
     }
 
-    /** Na mesma ordem das perguntas: a biblioteca da pessoa vem antes, e só dá lugar quando não tem nada. */
-    @Override public Answer follow(String question, java.util.List<String[]> before, String language) throws IOException {
-        IOException last = null; Answer empty = null;
-        for (CentralSource c : all) {
-            if (!c.ready()) continue;
-            try { Answer a = c.follow(question, before, language); if (!a.pages.isEmpty() || !a.text.isEmpty()) return a; empty = a; } catch (IOException e) { last = e; }
-        }
-        if (empty != null) return empty;
-        throw last != null ? last : new IOException("nenhuma central disponível");
-    }
+    @Override public Answer follow(String question, java.util.List<String[]> before, String language) throws IOException { return first(c -> c.follow(question, before, language), true); }
 
-    @Override public Answer ask(String question, Consumer<String> piece) throws IOException {
+    @Override public Answer ask(String question, Consumer<String> piece) throws IOException { return first(c -> c.ask(question, piece), false); }
+
+    @Override public Answer ask(String question, java.util.List<String[]> before, String language, Consumer<String> draft) throws IOException { return first(c -> c.ask(question, before, language, draft), !before.isEmpty()); }
+
+    private interface Call { Answer to(CentralSource c) throws IOException; }
+
+    /** Na ordem: a biblioteca da pessoa vem antes, e só dá lugar quando não tem nada. {@code text}: um texto sem fonte já basta. */
+    private Answer first(Call call, boolean text) throws IOException {
         IOException last = null; Answer empty = null;
         for (CentralSource c : all) {
             if (!c.ready()) continue;
-            try { Answer a = c.ask(question, piece); if (!a.pages.isEmpty()) return a; if (empty == null || empty.text.isEmpty()) empty = a; } catch (IOException e) { last = e; }
+            try { Answer a = call.to(c); if (!a.pages.isEmpty() || text && !a.text.isEmpty()) return a; if (empty == null || empty.text.isEmpty()) empty = a; } catch (IOException e) { last = e; }
         }
         if (empty != null) return empty;
         throw last != null ? last : new IOException("nenhuma central disponível");

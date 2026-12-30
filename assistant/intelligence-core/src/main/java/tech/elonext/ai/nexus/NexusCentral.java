@@ -21,6 +21,8 @@ public final class NexusCentral implements CentralSource {
     /** Uma tradução longa ou uma imagem passa do tempo de uma consulta. */
     static final int WRITING_MS = 28_000;
     private volatile boolean suspended;
+    /** O pedido da conversa em curso, para "cancela" encerrar também o trabalho na central. */
+    private volatile NexusQuestion current;
 
     /** @param allowed a pessoa ligou a central nas configurações */
     public NexusCentral(NexusClient client, BooleanSupplier allowed) { this(client, allowed, e -> { }); }
@@ -35,22 +37,41 @@ public final class NexusCentral implements CentralSource {
     @Override public Reach reach() { return ready() ? suspended ? Reach.SUSPENDED : Reach.READY : allowed.getAsBoolean() && client.registered() ? Reach.UNREACHABLE : Reach.OFF; }
 
     @Override public Answer ask(String question, Consumer<String> piece) throws IOException {
-        // As partes não são repassadas: a central pode trocar o texto depois da conferência, e a interface do aplicativo não desfaz o que mostrou.
-        return read(send(new NexusQuestion(question).language("pt")));
+        // As partes não são repassadas aqui: a central pode trocar o texto depois da conferência. Quem sabe desfazer o que mostrou usa o rascunho.
+        return read(send(new NexusQuestion(question).language("pt"), null));
     }
 
-    @Override public Answer talk(String request, List<String[]> before, String language) throws IOException {
+    @Override public Answer talk(String request, List<String[]> before, String language) throws IOException { return talk(request, before, language, null); }
+
+    @Override public Answer talk(String request, List<String[]> before, String language, Consumer<String> draft) throws IOException {
         NexusQuestion q = new NexusQuestion(request).language(language).patience(WRITING_MS);
         for (String[] t : before) q.after(t[0], t[1]);
-        return read(send(q));
+        return read(send(q, draft));
     }
 
-    /** Uma imagem que a pessoa mandou olhar e autorizou enviar. {@code jpeg} em base64, já reduzida. */
-    public Answer look(String question, String jpeg) throws IOException { return read(send(new NexusQuestion(question).language("pt").image(jpeg).patience(WRITING_MS))); }
+    @Override public Answer ask(String question, List<String[]> before, String language, Consumer<String> draft) throws IOException {
+        return before.isEmpty() ? read(send(new NexusQuestion(question).language("pt"), draft)) : talk(question, before, language, draft);
+    }
 
-    private NexusAnswer send(NexusQuestion q) throws IOException {
-        try { NexusAnswer a = client.ask(q, null); suspended = false; return a; }
+    @Override public void stop() { NexusQuestion q = current; if (q != null) q.cancel(); }
+
+    /** Uma imagem que a pessoa mandou olhar e autorizou enviar. {@code jpeg} em base64, já reduzida. */
+    public Answer look(String question, String jpeg) throws IOException { return read(send(new NexusQuestion(question).language("pt").image(jpeg).patience(WRITING_MS), null)); }
+
+    /** Junta as partes e entrega sempre o texto inteiro; o que a central retirou some. */
+    private static NexusClient.Listener onto(Consumer<String> draft) {
+        StringBuilder all = new StringBuilder();
+        return new NexusClient.Listener() {
+            @Override public void piece(String s) { all.append(s); draft.accept(all.toString()); }
+            @Override public void replace(String s) { all.setLength(0); all.append(s); draft.accept(s); }
+        };
+    }
+
+    private NexusAnswer send(NexusQuestion q, Consumer<String> draft) throws IOException {
+        current = q;
+        try { NexusAnswer a = client.ask(q, draft == null ? null : onto(draft)); suspended = false; return a; }
         catch (NexusException e) { suspended = suspended(e); if (suspended || e.status == 401) refused.accept(e); throw e; }
+        finally { if (current == q) current = null; }
     }
 
     private static Answer read(NexusAnswer a) {
