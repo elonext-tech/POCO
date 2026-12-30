@@ -283,7 +283,7 @@ final class VoiceStack {
     /** Three takes of a name. Only a list of numbers is kept, never the sound. Blocks: run off the UI thread. */
     void recordName(String name, int prepareMs, NameStep ui) throws InterruptedException {
         if (recording) return;
-        boolean wasListening = handsFree();
+        boolean wasListening = listening() && handsFree;   // paused by the owner is not listening: it stays closed
         java.util.List<float[]> takes = new java.util.ArrayList<>();
         String problem = null;
         recording = true;

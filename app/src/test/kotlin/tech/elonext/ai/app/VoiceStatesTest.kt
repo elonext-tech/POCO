@@ -332,6 +332,18 @@ class VoiceStatesTest {
         voice.recordName("Aurora", 0, left); assertEquals("saiu da tela e continuou gravando", 1, asked)
     }
 
+    @Test fun recordingANameWhilePausedDoesNotUndoTheOwnersPause() {
+        light(); rename("Jarvis, Aurora"); waitForName()
+        voice.pause(); until("não pausou") { core.background.state() == State.PAUSED && !voice.listening() }
+        level = 9000
+        LightNames.learner = LightNames.Learner { _, n, _ -> tech.elonext.ai.voice.WakeExamples(n, FloatArray(96) { .1f }) }
+        for (stays in listOf(true, false)) {
+            voice.recordName("Aurora", 0, object : VoiceStack.NameStep { override fun onStep(i: String, now: Boolean) {}; override fun goesOn() = stays; override fun onDone(p: String?) {} })
+            repeat(30) { idle(); Thread.sleep(10) }
+            assertFalse("a pausa do dono foi desfeita, ficou na tela: $stays", voice.listening())
+        }
+    }
+
     @Test fun theScreenSaysWhichNameNeedsTheRecordingAndTheButtonsAreLargeAndNamed() {
         light(); rename("Jarvis, IT, Aurora")
         val a = org.robolectric.Robolectric.buildActivity(MainActivity::class.java).setup().get()

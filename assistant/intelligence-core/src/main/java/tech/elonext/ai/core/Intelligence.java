@@ -2772,7 +2772,7 @@ public final class Intelligence implements AutoCloseable {
         } finally { asking = null; }
     }
 
-    private static final Pattern SEND_YES = Pattern.compile("^(?:sim|pode|ok|certo|claro|envia|envie|manda|mande)(?:[, ]+(?:sim|pode|pode enviar|pode mandar|enviar|envia|envie|mandar|manda|mande|por favor))*$");
+    private static final Pattern SEND_YES = Pattern.compile("^(?:sim|confirmo|pode|ok|certo|claro|envia|envie|manda|mande)(?:[, ]+(?:sim|confirmo|pode|pode enviar|pode mandar|enviar|envia|envie|mandar|manda|mande|por favor))*$");
     /** The longest a written text may take: a translation of a page is slower than a lookup. */
     static final long TALK_MS = 30_000;
     /** Writing asked for by name: it is done, not looked up in the owner's passages. */

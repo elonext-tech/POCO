@@ -121,6 +121,9 @@ class NexusTalkTest {
         say("traduz para o inglês: meu e-mail é rosa@exemplo.com, me escreve");
         assertTrue(say("não").text.contains("ficou só no celular"));
         assertEquals(1, bodies.size());
+        say("traduz para o inglês: meu e-mail é rosa@exemplo.com, me escreve");
+        assertEquals("My e-mail is rosa@exemplo.com, write to me.", say("confirmo").text);
+        assertEquals(2, bodies.size()); assertFalse(bodies.get(1).contains("rosa@"), bodies.get(1));
     }
 
     @Test void onlyWhatWasSaidToTheCentralGoesAsHistoryAndOnlyWhenNeeded() {
