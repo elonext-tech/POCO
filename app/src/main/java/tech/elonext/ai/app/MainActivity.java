@@ -230,6 +230,7 @@ public final class MainActivity extends Activity {
         if (java.util.Arrays.asList("Assistente do Android", PermissionCenter.SCREEN, Navigation.AGENDA, Navigation.TASKS, Navigation.MUSIC).contains(current)) refresh();
         motionChanged();   // the power saver or the animation scale may have changed meanwhile
         face();
+        if (pending == null && !busy) reopen(core.voice().waiting(), core.voice().waitingMs());
         twoOfUs();
     }
 
@@ -597,17 +598,30 @@ public final class MainActivity extends Activity {
     private void ended(Response r) {
         tech.elonext.ai.design.RobotState o = tech.elonext.ai.design.RobotState.outcome(r);
         pending = waits(r) ? r : null;
+        core.voice().answered(r);
         ended(o, o == tech.elonext.ai.design.RobotState.ERROR ? Text.clip(r.text, 120) : null);
         asking();
     }
 
+    /** A question asked by voice or before this screen opened: it comes back with its buttons, for the time it still has. */
+    private void reopen(Response r, long left) {
+        if (r == null || left <= 0) return;
+        pending = r;
+        ended(tech.elonext.ai.design.RobotState.ATTENTION, null, left);
+        asking();
+        if (chatList != null && confirmation == null) confirmation(r);
+    }
+
     private void ended(tech.elonext.ai.design.RobotState o, String why) {
+        ended(o, why, o == tech.elonext.ai.design.RobotState.ATTENTION ? VoiceStack.WAITS_MS : o == tech.elonext.ai.design.RobotState.SUCCESS ? 5_000 : 12_000);
+    }
+
+    private void ended(tech.elonext.ai.design.RobotState o, String why, long ms) {
         problem = why;
         director.outcome(o, android.os.SystemClock.uptimeMillis());
         face();
         int event = director.serial();
-        later(() -> { if (director.serial() == event) { director.clear(); problem = null; pending = null; asking(); face(); } },
-            o == tech.elonext.ai.design.RobotState.ATTENTION ? 120_000 : o == tech.elonext.ai.design.RobotState.SUCCESS ? 5_000 : 12_000);
+        later(() -> { if (director.serial() == event) { director.clear(); problem = null; pending = null; asking(); face(); } }, ms);
     }
 
     private TextView spokenAnswer;
@@ -637,6 +651,11 @@ public final class MainActivity extends Activity {
             spokenAnswer = null;
             ended(r);
         }); }
+        @Override public void onTouchNeeded(String why, Response r, long left) {
+            if (r == null) { onError(why); return; }
+            runOnUiThread(() -> reopen(r, left));
+            toast(why);
+        }
         @Override public void onError(String m) {
             runOnUiThread(() -> { spokenAnswer = null; ended(tech.elonext.ai.design.RobotState.ERROR, m); });
             toast(m);

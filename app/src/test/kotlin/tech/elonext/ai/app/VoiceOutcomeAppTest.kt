@@ -186,6 +186,73 @@ class VoiceOutcomeAppTest {
         assertEquals(0, windows().size)
     }
 
+    /** "Só a minha voz" ligado e um sim que ninguém conferiu: a pergunta que esperava continua, com os botões e o prazo dela. */
+    private fun asked(): Response {
+        val id = VoiceStack.SPEAKER; val spec = core.catalog.first { it.id == id }; val f = core.installer.fileFor(spec)
+        val parts = if (spec.isBundle) spec.files.map { java.io.File(f, it.path) to it.sizeBytes } else listOf(f to spec.sizeBytes)
+        for ((x, n) in parts) { x.parentFile!!.mkdirs(); java.io.RandomAccessFile(x, "rw").use { it.setLength(n) } }
+        core.db.exec("INSERT OR REPLACE INTO model_registry(id, manifest, state, path, installed) VALUES (?,?,?,?,?)", id, "{}", "INSTALLED", f.absolutePath, 1L)
+        core.prefs.edit().putBoolean("voice_speaker_filter", true).putBoolean("voice_speak", false).commit()
+        assertTrue(voice.speakerFilterOn())
+        var r: Response? = null
+        val v = object : VoiceStack.View { override fun onAnswer(a: Response) { r = a } }
+        voice.addView(v)
+        core.ai.handle(tech.elonext.ai.core.Request.text("lembra que minha vó se chama Rosa"), object : tech.elonext.ai.core.Intelligence.Sink {})
+        sink.onTurn("esquece tudo sobre a minha vó", turn())
+        until("não perguntou") { r != null && MainActivity.waits(r) }
+        voice.removeView(v)
+        return r!!
+    }
+    private fun unchecked() = VoiceStack::class.java.getDeclaredMethod("liveHeard", String::class.java, Boolean::class.java, String::class.java, Boolean::class.java, Boolean::class.java).apply { isAccessible = true }.invoke(voice, "confirmo", false, null, false, true)
+    private fun buttons(v: View): List<View> = (if (v is android.widget.Button) listOf(v) else emptyList()) + (if (v is ViewGroup) (0 until v.childCount).flatMap { buttons(v.getChildAt(it)) } else emptyList())
+    private fun confirm(all: List<View>) = all.flatMap { buttons(it) }.firstOrNull { (it as TextView).text.toString() == "Confirmar" && it.isShown }
+
+    @Test fun `na bolha, o sim sem voz conferida deixa o botao Confirmar ate o prazo da pergunta, e ele funciona`() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val s = service(); asked(); settle()
+        until("sem botão: ${shown()}") { "Confirmar" in shown() }
+        main.idleFor(Duration.ofSeconds(20))
+        unchecked(); settle()
+        assertTrue("$log", log.any { it.contains("toque em Confirmar") })
+        assertTrue("o cartão com o botão sumiu: ${shown()}", "Confirmar" in shown())
+        main.idleFor(Duration.ofSeconds(80)); assertTrue("antes do prazo: ${shown()}", "Confirmar" in shown())
+        log.clear()
+        windows().flatMap { buttons(it) }.first { (it as TextView).text.toString() == "Confirmar" }.performClick()
+        until("o toque não respondeu") { log.contains("resposta") }
+        s.onDestroy()
+    }
+
+    @Test fun `o sim da voz que foi conferida continua valendo`() {
+        asked(); log.clear()
+        sink.onTurn("confirmo", turn().apply { ownerChecked = true })
+        until("não aceitou") { log.contains("resposta") }
+        assertTrue("$log", log.none { it.contains("toque em Confirmar") }); assertNull(voice.waiting())
+    }
+
+    @Test fun `na bolha, passado o prazo original, a pergunta sai`() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val s = service(); asked(); settle()
+        main.idleFor(Duration.ofSeconds(60)); unchecked(); settle()
+        assertTrue("${shown()}", "Confirmar" in shown())
+        main.idleFor(Duration.ofSeconds(65)); settle()
+        assertFalse("ficou além do prazo: ${shown()}", "Confirmar" in shown())
+        s.onDestroy()
+    }
+
+    @Test @Config(qualifiers = "w393dp-h851dp-xhdpi") fun `no aplicativo, fora do Chat, a pergunta fica com o botao ate o prazo original`() {
+        ElxApp.visible = true
+        core.prefs.edit().putBoolean("setup_done", true).commit()
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get(); a.show(tech.elonext.ai.design.Navigation.MODULES); settle()
+        asked(); settle()
+        main.idleFor(Duration.ofSeconds(30))
+        open(State.LISTENING); unchecked(); settle()
+        main.idleFor(Duration.ofSeconds(40))
+        assertNotNull("sumiu antes do prazo: ${texts(a.window.decorView)}", confirm(listOf(a.window.decorView)))
+        main.idleFor(Duration.ofSeconds(60))
+        assertNull("ficou além do prazo", confirm(listOf(a.window.decorView)))
+        a.finish()
+    }
+
     /** The phone's voice, as a list of what it was asked to say. */
     private inner class Mouth : SpokenOutput {
         val said = java.util.Collections.synchronizedList(mutableListOf<String>())

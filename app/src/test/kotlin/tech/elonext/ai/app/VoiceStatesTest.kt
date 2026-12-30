@@ -203,10 +203,21 @@ class VoiceStatesTest {
             voice.control { voice.openSession() }
             val r = recognizer(); r.triggerOnReadyForSpeech(Bundle())
             r.triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(yes)) })
-            until("$yes: sem pedir o toque") { problems.any { it.contains("toque em Sim") } }
+            until("$yes: sem pedir o toque") { problems.any { it.contains("toque em Confirmar") } }
             assertTrue("$said", said.isEmpty())
             until("não fechou") { core.background.state() == State.STOPPED }
         }
+        core.prefs.edit().remove("voice_speaker_filter").commit(); core.installer.remove(core.catalog.first { it.id == VoiceStack.SPEAKER })
+    }
+
+    @Test fun aShortYesHeardByThePackIsNotTakenWithoutKnowingWhoSaidIt() {
+        install(PACK); install(VoiceStack.SPEAKER); level = 50; heard = "confirmo"
+        core.prefs.edit().putBoolean("voice_speaker_filter", true).commit()
+        voice.control { voice.openSession() }
+        until("não ouviu") { core.background.state() == State.LISTENING }
+        level = 9000; Thread.sleep(80); level = 50
+        until("o sim passou sem conferir a voz: $said") { problems.any { it.contains("toque em Confirmar") } }
+        assertTrue("$said", said.isEmpty())
         core.prefs.edit().remove("voice_speaker_filter").commit(); core.installer.remove(core.catalog.first { it.id == VoiceStack.SPEAKER })
     }
 

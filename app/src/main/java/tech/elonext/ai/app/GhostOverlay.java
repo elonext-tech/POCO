@@ -255,6 +255,8 @@ final class GhostOverlay {
     }
 
     boolean reading() { return reading; }
+    /** The question with its two buttons is on the screen. */
+    boolean asking() { return question != null && asked != null && !reading; }
     boolean attached() { return root != null; }
 
     private void close() { clear(); if (last) hide(); else touch.closed(); }

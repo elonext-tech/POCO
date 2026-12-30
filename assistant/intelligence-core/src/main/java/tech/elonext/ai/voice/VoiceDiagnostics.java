@@ -43,6 +43,8 @@ public final class VoiceDiagnostics {
         public double wakeScore;
         /** Cosine against the enrolled owner; NaN when not measured (no enrollment, or too short to count). */
         public double speakerScore = Double.NaN;
+        /** The voice was compared with the owner's and matched. False also when nobody compared: too short, or heard by another recognizer. */
+        public boolean ownerChecked;
         public String intent = "";
         public double intentConfidence;
         public String result = "";

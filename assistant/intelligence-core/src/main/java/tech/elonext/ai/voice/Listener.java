@@ -597,6 +597,7 @@ public final class Listener {
                 return;
             }
             d.speakerScore = speakerGate.score(emb);
+            d.ownerChecked = d.speakerScore >= speakerGate.threshold();
             // Only speech the owner started (button) and that already clearly matches can improve the profile.
             if (mode == Mode.PUSH_TO_TALK && adaptOwner && speakerGate.adapt(emb)) sink.onSpeakerAdapted(speakerGate);
             if (mode != Mode.PUSH_TO_TALK && d.speakerScore < speakerGate.threshold()) {

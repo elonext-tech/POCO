@@ -50,6 +50,8 @@ final class VoiceStack {
         default void onPartialAnswer(String text) {}
         default void onAnswer(Response r) {}
         default void onError(String message) {}
+        /** A yes was heard and whose voice it is was not checked: it takes a touch. {@code waiting} is the question, still open for {@code leftMs}; null when it is not known here. */
+        default void onTouchNeeded(String why, Response waiting, long leftMs) { onError(why); }
         /** The answer is ready and was not heard (sound off or refused, taken by another app, no voice): it has to be read. */
         default void onUnheard(Response r) {}
         /** What the assistant is doing while it thinks, as {@link Intelligence.Sink#stage} reports it; "" when done. */
@@ -118,6 +120,7 @@ final class VoiceStack {
         @Override public void onPartialAnswer(String text) { all(v -> v.onPartialAnswer(text)); }
         @Override public void onAnswer(Response r) { all(v -> v.onAnswer(r)); }
         @Override public void onError(String message) { all(v -> v.onError(message)); }
+        @Override public void onTouchNeeded(String why, Response r, long left) { all(v -> v.onTouchNeeded(why, r, left)); }
         @Override public void onUnheard(Response r) { all(v -> v.onUnheard(r)); }
         @Override public void onStage(String stage) { all(v -> v.onStage(stage)); }
     };
@@ -884,7 +887,29 @@ final class VoiceStack {
     private volatile boolean liveOnDevice;
     /** This request already moved between the phone's microphone and the ladder: it does not go back, so it always ends. */
     private volatile boolean fell;
-    private static final String TOUCH = "Para confirmar, toque em Sim na tela do ELONEXT. Você ligou \"Ignorar outras vozes\" e, por este reconhecimento, não dá para conferir se é a sua.";
+    /** The question that waits for the owner's yes, wherever it was asked, and until when. */
+    private Response waiting; private long waitingUntil;
+    static final long WAITS_MS = 120_000;
+    synchronized Response waiting() { return waitingMs() > 0 ? waiting : null; }
+    synchronized long waitingMs() { return waiting == null ? 0 : Math.max(0, waitingUntil - android.os.SystemClock.elapsedRealtime()); }
+    /** The last answer given, here or in the conversation: a question that waits, or the end of the one that waited. */
+    synchronized void answered(Response r) {
+        if (r != null && r == waiting) return;
+        waiting = MainActivity.waits(r) ? r : null;
+        waitingUntil = android.os.SystemClock.elapsedRealtime() + WAITS_MS;
+    }
+
+    /** With "only my voice" on, a yes from a voice that was not compared does nothing; the question stays with its buttons. */
+    private boolean needsTouch(String text, VoiceDiagnostics.Turn d) {
+        if (d.ownerChecked || !speakerFilterOn() || !core.ai.confirms(text)) return false;
+        d.failedAt = VoiceDiagnostics.Stage.SPEAKER; d.reason = "confirmação pede toque";
+        Response r; long left;
+        synchronized (this) { r = waiting(); left = waitingMs(); }
+        view.onTouchNeeded(TOUCH, r, left);
+        return true;
+    }
+
+    private static final String TOUCH = "Para confirmar, toque em Confirmar na tela do ELONEXT. Você ligou \"Ignorar outras vozes\" e não deu para conferir se a voz é a sua.";
 
     /** The one that was hearing failed: the next hears the same request, now. False when there is no other. */
     private boolean nextEar(boolean onDevice, boolean session, boolean follow) {
@@ -923,10 +948,9 @@ final class VoiceStack {
         live = null;
         VoiceDiagnostics.Turn d = new VoiceDiagnostics.Turn();
         d.at = System.currentTimeMillis(); d.text = text; d.addressed = true; d.recognizer = onDevice ? "android-no-aparelho" : "android"; d.capture = "microfone: reconhecimento do celular";
-        if (!text.isEmpty() && speakerFilterOn() && core.ai.confirms(text)) {      // whose voice it is was not checked
+        if (!text.isEmpty() && needsTouch(text, d)) {
             liveSession = false;
-            d.failedAt = VoiceDiagnostics.Stage.SPEAKER; d.reason = "confirmação pede toque"; diagnostics.add(d); keepTurns();
-            view.onError(TOUCH);
+            diagnostics.add(d); keepTurns();
             afterLive("confirmação pede toque");
             return;
         }
@@ -1266,6 +1290,7 @@ final class VoiceStack {
             Listener l = listener;
             if (l != null) keepGain(l);     // Android may end the app without telling it
             if (t != null) { dictation = null; d.reason = "ditado"; t.measured(d); t.text(text); }
+            else if (needsTouch(text, d)) { keepTurns(); states.to(restingState(), "confirmação pede toque"); }
             else { keepTurns(); answer(text, d); }
             control(() -> { closeAfterTurn(); settleNow("turno entregue"); });
         }
@@ -1412,6 +1437,7 @@ final class VoiceStack {
                 view.onStage("");
                 if (r == null) view.onError(FAILED);
                 else {
+                    answered(r);
                     view.onAnswer(r);
                     synchronized (speechLock) { if (turns.get() == turn) told = r; }
                     if (lost || out == null) view.onUnheard(r);
