@@ -428,6 +428,7 @@ public final class MainActivity extends Activity {
             case "Execuções": return executions();
             case "Desempenho": return performance();
             case "Diagnóstico": return diagnostics();
+            case PhoneTest.SCREEN: return PhoneTest.build(this, core);
             case "Biblioteca": return library();
             case "Pesquisa online": return online();
             case Navigation.MEMORY: headerAction(R.drawable.ic_download, "Exportar ou importar", v -> show("Cópias")); return memories();
@@ -789,6 +790,8 @@ public final class MainActivity extends Activity {
     }
 
     void refresh() { runOnUiThread(() -> show(current)); }
+    boolean showing(String screen) { return screen.equals(current); }
+    void refreshIf(String screen) { if (screen.equals(current)) refresh(); }
 
     /** Scrollable page with padding. Returns the inner column. */
     LinearLayout page(View[] outRoot) {

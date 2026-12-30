@@ -105,13 +105,15 @@ class AppPolicy(unittest.TestCase):
     def test_adb_entry_exists_only_in_the_test_build_and_only_for_adb(self):
         self.assertNotIn("TestEntry", (ROOT / "app/src/main/AndroidManifest.xml").read_text(encoding="utf-8"))
         extra = (ROOT / "app/src/debug/AndroidManifest.xml").read_text(encoding="utf-8")
-        self.assertEqual(re.findall(r'android:name="(\.\w+)"', extra), [".TestEntry"])
-        self.assertIn('android:permission="android.permission.DUMP"', extra)
+        self.assertNotIn("TestProbe", (ROOT / "app/src/main/AndroidManifest.xml").read_text(encoding="utf-8"))
+        entries = {c.get(ANDROID + "name"): c.get(ANDROID + "permission") for c in ET.fromstring(extra).find("application")}
+        self.assertEqual(entries, {".TestEntry": "android.permission.DUMP", ".TestProbe": "android.permission.DUMP"})
         self.assertNotIn("uses-permission", extra)
 
 
 EXPORTED = {
     ".MainActivity", ".BridgeService", ".AssistantService", ".AssistantSessionService", ".Dictate", ".AssistEntry", ".ListenTile", ".ShareEntry",
+    ".OtherEdition",   # o ELONEXT e o ELONEXT TESTE no mesmo celular: confere quem mandou e só pausa a escuta (OtherEditionTest)
 }
 
 if __name__ == "__main__":

@@ -99,6 +99,7 @@ public final class Navigation {
         new Section("Avançado", "",
             item("Desempenho", "Controle de recursos", "Perfis, jogos e economia"),
             item("Diagnóstico", "Diagnóstico", "Como estou e o que fazer"),
+            item("Testar neste celular", "Testar neste celular", "Três minutos, falando comigo"),
             item(SETUP, "Refazer a configuração", "Nomes, voz e permissões"))));
 
     /** The screen a name opens: known screens as they are, names of older versions where they live now, the rest at home. */

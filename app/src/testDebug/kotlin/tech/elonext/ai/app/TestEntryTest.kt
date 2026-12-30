@@ -21,6 +21,7 @@ class TestEntryTest {
         val app = RuntimeEnvironment.getApplication()
         val i = app.packageManager.getActivityInfo(ComponentName(app, TestEntry::class.java), 0)
         assertEquals(android.Manifest.permission.DUMP, i.permission)
+        assertEquals(android.Manifest.permission.DUMP, app.packageManager.getReceiverInfo(ComponentName(app, TestProbe::class.java), 0).permission)
     }
 
     @Test fun `o pedido vai pela memoria do processo e nunca dentro do Intent`() {
