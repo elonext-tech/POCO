@@ -420,7 +420,7 @@ final class VoiceStack {
         return pack.missing() == null ? "o microfone não está pronto" : pack.missing();
     }
 
-    static final String CALL_NEEDS_PACK = "Este nome precisa da sua gravação: grave 3 vezes em Ajustes › Voz e fala, ou instale o pacote Voz sem internet em Ajustes › Armazenamento. Sem isso, use a bolha, o atalho ou me escolha como assistente do celular.";
+    static final String CALL_NEEDS_PACK = "Este nome precisa da sua gravação: grave 3 vezes em Ajustes › Voz e personalidade › Voz e fala, ou instale o pacote Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento. Sem isso, use a bolha, o atalho ou me escolha como assistente do celular.";
 
     private WakeSpotter spotter() {
         synchronized (speechLock) {
@@ -691,7 +691,7 @@ final class VoiceStack {
      */
     java.util.List<tech.elonext.ai.voice.FileTranscriber.Segment> transcribeFile(tech.elonext.ai.voice.FileTranscriber.PcmSource src,
             tech.elonext.ai.voice.FileTranscriber.Progress progress, java.util.function.BooleanSupplier cancelled) throws java.io.IOException {
-        if (!recognitionInstalled()) throw new java.io.IOException("instale o pacote Voz sem internet em Ajustes › Armazenamento");
+        if (!recognitionInstalled()) throw new java.io.IOException("instale o pacote Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento");
         recording = true;
         try { return transcribeLoaded(src, progress, cancelled); } finally { recorded(); }
     }
@@ -1149,7 +1149,7 @@ final class VoiceStack {
         boolean over = asr.failures >= 3;
         if (dictation == null && over) {
             asr.failures = 0;
-            view.onError("Ouvi, mas a parte que entende a fala não está funcionando agora. Abra Ajustes › Voz e fala, ou escreva o pedido.");
+            view.onError("Ouvi, mas a parte que entende a fala não está funcionando agora. Abra Ajustes › Voz e personalidade › Voz e fala, ou escreva o pedido.");
             stop();
             view.onState("o reconhecimento parou");
             return;
@@ -1405,7 +1405,7 @@ final class VoiceStack {
     private void calledAndDeaf() {
         Listener l = listener;
         if (l != null) l.endSession();
-        String why = "Ouvi você me chamar, mas ainda não entendo o pedido. " + (phoneCanHelp() ? "Permita o reconhecimento do celular em Ajustes › Voz e fala" : "Instale o pacote Voz sem internet em Ajustes › Armazenamento") + ", ou escreva para mim.";
+        String why = "Ouvi você me chamar, mas ainda não entendo o pedido. " + (phoneCanHelp() ? "Permita o reconhecimento do celular em Ajustes › Voz e personalidade › Voz e fala" : "Instale o pacote Voz sem internet em Ajustes › Dispositivos e atualizações › Armazenamento") + ", ou escreva para mim.";
         view.onError(why);
         if (!spokenAnswers() || busy || speaking()) return;
         SpokenOutput out = mouthSoon();
@@ -1670,7 +1670,7 @@ final class VoiceStack {
      * is kept (sealed in the Keystore), never the audio.
      */
     void enrollSpeaker(EnrollStep ui) throws InterruptedException {
-        if (!speakerInstalled()) { ui.onProblem("Falta a parte que reconhece vozes. Baixe em Ajustes › Armazenamento e volte aqui.", null); return; }
+        if (!speakerInstalled()) { ui.onProblem("Falta a parte que reconhece vozes. Baixe em Ajustes › Dispositivos e atualizações › Armazenamento e volte aqui.", null); return; }
         boolean wasListening = listening() && handsFree;
         recording = true;
         try {

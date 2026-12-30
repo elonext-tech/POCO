@@ -23,8 +23,8 @@ final class VisionAnswer {
         if (!"read".equals(action) && core.nexus.connected()) return null;
         boolean read = "read".equals(action), reads = core.vision().ocrModel() != null;
         if (core.vision().understandingAvailable() || (read ? reads : SceneEyes.installed(core, "objects") != null)) return null;
-        return "read".equals(action) ? "Para eu ler o que está escrito, baixe a leitura de textos em Ajustes › Armazenamento."
-            : "Para eu descrever o que vejo, conecte à NEXUS em Ajustes. Para reconhecer objetos sem internet, baixe \"Objetos pela câmera\" em Ajustes › Armazenamento.";
+        return "read".equals(action) ? "Para eu ler o que está escrito, baixe a leitura de textos em Ajustes › Dispositivos e atualizações › Armazenamento."
+            : "Para eu descrever o que vejo, conecte à NEXUS em Ajustes. Para reconhecer objetos sem internet, baixe \"Objetos pela câmera\" em Ajustes › Dispositivos e atualizações › Armazenamento.";
     }
 
     /**

@@ -25,7 +25,7 @@ public final class ProcessEnd {
     /** What helps in that case; "" when nothing the owner does changes it. */
     public static String advice(int reason) {
         switch (reason) {
-            case 2: case 9: case 13: case 14: return "Em Ajustes › Permissões, deixe a bateria do ELONEXT sem restrições; em celulares Xiaomi, ligue também o Início automático.";
+            case 2: case 9: case 13: case 14: return "Em Ajustes › Privacidade e permissões, deixe a bateria do ELONEXT sem restrições; em celulares Xiaomi, ligue também o Início automático.";
             case 3: return "Feche jogos e aplicativos pesados.";
             default: return "";
         }

@@ -27,7 +27,7 @@ public final class AskPermission extends Activity {
         boolean notices = NOTICES.equals(asked);
         if (results.length > 0) Toast.makeText(this, ok ? (notices ? "Liberado. Os lembretes vão aparecer na hora." : "Liberado. Pode pedir de novo.")
             : FINE.equals(asked) && PlaceWatcher.approximate(this) ? "Só a localização aproximada foi liberada. As rotinas por lugar precisam da precisa."
-            : notices ? "Sem isso, os lembretes não aparecem na hora. Você pode mudar em Ajustes › Permissões." : "Sem essa permissão eu não consigo fazer isso. Você pode mudar em Ajustes › Permissões.", Toast.LENGTH_LONG).show();
+            : notices ? "Sem isso, os lembretes não aparecem na hora. Você pode mudar em Ajustes › Privacidade e permissões." : "Sem essa permissão eu não consigo fazer isso. Você pode mudar em Ajustes › Privacidade e permissões.", Toast.LENGTH_LONG).show();
         finish();
     }
 

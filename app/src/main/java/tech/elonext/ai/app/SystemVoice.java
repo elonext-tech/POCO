@@ -254,7 +254,7 @@ final class SystemVoice implements UtteranceOutput.Engine {
             for (Voice v : all) if (v.getName().equals(best.name) && t.setVoice(v) == TextToSpeech.SUCCESS) { voice = best.name; return true; }
             failed.add(engine + "/" + best.name);
         }
-        if (VoiceChoice.onlyNetwork(options) && !network.getAsBoolean()) { problem = "A voz em português deste celular usa a internet. Libere em Ajustes › Voz e fala ou baixe uma voz."; return false; }
+        if (VoiceChoice.onlyNetwork(options) && !network.getAsBoolean()) { problem = "A voz em português deste celular usa a internet. Libere em Ajustes › Voz e personalidade › Voz e fala ou baixe uma voz."; return false; }
         if (failed.contains(engine + "/") || !options.isEmpty()) return false;     // no list of voices: only the language can be asked
         voice = "";
         int has = t.setLanguage(new Locale("pt", "BR"));

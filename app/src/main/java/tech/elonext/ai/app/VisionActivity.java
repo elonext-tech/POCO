@@ -410,7 +410,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
         if (looking) core.vision().cancel();
         ui.removeCallbacks(idle);
         OwnerRecognition owner = new OwnerRecognition(core);
-        String no = !front ? "Para conferir sua presença eu uso a câmera da frente." : owner.model() == null ? "Para isso, baixe o reconhecimento do dono em Ajustes › Armazenamento."
+        String no = !front ? "Para conferir sua presença eu uso a câmera da frente." : owner.model() == null ? "Para isso, baixe o reconhecimento do dono em Ajustes › Dispositivos e atualizações › Armazenamento."
             : !owner.store.exists() ? tech.elonext.ai.vision.owner.OwnerMatcher.Verdict.NOT_ENROLLED.message : null;
         action = "look";
         question = null;
@@ -453,7 +453,7 @@ public final class VisionActivity extends Activity implements TextureView.Surfac
     private void beginEnrollment() {
         String why = null;
         if (consentAt <= 0) why = "O cadastro do rosto começa em Capacidades › Identidade › Meu rosto, depois que você concorda.";
-        else if (new OwnerRecognition(core).model() == null) why = "Para cadastrar seu rosto, baixe o reconhecimento do dono em Ajustes › Armazenamento.";
+        else if (new OwnerRecognition(core).model() == null) why = "Para cadastrar seu rosto, baixe o reconhecimento do dono em Ajustes › Dispositivos e atualizações › Armazenamento.";
         if (why != null) { action = "look"; state.setText(why); String w = why; core.ioThread.execute(() -> VisionAnswer.speak(core, w)); rest(); return; }
         enrolling = new OwnerEnrollment(OwnerConsent.given(consentAt), OwnerRecognition.modelId(new OwnerRecognition(core).model()), OwnerEnrollment.SAMPLES);
         String first = "Cadastro do rosto: 5 fotos, só você na imagem. " + enrolling.prompt() + " Toque na imagem para cada foto.";

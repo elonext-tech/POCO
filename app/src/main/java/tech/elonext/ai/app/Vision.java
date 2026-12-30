@@ -91,7 +91,7 @@ final class Vision {
         String mime = DocumentParser.mimeOf(name);
         String title = name.replaceAll("^.*[/\\\\]", "").replaceAll("\\.[^.]+$", "");
         try (Session ocr = open(); PageSource src = "application/pdf".equals(mime) ? new PdfSource(core.context.getCacheDir(), data) : new ImageSource(data)) {
-            if (ocr == null && !"application/pdf".equals(mime)) throw new IOException("para ler imagens, baixe \"" + ModelNames.READING + "\" em Ajustes › Armazenamento");
+            if (ocr == null && !"application/pdf".equals(mime)) throw new IOException("para ler imagens, baixe \"" + ModelNames.READING + "\" em Ajustes › Dispositivos e atualizações › Armazenamento");
             PageReader.Result r = new PageReader(ocr == null ? null : ocr.engine::read, MAX_PIXELS).read(title, mime, src, cancelled, progress);
             if (r.parsed.sections.isEmpty()) {
                 return "sem texto legível: " + title + (AppEdition.test() ? " — " + r.stats.summary() : "") + (r.stats.warnings.isEmpty() ? "" : ". " + r.stats.warnings.get(0));
@@ -169,7 +169,7 @@ final class Vision {
     /** Reads the text of one image without storing anything (quick read). */
     OcrPage readImage(byte[] data) throws IOException {
         try (Session ocr = open()) {
-            if (ocr == null) throw new IOException("baixe \"" + ModelNames.READING + "\" em Ajustes › Armazenamento");
+            if (ocr == null) throw new IOException("baixe \"" + ModelNames.READING + "\" em Ajustes › Dispositivos e atualizações › Armazenamento");
             RgbImage img = ImageSource.decode(data, MAX_PIXELS);
             return ocr.engine.read(img);
         }

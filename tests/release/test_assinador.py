@@ -141,6 +141,19 @@ class Assinador(unittest.TestCase):
         dado = s.com_modelos(s.leve_de_teste()); os.makedirs(s.pasta, exist_ok=True); m = s.pasta + "/modelos.zip"; os.path.exists(m) and os.remove(m); s.poe(dado); r = s.roda(); s.assertEqual(r.returncode, 0, r.stderr); pronto = b"".join(s.envios[i] for i in sorted(s.envios))
         with zipfile.ZipFile(io.BytesIO(pronto)) as z: s.assertEqual(z.read("assets/modelos/m1.d/a.onnx"), s.modelo); s.assertEqual(len(z.namelist()), len(set(z.namelist())))
 
+    def entrega(s, dado, soma=None, **o):
+        f = s.d.name + "/kit.apk"; os.makedirs(s.pasta, exist_ok=True)
+        with open(f, "wb") as w: w.write(dado)
+        return s.java("entregar", s.url, s.pasta, f, soma or sha(dado), "Primeira versão.", entrada=f"{TOKEN}\n{s.d.name}/k.jks\nteste\n{SENHA}\n", **o)
+
+    def test_o_apk_do_kit_sai_com_a_chave_oficial_e_so_com_a_soma_certa(s):
+        dado = s.com_modelos(s.leve_de_teste()); r = s.entrega(dado, "0" * 64); s.assertEqual(r.returncode, 1); s.assertIn("não é o que foi conferido", r.stderr); r = s.entrega(dado, cert="0" * 64); s.assertIn("não é a chave oficial", r.stderr); s.assertEqual((s.publicadas, s.envios), ([], {}))
+        r = s.entrega(dado)
+        if s.canal != "stable": s.assertEqual(r.returncode, 1); s.assertIn("não é o deste canal", r.stderr); s.assertEqual(s.envios, {}); return
+        s.assertEqual(r.returncode, 0, r.stderr); p = s.publicadas[0]; s.assertEqual((p["channel"], p["platform"], p["notes"], "version_name" in p), ("stable", "android", "Primeira versão.", False)); f = s.d.name + "/pronto.apk"
+        with open(f, "wb") as w: w.write(b"".join(s.envios[i] for i in sorted(s.envios)))
+        v = subprocess.run(["java", "-jar", JAR, "verify", "--print-certs", f], capture_output=True, text=True); s.assertIn(s.cert, v.stdout); s.assertFalse([x for x in os.listdir(s.pasta) if x.endswith(".tmp")])
+
     def test_modelo_trocado_ou_pacote_opcional_dentro_da_compilacao_nao_passa(s):
         dado = s.leve_de_teste(); certo, s.modelo = s.modelo, b"trocado"; s.poe(s.com_modelos(dado)); s.recusa("não é o do catálogo"); s.modelo = certo; s.poe(s.com_modelos(dado, {"assets/modelos/p1.d/a.onnx": certo})); s.recusa("não é o do catálogo")
 
@@ -170,7 +183,7 @@ class Assinador(unittest.TestCase):
 
     @unittest.skipIf(os.name == "nt", "é do Termux")
     def test_no_celular_configura_uma_vez_e_depois_roda_sozinho(s):
-        kit, casa = s.d.name + "/kit-celular", s.d.name + "/casa"; os.makedirs(kit, exist_ok=True); os.makedirs(casa, exist_ok=True); s.poe(s.leve_de_teste()); origem = RAIZ + "/tools/release/assinador/celular/"
+        kit, casa = s.d.name + "/kit-celular", s.d.name + "/casa"; os.makedirs(kit, exist_ok=True); os.makedirs(casa, exist_ok=True); s.poe(s.com_modelos(s.leve_de_teste())); origem = RAIZ + "/tools/release/assinador/celular/"
         subprocess.run(["jar", "--create", "--file", kit + "/assinador.jar", "-C", s.d.name + "/c", "."], check=True, capture_output=True)
         for f in (JAR, origem + "configurar.sh", origem + "rodar.sh", s.d.name + "/teste.keystore"): shutil.copy(f, kit)
         with open(kit + "/SHA256SUMS", "w") as l: subprocess.run(["sha256sum", "assinador.jar", "apksigner.jar"], cwd=kit, check=True, stdout=l)
@@ -179,11 +192,16 @@ class Assinador(unittest.TestCase):
         with open(agenda, "w") as l: l.write('#!' + shutil.which("bash") + '\n[ -x "$4" ] && echo "Scheduling Job $2: $4 - response 1"\n')
         os.chmod(agenda, 0o700)
         def roda(*a, senha=SENHA): return subprocess.run(["bash", *a], input=senha + "\n", capture_output=True, text=True, env=env)
-        r = roda(kit + "/configurar.sh", s.d.name + "/k.jks", s.d.name + "/base.apk", senha="errada"); s.assertNotEqual(r.returncode, 0); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))
-        r = roda(kit + "/configurar.sh", s.d.name + "/k.jks", s.d.name + "/base.apk"); tudo = r.stdout + r.stderr
+        r = roda(kit + "/configurar.sh", s.d.name + "/k.jks", senha="errada"); s.assertNotEqual(r.returncode, 0); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))
+        r = roda(kit + "/configurar.sh", s.d.name + "/k.jks"); tudo = r.stdout + r.stderr
         s.assertEqual(r.returncode, 0, tudo); s.assertIn("ABCD-2345", tudo); s.assertEqual(len(s.publicadas), 1, tudo); s.assertNotIn(SENHA, tudo); s.assertNotIn(TOKEN, tudo); s.assertIn("Ligada.", tudo)
         for f in ("senha", "credencial", "config"): s.assertEqual(os.stat(f"{casa}/.elonext-assinador/{f}").st_mode & 0o077, 0, f)
         r = roda(casa + "/.elonext-assinador/rodar.sh"); s.assertEqual(r.returncode, 0, r.stderr); s.assertEqual(len(s.publicadas), 2)
+        if s.canal == "stable":   # o APK oficial dentro do kit: publicado na mesma rodada, e só com a soma do kit
+            with open(kit + "/ELONEXT-sem-assinatura.apk", "wb") as w: w.write(s.com_modelos(s.leve_de_teste(b"kit")))
+            r = roda(kit + "/configurar.sh", s.d.name + "/k.jks"); s.assertNotEqual(r.returncode, 0); s.assertIn("sem a soma", r.stderr); s.assertEqual(len(s.publicadas), 2)
+            with open(kit + "/SHA256SUMS", "a") as l: subprocess.run(["sha256sum", "ELONEXT-sem-assinatura.apk"], cwd=kit, check=True, stdout=l)
+            s.fila = []; r = roda(kit + "/configurar.sh", s.d.name + "/k.jks"); s.assertEqual(r.returncode, 0, r.stderr); s.assertIn("PUBLICADO o ELONEXT oficial", r.stderr); s.assertEqual((len(s.publicadas), s.publicadas[-1]["channel"]), (3, "stable")); s.assertNotIn(SENHA, r.stdout + r.stderr)
         r = roda(kit + "/configurar.sh", "--retirar"); s.assertEqual(r.returncode, 0, r.stderr); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))
 
 

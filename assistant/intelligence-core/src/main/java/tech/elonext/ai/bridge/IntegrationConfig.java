@@ -56,7 +56,7 @@ public final class IntegrationConfig {
         a.put("serviceChecksClient", "o ELONEXT lê pacote e certificado do chamador pelo Android; app com vários signatários ou uid compartilhado é recusado");
         a.put("pairing", Arrays.<Object>asList(
             "o app chama hello() com as capacidades que pede e fica PENDING, sem nenhuma",
-            "o proprietário aprova em ELONEXT › Ajustes › Privacidade › Aplicativos conectados, conferindo pacote e certificado, e marca capacidade por capacidade",
+            "o proprietário aprova em ELONEXT › Ajustes › Privacidade e permissões › Aplicativos conectados, conferindo pacote e certificado, e marca capacidade por capacidade",
             "a aprovação vale para o par pacote + certificado; outro certificado com o mesmo pacote começa de novo como PENDING, e o pacote do JARVIS só é aceito com o certificado oficial dele",
             "negar ou revogar tira todas as capacidades na hora; o próximo pedido recebe not_approved"));
         a.put("withoutApproval", "contract(), status() e health() respondem só dados não pessoais; ask(), askImage(), vocabulary(), suggestVocabulary() e currentSubject() são recusados");

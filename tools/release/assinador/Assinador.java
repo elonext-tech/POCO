@@ -31,6 +31,8 @@ import java.util.zip.*;
  * preparar BASE PASTA: guarda os modelos do último APK completo, para não baixá-los nem enviá-los de novo.
  * parear SERVIDOR NOME: pede a autorização; escreve o código em stderr e a credencial em stdout.
  * conferir: lê de stdin o caminho da chave, o alias e a senha. esperar SERVIDOR: lê a credencial e espera o dono autorizar.
+ * entregar SERVIDOR PASTA APK SOMA NOVIDADES: assina e publica no Stable o APK que veio dentro do kit, só se ele tiver a soma dada. É a primeira
+ * versão oficial, ou uma saída com o GitHub parado: quem responde pela origem é o kit entregue ao dono. Lê de stdin o mesmo que rodar.
  * rodar SERVIDOR PASTA: lê de stdin, uma por linha, a credencial, o caminho da chave, o alias e a senha.
  */
 public final class Assinador {
@@ -50,6 +52,7 @@ public final class Assinador {
                 case "esperar": esperar(a[1]); break;
                 case "conferir": { String[] l = linhas(3); chave(Path.of(l[0]), l[1], l[2].toCharArray()); diz("Chave oficial conferida."); break; }
                 case "juntar": juntar(Path.of(a[1]), Path.of(a[2]), Path.of(a[3])); break;
+                case "entregar": entregar(a[1], Path.of(a[2]), Path.of(a[3]), a[4], a[5]); break;
                 case "rodar": rodar(a[1], Path.of(a[2])); break;
                 default: throw new Recusa("Use: preparar, parear ou rodar.");
             }
@@ -78,6 +81,16 @@ public final class Assinador {
         }
         diz(falhou ? "Terminou com recusa." : "Em dia."); if (falhou) System.exit(1);
     }
+    static void entregar(String servidor, Path pasta, Path apk, String soma, String novidades) throws Exception {
+        registro = pasta.resolve("registro.txt"); String[] l = linhas(4); ApkSigner.SignerConfig oficial = chave(Path.of(l[1]), l[2], l[3].toCharArray());
+        if (!hex(apk).equals(soma)) throw new Recusa("o APK do kit não é o que foi conferido."); Path junto = pasta.resolve("junto.tmp"), pronto = pasta.resolve("ELONEXT.apk");
+        try { doAndroid(apk, PACOTE, -1); juntar(apk, pasta, junto); assina(junto, pronto, oficial, CERT); envia(servidor, l[0], pronto, "android", "stable", null, novidades); diz("PUBLICADO o ELONEXT oficial. SHA-256 " + hex(pronto)); } finally { Files.deleteIfExists(junto); }
+    }
+    /** O que está dentro do APK: o aplicativo do canal, a versão anunciada (-1 não confere) e nada de depuração. */
+    static void doAndroid(Path apk, String pacote, long codigo) throws Exception {
+        ByteBuffer m = new Zip(apk).manifesto(); if (!pacote.equals(ApkUtils.getPackageNameFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)))) throw new Recusa("o aplicativo de dentro não é o deste canal.");
+        if (codigo >= 0 && ApkUtils.getLongVersionCodeFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)) != codigo) throw new Recusa("a versão de dentro do APK é outra."); if (ApkUtils.getDebuggableFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN))) throw new Recusa("é uma compilação de depuração.");
+    }
     static ApkSigner.SignerConfig chave(Path arquivo, String alias, char[] senha) throws Exception { return chave(arquivo, alias, senha, CERT, "Esta não é a chave oficial. Nada foi assinado."); }
     /** A senha desta é a padrão do Android: quem guarda o aplicativo de teste é o arquivo, que não vai para o repositório. */
     static ApkSigner.SignerConfig deTeste(Path pasta) throws Exception {
@@ -99,8 +112,7 @@ public final class Assinador {
             try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(leve))) { for (Object h : (List<?>) b.get("hashes")) { byte[] p = bytes(servidor + "/v1/publisher/builds/" + h, credencial); if (!hex(p).equals(h)) throw new Recusa("um pedaço chegou diferente."); out.write(p); } }
             if (Files.size(leve) != tamanho || !hex(leve).equals(soma)) throw new Recusa("o arquivo não é o que o GitHub declarou.");
             if (plataforma.equals("android")) {
-                Zip z = new Zip(leve); ByteBuffer m = z.manifesto(); if (!pacote.equals(ApkUtils.getPackageNameFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)))) throw new Recusa("o aplicativo de dentro não é o deste canal.");
-                if (ApkUtils.getLongVersionCodeFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN)) != codigo) throw new Recusa("a versão de dentro do APK é outra."); if (ApkUtils.getDebuggableFromBinaryAndroidManifest(m.duplicate().order(ByteOrder.LITTLE_ENDIAN))) throw new Recusa("é uma compilação de depuração.");
+                doAndroid(leve, pacote, codigo);
                 juntar(leve, pasta, junto); if (canal.equals("stable")) assina(junto, pronto, oficial, CERT); else assina(junto, pronto, deTeste(pasta), CERT_TESTE);
             } else Files.move(leve, pronto, StandardCopyOption.REPLACE_EXISTING);
             envia(servidor, credencial, pronto, plataforma, canal, nome, (String) b.get("notes")); diz("PUBLICADA " + plataforma + " " + nome + " no canal " + canal + ". SHA-256 " + hex(pronto));

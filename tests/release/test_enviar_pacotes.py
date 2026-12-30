@@ -26,7 +26,7 @@ class Falsa(http.server.BaseHTTPRequestHandler):
             c.partes = {i: None for i in c.tem}; return self.diz(200, {"id": "pk_1", "part_size": e.PARTE, "have": c.tem})
         if self.command == "PUT":
             i = int(self.path.split("part=")[1])
-            if sha(corpo) != c.b["hashes"][i]: return self.diz(400, {})
+            if sha(corpo) != c.b["hashes"][i] or self.headers["x-sha256"] != sha(corpo): return self.diz(400, {})
             c.partes[i] = corpo; return self.diz(200, {"ok": True})
         acao = json.loads(corpo)["action"]
         if len(c.partes) != len(c.b["hashes"]): return self.diz(409, {"error": "O envio ainda não terminou."})

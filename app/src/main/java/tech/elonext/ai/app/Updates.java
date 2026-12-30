@@ -225,7 +225,7 @@ final class Updates {
     }
 
     private void state(MainActivity a, LinearLayout col) {
-        Ui.intro(col, null, "Versões novas do ELONEXT. A instalada está em Ajustes › Sobre o ELONEXT.");
+        Ui.intro(col, null, "Versões novas do ELONEXT. A instalada está em Ajustes › Ajuda › Sobre o ELONEXT.");
         if (!official(a)) Ui.add(col, Ui.body(a, "Este é o ELONEXT TESTE. Ele fica ao lado do oficial, com dados separados."));
         NexusUpdate n = newer();
         if (step == Step.DOWNLOADING || step == Step.INSTALLING) {

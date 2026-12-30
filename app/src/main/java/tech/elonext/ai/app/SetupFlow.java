@@ -127,7 +127,7 @@ final class SetupFlow {
                 } else if (missing.isEmpty()) question("Ouvir e falar", "A voz sem internet já está instalada. Falta só você liberar o microfone; o som fica no aparelho.");
                 else {
                     question("Ouvir e falar", "Uso o reconhecimento e a voz do seu celular. Libere o microfone para falar comigo.");
-                    Ui.add(box, Ui.muted(a, "Se quiser, instale depois os pacotes de voz (" + Ui.size(MainActivity.downloads(missing)) + ") em Ajustes › Armazenamento: ouço os pedidos sem internet, atendo por qualquer nome e falo com as vozes próprias. São opcionais."));
+                    Ui.add(box, Ui.muted(a, "Se quiser, instale depois os pacotes de voz (" + Ui.size(MainActivity.downloads(missing)) + ") em Ajustes › Dispositivos e atualizações › Armazenamento: ouço os pedidos sem internet, atendo por qualquer nome e falo com as vozes próprias. São opcionais."));
                 }
                 if (!a.hasMic()) Ui.add(box, Ui.button(a, "Liberar o microfone", true, v -> a.withMic(this::draw)));
                 break;
@@ -220,7 +220,7 @@ final class SetupFlow {
             default: {
                 question("Tudo pronto", "Comandos, agenda, memória e leitura funcionam no celular, sem internet. " + (core.factory.busy() ? "Ainda estou colocando as últimas partes no lugar. " : "") + "Para perguntas de conhecimento, conecte à NEXUS, a central do ELONEXT.");
                 core.nexus.card(a, box);
-                Ui.add(box, Ui.muted(a, "É opcional. Você pode conectar depois em Ajustes › NEXUS."));
+                Ui.add(box, Ui.muted(a, "É opcional. Você pode conectar depois em Ajustes › Sincronização NEXUS."));
                 next = "Concluir";
             }
         }
