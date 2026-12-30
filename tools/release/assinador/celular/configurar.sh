@@ -36,6 +36,14 @@ sed -i "1s|.*|#!$(command -v bash)|" "$pasta/rodar.sh"; chmod 700 "$pasta/rodar.
 [ ! -f "$aqui/teste.keystore" ] || cp "$aqui/teste.keystore" "$pasta/"
 assinador() { java ${ELX_OPCOES:-} -Xmx512m -cp "$pasta/apksigner.jar:$pasta/assinador.jar" Assinador "$@"; }
 
+# O APK é guardado na área privada antes de tudo: o que for assinado é esta cópia, conferida de novo com a soma.
+kit="$pasta/versoes/oficial.tmp"; soma=""; trap 'rm -f "$kit"' EXIT
+if [ -f "$aqui/ELONEXT-sem-assinatura.apk" ]; then
+  soma=$(awk '$2 == "ELONEXT-sem-assinatura.apk" { print $1 }' "$aqui/SHA256SUMS"); [ -n "$soma" ] || para "o APK do kit está sem a soma."
+  cp "$aqui/ELONEXT-sem-assinatura.apk" "$kit"
+  echo "Este kit publica o ELONEXT oficial. Compare a soma com a da mensagem que trouxe o kit; se for outra, pare com Ctrl+C:"; echo "  $soma"
+else echo "Este kit não traz o APK oficial: ele só liga a assinatura das próximas versões."; fi
+
 echo "1 de 3. Digite a senha da chave. Ela não aparece na tela."
 IFS= read -rs senha; echo
 printf '%s\n' "$CHAVE" "$ALIAS" "$senha" | assinador conferir
@@ -46,11 +54,15 @@ assinador parear "$SERVIDOR" "Celular" > "$pasta/credencial"
 assinador esperar "$SERVIDOR" < "$pasta/credencial"
 printf 'CHAVE=%q\nALIAS=%q\nSERVIDOR=%q\n' "$CHAVE" "$ALIAS" "$SERVIDOR" > "$pasta/config"
 
-# A soma vem de SHA256SUMS, já conferido acima.
-if [ -f "$aqui/ELONEXT-sem-assinatura.apk" ]; then
+# Rodar de novo não publica a mesma versão outra vez, e uma recusa aqui não impede as próximas.
+saiu=0
+if [ -n "$soma" ] && [ "$(cat "$pasta/entregue" 2> /dev/null || true)" = "$soma" ]; then echo "O ELONEXT oficial deste kit já foi publicado."
+elif [ -n "$soma" ]; then
   echo "Assinando e publicando o ELONEXT oficial. Pode levar alguns minutos."
-  soma=$(awk '$2 == "ELONEXT-sem-assinatura.apk" { print $1 }' "$aqui/SHA256SUMS"); [ -n "$soma" ] || para "o APK do kit está sem a soma."
-  cat "$pasta/credencial" <(printf '%s\n%s\n' "$CHAVE" "$ALIAS") "$pasta/senha" | assinador entregar "$SERVIDOR" "$pasta/versoes" "$aqui/ELONEXT-sem-assinatura.apk" "$soma" "$(cat "$aqui/NOVIDADES.txt" 2> /dev/null || true)"
+  exec 9> "$pasta/trava"; flock 9   # a verificação de hora em hora usa a mesma pasta
+  if cat "$pasta/credencial" <(printf '%s\n%s\n' "$CHAVE" "$ALIAS") "$pasta/senha" | assinador entregar "$SERVIDOR" "$pasta/versoes" "$kit" "$soma" "$(cat "$aqui/NOVIDADES.txt" 2> /dev/null || true)"; then echo "$soma" > "$pasta/entregue"
+  else saiu=1; echo "O ELONEXT oficial NÃO foi publicado. O motivo está acima."; fi
+  exec 9>&-
 fi
 
 echo "3 de 3. Ligando a verificação de hora em hora."
@@ -63,3 +75,4 @@ else
 fi
 echo "Conferindo se há outra versão aprovada."
 bash "$pasta/rodar.sh"
+exit "$saiu"

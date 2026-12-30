@@ -57,7 +57,7 @@ public final class Assinador {
                 default: throw new Recusa("Use: preparar, parear ou rodar.");
             }
         } catch (Recusa x) { diz("PAROU: " + x.getMessage()); System.exit(1); }
-        catch (IOException x) { diz("Sem conexão ou arquivo ilegível (" + x.getClass().getSimpleName() + "). Tento de novo na próxima vez."); System.exit(2); }
+        catch (IOException x) { diz("Sem conexão ou arquivo ilegível (" + x.getClass().getSimpleName() + "). " + (a[0].equals("rodar") ? "Tento de novo na próxima vez." : "Rode de novo quando a internet voltar.")); System.exit(2); }
     }
     static final class Recusa extends RuntimeException { private static final long serialVersionUID = 1; Recusa(String m) { super(m); } }
     static void diz(String t) { System.err.println(t); if (registro != null) try { Files.writeString(registro, LocalDateTime.now().withNano(0) + "  " + t + "\n", StandardOpenOption.CREATE, StandardOpenOption.APPEND); } catch (IOException ignored) { /* sem registro, continua na tela */ } }
@@ -118,7 +118,12 @@ public final class Assinador {
             envia(servidor, credencial, pronto, plataforma, canal, nome, (String) b.get("notes")); diz("PUBLICADA " + plataforma + " " + nome + " no canal " + canal + ". SHA-256 " + hex(pronto));
         } finally { Files.deleteIfExists(leve); Files.deleteIfExists(junto); }
     }
+    /** A resposta de um envio pode se perder: se a central recusar porque a versão já existe, vale o que está no ar. */
     static void envia(String servidor, String credencial, Path f, String plataforma, String canal, String nome, String novidades) throws Exception {
+        try { manda(servidor, credencial, f, plataforma, canal, nome, novidades); }
+        catch (Recusa x) { if (!canal.equals("stable") || !x.getMessage().contains("Já existe") || !pede(servidor + "/v1/downloads", "GET", null, null).contains(hex(f))) throw x; diz("Esta mesma versão já está no ar."); }
+    }
+    static void manda(String servidor, String credencial, Path f, String plataforma, String canal, String nome, String novidades) throws Exception {
         long n = Files.size(f); List<Object> somas = new ArrayList<>(); byte[] b;
         try (InputStream in = Files.newInputStream(f)) { while ((b = in.readNBytes(PEDACO)).length > 0) somas.add(hex(b)); }
         Map<String, Object> c = new LinkedHashMap<>(); c.put("platform", plataforma); c.put("channel", canal); c.put("size", n); c.put("sha256", hex(f)); c.put("hashes", somas); c.put("notes", novidades == null ? "" : novidades); if (!plataforma.equals("android")) c.put("version_name", nome);

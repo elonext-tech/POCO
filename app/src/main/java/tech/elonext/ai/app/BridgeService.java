@@ -44,6 +44,7 @@ public final class BridgeService extends Service {
     private final Map<String, IElonextCallback> callbacks = new ConcurrentHashMap<>();
     private final Map<String, IBinder.DeathRecipient> deaths = new ConcurrentHashMap<>();
     private final RequestTracker tracker = new RequestTracker();
+    private static final String CLOSED = "O ELONEXT encerrou o serviço.";
     private final ScheduledExecutorService timers = Executors.newSingleThreadScheduledExecutor(r -> new Thread(r, "elx-bridge-timeout"));
     /** Revision each client declared in hello() ("rev:3"); onProgress goes only to revision 3 and later. */
     private final Map<String, Integer> revisions = new ConcurrentHashMap<>();
@@ -307,11 +308,12 @@ public final class BridgeService extends Service {
         IBinder.DeathRecipient gone = () -> { stop(id); end(id); };
         deaths.put(id, gone);
         try { cb.asBinder().linkToDeath(gone, 0); } catch (RemoteException e) { stop(id); end(id); return false; }   // already dead
-        timers.schedule(() -> {
+        try { timers.schedule(() -> {
             if (tracker.owner(id) == null) return;
             stop(id);
             fail(id, cb, "timeout", "O pedido passou de " + BridgeContract.TIMEOUT_MS / 1000 + " s e foi cancelado.");
-        }, BridgeContract.TIMEOUT_MS, TimeUnit.MILLISECONDS);
+        }, BridgeContract.TIMEOUT_MS, TimeUnit.MILLISECONDS); }
+        catch (java.util.concurrent.RejectedExecutionException e) { fail(id, cb, "cancelled", CLOSED); return false; }   // the service is ending
         return true;
     }
 
@@ -335,12 +337,12 @@ public final class BridgeService extends Service {
     }
 
     private void fail(String id, IElonextCallback cb, String code, String msg) {
-        if (end(id) && cb != null) try { cb.onError(id, code, msg); } catch (RemoteException ignored) { }
+        if (end(id)) try { cb.onError(id, code, msg); } catch (RemoteException ignored) { }
     }
 
     @Override public void onDestroy() {
-        for (String id : new java.util.ArrayList<>(callbacks.keySet())) { stop(id); fail(id, callbacks.get(id), "cancelled", "O ELONEXT encerrou o serviço."); }   // without the timers nothing else would end them
-        timers.shutdownNow();
+        timers.shutdownNow();   // first: a request that arrives now is refused by track() instead of staying without an end
+        for (Map.Entry<String, IElonextCallback> e : new java.util.ArrayList<>(callbacks.entrySet())) { stop(e.getKey()); fail(e.getKey(), e.getValue(), "cancelled", CLOSED); }
         super.onDestroy();
     }
 

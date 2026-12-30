@@ -43,7 +43,7 @@ class Assinador(unittest.TestCase):
     def tearDownClass(c): c.d.cleanup()
 
     def setUp(s):
-        s.envios, s.publicadas, s.tem, s.fila = {}, [], set(), []
+        s.envios, s.publicadas, s.tem, s.fila, s.unica, s.perde = {}, [], set(), [], False, False
         teste = s
         class H(BaseHTTPRequestHandler):
             def log_message(self, *a): pass
@@ -52,6 +52,7 @@ class Assinador(unittest.TestCase):
             def corpo(self): return self.rfile.read(int(self.headers.get("content-length") or 0))
             def do_GET(self):
                 if self.path == "/jwks": return self.responde(teste.jwks)
+                if self.path == "/v1/downloads": return self.responde({"items": teste.publicadas})
                 if self.headers.get("authorization") != "Bearer " + TOKEN: return self.responde({"detail": "não"}, 401)
                 if self.path.startswith("/v1/publisher?"): return self.responde({"state": "on", "builds": teste.fila if "android" in self.path else []})
                 if self.path == "/v1/publisher": return self.responde({"state": "on"})
@@ -62,7 +63,10 @@ class Assinador(unittest.TestCase):
                 b = json.loads(self.corpo())
                 if self.path == "/v1/publisher/pair": return self.responde({"token": TOKEN, "code": "ABCD-2345"})
                 if self.path.endswith("/releases"): teste.pedido = b; return self.responde({"id": "rl_1", "part_size": PARTE, "have": [i for i, h in enumerate(b["hashes"]) if h in teste.tem]})
-                teste.publicadas.append(teste.pedido); self.responde({"ok": True})
+                if teste.pedido in teste.publicadas and teste.unica: return self.responde({"detail": "Já existe uma versão igual ou mais nova publicada."}, 409)
+                teste.publicadas.append(teste.pedido)
+                if teste.perde: teste.perde = False; return self.responde({}, 502)
+                self.responde({"ok": True})
         s.http = ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=s.http.serve_forever, daemon=True).start(); s.url = f"http://127.0.0.1:{s.http.server_port}"
 
     def tearDown(s): s.http.shutdown(); s.http.server_close()
@@ -148,7 +152,7 @@ class Assinador(unittest.TestCase):
 
     def test_o_apk_do_kit_sai_com_a_chave_oficial_e_so_com_a_soma_certa(s):
         dado = s.com_modelos(s.leve_de_teste()); r = s.entrega(dado, "0" * 64); s.assertEqual(r.returncode, 1); s.assertIn("não é o que foi conferido", r.stderr); r = s.entrega(dado, cert="0" * 64); s.assertIn("não é a chave oficial", r.stderr); s.assertEqual((s.publicadas, s.envios), ([], {}))
-        r = s.entrega(dado)
+        s.unica = s.perde = True; r = s.entrega(dado)   # a resposta da publicação se perde, e a repetição acha a própria versão no ar
         if s.canal != "stable": s.assertEqual(r.returncode, 1); s.assertIn("não é o deste canal", r.stderr); s.assertEqual(s.envios, {}); return
         s.assertEqual(r.returncode, 0, r.stderr); p = s.publicadas[0]; s.assertEqual((p["channel"], p["platform"], p["notes"], "version_name" in p), ("stable", "android", "Primeira versão.", False)); f = s.d.name + "/pronto.apk"
         with open(f, "wb") as w: w.write(b"".join(s.envios[i] for i in sorted(s.envios)))
@@ -202,6 +206,7 @@ class Assinador(unittest.TestCase):
             r = roda(kit + "/configurar.sh", s.d.name + "/k.jks"); s.assertNotEqual(r.returncode, 0); s.assertIn("sem a soma", r.stderr); s.assertEqual(len(s.publicadas), 2)
             with open(kit + "/SHA256SUMS", "a") as l: subprocess.run(["sha256sum", "ELONEXT-sem-assinatura.apk"], cwd=kit, check=True, stdout=l)
             s.fila = []; r = roda(kit + "/configurar.sh", s.d.name + "/k.jks"); s.assertEqual(r.returncode, 0, r.stderr); s.assertIn("PUBLICADO o ELONEXT oficial", r.stderr); s.assertEqual((len(s.publicadas), s.publicadas[-1]["channel"]), (3, "stable")); s.assertNotIn(SENHA, r.stdout + r.stderr)
+            r = roda(kit + "/configurar.sh", s.d.name + "/k.jks"); s.assertEqual(r.returncode, 0, r.stderr); s.assertIn("já foi publicado", r.stdout); s.assertEqual(len(s.publicadas), 3)
         r = roda(kit + "/configurar.sh", "--retirar"); s.assertEqual(r.returncode, 0, r.stderr); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))
 
 

@@ -163,8 +163,10 @@ public final class MainActivity extends Activity {
         heading.setPadding(0, 0, 0, 0);
         heading.setSingleLine(true);
         heading.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        heading.setHorizontallyScrolling(false);   // with it on, or without a fixed height, the size is never worked out from the space there is
+        heading.setGravity(Gravity.CENTER_VERTICAL);
         heading.setAutoSizeTextTypeUniformWithConfiguration(16, Math.round(heading.getTextSize() / getResources().getDisplayMetrics().scaledDensity), 1, android.util.TypedValue.COMPLEX_UNIT_SP);   // a long name shrinks before it is cut
-        header.addView(heading, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        header.addView(heading, new LinearLayout.LayoutParams(0, Ui.dp(this, 48), 1));
         headerEnd = Ui.row(this);
         capsule = new GhostCapsule(this, this::still);
         capsule.setOnClickListener(v -> capsuleTapped());
