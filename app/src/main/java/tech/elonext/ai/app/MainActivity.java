@@ -635,6 +635,7 @@ public final class MainActivity extends Activity {
             pending = null; asking();
             if (chatList == null) return;
             closeConfirmation();
+            if (spokenAnswer != null) spokenAnswer.setText("Parei para ouvir o novo pedido.");     // no answer comes for that one
             bubble(true, t, null);
             spokenMeta = new TextView[1];
             spokenAnswer = bubble(false, "…", spokenMeta);
@@ -1522,7 +1523,7 @@ public final class MainActivity extends Activity {
             (w.isEmpty() ? core.prefs.edit().remove("voice_wake") : core.prefs.edit().putString("voice_wake", w)).putBoolean("voice_aec", aec.isChecked()).putBoolean("voice_backchannel", ack.isChecked())
                 .putFloat("voice_speed", SPEEDS[checkedIndex(speed)]).apply();
             vs.setProfile(voices[checkedIndex(speaker)]);
-            toast("Ajustes salvos; valem na próxima escuta.");
+            toast("Ajustes salvos.");
         })));
 
     }

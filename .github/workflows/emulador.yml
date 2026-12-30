@@ -1,0 +1,76 @@
+# Marco: a versão deste ramo entra por cima das anteriores, num Android emulado, sem perder dados. Não prova celular nem voz: só atualização e migração.
+name: Atualização em emulador
+on:
+  push:
+    branches: ['claude/**', homologacao]
+    paths: ['app/VERSION', 'assistant/intelligence-core/src/main/java/tech/elonext/ai/storage/**', 'tools/homologation/emulador/**', '.github/workflows/emulador.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: emulador-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9   # as antigas não mudam; vai junto a chave descartável que assina todas
+        with: { path: "apks\nchave", key: "antigas-2-61b59b1-35df8f3-237ce78" }
+      - name: Versões antigas e a nova, com a mesma chave descartável
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"; mkdir -p apks chave; export ANDROID_USER_HOME="$PWD/chave"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;37.0.0" "platforms;android-37.0" > /dev/null || true
+          compila() { ./gradlew --console=plain -q -Ppoco.emulator=true :app:assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk "$1"; }
+          for v in 0.13.3=61b59b1 0.17.0=35df8f3 0.20.3=237ce78; do
+            f="$PWD/apks/${v%%=*}.apk"; [ -f "$f" ] && continue
+            d="$RUNNER_TEMP/v-${v%%=*}"; git worktree add -q --detach "$d" "${v#*=}"; (cd "$d" && compila "$f"); rm -rf "$d"
+          done; mkdir teste; cp apks/*.apk teste/; compila teste/nova.apk; ls -l teste
+          for f in teste/*.apk; do "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$f" | grep -m1 SHA-256; done | sort | uniq -c | tee certs; [ "$(wc -l < certs)" = 1 ]
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: apks-de-teste, path: teste/, retention-days: 3, if-no-files-found: error }
+  atualizar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { include: [{ de: 0.13.3, api: 35 }, { de: 0.17.0, api: 30 }, { de: 0.20.3, api: 36 }] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: { name: apks-de-teste, path: apks }
+      - name: Android ${{ matrix.api }} emulado, com aceleração
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          i="system-images;android-${{ matrix.api }};google_apis;x86_64"; b="$ANDROID_HOME/cmdline-tools/latest/bin"; yes | "$b/sdkmanager" --install emulator platform-tools "$i" > /dev/null || true
+          export ANDROID_AVD_HOME="$HOME/avd"; mkdir -p "$ANDROID_AVD_HOME"; echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"; echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          echo no | "$b/avdmanager" create avd -n t -k "$i" -d pixel_6 > /dev/null; "$ANDROID_HOME/emulator/emulator" -list-avds
+          nohup "$ANDROID_HOME/emulator/emulator" -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 > emulador.log 2>&1 < /dev/null &
+          A="$ANDROID_HOME/platform-tools/adb"; timeout 420 bash -c 'until [ "$(timeout 10 '"$A"' shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done' || { tail -40 emulador.log; "$A" devices; exit 1; }
+      - name: ${{ matrix.de }} usada e atualizada por cima
+        run: |
+          python3 tools/homologation/emulador/atualizar.py apks/${{ matrix.de }}.apk apks/nova.apk | tee saida.txt; r=${PIPESTATUS[0]}
+          adb exec-out screencap -p > tela.png || true; { echo '```'; cat saida.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; exit "$r"
+      - name: Estados do robô e telas principais
+        if: matrix.de == '0.20.3'
+        run: python3 tools/homologation/emulador/telas.py telas | tee -a saida.txt; exit "${PIPESTATUS[0]}"
+      - name: Fotos reduzidas no log
+        if: always()
+        run: |
+          pip install -q pillow; python3 - <<'P'
+          import base64, glob, io
+          from PIL import Image, ImageDraw
+          fotos = sorted(glob.glob('telas/*.png')) or ['tela.png']
+          for k in range(0, len(fotos), 12):
+              folha = Image.new('RGB', (6 * 250, 2 * 560))
+              for n, f in enumerate(fotos[k:k + 12]):
+                  i = Image.open(f).convert('RGB'); i.thumbnail((244, 540)); x, y = n % 6 * 250, n // 6 * 560; folha.paste(i, (x, y + 16)); ImageDraw.Draw(folha).text((x + 4, y + 2), f.split('/')[-1][:-4], fill='white')
+              b = io.BytesIO(); folha.save(b, 'JPEG', quality=72); print(f'FOLHA {k // 12} ' + base64.b64encode(b.getvalue()).decode())
+          P
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: { name: "atualizacao-de-${{ matrix.de }}-android-${{ matrix.api }}", path: "saida.txt\ntela.png\ntelas", retention-days: 7 }

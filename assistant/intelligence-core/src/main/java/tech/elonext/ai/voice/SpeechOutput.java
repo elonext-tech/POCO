@@ -24,6 +24,7 @@ public final class SpeechOutput implements SpokenOutput {
     }
 
     public interface Listener {
+        /** True when the first sound starts, never while it is still being made; false when it ends, or when nothing came of it. */
         default void onSpeaking(boolean speaking) {}
         default void onChunk(String text) {}
         default void onError(String message) {}
@@ -52,6 +53,8 @@ public final class SpeechOutput implements SpokenOutput {
     }
 
     private boolean playing;
+    /** The answer told as "speaking", or -1. Worker thread only. */
+    private long told = -1;
     /** The sentence being made and not heard yet, and since when the queue waits for its first sound. */
     private Item making;
     private long waitingSince, handed = -1;
@@ -134,15 +137,13 @@ public final class SpeechOutput implements SpokenOutput {
             Item it;
             // Reports go out without the lock: whoever listens may call back or wait for a thread that does.
             if (!hasNext()) { quiet(); if (!awaitNext()) return; }
-            boolean first;
             synchronized (this) {
                 it = queue.pollFirst();
                 if (it == null || it.gen != generation.get()) continue;
-                first = !speaking;
                 making = it; waitingSince = System.nanoTime();
                 speaking = true;     // with the poll: speaking() never says "no" between the two
             }
-            if (first) listener.onSpeaking(true);
+            if (told >= 0 && told != it.gen) { told = -1; listener.onSpeaking(false); }     // the one before was cut; this one has no sound yet
             try {
                 long began = System.nanoTime();
                 float[] pcm = audio(it);
@@ -155,6 +156,7 @@ public final class SpeechOutput implements SpokenOutput {
                     playing = true;
                     ahead();
                 }
+                if (told < 0) { told = it.gen; listener.onSpeaking(true); }
                 listener.onMade(tookMs, (int) (pcm.length * 1000L / tts.sampleRate()));
                 listener.onChunk(it.chunk.text);
                 player.play(pcm, tts.sampleRate());
@@ -199,6 +201,7 @@ public final class SpeechOutput implements SpokenOutput {
 
     private void quiet() {
         synchronized (this) { if (!speaking) return; speaking = false; player.idle(); }
+        told = -1;
         listener.onSpeaking(false);
     }
 }

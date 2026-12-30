@@ -61,7 +61,7 @@ public final class Listener {
     private final SpeechEngines.Recognizer asr;
     private final FrontEnd frontEnd;
     private final Endpointer endpointer;
-    private final WakeWord wake;
+    private volatile WakeWord wake;
     private final Sink sink;
     private final VoiceDiagnostics diagnostics;
     private final Clock clock;
@@ -220,6 +220,8 @@ public final class Listener {
      * a turn are recognized, and when it is not there the rest is not stored nor recognized.
      */
     static final int HEAD_SAMPLES = SpeechEngines.SAMPLE_RATE * 3;
+    /** The owner changed the names while this was listening: they count from the next words on. */
+    public void setWake(WakeWord w) { wake = w; }
     private volatile boolean light;
     /** With a game in front: nothing is recognized before the sentence ends or its head is complete. */
     public void setLight(boolean on) { light = on; }
@@ -394,6 +396,7 @@ public final class Listener {
     private void nothingHeard() {
         setMode(idleMode);
         VoiceDiagnostics.Turn d = new VoiceDiagnostics.Turn();
+        d.addressed = true;   // who tapped to talk waits for something
         d.at = clock.now(); d.recognizer = asr.id();
         d.capture = capture; d.muted = muted;
         d.noiseDb = frontEnd.noiseDb(); d.gainDb = frontEnd.gainDb();
@@ -497,7 +500,7 @@ public final class Listener {
         WakeWord.Match m = called(text);
         if (mode == Mode.WAKE && !m.found) {
             // The name is looked for in the first words only: with that many said, the rest of the turn cannot bring it.
-            if (!headChecked && tech.elonext.ai.util.Text.words(text).size() >= WakeWord.LOOKED_AT && !wake.maybe(text)) { headChecked = notForUs = true; segmentLen = 0; forgetAhead(); }
+            if (!headChecked && tech.elonext.ai.util.Text.words(text).size() >= wake.lookedAt() && !wake.maybe(text)) { headChecked = notForUs = true; segmentLen = 0; forgetAhead(); }
             return;
         }
         headChecked = true;
@@ -530,7 +533,14 @@ public final class Listener {
         SpeakerGate speakerGate = this.speakerGate;
         if (speakerEmbedder != null && speakerGate != null && speakerGate.enrolled() && segmentVoicedMs >= speakerMinMs) {
             float[] emb = aheadVoice != null ? aheadVoice : speakerEmbedder.embed(pcm, SpeechEngines.SAMPLE_RATE);
-            if (emb.length == 0) return;   // the model was closed: the voice is being switched off
+            if (emb.length == 0) {   // the model was closed, or failed: said, unless the voice is being switched off
+                dropHold();
+                if (closed) return;
+                d.addressed = addressed();
+                d.failedAt = VoiceDiagnostics.Stage.SPEAKER; d.reason = "não consegui conferir a voz";
+                ignore(d);
+                return;
+            }
             d.speakerScore = speakerGate.score(emb);
             // Only speech the owner started (button) and that already clearly matches can improve the profile.
             if (mode == Mode.PUSH_TO_TALK && adaptOwner && speakerGate.adapt(emb)) sink.onSpeakerAdapted(speakerGate);

@@ -1,11 +1,17 @@
-# Código aprovado → compilação → testes → central. A assinatura acontece no computador que guarda a chave (tools/release/assinador).
-# main gera o ELONEXT (canal Stable); o ramo de trabalho, o ELONEXT TESTE (canal Beta), que é outro aplicativo e tem outra chave. Um teste que falha para tudo: nada chega à central.
+# Código → testes → APK-base → APK completo, com os modelos de voz dentro → central. A assinatura acontece onde está a chave (tools/release/assinador).
+# main gera o ELONEXT; homologacao, o ELONEXT TESTE, que é outro aplicativo e tem outra chave. Os demais ramos só conferem: nada deles vai à central.
+# Entrar na main não entrega o oficial: isso só acontece por "Run workflow", com a aprovação marcada. Um teste que falha para tudo.
 name: Versão
 on:
   push:
-    branches: [main, claude/intelligent-wright-0x9t47]
-    paths: ['app/**', 'assistant/**', 'gradle/**', '*.gradle.kts', 'gradle.properties', 'tools/release/*.py', '.github/workflows/versao.yml']
+    branches: [main, homologacao, 'claude/**']
+    paths: ['app/**', 'assistant/**', 'gradle/**', '*.gradle.kts', 'gradle.properties', 'tools/release/**', 'tests/release/**', '.github/workflows/versao.yml']
   workflow_dispatch:
+    inputs:
+      oficial_aprovado:
+        description: Só na main. O dono aprovou esta versão para assinar com a chave oficial e publicar
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -41,11 +47,44 @@ jobs:
           "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump xmltree --file AndroidManifest.xml saida/elonext.apk > saida/manifesto.txt
           ! grep -E "BIND_NOTIFICATION_LISTENER_SERVICE|BIND_ACCESSIBILITY_SERVICE|READ_SMS|RECEIVE_SMS" saida/manifesto.txt
           ELX_APK=saida/elonext.apk python3 -m unittest discover -s tests/release
+      # Sem os modelos: sozinho, não ouve nem fala. Existe para o assinador, que junta os modelos onde está a chave.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with: { name: compilacao, path: saida/, retention-days: 7, if-no-files-found: error }
+        with: { name: apk-base-sem-modelos, path: saida/, retention-days: 7, if-no-files-found: error }
+  # Prova que o APK-base e os modelos do catálogo formam o APK completo. Os modelos são refeitos dos originais públicos e ficam em cache.
+  completo:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        id: guardados
+        with: { path: modelos, key: "modelos-${{ hashFiles('app/src/main/assets/models.json', 'tools/release/modelos/*', 'tools/release/completar.py') }}" }
+      - name: Modelos conferidos com o catálogo
+        run: |
+          pip install --quiet -r tools/release/modelos/requisitos.txt
+          python3 tools/release/modelos/refazer.py modelos obra && rm -rf obra
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: steps.guardados.outputs.cache-hit != 'true'
+        with: { path: modelos, key: "${{ steps.guardados.outputs.cache-primary-key }}" }
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: { name: apk-base-sem-modelos, path: saida }
+      - name: APK completo, alinhado e conferido
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;37.0.0" > /dev/null || true
+          b="$ANDROID_HOME/build-tools/37.0.0"; nome=ELONEXT; [ "$TIPO" = release ] || nome=ELONEXT-TESTE; mkdir completo
+          python3 tools/release/completar.py saida/elonext.apk modelos junto.apk
+          "$b/zipalign" -P 16 4 junto.apk "completo/$nome-completo-sem-assinatura.apk" && rm junto.apk
+          "$b/zipalign" -c -P 16 4 "completo/$nome-completo-sem-assinatura.apk"
+          python3 tools/release/completar.py --conferir "completo/$nome-completo-sem-assinatura.apk"
+          cd completo && sha256sum -- *.apk | tee SHA256SUMS && { echo "| Arquivo | Bytes |"; echo "|---|---|"; echo "| APK-base, sem modelos | $(stat -c %s ../saida/elonext.apk) |"; echo "| APK completo | $(stat -c %s ./*.apk) |"; echo; cat SHA256SUMS; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: apk-completo-sem-assinatura, path: completo/, retention-days: 5, compression-level: 0, if-no-files-found: error }
   # Só este trabalho pode se identificar à central, e ele não roda nada da compilação.
   entregar:
-    needs: compilar
+    needs: [compilar, completo]
+    if: github.ref == 'refs/heads/homologacao' || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.oficial_aprovado)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -55,5 +94,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false }
       - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
-        with: { name: compilacao, path: saida }
+        with: { name: apk-base-sem-modelos, path: saida }
       - run: python3 tools/release/enviar.py "$SERVIDOR" saida/elonext.apk saida/versao.json

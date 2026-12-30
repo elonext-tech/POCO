@@ -2,6 +2,7 @@
 """Põe os modelos dentro do APK, para o aplicativo funcionar sem baixar nada.
 
 Uso: completar.py APK_DE_ENTRADA PASTA_DOS_MODELOS APK_DE_SAIDA [--sem ID ...]
+     completar.py --conferir APK     (o APK traz todos os modelos do próprio catálogo? É o que separa o completo do APK-base)
 
 Cada arquivo é conferido com app/src/main/assets/models.json (tamanho e SHA-256) antes de entrar. O resultado não está
 assinado: alinhe com zipalign e assine com apksigner depois. A pasta segue o nome que o aplicativo usa (<id>.d/ ou <id>.bin).
@@ -29,7 +30,26 @@ def catalogo():
     return {m["id"]: m for m in json.load(open(os.path.join(raiz, "app/src/main/assets/models.json"), encoding="utf-8"))["models"]}
 
 
+def conferir(apk):
+    """Lê o catálogo de dentro do APK, não o desta pasta. Devolve o que falta ou não confere."""
+    with zipfile.ZipFile(apk) as z:
+        todos = {m["id"]: m for m in json.loads(z.read("assets/models.json"))["models"]}; dentro, erros = set(z.namelist()), []
+        for i in FABRICA:
+            for f in todos[i].get("files") or [{"path": "", "sha256": todos[i]["sha256"]}]:
+                nome = "assets/modelos/" + i + (".d/" + f["path"] if f["path"] else ".bin")
+                if nome not in dentro: erros.append("falta " + nome); continue
+                h = hashlib.sha256()
+                with z.open(nome) as r:
+                    for b in iter(lambda: r.read(1 << 20), b""): h.update(b)
+                if h.hexdigest() != f["sha256"]: erros.append("não confere " + nome)
+    return erros
+
+
 def main():
+    if sys.argv[1:2] == ["--conferir"]:
+        erros = conferir(sys.argv[2])
+        if erros: sys.exit("Este APK não está completo:\n" + "\n".join(erros))
+        print("APK completo:", os.path.getsize(sys.argv[2]), "bytes, todos os modelos conferem"); return
     a = argparse.ArgumentParser()
     a.add_argument("apk"); a.add_argument("modelos"); a.add_argument("saida"); a.add_argument("--sem", nargs="*", default=[])
     o = a.parse_args()
@@ -53,4 +73,4 @@ def main():
     print(len(entra), "arquivos,", sum(f["sizeBytes"] for _, _, f in entra), "bytes de modelos;", os.path.getsize(o.saida), "bytes de APK")
 
 
-main()
+if __name__ == "__main__": main()

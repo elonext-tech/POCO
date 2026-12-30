@@ -32,7 +32,7 @@ class Assinador(unittest.TestCase):
         c.cert_teste = sha(subprocess.run(["keytool", "-exportcert", "-keystore", d + "/teste.keystore", "-storepass", "android", "-alias", "androiddebugkey"], check=True, capture_output=True).stdout)
         # O mesmo teste serve às duas compilações: o canal vem do pacote de dentro do APK.
         with zipfile.ZipFile(APK) as z: c.canal = "beta" if "tech.elonext.ai.homologacao".encode("utf-16-le") in z.read("AndroidManifest.xml") else "stable"
-        c.ramo = "refs/heads/" + ("main" if c.canal == "stable" else "claude/intelligent-wright-0x9t47"); c.esperado = c.cert if c.canal == "stable" else c.cert_teste
+        c.ramo = "refs/heads/" + ("main" if c.canal == "stable" else "homologacao"); c.esperado = c.cert if c.canal == "stable" else c.cert_teste
         subprocess.run(["openssl", "genrsa", "-out", d + "/gh.pem", "2048"], check=True, capture_output=True)
         n = subprocess.run(["openssl", "rsa", "-in", d + "/gh.pem", "-noout", "-modulus"], check=True, capture_output=True, text=True).stdout.strip().split("=")[1]
         c.jwks = {"keys": [{"kid": "g1", "kty": "RSA", "n": b64(bytes.fromhex(n)), "e": "AQAB"}]}
@@ -117,7 +117,7 @@ class Assinador(unittest.TestCase):
         s.poe(dado, version_code=99999); s.recusa("versão de dentro"); s.poe(dado); s.partes = {k: v[:-1] + b"?" for k, v in s.partes.items()}; s.recusa("pedaço chegou diferente")
 
     def test_um_aplicativo_nunca_sai_no_canal_do_outro(s):
-        dado = s.leve_de_teste(); s.java("preparar", s.d.name + "/base.apk", s.pasta); outro, ramo = ("beta", "refs/heads/claude/intelligent-wright-0x9t47") if s.canal == "stable" else ("stable", "refs/heads/main")
+        dado = s.leve_de_teste(); s.java("preparar", s.d.name + "/base.apk", s.pasta); outro, ramo = ("beta", "refs/heads/homologacao") if s.canal == "stable" else ("stable", "refs/heads/main")
         s.poe(dado, channel=outro); s.recusa("outra origem")
         s.poe(dado, s.prova(dado, ref=ramo, job_workflow_ref="elonext-tech/POCO/.github/workflows/versao.yml@" + ramo), channel=outro); s.recusa("não é o deste canal")
 
@@ -162,7 +162,7 @@ class Assinador(unittest.TestCase):
         with open(kit + "/SHA256SUMS", "w") as l: subprocess.run(["sha256sum", "assinador.jar", "apksigner.jar"], cwd=kit, check=True, stdout=l)
         env = {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")} | {"HOME": casa, "ELX_SERVIDOR": s.url, "ELX_ALIAS": "teste", "ELX_OPCOES": f"-Delx.cert={s.cert} -Delx.cert.teste={s.cert_teste} -Delx.jwks={s.url}/jwks"}
         os.makedirs(casa + "/bin", exist_ok=True); agenda = casa + "/bin/termux-job-scheduler"; env["PATH"] = casa + "/bin:" + env["PATH"]
-        with open(agenda, "w") as l: l.write('#!/bin/bash\n[ -x "$4" ] && echo "Scheduling Job $2: $4 - response 1"\n')
+        with open(agenda, "w") as l: l.write('#!' + shutil.which("bash") + '\n[ -x "$4" ] && echo "Scheduling Job $2: $4 - response 1"\n')
         os.chmod(agenda, 0o700)
         def roda(*a, senha=SENHA): return subprocess.run(["bash", *a], input=senha + "\n", capture_output=True, text=True, env=env)
         r = roda(kit + "/configurar.sh", s.d.name + "/k.jks", s.d.name + "/base.apk", senha="errada"); s.assertNotEqual(r.returncode, 0); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))

@@ -1,0 +1,237 @@
+package tech.elonext.ai.app
+
+import android.app.Application
+import android.app.NotificationManager
+import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.view.WindowManager
+import android.widget.TextView
+import java.time.Duration
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowSettings
+import org.robolectric.shadows.ShadowToast
+import org.robolectric.shadows.ShadowWindowManagerImpl
+import tech.elonext.ai.core.Response
+import tech.elonext.ai.governor.BackgroundEngine.State
+import tech.elonext.ai.voice.*
+
+/** Com o aplicativo fechado, todo chamado ou pedido termina em fala, cartão ou aviso; e o estado é o que acontece. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
+class VoiceOutcomeAppTest {
+    private val app: Application = RuntimeEnvironment.getApplication()
+    private val main = shadowOf(Looper.getMainLooper())
+    private val log = java.util.Collections.synchronizedList(mutableListOf<String>())
+    private lateinit var core: Core
+    private lateinit var voice: VoiceStack
+    private val view = object : VoiceStack.View {
+        override fun onAnswer(r: Response) { log += "resposta" }
+        override fun onUnheard(r: Response) { log += "ler: " + r.text }
+        override fun onError(m: String) { log += "erro: $m" }
+    }
+
+    @Before fun open() {
+        ElxApp.visible = false
+        app.applicationInfo.nativeLibraryDir = app.cacheDir.path
+        core = Core.get(app); voice = core.voice(); voice.addView(view)
+    }
+    @After fun close() { voice.removeView(view); set("listener", null); voice.stop(); core.prefs.edit().clear().commit(); settle() }
+
+    private fun settle() = repeat(4) { Thread.sleep(30); main.idle() }
+    private fun until(what: String, c: () -> Boolean) { val end = System.currentTimeMillis() + 5000; while (!c() && System.currentTimeMillis() < end) { Thread.sleep(10); main.idle() }; assertTrue("$what: $log ${voice.state()}", c()) }
+    private fun field(name: String) = VoiceStack::class.java.getDeclaredField(name).apply { isAccessible = true }
+    private fun set(name: String, v: Any?) = field(name).set(voice, v)
+    private val sink get() = field("sink").get(voice) as Listener.Sink
+    private fun sounds(phone: Boolean, on: Boolean) = VoiceStack::class.java.getDeclaredMethod("sounds", Boolean::class.java, Boolean::class.java).apply { isAccessible = true }.invoke(voice, phone, on)
+    private fun turn() = VoiceDiagnostics.Turn()
+    private fun open(state: State) { core.background.to(State.STARTING, ""); assertTrue(core.background.to(state, "")) }
+
+    /** A real listener with a detector and a recognizer of the test. */
+    private fun ears(heard: () -> String): Listener {
+        val vad = object : SpeechEngines.Vad {
+            override fun frameSize() = 512
+            override fun speechProbability(f: FloatArray) = if (Levels.rmsDb(f) > -45) .95f else .02f
+            override fun reset() { }
+            override fun close() { }
+        }
+        val asr = object : SpeechEngines.Recognizer {
+            override fun id() = "teste"
+            override fun transcribe(pcm: FloatArray, rate: Int) = heard()
+            override fun close() { }
+        }
+        val cfg = Endpointer.Config()
+        val l = Listener(vad, asr, FrontEnd(0.0), Endpointer(cfg, 512, 16000), WakeWord.fromList(core.prefs.getString("voice_wake", null)), VoiceDiagnostics(), sink, System::currentTimeMillis, cfg)
+        set("listener", l)
+        return l
+    }
+    private fun say(l: Listener) { l.feed(FloatArray(16000) { (0.2 * Math.sin(it * .3)).toFloat() }, 0, 16000); l.feed(FloatArray(32000), 0, 32000) }
+
+    @Test fun `sem som, a resposta e entregue para ler`() {
+        core.prefs.edit().putBoolean("voice_speak", false).commit()
+        sink.onTurn("que horas são", turn())
+        until("a resposta precisa ser lida") { log.any { it.startsWith("ler: ") } }
+        assertTrue(log.indexOf("resposta") >= 0)
+        assertFalse(voice.inUse())
+    }
+
+    @Test fun `depois de um nada entendido por voz, o seguinte aparece na tela, e uma conversa nova recomeca`() {
+        set("askedAgain", true)
+        sink.onIgnored(turn().apply { addressed = true; voicedMs = 900; speechMs = 1200 })
+        until("a segunda fala perdida ficou em silêncio") { log.any { it.startsWith("erro: Não entendi") } }
+        sink.onWake()
+        assertEquals(false, field("askedAgain").get(voice))
+    }
+
+    @Test fun `tocar e nao dizer nada tem aviso, e conversa alheia nao tem`() {
+        sink.onIgnored(turn().apply { failedAt = VoiceDiagnostics.Stage.WAKE; speechMs = 1200 }); settle()
+        assertTrue("$log", log.isEmpty())
+        sink.onIgnored(turn().apply { addressed = true })
+        until("sem aviso") { log.any { it.startsWith("erro: Não ouvi nada") } }
+    }
+
+    @Test fun `o nome dentro da conversa nao deixa o robo pensando`() {
+        core.prefs.edit().putBoolean("voice_speak", false).commit()
+        open(State.LISTENING); core.background.to(State.RECOGNIZING, "")
+        sink.onCalled(); settle()
+        assertEquals(State.LISTENING, voice.state())
+    }
+
+    @Test fun `ruido durante a resposta nao apaga o pensando`() {
+        open(State.LISTENING); core.background.to(State.THINKING, ""); set("busy", true)
+        core.background.to(State.LISTENING, "voz"); core.background.to(State.RECOGNIZING, "")
+        sink.onIgnored(turn().apply { addressed = true; voicedMs = 100; speechMs = 300 })
+        assertEquals(State.THINKING, voice.state())
+        set("busy", false)
+    }
+
+    @Test fun `falando so enquanto alguma voz toca, em qualquer ordem dos avisos`() {
+        open(State.LISTENING)
+        sounds(false, true); assertEquals(State.SPEAKING, voice.state())
+        sounds(true, true); sounds(false, false); assertEquals("a outra voz ainda toca", State.SPEAKING, voice.state())
+        set("busy", true); sounds(true, false); assertEquals("o resto está sendo feito", State.THINKING, voice.state())
+        set("busy", false)
+    }
+
+    @Test fun `o nome novo vale com o servico ligado e o aplicativo fechado`() {
+        var heard = "Aurora Boreal"
+        val l = ears { heard }
+        say(l); assertEquals(Listener.Mode.WAKE, l.mode())
+        core.prefs.edit().putString("voice_wake", "Aurora Boreal").commit(); settle()
+        say(l); assertEquals(Listener.Mode.SESSION, l.mode())
+        l.endSession(); heard = "Elonext"
+        say(l); assertEquals("o nome retirado não acorda mais", Listener.Mode.WAKE, l.mode())
+    }
+
+    private fun windows(): List<View> = (Shadow.extract(app.getSystemService(WindowManager::class.java)) as ShadowWindowManagerImpl).views
+    private fun texts(v: View): List<String> = (if (v is TextView) listOf(v.text.toString()) else emptyList()) + (if (v is ViewGroup) (0 until v.childCount).flatMap { texts(v.getChildAt(it)) } else emptyList())
+    private fun shown() = windows().flatMap { texts(it) }
+
+    /** The service as it is while listening, without the native recognizer this computer does not have. */
+    private fun service(): VoiceService {
+        val s = Robolectric.buildService(VoiceService::class.java).create().get()
+        fun put(n: String, v: Any?) = VoiceService::class.java.getDeclaredField(n).apply { isAccessible = true }.set(s, v)
+        put("core", core); put("opened", true)
+        open(State.LISTENING)
+        voice.addView(VoiceService::class.java.getDeclaredField("view").apply { isAccessible = true }.get(s) as VoiceStack.View)
+        return s
+    }
+
+    @Test fun `fora do aplicativo, sem som, a resposta curta vira cartao`() {
+        ShadowSettings.setCanDrawOverlays(true)
+        core.prefs.edit().putBoolean("voice_speak", false).commit()
+        val s = service()
+        sink.onTurn("quanto é dois mais dois", turn())
+        until("nenhum cartão: ${shown()}") { shown().any { it.contains("4") } }
+        s.onDestroy()
+    }
+
+    @Test fun `sem a capsula, o problema vai para a notificacao`() {
+        ShadowSettings.setCanDrawOverlays(false)
+        val s = service()
+        voice.failed("Não ouvi nada. Toque e fale de novo."); settle()
+        val n = shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
+        assertTrue("$n", n.any { it.extras.getCharSequence("android.text").toString().startsWith("Não ouvi nada") })
+        assertEquals("Não ouvi nada. Toque e fale de novo.", ShadowToast.getTextOfLatestToast())
+        s.onDestroy()
+    }
+
+    @Test fun `escuta que nao comeca com o aplicativo fechado e dita`() {
+        ShadowSettings.setCanDrawOverlays(false)
+        val s = Robolectric.buildService(VoiceService::class.java, android.content.Intent(app, VoiceService::class.java).setAction(VoiceService.SESSION)).create().startCommand(0, 1)
+        until("silêncio") { (ShadowToast.getTextOfLatestToast() ?: "").startsWith("A escuta não começou") }
+        s.destroy()
+    }
+
+    @Test fun `o cartao fica o tempo de ler depois que a escuta termina`() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val s = service()
+        voice.failed("Não ouvi nada. Toque e fale de novo."); settle()
+        assertTrue("${shown()}", shown().any { it.startsWith("Não ouvi nada") })
+        voice.stop(); voice.addView(view); settle()
+        VoiceService::class.java.getDeclaredMethod("refresh").apply { isAccessible = true }.invoke(s)
+        assertTrue("o aviso sumiu junto com a escuta", shown().any { it.startsWith("Não ouvi nada") })
+        main.idleFor(Duration.ofSeconds(13))
+        assertEquals(0, windows().size)
+    }
+
+    /** The phone's voice, as a list of what it was asked to say. */
+    private inner class Mouth : SpokenOutput {
+        val said = java.util.Collections.synchronizedList(mutableListOf<String>())
+        @Volatile var on = false
+        override fun begin() = 1L
+        override fun enqueue(gen: Long, c: SpeechPlanner.Chunk) { said += c.text; on = true }
+        override fun cancel() { on = false }
+        override fun speaking() = on
+        override fun setSpeed(s: Float) { }
+        override fun setVolume(v: Float) { }
+        override fun close() { on = false }
+    }
+
+    private fun openMicrophone() {
+        val mic = AudioCapture(false, false, false)
+        AudioCapture::class.java.getDeclaredField("running").apply { isAccessible = true }.set(mic, true)
+        set("capture", mic)
+    }
+
+    @Test fun `quem perde o som para outro aplicativo ainda tem a resposta`() {
+        val mouth = Mouth(); set("phone", mouth)
+        sink.onTurn("quanto é dois mais dois", turn())
+        until("não falou") { mouth.said.isNotEmpty() && log.contains("resposta") }
+        settle(); assertTrue("$log", log.none { it.startsWith("ler: ") })
+        VoiceStack::class.java.getDeclaredMethod("cut").apply { isAccessible = true }.invoke(voice)
+        assertEquals("ler: O resultado é 4.", log.last()); assertFalse(mouth.on)
+    }
+
+    /** The own voice takes seconds to load on that same thread: the call was answered too late, that is, never. */
+    @Test fun `o chamado e respondido mesmo com a voz ainda carregando`() {
+        val mouth = Mouth(); set("phone", mouth)
+        ears { "" }.startSession(); openMicrophone(); open(State.LISTENING)
+        val loading = java.util.concurrent.CountDownLatch(1)
+        voice.control { loading.await(4, java.util.concurrent.TimeUnit.SECONDS) }
+        sink.onCalled()
+        val end = System.currentTimeMillis() + 2400
+        while (mouth.said.isEmpty() && System.currentTimeMillis() < end) Thread.sleep(10)
+        loading.countDown()
+        assertTrue("chamou e ninguém respondeu", mouth.said.isNotEmpty())
+    }
+
+    @Test fun `reconhecedor que falha sempre encerra dizendo por que`() {
+        openMicrophone(); open(State.IDLE)
+        failures(3)
+        VoiceStack::class.java.getDeclaredMethod("recognizerFailed", AudioCapture::class.java, String::class.java, Boolean::class.java).apply { isAccessible = true }.invoke(voice, field("capture").get(voice), "modelo", false)
+        assertEquals(State.STOPPED, voice.state())
+        assertTrue("$log", log.single().startsWith("erro: Ouvi, mas a parte que entende a fala"))
+    }
+    private fun failures(n: Int) { val a = field("asr").get(voice); a.javaClass.getDeclaredField("failures").apply { isAccessible = true }.set(a, n) }
+}
