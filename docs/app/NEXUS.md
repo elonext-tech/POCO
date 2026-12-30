@@ -4,7 +4,7 @@ O aparelho continua respondendo sozinho. A central entra só quando ele não sab
 
 | | |
 |---|---|
-| Central | `https://elonext-nexus.junhodorval649.workers.dev` (muda na compilação com `-PelonextNexus=`) |
+| Central | `https://elonext-nexus.pages.dev` (muda na compilação com `-PelonextNexus=`) |
 | Revisão usada do NEXUS | `a44a987` |
 | Copiado sem alteração | SDK Java (`tech/elonext/nexus/`), `CentralChain`, `NexusTokenStore`, teste do SDK e exemplos do contrato |
 | Adaptador com um trecho nosso | `NexusCentral`: leva também o aviso de dúvida e o nome da resposta, que o passo 6 da instrução pede. Está marcado com "POCO:" |

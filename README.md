@@ -14,17 +14,17 @@ Assistente pessoal em português para Android. Conversa, organiza o dia e execut
 
 Precisa de Android 8.1 ou mais novo, com processador ARM de 64 bits. Foi feito primeiro para aparelhos POCO.
 
-1. Baixe na [página de downloads](https://elonext-nexus.junhodorval649.workers.dev/baixar).
+1. Baixe na [página de downloads](https://elonext-nexus.pages.dev/baixar).
 2. Abra o arquivo e confirme a instalação no Android.
 3. Na primeira abertura, escolha os nomes, a voz e as permissões. Tudo pode mudar depois em Ajustes.
 
-As versões novas aparecem em Ajustes › Dispositivos e atualizações. Suas memórias e ajustes continuam. Veja as [novidades](https://elonext-nexus.junhodorval649.workers.dev/novidades).
+As versões novas aparecem em Ajustes › Dispositivos e atualizações. Suas memórias e ajustes continuam. Veja as [novidades](https://elonext-nexus.pages.dev/novidades).
 
 ## Privacidade e suporte
 
-Conversas, memórias e gravações ficam no celular. A pesquisa na internet e a sincronização começam desligadas. Leia a [política de privacidade](https://elonext-nexus.junhodorval649.workers.dev/privacidade).
+Conversas, memórias e gravações ficam no celular. A pesquisa na internet e a sincronização começam desligadas. Leia a [política de privacidade](https://elonext-nexus.pages.dev/privacidade).
 
-Precisa de ajuda? Abra a [página de suporte](https://elonext-nexus.junhodorval649.workers.dev/suporte) ou use Ajustes › Ajuda › Diagnóstico › Enviar diagnóstico.
+Precisa de ajuda? Abra a [página de suporte](https://elonext-nexus.pages.dev/suporte) ou use Ajustes › Ajuda › Diagnóstico › Enviar diagnóstico.
 
 ## Licença
 

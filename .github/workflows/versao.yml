@@ -20,7 +20,7 @@ concurrency:
 env:
   PACOTE: ${{ github.ref == 'refs/heads/main' && 'tech.elonext.ai' || 'tech.elonext.ai.homologacao' }}
   TIPO: ${{ github.ref == 'refs/heads/main' && 'release' || 'debug' }}
-  SERVIDOR: https://elonext-nexus.junhodorval649.workers.dev
+  SERVIDOR: https://elonext-nexus.pages.dev
 jobs:
   compilar:
     runs-on: ubuntu-latest
