@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Refaz a pasta de modelos do APK a partir dos originais públicos, sem depender de cópia guardada.
+"""Monta a pasta de modelos do APK: o que é nosso vem de guardados/ (Git LFS), o resto dos originais públicos.
 
-Uso: refazer.py PASTA_DOS_MODELOS PASTA_DE_TRABALHO     (dependências fixas em requisitos.txt)
+Uso: refazer.py PASTA_DOS_MODELOS PASTA_DE_TRABALHO [--recriar]
 
-Baixa só o que falta, confere tudo com app/src/main/assets/models.json e compacta de novo o reconhecedor e a voz. O que já está
-na pasta e confere não é refeito. Um byte diferente do catálogo para tudo: nunca entra modelo parecido no lugar do certo.
+Confere tudo com app/src/main/assets/models.json. Os arquivos compactados por nós já foram medidos e aprovados: são copiados, não refeitos.
+--recriar compacta de novo a partir dos originais (dependências em requisitos.txt); só para um modelo novo. Um byte diferente do catálogo para tudo: nunca entra modelo parecido no lugar do certo.
 """
 import hashlib, json, os, shutil, subprocess, sys, tarfile, time, urllib.request
 
@@ -87,11 +87,19 @@ def falar(todos, obra, faltam):
 
 
 def main():
-    destino, obra = map(os.path.abspath, sys.argv[1:]); fabrica, todos = catalogo(); os.makedirs(destino, exist_ok=True); os.makedirs(obra, exist_ok=True)
+    recriar = '--recriar' in sys.argv; destino, obra = (os.path.abspath(a) for a in sys.argv[1:] if a != '--recriar'); fabrica, todos = catalogo(); os.makedirs(destino, exist_ok=True); os.makedirs(obra, exist_ok=True)
     for id in fabrica:
         m = todos[id]; onde = lambda f: os.path.join(destino, id + ".d", f["path"]) if f["path"] else os.path.join(destino, id + ".bin")
         faltam = [f for f in arquivos(m) if not certo(onde(f), f["sha256"], f["sizeBytes"])]
         if not faltam: print("já confere:", id); continue
+        if m.get("inApp") and not recriar:
+            publicos = {f["sha256"]: f["url"] for o in (OUVIR[1], FALAR[1]) for f in todos[o]["files"]}
+            for f in faltam:
+                guardado = os.path.join(AQUI, "guardados", id, f["path"])
+                if certo(guardado, f["sha256"], f["sizeBytes"]): os.makedirs(os.path.dirname(onde(f)), exist_ok=True); shutil.copyfile(guardado, onde(f))
+                elif f["sha256"] in publicos: baixa(publicos[f["sha256"]], onde(f), f["sha256"])
+                else: sys.exit(f"falta {id}/{f['path']} em guardados/, ou não confere. Rode: git -c lfs.fetchexclude= lfs pull --include='tools/release/modelos/guardados/**'")
+            print("pronto, sem refazer:", id, flush=True); continue
         fontes = (ouvir if id == OUVIR[0] else falar)(todos, obra, {f["path"] for f in faltam}) if m.get("inApp") else None
         for f in faltam:
             if fontes is None: baixa(f["url"], onde(f), f["sha256"]); continue
