@@ -1,5 +1,14 @@
 # ELONEXT
 
+<!-- elonext-badges:start -->
+[![EloNext Tech](https://img.shields.io/badge/ELONEXT-TECH-111827?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elonext-tech)
+[![Privado](https://img.shields.io/badge/GITHUB-PRIVADO-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/elonext-tech/POCO)
+[![Histórico](https://img.shields.io/badge/GIT-HISTORICO-EA580C?style=for-the-badge&logo=git&logoColor=white)](https://github.com/elonext-tech/POCO/commits/main/)
+[![Actions](https://img.shields.io/badge/GITHUB-ACTIONS-111827?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/elonext-tech/POCO/actions)
+[![Actions — emulador.yml](https://github.com/elonext-tech/POCO/actions/workflows/emulador.yml/badge.svg?branch=main)](https://github.com/elonext-tech/POCO/actions/workflows/emulador.yml)
+<!-- elonext-badges:end -->
+
+
 Assistente pessoal em português para Android. Conversa, organiza o dia e executa pedidos no próprio celular.
 
 ## O que faz
