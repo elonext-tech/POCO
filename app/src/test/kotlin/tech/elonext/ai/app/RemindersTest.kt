@@ -62,6 +62,20 @@ class RemindersTest {
         fire(); until("não apareceu") { shadowOf(nm).allNotifications.isNotEmpty() && core.ai.reminders.pending().none { it.id == id } }
     }
 
+    @Test fun aRoutineWhoseNoticeIsSwitchedOffIsNotSaidToHaveRun() {
+        allow(); core.db.exec("DELETE FROM routine_runs")
+        val said = core.ai.handle(Request.text("todo dia às 7h me avisa para tomar água"), null).text
+        val r = core.ai.routines.list().firstOrNull() ?: return fail(said)
+        val fired = RoutineRunner::class.java.getDeclaredMethod("fired", android.content.Context::class.java, Core::class.java, r.javaClass).apply { isAccessible = true }
+        fun last(): String { fired.invoke(null, app, core, r); return core.ai.routines.history(r.id, 1).first().result }
+        try {
+            shadowOf(nm).setNotificationsEnabled(false); assertEquals("avisos do aplicativo desligados", "failed", last())
+            shadowOf(nm).setNotificationsEnabled(true); assertEquals("done", last()); assertEquals(1, shadowOf(nm).allNotifications.size); nm.cancelAll()
+            nm.getNotificationChannel(RoutineRunner.CHANNEL).importance = NotificationManager.IMPORTANCE_NONE
+            assertEquals("só as rotinas desligadas", "failed", last()); assertTrue(shadowOf(nm).allNotifications.isEmpty())
+        } finally { shadowOf(nm).setNotificationsEnabled(true); core.db.exec("DELETE FROM learned_skills"); core.db.exec("DELETE FROM routine_runs") }
+    }
+
     @Test fun afterAnUpdateTheRemindersAndTheListeningComeBack() {
         allow(); shadowOf(app).grantPermissions(Manifest.permission.RECORD_AUDIO)
         core.ai.reminders.create("pagar a luz", System.currentTimeMillis() + 3_600_000, "teste")

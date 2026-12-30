@@ -13,7 +13,7 @@ import tech.elonext.ai.agent.Proactive;
  */
 public final class ProactiveJob extends JobService {
     static final int ID = 4104;
-    static final String CHANNEL = "proactive", NOTICE = "notice_id";
+    static final String CHANNEL = "proactive", NEWS = "noticias", NOTICE = "notice_id";
     private static final String MUTE = "mute";
     private static final int NOTE = 30_000;
 
@@ -27,7 +27,7 @@ public final class ProactiveJob extends JobService {
         Core core = Core.get(this);
         if (core.safeMode || !Reminders.canNotify(this)) return false;   // a notice nobody sees must not count for the day
         core.ioThread.execute(() -> {
-            try { if (!core.device.snapshot().game && !core.voice().inUse()) { show(this, core.ai.nextNotice()); news(this, core.ai.day.nextNews()); } }
+            try { if (!core.device.snapshot().game && !core.voice().inUse()) { if (Reminders.shown(this, CHANNEL)) show(this, core.ai.nextNotice()); if (Reminders.shown(this, NEWS)) news(this, core.ai.day.nextNews()); } }
             catch (RuntimeException e) { core.ai.audit.record("proactive", "job", "aviso falhou: " + e.getClass().getSimpleName()); }
             jobFinished(params, false);
         });
@@ -55,9 +55,9 @@ public final class ProactiveJob extends JobService {
     private static void news(Context c, String text) {
         if (text == null) return;
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        nm.createNotificationChannel(new NotificationChannel("noticias", "Assuntos que você acompanha", NotificationManager.IMPORTANCE_LOW));
+        nm.createNotificationChannel(new NotificationChannel(NEWS, "Assuntos que você acompanha", NotificationManager.IMPORTANCE_LOW));
         PendingIntent open = PendingIntent.getActivity(c, 11, new Intent(c, MainActivity.class).putExtra("screen", "conversa"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        nm.notify(NOTE + 1, new Notification.Builder(c, "noticias").setSmallIcon(R.drawable.ic_mark).setContentTitle("Novidade").setContentText(text)
+        nm.notify(NOTE + 1, new Notification.Builder(c, NEWS).setSmallIcon(R.drawable.ic_mark).setContentTitle("Novidade").setContentText(text)
             .setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(open).setAutoCancel(true).build());
     }
 

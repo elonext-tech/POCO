@@ -35,10 +35,12 @@ public final class Reminders extends BroadcastReceiver {
         return Build.VERSION.SDK_INT < 33 || c.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
     }
 
-    /** A reminder really appears: the permission, the switch of the app and the one of this kind of notice. */
-    static boolean shown(Context c) {
+    static boolean shown(Context c) { return shown(c, CHANNEL); }
+
+    /** A notice of this kind really appears: the permission, the switch of the app and the one of the channel. */
+    static boolean shown(Context c, String channel) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
-        NotificationChannel ch = nm.getNotificationChannel(CHANNEL);
+        NotificationChannel ch = nm.getNotificationChannel(channel);
         return canNotify(c) && nm.areNotificationsEnabled() && (ch == null || ch.getImportance() != NotificationManager.IMPORTANCE_NONE);
     }
 

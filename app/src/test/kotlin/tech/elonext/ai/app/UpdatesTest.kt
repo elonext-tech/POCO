@@ -54,6 +54,11 @@ class UpdatesTest {
     @Test fun announcesEachVersionOnce() {
         if (android.os.Build.VERSION.SDK_INT >= 33) shadowOf(app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
         val u = updates(); val nm = shadowOf(app.getSystemService(NotificationManager::class.java)); if (!Updates.official(app)) core.nexus.tokens.save("nxd_teste"); val v = u.look()!!
+        val real = app.getSystemService(NotificationManager::class.java)
+        nm.setNotificationsEnabled(false); u.tell(v); assertEquals(0, core.prefs.getLong("update_told", 0))
+        nm.setNotificationsEnabled(true); real.createNotificationChannel(android.app.NotificationChannel(Updates.CHANNEL, "Versões novas", NotificationManager.IMPORTANCE_NONE))
+        u.tell(v); assertEquals("contou como avisada sem ninguém ver", 0, core.prefs.getLong("update_told", 0))
+        real.deleteNotificationChannel(Updates.CHANNEL); real.cancelAll()
         u.tell(v); assertEquals(1, nm.size())
         nm.getNotification(Updates.NOTE)!!.let { assertTrue(it.extras.getString("android.title")!!.contains(v.versionName)) }
         app.getSystemService(NotificationManager::class.java).cancelAll(); u.tell(v); assertEquals("repetiu o aviso", 0, nm.size())

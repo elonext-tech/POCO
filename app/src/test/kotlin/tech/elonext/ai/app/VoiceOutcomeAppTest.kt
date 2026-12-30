@@ -47,9 +47,11 @@ class VoiceOutcomeAppTest {
         org.robolectric.shadows.ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(false)     // nobody can hear, unless the test says so
         app.applicationInfo.nativeLibraryDir = app.cacheDir.path
         core = Core.get(app); voice = core.voice(); voice.addView(view)
+        // "silencia o som" is really carried out in some tests here, and the phone of Core outlives them
+        core.context.getSystemService(android.media.AudioManager::class.java).run { adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC, android.media.AudioManager.ADJUST_UNMUTE, 0); setStreamVolume(android.media.AudioManager.STREAM_MUSIC, 5, 0) }
         core.context.applicationInfo.nativeLibraryDir = app.cacheDir.path     // Core may come from an earlier test class, with the application of then
     }
-    @After fun close() { voice.removeView(view); set("listener", null); voice.stop(); core.prefs.edit().clear().commit(); settle() }
+    @After fun close() { voice.removeView(view); set("listener", null); set("recording", false); voice.stop(); core.prefs.edit().clear().commit(); settle() }
 
     private fun settle() = repeat(4) { Thread.sleep(30); main.idle() }
     private fun until(what: String, c: () -> Boolean) { val end = System.currentTimeMillis() + 5000; while (!c() && System.currentTimeMillis() < end) { Thread.sleep(10); main.idle() }; assertTrue("$what: $log ${voice.state()}", c()) }
@@ -361,6 +363,9 @@ class VoiceOutcomeAppTest {
         override fun close() { on = false }
     }
 
+    /** In real use a request only comes with the microphone in use; here nothing is listening, and the housekeeping could close this voice in the middle. */
+    private fun mouth(): Mouth = synchronized(voice) { set("recording", true); Mouth().also { set("phone", it) } }
+
     private fun openMicrophone() {
         val mic = AudioCapture(false, false, false)
         AudioCapture::class.java.getDeclaredField("running").apply { isAccessible = true }.set(mic, true)
@@ -368,7 +373,8 @@ class VoiceOutcomeAppTest {
     }
 
     @Test fun `quem perde o som para outro aplicativo ainda tem a resposta`() {
-        val mouth = Mouth(); set("phone", mouth)
+        val mouth = mouth()
+        voice.unloadIfIdle()
         sink.onTurn("quanto é dois mais dois", turn())
         until("não falou") { mouth.said.isNotEmpty() && log.contains("resposta") }
         settle(); assertTrue("$log", log.none { it.startsWith("ler: ") })
@@ -378,7 +384,8 @@ class VoiceOutcomeAppTest {
 
     /** The own voice takes seconds to load on that same thread: the call was answered too late, that is, never. */
     @Test fun `o chamado e respondido mesmo com a voz ainda carregando`() {
-        val mouth = Mouth(); set("phone", mouth)
+        val mouth = mouth()
+        voice.unloadIfIdle()
         ears { "" }.startSession(); openMicrophone(); open(State.LISTENING)
         val loading = java.util.concurrent.CountDownLatch(1)
         voice.control { loading.await(4, java.util.concurrent.TimeUnit.SECONDS) }
