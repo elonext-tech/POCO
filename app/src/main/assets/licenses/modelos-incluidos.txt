@@ -38,3 +38,13 @@ Gestos da mão pela câmera (MediaPipe)
   Origem: opencv/opencv_zoo@48b10fa505aeb51fbd127fc60a5c660040e823b7
   Licença: Apache-2.0
   https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/handpose_estimation_mediapipe/LICENSE
+
+Detector leve de nomes: descrição do som (modificado)
+  Origem: Google speech_embedding/1, pela conversão androiddrew/google-speech-embedding-onnx@e38c9f3880a56ba46e5094af7b69e78d3d2c4b7b
+  Mudança feita pelo ELONEXT: só a parte que recebe o espectro do som; pesos iguais
+  Licença: Apache-2.0
+  https://huggingface.co/androiddrew/google-speech-embedding-onnx
+
+Detector leve de nomes: nomes prontos e nome gravado
+  Origem: treinado pelo ELONEXT com vozes sintéticas (Kokoro 82M, Apache-2.0; Supertonic 3, OpenRAIL-M; Piper LibriTTS-R, dados CC-BY-4.0) e, como fala sem os nomes, Common Voice 22 pt (CC0-1.0)
+  Ruídos de treino: DEMAND, CC-BY-4.0, voice-biomarkers/DEMAND-acoustic-noise

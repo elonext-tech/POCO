@@ -134,8 +134,8 @@ final class VoiceStack {
         default SpeechEngines.Recognizer recognizer(String id, File model, String pieces, int threads) { return id.startsWith("whisper") ? SherpaVoice.whisper(model, threads) : SherpaVoice.parakeet(model, pieces, threads); }
     }
     static volatile Opener opener = new Opener() {};
-    /** The light detector of names, when this edition brings one; null while none was approved. The unit tests put their own. */
-    static volatile java.util.function.Function<Core, WakeSpotter> spotters = c -> null;
+    /** The light detector of names, Elonext, Jarvis and Assistente without the recognizer; null when none of the names is known. The unit tests put their own. */
+    static volatile java.util.function.Function<Core, WakeSpotter> spotters = LightNames::open;
     private WakeSpotter spotter;
     /** A turn heard by the phone's recognizer with its own microphone, and whether the conversation goes on after it. */
     private volatile PhoneEars.Turn live;
