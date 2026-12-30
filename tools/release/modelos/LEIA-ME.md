@@ -19,7 +19,7 @@ mesma prova do original: `HumanCommandsIT` para ouvir e `OwnVoicesIT` para falar
 
 ## As falas da calibração
 
-`falas.txt` lista as 70 falas usadas, uma por uma. Com outras 30 falas estrangeiras o modelo sai outro, com o mesmo tamanho e outro SHA-256.
+`falas.txt` lista as 70 falas usadas, uma por uma; `requisitos.txt`, as versões das ferramentas. Com outras falas o modelo sai outro, com o mesmo tamanho e outro SHA-256. Conferido: com estas, as estatísticas saem idênticas às do modelo medido (12 camadas de 194, bit a bit).
 
 ## Por que existe um conserto
 
