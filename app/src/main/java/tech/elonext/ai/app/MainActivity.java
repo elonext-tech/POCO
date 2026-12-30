@@ -1308,12 +1308,14 @@ public final class MainActivity extends Activity {
         });
     }
 
+    private static final String PHONE_ASK = "Usar o reconhecimento do celular?", PHONE_TERMS = "O reconhecimento deste celular pode enviar o som do que você fala pela internet ao fabricante ou ao Google. "
+        + "Vale quando você toca para falar aqui, na bolha ou no atalho, e enquanto a conversa estiver aberta. O som do ambiente antes do toque não vai.\n\nPara ouvir sem internet, instale o pacote Voz sem internet em Ajustes › Armazenamento. Dá para desligar em Ajustes › Voz.";
+
     /** Nobody can hear yet: what the owner can allow or install, one question at a time, or the reason and writing. */
     private void needEars() {
         VoiceStack v = core.voice();
         if (v.phoneCanHelp()) {
-            Ui.confirm(this, "Usar o reconhecimento do celular?", "O pacote Voz sem internet não está instalado. O reconhecimento deste celular pode enviar o som do seu pedido pela internet ao fabricante ou ao Google. "
-                + "Para ouvir sem internet, instale o pacote em Ajustes › Armazenamento.", "Usar o do celular", () -> { v.phoneEars.allow(true); v.earsChanged(); talk(false); });
+            Ui.confirm(this, PHONE_ASK, PHONE_TERMS, "Usar o do celular", () -> { v.allowPhone(true); talk(false); });
             return;
         }
         if (core.nexus.voiceUndecided()) { core.nexus.consentVoice(this, () -> { if (v.canHear()) talk(false); else cannotHear(); }); return; }
@@ -1372,6 +1374,11 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.card(this, voiceState));
         Ui.add(col, Ui.card(this, Ui.muted(this, "Como ouço você"), Ui.body(this, howHeard(vs)), vs.canBeCalled() ? null : Ui.muted(this, VoiceStack.CALL_NEEDS_PACK),
             vs.phoneEars.support() == PhoneEars.Support.DOWNLOADABLE ? Ui.actions(this, Ui.button(this, "Baixar o português do Android", false, v -> { toast("O Android vai pedir para baixar o português."); vs.phoneEars.bring(ok -> { if (ok) { vs.earsChanged(); toast("Português do Android instalado."); refresh(); } }); })) : null));
+        if (vs.phoneEars.usual() != null) col.addView(Ui.switchRow(this, 0, "Reconhecimento do celular", on -> on ? "Pode enviar a sua fala ao fabricante ou ao Google" : "Desligado", vs.phoneEars.allowed(), on -> {
+            if (!on) { vs.allowPhone(false); return; }
+            Ui.confirm(this, PHONE_ASK, PHONE_TERMS, "Usar o do celular", () -> { vs.allowPhone(true); refresh(); });
+            refresh();      // it stays off until the yes
+        }));
         for (ModelSpec s : core.catalog) if (s.pack != null && !isInstalled(s.id)) Ui.add(col, modelCard(s));
         boolean running = vs.handsFree(), paused = vs.pausedByOwner();
         Ui.add(col, Ui.actions(this,

@@ -207,6 +207,7 @@ final class VoiceStack {
         phoneEars = new PhoneEars(core.context, prefs);
         ears = new EarLadder(this::toUs, android.os.SystemClock::elapsedRealtime, pack, phoneEars.ear(true), phoneEars.ear(false),
             new tech.elonext.ai.nexus.NexusEar(() -> core.nexus.client, () -> Nexus.voiceAllowed(prefs)));
+        phoneEars.changed = ears::refresh;
         core.ioThread.execute(this::checkPhone);
         diagnostics.restore(prefs.getString(TURNS, null));     // Android may have ended the app: what failed before is still explained
         String p = prefs.getString("voice_pron", "");
@@ -299,7 +300,7 @@ final class VoiceStack {
     // ---------------------------------------------------------------- who can hear
 
     /** What is being heard was said to the assistant: only then may a recognizer outside the phone receive it. */
-    private boolean toUs() { Listener l = listener; Dictation d = dictation; return d != null ? d.order() : l != null && l.addressed(); }
+    private boolean toUs() { Listener l = listener; Dictation d = dictation; return d != null ? d.order() : l != null && l.forUs(); }
 
     /** A pack, a permission or an account changed: what had given up may try again, and the detector of names is chosen again. */
     void earsChanged() { pack.checkedAt = 0; ears.refresh(); core.ioThread.execute(this::checkPhone); }
@@ -316,6 +317,14 @@ final class VoiceStack {
 
     /** Called by name with nothing touched: the sound of the room never leaves the phone, so only what recognizes here counts. */
     boolean canBeCalled() { return installed(VAD) != null && (ears.first(false) != null || spotter() != null && canHear()); }
+
+    /** The owner's yes, or no, to the phone's usual recognizer. A no counts at once, also for what is being heard. */
+    void allowPhone(boolean on) {
+        phoneEars.allow(on);
+        core.ai.audit.record("voice", "app", "reconhecimento do celular: " + (on ? "permitido" : "não permitido"));
+        if (!on) { ears.cancel(); control(() -> { synchronized (VoiceStack.this) { if (live != null && !liveOnDevice) stop(); } }); }
+        earsChanged();
+    }
 
     /** The phone has a recognizer waiting only for the owner's yes. */
     boolean phoneCanHelp() { return !phoneEars.allowed() && phoneEars.usual() != null; }
@@ -721,10 +730,11 @@ final class VoiceStack {
         if (first != null && (busy || speaking())) interrupt();
         if (!(listening() && handsFree)) handsFree = hands;
         if (hands) pauseAfterTurn = false;
+        fell = false;
         if (states.state() == State.STOPPED) states.to(State.STARTING, handsFree ? "escuta contínua" : "aperte para falar");
         try {
             if (first == null && !canBeCalled()) { handsFree = false; throw new IllegalStateException(CALL_NEEDS_PACK); }
-            if (first != null && dictation == null) { Boolean by = liveBy(); if (by != null) { watchInterruptions(); if (inCall()) pauseFor(PauseReason.CALL); else startLive(by, first == Listener.Mode.SESSION); return; } }
+            if (first != null && dictation == null) { Boolean by = liveBy(); if (by != null) { watchInterruptions(); if (inCall()) pauseFor(PauseReason.CALL); else startLive(by, first == Listener.Mode.SESSION, false); return; } }
             // The microphone opens first: the recognizer and the voice load while the owner is already speaking (T67).
             loadRecognizer();
             watchInterruptions();
@@ -825,6 +835,7 @@ final class VoiceStack {
         listener.setSpeakerCheck(gate == null ? null : embedder(), gate, SPEAKER_MIN_MS);
         listener.setAdaptOwner(speakerAdaptOn());
         listener.setIdleMode(handsFree ? Listener.Mode.WAKE : Listener.Mode.PAUSED);
+        if (first != null && capture != null && listener.mode() == Listener.Mode.WAKE) capture.fromNow();     // what waits was said before the tap
         if (first == Listener.Mode.PUSH_TO_TALK) listener.pushToTalk();
         else if (first == Listener.Mode.SESSION) listener.startSession();
         waitingForName = handsFree && first == null;
@@ -870,8 +881,22 @@ final class VoiceStack {
 
     // ---------------------------------------------------------------- a turn heard by the phone's own recognizer
 
+    private volatile boolean liveOnDevice;
+    /** This request already moved between the phone's microphone and the ladder: it does not go back, so it always ends. */
+    private volatile boolean fell;
+    private static final String TOUCH = "Para confirmar, toque em Sim na tela do ELONEXT. Você ligou \"Ignorar outras vozes\" e, por este reconhecimento, não dá para conferir se é a sua.";
+
+    /** The one that was hearing failed: the next hears the same request, now. False when there is no other. */
+    private boolean nextEar(boolean onDevice, boolean session, boolean follow) {
+        if (onDevice && Boolean.FALSE.equals(phoneEars.turnBy())) { startLive(false, session, follow); return true; }
+        if (fell || installed(VAD) == null || ears.first(true) == null) return false;
+        fell = true;
+        try { loadRecognizer(); openMicrophone(session ? Listener.Mode.SESSION : Listener.Mode.PUSH_TO_TALK); return true; }
+        catch (RuntimeException | UnsatisfiedLinkError e) { core.ai.audit.record("voice", "app", "o microfone não abriu para o próximo reconhecimento: " + e.getMessage()); return false; }
+    }
+
     /** ELONEXT lets the microphone go, the phone's recognizer hears one turn and the microphone comes back to whoever had it. */
-    private synchronized void startLive(boolean onDevice, boolean session) {
+    private synchronized void startLive(boolean onDevice, boolean session, boolean follow) {
         boolean keep = handsFree;
         closeMicrophone();
         handsFree = keep;
@@ -879,29 +904,43 @@ final class VoiceStack {
         states.to(s == State.STOPPED || s == State.STARTING ? State.STARTING : State.RECOVERING, "abrindo o reconhecimento do celular");
         view.onState("abrindo o microfone");
         liveSession = session;
+        liveOnDevice = onDevice;
+        boolean[] spoke = new boolean[1];
         PhoneEars.Turn[] mine = new PhoneEars.Turn[1];
         mine[0] = live = phoneEars.listen(onDevice, new PhoneEars.Live() {
             private void now(Runnable r) { control(() -> { synchronized (VoiceStack.this) { if (live != null && live == mine[0]) r.run(); } }); }
             @Override public void ready() { now(() -> { states.to(State.LISTENING, "ouvindo"); view.onState("ouvindo"); }); }
             @Override public void level(float rms) { view.onLevel(rms * 3 - 45, rms > 2); }       // Android documents roughly -2 to 10
             @Override public void partial(String text) { view.onHearing("", text); }
-            @Override public void recognizing() { now(() -> states.to(State.RECOGNIZING, "reconhecendo")); }
-            @Override public void text(String text) { now(() -> liveHeard(text, onDevice, null)); }
-            @Override public void failed(String why) { now(() -> liveHeard("", onDevice, why)); }
+            @Override public void recognizing() { now(() -> { spoke[0] = true; states.to(State.RECOGNIZING, "reconhecendo"); }); }
+            @Override public void text(String text) { now(() -> liveHeard(text, onDevice, null, follow, spoke[0])); }
+            @Override public void failed(String why) { now(() -> liveHeard("", onDevice, why, follow, spoke[0])); }
         });
     }
 
-    private void liveHeard(String text, boolean onDevice, String trouble) {
+    /** @param follow it opened by itself after an answer: silence there only ends the conversation */
+    private void liveHeard(String text, boolean onDevice, String trouble, boolean follow, boolean spoke) {
         live = null;
         VoiceDiagnostics.Turn d = new VoiceDiagnostics.Turn();
         d.at = System.currentTimeMillis(); d.text = text; d.addressed = true; d.recognizer = onDevice ? "android-no-aparelho" : "android"; d.capture = "microfone: reconhecimento do celular";
+        if (!text.isEmpty() && speakerFilterOn() && core.ai.confirms(text)) {      // whose voice it is was not checked
+            liveSession = false;
+            d.failedAt = VoiceDiagnostics.Stage.SPEAKER; d.reason = "confirmação pede toque"; diagnostics.add(d); keepTurns();
+            view.onError(TOUCH);
+            afterLive("confirmação pede toque");
+            return;
+        }
         if (!text.isEmpty()) { diagnostics.add(d); keepTurns(); states.to(State.LISTENING, "ouvindo"); answer(text, d); return; }
+        boolean session = liveSession;
         liveSession = false;
         d.failedAt = trouble == null ? VoiceDiagnostics.Stage.DETECTION : VoiceDiagnostics.Stage.RECOGNITION;
         d.reason = trouble == null ? "não ouvi nada" : "sem reconhecimento: " + trouble;
         diagnostics.add(d); keepTurns();
+        if (trouble != null && nextEar(onDevice, session, follow)) return;
         view.onState("não respondi: " + d.reason);
         if (trouble != null) unheardBy(trouble);
+        else if (spoke) view.onError("Não entendi. Toque e fale de novo.");
+        else if (!follow) view.onError("Não ouvi nada. Toque e fale de novo.");
         afterLive("nada ouvido");
     }
 
@@ -913,7 +952,7 @@ final class VoiceStack {
         State s = states.state();
         if (s == State.STOPPED || s == State.PAUSED) return;
         Boolean by = liveSession ? liveBy() : null;
-        if (by != null) { startLive(by, true); return; }
+        if (by != null) { startLive(by, true, true); return; }
         liveSession = false;
         if (handsFree) try { loadRecognizer(); openMicrophone(null); return; } catch (RuntimeException | UnsatisfiedLinkError e) { core.ai.audit.record("voice", "app", "o microfone não voltou: " + e.getMessage()); }
         stopped("pronto");
@@ -1255,8 +1294,8 @@ final class VoiceStack {
     private void unrecognized(String why) {
         control(() -> {
             synchronized (VoiceStack.this) {
-                Boolean by = busy || speaking() || dictation != null || live != null || states.state() == State.PAUSED || states.state() == State.STOPPED ? null : liveBy();
-                if (by != null) startLive(by, false); else unheardBy(why);
+                Boolean by = busy || speaking() || dictation != null || live != null || states.state() == State.PAUSED || states.state() == State.STOPPED || fell ? null : liveBy();
+                if (by != null) { fell = true; startLive(by, false, false); } else unheardBy(why);
             }
         });
     }
@@ -1282,7 +1321,7 @@ final class VoiceStack {
     private String again() { return sessionOpen() ? "Não entendi. Pode repetir?" : "Não entendi. Toque e fale de novo."; }
 
     private void answer(String text, VoiceDiagnostics.Turn d) {
-        askedAgain = false;
+        askedAgain = fell = false;
         final long turn;
         synchronized (speechLock) {
             turn = turns.incrementAndGet();

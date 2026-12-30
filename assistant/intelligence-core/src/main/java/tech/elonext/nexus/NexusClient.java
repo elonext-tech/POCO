@@ -178,15 +178,17 @@ public final class NexusClient {
     /** Apaga a conta e tudo o que foi sincronizado, e esquece a credencial. */
     public void deleteAccount() throws IOException { json("DELETE", "/v1/account", null, null, null); tokens.save(null); if (cache != null) cache.clear(); }
 
+    public static final String CONSENT = "consent_required";
     /** Segundos de som que cabem em {@link #transcribe}. */
     public static final int TRANSCRIBE_SECONDS = 15;
-    /** Escreve o que foi dito: WAV PCM de 16 bits, 16 kHz, mono, até 15 segundos. Vazio quando não entendeu. Só com a autorização do dono, e só do que ele falou para o assistente. */
-    public String transcribe(byte[] wav, int waitMs) throws IOException {
+    /** Escreve o que foi dito: WAV PCM de 16 bits, 16 kHz, mono, até 15 segundos. Vazio quando não entendeu. {@code autorizado} é o sim da pessoa para enviar a voz: sem ele nada sai do aparelho. */
+    public String transcribe(byte[] wav, boolean autorizado, int waitMs) throws IOException {
+        if (!autorizado) throw new NexusException(403, CONSENT, "falta a autorização para enviar a voz", 0);
         requireReady();
         if (wav.length > 44 + TRANSCRIBE_SECONDS * 32_000) throw new IOException("a fala passou de " + TRANSCRIBE_SECONDS + " segundos");
         HttpURLConnection c = null;
         try {
-            c = connect("POST", "/v1/transcribe", "application/json", waitMs); c.setDoOutput(true); c.setRequestProperty("Content-Type", "audio/wav"); c.setFixedLengthStreamingMode(wav.length);
+            c = connect("POST", "/v1/transcribe", "application/json", waitMs); prove(c, "/v1/transcribe"); c.setDoOutput(true); c.setRequestProperty("Content-Type", "audio/wav"); c.setRequestProperty("X-Elonext-Voice-Consent", "1"); c.setFixedLengthStreamingMode(wav.length);
             try (OutputStream o = c.getOutputStream()) { o.write(wav); }
             check(c); String t = MiniJson.text(MiniJson.object(all(c.getInputStream())).get("text")); worked(); return t.trim();
         } catch (IOException e) { failed(e, null); throw e; }
@@ -206,15 +208,18 @@ public final class NexusClient {
         String token = tokens.load(); if (token != null) c.setRequestProperty("Authorization", "Bearer " + token);
         return c;
     }
+    private void prove(HttpURLConnection c, String path) {
+        java.util.function.Supplier<String> p = proof;
+        if (p != null && (path.equals("/v1/devices/register") || path.startsWith("/v1/ask") || path.equals("/v1/transcribe"))) {   // só onde a central confere
+            String v = null; try { v = p.get(); } catch (RuntimeException e) { /* sem Play Services: segue sem a prova */ }
+            if (v != null && !v.isEmpty()) c.setRequestProperty("X-Firebase-AppCheck", v);
+        }
+    }
     private HttpURLConnection open(String method, String path, Map<String, ?> body, NexusQuestion q, String key, String accept) throws IOException {
         HttpURLConnection c = connect(method, path, accept, q != null && q.waitMs > 0 ? q.waitMs : readMs);
         if (q != null) q.using(c);
         if (key != null) c.setRequestProperty("Idempotency-Key", key);
-        java.util.function.Supplier<String> p = proof;
-        if (p != null && (path.equals("/v1/devices/register") || path.startsWith("/v1/ask"))) {   // só onde a central confere
-            String v = null; try { v = p.get(); } catch (RuntimeException e) { /* sem Play Services: segue sem a prova */ }
-            if (v != null && !v.isEmpty()) c.setRequestProperty("X-Firebase-AppCheck", v);
-        }
+        prove(c, path);
         if (body != null) {
             byte[] b = MiniJson.write(body).getBytes(StandardCharsets.UTF_8);
             c.setDoOutput(true); c.setRequestProperty("Content-Type", "application/json; charset=utf-8"); c.setFixedLengthStreamingMode(b.length);

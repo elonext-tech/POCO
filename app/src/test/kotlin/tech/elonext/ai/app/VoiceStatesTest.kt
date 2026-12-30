@@ -48,6 +48,7 @@ class VoiceStatesTest {
     private fun until(what: String, ok: () -> Boolean) { repeat(800) { idle(); if (ok()) return; Thread.sleep(10) }; error("$what; estado ${core.background.state()}, visto $seen, problemas $problems") }
 
     @Before fun up() {
+        ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(false)
         app.applicationInfo.nativeLibraryDir = app.cacheDir.path
         shadowOf(app).grantPermissions(android.Manifest.permission.RECORD_AUDIO)
         ShadowAudioRecord.setSourceProvider { object : ShadowAudioRecord.AudioRecordSource {
@@ -157,6 +158,56 @@ class VoiceStatesTest {
         until("o segundo turno não abriu") { second.lastRecognizerIntent != null }
         second.triggerOnError(SpeechRecognizer.ERROR_SPEECH_TIMEOUT)
         until("não fechou") { core.background.state() == State.STOPPED }
+    }
+
+    @Test fun aTapWithNothingSaidIsAnswered() {
+        phone(); voice.control { voice.openSession() }
+        val r = recognizer(); r.triggerOnReadyForSpeech(Bundle())
+        r.triggerOnError(SpeechRecognizer.ERROR_NO_MATCH)
+        until("silêncio") { problems.any { it.startsWith("Não ouvi nada") } }
+        until("não fechou") { core.background.state() == State.STOPPED }
+    }
+
+    @Test @Config(sdk = [31], shadows = [Android12Recognizer::class]) fun whenTheOneOnTheDeviceHasNoPortugueseTheSameTapGoesToTheNext() {
+        ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(true)
+        phone(); voice.control { voice.openSession() }
+        val first = recognizer(); first.triggerOnError(SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED)
+        until("não passou ao próximo") { val s = Shadow.extract<ShadowSpeechRecognizer>(ShadowSpeechRecognizer.getLatestSpeechRecognizer()!!); s !== first && !s.isDestroyed && s.lastRecognizerIntent != null }
+        assertTrue("$problems", problems.isEmpty())
+        val second = recognizer(); second.triggerOnReadyForSpeech(Bundle())
+        second.triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf("que horas são")) })
+        until("não respondeu") { said.isNotEmpty() }
+        voice.stop(); voice.phoneEars.allow(false)
+        assertFalse("ninguém mais ouve", voice.canHear())
+    }
+
+    @Test fun takingBackTheYesClosesThePhonesRecognizerAtOnce() {
+        phone(); voice.control { voice.openSession() }
+        val r = recognizer(); r.triggerOnReadyForSpeech(Bundle()); until("não ouviu") { core.background.state() == State.LISTENING }
+        val a = org.robolectric.Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        a.show("Voz")
+        fun all(v: android.view.View): List<android.view.View> = listOf(v) + (if (v is android.view.ViewGroup) (0 until v.childCount).flatMap { all(v.getChildAt(it)) } else emptyList())
+        var row: android.view.View? = null
+        until("falta a chave em Ajustes") { val t = all(a.window.decorView).firstOrNull { it is android.widget.TextView && it.text.toString() == "Reconhecimento do celular" }; row = generateSequence(t) { it.parent as? android.view.View }.firstOrNull { it.hasOnClickListeners() || all(it).any { c -> c is android.widget.CompoundButton } }; row != null }
+        (all(row!!).firstOrNull { it is android.widget.CompoundButton } ?: row!!).performClick()
+        until("continuou ouvindo") { r.isDestroyed && core.background.state() == State.STOPPED }
+        assertFalse(voice.phoneEars.allowed()); assertFalse(voice.canHear())
+    }
+
+    @Test fun withOnlyMyVoiceTheYesThatNobodyCheckedNeedsATouch() {
+        phone(); install(VoiceStack.SPEAKER)
+        core.prefs.edit().putBoolean("voice_speaker_filter", true).commit()
+        assertTrue(voice.speakerFilterOn())
+        for (yes in listOf("sim", "Confirmo.", "pode apagar", "sim, pode enviar", "pode fazer")) {
+            problems.clear(); said.clear()
+            voice.control { voice.openSession() }
+            val r = recognizer(); r.triggerOnReadyForSpeech(Bundle())
+            r.triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(yes)) })
+            until("$yes: sem pedir o toque") { problems.any { it.contains("toque em Sim") } }
+            assertTrue("$said", said.isEmpty())
+            until("não fechou") { core.background.state() == State.STOPPED }
+        }
+        core.prefs.edit().remove("voice_speaker_filter").commit(); core.installer.remove(core.catalog.first { it.id == VoiceStack.SPEAKER })
     }
 
     @Test fun whenTheOwnRecognizerBreaksTheReasonIsShown() {

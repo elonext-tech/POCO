@@ -606,6 +606,16 @@ public final class Intelligence implements AutoCloseable {
         if (c != null) return c.kind != DeviceCommands.Kind.OPEN_APP || deviceExec == null || DeviceCommands.matchApp(c.arg("app"), deviceExec.launchableApps()).found();
         return CONFIRM.matcher(norm).matches() || SHORT_REPLY.matcher(tech.elonext.ai.language.SaidOrders.key(t)).matches();
     }
+    /** Whether a text alone is a yes to something that waits, whatever it is. Fast: for a voice that nobody could check, before it is answered. */
+    public boolean confirms(String said) {
+        if (said == null || said.trim().isEmpty() || said.length() > 120) return false;
+        String named = withoutName(names, said), t = named == null ? said : named;
+        for (String v : new String[] {t, tech.elonext.ai.language.SaidOrders.canonical(tech.elonext.ai.language.Casual.core(t))}) {
+            String norm = normalizer.normalize(v).replaceAll("[.!]+$", "").trim();
+            for (Pattern p : new Pattern[] {CONFIRM, CONFIRM_DEVICE, SEND_YES, CONFIRM_PLAN, ONLINE_YES, YES_THAT, HEARD_YES}) if (p.matcher(norm).matches()) return true;
+        }
+        return false;
+    }
     /** People the owner told about ("minha irmã se chama Kauane"). They help hear a sentence and stay on the phone. */
     public List<String> taughtNames() {
         relations.sync();

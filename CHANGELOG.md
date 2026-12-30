@@ -6,6 +6,8 @@
 - O reconhecimento de voz e as vozes TITAN e NOVA agora são pacotes opcionais, em Ajustes › Armazenamento. A tela mostra o tamanho antes de baixar, continua de onde parou, confere o arquivo e deixa remover. Eles vêm da NEXUS e precisam da sua conta conectada.
 - Mudou: quem atualiza precisa baixar os pacotes de novo se quiser as vozes próprias ou ser atendido pelo nome com a tela apagada. Um aviso explica isso na primeira abertura. Suas memórias, conversas, documentos, conta, ajustes e cadastro de voz continuam no celular.
 - Sem os pacotes, o ELONEXT ouve com o reconhecimento do Android. O que pode enviar som para fora do celular só é usado depois que você autoriza.
+- A autorização para usar o reconhecimento do celular é pedida de novo, porque agora vale também na bolha e na conversa. Dá para desligar quando quiser em Ajustes › Voz. O som de antes do toque não é aproveitado.
+- Com "Ignorar outras vozes" ligado, quando não dá para conferir de quem é a voz, confirmar uma ação pede o toque em Sim.
 - Se um reconhecimento falhar, o ELONEXT tenta o próximo sozinho. Se nenhum conseguir, diz o motivo e você pode escrever o pedido.
 - Sem as vozes próprias, a resposta sai pela melhor voz em português do celular, com tom e ritmo do perfil que você escolheu. Se essa voz falhar, outra diz a mesma frase.
 - "Ouvindo" só aparece quando o som do microfone está chegando de verdade.

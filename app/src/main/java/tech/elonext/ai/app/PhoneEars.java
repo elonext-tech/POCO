@@ -41,8 +41,14 @@ import java.util.concurrent.TimeUnit;
 final class PhoneEars {
     enum Support { UNKNOWN, READY, DOWNLOADABLE, DOWNLOADING, NONE }
 
-    /** The owner said yes to the phone's usual recognizer. */
-    static final String ALLOWED = "phone_ears_allowed";
+    /**
+     * The owner said yes to the phone's usual recognizer for taps, conversations and the bubble. The yes of older versions
+     * ("phone_ears_allowed") was only for the button of the voice screen, so it does not count here.
+     */
+    static final String ALLOWED = "phone_ears_turns_allowed";
+    /** The on-device one cannot hear Portuguese, whatever Android says of it: until when it is left out, and why. */
+    private static final String FAILED = "phone_ears_device_failed", FAILED_WHY = "phone_ears_device_why";
+    private static final long FAILED_MS = 24 * 3_600_000L, DEVICE_REST_MS = 600_000, ASK_AGAIN_MS = 30_000, NO_ANSWER_MS = 10_000;
     private static final String LANGUAGE = "pt-BR";
     private static final int RATE = 16000;
     /** More than Android's pipe holds: only whoever really reads the sound lets the writer finish. */
@@ -54,6 +60,11 @@ final class PhoneEars {
     private volatile Support onDevice = Support.UNKNOWN;
     /** That recognizer opened the microphone by itself instead of reading the sound: it only serves turn by turn. */
     private volatile boolean deviceNeedsMic, usualNeedsMic;
+    /** After a failure that may pass, the usual one goes first for a while. */
+    private volatile long deviceRestUntil;
+    private volatile long askedAt = -ASK_AGAIN_MS;
+    /** The on-device recognizer became ready: what had given up on it may try again. */
+    volatile Runnable changed = () -> {};
 
     PhoneEars(Context c, SharedPreferences prefs) { context = c; this.prefs = prefs; }
 
@@ -82,7 +93,22 @@ final class PhoneEars {
     /** This app and its other edition. */
     static boolean ours(String pkg) { return pkg != null && (pkg.equals(AppEdition.OFFICIAL) || pkg.startsWith(AppEdition.OFFICIAL + ".")); }
 
-    Support support() { return onDevice; }
+    Support support() { return Build.VERSION.SDK_INT >= 33 && failed() != null && failed().startsWith("falta") ? Support.DOWNLOADABLE : onDevice; }
+
+    private String failed() {
+        long left = prefs.getLong(FAILED, 0) - System.currentTimeMillis();
+        return left > 0 && left <= FAILED_MS ? prefs.getString(FAILED_WHY, "o reconhecimento sem internet deste celular não tem português") : null;
+    }
+    private void deviceFailed(int code, EarLadder.Unheard why) {
+        deviceRestUntil = android.os.SystemClock.elapsedRealtime() + DEVICE_REST_MS;
+        if (code == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED || code == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE)
+            prefs.edit().putLong(FAILED, System.currentTimeMillis() + FAILED_MS).putString(FAILED_WHY, why.getMessage()).apply();
+    }
+    private void deviceReady() {
+        onDevice = Support.READY; deviceRestUntil = 0;
+        prefs.edit().remove(FAILED).remove(FAILED_WHY).apply();
+        changed.run();
+    }
 
     /** Asks Android which languages the on-device recognizer has. Blocks up to {@code ms}; never on the main thread. */
     Support check(long ms) {
@@ -96,21 +122,27 @@ final class PhoneEars {
 
     @TargetApi(33) private void ask(CountDownLatch done) {
         SpeechRecognizer r;
+        askedAt = android.os.SystemClock.elapsedRealtime();
         try { r = SpeechRecognizer.createOnDeviceSpeechRecognizer(context); }
         catch (RuntimeException e) { onDevice = Support.NONE; done.countDown(); return; }
+        boolean[] over = new boolean[1];
+        Runnable close = () -> { if (over[0]) return; over[0] = true; r.destroy(); done.countDown(); };
+        main.postDelayed(close, NO_ANSWER_MS);     // some never answer: it does not stay open
         try {
             r.checkRecognitionSupport(intent(false), context.getMainExecutor(), new RecognitionSupportCallback() {
                 @Override public void onSupportResult(RecognitionSupport s) {
+                    Support was = onDevice;
                     onDevice = portuguese(s.getInstalledOnDeviceLanguages()) ? Support.READY : portuguese(s.getPendingOnDeviceLanguages()) ? Support.DOWNLOADING
                         : portuguese(s.getSupportedOnDeviceLanguages()) ? Support.DOWNLOADABLE : Support.NONE;
-                    r.destroy(); done.countDown();
+                    if (onDevice == Support.READY && (was == Support.DOWNLOADING || was == Support.DOWNLOADABLE)) deviceReady();
+                    close.run();
                 }
                 @Override public void onError(int code) {       // some do not answer this question and hear all the same
                     onDevice = code == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED ? Support.NONE : code == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ? Support.DOWNLOADABLE : Support.READY;
-                    r.destroy(); done.countDown();
+                    close.run();
                 }
             });
-        } catch (RuntimeException e) { onDevice = Support.READY; r.destroy(); done.countDown(); }
+        } catch (RuntimeException e) { onDevice = Support.READY; close.run(); }
     }
 
     static boolean portuguese(List<String> languages) {
@@ -127,7 +159,8 @@ final class PhoneEars {
     @TargetApi(33) private void download(java.util.function.Consumer<Boolean> then) {
         SpeechRecognizer r;
         try { r = SpeechRecognizer.createOnDeviceSpeechRecognizer(context); } catch (RuntimeException e) { then.accept(false); return; }
-        onDevice = Support.DOWNLOADING;
+        onDevice = Support.DOWNLOADING; askedAt = android.os.SystemClock.elapsedRealtime();
+        prefs.edit().remove(FAILED).remove(FAILED_WHY).apply();
         try {
             if (Build.VERSION.SDK_INT >= 34) watch(r, then);
             else { r.triggerModelDownload(intent(false)); then.accept(false); r.destroy(); }
@@ -137,7 +170,7 @@ final class PhoneEars {
     @TargetApi(34) private void watch(SpeechRecognizer r, java.util.function.Consumer<Boolean> then) {
         r.triggerModelDownload(intent(false), context.getMainExecutor(), new ModelDownloadListener() {
             @Override public void onProgress(int percent) { }
-            @Override public void onSuccess() { onDevice = Support.READY; r.destroy(); then.accept(true); }
+            @Override public void onSuccess() { deviceReady(); r.destroy(); then.accept(true); }
             @Override public void onScheduled() { r.destroy(); then.accept(false); }
             @Override public void onError(int error) { onDevice = Support.DOWNLOADABLE; r.destroy(); then.accept(false); }
         });
@@ -162,9 +195,19 @@ final class PhoneEars {
         return n == null ? null : SpeechRecognizer.createSpeechRecognizer(context, n);
     }
 
+    /** Android does not tell when a download ends later: asked again now and then, without waiting for the answer. */
+    private void askAgain() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (Build.VERSION.SDK_INT < 33 || now - askedAt < ASK_AGAIN_MS) return;
+        askedAt = now;
+        main.post(() -> ask(new CountDownLatch(1)));
+    }
+
     private String lacks(boolean device) {
         if (device) {
             if (!hasOnDevice()) return "este celular não tem reconhecimento de voz próprio sem internet";
+            if (onDevice == Support.DOWNLOADING || onDevice == Support.DOWNLOADABLE) askAgain();
+            if (failed() != null) return failed();
             switch (onDevice) {
                 case NONE: return "o reconhecimento sem internet deste celular não tem português";
                 case DOWNLOADABLE: return "falta baixar o português no reconhecimento do Android";
@@ -237,7 +280,6 @@ final class PhoneEars {
             try { return h.text(); }
             catch (EarLadder.Unheard e) {
                 if (h.tookTheMicrophone) { if (device) deviceNeedsMic = true; else usualNeedsMic = true; }
-                if (device && e.lasting) onDevice = e.getMessage().startsWith("falta") ? Support.DOWNLOADABLE : onDevice;
                 throw e;
             } finally { now = null; }
         }
@@ -250,6 +292,7 @@ final class PhoneEars {
             private SpeechRecognizer recognizer;
             private ParcelFileDescriptor read, write;
             private volatile boolean fed;
+            private volatile int given;
             volatile boolean tookTheMicrophone;
             private String text = ""; private EarLadder.Unheard why;
 
@@ -267,12 +310,12 @@ final class PhoneEars {
                 catch (IOException e) { throw new EarLadder.Unheard("o celular não abriu o som para reconhecer", false); }
                 main.post(this::start);
                 Thread feeder = new Thread(() -> {
-                    try (OutputStream o = new ParcelFileDescriptor.AutoCloseOutputStream(write)) { o.write(sound); fed = true; } catch (IOException e) { /* closed by whoever was reading */ }
+                    try (OutputStream o = new ParcelFileDescriptor.AutoCloseOutputStream(write)) { for (int n; given < sound.length; given += n) { n = Math.min(4096, sound.length - given); o.write(sound, given, n); } fed = true; } catch (IOException e) { /* closed by whoever was reading */ }
                 }, "elx-ear-feed");
                 feeder.setDaemon(true);
                 feeder.start();
                 try { done.await(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); end("interrompido"); }
-                boolean ignored = !fed && why == null;
+                boolean ignored = why == null && !read(fed, given);
                 shut(read);        // frees a writer that nobody was reading
                 if (ignored) { tookTheMicrophone = true; throw new EarLadder.Unheard("este Android só reconhece pelo próprio microfone", true); }
                 if (why != null) throw why;
@@ -296,7 +339,7 @@ final class PhoneEars {
             }
 
             @Override public void onResults(Bundle b) { text = PhoneEars.text(b); finish(); }
-            @Override public void onError(int code) { why = trouble(code); finish(); }
+            @Override public void onError(int code) { why = trouble(code); if (device && why != null) deviceFailed(code, why); finish(); }
             private void fail(EarLadder.Unheard e) { why = e; finish(); }
             void end(String because) { main.post(() -> { if (done.getCount() > 0) fail(new EarLadder.Unheard(because, false)); }); }
 
@@ -308,6 +351,9 @@ final class PhoneEars {
             }
         }
     }
+
+    /** The recognizer took sound from us: all of it, or more than waits in Android's pipe without a reader. An answer may come before the end. */
+    static boolean read(boolean all, int given) { return all || given > 64 * 1024; }
 
     private static void shut(ParcelFileDescriptor p) { try { p.close(); } catch (IOException e) { /* already closed */ } }
 
@@ -332,8 +378,9 @@ final class PhoneEars {
 
     /** The recognizer that can hear a turn with its own microphone: true the one that stays on the phone, false the usual one, null none. */
     Boolean turnBy() {
-        if (hasOnDevice() && lacks(true) == null) return true;
-        return lacks(false) == null ? false : null;
+        boolean device = hasOnDevice() && lacks(true) == null;
+        if (device && android.os.SystemClock.elapsedRealtime() >= deviceRestUntil) return true;
+        return lacks(false) == null ? (Boolean) false : device ? (Boolean) true : null;
     }
 
     /** What is said when nobody can. */
@@ -347,7 +394,7 @@ final class PhoneEars {
         /** Android may never answer: without an end, the owner would wait in silence. */
         private final Runnable late = () -> { if (!isOver()) { end(); tell(); } };
         private boolean isOver() { return over; }
-        private void tell() { to.failed("o reconhecimento do celular não respondeu"); }
+        private void tell() { if (device) deviceFailed(0, null); to.failed("o reconhecimento do celular não respondeu"); }
         private void within(long ms) { main.removeCallbacks(late); main.postDelayed(late, ms); }
         private Turn(boolean device, Live to) { this.device = device; this.to = to; }
         private void start() {
@@ -358,7 +405,7 @@ final class PhoneEars {
                 r.setRecognitionListener(this);
                 r.startListening(intent(true));
                 within(OPEN_MS);
-            } catch (RuntimeException e) { end(); to.failed("o reconhecimento do celular não abriu"); }
+            } catch (RuntimeException e) { end(); if (device) deviceFailed(0, null); to.failed("o reconhecimento do celular não abriu"); }
         }
         private void end() { over = true; main.removeCallbacks(late); if (r != null) { r.destroy(); r = null; } }
         /** Closes its microphone now; nothing more is told. */
@@ -372,6 +419,7 @@ final class PhoneEars {
             if (over) return;
             end();
             EarLadder.Unheard e = trouble(code);
+            if (e != null && device) deviceFailed(code, e);
             if (e == null) to.text(""); else to.failed(e.getMessage());
         }
     }

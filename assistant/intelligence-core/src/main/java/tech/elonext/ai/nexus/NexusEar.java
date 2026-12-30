@@ -36,9 +36,10 @@ public final class NexusEar implements EarLadder.Ear {
         if (c == null || !allowed.getAsBoolean()) throw new EarLadder.Unheard("a voz pela NEXUS está desligada", false);
         int most = NexusClient.TRANSCRIBE_SECONDS * rate;
         if (pcm.length > most + rate) throw new EarLadder.Unheard("a fala passou de " + NexusClient.TRANSCRIBE_SECONDS + " segundos", false);
-        try { return c.transcribe(Wav.write16(pcm.length > most ? java.util.Arrays.copyOf(pcm, most) : pcm, rate), WAIT_MS); }
+        try { return c.transcribe(Wav.write16(pcm.length > most ? java.util.Arrays.copyOf(pcm, most) : pcm, rate), allowed.getAsBoolean(), WAIT_MS); }
         catch (NexusException e) {
             if (e.status == 404 || e.status == 501) throw new EarLadder.Unheard("a NEXUS ainda não transcreve voz", true);
+            if (NexusClient.CONSENT.equals(e.code)) throw new EarLadder.Unheard("a NEXUS espera a sua autorização para a voz. Libere em Ajustes › NEXUS", true);
             if (e.status == 403) throw new EarLadder.Unheard("a NEXUS não aceitou transcrever nesta conta", true);
             throw new EarLadder.Unheard(e.status == 429 ? "a NEXUS atingiu o limite de agora" : "a NEXUS não conseguiu transcrever", false);
         } catch (IOException e) { throw new EarLadder.Unheard("sem conexão com a NEXUS", false); }
