@@ -60,7 +60,7 @@ final class GoogleSheet {
                 r.token(t);
             }
             @Override public void onError(GetCredentialException e) {
-                CharSequence said = e.getErrorMessage();
+                CharSequence said = e.getMessage();
                 if (e instanceof GetCredentialCancellationException && !refused(said == null ? null : said.toString())) r.cancelled();
                 else if (e instanceof GetCredentialCancellationException) r.unavailable("o Google recusou este aplicativo: " + said);
                 else r.unavailable(e instanceof NoCredentialException ? "nenhuma conta do Google disponível para este aplicativo" : e.getClass().getSimpleName());

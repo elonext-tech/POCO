@@ -1,6 +1,15 @@
 # Checkpoint do aplicativo
 
-## Agora: 0.22.1, auditoria final e publicação (atualizado em 2026-12-30)
+## Agora: MASTERKIT, no branch `claude/blissful-shannon-9m84c3` (2026-12-30), sem merge e sem APK
+
+- **Publicado:** a 0.22.1 oficial já está em `/v1/downloads`. A 0.22.2 da `main` não foi publicada.
+- **Neste branch:** resposta da NEXUS enquanto é escrita, cancelamento até a central, TITAN como única voz, pedido parado sem fala nem ação tardia, lembretes que se repetem, filtro de códigos nos avisos. Lista em `CHANGELOG.md`, 0.22.2.
+- **Testes locais:** núcleo 1.298 (23 pulados) e aplicativo 210, 0 falhas; lint sem erros. Com `-PelonextRestrito=true`, variante que não é distribuída, 4 de 210 falham: são testes escritos para a versão comum, e já falhavam antes.
+- **Firebase real:** o Google aceita `tech.elonext.ai` com o SHA-1 oficial e recusa outro. `tech.elonext.ai.homologacao` não está cadastrado: o login com Google não funciona no ELONEXT TESTE.
+- **Falta, só em celular real:** entrar com Google na 0.22.1 e ver uma nota chegar ao site; ouvir e interromper TITAN; receber na hora um lembrete que se repete.
+- **Bloqueio externo:** o Actions deste repositório continua parado por cobrança.
+
+## Antes: 0.22.1, auditoria final e publicação
 
 - **Aprovado pelo proprietário no celular dele:** ELONEXT TESTE 0.22.0. Não vale para outras marcas.
 - **0.22.1:** Ajustes em oito categorias, Ajuda na própria tela, código morto fora, pedido de aplicativo conectado encerrado com o serviço. Aplicativo 199 testes e núcleo 1.284, 0 falhas, 23 pulados. Falta repetir as cinco versões do Android quando o Actions voltar.
