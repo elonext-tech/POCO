@@ -67,12 +67,15 @@ class MigrationTest {
 
     private fun update(before: Core): Core {
         settle(before)
-        val rows = tables(before); val kept = prefs.all.filterKeys { it in mine }
+        // As últimas gravações saem em outra linha de execução: a fotografia só vale quando o banco parou de mudar.
+        var rows = tables(before)
+        for (i in 0..20) { settle(before); val again = tables(before); if (again == rows) break; rows = again; assertTrue("o banco não parou", i < 20) }
+        val kept = prefs.all.filterKeys { it in mine }
         assertTrue("$rows", rows.values.sumOf { it.size } > 4)
         end(before)
         val now = open(); settle(now)
         val after = tables(now)
-        for ((t, r) in rows) assertTrue("$t: ${r - after[t].orEmpty().toSet()}", after[t].orEmpty().containsAll(r))
+        for ((t, r) in rows) assertTrue("$t: antes ${r - after[t].orEmpty().toSet()} depois ${after[t].orEmpty() - r.toSet()}", after[t].orEmpty().containsAll(r))
         assertEquals(kept, prefs.all.filterKeys { it in mine })
         assertArrayEquals(ByteArray(500) { 7 }, File(app.filesDir, "copias/antiga.bin").readBytes())
         assertArrayEquals("a entrada na conta", ByteArray(64) { it.toByte() }, File(app.noBackupFilesDir, "nexus.bin").readBytes())
