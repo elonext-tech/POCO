@@ -14,6 +14,7 @@ import java.util.Collections
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -127,6 +128,12 @@ class VoiceStatesTest {
         assertEquals(tech.elonext.ai.design.AssistantState.INICIALIZANDO, voice.shows(false))
         level = 50; until("o som chegou") { core.background.state() == State.IDLE }
         assertTrue(key(), key().startsWith("on "))
+        fun v(n: String) = VoiceStack::class.java.getDeclaredField(n).apply { isAccessible = true }
+        assertTrue(core.background.to(State.LISTENING, "teste"))
+        v("silencedNow").set(voice, true); v("busy").set(voice, true)
+        assertNotEquals("mudo no meio do pedido e diz que ouve", tech.elonext.ai.design.AssistantState.ESCUTANDO, voice.shows(true))
+        v("busy").set(voice, false); assertEquals(tech.elonext.ai.design.AssistantState.PAUSADO, voice.shows(true))
+        v("silencedNow").set(voice, false)
         s.onDestroy()
         VoiceStack::class.java.getDeclaredField("soundEnded").apply { isAccessible = true }.set(voice, -1000L)     // the clock of the tests stands still: the 300 ms after a sound would never end
     }

@@ -324,11 +324,11 @@ final class VoiceStack {
     /** What the screens and the capsule show. An answer is shown while it is made and spoken also when the microphone has not opened yet or gives no sound. */
     tech.elonext.ai.design.AssistantState shows(boolean session) {
         State s = states.state();
-        if (s == State.STARTING || s == State.RECOVERING) {
+        if (s == State.STARTING || s == State.RECOVERING || muted()) {
             if (sounding) return tech.elonext.ai.design.AssistantState.RESPONDENDO;
             if (busy) return tech.elonext.ai.design.AssistantState.ofStage(stage);
         }
-        if (muted() && !busy && !speaking()) return tech.elonext.ai.design.AssistantState.PAUSADO;
+        if (muted()) return tech.elonext.ai.design.AssistantState.PAUSADO;
         tech.elonext.ai.design.AssistantState a = tech.elonext.ai.design.AssistantState.of(s.name(), session, stage);
         return a == tech.elonext.ai.design.AssistantState.ESCUTANDO && !listening() ? tech.elonext.ai.design.AssistantState.INICIALIZANDO : a;
     }
