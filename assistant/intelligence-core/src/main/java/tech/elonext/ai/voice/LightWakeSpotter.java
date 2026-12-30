@@ -50,7 +50,8 @@ public final class LightWakeSpotter implements WakeSpotter {
             WakeExamples mine = null;
             for (WakeExamples e : own) if (key(e.name).equals(key(w))) mine = e;
             if (at >= 0) { if (!r.contains(at)) { r.add(at); readyAs.add(w); } names.add(w); }
-            else if (mine != null) { this.own.add(mine); names.add(w); }
+            else if (mine != null) names.add(w);
+            if (mine != null) this.own.add(new WakeExamples(w, mine.numbers()));     // also for a ready name: either of the two wakes
         }
         if (names.isEmpty()) throw new IllegalArgumentException("nenhum nome pronto nem gravado");
         ownThreshold = new double[this.own.size()];

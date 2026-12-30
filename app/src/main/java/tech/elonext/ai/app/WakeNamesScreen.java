@@ -34,7 +34,7 @@ final class WakeNamesScreen {
         TextView step = Ui.label(a, "");
         step.setVisibility(View.GONE);
         step.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-        Ui.add(col, Ui.card(a, Ui.body(a, "Com o assistente ativado, diga um destes nomes e eu respondo. Um nome muito curto pode precisar ser repetido.")));
+        Ui.add(col, Ui.card(a, Ui.body(a, "Com o assistente ativado, diga um destes nomes e eu respondo. Nome curto acerta menos; gravar a sua voz ajuda.")));
         col.addView(step);
         for (String n : names(core)) row(a, core, col, step, n);
         col.addView(Ui.section(a, "Outro nome"));
@@ -53,8 +53,8 @@ final class WakeNamesScreen {
 
     private static void row(MainActivity a, Core core, LinearLayout col, TextView step, String n) {
         String how = core.voice().howCalled(n);
-        boolean ready = LightNames.isReady(core, n), mine = !ready && LightNames.recorded(core, n);
-        View record = ready ? null : named(Ui.button(a, mine ? "Gravar de novo" : "Gravar 3 vezes", how.isEmpty(), v -> a.withMic(() -> record(a, core, step, n))), (mine ? "Gravar de novo o nome " : "Gravar 3 vezes o nome ") + n);
+        boolean mine = LightNames.recorded(core, n);
+        View record = !mine && LightNames.isReady(core, n) && !LightNames.small(n) ? null : named(Ui.button(a, mine ? "Gravar de novo" : "Gravar 3 vezes", how.isEmpty(), v -> a.withMic(() -> record(a, core, step, n))), (mine ? "Gravar de novo o nome " : "Gravar 3 vezes o nome ") + n);
         View out = names(core).size() < 2 ? null : named(Ui.tertiary(a, "Tirar", v -> Ui.confirm(a, "Tirar “" + n + "”?", "Deixo de responder a este nome" + (mine ? " e apago a gravação dele." : "."), "Tirar", () -> {
             List<String> left = names(core);
             left.remove(n);

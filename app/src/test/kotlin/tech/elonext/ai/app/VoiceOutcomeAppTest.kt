@@ -47,6 +47,7 @@ class VoiceOutcomeAppTest {
         org.robolectric.shadows.ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(false)     // nobody can hear, unless the test says so
         app.applicationInfo.nativeLibraryDir = app.cacheDir.path
         core = Core.get(app); voice = core.voice(); voice.addView(view)
+        core.context.applicationInfo.nativeLibraryDir = app.cacheDir.path     // Core may come from an earlier test class, with the application of then
     }
     @After fun close() { voice.removeView(view); set("listener", null); voice.stop(); core.prefs.edit().clear().commit(); settle() }
 

@@ -5,11 +5,6 @@ PT={"elonext":["elonˈɛks","elonˈɛkst","elonˈɛkstʃi","ˌelonˈɛksi","ˈɛ
 "jarvis":["ʒˈaɾvis","dʒˈaɾvis","ʒˈaɾəvis","dʒˈaɾəvis","ʒˈahvis"],
 "assistente":["asistˈeɪŋtʃi","ˌasistˈeɪŋtʃy","asistˈeɪnte","ɐsistˈeɪŋtʃɪ"],
 "it":["aɪ tʃˈi","aɪ tˈi","ˈaɪ tʃˈi","i tˈe"]}
-EN={"elonext":["ˌɛloʊnˈɛkst","eɪloʊnˈɛks","ɛlonˈɛkstʃi","ɛlunˈɛksti","iloʊnˈɛkst","ɛlonˈɛksi","eɪlʊnˈɛks","ɛlu nˈɛkst"],
-"nexus":["nˈɛksus","nˈɛksəs","nˈɛksʊs","nˈɛkisus","nˈɛksuz"],
-"jarvis":["dʒˈɑːɹvɪs","ʒˈɑːɹvis","ʒˈɑːhvis","dʒˈɑːɾvis","ʒˈɑːvis","dʒˈɑːhvɪs"],
-"assistente":["asistˈeɪntʃi","ɐsistˈɛntʃi","əsistˈeɪnti","ɑːsistˈeɪntʃi"],
-"it":["aɪ tˈiː","aɪ tʃˈiː","ˈaɪ tʃi","iː tˈeɪ","i tˈɛ"]}
 TXT={"elonext":["Elonext.","Elo Next.","Elonext!","Elonéxti."],"nexus":["Nexus.","Néxus.","Nexus!"],"jarvis":["Jarvis.","Járvis.","Djárvis."],
 "assistente":["Assistente.","Assistente!","Ô assistente."],"it":["ai ti.","Ai Ti!","I tê.","I T."]}
 PREF=["ei ","oi ","ˈo "]
@@ -19,5 +14,4 @@ CMD=["que horas são?","abre o zap.","liga a lanterna.","aumenta o volume.","toc
 # vozes por divisão
 KT=[42,43,44,3,16,20,26,31]; KA=[5,13,22,27,33,36]           # Kokoro: teste, ajuste; o resto treina
 ST=[3,8,5]; SA=[1]                                            # Supertonic: teste, ajuste
-LTR,LAJ,LTE=range(0,700),range(700,800),range(800,904)        # LibriTTS-R (Piper)
 CUSTOM={"luna":["lˈunɐ"],"sofia":["sofˈiɐ"],"computador":["koŋputadˈoɾ"],"estrela":["estɾˈɛlɐ"],"zeca":["zˈɛkɐ"],"meu amigo":["mˈeʊ amˈiɡʊ"],"tobias":["tobˈiɐs"],"pandora":["pɐ̃ŋdˈɔɾɐ"]}

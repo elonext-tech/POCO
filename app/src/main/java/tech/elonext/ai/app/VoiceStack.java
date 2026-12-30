@@ -266,8 +266,8 @@ final class VoiceStack {
 
     /** How this name wakes it today: "" when it does not. */
     String howCalled(String name) {
-        if (LightNames.isReady(core, name)) return tech.elonext.ai.util.Text.fold(name).replaceAll("[^a-z0-9]", "").length() > 3 ? "Pronto." : "Pronto. Por ser muito curto, pode precisar ser repetido.";
         if (LightNames.recorded(core, name)) return "Gravado por você.";
+        if (LightNames.isReady(core, name)) return LightNames.small(name) ? "Pronto. Nome curto acerta menos: gravar a sua voz ajuda." : "Pronto.";
         return ears.first(false) != null ? "Ouço com o pacote Voz sem internet." : "";
     }
 
@@ -323,7 +323,7 @@ final class VoiceStack {
     boolean handsFree() { return handsFree && states.state() != State.STOPPED; }
     boolean pausedByOwner() { return states.paused(PauseReason.OWNER); }
     /** From the measurement with the real recognizer (reports/app). */
-    static final String NAMES_HINT = "Nomes longos funcionam melhor: um nome muito curto, como “IT”, pode precisar ser repetido.";
+    static final String NAMES_HINT = "Nomes longos funcionam melhor: um nome muito curto, como “IT”, acerta menos: gravar a sua voz ajuda.";
     /** The names that wake it, as the owner reads them ("Elonext, IT, Jarvis, Javis"). */
     String wakeNames() { return String.join(", ", WakeWord.names(prefs.getString("voice_wake", null))); }
     /** Who speaks is answered by voice, until the owner turns on the silent mode. */

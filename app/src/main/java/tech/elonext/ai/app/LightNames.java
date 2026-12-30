@@ -36,6 +36,9 @@ final class LightNames {
         return LightWakeSpotter.isReady(l, name);
     }
 
+    /** A name this short gives the detector little to go on: the owner's own recording adds to it. */
+    static boolean small(String name) { return tech.elonext.ai.util.Text.fold(name).replaceAll("[^a-z0-9]", "").length() <= 3; }
+
     /** The recording of a name lives as long as the name. */
     static void prune(Core core) {
         java.util.Set<String> keep = new java.util.HashSet<>();

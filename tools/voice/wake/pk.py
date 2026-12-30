@@ -7,7 +7,7 @@ def hear(x):
     s=r.create_stream();s.accept_waveform(16000,x);r.decode_stream(s);return s.result.text.replace('\t',' ').replace('\n',' ')
 O=open('work/pk-%s.tsv'%sys.argv[1],'w');t=time.time();sec=0
 if sys.argv[1]=='pos':
-    for e in ('piperpt','super','kokoro'):
+    for e in ('super','kokoro'):
         A=np.load(f'tts/{e}.npy',mmap_mode='r')
         for i,m in enumerate(json.load(open(f'tts/{e}.json'))):
             if m['split']!='test' or m['kind'] not in('nome','frase'): continue

@@ -98,6 +98,17 @@ class LightWakeSpotterIT {
             assertEquals(1, l.size(), l.toString());
             assertEquals("IT", l.get(0).name);
         }
+        // The owner's recordings add to the ready name: what only they hear also wakes, under the same name.
+        WakeExamples mine;
+        try (LightWakeSpotter s = new LightWakeSpotter(model(), names(), Collections.singletonList("Elonext"), Collections.emptyList())) {
+            mine = s.learn("IT", Arrays.asList(join(quiet, wav("zeca1"), quiet), join(quiet, wav("zeca2"), quiet), join(quiet, wav("zeca3"), quiet)));
+        }
+        try (LightWakeSpotter s = new LightWakeSpotter(model(), names(), Arrays.asList("Jarvis", "IT"), Collections.singletonList(mine))) {
+            assertEquals(Arrays.asList("Jarvis", "IT"), s.names());
+            List<WakeSpotter.Hit> l = hear(s, join(quiet, wav("fala"), quiet, wav("it"), quiet, quiet, wav("zeca4"), quiet), 512);
+            assertEquals(2, l.size(), l.toString());
+            for (WakeSpotter.Hit h : l) assertEquals("IT", h.name);
+        }
     }
 
     @Test void learnsANameFromThreeRecordings() throws IOException {

@@ -4,7 +4,7 @@
 
 - O aplicativo ficou muito menor: de 384 MB para menos de 50 MB. A leitura de textos e o reconhecimento do seu rosto continuam dentro dele.
 - O reconhecimento de voz e as vozes TITAN e NOVA agora são pacotes opcionais, em Ajustes › Armazenamento. A tela mostra o tamanho antes de baixar, continua de onde parou, confere o arquivo e deixa remover. Eles vêm da NEXUS e precisam da sua conta conectada.
-- Chamar pelo nome não depende mais de pacote: Elonext, Jarvis, Assistente e IT são ouvidos no próprio celular. Um nome muito curto, como IT, pode precisar ser repetido.
+- Chamar pelo nome não depende mais de pacote: Elonext, Jarvis, Assistente e IT são ouvidos no próprio celular. Nome curto, como IT, acerta menos; gravar a sua voz ajuda.
 - Novo em Ajustes › Voz e fala › Nomes que me chamam: grave o seu próprio nome 3 vezes. Fica só uma lista de números, nunca o som, e ela é apagada quando você tira o nome. Trocar os nomes vale na hora.
 - Mudou: quem atualiza precisa baixar os pacotes de novo se quiser as vozes próprias, o reconhecimento sem internet ou um nome diferente sem gravar. Um aviso explica isso na primeira abertura. Suas memórias, conversas, documentos, conta, ajustes e cadastro de voz continuam no celular.
 - Sem os pacotes, o ELONEXT ouve com o reconhecimento do Android. O que pode enviar som para fora do celular só é usado depois que você autoriza.

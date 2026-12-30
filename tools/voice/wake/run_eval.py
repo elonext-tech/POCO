@@ -3,7 +3,7 @@ import sys,json,numpy as np,pickle,os
 show=print
 sys.path.insert(0,'work')
 from train import *;from evalwake import *
-tag=sys.argv[1];target=float(sys.argv[2]) if len(sys.argv)>2 else .1;engs=sys.argv[3].split(',') if len(sys.argv)>3 else ['kokoro','super','piperpt']
+tag=sys.argv[1];target=float(sys.argv[2]) if len(sys.argv)>2 else .1;engs=sys.argv[3].split(',') if len(sys.argv)>3 else ['kokoro','super']
 p,mu,sd,W,hid=pickle.load(open(f'work/heads-{tag}.pkl','rb'));net=Net([len(p[0])]+hid+[5],np.random.default_rng(0));net.p=p
 def neg(part,tg):
     z=np.load(f'work/neg-{part}-{tg}.npz');X=z['X'].astype(np.float32);o=[];q=0
@@ -20,7 +20,8 @@ for k in range(5):
         if sum(count(D[t][0],k,x) for t in D)/h<=target*(2 if NAMES[k]=='jarvis' else 1): break
 print('limiares',dict(zip(NAMES,th.round(5))),'horas ajuste',round(h,1))
 res={'th':th.tolist()}
-for part in ('dev','test'):
+SO='so-ajuste' in sys.argv
+for part in (('dev',) if SO else ('dev','test')):
     if not os.path.exists(f'work/neg-{part}-10db.npz'): continue
     for t in ('limpo','10db'):
         o,h,I,L=D[t] if part=='dev' else neg(part,t);ev=[];q=0
@@ -29,8 +30,8 @@ for part in ('dev','test'):
 json.dump(res,open(f'work/ev-{tag}.json','w'),default=int)
 from collections import defaultdict
 R=defaultdict(lambda:[0,0]);wrong=0
-for split,en in (('ajuste',['libri']),('test',[e for e in engs if e!='libri']),('testlibri',['libri'] if 'libri' in engs else [])):
-    if not en: continue
+for split,en in (('ajuste',['kokoro','super']),('test',engs)):
+    if not en or SO and split!='ajuste': continue
     R.clear()
     for m,snr,v in positives(split,en):
         q=scores(net,mu,sd,v,W);h=[k for _,k in events(q,th)];ok=NAMES.index(m['name']) in h

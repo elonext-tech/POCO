@@ -69,6 +69,7 @@ class VoiceStatesTest {
             }
         }
         core = Core.get(app)
+        core.context.applicationInfo.nativeLibraryDir = app.cacheDir.path     // Core may come from an earlier test class, with the application of then
         core.prefs.edit().putBoolean("voice_speak", false).putString("voice_wake", "Jarvis").commit()
         voice = core.voice()
         voice.setView(object : VoiceStack.View {
@@ -337,9 +338,9 @@ class VoiceStatesTest {
         a.show(WakeNamesScreen.SCREEN); until("não abriu") { true }
         fun all(v: android.view.View): List<android.view.View> = listOf(v) + (if (v is android.view.ViewGroup) (0 until v.childCount).flatMap { all(v.getChildAt(it)) } else emptyList())
         val views = all(a.window.decorView); val words = views.filterIsInstance<android.widget.TextView>().map { it.text.toString() }
-        assertEquals("$words", 1, words.count { it == WakeNamesScreen.NEEDS }); assertTrue("$words", "Pronto. Por ser muito curto, pode precisar ser repetido." in words)
+        assertEquals("$words", 1, words.count { it == WakeNamesScreen.NEEDS }); assertTrue("$words", "Pronto. Nome curto acerta menos: gravar a sua voz ajuda." in words)
         val b = views.filter { it.contentDescription != null && (it.contentDescription.startsWith("Gravar 3 vezes o nome") || it.contentDescription.startsWith("Tirar o nome")) }
-        assertEquals("${b.map { it.contentDescription }}", 4, b.size)
+        assertEquals("${b.map { it.contentDescription }}", 5, b.size)     // Jarvis has nothing to record
         val d = a.resources.displayMetrics.density
         for (x in b) { val h = maxOf(x.minimumHeight, x.height, (x as? android.widget.TextView)?.minHeight ?: 0); assertTrue("${x.contentDescription}: ${h / d} dp", h >= 48 * d) }
         assertTrue(views.any { it.accessibilityLiveRegion == android.view.View.ACCESSIBILITY_LIVE_REGION_POLITE })
