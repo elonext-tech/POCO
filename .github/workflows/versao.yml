@@ -93,9 +93,25 @@ jobs:
           cd prontos && sha256sum -- *.apk | tee SHA256SUMS && { echo "| Arquivo | Bytes |"; echo "|---|---|"; for f in *.apk; do echo "| $f | $(stat -c %s "$f") |"; done; echo; cat SHA256SUMS; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with: { name: apks-sem-assinatura, path: prontos/, retention-days: 5, compression-level: 0, if-no-files-found: error }
-  # Só este trabalho pode se identificar à central, e ele não roda nada da compilação.
+  # Os pacotes sobem antes do aplicativo: ninguém recebe uma versão que oferece um download que a central não tem.
+  # Só este trabalho e o de baixo podem se identificar à central, e eles não rodam nada da compilação.
+  pacotes:
+    needs: completo
+    if: github.ref == 'refs/heads/homologacao' || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.oficial_aprovado)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: { name: pacotes-opcionais, path: pacotes }
+      - run: python3 tools/release/enviar_pacotes.py "$SERVIDOR" pacotes "$CANAL"
+        env: { CANAL: "${{ github.ref == 'refs/heads/main' && 'stable' || 'beta' }}" }
   entregar:
-    needs: [compilar, completo]
+    needs: [compilar, completo, pacotes]
     if: github.ref == 'refs/heads/homologacao' || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.oficial_aprovado)
     runs-on: ubuntu-latest
     timeout-minutes: 15
