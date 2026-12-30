@@ -33,6 +33,8 @@ public final class VoiceService extends Service {
     static final String PAUSE = "tech.elonext.ai.action.PAUSE_VOICE", RESUME = "tech.elonext.ai.action.RESUME_VOICE";
     /** Continuous listening is on by the owner's word; still true with nothing running means Android ended the app (AndroidProbes). */
     static final String WANTED = "voice_wanted";
+    /** Brought back by the app, not asked by the owner now. */
+    private static final String BY_ITSELF = "volta";
     private static final String CHANNEL = "voice";
     private static final int ID = 7;
 
@@ -83,7 +85,7 @@ public final class VoiceService extends Service {
         if (RESUME.equals(action)) { voice.resume(); return sticky(); }
         if (TYPED.equals(action)) { typed(intent); return sticky(); }
 
-        boolean session = SESSION.equals(action);
+        boolean session = SESSION.equals(action), byItself = intent == null || intent.getBooleanExtra(BY_ITSELF, false);
         try {
             shown = key();
             if (Build.VERSION.SDK_INT >= 30) startForeground(ID, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);  // type required from API 30
@@ -108,6 +110,7 @@ public final class VoiceService extends Service {
                 if (destroyed) return;
                 if (session) voice.openSession(); else voice.start(true);
                 if (!session) core.prefs.edit().putBoolean(WANTED, true).apply();
+                PhoneTest.opened(core, byItself && !session);
                 main.post(() -> { opened = true; refresh(); });
             } catch (RuntimeException | UnsatisfiedLinkError e) {
                 core.ai.audit.record("voice", "app", "a escuta não começou: " + e.getMessage());
@@ -136,7 +139,7 @@ public final class VoiceService extends Service {
         Core core = Core.get(c);
         core.ioThread.execute(() -> {
             if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
-            try { start(c.getApplicationContext(), false); }
+            try { c.getApplicationContext().startForegroundService(new Intent(c, VoiceService.class).putExtra(BY_ITSELF, true)); }
             catch (RuntimeException e) { core.ai.audit.record("voice", "app", "a escuta não voltou sozinha: " + e.getClass().getSimpleName()); offer(c); }
         });
     }

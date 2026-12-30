@@ -36,8 +36,9 @@ import tech.elonext.ai.voice.WakeWord;
 final class PhoneTest {
     static final String SCREEN = "Testar neste celular";
     private static final String KEPT = "teste_celular", STEP = "teste_celular_passo";
-    /** Whether the listening was the owner's before the test turned it on; present only while the test is using it. */
+    /** How the owner had the listening before the test turned it on ({@link Before}); there until it is given back. */
     static final String BORROWED = "teste_celular_escuta";
+    enum Before { OFF, ON, PAUSED }
     /** Speaking again is part of it: only this long without being understood counts as a failure. */
     private static final int PATIENCE_MS = 30_000, OPENING_MS = 25_000, AWAY_MS = 10_000, LEFT_MS = 180_000, SOUND_MS = 8_000;
 
@@ -50,9 +51,10 @@ final class PhoneTest {
     private PhoneTrial trial = new PhoneTrial();
     private Step step = Step.INTRO;
     private String note = "";
-    private long stepAt, awayAt, hiddenAt, pausedAt;
+    private long stepAt, awayAt, hiddenAt;
     private volatile long offAt;
-    private boolean wrong, watching;
+    private boolean wrong;
+    private volatile boolean watching;
     /** Where the test goes on after the listening opens again. */
     private Step resumeAt;
     private WeakReference<MainActivity> screen = new WeakReference<>(null);
@@ -188,7 +190,7 @@ final class PhoneTest {
     private void begin() {
         trial = new PhoneTrial();
         trial.begin(System.currentTimeMillis(), process());
-        resumeAt = null; pausedAt = 0;
+        resumeAt = null;
         measure();
         go(Step.OPENING);
     }
@@ -196,26 +198,42 @@ final class PhoneTest {
     /** From here on the listening is the test's; how the owner had it is written down before anything else. */
     private void borrow() {
         if (core.prefs.contains(BORROWED)) return;
-        core.prefs.edit().putBoolean(BORROWED, core.voice().handsFree() || core.prefs.getBoolean(VoiceService.WANTED, false)).commit();
+        Before b = core.voice().pausedByOwner() ? Before.PAUSED : core.voice().handsFree() || core.prefs.getBoolean(VoiceService.WANTED, false) ? Before.ON : Before.OFF;
+        core.prefs.edit().putString(BORROWED, b.name()).commit();
     }
 
-    /** As it was before the test: a listening that only the test wanted does not stay on. What the owner had is left alone. */
+    /** Exactly as it was before the test: off, paused or on. In the order of the voice, so a listening still opening is caught too. */
     private void giveBack() {
-        if (!settle(core.prefs)) return;
+        Before b = settle(core.prefs);
+        core.prefs.edit().remove(BORROWED).commit();
         VoiceStack v = core.voice();
-        if (!v.handsFree()) return;
-        try { core.context.startService(new Intent(core.context, VoiceService.class).setAction(VoiceService.STOP)); }
-        catch (IllegalStateException e) { v.control(v::stop); }
+        if (b == Before.PAUSED) v.control(() -> { if (v.handsFree()) v.pause(); });
+        if (b == Before.OFF) v.control(() -> {
+            if (!v.handsFree()) return;
+            core.prefs.edit().putBoolean(VoiceService.WANTED, false).commit();
+            try { core.context.startService(new Intent(core.context, VoiceService.class).setAction(VoiceService.STOP)); }
+            catch (IllegalStateException e) { v.stop(); }
+        });
     }
 
-    /** True when the listening has to be turned off. */
-    private static boolean settle(android.content.SharedPreferences p) {
-        if (!p.contains(BORROWED)) return false;
-        boolean owners = p.getBoolean(BORROWED, true);
+    /** What was written down, null when the test is not using the listening. "Paused" stays written: only a listening that is open can be paused. */
+    private static Before settle(android.content.SharedPreferences p) {
+        String s = p.getString(BORROWED, null);
+        if (s == null) return null;
+        Before b = Before.valueOf(s);
+        if (b == Before.PAUSED) return b;
         android.content.SharedPreferences.Editor e = p.edit().remove(BORROWED);
-        if (!owners) e.putBoolean(VoiceService.WANTED, false);
+        if (b == Before.OFF) e.putBoolean(VoiceService.WANTED, false);
         e.commit();
-        return !owners;
+        return b;
+    }
+
+    /** The listening opened. When it came back by itself after the process of the test ended, it goes back to the pause; when the owner asked, it stays. */
+    static void opened(Core core, boolean byItself) {
+        PhoneTest t = live;
+        if (t != null && t.watching || !Before.PAUSED.name().equals(core.prefs.getString(BORROWED, null))) return;
+        core.prefs.edit().remove(BORROWED).commit();
+        if (byItself) core.voice().pause();
     }
 
     /** The process of the test is gone, by Android, by the owner or by a restart of the phone: the listening of the test goes with it. */
@@ -234,7 +252,7 @@ final class PhoneTest {
         giveBack();
         if (step != Step.OPENING) resumeAt = step;
         if (!wrong) note = "Você saiu do teste, e a escuta voltou a ficar como antes. Para continuar, toque em “Tentar de novo”.";
-        step = Step.OPENING; wrong = true; asked = null; pausedAt = System.currentTimeMillis();
+        step = Step.OPENING; wrong = true; asked = null;
         keep(); redraw();
     }
 
@@ -242,7 +260,6 @@ final class PhoneTest {
 
     void go(Step next) {
         if (next == Step.OPENING) {
-            if (pausedAt > 0) { trial.resumedAfter(System.currentTimeMillis() - pausedAt); pausedAt = 0; }
             borrow(); hiddenAt = 0; watch(true);
         }
         step = next; wrong = false; asked = null; awayAt = offAt = 0;
@@ -293,6 +310,7 @@ final class PhoneTest {
     private void watch(boolean on) {
         if (on == watching) return;
         watching = on;
+        if (!on) trial.hearingEnds();
         main.removeCallbacks(tick);
         if (!on) { core.voice().removeView(ears); core.context.unregisterReceiver(light); return; }
         core.voice().addView(ears);
@@ -307,6 +325,8 @@ final class PhoneTest {
             if (!watching) return;
             main.postDelayed(this, 500);
             long now = SystemClock.elapsedRealtime();
+            VoiceStack v = core.voice();
+            trial.hearing(now, open() || v.handsFree() && !v.pausedByOwner() && v.speaking());
             if (left(now)) { pause(); return; }
             if (wrong || asked != null && now - heardAt < PATIENCE_MS) return;
             switch (step) {

@@ -17,6 +17,24 @@ class PhoneTrialTest {
     private static Verdict of(PhoneTrial t, Item i) { return line(t, i).verdict; }
     private static PhoneTrial.Line line(PhoneTrial t, Item i) { return t.lines().get(i.ordinal()); }
 
+    /** The test looks twice a second while it listens. */
+    private static void hear(PhoneTrial t, int from, int to) { for (long ms = from * 1000L; ms <= to * 1000L; ms += 500) t.hearing(1 + ms, true); }
+
+    @Test void onlyListeningWithoutABreakCounts() {
+        PhoneTrial away = new PhoneTrial(); away.begin(T, 7); away.listening(true);
+        hear(away, 0, 10); away.hearing(11_000, false); away.end(T + 600_000);
+        assertEquals(Verdict.NOT_TESTED, of(away, Item.ALIVE), "dez minutos de teste, dez segundos de escuta");
+        for (int gap : new int[] {1, 30}) {
+            PhoneTrial t = new PhoneTrial(); t.begin(T, 7); t.listening(true);
+            hear(t, 0, 70); t.hearing(70_600, false); hear(t, 70 + gap, 135 + gap); t.end(T + 300_000);
+            assertEquals(gap == 1 ? Verdict.PASSED : Verdict.NOT_TESTED, of(t, Item.ALIVE), "pausa de " + gap + " s");
+            assertEquals(of(t, Item.ALIVE), of(PhoneTrial.of(t.toJson()), Item.ALIVE));
+        }
+        PhoneTrial unseen = new PhoneTrial(); unseen.begin(T, 7); unseen.listening(true);
+        unseen.hearing(1, true); unseen.hearing(500_000, true); unseen.end(T + 500_000);
+        assertEquals(Verdict.NOT_TESTED, of(unseen, Item.ALIVE), "o que ninguém viu não conta");
+    }
+
     private static PhoneTrial complete() {
         PhoneTrial t = new PhoneTrial();
         t.begin(T, 7);
@@ -25,6 +43,7 @@ class PhoneTrialTest {
         t.confirm(Place.FRONT, true);
         t.said(Place.OTHER_APP, true, 300, 1100, true); t.confirm(Place.OTHER_APP, true);
         t.saidOff(25, true, 250, 1300, true); t.confirm(Place.SCREEN_OFF, true);
+        hear(t, 0, 180);
         t.memory(340, false); t.battery(3_990_000, false);
         t.end(T + 180_000);
         return t;
@@ -102,7 +121,7 @@ class PhoneTrialTest {
     }
 
     @Test void beingEndedByThePhoneIsNoticedAfterwards() {
-        PhoneTrial t = new PhoneTrial(); t.begin(T, 7); t.listening(true); t.said(Place.FRONT, true, 100, 50, true);
+        PhoneTrial t = new PhoneTrial(); t.begin(T, 7); t.listening(true); t.said(Place.FRONT, true, 100, 50, true); hear(t, 0, 130);
         PhoneTrial back = PhoneTrial.of(t.toJson());
         back.resumed(7, "x"); back.end(T + 300_000);
         assertEquals(Verdict.PASSED, of(back, Item.ALIVE), "o mesmo processo não é encerramento");

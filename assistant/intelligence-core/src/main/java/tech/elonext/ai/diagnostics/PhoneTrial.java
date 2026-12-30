@@ -77,8 +77,20 @@ public final class PhoneTrial {
 
     /** What only the person knows: it was heard (or it opened). */
     public synchronized void confirm(Place p, boolean yes) { confirmed.put(p, yes); }
-    /** The test was left and is going on: the time in between proves nothing. */
-    public synchronized void resumedAfter(long ms) { began += Math.max(0, ms); }
+    /** Seen every half second. Changing the audio path takes a moment, not a stop; a longer silence starts the count again, and so does time nobody watched. */
+    private static final int BLINK_MS = 2000, UNSEEN_MS = 10_000;
+    private long hearingFrom = -1, hearingLast, hearingMost;
+    /** {@code now}: a clock that only goes forward. {@code on}: the listening is really going on, or answering. */
+    public synchronized void hearing(long now, boolean on) {
+        if (hearingFrom >= 0 && now - hearingLast > (on ? UNSEEN_MS : BLINK_MS)) hearingFrom = -1;
+        if (!on) { missing = true; return; }
+        if (missing && now - hearingLast > BLINK_MS || hearingFrom < 0) hearingFrom = now;
+        missing = false; hearingLast = now;
+        hearingMost = Math.max(hearingMost, now - hearingFrom);
+    }
+    private boolean missing;
+    /** The test was left: whatever comes next is another stretch. */
+    public synchronized void hearingEnds() { hearingFrom = -1; }
 
     /** Another process answers now: Android or the phone maker ended the app in the middle. */
     public synchronized void resumed(long process, String why) {
@@ -148,8 +160,8 @@ public final class PhoneTrial {
             case ALIVE: {
                 if (restarted != null) return new Line(i, Verdict.FAILED, restarted);
                 if (listening == null || !listening || !finished()) return new Line(i, Verdict.NOT_TESTED, "");
-                long s = (ended - began) / 1000;
-                return s < ALIVE_S ? new Line(i, Verdict.NOT_TESTED, "o teste durou só " + s + " s; são " + ALIVE_S) : new Line(i, Verdict.PASSED, "sem ser encerrado durante " + s + " s");
+                long s = hearingMost / 1000;
+                return s < ALIVE_S ? new Line(i, Verdict.NOT_TESTED, "ouviu sem parar só por " + s + " s; são " + ALIVE_S) : new Line(i, Verdict.PASSED, "ouviu sem parar durante " + s + " s");
             }
             case MEMORY: {
                 if (memoryFirst < 0 || !finished()) return new Line(i, Verdict.NOT_TESTED, "");
@@ -188,7 +200,7 @@ public final class PhoneTrial {
 
     public synchronized String toJson() {
         Map<String, Object> m = new LinkedHashMap<>();
-        m.put("began", began); m.put("ended", ended); m.put("process", process);
+        m.put("began", began); m.put("ended", ended); m.put("process", process); m.put("hearing", hearingMost);
         if (listening != null) m.put("listening", listening);
         if (restarted != null) m.put("restarted", restarted);
         m.put("m0", (long) memoryFirst); m.put("m1", (long) memoryLast); m.put("low", lowMemory);
@@ -210,7 +222,7 @@ public final class PhoneTrial {
         try {
             Map<String, Object> m = Json.object(json);
             PhoneTrial t = new PhoneTrial();
-            t.began = Json.num(m, "began", 0); t.ended = Json.num(m, "ended", 0); t.process = Json.num(m, "process", 0);
+            t.began = Json.num(m, "began", 0); t.ended = Json.num(m, "ended", 0); t.process = Json.num(m, "process", 0); t.hearingMost = Json.num(m, "hearing", 0);
             if (m.containsKey("listening")) t.listening = Json.bool(m, "listening", false);
             t.restarted = Json.str(m, "restarted", null);
             t.memoryFirst = (int) Json.num(m, "m0", -1); t.memoryLast = (int) Json.num(m, "m1", -1); t.lowMemory = Json.bool(m, "low", false);

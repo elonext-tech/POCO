@@ -111,6 +111,47 @@ class PhoneTestTest {
         }
     }
 
+    private fun voice(core: Core, name: String, v: Any) = VoiceStack::class.java.getDeclaredField(name).apply { isAccessible = true }.set(core.voice(), v)
+    private val PAUSED = tech.elonext.ai.governor.BackgroundEngine.PauseReason.OWNER
+
+    /** A escuta aberta e pausada pelo dono, como o serviço deixa. */
+    private fun paused(core: Core) {
+        voice(core, "handsFree", true); core.prefs.edit().putBoolean(VoiceService.WANTED, true).commit()
+        val s = core.background; s.to(tech.elonext.ai.governor.BackgroundEngine.State.STARTING, "t"); s.to(tech.elonext.ai.governor.BackgroundEngine.State.IDLE, "t"); s.pause(PAUSED)
+        assertTrue(core.voice().pausedByOwner())
+    }
+    private fun off(core: Core) { voice(core, "handsFree", false); core.background.resume(PAUSED); core.voice().stop() }
+
+    @Test fun `escuta pausada pelo dono volta pausada ao sair, ao terminar e depois de o processo morrer`() {
+        for (saida in listOf("sair", "terminar", "morrer")) {
+            val (core, a) = open()
+            try {
+                paused(core)
+                tap(a, "Começar"); a.show(PhoneTest.SCREEN); settle(200)
+                core.background.resume(PAUSED); PhoneTest.live!!.go(PhoneTest.Step.HOUR); settle(200)
+                assertFalse(core.voice().pausedByOwner())
+                when (saida) {
+                    "sair" -> { a.show("Ajustes"); settle(2000) }
+                    "terminar" -> { val m = PhoneTest::class.java.getDeclaredMethod("finish"); m.isAccessible = true; m.invoke(PhoneTest.live); settle(1000) }
+                    else -> { PhoneTest.live = null; PhoneTest.opened(core, true); settle(1000) }   // a escuta voltou sozinha no processo novo
+                }
+                assertTrue(saida, core.voice().pausedByOwner()); assertTrue(saida, core.prefs.getBoolean(VoiceService.WANTED, false)); assertFalse(saida, core.prefs.contains(PhoneTest.BORROWED))
+            } finally { PhoneTest.live = null; off(core) }
+        }
+    }
+
+    @Test fun `sair e terminar minutos depois nao aprova continuar ligado`() {
+        val (core, a) = open()
+        tap(a, "Começar"); a.show(PhoneTest.SCREEN); settle(200)
+        PhoneTest.live!!.go(PhoneTest.Step.HOUR); a.show("Ajustes"); settle(2000)
+        val f = PhoneTest::class.java.getDeclaredField("trial").apply { isAccessible = true }
+        val t = f.get(PhoneTest.live) as PhoneTrial
+        t.listening(true)
+        PhoneTrial::class.java.getDeclaredField("began").apply { isAccessible = true }.set(t, System.currentTimeMillis() - 600_000)
+        a.show(PhoneTest.SCREEN); settle(200); tap(a, "Terminar"); repeat(3) { settle() }
+        assertEquals(Verdict.NOT_TESTED, PhoneTrial.of(core.prefs.getString("teste_celular", null))!!.lines()[Item.ALIVE.ordinal].verdict)
+    }
+
     private fun tap(a: MainActivity, name: String) { val v = find(a.window.decorView, name); assertTrue("falta $name em ${texts(a.window.decorView)}", v != null); v!!.performClick() }
 
     private fun find(v: View, name: String): View? = when {
