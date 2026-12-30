@@ -10,11 +10,11 @@ import hashlib, json, os, shutil, subprocess, sys, tarfile, time, urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FLEURS = "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/%s/audio/dev.tar.gz"
-# As falas da calibração, na ordem e na quantidade usadas. A soma é a do arquivo baixado.
-FALAS = [("pt_br", 40, "15f2a075859c3b6448e81c867f9c2a77694b3deab6b24ebc632de09bbf401838"),
-         ("en_us", 10, "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c"),
-         ("es_419", 10, "94f0f3d9fd89c0496385bf0991f2565410cc489a73dd18cafa0ee0177dc5c815"),
-         ("fr_fr", 10, "f2f065dec3b02212e27151c51162d2213df55d0a8efc6b88e36992673ddf66e6")]
+# De onde vêm as falas da calibração; a soma é a do arquivo baixado. Quais falas, uma por uma, está em falas.txt: com outras, o modelo sai outro.
+FALAS = {"pt_br": "15f2a075859c3b6448e81c867f9c2a77694b3deab6b24ebc632de09bbf401838",
+         "en_us": "2658fda72f199e12676ecac9415094667a4e14e149b146e568ea00b2a2f0954c",
+         "es_419": "94f0f3d9fd89c0496385bf0991f2565410cc489a73dd18cafa0ee0177dc5c815",
+         "fr_fr": "f2f065dec3b02212e27151c51162d2213df55d0a8efc6b88e36992673ddf66e6"}
 OUVIR, FALAR = ("parakeet-v3-compacto", "parakeet-tdt-0.6b-v3-int8"), ("supertonic-3-compacto", "supertonic-3-int8")
 
 
@@ -63,14 +63,16 @@ def roda(nome, *a): print(">", nome, flush=True); subprocess.run([sys.executable
 def ouvir(todos, obra, faltam):
     de = original(todos, OUVIR[1], obra); sai = os.path.join(obra, "ouvir"); os.makedirs(sai, exist_ok=True)
     if "encoder.int8.onnx" in faltam:
-        falas = []
-        for lingua, n, soma in FALAS:
-            pasta = os.path.join(obra, "falas", lingua)
+        falas = []; usadas = open(os.path.join(AQUI, "falas.txt")).read().split()
+        for lingua, soma in FALAS.items():
+            pasta = os.path.join(obra, "falas", lingua); nomes = {f.split("/")[1] for f in usadas if f.startswith(lingua + "/")}
             if not os.path.isdir(pasta):
                 t = baixa(FLEURS % lingua, pasta + ".tar.gz", soma)
-                with tarfile.open(t) as z: z.extractall(pasta + ".tmp", filter="data")
+                with tarfile.open(t) as z: z.extractall(pasta + ".tmp", [m for m in z if m.isfile() and os.path.basename(m.name) in nomes], filter="data")
                 os.replace(pasta + ".tmp", pasta); os.remove(t)
-            falas.append(f"{pasta}:{n}")
+            achadas = [f for _, _, fs in os.walk(pasta) for f in fs]
+            if sorted(achadas) != sorted(nomes): sys.exit(f"faltam falas da calibração em {lingua}: {len(achadas)} de {len(nomes)}")
+            falas.append(f"{pasta}:{len(nomes)}")
         h = os.path.join(obra, "H"); roda("calibrar.py", f"{de}/encoder.int8.onnx", h, *falas); roda("quantizar.py", f"{de}/encoder.int8.onnx", h, f"{sai}/encoder.int8.onnx", 3, 3, 3); shutil.rmtree(h)
         # Cada processador arredonda um pouco diferente; o conserto devolve os bytes do arquivo medido. Quem aprova continua sendo o SHA-256.
         print("saiu da compactação:", sha(f"{sai}/encoder.int8.onnx"), flush=True); roda("conserto.py", "aplicar", f"{sai}/encoder.int8.onnx", os.path.join(AQUI, "encoder-conserto.npz"))
