@@ -38,7 +38,7 @@ public final class ScreenAgent {
     }
 
     /** Money, passwords and codes: read nothing, touch nothing. */
-    private static final String[] PROTECTED = {"bank", "banco", "nubank", "nu.production", "itau", "bradesco", "santander", "caixa", "picpay", "mercadopago", "paypal", "wallet", "pay.", ".pay", "inter.", "c6", "sicredi", "sicoob",
+    private static final String[] PROTECTED = {"bank", "banco", "nubank", "nu.production", "itau", "bradesco", "santander", "caixa", "picpay", "mercadopago", "paypal", "wallet", "pay.", ".pay", "inter.", "c6", "sicredi", "sicoob", "com.bb.", ".neon", "banrisul", "btg", "bmg", "recargapay", "pagseguro",
         "authenticator", "1password", "bitwarden", "lastpass", "keepass", "gov.meugovbr", "binance", "permissioncontroller", "packageinstaller"};
 
     public static boolean isProtected(String pkg) {

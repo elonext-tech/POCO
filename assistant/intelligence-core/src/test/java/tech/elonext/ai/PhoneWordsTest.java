@@ -194,4 +194,13 @@ class PhoneWordsTest {
         assertTrue(ran("quem me mandou uma mensagem?").startsWith("NOTICES"));
         assertTrue(ran("monta um time de futebol").startsWith("nada"));
     }
+
+    @Test void codesPasswordsAndBanksAreNeverReadOutHoweverTheyAreWritten() {
+        for (String[] a : new String[][] {{"28000", "Use 482913 para entrar no iFood"}, {"29000", "iFood: 482913. Não compartilhe com ninguém"}, {"G", "Your login: 482-913. Don't share it"}, {"Loja", "482 913"},
+                {"Ana", "Seu código\né 482913"}, {"João", "minha senha é flamengo"}, {"Itaú", "Compra aprovada de R$ 89,90 no cartão final 1234"}, {"27700", "BRADESCO: Pix recebido R$ 200,00"}, {"Banco do Brasil", "Saldo da sua conta: R$ 1.200"}})
+            assertTrue(Notices.secret(n("1", "Mensagens", "com.google.android.apps.messaging", a[0], a[1], 1)), a[1]);
+        assertTrue(Notices.secret(n("1", "BB", "br.com.bb.android", "", "Transferência recebida", 1)));
+        for (String t : new String[] {"chego 19h, compra 2 pães no banco da praça", "me liga no 99999-1234 para confirmar", "te espero até 10:30", "me passa a chave pix", "o jogo é às 21h"})
+            assertFalse(Notices.secret(n("1", "WhatsApp", "com.whatsapp", "Ana", t, 1)), t);
+    }
 }

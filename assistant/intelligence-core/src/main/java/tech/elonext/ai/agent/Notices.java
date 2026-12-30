@@ -16,10 +16,18 @@ public final class Notices {
     }
 
     private static final int MAX = 8;
+    /** A number alone that signs in ("Use 482913 para entrar", "482-913. Não compartilhe"), without the word code. */
+    private static final Pattern ENTRY = Pattern.compile("(?=.*(?<![\\d.,:/-])(?:[a-z]{1,3}-)?\\d{3}[ -]?\\d{1,5}(?![\\d,:/-])).*\\b(?:nao (?:compartilhe|informe|passe|repasse|divulgue)|(?:do not|dont|don t|never) share|para (?:entrar|acessar|confirmar|validar|ativar)|acesso|login|log in|sign in|passcode|confirmacao|token)\\b.*");
+    /** Money in the hands of a bank, also by SMS and e-mail: who sent it, or what it says of an account. */
+    private static final Pattern BANK = Pattern.compile("^(?:[^:]{0,25}\\b)?(?:banco (?:do brasil|inter|pan|bmg|original|safra|bv|c6)|itau|bradesco|santander|caixa economica|nubank|picpay|mercado pago|pagbank|pagseguro|sicredi|sicoob|banrisul|btg pactual|c6 bank|neon|paypal)\\b.*"
+        + "|.*\\b(?:(?:compra|transacao|pagamento|debito|saque) (?:aprovad[oa]|recusad[oa]|negad[oa]|realizad[oa]|no cartao)|pix (?:recebido|enviado|realizado)|(?:recebeu|enviou|fez) (?:um )?(?:pix|ted|transferencia)|saldo d[aeo] |fatura |cartao final)\\b?.*");
+    /** Nothing but the number, or a password said in words. */
+    private static final Pattern BARE = Pattern.compile("^\\W*\\d{3}[ -]?\\d{3}\\W*$|.*\\bsenha (?:e|eh|nova|do|da|:)\\b.*");
     private static final Pattern CODE = Pattern.compile(".*(?:\\b(?:codigo|code|senha|password|token|otp|pin|verificacao|verification|autenticacao)\\b.*\\d|\\d.*\\b(?:codigo|code|senha|password|token|otp|pin|verificacao|verification|autenticacao)\\b).*");
 
     /** A code to sign in, a password, or anything from a bank or authenticator: only the app's name is said. */
-    public static boolean secret(Item i) { return ScreenAgent.isProtected(i.pkg) || CODE.matcher(Text.fold(i.who + " " + i.text)).matches(); }
+    public static boolean secret(Item i) { return ScreenAgent.isProtected(i.pkg) || told(Text.fold(i.who), Text.fold(i.text)); }
+    private static boolean told(String who, String text) { String all = who + " " + text; return CODE.matcher(all).matches() || ENTRY.matcher(all).matches() || BARE.matcher(text).matches() || BANK.matcher(who).matches() || BANK.matcher(text).matches(); }
 
     public static String describe(List<Item> all, String app, boolean onlyMessages) {
         List<Item> l = new ArrayList<>();
