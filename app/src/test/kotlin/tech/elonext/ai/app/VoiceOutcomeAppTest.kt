@@ -43,6 +43,7 @@ class VoiceOutcomeAppTest {
 
     @Before fun open() {
         ElxApp.visible = false
+        org.robolectric.shadows.ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(false)     // nobody can hear, unless the test says so
         app.applicationInfo.nativeLibraryDir = app.cacheDir.path
         core = Core.get(app); voice = core.voice(); voice.addView(view)
     }

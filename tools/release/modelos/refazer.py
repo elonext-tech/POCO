@@ -44,8 +44,8 @@ def baixa(url, p, soma):
 
 def catalogo():
     sys.path.insert(0, os.path.join(AQUI, ".."))
-    from completar import FABRICA, catalogo as le
-    return FABRICA, le()
+    from completar import FABRICA, OPCIONAIS, catalogo as le
+    return FABRICA + OPCIONAIS, le()
 
 
 def arquivos(m): return m.get("files") or [{"path": "", "url": m.get("url"), "sha256": m["sha256"], "sizeBytes": m["sizeBytes"]}]
@@ -90,7 +90,7 @@ def main():
         m = todos[id]; onde = lambda f: os.path.join(destino, id + ".d", f["path"]) if f["path"] else os.path.join(destino, id + ".bin")
         faltam = [f for f in arquivos(m) if not certo(onde(f), f["sha256"], f["sizeBytes"])]
         if not faltam: print("já confere:", id); continue
-        fontes = (ouvir if id == OUVIR[0] else falar)(todos, obra, {f["path"] for f in faltam}) if m.get("inApp") else None
+        fontes = (ouvir if id == OUVIR[0] else falar)(todos, obra, {f["path"] for f in faltam}) if id in (OUVIR[0], FALAR[0]) else None
         for f in faltam:
             if fontes is None: baixa(f["url"], onde(f), f["sha256"]); continue
             de = next(p for p in (os.path.join(x, f["path"]) for x in fontes) if os.path.exists(p))

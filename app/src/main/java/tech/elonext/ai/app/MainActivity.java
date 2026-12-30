@@ -12,9 +12,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
-import android.speech.RecognitionListener;
-import android.speech.RecognizerIntent;
-import android.speech.SpeechRecognizer;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -108,8 +105,6 @@ public final class MainActivity extends Activity {
     private final Map<String, Integer> scrolls = new java.util.HashMap<>();
     private String current = "";
     private String pendingModelImport;
-    private SpeechRecognizer recognizer;
-    private static final String PHONE_EARS = "phone_ears_allowed";
 
     // Chat state survives screen switches.
     private View chatView;
@@ -264,7 +259,6 @@ public final class MainActivity extends Activity {
         // The voice stack lives in the process; the views given to it hold this Activity. Leaving them set leaked every
         // Activity recreated by a theme change (0.6.0 audit).
         core.voice().setView(null);
-        if (recognizer != null) recognizer.destroy();
         if (robot != null) { robot.close(); capsule.close(); }
         super.onDestroy();
     }
@@ -483,8 +477,6 @@ public final class MainActivity extends Activity {
     private String problem;
     /** What is being heard and answered in the voice screen. */
     private String heard = "", reply = "";
-    /** The phone's own recognizer is open: null, "ouvindo" or "reconhecendo". */
-    private String phoneEars;
 
     private View home() {
         if (home == null) home = new HomeScreen(this);
@@ -499,10 +491,9 @@ public final class MainActivity extends Activity {
         return voiceMode.view;
     }
 
-    /** The one fact behind the character: writing, the phone's recognizer or the voice engine, whichever is at work. */
+    /** The one fact behind the character: writing or the voice engine, whichever is at work. */
     private tech.elonext.ai.design.AssistantState now() {
         if (busy) return tech.elonext.ai.design.AssistantState.ofStage(stageName);
-        if (phoneEars != null) return "ouvindo".equals(phoneEars) ? tech.elonext.ai.design.AssistantState.ESCUTANDO : tech.elonext.ai.design.AssistantState.INTERPRETANDO;
         VoiceStack v = core.voice();
         if (v.muted() && !v.speaking()) return tech.elonext.ai.design.AssistantState.PAUSADO;
         tech.elonext.ai.design.AssistantState st = tech.elonext.ai.design.AssistantState.of(v.state().name(), v.sessionOpen(), v.stage());
@@ -668,14 +659,13 @@ public final class MainActivity extends Activity {
         problem = null; director.clear();
         if (!hasMic()) { withMic(() -> talk(false)); face(); return; }
         words("", "");
-        if (core.voice().recognitionInstalled()) VoiceService.start(this, true);
-        else phoneRecognizer();
+        if (core.voice().canHear()) VoiceService.start(this, true);
+        else needEars();
         face();
     }
 
     void micTapped() {
         if (busy) { stopAnswer(); return; }
-        if (phoneEars != null) { recognizer.cancel(); phoneEars = null; face(); return; }
         tech.elonext.ai.design.AssistantState st = now();
         switch (st.robot) {
             case LISTENING: core.voice().endSession(); break;
@@ -688,7 +678,6 @@ public final class MainActivity extends Activity {
 
     /** The microphone opened for this screen does not stay open behind another one. */
     private void leaveVoice() {
-        if (phoneEars != null) { recognizer.cancel(); phoneEars = null; }
         if (core.voice().sessionOpen()) core.voice().endSession();
     }
 
@@ -724,21 +713,26 @@ public final class MainActivity extends Activity {
     /** Continuous assistant: it goes on with the interface closed. Without the voice parts, the setup says what is missing. */
     void activate() {
         withMic(() -> {
-            if (!core.voice().recognitionInstalled()) show(Navigation.SETUP);
+            if (!core.voice().canBeCalled()) callNeedsPack();
             else if (core.voice().pausedByOwner()) core.voice().resume();
             else { VoiceService.start(this, false); Launcher.offer(this, core.prefs); }
         });
     }
 
+    /** Honest about what this phone does today: without something that recognizes here, the name is not heard. */
+    void callNeedsPack() { Ui.confirm(this, "Chamar pelo nome", VoiceStack.CALL_NEEDS_PACK, "Ver o pacote", () -> show(Navigation.STORAGE)); }
+
     boolean hasMic() { return checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED; }
 
-    /** What is missing for own offline voice: detector, the best recognizer and the voice, each with what it depends on. */
+    /** The optional voice packs that are not on this phone. Nothing depends on them: Android's own hearing and voice serve without them. */
     List<ModelSpec> voiceParts() {
         List<String> ids = new ArrayList<>();
-        if (!core.voice().recognitionInstalled()) { ids.add(VoiceStack.VAD); ids.add(core.voice().recognizers().get(0)); }
-        if (!core.voice().speechInstalled()) ids.add(VoiceStack.TTS_ORDER.get(1));   // the first comes only inside the app
+        if (!core.voice().recognitionInstalled()) { ids.add(VoiceStack.VAD); ids.add(VoiceStack.ASR_ORDER.get(0)); }
+        if (!core.voice().speechInstalled()) ids.add(VoiceStack.TTS_ORDER.get(0));
         return ids.isEmpty() ? Collections.emptyList() : ModelPacks.missing(ModelPacks.withDependencies(core.catalog, ids), this::isInstalled);
     }
+
+    static long downloads(List<ModelSpec> l) { long n = 0; for (ModelSpec s : l) n += s.downloadBytes(); return n; }
 
     void withMic(Runnable then) {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) { then.run(); return; }
@@ -1294,7 +1288,6 @@ public final class MainActivity extends Activity {
         }
     }
 
-    // Voice input: the system speech recognizer, asked to prefer on-device recognition.
     /** Etapa 51: one take, a clear reason when it fails, success only with a saved profile. */
     private void enrollVoice() {
         core.ioThread.execute(() -> {
@@ -1315,53 +1308,20 @@ public final class MainActivity extends Activity {
         });
     }
 
-    /**
-     * Without the own recognizer, the one the phone offers. From Android 12 on there is one that never leaves the device;
-     * any other may send the sound to its maker, so it is used only after the owner says yes once.
-     */
-    private void phoneRecognizer() {
-        boolean local = android.os.Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
-        if (!local && SpeechRecognizer.isRecognitionAvailable(this) && !core.prefs.getBoolean(PHONE_EARS, false)) {
-            Ui.confirm(this, "Usar o reconhecimento do celular?", "A voz do ELONEXT não está instalada. O reconhecimento deste celular pode enviar o som pela internet ao fabricante ou ao Google. "
-                + "Para ouvir sem internet, baixe a voz em Ajustes › Voz e fala.", "Usar o do celular", () -> { core.prefs.edit().putBoolean(PHONE_EARS, true).apply(); phoneRecognizer(); });
+    /** Nobody can hear yet: what the owner can allow or install, one question at a time, or the reason and writing. */
+    private void needEars() {
+        VoiceStack v = core.voice();
+        if (v.phoneCanHelp()) {
+            Ui.confirm(this, "Usar o reconhecimento do celular?", "O pacote Voz sem internet não está instalado. O reconhecimento deste celular pode enviar o som do seu pedido pela internet ao fabricante ou ao Google. "
+                + "Para ouvir sem internet, instale o pacote em Ajustes › Armazenamento.", "Usar o do celular", () -> { v.phoneEars.allow(true); v.earsChanged(); talk(false); });
             return;
         }
-        if (!local && !SpeechRecognizer.isRecognitionAvailable(this)) {
-            ended(tech.elonext.ai.design.RobotState.ERROR, "Falta o reconhecimento de voz. Baixe a voz em Ajustes › Voz e fala, ou escreva em Texto.");
-            return;
-        }
-        if (recognizer == null) recognizer = local ? SpeechRecognizer.createOnDeviceSpeechRecognizer(this) : SpeechRecognizer.createSpeechRecognizer(this);
-        recognizer.setRecognitionListener(new RecognitionListener() {
-            @Override public void onReadyForSpeech(Bundle b) { phoneEars = "ouvindo"; face(); }
-            @Override public void onBeginningOfSpeech() { }
-            @Override public void onRmsChanged(float db) { heardLevel((db + 2) / 12); }   // Android documents roughly -2 to 10 dB
-            @Override public void onBufferReceived(byte[] b) { }
-            @Override public void onEndOfSpeech() { phoneEars = "reconhecendo"; face(); }
-            @Override public void onError(int e) {
-                phoneEars = null;
-                if (e == SpeechRecognizer.ERROR_CLIENT) { face(); return; }
-                ended(tech.elonext.ai.design.RobotState.ERROR, e == SpeechRecognizer.ERROR_NO_MATCH || e == SpeechRecognizer.ERROR_SPEECH_TIMEOUT ? "Não ouvi nada. Toque no microfone e tente de novo."
-                    : "O reconhecimento de voz do celular falhou" + (AppEdition.test() ? " (código " + e + ")" : "") + ". Tente de novo ou escreva em Texto.");
-            }
-            @Override public void onPartialResults(Bundle b) {
-                List<String> p = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                if (p != null && !p.isEmpty()) words(p.get(0) + "…", "");
-            }
-            @Override public void onEvent(int t, Bundle b) { }
-            @Override public void onResults(Bundle b) {
-                phoneEars = null;
-                List<String> r = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-                if (r == null || r.isEmpty() || busy) { face(); return; }
-                if (chatView == null) chat();
-                ask(r.get(0));
-            }
-        });
-        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "pt-BR")
-            .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
-        recognizer.startListening(i);
+        if (core.nexus.voiceUndecided()) { core.nexus.consentVoice(this, () -> { if (v.canHear()) talk(false); else cannotHear(); }); return; }
+        cannotHear();
+    }
+
+    private void cannotHear() {
+        ended(tech.elonext.ai.design.RobotState.ERROR, "Não consigo ouvir agora: " + core.voice().whyDeaf() + ". Instale Voz sem internet em Ajustes › Armazenamento ou escreva em Texto.");
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
@@ -1410,17 +1370,17 @@ public final class MainActivity extends Activity {
         VoiceStack vs = core.voice();
         voiceState = Ui.label(this, vs.listening() ? "Microfone ligado" : "Microfone desligado");
         Ui.add(col, Ui.card(this, voiceState));
-        List<ModelSpec> parts = voiceParts();
-        if (!parts.isEmpty()) Ui.add(col, Ui.card(this, Ui.body(this, "Faltam partes para ouvir e falar sem internet."),
-            Ui.actions(this, Ui.button(this, "Baixar a voz (" + Ui.size(ModelPacks.bytes(parts)) + ")", true, v -> installAll(parts, "Voz")))));
+        Ui.add(col, Ui.card(this, Ui.muted(this, "Como ouço você"), Ui.body(this, howHeard(vs)), vs.canBeCalled() ? null : Ui.muted(this, VoiceStack.CALL_NEEDS_PACK),
+            vs.phoneEars.support() == PhoneEars.Support.DOWNLOADABLE ? Ui.actions(this, Ui.button(this, "Baixar o português do Android", false, v -> { toast("O Android vai pedir para baixar o português."); vs.phoneEars.bring(ok -> { if (ok) { vs.earsChanged(); toast("Português do Android instalado."); refresh(); } }); })) : null));
+        for (ModelSpec s : core.catalog) if (s.pack != null && !isInstalled(s.id)) Ui.add(col, modelCard(s));
         boolean running = vs.handsFree(), paused = vs.pausedByOwner();
         Ui.add(col, Ui.actions(this,
             paused ? Ui.button(this, "Continuar", true, v -> { core.voice().resume(); content.postDelayed(this::refresh, 400); })
                 : running ? Ui.button(this, "Pausar", true, v -> { core.voice().pause(); content.postDelayed(this::refresh, 400); }) : null,
-            Ui.button(this, running ? "Desligar assistente" : "Ativar assistente", !running && parts.isEmpty(), v -> {
+            Ui.button(this, running ? "Desligar assistente" : "Ativar assistente", !running, v -> {
                 if (core.voice().handsFree()) { startService(new Intent(this, VoiceService.class).setAction(VoiceService.STOP)); content.postDelayed(this::refresh, 400); return; }
                 withMic(() -> {
-                    if (!core.voice().recognitionInstalled()) { toast("Baixe a voz primeiro."); return; }
+                    if (!core.voice().canBeCalled()) { callNeedsPack(); return; }
                     VoiceService.start(this, false);
                     Launcher.offer(this, core.prefs);
                     voiceState.setText("Ligando o microfone…");
@@ -1436,6 +1396,14 @@ public final class MainActivity extends Activity {
         Ui.add(col, Ui.fold(this, "O que ouvi por último", this::voiceTurns));
         if (AppEdition.test()) Ui.add(col, Ui.fold(this, "Teste de voz", this::voiceTrial));
         return root[0];
+    }
+
+    private static String howHeard(VoiceStack vs) {
+        if (vs.recognitionInstalled()) return "Com o pacote Voz sem internet. O som fica no celular.";
+        tech.elonext.ai.voice.EarLadder.Ear e = vs.ears.first(true);
+        Boolean phone = e == null || "nexus".equals(e.id()) ? vs.phoneEars.turnBy() : Boolean.valueOf(e.local());
+        if (phone != null) return phone ? "Com o reconhecimento do Android, sem o som sair do celular." : "Com o reconhecimento do celular, que pode usar a internet. Você autorizou.";
+        return e != null ? "Pela NEXUS, só o pedido que você faz. Você autorizou." : "Ainda não consigo: " + vs.whyDeaf() + ".";
     }
 
     private void microphone(LinearLayout col) {
@@ -1492,7 +1460,8 @@ public final class MainActivity extends Activity {
             boolean ok;
             try { ok = core.voice().preview(p, speed, core.ai.personality().ownerTreatment); }
             catch (RuntimeException | UnsatisfiedLinkError e) { ok = false; }
-            if (!ok) toast(core.voice().speechInstalled() ? "A voz instalada não tem o perfil " + p.name() + "." : core.factory.busy() ? "Ainda estou preparando as vozes. Tente em instantes." : "As vozes TITAN e NOVA ainda não estão neste celular.");
+            if (!ok) toast("A voz instalada não tem o perfil " + p.name() + ".");
+            else if (!core.voice().speechInstalled()) toast("Esta é a voz do celular no jeito de " + p.name() + ". A voz original vem no pacote Vozes TITAN e NOVA.");
         });
     }
 
@@ -1516,6 +1485,8 @@ public final class MainActivity extends Activity {
         col.addView(Ui.muted(this, "Voz")); Ui.add(col, speaker);
         RadioGroup speed = choice(new String[] {"Lenta", "Normal", "Rápida"}, core.prefs.getFloat("voice_speed", 1f) < 0.95f ? 0 : core.prefs.getFloat("voice_speed", 1f) > 1.05f ? 2 : 1);
         col.addView(Ui.muted(this, "Velocidade")); Ui.add(col, speed);
+        if (!vs.speechInstalled()) col.addView(Ui.switchRow(this, 0, "Voz do celular pela internet", on -> on ? "Uso se não houver outra. O texto da resposta vai ao fabricante da voz" : "Só vozes que falam sem internet",
+            core.prefs.getBoolean(VoiceStack.NETWORK_VOICE, false), on -> core.prefs.edit().putBoolean(VoiceStack.NETWORK_VOICE, on).apply()));
         Ui.add(col, Ui.actions(this, Ui.button(this, "Ouvir esta voz", false, v -> hear(voices[checkedIndex(speaker)], SPEEDS[checkedIndex(speed)])), Ui.button(this, "Salvar ajustes da voz", true, v -> {
             String w = wake.getText().toString().trim();
             (w.isEmpty() ? core.prefs.edit().remove("voice_wake") : core.prefs.edit().putString("voice_wake", w)).putBoolean("voice_aec", aec.isChecked()).putBoolean("voice_backchannel", ack.isChecked())
@@ -1564,7 +1535,7 @@ public final class MainActivity extends Activity {
         final tech.elonext.ai.voice.VoiceTrial.Place where = trialPlace;
         final int n = trial.count(where, null);
         if (n >= tech.elonext.ai.voice.VoiceTrial.PHRASES.size()) return;
-        if (!vs.recognitionInstalled()) { toast("Baixe a voz primeiro."); return; }
+        if (vs.ears.first(true) == null) { toast("Ainda não consigo ouvir: " + vs.whyDeaf() + "."); return; }
         if (vs.handsFree()) { toast("Desligue a escuta contínua antes do teste."); return; }
         final String asked = tech.elonext.ai.voice.VoiceTrial.PHRASES.get(n);
         read.setEnabled(false);
@@ -2005,10 +1976,10 @@ public final class MainActivity extends Activity {
             android.media.projection.MediaProjectionManager pm = getSystemService(android.media.projection.MediaProjectionManager.class);
             startActivityForResult(pm.createScreenCaptureIntent(), REQ_SCREEN);
         }), Ui.button(this, "Transcrever áudio", false, v -> {
-            if (!core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para transcrever, baixe a voz em Ajustes › Voz e fala."); return; }
+            if (!core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para transcrever, instale o pacote Voz sem internet em Ajustes › Armazenamento."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), REQ_AUDIO);
         }), Ui.button(this, "Ler vídeo", false, v -> {
-            if (!ocr && !core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para ler vídeos, baixe a leitura de textos em Ajustes › Armazenamento ou a voz em Ajustes › Voz e fala."); return; }
+            if (!ocr && !core.voice().recognitionInstalled()) { Ui.info(this, "Falta instalar", "Para ler vídeos, baixe a leitura de textos ou o pacote Voz sem internet em Ajustes › Armazenamento."); return; }
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("video/*"), REQ_VIDEO);
         })));
         core.pictures.list(this, col, "Imagens");
@@ -2120,8 +2091,8 @@ public final class MainActivity extends Activity {
             runOnUiThread(() -> {
                 if (isDestroyed()) return;
                 sizes.removeView(wait);
-                sizes.addView(Ui.listRow(this, R.drawable.ic_modules, "Aplicativo", Ui.size(app) + ", com a voz e a leitura", null, null));
-                sizes.addView(Ui.listRow(this, R.drawable.ic_model, "Partes extraídas e baixadas", Ui.size(parts), null, null));
+                sizes.addView(Ui.listRow(this, R.drawable.ic_modules, "Aplicativo", Ui.size(app) + ", com a leitura de textos e o rosto", null, null));
+                sizes.addView(Ui.listRow(this, R.drawable.ic_model, "Pacotes e partes baixadas", Ui.size(parts), null, null));
                 sizes.addView(Ui.listRow(this, R.drawable.ic_memory, "Seus dados", Ui.size(yours) + " de memórias, conversas, documentos e ajustes", null, null));
                 sizes.addView(Ui.listRow(this, R.drawable.ic_repeat, "Temporários", Ui.size(temp + answers) + ", com limpeza automática", null, null));
                 sizes.addView(Ui.listRow(this, R.drawable.ic_check, "Livre no celular", Ui.size(free), null, null));
@@ -2137,13 +2108,17 @@ public final class MainActivity extends Activity {
         col.addView(Ui.muted(this, "Limpa só cópias temporárias e respostas guardadas da NEXUS. Suas memórias, conversas e documentos não são tocados. Sozinho, eu mantenho até " + Ui.size(tech.elonext.ai.storage.TempFiles.LIMIT) + " de temporários e " + Ui.size(Nexus.ANSWERS) + " de respostas."));
         freeSpace(col);
 
+        col.addView(Ui.section(this, "Pacotes opcionais"));
+        col.addView(Ui.muted(this, "Nada aqui é obrigatório. Sem eles, uso o reconhecimento e a voz do próprio celular."));
+        for (ModelSpec s : core.catalog) if (s.pack != null) Ui.add(col, modelCard(s));
+
         // What came in the app is not listed: it cannot be removed. A second engine for the same job is offered only where none came.
         java.util.Set<String> covered = new java.util.HashSet<>();
         for (ModelSpec s : core.catalog) if (core.installer.comesInApp(s.id)) covered.add(s.role);
         List<ModelSpec> parts = new ArrayList<>();
         for (ModelSpec s : core.catalog) {
             ModelInstaller.State st = core.installer.state(s.id);
-            if (!core.installer.comesInApp(s.id) && (st != ModelInstaller.State.AVAILABLE || downloadStatus.containsKey(s.id) || !covered.contains(s.role) && !s.packs.isEmpty())) parts.add(s);
+            if (s.pack == null && !core.installer.comesInApp(s.id) && (st != ModelInstaller.State.AVAILABLE || downloadStatus.containsKey(s.id) || !covered.contains(s.role) && !s.packs.isEmpty())) parts.add(s);
         }
         if (!parts.isEmpty()) col.addView(Ui.section(this, "Recursos do celular"));
         for (ModelSpec s : parts) Ui.add(col, modelCard(s));
@@ -2174,7 +2149,7 @@ public final class MainActivity extends Activity {
         StringBuilder what = new StringBuilder();
         for (ModelSpec s : spare) { what.append("\n• ").append(title(s)).append(", ").append(Ui.size(s.sizeBytes)); }
         if (left > 0) what.append("\n• Cópias antigas e downloads incompletos, ").append(Ui.size(left));
-        Ui.add(col, Ui.card(this, Ui.label(this, "Liberar " + Ui.size(total)), Ui.muted(this, "Partes antigas de voz que o aplicativo já traz dentro dele e cópias que sobraram. Suas memórias, conversas e ajustes não são tocados."),
+        Ui.add(col, Ui.card(this, Ui.label(this, "Liberar " + Ui.size(total)), Ui.muted(this, "Partes que o aplicativo não usa mais e cópias que sobraram. Suas memórias, conversas e ajustes não são tocados."),
             Ui.actions(this, Ui.button(this, "Ver e liberar", true, v -> Ui.confirm(this, "Liberar " + Ui.size(total), "Serão apagados do celular:" + what, "Liberar", () -> core.ioThread.execute(() -> {
                 core.engines.unloadAll();
                 long gone = 0; String failed = null;
@@ -2273,12 +2248,24 @@ public final class MainActivity extends Activity {
         }
     }
 
+    /** On the phone: what it really takes. Not yet: what crosses the network and what it will take. */
+    private String taken(ModelSpec s, ModelInstaller.State st) {
+        String at = st == ModelInstaller.State.INSTALLED ? core.installer.installedPath(s.id) : null;
+        if (at != null) { File f = new File(at); return "ocupa " + Ui.size(f.isDirectory() ? dirSize(f) : f.length()); }
+        return s.pack == null ? Ui.size(s.sizeBytes) : Ui.size(s.downloadBytes()) + " para baixar, " + Ui.size(s.sizeBytes) + " depois de instalado";
+    }
+
+    private static String purpose(ModelSpec s) {
+        return "asr".equals(s.role) ? "Ouço melhor, sem internet, e você pode me chamar pelo nome com a tela apagada." : "As vozes próprias do ELONEXT, sem internet. Sem elas, respondo com a voz do celular.";
+    }
+
     private View modelCard(ModelSpec s) {
         ModelInstaller.State st = core.installer.state(s.id);
         String status = downloadStatus.get(s.id);
         LinearLayout c = Ui.card(this);
         c.addView(Ui.label(this, title(s) + (s.experimental ? " (experimental)" : "")));
-        c.addView(Ui.muted(this, (core.installer.comesInApp(s.id) ? "Faz parte do aplicativo" : capital(stateName(st)) + ", " + Ui.size(s.sizeBytes)) + (st == ModelInstaller.State.PAUSED ? " (" + Ui.size(core.installer.partialBytes(s)) + " baixados)" : "")));
+        c.addView(Ui.muted(this, (core.installer.comesInApp(s.id) ? "Faz parte do aplicativo" : capital(stateName(st)) + ", " + taken(s, st)) + (st == ModelInstaller.State.PAUSED ? " (" + Ui.size(core.installer.partialBytes(s)) + " baixados)" : "")));
+        if (s.pack != null) c.addView(Ui.muted(this, purpose(s)));
         ProgressBar bar = Ui.progress(this);
         TextView line = Ui.muted(this, status == null ? "" : status);
         if (status != null) { c.addView(bar); c.addView(line); }
@@ -2306,6 +2293,8 @@ public final class MainActivity extends Activity {
             more.add(Ui.danger(this, "Remover", v -> Ui.confirm(this, "Remover recurso", "Apaga " + Ui.size(s.sizeBytes) + " do aparelho. Pode ser instalado de novo depois." + breaks, "Remover", () -> core.ioThread.execute(() -> {
                 core.engines.unloadAll();
                 try { core.installer.remove(s); } catch (Exception e) { toast("Não consegui: " + e.getMessage()); }
+                core.voice().unloadIfIdle();
+                core.voice().earsChanged();
                 refresh();
             }))));
             }
@@ -2358,14 +2347,21 @@ public final class MainActivity extends Activity {
 
     /** Downloads and verifies the models one after another; stops at the first pause or failure. */
     void installAll(List<ModelSpec> chain, String label) {
-        long need = 0;
-        for (ModelSpec s : chain) need += s.sizeBytes - core.installer.partialBytes(s);
+        long need = 0, fetch = 0;
+        for (ModelSpec s : chain) {
+            if (s.pack != null && !core.nexus.client.registered()) {
+                Ui.confirm(this, "Conecte à NEXUS", "Os pacotes de voz vêm da NEXUS, a central do ELONEXT. Conecte a sua conta e volte aqui para baixar.", "Conectar", () -> show(Navigation.NEXUS));
+                return;
+            }
+            fetch += s.downloadBytes() - core.installer.partialBytes(s);
+            need += (s.pack == null ? 0 : s.sizeBytes) + s.downloadBytes() - core.installer.partialBytes(s);
+        }
         if (getFilesDir().getUsableSpace() < need + (256L << 20)) { Ui.info(this, "Sem espaço", "Preciso de " + Ui.size(need + (256L << 20)) + " livres. Libere espaço e tente de novo."); return; }
         if (!ModelPacks.fitsBudget(core.installer.usedBytes(), need)) {
             Ui.info(this, "Limite de espaço", label + " passaria do limite de " + Ui.size(ModelPacks.modelBudgetBytes()) + " reservado para isso (em uso: " + Ui.size(core.installer.usedBytes()) + "). Remova algum recurso antes.");
             return;
         }
-        final long total = need;
+        final long total = fetch;
         ConnectivityManager cm = (ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
         Runnable go = () -> {
             for (ModelSpec s : chain) downloadStatus.put(s.id, "na fila");
@@ -2401,6 +2397,7 @@ public final class MainActivity extends Activity {
                     }
                 }
                 core.indexPending();
+                core.voice().earsChanged();
                 toast(chain.size() == 1 ? "Instalado e conferido: " + label + "." : "Tudo instalado e conferido: " + label + ".");
                 refresh();
             });

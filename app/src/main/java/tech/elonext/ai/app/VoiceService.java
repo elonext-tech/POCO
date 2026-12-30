@@ -133,7 +133,8 @@ public final class VoiceService extends Service {
         if (!ElxApp.visible && (!AssistantService.active() || OtherEdition.gaveWay(c))) { offer(c); return; }
         Core core = Core.get(c);
         core.ioThread.execute(() -> {
-            if (core.voice().state() != State.STOPPED || !core.voice().recognitionInstalled()) return;
+            if (core.voice().state() != State.STOPPED) return;
+            if (!core.voice().canBeCalled()) { offer(c, "Para me chamar pelo nome de novo, instale o pacote Voz sem internet. Ele deixou de vir dentro do aplicativo."); return; }
             try { start(c.getApplicationContext(), false); }
             catch (RuntimeException e) { core.ai.audit.record("voice", "app", "a escuta não voltou sozinha: " + e.getClass().getSimpleName()); offer(c); }
         });

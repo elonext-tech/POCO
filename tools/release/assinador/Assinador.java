@@ -169,18 +169,21 @@ public final class Assinador {
     static void preparar(Path base, Path pasta) throws Exception {
         Files.createDirectories(pasta); Zip z = new Zip(base); Path novo = pasta.resolve("modelos.tmp"); int n = 0;
         try (Escreve w = new Escreve(novo)) { List<Entrada> l = new ArrayList<>(z.entradas); l.sort(Comparator.comparing(e -> e.nome)); for (Entrada e : l) if (e.nome.startsWith(MODELOS)) { w.copia(z, e); n++; } }
-        if (n == 0) { Files.delete(novo); throw new Recusa("este APK não traz os modelos. Use o último APK completo."); } confere(new Zip(novo), catalogo(z)); Files.move(novo, pasta.resolve("modelos.zip"), StandardCopyOption.REPLACE_EXISTING); diz(n + " modelos guardados e conferidos.");
+        if (n == 0) { Files.delete(novo); throw new Recusa("este APK não traz os modelos. Use o último APK completo."); } Zip g = new Zip(novo); confere(g, g.entradas, catalogo(z)); Files.move(novo, pasta.resolve("modelos.zip"), StandardCopyOption.REPLACE_EXISTING); diz(n + " modelos guardados e conferidos.");
     }
+    /** Desde a 0.22.0 a compilação já traz as partes de dentro do aplicativo, conferidas aqui com o catálogo dela. Uma compilação mais antiga ainda recebe as guardadas. Pacote opcional nunca entra no APK. */
     static void juntar(Path leve, Path pasta, Path saida) throws Exception {
-        Path m = pasta.resolve("modelos.zip"); if (!Files.exists(m)) throw new Recusa("falta o arquivo de modelos: rode a configuração com o último APK completo."); Zip a = new Zip(leve), modelos = new Zip(m);
-        if (a.entradas.stream().anyMatch(e -> e.nome.startsWith(MODELOS))) throw new Recusa("a compilação já veio com modelos."); if (a.entradas.stream().anyMatch(e -> e.nome.startsWith("META-INF/") && e.nome.matches(".*\\.(RSA|DSA|EC|SF)"))) throw new Recusa("a compilação já veio assinada.");
-        confere(modelos, catalogo(a)); try (Escreve w = new Escreve(saida)) { for (Entrada e : modelos.entradas) w.copia(modelos, e); for (Entrada e : a.entradas) w.copia(a, e); }
+        Zip a = new Zip(leve); if (a.entradas.stream().anyMatch(e -> e.nome.startsWith("META-INF/") && e.nome.matches(".*\\.(RSA|DSA|EC|SF)"))) throw new Recusa("a compilação já veio assinada.");
+        List<Entrada> dela = new ArrayList<>(); for (Entrada e : a.entradas) if (e.nome.startsWith(MODELOS)) dela.add(e);
+        Path m = pasta.resolve("modelos.zip"); if (dela.isEmpty() && !Files.exists(m)) throw new Recusa("falta o arquivo de modelos: rode a configuração com o último APK completo.");
+        Zip modelos = dela.isEmpty() ? new Zip(m) : a; if (dela.isEmpty()) dela = modelos.entradas; dela.sort(Comparator.comparing(e -> e.nome));
+        confere(modelos, dela, catalogo(a)); try (Escreve w = new Escreve(saida)) { for (Entrada e : dela) w.copia(modelos, e); for (Entrada e : a.entradas) if (!e.nome.startsWith(MODELOS)) w.copia(a, e); }
     }
     static Map<String, Map<?, ?>> catalogo(Zip z) throws IOException {
-        Map<String, Map<?, ?>> r = new HashMap<>(); for (Object o : (List<?>) objeto(new String(z.tudo("assets/models.json"), StandardCharsets.UTF_8)).get("models")) { Map<?, ?> m = (Map<?, ?>) o; List<?> fs = (List<?>) m.get("files"); if (fs == null || fs.isEmpty()) r.put(MODELOS + m.get("id") + ".bin", m); else for (Object f : fs) r.put(MODELOS + m.get("id") + ".d/" + ((Map<?, ?>) f).get("path"), (Map<?, ?>) f); } return r;
+        Map<String, Map<?, ?>> r = new HashMap<>(); for (Object o : (List<?>) objeto(new String(z.tudo("assets/models.json"), StandardCharsets.UTF_8)).get("models")) { Map<?, ?> m = (Map<?, ?>) o; if (m.get("pack") != null) continue; List<?> fs = (List<?>) m.get("files"); if (fs == null || fs.isEmpty()) r.put(MODELOS + m.get("id") + ".bin", m); else for (Object f : fs) r.put(MODELOS + m.get("id") + ".d/" + ((Map<?, ?>) f).get("path"), (Map<?, ?>) f); } return r;
     }
-    static void confere(Zip modelos, Map<String, Map<?, ?>> catalogo) throws Exception {
-        for (Entrada e : modelos.entradas) { Map<?, ?> f = catalogo.get(e.nome); MessageDigest d = MessageDigest.getInstance("SHA-256"); long n = 0; try (InputStream in = modelos.abre(e)) { byte[] b = new byte[1 << 16]; for (int k; (k = in.read(b)) > 0; n += k) d.update(b, 0, k); }
+    static void confere(Zip modelos, List<Entrada> quais, Map<String, Map<?, ?>> catalogo) throws Exception {
+        for (Entrada e : quais) { Map<?, ?> f = catalogo.get(e.nome); MessageDigest d = MessageDigest.getInstance("SHA-256"); long n = 0; try (InputStream in = modelos.abre(e)) { byte[] b = new byte[1 << 16]; for (int k; (k = in.read(b)) > 0; n += k) d.update(b, 0, k); }
             if (f == null || !hexa(d.digest()).equals(f.get("sha256")) || !Objects.equals(f.get("sizeBytes"), n)) throw new Recusa("o modelo " + e.nome.substring(MODELOS.length()) + " não é o do catálogo desta versão. Rode a configuração de novo com o APK completo mais recente."); }
     }
     static void assina(Path entra, Path sai, ApkSigner.SignerConfig quem, String certificado) throws Exception {

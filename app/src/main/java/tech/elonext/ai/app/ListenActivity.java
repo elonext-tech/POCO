@@ -31,9 +31,11 @@ public final class ListenActivity extends Activity {
     }
 
     private void begin() {
-        if (Core.get(this).voice().recognitionInstalled()) VoiceService.start(this, getIntent().getBooleanExtra(SESSION, false));
+        boolean session = getIntent().getBooleanExtra(SESSION, false);
+        VoiceStack v = Core.get(this).voice();
+        if (session ? v.canHear() : v.canBeCalled()) VoiceService.start(this, session);
         else {
-            Toast.makeText(this, "Falta instalar o reconhecimento de voz.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, session ? "Ainda não consigo ouvir. Veja como resolver." : "Para me chamar pelo nome, instale o pacote Voz sem internet.", Toast.LENGTH_LONG).show();
             startActivity(new Intent(this, MainActivity.class).putExtra("screen", "voz").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         }
         finish();

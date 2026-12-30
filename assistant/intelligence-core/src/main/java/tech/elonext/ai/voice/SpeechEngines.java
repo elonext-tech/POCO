@@ -30,6 +30,10 @@ public final class SpeechEngines {
         default boolean usesNames() { return false; }
         /** False while the model still has to be loaded, so nobody waits for it before it is needed. Never blocks. */
         default boolean ready() { return true; }
+        /** Hearing the same audio more than once costs only a moment of this phone. False: every turn is heard once, at its end. */
+        default boolean cheap() { return true; }
+        /** Why the last {@link #transcribe} was heard by no engine, in the owner's words; null when one listened, even to nothing. */
+        default String trouble() { return null; }
         @Override void close();
     }
 
@@ -81,6 +85,8 @@ public final class SpeechEngines {
                 return asr.transcribe(denoiser.denoise(pcm, sampleRate), sampleRate, names);
             }
             @Override public boolean usesNames() { return asr.usesNames(); }
+            @Override public boolean cheap() { return asr.cheap(); }
+            @Override public String trouble() { return asr.trouble(); }
             @Override public void close() {
                 try { asr.close(); } finally { denoiser.close(); }
             }

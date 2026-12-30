@@ -35,6 +35,14 @@ public class ModelInstaller {
     public void inApp(ModelSpec s, String path) { inApp.put(s.id, path); }
     public boolean comesInApp(String id) { return inApp.containsKey(id); }
 
+    /** Brings a pack of the central, going on from where it stopped; false when {@code progress} asked to stop. */
+    public interface PackSource {
+        interface Progress { boolean at(long received, long total); }
+        boolean fetch(ModelSpec.Pack p, File target, Progress progress) throws IOException;
+    }
+    private volatile PackSource packs;
+    public ModelInstaller packs(PackSource p) { packs = p; return this; }
+
     public ModelInstaller(Db db, File dir, LongSupplier clock) {
         this.db = db; this.dir = dir; this.clock = clock;
         if (!dir.isDirectory() && !dir.mkdirs()) throw new IllegalStateException("sem diretório de modelos");
@@ -188,11 +196,13 @@ public class ModelInstaller {
         long free = dir.getUsableSpace();
         File part = partFor(s);
         long have = part.isFile() ? part.length() : 0;
-        if (free < (s.sizeBytes - have) + 256L * 1024 * 1024) throw new IOException("espaço insuficiente: precisa de " + ((s.sizeBytes - have) >> 20) + " MB + reserva de 256 MB");
+        long need = s.pack == null ? s.sizeBytes - have : s.pack.sizeBytes + s.sizeBytes - packBytes(s);     // the pack and what comes out of it, until it is deleted
+        if (free < need + 256L * 1024 * 1024) throw new IOException("falta espaço: precisa de " + ((need + (256L << 20)) >> 20) + " MB livres e há " + (free >> 20) + " MB");
         AtomicBoolean stop = new AtomicBoolean(false);
         synchronized (stops) { stops.put(s.id, stop); }
         setState(s, State.DOWNLOADING, null, null);
         try {
+            if (s.pack != null) return downloadPack(s, progress, stop);
             if (s.isBundle()) return downloadBundle(s, progress, stop);
             have = fetch(s, source(s), part, s.sizeBytes, stop, progress, 0, s.sizeBytes);
             if (progress != null) progress.update(s.id, have, s.sizeBytes);
@@ -277,6 +287,11 @@ public class ModelInstaller {
             base += f.sizeBytes;
             if (progress != null) progress.update(s.id, base, s.sizeBytes);
         }
+        return activate(s, staging);
+    }
+
+    /** The verified folder takes the place of the installed one, kept for going back. */
+    private File activate(ModelSpec s, File staging) throws IOException {
         File target = fileFor(s), previous = previousFor(s);
         deleteTree(previous);
         if (target.exists()) Files.move(target.toPath(), previous.toPath());
@@ -284,6 +299,54 @@ public class ModelInstaller {
         db.exec("UPDATE model_registry SET previous = ? WHERE id = ?", previous.exists() ? previous.getAbsolutePath() : null, s.id);
         setState(s, State.INSTALLED, target.getAbsolutePath(), bundleDigest(s));
         return target;
+    }
+
+    private static final String PACK = ".pacote";
+    private File packFor(ModelSpec s) { return new File(dir, s.id + PACK); }
+    /** The pack and its unfinished part, whose name also carries the digest. */
+    private File[] packFiles(ModelSpec s) { File[] l = dir.listFiles((d, n) -> n.equals(s.id + PACK) || n.startsWith(s.id + PACK + ".")); return l == null ? new File[0] : l; }
+    private long packBytes(ModelSpec s) { long n = 0; for (File f : packFiles(s)) n += f.length(); return n; }
+
+    /** One file of the central with every file of the model inside: the pack is checked, then each file, and only then it is used. */
+    private File downloadPack(ModelSpec s, Progress progress, AtomicBoolean stop) throws IOException {
+        PackSource from = packs;
+        if (from == null) throw new IOException("conecte o aplicativo à NEXUS para baixar este pacote");
+        File zip = packFor(s), staging = stagingFor(s);
+        for (File f : packFiles(s)) if (!f.getName().contains(s.pack.sha256.substring(0, 16)) && !f.equals(zip)) Files.deleteIfExists(f.toPath());    // of an older version of the pack
+        if (!(zip.length() == s.pack.sizeBytes && sha256(zip).equals(s.pack.sha256))) {
+            long[] told = {-(4L << 20)};
+            boolean whole = from.fetch(s.pack, zip, (n, total) -> {
+                if (progress != null && n - told[0] >= 1 << 20) { told[0] = n; progress.update(s.id, n, s.pack.sizeBytes); }
+                return !stop.get();
+            });
+            if (!whole) { setState(s, State.PAUSED, null, null); throw new InterruptedIOException("pausado"); }
+        }
+        if (progress != null) progress.update(s.id, s.pack.sizeBytes, s.pack.sizeBytes);
+        setState(s, State.VERIFYING, null, null);
+        deleteTree(staging);
+        try { unpack(s, zip, staging); } catch (IOException e) { deleteTree(staging); if (dir.getUsableSpace() > 64L << 20) Files.deleteIfExists(zip.toPath()); throw e; }
+        File done = activate(s, staging);
+        Files.deleteIfExists(zip.toPath());
+        return done;
+    }
+
+    /** Only the files of the catalog, each with its size and digest. */
+    private static void unpack(ModelSpec s, File zip, File to) throws IOException {
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(zip)) {
+            if (z.size() != s.files.size()) throw new IOException("o pacote não tem os arquivos esperados");
+            for (ModelSpec.FileSpec f : s.files) {
+                java.util.zip.ZipEntry e = z.getEntry(f.path);
+                if (e == null) throw new IOException("falta " + f.path + " no pacote");
+                File out = new File(to, f.path), parent = out.getParentFile();
+                if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("sem diretório para " + f.path);
+                long n = 0;
+                try (InputStream in = z.getInputStream(e); OutputStream o = new BufferedOutputStream(new FileOutputStream(out), 1 << 16)) {
+                    byte[] b = new byte[1 << 16];
+                    for (int k; (k = in.read(b)) > 0; ) { if ((n += k) > f.sizeBytes) throw new IOException(f.path + ": maior que o declarado"); o.write(b, 0, k); }
+                }
+                if (n != f.sizeBytes || !sha256(out).equals(f.sha256)) throw new IOException("um arquivo do pacote chegou com defeito e foi descartado; tente de novo");
+            }
+        }
     }
 
     static void deleteTree(File f) throws IOException {
@@ -356,6 +419,7 @@ public class ModelInstaller {
         Files.deleteIfExists(partFor(s).toPath());
         deleteTree(previousFor(s));
         deleteTree(stagingFor(s));
+        for (File f : packFiles(s)) Files.deleteIfExists(f.toPath());
         db.exec("DELETE FROM model_registry WHERE id = ?", s.id);
     }
 
@@ -467,6 +531,7 @@ public class ModelInstaller {
     public void recordBenchmark(String id, String json) { db.exec("UPDATE model_registry SET benchmark = ? WHERE id = ?", json, id); }
 
     public long partialBytes(ModelSpec s) {
+        if (s.pack != null) return packBytes(s);
         if (s.isBundle()) return treeBytes(stagingFor(s));
         File p = partFor(s); return p.isFile() ? p.length() : 0;
     }
@@ -496,7 +561,7 @@ public class ModelInstaller {
         return out;
     }
 
-    private static final String[] LEFT = {".previous", ".moving", ".fabrica", ".part", ".staging"};
+    private static final String[] LEFT = {".previous", ".moving", ".fabrica", ".part", ".staging", PACK};
     private static boolean left(String name) { for (String end : LEFT) if (name.endsWith(end)) return true; return false; }
 
     /** Unfinished downloads, old copies kept for going back and copies of what now comes in the app: bytes they take; with delete, they are erased. Nothing is touched while a download runs. */

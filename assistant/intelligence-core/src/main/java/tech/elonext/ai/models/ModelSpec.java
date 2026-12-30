@@ -27,16 +27,30 @@ public final class ModelSpec {
     /** Rerankers: calibrated abstention logit (RAG_BENCHMARK.md); 0 for other roles. */
     public final double threshold;
 
+    /** The whole model as one file served by the central, for the models made here; null for the ones their authors serve. */
+    public final Pack pack;
+
+    /** Fixed inside the app: what the central serves must match it. */
+    public static final class Pack {
+        public final String name, sha256;
+        public final long sizeBytes;
+        Pack(Map<String, Object> m, String owner) {
+            name = req(m, "name"); sha256 = req(m, "sha256").toLowerCase(Locale.ROOT); sizeBytes = Json.num(m, "sizeBytes", -1);
+            if (!name.matches("[a-z0-9][a-z0-9-]{1,63}")) throw new IllegalArgumentException(owner + ": nome de pacote inválido");
+            if (!sha256.matches("[0-9a-f]{64}") || sizeBytes <= 0) throw new IllegalArgumentException(owner + ": pacote sem tamanho ou SHA-256");
+        }
+    }
+
     /** One file of a multi-file model, at a relative path inside the model directory. */
     public static final class FileSpec {
         public final String path, url, sha256;
         public final long sizeBytes;
-        FileSpec(Map<String, Object> m, String owner, boolean inApp) {
-            path = req(m, "path"); url = inApp ? "" : req(m, "url"); sha256 = req(m, "sha256").toLowerCase(Locale.ROOT);
+        FileSpec(Map<String, Object> m, String owner, boolean noAddress) {
+            path = req(m, "path"); url = noAddress ? "" : req(m, "url"); sha256 = req(m, "sha256").toLowerCase(Locale.ROOT);
             sizeBytes = Json.num(m, "sizeBytes", -1);
             if (!path.matches("[A-Za-z0-9._!-]+(/[A-Za-z0-9._!-]+)*") || path.contains("..")) throw new IllegalArgumentException(owner + ": caminho inválido " + path);
             if (!sha256.matches("[0-9a-f]{64}")) throw new IllegalArgumentException(owner + ": sha256 inválido em " + path);
-            if (!inApp && !url.startsWith("https://")) throw new IllegalArgumentException(owner + ": somente HTTPS");
+            if (!noAddress && !url.startsWith("https://")) throw new IllegalArgumentException(owner + ": somente HTTPS");
             if (sizeBytes < 0) throw new IllegalArgumentException(owner + ": tamanho ausente em " + path);
         }
     }
@@ -47,10 +61,12 @@ public final class ModelSpec {
         modality = Json.str(m, "modality", "text"); architecture = Json.str(m, "architecture", ""); quantization = Json.str(m, "quantization", "");
         inApp = Json.bool(m, "inApp", false);
         direct = Json.bool(m, "direct", false);
+        @SuppressWarnings("unchecked") Map<String, Object> pm = (Map<String, Object>) m.get("pack");
+        pack = pm == null ? null : new Pack(pm, id);
         List<FileSpec> fs = new ArrayList<>();
         for (Object o : Json.list(m, "files")) {
             @SuppressWarnings("unchecked") Map<String, Object> fm = (Map<String, Object>) o;
-            fs.add(new FileSpec(fm, Json.str(m, "id", "?"), inApp));
+            fs.add(new FileSpec(fm, Json.str(m, "id", "?"), inApp || pack != null));
         }
         files = Collections.unmodifiableList(fs);
         dependsOn = Json.strings(m, "dependsOn"); packs = Json.strings(m, "packs");
@@ -67,6 +83,7 @@ public final class ModelSpec {
         languages = Json.strings(m, "languages"); capabilities = Json.strings(m, "capabilities");
         role = Json.str(m, "role", "main"); experimental = Json.bool(m, "experimental", false); notes = Json.str(m, "notes", "");
         if (!id.matches("[a-z0-9][a-z0-9._-]{1,63}")) throw new IllegalArgumentException("model id inválido: " + id);
+        if (pack != null && files.isEmpty()) throw new IllegalArgumentException(id + ": pacote sem a lista de arquivos");
         if (files.isEmpty() && !sha256.matches("[0-9a-f]{64}")) throw new IllegalArgumentException(id + ": sha256 inválido");
         if (files.isEmpty() && !url.startsWith("https://")) throw new IllegalArgumentException(id + ": somente HTTPS");
         Set<String> paths = new HashSet<>();
@@ -79,6 +96,9 @@ public final class ModelSpec {
         if (v == null || v.isEmpty()) throw new IllegalArgumentException("manifesto: campo obrigatório " + k);
         return v;
     }
+
+    /** What crosses the network to have it. */
+    public long downloadBytes() { return pack == null ? sizeBytes : pack.sizeBytes; }
 
     public boolean isBundle() { return !files.isEmpty(); }
 
