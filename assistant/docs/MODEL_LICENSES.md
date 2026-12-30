@@ -26,7 +26,7 @@
 | Piper pt_BR cadu medium | ver MODEL_CARD do modelo | download | dados CC0, com ajuste fino a partir da voz lessac; é a voz leve dos pacotes desde a T64 |
 | CAM++ (3D-Speaker) | Apache-2.0 | download | |
 | Google speech_embedding/1 (`assets/wake/embed.onnx`) | Apache-2.0 | APK | conversão androiddrew/google-speech-embedding-onnx@e38c9f38, sem o cálculo do espectro, que é feito em Java; não usa os modelos do openWakeWord (CC BY-NC-SA) |
-| Nomes prontos e nome gravado (`assets/wake/names.bin`) | do projeto | APK | treino em `tools/voice/wake`; vozes sintéticas Kokoro, Supertonic 3 e Piper LibriTTS-R, fala do Common Voice (CC0) e ruído DEMAND (CC-BY-4.0). A voz do Piper foi ajustada a partir da voz lessac; só o som dela foi usado |
+| Nomes prontos e nome gravado (`assets/wake/names.bin`) | do projeto | APK | treino em `tools/voice/wake`; vozes sintéticas Kokoro (Apache-2.0) e Supertonic 3 (OpenRAIL-M), fala do Common Voice (CC0-1.0) e ruído DEMAND (CC-BY-4.0) |
 | CED tiny int8 (sons do ambiente) | Apache-2.0 | download | sherpa-onnx, 527 classes do AudioSet |
 | GTCRN (`gtcrn_simple.onnx`, supressor de ruído na fala, T64) | MIT (Xiaobin-Rong/gtcrn, © 2024 Rong Xiaobin) | ainda fora do catálogo | medido no host com o arquivo do release `speech-enhancement-models` do k2-fsa/sherpa-onnx (SHA-256 `e77603ac…b534`, 535 638 bytes); o catálogo exige URL fixada em commit (ManifestTest) e esse release não tem commit: entrada pendente de fonte oficial fixada |
 

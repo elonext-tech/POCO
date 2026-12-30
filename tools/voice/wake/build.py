@@ -48,7 +48,7 @@ if __name__=='__main__':
         while 1:
             m=cvm[rng.integers(len(cvm))]
             if m['n']>24000 and not m['named']: return cvd[m['at']+3000:m['at']+m['n']-3000].astype(np.float32)/32768
-    import os;ALL=(('train',{'libri':2,'kokoro':4,'super':5}),('ajuste',{'libri':2,'kokoro':3,'super':3}))
+    import os;ALL=(('train',{'kokoro':12,'super':9}),('ajuste',{'kokoro':3,'super':3}))
     if len(sys.argv)>3: ALL=((sys.argv[1],{sys.argv[2]:int(sys.argv[3])}),)
     if sys.argv[1:2]==['neg']: ALL=()
     for split,reps in ALL:
@@ -66,7 +66,7 @@ if __name__=='__main__':
                     if m['kind']=='nome':
                         r=ends-end;y[(r>-2400)&(r<9600)]=-1;y[(r>=0)&(r<3840)]=NAMES.index(m['name'])+1
                     y[:4]=-1 if rng.random()<.5 else y[:4]
-                    X.append(v);Y.append(y);S.append(np.full(len(v),{'libri':0,'kokoro':1,'super':2}[e],np.int8))
+                    X.append(v);Y.append(y);S.append(np.full(len(v),{'kokoro':1,'super':2}.get(e,3),np.int8))
             print(split,e,len(M),round(time.time()-t),flush=True)
         np.savez(f'work/{split}{"-"+sys.argv[2] if len(sys.argv)>1 else ""}.npz',X=np.concatenate(X).astype(np.float16),Y=np.concatenate(Y),S=np.concatenate(S),L=np.array([len(x) for x in X]))
     if len(sys.argv)>1 and sys.argv[1]!='neg': sys.exit()

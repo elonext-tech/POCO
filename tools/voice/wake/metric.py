@@ -14,7 +14,7 @@ def data(engines,reps,cvd,cvm,rng):
         for m in M:
             if m['split']!='train' or m['n']>16000*1.3: continue
             w=m['name'] or m['text'].strip('.!');k=words.setdefault(w,len(words))
-            for _ in range(reps if e!='libri' else 1):
+            for _ in range(reps):
                 a,end=scene(tone(pick(d,m)),ctx,TRN);v=embed(s,a);f=end//1280+1
                 for j in range(f,f+3):
                     if W-1<=j<len(v): X.append(v[j-W+1:j+1].ravel());C.append(k)

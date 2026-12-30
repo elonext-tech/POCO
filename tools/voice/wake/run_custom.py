@@ -5,7 +5,7 @@ from feat import *;from train import *;from evalwake import *;from custom import
 engs=sys.argv[1].split(',');W=10
 if not os.path.exists('work/metric.pkl') or 'treina' in sys.argv:
     rng=np.random.default_rng(4);cvd=np.load('cv/train.npy',mmap_mode='r');cvm=json.load(open('cv/train.json'))
-    te=[e for e in('libri','super','kokoro') if os.path.exists(f'tts/{e}.json')]
+    te=[e for e in('super','kokoro','mix1','mix2') if os.path.exists(f'tts/{e}.json')]
     X,C,wd=metric.data(te,4,cvd,cvm,rng);n=np.load('work/negcv.npz');nx=n['X'].astype(np.float32);i=rng.choice(windows(n['L'],W),40000,replace=False);neg=gather(nx,i,W)
     print('palavras',len(wd),X.shape,flush=True);net,mu,sd=metric.train_metric(X,C,neg);coh=metric.project(net,mu,sd,neg[:20000]);pickle.dump((net.p,mu,sd,coh),open('work/metric.pkl','wb'))
 p,mu,sd,coh=pickle.load(open('work/metric.pkl','rb'));net=Net([W*96,p[0].shape[1],p[2].shape[1]],np.random.default_rng(0));net.p=p

@@ -46,5 +46,5 @@ Detector leve de nomes: descrição do som (modificado)
   https://huggingface.co/androiddrew/google-speech-embedding-onnx
 
 Detector leve de nomes: nomes prontos e nome gravado
-  Origem: treinado pelo ELONEXT com vozes sintéticas (Kokoro 82M, Apache-2.0; Supertonic 3, OpenRAIL-M; Piper LibriTTS-R, dados CC-BY-4.0) e, como fala sem os nomes, Common Voice 22 pt (CC0-1.0)
+  Origem: treinado pelo ELONEXT com vozes sintéticas (Kokoro 82M, Apache-2.0; Supertonic 3, OpenRAIL-M) e, como fala sem os nomes, Common Voice 22 pt (CC0-1.0)
   Ruídos de treino: DEMAND, CC-BY-4.0, voice-biomarkers/DEMAND-acoustic-noise
