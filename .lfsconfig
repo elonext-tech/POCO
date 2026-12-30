@@ -1,0 +1,3 @@
+# Os modelos só descem quando a entrega pede; um clone comum recebe os apontadores.
+[lfs]
+	fetchexclude = tools/release/modelos/guardados
