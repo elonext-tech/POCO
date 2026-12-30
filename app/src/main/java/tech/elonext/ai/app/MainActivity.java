@@ -1266,6 +1266,8 @@ public final class MainActivity extends Activity {
         core.aiThread.execute(() -> {
             Response r = core.ai.handle(Request.text(text), new Intelligence.Sink() {
                 @Override public void stage(String s) { runOnUiThread(() -> MainActivity.this.working(s)); }
+                @Override public boolean drafts() { return true; }
+                @Override public void draft(String whole) { runOnUiThread(() -> { if (!busy) return; answer.setText(whole.isEmpty() ? "…" : whole); words(heard, whole); if (!whole.isEmpty()) MainActivity.this.working("escrevendo"); chatScroll.fullScroll(View.FOCUS_DOWN); }); }
                 @Override public void piece(String t) {
                     boolean first;
                     synchronized (streamed) { first = streamed.length() == 0; streamed.append(t); }

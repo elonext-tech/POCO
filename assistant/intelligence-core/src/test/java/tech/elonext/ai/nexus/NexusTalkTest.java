@@ -59,6 +59,66 @@ class NexusTalkTest {
         assertEquals(1, bodies.size()); assertFalse(bodies.get(0).contains("history"), bodies.get(0));
     }
 
+    /** Um servidor que escreve aos poucos, como /v1/ask/stream. */
+    private void streaming(String... events) {
+        server.createContext("/v1/ask/stream", x -> {
+            bodies.add(new String(x.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+            x.getResponseHeaders().add("Content-Type", "text/event-stream");
+            x.sendResponseHeaders(200, 0);
+            try (OutputStream o = x.getResponseBody()) { for (String e : events) { o.write((e + "\n\n").getBytes(StandardCharsets.UTF_8)); o.flush(); } }
+        });
+    }
+    private Response shown(String text, List<String> drafts) {
+        return ai.handle(Request.text(text), new Intelligence.Sink() { @Override public boolean drafts() { return true; } @Override public void draft(String w) { drafts.add(w); } });
+    }
+
+    @Test void theAnswerShowsWhileItIsWrittenAndTheFinalTextWins() {
+        streaming("event: status\ndata: {\"text\":\"escrevendo\"}", "event: delta\ndata: {\"text\":\"**Ondas** \"}", "event: delta\ndata: {\"text\":\"vêm.\"}",
+            "event: replace\ndata: {\"text\":\"\"}", "event: delta\ndata: {\"text\":\"Ondas vão.\"}", "event: done\ndata: " + model("Ondas vão.", ""));
+        List<String> drafts = Collections.synchronizedList(new ArrayList<>());
+        assertEquals("Ondas vão.", shown("escreve um poema sobre o mar", drafts).text);
+        assertEquals(Arrays.asList("Ondas", "Ondas vêm.", "", "Ondas vão."), drafts);
+        assertEquals(1, bodies.size(), "um pedido só");
+    }
+
+    @Test void aBrokenStreamIsNotAnAnswer() {
+        streaming("event: delta\ndata: {\"text\":\"Ondas vêm e\"}");
+        List<String> drafts = Collections.synchronizedList(new ArrayList<>());
+        Response r = shown("escreve um poema sobre o mar", drafts);
+        assertEquals(Response.Route.REFUSE, r.route, r.text); assertFalse(r.text.contains("Ondas"), r.text);
+        assertEquals(1, bodies.size(), "não pergunta de novo sozinho");
+    }
+
+    @Test void cancellingEndsTheWritingAtTheCentralToo() throws Exception {
+        java.util.concurrent.CountDownLatch first = new java.util.concurrent.CountDownLatch(1), cut = new java.util.concurrent.CountDownLatch(1);
+        server.createContext("/v1/ask/stream", x -> {
+            x.getRequestBody().readAllBytes(); x.sendResponseHeaders(200, 0);
+            try (OutputStream o = x.getResponseBody()) {
+                for (int i = 0; i < 200; i++) { o.write("event: delta\ndata: {\"text\":\"onda \"}\n\n".getBytes(StandardCharsets.UTF_8)); o.flush(); first.countDown(); Thread.sleep(20); }
+            } catch (IOException e) { cut.countDown(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+        List<String> drafts = Collections.synchronizedList(new ArrayList<>());
+        java.util.concurrent.FutureTask<Response> f = new java.util.concurrent.FutureTask<>(() -> shown("escreve um poema sobre o mar", drafts));
+        new Thread(f).start();
+        assertTrue(first.await(5, java.util.concurrent.TimeUnit.SECONDS));
+        ai.cancel();
+        Response r = f.get(3, java.util.concurrent.TimeUnit.SECONDS); int seen = drafts.size();
+        assertEquals("Cancelado.", r.text);
+        assertTrue(cut.await(3, java.util.concurrent.TimeUnit.SECONDS), "a central parou de escrever");
+        Thread.sleep(100); assertEquals(seen, drafts.size(), "nada aparece depois do cancelamento");
+        assertTrue(central.ready(), "cancelar não é falha da central");
+    }
+
+    @Test void conversationGoesOnFromWhatWasSaid() {
+        reply = model("Que cidade é essa?", "");
+        say("mudei de cidade faz pouco e ainda acho tudo estranho por aqui");
+        reply = model("Entendo.", "");
+        say("estou achando os vizinhos muito quietos por aqui também");
+        assertTrue(bodies.get(1).contains("history") && bodies.get(1).contains("Que cidade"), bodies.get(1));
+        say("escreve um poema sobre o mar");
+        assertFalse(bodies.get(2).contains("history"), bodies.get(2));
+    }
+
     @Test void translationAndRewritingAreShownAsTheyCame() {
         reply = model("Good morning, how are you?", "");
         assertEquals("Good morning, how are you?", say("traduz para o inglês: bom dia, como vai você?").text);

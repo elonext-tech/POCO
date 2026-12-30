@@ -39,6 +39,10 @@ public final class Intelligence implements AutoCloseable {
     public interface Sink {
         default void stage(String stage) {}
         default void piece(String text) {}
+        /** The central's answer while it is written: the whole provisional text each time, "" when it was taken back. Never spoken nor acted on; the answer is the {@link Response}. */
+        default void draft(String whole) {}
+        /** This screen shows drafts and can undo them. */
+        default boolean drafts() { return false; }
         /** Real fraction 0..1 of the finished steps of a running plan; never sent for a one-step request. */
         default void progress(float done) {}
     }
@@ -2748,15 +2752,30 @@ public final class Intelligence implements AutoCloseable {
         if (q.contains("[removido]")) return null;   // a question about somebody's number or password stays on the phone
         tech.elonext.ai.knowledge.CentralSource source = central;
         List<String[]> before = leans(original, norm) ? said() : Collections.<String[]>emptyList();
-        tech.elonext.ai.knowledge.CentralSource.Answer a = askCentral(before.isEmpty() ? () -> source.ask(q, null) : () -> source.follow(q, before, "pt"), CENTRAL_MS, sink, "consultando a central");
+        tech.elonext.ai.knowledge.CentralSource.Answer a = askCentral(shown -> source.ask(q, before, "pt", shown), CENTRAL_MS, sink, "consultando a central", Collections.<String>emptyList());
         if (a != null) talked(q, a);
         return a;
     }
 
-    private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(java.util.concurrent.Callable<tech.elonext.ai.knowledge.CentralSource.Answer> call, long waitMs, Sink sink, String stage) {
+    private interface Far { tech.elonext.ai.knowledge.CentralSource.Answer ask(java.util.function.Consumer<String> draft) throws java.io.IOException; }
+
+    /** Markdown marks off, personal items back in their places, and nothing that reads like an order to the assistant. A mark still open at the end waits for the rest. */
+    static String draft(String raw, List<String> kept) {
+        String t = raw.replaceAll("(?m)^```.*$", "").replaceAll("(?m)^[ \\t]{0,3}#{1,6}[ \\t]+", "").replaceAll("(?m)^([ \\t]*)[-*+][ \\t]+", "$1• ").replace("**", "").replace("`", "").trim();
+        t = Redactor.show(t, kept);
+        return tech.elonext.ai.security.InjectionGuard.suspicious(t) ? "" : t;
+    }
+
+    private tech.elonext.ai.knowledge.CentralSource.Answer askCentral(Far far, long waitMs, Sink sink, String stage, List<String> kept) {
         sink.stage(stage);
+        tech.elonext.ai.knowledge.CentralSource source = central;
+        java.util.concurrent.atomic.AtomicBoolean over = new java.util.concurrent.atomic.AtomicBoolean();
+        java.util.function.Consumer<String> shown = !sink.drafts() ? null : raw -> { synchronized (over) { if (!over.get()) sink.draft(draft(raw, kept)); } };
+        java.util.concurrent.Callable<tech.elonext.ai.knowledge.CentralSource.Answer> call = () -> far.ask(shown);
         // In its own thread: "cancela" must not wait for the network, and an answer that takes too long is no answer.
-        java.util.concurrent.FutureTask<tech.elonext.ai.knowledge.CentralSource.Answer> f = new java.util.concurrent.FutureTask<>(call);
+        java.util.concurrent.FutureTask<tech.elonext.ai.knowledge.CentralSource.Answer> f = new java.util.concurrent.FutureTask<tech.elonext.ai.knowledge.CentralSource.Answer>(call) {
+            @Override protected void done() { if (isCancelled() && source != null) source.stop(); }   // the central stops writing too
+        };
         Thread t = new Thread(f, "elx-central");
         t.setDaemon(true);
         asking = f;
@@ -2773,7 +2792,7 @@ public final class Intelligence implements AutoCloseable {
         } catch (java.io.IOException e) {
             audit.record("central", "app", "sem resposta: " + Text.clip(Redactor.redact(String.valueOf(e.getMessage())), 80));
             return null;
-        } finally { asking = null; }
+        } finally { asking = null; synchronized (over) { over.set(true); } }   // a late piece never writes over the next answer
     }
 
     private static final Pattern SEND_YES = Pattern.compile("^(?:sim|confirmo|pode|ok|certo|claro|envia|envie|manda|mande)(?:[, ]+(?:sim|confirmo|pode|pode enviar|pode mandar|enviar|envia|envie|mandar|manda|mande|por favor))*$");
@@ -2806,7 +2825,7 @@ public final class Intelligence implements AutoCloseable {
 
     private void talked(String question, tech.elonext.ai.knowledge.CentralSource.Answer a) {
         String text = a.text.isEmpty() && !a.pages.isEmpty() ? String.valueOf(a.pages.get(0).text) : a.text;
-        synchronized (talked) { talked.addLast(new Object[] {Text.clip(question, 1200), Text.clip(text, 1200), clock.getAsLong()}); while (talked.size() > 3) talked.removeFirst(); }
+        synchronized (talked) { talked.addLast(new Object[] {Text.clip(question, 1200), Text.clip(text, 1200), clock.getAsLong()}); while (talked.size() > 6) talked.removeFirst(); }
     }
 
     private void forgetTalk() { synchronized (talked) { talked.clear(); } pendingSend = null; }
@@ -2831,11 +2850,13 @@ public final class Intelligence implements AutoCloseable {
         if (q.length() > 3900) return reply(req, t0, Response.Route.CLARIFY, "Esse texto é longo demais para uma vez só. Mande em partes de até 3.900 letras.", "central", 1, null, null);
         boolean own = language == null || "en".equals(language) || "es".equals(language);
         String full = own ? q : q + "\n\nResponda em " + tech.elonext.ai.language.ReplyLanguage.name(language) + ".";
-        List<String[]> before = leans(text, norm) ? said() : Collections.<String[]>emptyList();
+        // Free conversation goes on from what was just said to the central; a new text to write or translate stands alone.
+        boolean alone = WRITE.matcher(norm).matches() || tech.elonext.ai.language.Translator.parse(text) != null || text.indexOf(':') >= 0;
+        List<String[]> before = leans(text, norm) || !alone ? said() : Collections.<String[]>emptyList();
         if (before.isEmpty() && TRANSLATE_THAT.matcher(norm).matches()) return reply(req, t0, Response.Route.CLARIFY, "Qual texto? Escreva ou cole depois do pedido, por exemplo: \"traduz para o inglês: bom dia\".", "central", 1, null, null);
         tech.elonext.ai.knowledge.CentralSource source = central;
         tech.elonext.ai.knowledge.CentralSource.Answer far;
-        try { far = askCentral(() -> source.talk(full, before, language == null || !own ? "pt" : language), TALK_MS, sink, "escrevendo"); }
+        try { far = askCentral(shown -> source.talk(full, before, language == null || !own ? "pt" : language, shown), TALK_MS, sink, "escrevendo", kept); }
         catch (java.util.concurrent.CancellationException e) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", intent, 1, null, null); }
         if (far == null) return null;
         talked(q, far);
