@@ -6,7 +6,7 @@ set -euo pipefail
 umask 077
 aqui=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 pasta="$HOME/.elonext-assinador"; baixados="$HOME/storage/downloads"
-SERVIDOR=${ELX_SERVIDOR:-https://elonext-nexus.junhodorval649.workers.dev}; ALIAS=${ELX_ALIAS:-elonext}; TAREFA=2003
+SERVIDOR=${ELX_SERVIDOR:-https://elonext-nexus.pages.dev}; ALIAS=${ELX_ALIAS:-elonext}; TAREFA=2003
 para() { echo "PAROU: $*" >&2; exit 1; }
 
 if [ "${1:-}" = --retirar ]; then

@@ -6,6 +6,7 @@
 - Ajuda responde às dúvidas comuns na própria tela. Textos repetidos e avisos sem utilidade saíram.
 - Títulos longos cabem na barra em telas estreitas.
 - Aplicativos conectados: um pedido em andamento é encerrado na hora quando o serviço para, e o ELONEXT deixa de acompanhar quem já terminou.
+- Novo endereço da NEXUS, com a marca ELONEXT. Conta, conversas e atualizações continuam iguais, e o endereço anterior segue funcionando para versões antigas.
 
 ## Aplicativo ELONEXT AI UNIVERSAL 0.22.0 (em homologação)
 

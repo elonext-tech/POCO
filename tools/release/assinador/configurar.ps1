@@ -1,6 +1,6 @@
 # Uma vez so: guarda a senha da chave protegida pelo Windows e liga a assinatura automatica das proximas versoes.
 # -Retirar desfaz tudo. A chave .jks continua onde esta e nunca e copiada nem enviada.
-param([string]$Chave = "$HOME/Downloads/elonext-release.jks", [string]$Alias = "elonext", [string]$Base, [string]$Servidor = "https://elonext-nexus.junhodorval649.workers.dev", [string]$Pasta, [switch]$Retirar, [switch]$Teste)
+param([string]$Chave = "$HOME/Downloads/elonext-release.jks", [string]$Alias = "elonext", [string]$Base, [string]$Servidor = "https://elonext-nexus.pages.dev", [string]$Pasta, [switch]$Retirar, [switch]$Teste)
 $ErrorActionPreference = "Stop"
 $windows = $env:OS -eq "Windows_NT"
 if (-not $windows -and -not $Teste) { throw "A senha so fica protegida no Windows. Rode no notebook." }
