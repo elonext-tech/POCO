@@ -36,7 +36,8 @@ class CasualRequestsTest {
     @Test void identicalRemindersAreCancelledTogetherAndDifferentOnesAreAsked() {
         RoutinesTest.Env e = new RoutinesTest.Env();
         e.say("me lembra de pagar a luz amanhã às 9");
-        e.say("me lembra de pagar a luz amanhã às 9");
+        // Older versions kept the same reminder twice when it was asked twice.
+        e.ai.db.exec("INSERT INTO tasks(title, due, status, created, source) SELECT title, due, status, created, source FROM tasks");
         assertTrue(e.say("cancela o lembrete de pagar a luz").text.startsWith("Cancelei os 2 lembretes iguais"));
         assertTrue(e.ai.reminders.pending().isEmpty());
         e.say("me lembra de pagar a luz amanhã às 9");

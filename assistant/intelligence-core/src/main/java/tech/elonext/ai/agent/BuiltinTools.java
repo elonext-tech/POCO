@@ -13,6 +13,9 @@ import java.util.*;
 public final class BuiltinTools {
     private BuiltinTools() {}
 
+    /** At the end of the detail when that reminder was already waiting. */
+    public static final String THERE = " (já existia)";
+
     public static List<Tool> create(MemoryStore memory, KnowledgeBase knowledge, Reminders reminders) {
         List<Tool> t = new ArrayList<>();
         t.add(simple(ToolSpec.builder("math.evaluate", Risk.READ_ONLY).description("Calcula uma conta com números: divisão, multiplicação, potência (^), raiz (sqrt) e as demais operações aritméticas")
@@ -66,14 +69,13 @@ public final class BuiltinTools {
             @Override public ToolSpec spec() { return spec; }
             @Override public Outcome run(Map<String, String> a) {
                 String due = a.get("due_epoch_ms");
-                long id = reminders.create(a.get("title"), due == null ? null : Long.parseLong(due), "usuário");
-                return Outcome.of(Outcome.Status.COMPLETED, "lembrete #" + id);
+                Long at = due == null ? null : Long.valueOf(due);
+                boolean there = reminders.same(a.get("title"), at) != null;
+                return Outcome.of(Outcome.Status.COMPLETED, "lembrete #" + reminders.create(a.get("title"), at, "usuário") + (there ? THERE : ""));
             }
             /** Independent check: the pending reminder is readable back from storage with the same title and time. */
             @Override public Boolean verify(Map<String, String> a) {
-                for (Reminders.Item i : reminders.pending())
-                    if (i.title.equals(a.get("title")) && String.valueOf(i.due).equals(String.valueOf(a.get("due_epoch_ms")))) return true;
-                return false;
+                return reminders.same(a.get("title"), a.get("due_epoch_ms") == null ? null : Long.valueOf(a.get("due_epoch_ms"))) != null;
             }
         });
         t.add(new Tool() {

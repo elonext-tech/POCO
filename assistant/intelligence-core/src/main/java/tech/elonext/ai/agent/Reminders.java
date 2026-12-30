@@ -1,6 +1,7 @@
 package tech.elonext.ai.agent;
 
 import tech.elonext.ai.storage.Db;
+import tech.elonext.ai.util.Text;
 import java.util.*;
 import java.util.function.LongSupplier;
 
@@ -16,7 +17,17 @@ public final class Reminders {
         Item(long id, String t, Long d, String s, long created) { this.id = id; title = t; due = d; status = s; this.created = created; }
     }
 
+    /** The one still waiting with these words and this time, or null. */
+    public Item same(String title, Long due) {
+        String t = Text.fold(title);
+        for (Item i : pending()) if (Objects.equals(i.due, due) && Text.fold(i.title).equals(t)) return i;
+        return null;
+    }
+
+    /** Asked twice, it is one: the same words for the same time give the reminder that already waits. */
     public long create(String title, Long due, String source) {
+        Item there = same(title, due);
+        if (there != null) return there.id;
         return db.insert("INSERT INTO tasks(title, due, status, created, source) VALUES (?,?,?,?,?)", title, due, "pending", clock.getAsLong(), source);
     }
 

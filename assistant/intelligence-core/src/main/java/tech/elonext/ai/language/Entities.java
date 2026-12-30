@@ -113,7 +113,7 @@ public final class Entities {
 
     /** "às 7 e meia da noite" → 19:30. Returns null when no clock time is present. */
     public static LocalTime clock(String text) {
-        String t = digits(text);
+        String t = digits(text).replaceFirst("\\bas \\d+ (?!horas\\b)[a-z]{2,}s\\b(?=.*\\bas \\d)", "");     // "lavar as 2 camisas às 9": the first number counts things
         Matcher m = Pattern.compile("\\b(?:as|a|para as|pras|ao meio dia|meio dia|meia noite)\\b.*").matcher(t);
         if (t.contains("meio dia")) return LocalTime.NOON;
         if (t.contains("meia noite")) return LocalTime.MIDNIGHT;
@@ -183,12 +183,30 @@ public final class Entities {
         return null;
     }
 
+    private static final Pattern DAY_NUMBER = Pattern.compile("\\bdia \\d{1,2}\\b(?:/\\d{1,2}(?:/\\d{2,4})?)?|\\b\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?\\b|\\b\\d{1,2} de (?:" + String.join("|", MONTHS) + ")(?: de \\d{4})?\\b");
+
+    /** The next day with this number; a month without it is skipped. Null when no month has it. */
+    private static LocalDate next(int day, LocalDate today) {
+        if (day < 1 || day > 31) return null;
+        for (LocalDate m = today.withDayOfMonth(1); ; m = m.plusMonths(1))
+            if (day <= m.lengthOfMonth() && !m.withDayOfMonth(day).isBefore(today)) return m.withDayOfMonth(day);
+    }
+
+    /** For a reminder: "hoje às oito" said at ten in the morning is eight in the evening. What has no later reading stays in the past. */
+    public static ZonedDateTime ahead(String text, ZonedDateTime now) {
+        ZonedDateTime z = when(text, now);
+        return z == null || z.isAfter(now) || z.getHour() >= 12 || !z.toLocalDate().equals(now.toLocalDate()) || digits(text).matches(".*\\bda (?:manha|madrugada)\\b.*") ? z : z.plusHours(12);
+    }
+
     /** Combines date, clock time and "em N minutos" into one instant; null when the text has no time reference. */
     public static ZonedDateTime when(String text, ZonedDateTime now) {
         Long in = inDurationMs(text);
         if (in != null) return now.plusNanos(in * 1_000_000L);
         LocalDate d = date(text, now.toLocalDate());
-        LocalTime c = clock(text);
+        String t = digits(text);
+        LocalTime c = clock(DAY_NUMBER.matcher(t).replaceAll(" ").replaceAll(" +", " ").trim());     // "a conta dia 5" is a day, not five o'clock
+        Matcher day = Pattern.compile("\\bdia (\\d{1,2})\\b(?!/)").matcher(t);
+        if (d == null && day.find()) d = next(Integer.parseInt(day.group(1)), now.toLocalDate());
         if (d == null && c == null) return null;
         if (c == null) c = LocalTime.of(9, 0);
         if (d == null) {

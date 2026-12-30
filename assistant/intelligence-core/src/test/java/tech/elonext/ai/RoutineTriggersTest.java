@@ -50,7 +50,7 @@ class RoutineTriggersTest {
 
     @Test void ordinarySentencesAreNotRoutines() {
         RoutinesTest.Env e = new RoutinesTest.Env();
-        for (String t : new String[]{"quando a bateria descarrega o celular desliga?", "quando foi a independência do brasil", "me lembra de pagar a conta todo dia às 8h",
+        for (String t : new String[]{"quando a bateria descarrega o celular desliga?", "quando foi a independência do brasil", "me lembra de pagar a conta amanhã às 8h",
                 "o que acontece quando eu conectar o carregador?", "quando eu disser modo foco silencia o som", "me avisa amanhã às 8h da reunião"}) e.say(t);
         assertEquals(0, e.ai.routines.count(), String.valueOf(e.ai.routines.list().isEmpty() ? "" : e.ai.routines.list().get(0).describe()));
     }

@@ -209,6 +209,8 @@ public final class Routines {
         Taught(Routine r, String refusal) { routine = r; this.refusal = refusal; }
         /** True when a place routine was stored paused because location is not granted. */
         public boolean waitingPermission;
+        /** Asked twice: this same routine was already there and nothing was created. */
+        public boolean already;
     }
 
     private final Db db;
@@ -574,6 +576,8 @@ public final class Routines {
         Draft d = parse(norm, spoken, usable);
         if (d == null) return null;
         if (d.refusal != null) return new Taught(null, d.refusal);
+        Db.Row there = db.first("SELECT id FROM learned_skills WHERE kind = ? AND key = ? AND payload = ? AND status = 'active'", KIND, d.trigger.spec(), payload(d));
+        if (there != null) { Taught out = new Taught(byId(there.num("id")), null); out.already = true; return out; }
         if (count() >= MAX) return new Taught(null, "Já guardei " + MAX + " rotinas. Apague alguma antes (\"apaga a rotina 1\").");
         boolean wait = d.trigger.type == Type.PLACE && !placeAllowed;
         long id = db.insert("INSERT INTO learned_skills(kind, key, payload, status, source, created, confidence) VALUES (?,?,?,?,?,?,?)",

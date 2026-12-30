@@ -931,7 +931,8 @@ public final class Intelligence implements AutoCloseable {
             String said = turn.previous.understood.trim().replaceAll("[.!?]+$", "");
             String asked = remindThat.group(1) == null ? "" : remindThat.group(1).trim();
             // The time asked for now wins ("amanhã"); without one, the time inside what was said ("na quinta às 10h").
-            ZonedDateTime when = asked.isEmpty() ? Entities.when(normalizer.normalize(said), now) : Entities.when(asked, now);
+            ZonedDateTime when = asked.isEmpty() ? Entities.ahead(normalizer.normalize(said), now) : Entities.ahead(asked, now);
+            if (past(when)) return reply(req, t0, Response.Route.CLARIFY, PASSED, Intents.REMINDER, 1, null, null);
             Map<String, String> args = new LinkedHashMap<>();
             args.put("title", Text.clip(Identity.toSecondPerson(said), 200));
             if (when != null) args.put("due_epoch_ms", Long.toString(when.toInstant().toEpochMilli()));
@@ -939,7 +940,7 @@ public final class Intelligence implements AutoCloseable {
             if (!o.ok()) return reply(req, t0, Response.Route.TOOL, "Não consegui criar o lembrete (" + o + ").", Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
             Matcher created = Pattern.compile("lembrete #(\\d+)").matcher(o.detail);
             if (created.find()) turn.reminderId = Long.parseLong(created.group(1));
-            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + args.get("title") + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
+            return reply(req, t0, Response.Route.TOOL, remembered(o) + args.get("title") + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
                 Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
         }
 
@@ -1756,9 +1757,14 @@ public final class Intelligence implements AutoCloseable {
             return reply(req, t0, Response.Route.RULE, ok ? "Rotina " + m[1] + " " + done + ": " + r.describe() + "." : "Não consegui mudar a rotina " + m[1] + ".", "routine", 1, null, null);
         }
         tech.elonext.ai.agent.PlaceTrigger.Access pa = placeAccess;
-        tech.elonext.ai.agent.Routines.Taught t = routines.teach(norm, req.text, "usuário:" + req.client, routineStep(), pa != null && pa.granted());
+        // "me lembra todo dia às 8 de tomar água": a routine that only shows a notice.
+        tech.elonext.ai.agent.ReminderWords.Repeat again = tech.elonext.ai.agent.ReminderWords.repeat(norm, req.text);
+        if (again != null && again.question != null) return reply(req, t0, Response.Route.CLARIFY, again.question, Intents.REMINDER, 1, null, null);
+        tech.elonext.ai.agent.Routines.Taught t = again != null ? routines.teach(again.routine, again.title, "usuário:" + req.client, routineStep(), true)
+            : routines.teach(norm, req.text, "usuário:" + req.client, routineStep(), pa != null && pa.granted());
         if (t == null) return null;
         if (t.refusal != null) return reply(req, t0, Response.Route.CLARIFY, t.refusal, "routine", 1, null, null);
+        if (t.already) return reply(req, t0, Response.Route.RULE, "Você já tem essa rotina: " + t.routine.describe() + ".", "routine", 1, null, null);
         audit.record("routine", req.client, "criada" + (t.waitingPermission ? " pausada, sem permissão de localização" : "") + ": " + t.routine.describe());
         routinesChanged();
         int n = routines.list().size();
@@ -2092,13 +2098,13 @@ public final class Intelligence implements AutoCloseable {
                     : "Encontrei mais de um: " + String.join(", ", m.alternatives) + ". Qual deles?", Intents.DEVICE, 1, null, null);
             pkg = role == null ? m.pkg : "role:" + role;
         }
+        if (stopped()) return stopped(req, t0, Intents.DEVICE);
         DeviceCommands.Result r = tech.elonext.ai.agent.DeviceTools.run(dx, c, pkg);   // arguments checked, time limit, cancelled when it passes
         audit.record("device", req.client, c.describe() + (r.verified ? ": feito e conferido" : r.ok ? ": aceito pelo sistema" : ": falhou"));
         return reply(req, t0, r.ok ? Response.Route.TOOL : Response.Route.ERROR, r.ok ? (label == null ? r.text : r.text.replace("abrir " + c.arg("app") + ".", "abrir " + label + ".")) + more : r.text, Intents.DEVICE, 1, null, Collections.singletonList("device:" + c.kind.name().toLowerCase(Locale.ROOT)));
     }
 
     private Response bulkForget(Request req, long t0, String norm, ZonedDateTime now) {
-        if (stopped()) return stopped(req, t0, Intents.DEVICE);
         String who = req.client;
         Object[] pending = pendingForget.remove(who);
         if (pending != null && clock.getAsLong() <= (Long) pending[1] && CONFIRM.matcher(norm).matches()) {
@@ -2167,16 +2173,19 @@ public final class Intelligence implements AutoCloseable {
         return reply(req, t0, Response.Route.MEMORY, b.toString(), Intents.RECALL, 1, sources, null);
     }
 
+    /** The last look before something is done: a request cancelled while it was being understood does nothing. */
+    boolean stopped() { return turn.sink.cancelled(); }
+    Response stopped(Request req, long t0, String intent) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", intent, 1, null, null); }
+    private static final String PASSED = "Esse horário já passou. Para quando eu marco?";
+    private boolean past(ZonedDateTime when) { return when != null && when.toInstant().toEpochMilli() <= clock.getAsLong(); }
+    private static String remembered(Outcome o) { return o.detail.endsWith(tech.elonext.ai.agent.BuiltinTools.THERE) ? "Você já tem esse lembrete: " : "Lembrete criado: "; }
+
     private static boolean looksLikeReminder(String norm) {
         return norm.matches("^(me )?(lembr[ae]|avis[ae]) (me )?(de|para) .*") || norm.matches(".*\\blembretes?\\b.*");
     }
 
     private static final Pattern MOVE_IT = Pattern.compile("^(?:mud[ae]|troc[ae]|troque|pass[ae]|adi[ae]|remarc[ae]|remarque|coloc[ae]|bot[ae])(?: isso| ele| o lembrete| esse lembrete| o horario| a hora)?(?: ai)? (?:para|pra|pras|pro) ((?:as |a )?(?:\\d|uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|meio|meia|amanha|depois|segunda|terca|quarta|quinta|sexta|sabado|domingo).{0,40}?)[ .!]*$");
     private static final Pattern WEEKDAY = Pattern.compile("(?i)\\s*\\b(?:(?:n[ao]|para|pra|ess[ae]|pr[oó]xim[ao])\\s+)+(?:segunda|ter[cç]a|quarta|quinta|sexta|s[aá]bado|domingo)(?:[- ]feira)?(?:\\s+que vem)?(?=\\s|$)");
-    /** The last look before something is done: a request cancelled while it was being understood does nothing. */
-    boolean stopped() { return turn.sink.cancelled(); }
-    Response stopped(Request req, long t0, String intent) { return reply(req, t0, Response.Route.ERROR, "Cancelado.", intent, 1, null, null); }
-
     private static final Pattern MEMORY_FIX = Pattern.compile("^(?:(?:nao|errado|ta errado|esta errado|voce errou|na verdade|corrija|corrige|corrigindo|ops|opa)\\s*[,:;.!-]?\\s+)+(?:e que |eh que |e |que )?(.{6,})$");
 
     /** "não, minha irmã se chama X": corrects the memory about the same thing (the old value stays in its history). */
@@ -2622,21 +2631,21 @@ public final class Intelligence implements AutoCloseable {
                 for (Reminders.Item i : items) b.append("\n• ").append(i.title).append(i.due == null ? "" : " — " + fmt(i.due));
                 return reply(req, t0, Response.Route.TOOL, b.toString(), Intents.REMINDER, 1, null, Collections.singletonList("reminder.list"));
             }
-            ZonedDateTime when = Entities.when(norm, now);
-            String title = original.replaceAll("(?i)^\\s*(por favor[, ]*)?(me\\s+)?(lembr[ae](-me)?|avis[ae](-me)?|(?:(?:cri[ae]|bot[ae]|coloc[ae]|coloque|p[oõ]e|faz|fa[cç]a|marc[ae]|marque|quero|adicion[ae])\\s+(?:a[ií]\\s+)?(?:um\\s+)?)?lembrete)(?:\\s+(?:a[ií]|pra mim|para mim))*\\s*(?:(de|para|pra|que)\\b)?\\s*", "").trim();
-            title = title.replaceAll("(?i)\\s*(?:\\b(?:para|pra)\\s+)?(amanh[ãa]|hoje|depois de amanh[ãa]|(à|a)s?\\s+\\d{1,2}(:\\d{2}|\\s*h(oras?)?(\\s*\\d{2})?\\b)?(\\s*e\\s+meia)?(\\s+da\\s+(manh[ãa]|tarde|noite))?|em\\s+\\d+\\s+\\w+|daqui a\\s+\\d+\\s+\\w+)\\s*", " ").trim();
-            if (when != null) title = WEEKDAY.matcher(title).replaceAll("");
-            title = title.replaceAll("^[\\p{Punct}\\s]+|[\\p{Punct}\\s]+$", "");   // "me lembra amanhã." left a lone "."
+            ZonedDateTime when = Entities.ahead(norm, now);
+            if (tech.elonext.ai.agent.ReminderWords.repeat(norm, original) != null) return reply(req, t0, Response.Route.CLARIFY, "Lembrete que se repete eu guardo como rotina, e só quando você pede direto no ELONEXT.", Intents.REMINDER, 1, null, null);
+            if (past(when)) return reply(req, t0, Response.Route.CLARIFY, PASSED, Intents.REMINDER, 1, null, null);
+            String title = tech.elonext.ai.agent.ReminderWords.title(original);
+            if (when != null) title = WEEKDAY.matcher(title).replaceAll("").replaceAll("(?i)^\\s*(?:de|para|pra|que)\\s+", "").trim();
             if (title.isEmpty()) return reply(req, t0, Response.Route.CLARIFY, "Do que devo lembrar você?", Intents.REMINDER, conf, null, null);
             Map<String, String> args = new LinkedHashMap<>();
             args.put("title", Text.clip(title, 200));
+            if (stopped()) return stopped(req, t0, Intents.REMINDER);
             if (when != null) args.put("due_epoch_ms", Long.toString(when.toInstant().toEpochMilli()));
             Outcome o = executor.execute(new ToolCall("reminder.create", args, req.id, ToolCall.Origin.USER_RULE), (s, a) -> false);
             if (!o.ok()) return reply(req, t0, Response.Route.TOOL, "Não consegui criar o lembrete (" + o + ").", Intents.REMINDER, conf, null, Collections.singletonList("reminder.create: " + o));
             Matcher created = Pattern.compile("lembrete #(\\d+)").matcher(o.detail);
             if (created.find()) turn.reminderId = Long.parseLong(created.group(1));
-            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + title + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
-            if (stopped()) return stopped(req, t0, Intents.REMINDER);
+            return reply(req, t0, Response.Route.TOOL, remembered(o) + title + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
                 Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
         }
         if (Intents.GREETING.equals(intent) && conf >= 0.5 && norm.split(" ").length <= 4) {
