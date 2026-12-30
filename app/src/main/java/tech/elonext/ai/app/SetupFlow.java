@@ -10,7 +10,6 @@ import android.widget.Switch;
 import android.widget.TextView;
 import tech.elonext.ai.models.ModelPacks;
 import tech.elonext.ai.models.ModelSpec;
-import tech.elonext.ai.voice.VoiceProfile;
 import java.util.List;
 
 /**
@@ -153,22 +152,16 @@ final class SetupFlow {
                 break;
             }
             case 2: {
-                question("Escolha a minha voz", core.voice().speechInstalled() ? "TITAN é grave e firme. NOVA é clara e acolhedora. As duas falam sem internet." : "Por enquanto falo com a voz do seu celular no jeito que você escolher. As vozes originais vêm no pacote Vozes TITAN e NOVA.");
-                VoiceProfile[] chosen = {core.voice().profile()};
+                question("A minha voz", MainActivity.voiceNow(core.voice()));
                 float[] speed = {core.prefs.getFloat("voice_speed", 1f)};
-                TextView about = Ui.muted(a, chosen[0].detail);
-                String[] names = new String[VoiceProfile.values().length];
-                for (int i = 0; i < names.length; i++) names[i] = VoiceProfile.values()[i].name();
-                pick("Voz", names, chosen[0].ordinal(), i -> { chosen[0] = VoiceProfile.values()[i]; about.setText(chosen[0].detail); });
-                Ui.add(box, about);
                 pick("Velocidade", new String[] {"Lenta", "Normal", "Rápida"}, speed[0] < 0.95f ? 0 : speed[0] > 1.05f ? 2 : 1, i -> speed[0] = MainActivity.SPEEDS[i]);
-                Ui.add(box, Ui.button(a, "Ouvir esta voz", false, v -> a.hear(chosen[0], speed[0])));
+                Ui.add(box, Ui.button(a, "Ouvir esta voz", false, v -> a.hear(speed[0])));
                 Switch speak = Ui.target(new Switch(a));
                 speak.setText("Responder em voz alta quando eu usar a voz"); speak.setTextColor(Ui.TEXT); speak.setTextSize(16);
                 speak.setChecked(core.voice().spokenAnswers());
                 Ui.add(box, speak);
                 Ui.add(box, Ui.muted(a, "Desligado, respondo só por texto. Por enquanto a voz e os comandos funcionam em português do Brasil."));
-                save = () -> { core.voice().setProfile(chosen[0]); core.prefs.edit().putFloat("voice_speed", speed[0]).putBoolean("voice_speak", speak.isChecked()).apply(); };
+                save = () -> { core.prefs.edit().putFloat("voice_speed", speed[0]).putBoolean("voice_speak", speak.isChecked()).apply(); };
                 break;
             }
             case 3: {

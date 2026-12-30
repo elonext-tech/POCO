@@ -127,7 +127,7 @@ final class AssistantSession extends VoiceInteractionSession {
         if (st.startsWith("microfone mudo")) return "Não estou ouvindo";
         if (st.startsWith("abrindo") || st.startsWith("reconectando")) return "Um instante…";
         if (st.startsWith("pensando")) return "Pensando…";
-        if (st.startsWith("falando")) return "Falando…";
+        if (st.startsWith("falando")) return st.endsWith(VoiceStack.PHONE_VOICE) ? "Falando com a voz do celular…" : "Falando…";
         if (st.startsWith("não respondi")) return "Não entendi. Pode repetir?";
         if (st.contains("ouvindo") || st.contains("conversa aberta")) return "Ouvindo…";
         return null;

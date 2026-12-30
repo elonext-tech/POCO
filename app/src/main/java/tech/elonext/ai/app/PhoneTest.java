@@ -386,7 +386,7 @@ final class PhoneTest {
             });
         }
         // Only what the voice engine reports as being played: asking for the sound is not the sound.
-        @Override public void onState(String s) { if ("falando".equals(s)) sound = true; }
+        @Override public void onState(String s) { if (s.startsWith("falando")) sound = true; }
         @Override public void onSpeakLevel(float rms) { if (rms > 0.01f) sound = true; }
         @Override public void onAnswer(Response r) {
             final long at = SystemClock.elapsedRealtime();

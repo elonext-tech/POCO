@@ -1494,17 +1494,21 @@ public final class MainActivity extends Activity {
     static final float[] SPEEDS = {0.85f, 1f, 1.2f};
 
     /** The preview is always the engine that will answer, never a recording. */
-    void hear(tech.elonext.ai.voice.VoiceProfile p, float speed) {
+    void hear(float speed) {
         core.ioThread.execute(() -> {
-            boolean ok;
-            try { ok = core.voice().preview(p, speed, core.ai.personality().ownerTreatment); }
-            catch (RuntimeException | UnsatisfiedLinkError e) { ok = false; }
-            if (!ok) toast("A voz instalada não tem o perfil " + p.name() + ".");
-            else if (!core.voice().speechInstalled()) toast("Esta é a voz do celular no jeito de " + p.name() + ". A voz original vem no pacote Vozes TITAN e NOVA.");
+            try { core.voice().preview(speed, core.ai.personality().ownerTreatment); }
+            catch (RuntimeException | UnsatisfiedLinkError e) { toast("Não consegui falar agora. Tente de novo."); }
         });
     }
 
     private void voiceSettings(LinearLayout col) {
+    /** Which voice answers now, without calling TITAN what is not. */
+    static String voiceNow(VoiceStack v) {
+        String n = v.voiceName();
+        return tech.elonext.ai.voice.Titan.NAME.equals(n) ? "TITAN: grave e firme, sem internet." : !v.speechInstalled() ? "Agora uso a voz do celular. A TITAN vem no pacote Voz TITAN, opcional."
+            : VoiceStack.PHONE_VOICE.equals(n) ? "A última resposta saiu na voz do celular: a voz instalada não falou." : "Agora uso uma voz adicional instalada, não a TITAN.";
+    }
+
         VoiceStack vs = core.voice();
         EditText wake = Ui.input(this, "Palavras de ativação, separadas por vírgula", false); wake.setText(vs.wakeNames());
         Ui.add(col, wake); Ui.add(col, Ui.muted(this, VoiceStack.NAMES_HINT));
@@ -1517,20 +1521,15 @@ public final class MainActivity extends Activity {
         CheckBox ack = Ui.target(new CheckBox(this)); ack.setText("Dizer \"um instante\" quando a resposta demorar"); ack.setTextColor(Ui.TEXT);
         ack.setChecked(core.prefs.getBoolean("voice_backchannel", true));
         Ui.add(col, ack);
-        final tech.elonext.ai.voice.VoiceProfile[] voices = tech.elonext.ai.voice.VoiceProfile.values();
-        String[] names = new String[voices.length];
-        for (int i = 0; i < voices.length; i++) names[i] = voices[i].name() + ". " + voices[i].detail;
-        RadioGroup speaker = choice(names, vs.profile().ordinal());
-        col.addView(Ui.muted(this, "Voz")); Ui.add(col, speaker);
+        col.addView(Ui.muted(this, "Voz")); Ui.add(col, Ui.body(this, voiceNow(vs)));
         RadioGroup speed = choice(new String[] {"Lenta", "Normal", "Rápida"}, core.prefs.getFloat("voice_speed", 1f) < 0.95f ? 0 : core.prefs.getFloat("voice_speed", 1f) > 1.05f ? 2 : 1);
         col.addView(Ui.muted(this, "Velocidade")); Ui.add(col, speed);
         if (!vs.speechInstalled()) col.addView(Ui.switchRow(this, 0, "Voz do celular pela internet", on -> on ? "Uso se não houver outra. O texto da resposta vai ao fabricante da voz" : "Só vozes que falam sem internet",
             core.prefs.getBoolean(VoiceStack.NETWORK_VOICE, false), on -> core.prefs.edit().putBoolean(VoiceStack.NETWORK_VOICE, on).apply()));
-        Ui.add(col, Ui.actions(this, Ui.button(this, "Ouvir esta voz", false, v -> hear(voices[checkedIndex(speaker)], SPEEDS[checkedIndex(speed)])), Ui.button(this, "Salvar ajustes da voz", true, v -> {
+        Ui.add(col, Ui.actions(this, Ui.button(this, "Ouvir esta voz", false, v -> hear(SPEEDS[checkedIndex(speed)])), Ui.button(this, "Salvar ajustes da voz", true, v -> {
             String w = wake.getText().toString().trim();
             (w.isEmpty() ? core.prefs.edit().remove("voice_wake") : core.prefs.edit().putString("voice_wake", w)).putBoolean("voice_aec", aec.isChecked()).putBoolean("voice_backchannel", ack.isChecked())
                 .putFloat("voice_speed", SPEEDS[checkedIndex(speed)]).apply();
-            vs.setProfile(voices[checkedIndex(speaker)]);
             toast("Ajustes salvos.");
         })));
 

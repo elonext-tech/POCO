@@ -13,7 +13,7 @@ Reconhecimento NVIDIA Parakeet TDT 0.6B v3 (modificado)
   Licença: CC-BY-4.0, atribuição à NVIDIA
   https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
 
-Vozes TITAN e NOVA (Supertonic 3, modificado)
+Voz TITAN (Supertonic 3, modificado)
   Origem: csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11@cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4
   Mudança feita pelo ELONEXT: parte dos pesos passou de 32 para 8 bits
   Licença: OpenRAIL-M (pesos) · MIT (código). As restrições de uso da licença valem para quem usa o aplicativo.

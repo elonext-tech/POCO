@@ -12,7 +12,7 @@ import java.util.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * TITAN and NOVA as the app speaks them: same engine, same planner, two different speakers, understood by the app's own
+ * TITAN as the app speaks it: same engine and same planner, understood by the app's own
  * recognizer. Measured on this computer: it proves neither speed on the phone nor naturalness, which only a listener judges.
  */
 class OwnVoicesIT {
@@ -23,7 +23,7 @@ class OwnVoicesIT {
         "Você pode me interromper quando quiser."};
 
     @Test
-    void titanAndNovaSpeakPortugueseThatTheAppItselfUnderstands() throws IOException {
+    void titanSpeaksPortugueseThatTheAppItselfUnderstands() throws IOException {
         String m = System.getProperty("elx.voice", "");
         Assumptions.assumeTrue(!m.isEmpty() && !System.getProperty("sherpa_onnx.native.path", "").isEmpty() && new File(m, VOICE).isDirectory(), "modelos de voz ausentes");
         File models = new File(m), out = new File("build/reports/voice/perfis");
@@ -32,14 +32,14 @@ class OwnVoicesIT {
         StringBuilder report = new StringBuilder();
         try (SpeechEngines.Synthesizer tts = SherpaVoice.supertonic(new File(models, VOICE), 2);
              SpeechEngines.Recognizer asr = SherpaVoice.parakeet(new File(models, "parakeet-tdt-0.6b-v3-int8.d"), 2)) {
-            for (VoiceProfile p : new VoiceProfile[] {VoiceProfile.TITAN, VoiceProfile.NOVA}) {
+            for (String p : new String[] {Titan.NAME}) {
                 int errors = 0, words = 0; long first = 0, synth = 0, audio = 0;
                 List<float[]> all = new ArrayList<>();
                 for (String t : PHRASES) {
                     List<float[]> said = new ArrayList<>();
                     for (SpeechPlanner.Chunk c : planner.plan(t)) {
                         long t0 = System.nanoTime();
-                        float[] pcm = tts.synthesize(c.text, p.speaker(tts.id()), c.speedFactor);
+                        float[] pcm = tts.synthesize(c.text, Titan.speaker(tts.id()), c.speedFactor);
                         long ms = (System.nanoTime() - t0) / 1_000_000;
                         if (first == 0) first = ms;
                         synth += ms; audio += pcm.length * 1000L / tts.sampleRate();

@@ -56,7 +56,7 @@
   },
   {
    "id": "supertonic-3-compacto",
-   "name": "Vozes TITAN e NOVA",
+   "name": "Voz TITAN",
    "family": "supertonic",
    "version": "3",
    "source": "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11@cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4, compactado em tools/release/modelos",
@@ -75,7 +75,7 @@
     "tts",
     "multi-speaker"
    ],
-   "notes": "Quatro perfis no mesmo arquivo (TITAN, NOVA, ATLAS e LUNA). Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo. Pacote opcional, baixado da NEXUS quando o dono pede.",
+   "notes": "Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo. Pacote opcional, baixado da NEXUS quando o dono pede.",
    "files": [
     {
      "path": "duration_predictor.int8.onnx",
@@ -275,7 +275,7 @@
   },
   {
    "id": "supertonic-3-int8",
-   "name": "Vozes TITAN e NOVA (Supertonic 3)",
+   "name": "Voz TITAN (Supertonic 3)",
    "family": "supertonic",
    "version": "3",
    "source": "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11@cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4",
@@ -299,7 +299,7 @@
     "tts",
     "multi-speaker"
    ],
-   "notes": "Quatro perfis no mesmo arquivo (TITAN, NOVA, ATLAS e LUNA). Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo.",
+   "notes": "Não usa espeak-ng. A licença permite redistribuir e proíbe usos nocivos: as mesmas restrições valem para quem usa o aplicativo.",
    "files": [
     {
      "path": "duration_predictor.int8.onnx",

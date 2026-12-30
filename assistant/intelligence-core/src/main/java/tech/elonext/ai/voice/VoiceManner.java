@@ -3,7 +3,7 @@ package tech.elonext.ai.voice;
 import tech.elonext.ai.context.Personality;
 
 /**
- * How the phone's own voice sounds as each profile and personality: a little deeper or higher, a little slower or faster.
+ * How the phone's own voice sounds in each personality: a little deeper, as TITAN is, and a little slower or faster.
  * Small steps on purpose: far from 1 the voices of Android sound artificial. It multiplies the speed the owner chose.
  */
 public final class VoiceManner {
@@ -14,14 +14,8 @@ public final class VoiceManner {
 
     public static final VoiceManner PLAIN = new VoiceManner(1, 1);
 
-    public static VoiceManner of(VoiceProfile voice, Personality.Profile manner) {
-        float pitch, pace;
-        switch (voice) {
-            case TITAN: pitch = 0.90f; pace = 1.00f; break;
-            case ATLAS: pitch = 0.84f; pace = 0.95f; break;
-            case LUNA: pitch = 1.04f; pace = 0.94f; break;
-            default: pitch = 1.08f; pace = 1.00f;     // NOVA
-        }
+    public static VoiceManner of(Personality.Profile manner) {
+        float pitch = 0.90f, pace = 1.00f;
         switch (manner) {
             case EXECUTIVE: pace *= 1.03f; pitch *= 0.98f; break;
             case GAMER: pace *= 1.08f; pitch *= 1.02f; break;

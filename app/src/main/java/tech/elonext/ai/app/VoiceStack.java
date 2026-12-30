@@ -150,12 +150,14 @@ final class VoiceStack {
     private AudioPlayer player;
     private volatile BackedOutput output;     // own neural voice
     private volatile SpokenOutput phone;      // the phone's voice, opened only if needed
-    private volatile tech.elonext.ai.voice.VoiceProfile trying;      // the profile being heard in the settings
     private volatile Listener listener;
     private volatile Dictation dictation;
     /** What is heard now, by which voice. Not the same as {@link #speaking()}: a sentence takes seconds to be made, and meanwhile the microphone hears. */
     private final Object soundLock = new Object();
     private boolean ownSounds, phoneSounds;
+    /** The last sound of the assistant came from the phone's voice, also when TITAN is installed and failed. */
+    private volatile boolean byPhone;
+    private String speakingState() { return byPhone ? "falando com a " + PHONE_VOICE : "falando"; }
     private volatile boolean sounding;
     private volatile long soundEnded = -60_000;
     private volatile boolean busy;
@@ -230,6 +232,8 @@ final class VoiceStack {
             else if (!prefs.contains("voice_aec")) e.putBoolean("voice_aec", true);
             e.apply();
         }
+        String voice = prefs.getString(PROFILE, null);
+        if (voice != null && !Titan.NAME.equals(voice)) prefs.edit().putString(PROFILE, Titan.NAME).apply();
         renamed = (p2, key) -> { if (key == null || "voice_wake".equals(key) || key.startsWith(LightNames.NUMBERS)) renamed(); };
         prefs.registerOnSharedPreferenceChangeListener(renamed);
     }
@@ -467,49 +471,33 @@ final class VoiceStack {
     boolean recognitionInstalled() { return installed(VAD) != null && firstInstalled(recognizers(), null) != null && core.ai.guardian.allow("asr"); }
     boolean speechInstalled() { return voiceInUse() != null ; }
 
-    /** The older voices need the phoneme data; TITAN and NOVA do not. */
+    /** The older voices need the phoneme data; TITAN does not. */
     private boolean speaks(String id) { return installed(id) != null && (id.startsWith("supertonic") || installed(ESPEAK) != null); }
 
-    /** The voice engine the owner chose, or the best one on this phone; null when there is none. */
+    /** TITAN when it is on this phone; otherwise the older voice the owner had chosen, or the best one left; null when there is none. */
     String voiceInUse() {
-        String chosen = prefs.getString("voice_tts", null);
-        if (chosen != null && TTS_ORDER.contains(chosen) && speaks(chosen)) return chosen;
-        for (String id : TTS_ORDER) if (speaks(id)) return id;
-        return null;
+        String chosen = prefs.getString("voice_tts", null), first = null;
+        for (String id : TTS_ORDER) if (speaks(id)) { first = id; break; }
+        return chosen != null && !Titan.in(first) && TTS_ORDER.contains(chosen) && speaks(chosen) ? chosen : first;
     }
 
+    /** The choice of older versions, which offered other voices. Only TITAN is left; nothing else of the owner changes. */
     static final String PROFILE = "voice_profile";
-    tech.elonext.ai.voice.VoiceProfile profile() { return tech.elonext.ai.voice.VoiceProfile.of(prefs.getString(PROFILE, null)); }
+    static final String PHONE_VOICE = "voz do celular";
 
-    /** From the next sentence on. The wake word and the name of the assistant do not change with the voice. */
-    void setProfile(tech.elonext.ai.voice.VoiceProfile p) {
-        SharedPreferences.Editor e = prefs.edit().putString(PROFILE, p.name());
-        for (String id : TTS_ORDER.subList(0, 2)) if (speaks(id)) { e.putString("voice_tts", id); break; }
-        e.apply();
+    /** Whose voice is heard, as it may be told to the owner: TITAN only when it is TITAN. */
+    String voiceName() {
+        String v = voiceInUse();
+        return v == null || byPhone ? PHONE_VOICE : Titan.in(v) ? Titan.NAME : "voz adicional";
     }
 
-    private int speaker(String engine) {
-        if (engine.startsWith("kokoro") && !prefs.contains(PROFILE)) return prefs.getInt("voice_speaker", 42);
-        return profile().speaker(engine);
-    }
-
-    /** Says the sample with the engine that will really answer. False: that voice is not on this phone. */
-    boolean preview(tech.elonext.ai.voice.VoiceProfile p, float speed, String owner) {
-        if (!speechInstalled()) {      // the phone's voice, with the pitch and the pace of that profile
-            trying = p;
-            SpokenOutput o = phoneVoice();
-            o.setSpeed(speed);
-            long gen = begin(o);
-            for (SpeechPlanner.Chunk c : planner().plan(p.sample(owner))) o.enqueue(gen, c);
-            return true;
-        }
-        loadVoice();
-        BackedOutput o = output;
-        if (o == null || !p.fits(ttsId)) return false;
-        o.setSpeaker(p.speaker(ttsId)); o.setSpeed(speed);      // the saved choice comes back with the next answer
+    /** Says the sample with whoever will really answer: TITAN, or the phone's voice while that is not here or does not open. */
+    void preview(float speed, String owner) {
+        if (speechInstalled()) loadVoice();
+        SpokenOutput o = mouth();
+        o.setSpeed(speed);      // the saved choice comes back with the next answer
         long gen = begin(o);
-        for (SpeechPlanner.Chunk c : planner().plan(p.sample(owner))) o.enqueue(gen, c);
-        return true;
+        for (SpeechPlanner.Chunk c : planner().plan(Titan.sample(owner))) o.enqueue(gen, c);
     }
 
     String status() {
@@ -519,7 +507,7 @@ final class VoiceStack {
         for (EarLadder.Try t : ears.tries()) b.append("\n  última fala, ").append(t);
         b.append("");
         AudioCapture capture = this.capture; Listener listener = this.listener;
-        b.append("\nvoz: ").append(speechInstalled() ? profile().name() + " em " + voiceInUse() : "voz neural não instalada (usa a do sistema)").append(made.isEmpty() ? "" : " · " + made);
+        b.append("\nvoz: ").append(speechInstalled() ? voiceName() + " em " + voiceInUse() : "voz neural não instalada (usa a do sistema)").append(made.isEmpty() ? "" : " · " + made);
         if (capture != null) b.append("\nmicrofone: ").append(String.join(", ", capture.effects()));
         if (listener != null) b.append("\nmodo: ").append(listener.mode()).append(" · ganho ")
                 .append(Math.round(listener.frontEnd().gainDb())).append(" dB · ruído ").append(Math.round(listener.frontEnd().noiseDb()))
@@ -597,7 +585,7 @@ final class VoiceStack {
         }
         if (output != null) {
             output.setSpeed(prefs.getFloat("voice_speed", 1.0f));
-            output.setSpeaker(speaker(ttsId));
+            output.setSpeaker(Titan.speaker(ttsId));
             player.setVolume(prefs.getFloat("voice_volume", 1.0f));
         }
     }
@@ -667,7 +655,7 @@ final class VoiceStack {
     private SpokenOutput phoneVoice() {
         synchronized (speechLock) {
             if (phone == null) phone = SystemVoice.create(core.context, phoneListener, this::cut, this::unheard,
-                () -> { tech.elonext.ai.voice.VoiceProfile t = trying; return VoiceManner.of(t != null ? t : profile(), core.ai.personality().profile); }, () -> prefs.getBoolean(NETWORK_VOICE, false), rms -> view.onSpeakLevel(rms));
+                () -> VoiceManner.of(core.ai.personality().profile), () -> prefs.getBoolean(NETWORK_VOICE, false), rms -> view.onSpeakLevel(rms));
             phone.setSpeed(prefs.getFloat("voice_speed", 1.0f));
             phone.setVolume(prefs.getFloat("voice_volume", 1.0f));
             return phone;
@@ -1290,18 +1278,19 @@ final class VoiceStack {
     }
 
     /** One of the two voices started or stopped being heard. The state follows what is heard now, whichever report comes last. */
-    private void sounds(boolean byPhone, boolean on) {
+    private void sounds(boolean phones, boolean on) {
         boolean before, now;
         Listener l = listener;
         AudioCapture mic = capture;
         synchronized (soundLock) {
-            if (byPhone) phoneSounds = on; else ownSounds = on;
+            if (phones) phoneSounds = on; else ownSounds = on;
+            if (on) byPhone = phones;
             before = sounding; now = ownSounds || phoneSounds;
             if (before && !now) soundEnded = android.os.SystemClock.elapsedRealtime();
             sounding = now;
             if (l != null) l.setSpeaking(now && mic != null && mic.cancelsEcho());
         }
-        if (now) { if (!before) { states.to(State.SPEAKING, "falando"); view.onState("falando"); } return; }
+        if (now) { if (!before) { states.to(State.SPEAKING, "falando"); view.onState(speakingState()); } return; }
         lastUse = android.os.SystemClock.elapsedRealtime();
         if (l != null) l.touch();
         if (busy || speaking()) { if (states.state() == State.SPEAKING) working("preparando o resto"); return; }     // the next sentence is still being made
@@ -1312,7 +1301,7 @@ final class VoiceStack {
 
     /** Back to the work that goes on, after a sound that led to nothing or between two sentences. */
     private void working(String why) {
-        if (sounding) { states.to(State.SPEAKING, why); view.onState("falando"); return; }
+        if (sounding) { states.to(State.SPEAKING, why); view.onState(speakingState()); return; }
         states.to(State.THINKING, why);
         if ("executando".equals(stage)) states.to(State.EXECUTING, why);
         view.onState("pensando");

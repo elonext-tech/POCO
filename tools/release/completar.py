@@ -10,7 +10,7 @@ ELONEXT TESTE que não depende da NEXUS; o aplicativo que se entrega é sempre o
 Cada arquivo é conferido com app/src/main/assets/models.json (tamanho e SHA-256) antes de entrar. O resultado não está
 assinado: alinhe com zipalign e assine com apksigner depois. A pasta segue o nome que o aplicativo usa (<id>.d/ ou <id>.bin).
 
-O reconhecimento de voz e as vozes TITAN e NOVA são pacotes opcionais, servidos pela NEXUS (pacotes.py).
+O reconhecimento de voz e a voz TITAN são pacotes opcionais, servidos pela NEXUS (pacotes.py).
 Sons do ambiente e gestos são baixados por quem pedir. O APK leve não passa de LIMITE.
 """
 import argparse, hashlib, json, os, shutil, sys, urllib.request, zipfile

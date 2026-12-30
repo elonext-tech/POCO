@@ -16,7 +16,7 @@ final class ModelNames {
             case "advanced": return id.contains("9b") ? "Conversa avançada maior" : "Conversa avançada";
             case "embedding": return "Busca por sentido nas memórias";
             case "asr": return id.startsWith("whisper") ? "Reconhecimento de voz leve" : id.endsWith("compacto") ? "Voz sem internet" : "Reconhecimento de voz maior";
-            case "tts": return id.startsWith("supertonic") ? id.endsWith("compacto") ? "Vozes TITAN e NOVA" : "Vozes TITAN e NOVA maiores"
+            case "tts": return id.startsWith("supertonic") ? id.endsWith("compacto") ? "Voz TITAN" : "Voz TITAN maior"
                 : id.contains("cadu") ? "Voz adicional Cadu" : id.contains("faber") ? "Voz adicional Faber" : "Voz adicional em vários idiomas";
             case "vad": return "Detector de fala";
             case "phonemes": return "Pronúncia das vozes adicionais";

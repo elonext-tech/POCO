@@ -88,6 +88,20 @@ class MigrationTest {
         return now
     }
 
+    /** Quem usava NOVA passa a ouvir TITAN; o resto das escolhas continua. */
+    @Test fun novaBecomesTitanAndNothingElseChanges() {
+        val old = open(); owner(old); settle(old); VoiceStack(old)
+        for (was in listOf("NOVA", "LUNA")) {
+            prefs.edit().putString("voice_profile", was).putString("voice_tts", "supertonic-3-compacto").putBoolean("voice_aec", true).commit()
+            val before = prefs.all.filterKeys { it.startsWith("voice_") && it != "voice_profile" }
+            VoiceStack(old)
+            assertEquals("TITAN", prefs.getString("voice_profile", null))
+            assertEquals(before, prefs.all.filterKeys { it.startsWith("voice_") && it != "voice_profile" })
+        }
+        assertEquals(1.2f, prefs.getFloat("voice_speed", 0f), 0f)
+        end(old)
+    }
+
     /** 0.21: reconhecedor e vozes eram lidos de dentro do APK; as partes pequenas estavam extraídas. */
     @Test fun from021OnlyTheVoiceInsideTheAppLeavesAndItIsSaid() {
         val old = open(); owner(old)

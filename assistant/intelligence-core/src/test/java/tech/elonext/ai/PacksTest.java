@@ -34,7 +34,7 @@ class PacksTest {
             assertTrue(pack.plan.feasible, p + " " + pack.plan);
             List<String> ids = pack.ids();
             for (ModelSpec s : pack.models) for (String dep : s.dependsOn) assertTrue(ids.contains(dep) && ids.indexOf(dep) < ids.indexOf(s.id), p + ": dependência antes de " + s.id);
-            assertTrue(ids.contains("supertonic-3-int8"), p + " traz TITAN e NOVA");
+            assertTrue(ids.contains("supertonic-3-int8"), p + " traz a TITAN");
             assertTrue(ids.contains("silero-vad-v5"));
         }
         System.out.print(report);
