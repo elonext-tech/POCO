@@ -37,6 +37,8 @@ final class AudioCapture {
         void onAudio(float[] samples, int n);
         /** The microphone stopped by itself (taken by a call or another app, or an error while listening). */
         default void onLost(String why) {}
+        /** The microphone was fine and whoever hears it failed; this capture ended too. */
+        default void onBroken(String why) { onLost(why); }
         /** True while what arrives must not be heard (the assistant is speaking and this phone cannot remove its voice). Reading thread. */
         default boolean deaf() { return false; }
         /** Sound that waited too long to be heard was dropped; {@code samples} at 16 kHz. */
@@ -143,7 +145,7 @@ final class AudioCapture {
             @Override public void onFailed(Throwable e) {      // the recognizer failed: this capture ends and says so
                 boolean asked = stopped;
                 AudioCapture.this.stop();
-                if (!asked) sink.onLost(reason(e));
+                if (!asked) sink.onBroken(reason(e));
             }
         });
         Thread thread = new Thread(() -> {

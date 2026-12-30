@@ -339,9 +339,16 @@ final class PhoneEars {
     /** What is said when nobody can. */
     String whyNot() { return hasOnDevice() ? lacks(true) : lacks(false); }
 
+    static final long OPEN_MS = 6_000, SPEAK_MS = 60_000, ANSWER_MS = 12_000;
+
     final class Turn extends Quiet {
         private final Live to; private final boolean device;
         private SpeechRecognizer r; private boolean over;
+        /** Android may never answer: without an end, the owner would wait in silence. */
+        private final Runnable late = () -> { if (!isOver()) { end(); tell(); } };
+        private boolean isOver() { return over; }
+        private void tell() { to.failed("o reconhecimento do celular não respondeu"); }
+        private void within(long ms) { main.removeCallbacks(late); main.postDelayed(late, ms); }
         private Turn(boolean device, Live to) { this.device = device; this.to = to; }
         private void start() {
             if (over) return;
@@ -350,14 +357,15 @@ final class PhoneEars {
                 if (r == null) { end(); to.failed("este celular não tem outro reconhecimento de voz"); return; }
                 r.setRecognitionListener(this);
                 r.startListening(intent(true));
+                within(OPEN_MS);
             } catch (RuntimeException e) { end(); to.failed("o reconhecimento do celular não abriu"); }
         }
-        private void end() { over = true; if (r != null) { r.destroy(); r = null; } }
+        private void end() { over = true; main.removeCallbacks(late); if (r != null) { r.destroy(); r = null; } }
         /** Closes its microphone now; nothing more is told. */
         void cancel() { main.post(this::end); }
-        @Override public void onReadyForSpeech(Bundle b) { if (!over) to.ready(); }
+        @Override public void onReadyForSpeech(Bundle b) { if (over) return; within(SPEAK_MS); to.ready(); }
         @Override public void onRmsChanged(float db) { if (!over) to.level(db); }
-        @Override public void onEndOfSpeech() { if (!over) to.recognizing(); }
+        @Override public void onEndOfSpeech() { if (over) return; within(ANSWER_MS); to.recognizing(); }
         @Override public void onPartialResults(Bundle b) { String t = PhoneEars.text(b); if (!over && !t.isEmpty()) to.partial(t); }
         @Override public void onResults(Bundle b) { if (over) return; end(); to.text(PhoneEars.text(b)); }
         @Override public void onError(int code) {

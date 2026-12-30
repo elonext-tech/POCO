@@ -58,6 +58,8 @@ class SystemVoiceTest {
         voice("br-rede", "BR", Voice.QUALITY_VERY_HIGH, net = true); voice("br-falta", "BR", Voice.QUALITY_VERY_HIGH, missing = true)
         say("São oito horas.")
         assertEquals("br-boa", tts().currentVoice!!.name)
+        assertTrue("aceitar a frase ainda não é som", speaking.isEmpty())
+        tts().utteranceProgressListener.onStart(ids[0]); idle()
         assertEquals(listOf(true), speaking); assertTrue("$errors", errors.isEmpty())
         assertTrue("$spoken", spoken.single().second.contains("oito"))
     }
@@ -66,6 +68,7 @@ class SystemVoiceTest {
         voice("br-1", "BR", Voice.QUALITY_HIGH); voice("br-2", "BR", Voice.QUALITY_NORMAL)
         say("São oito horas.")
         val listener = tts().utteranceProgressListener
+        listener.onStart(ids[0]); idle()
         listener.onError(ids[0], TextToSpeech.ERROR_SYNTHESIS); idle()
         assertEquals("br-2", tts().currentVoice!!.name)
         assertEquals("a mesma frase, de novo", listOf("br-1", "br-2"), spoken.map { it.first }); assertEquals(spoken[0].second, spoken[1].second)
@@ -82,7 +85,7 @@ class SystemVoiceTest {
         tts().utteranceProgressListener.onError(ids[0], TextToSpeech.ERROR_SERVICE)
         repeat(3) { idle() }
         assertEquals(1, errors.size)
-        assertEquals(listOf(true, false), speaking)
+        assertEquals("nunca houve som, e o fim é avisado", listOf(false), speaking)
     }
 
     @Test fun aVoiceThatUsesTheNetworkNeedsTheOwnersYes() {

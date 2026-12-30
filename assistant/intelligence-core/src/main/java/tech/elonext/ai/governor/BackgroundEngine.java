@@ -24,7 +24,7 @@ public final class BackgroundEngine {
         allow(State.STARTING, State.IDLE, State.LISTENING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.IDLE, State.LISTENING, State.THINKING, State.SPEAKING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.LISTENING, State.IDLE, State.RECOGNIZING, State.THINKING, State.SPEAKING, State.PAUSED, State.RECOVERING, State.STOPPING);
-        allow(State.RECOGNIZING, State.IDLE, State.LISTENING, State.THINKING, State.PAUSED, State.RECOVERING, State.STOPPING);
+        allow(State.RECOGNIZING, State.IDLE, State.LISTENING, State.THINKING, State.SPEAKING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.THINKING, State.IDLE, State.LISTENING, State.SPEAKING, State.EXECUTING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.EXECUTING, State.THINKING, State.SPEAKING, State.IDLE, State.LISTENING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.SPEAKING, State.IDLE, State.LISTENING, State.THINKING, State.PAUSED, State.RECOVERING, State.STOPPING);

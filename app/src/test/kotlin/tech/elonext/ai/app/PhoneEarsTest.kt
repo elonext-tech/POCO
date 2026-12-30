@@ -136,4 +136,21 @@ class PhoneEarsTest {
         r.triggerOnReadyForSpeech(Bundle()); r.triggerOnEndOfSpeech(); r.triggerOnResults(said("abre o mapa")); r.triggerOnError(SpeechRecognizer.ERROR_CLIENT)
         assertEquals(listOf("pronto", "reconhecendo", "texto:abre o mapa"), seen)
     }
+
+    @Test fun whoNeverAnswersIsLeftAndItIsSaid() {
+        install("com.google.voz", true); ears.allow(true)
+        for (opens in listOf(false, true)) {
+            var why = ""
+            ears.listen(false, object : PhoneEars.Live {
+                override fun ready() {}
+                override fun text(t: String) { why = "texto" }
+                override fun failed(w: String) { why = w }
+            })
+            val r = recognizer()
+            if (opens) { r.triggerOnReadyForSpeech(Bundle()); r.triggerOnEndOfSpeech() }
+            assertEquals("", why)
+            shadowOf(android.os.Looper.getMainLooper()).idleFor(java.time.Duration.ofSeconds(13))
+            assertEquals("o reconhecimento do celular não respondeu", why); assertTrue(r.isDestroyed)
+        }
+    }
 }

@@ -57,7 +57,9 @@ final class GhostOverlay {
     private View question;
     private WindowManager.LayoutParams lp, below;
     private String asked;
-    private boolean bars = true, still, reading, leaving;
+    private boolean bars = true, still, reading, leaving, last;
+    /** A card still being read after the listening ended. */
+    private static GhostOverlay parting;
     private final Runnable read = this::close;
     private long looked = -60_000;
 
@@ -91,6 +93,7 @@ final class GhostOverlay {
     }
 
     private boolean attach() {
+        if (parting != null) parting.hide();
         pill = new GhostPill(c, this::still);
         root = new FrameLayout(c) {
             @Override public WindowInsets onApplyWindowInsets(WindowInsets in) {
@@ -129,6 +132,7 @@ final class GhostOverlay {
     /** At rest it leaves the way free: landscape and full screen belong to the video or the game. */
     private void place() {
         if (root == null) return;
+        if (last) { root.setVisibility(View.GONE); return; }     // only the card, with nobody listening behind it
         boolean rest = !pill.state().open(), wide = c.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
         root.setVisibility(rest && (wide || !bars) ? View.GONE : View.VISIBLE);
     }
@@ -251,14 +255,24 @@ final class GhostOverlay {
     }
 
     boolean reading() { return reading; }
+    boolean attached() { return root != null; }
 
-    private void close() { clear(); touch.closed(); }
+    private void close() { clear(); if (last) hide(); else touch.closed(); }
+
+    /** The listening ended: the capsule goes now, and what is being read stays its time. */
+    void leave() {
+        if (!reading) { hide(); return; }
+        last = leaving = true; parting = this;
+        place();
+        main.removeCallbacks(read); main.postDelayed(read, LINGER);
+    }
 
     void hide() {
         if (root == null) return;
         clear();
         remove(root);
-        root = null; pill = null;
+        root = null; pill = null; last = false;
+        if (parting == this) parting = null;
         GhostFrames.forget();
     }
 

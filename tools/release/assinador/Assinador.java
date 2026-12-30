@@ -37,7 +37,7 @@ public final class Assinador {
     static final String CERT = System.getProperty("elx.cert", "83d622d4d5dfe863a9df56ed645c404360606044a9af91d621c85b1aa7cf79a5"), CERT_TESTE = System.getProperty("elx.cert.teste", "fbadd5b3231cad41519cdf119d9ddf2aef961229a377e3783e8ed265537b6aff"), PACOTE = "tech.elonext.ai", PACOTE_TESTE = PACOTE + ".homologacao", MODELOS = "assets/modelos/";
     static final String EMISSOR = "https://token.actions.githubusercontent.com", CHAVES = System.getProperty("elx.jwks", EMISSOR + "/.well-known/jwks");
     static final Map<String, String[]> ORIGENS = Map.of("android", new String[] {"1507911531", "elonext-tech/poco/.github/workflows/versao.yml"}, "windows", new String[] {"1515089211", "elonext-tech/elonext-nexus/.github/workflows/versao-computador.yml"});
-    static final Map<String, String> RAMOS = Map.of("stable", "refs/heads/main", "beta", "refs/heads/claude/intelligent-wright-0x9t47");
+    static final Map<String, String> RAMOS = Map.of("stable", "refs/heads/main", "beta", "refs/heads/homologacao");
     static final int PEDACO = 2 << 20; static final long VALE = 15 * 86_400L;
     static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
     static Path registro;

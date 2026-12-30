@@ -3,23 +3,34 @@ package tech.elonext.ai.voice;
 import java.util.List;
 
 /**
- * A light detector of the names that wake the assistant. It runs on this phone, hears only while the voice detector says
- * somebody is speaking, and writes nothing down. Optional: without one the names are looked for in the recognized text.
+ * Listens for a few names in a continuous 16 kHz stream without transcribing anything. Everything stays in memory on
+ * the phone. A hit says "this sounded like the name": how much it can be trusted alone depends on the name, so the
+ * caller decides whether to confirm it with a recognizer first.
  */
 public interface WakeSpotter extends AutoCloseable {
+    /** One detection. {@link #endSample} counts samples fed since the start or the last reset; the name ended just before it. */
     final class Hit {
         public final String name;
         public final double score;
-        /** Where the name ended, in samples given to {@link #feed} since the last {@link #reset}. */
         public final long endSample;
-        public Hit(String name, double score, long endSample) { this.name = name; this.score = score; this.endSample = endSample; }
+
+        public Hit(String name, double score, long endSample) {
+            this.name = name;
+            this.score = score;
+            this.endSample = endSample;
+        }
+
+        @Override public String toString() { return String.format(java.util.Locale.ROOT, "%s %.3f @%d", name, score, endSample); }
     }
 
-    /** The names it knows. A name outside this list still needs a recognizer. */
+    /** The names it can hear, in the order they were given. */
     List<String> names();
-    /** The next {@code n} samples, mono at 16 kHz; null while no name was heard. */
+
+    /** Takes the first n samples (-1 to 1, 16 kHz, mono); null when no name was heard. */
     Hit feed(float[] pcm16k, int n);
-    /** The next samples do not follow the previous ones. */
+
+    /** Forgets the audio heard so far; the names stay. */
     void reset();
+
     @Override void close();
 }

@@ -140,7 +140,7 @@ final class SystemVoice implements UtteranceOutput.Engine {
         final TextToSpeech[] mine = new TextToSpeech[1];
         mine[0] = new TextToSpeech(context, status -> main.post(() -> opened(mine[0], status == TextToSpeech.SUCCESS)), engine);
         mine[0].setOnUtteranceProgressListener(new UtteranceProgressListener() {
-            @Override public void onStart(String id) { }
+            @Override public void onStart(String id) { String now = mine(id); if (now != null) output.started(now); }
             @Override public void onDone(String id) { ended(id); }
             @Override @Deprecated public void onError(String id) { broke(id); }
             @Override public void onError(String id, int code) { broke(id); }
@@ -209,14 +209,19 @@ final class SystemVoice implements UtteranceOutput.Engine {
     /** Something was asked and the engine is silent: twice in a row (or an engine that never opened) means it is gone. */
     private final Runnable check = new Runnable() {
         @Override public void run() {
+            String heard = null;
             synchronized (SystemVoice.this) {
                 if (closed || asked.isEmpty() && waiting.isEmpty()) return;
                 boolean silent = !ready || !tts.isSpeaking();
+                if (!silent) heard = asked.isEmpty() ? null : asked.keySet().iterator().next();     // an engine that does not report its starts
                 silentChecks = silent ? silentChecks + 1 : 0;
-                if (silentChecks < (ready ? 2 : OPEN_CHECKS)) { main.postDelayed(this, CHECK_MS); return; }
-                if (!ready) { failed.add(engine == null ? "" : engine); if (problem == null) problem = "A voz do celular não abriu."; }
-                next();
+                if (silentChecks < (ready ? 2 : OPEN_CHECKS)) main.postDelayed(this, CHECK_MS);
+                else {
+                    if (!ready) { failed.add(engine == null ? "" : engine); if (problem == null) problem = "A voz do celular não abriu."; }
+                    next();
+                }
             }
+            if (heard != null) output.started(heard);
         }
     };
 
@@ -231,6 +236,8 @@ final class SystemVoice implements UtteranceOutput.Engine {
         if (tts != null && ready) tts.stop();
         am.abandonAudioFocusRequest(focus);
     }
+
+    @Override public boolean tellsStart() { return true; }
 
     @Override public synchronized void idle() { checked = false; am.abandonAudioFocusRequest(focus); }
 
