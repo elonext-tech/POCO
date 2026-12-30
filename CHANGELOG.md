@@ -1,5 +1,18 @@
 # Histórico de versões
 
+## Aplicativo ELONEXT AI UNIVERSAL 0.22.0 (em homologação)
+
+- O aplicativo ficou muito menor: de 384 MB para menos de 50 MB. A leitura de textos e o reconhecimento do seu rosto continuam dentro dele.
+- O reconhecimento de voz e as vozes TITAN e NOVA agora são pacotes opcionais, em Ajustes › Armazenamento. A tela mostra o tamanho antes de baixar, continua de onde parou, confere o arquivo e deixa remover. Eles vêm da NEXUS e precisam da sua conta conectada.
+- Mudou: quem atualiza precisa baixar os pacotes de novo se quiser as vozes próprias ou ser atendido pelo nome com a tela apagada. Um aviso explica isso na primeira abertura. Suas memórias, conversas, documentos, conta, ajustes e cadastro de voz continuam no celular.
+- Sem os pacotes, o ELONEXT ouve com o reconhecimento do Android. O que pode enviar som para fora do celular só é usado depois que você autoriza.
+- Se um reconhecimento falhar, o ELONEXT tenta o próximo sozinho. Se nenhum conseguir, diz o motivo e você pode escrever o pedido.
+- Sem as vozes próprias, a resposta sai pela melhor voz em português do celular, com tom e ritmo do perfil que você escolheu. Se essa voz falhar, outra diz a mesma frase.
+- "Ouvindo" só aparece quando o som do microfone está chegando de verdade.
+- Novo em Ajustes › NEXUS: transcrever a sua voz pela central quando o celular não conseguir. Vem desligado. Só vai o pedido feito depois de você tocar ou me chamar, de até 15 segundos, nunca o som do ambiente.
+- Mudou: reconhecer sons do ambiente e gestos da mão viraram partes para baixar em Ajustes › Armazenamento. Quem já tinha continua com elas.
+- Instala por cima da 0.21.0 e das anteriores: mesmo pacote, certificado e dados.
+
 ## Aplicativo ELONEXT AI UNIVERSAL 0.21.0 (em homologação)
 
 - O ELONEXT ficou leve. A conversa e as enciclopédias que ocupavam gigabytes saíram do celular: quem responde às perguntas de conhecimento é a NEXUS, a central do ELONEXT.

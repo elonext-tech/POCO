@@ -32,7 +32,7 @@ jobs:
       - name: Testes e análise do aplicativo
         run: ./gradlew --console=plain :app:testDebugUnitTest :app:lintDebug
       - name: Compilação de entrega
-        run: ./gradlew --console=plain -PelonextUnsigned ":app:assemble${TIPO^}" && cp "app/build/outputs/apk/$TIPO/app-$TIPO-unsigned.apk" saida/elonext.apk
+        run: ./gradlew --console=plain -PelonextUnsigned ":app:assemble${TIPO^}" && python3 tools/release/completar.py "app/build/outputs/apk/$TIPO/app-$TIPO-unsigned.apk" build/modelos saida/elonext.apk --baixar
       - name: Conferência da entrega
         run: |
           "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging saida/elonext.apk | tee saida/badging.txt | head -3
