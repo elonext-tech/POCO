@@ -372,7 +372,7 @@ final class Nexus {
                     @Override public void unavailable(String why) {
                         step(a, null);
                         core.ai.audit.record("nexus", "app", "entrada com Google indisponível: " + why);
-                        page(a, "Não consegui entrar com o Google. Confira se há uma conta Google neste celular.");
+                        page(a, why.startsWith("o Google recusou") ? "O Google não liberou a entrada neste aplicativo. Nada foi alterado na sua conta." : "Não consegui entrar com o Google. Confira se há uma conta Google neste celular.");
                     }
                     @Override public void token(String google) {
                         step(a, NexusLink.CHECKING);
