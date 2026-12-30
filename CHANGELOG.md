@@ -10,6 +10,9 @@
 - Sem os pacotes, o ELONEXT ouve com o reconhecimento do Android. O que pode enviar som para fora do celular só é usado depois que você autoriza.
 - A autorização para usar o reconhecimento do celular é pedida de novo, porque agora vale também na bolha e na conversa. Dá para desligar quando quiser em Ajustes › Voz. O som de antes do toque não é aproveitado.
 - Com "Ignorar outras vozes" ligado, quando não dá para conferir de quem é a voz, confirmar uma ação ou um envio pede o toque em Confirmar. A pergunta continua na tela até o fim do prazo dela.
+- Lembretes: se o Android ainda não deixa mostrar avisos, o ELONEXT diz, pede a permissão e não dá o lembrete como feito. Depois de uma atualização, os lembretes voltam sozinhos e a escuta é oferecida com um toque.
+- Em celulares Xiaomi, Redmi e POCO, pedidos feitos fora do aplicativo também mandam um aviso para tocar, caso o celular não abra a tela.
+- A voz do celular procura primeiro o português do Brasil em todas as vozes instaladas, e o robô acompanha o som dela.
 - Toda pergunta de sim ou não agora mostra os botões para responder: "Você quis dizer…?", pesquisa na internet, envio à NEXUS, guardar um comando e as confirmações.
 - Se um reconhecimento falhar, o ELONEXT tenta o próximo sozinho. Se nenhum conseguir, diz o motivo e você pode escrever o pedido.
 - Sem as vozes próprias, a resposta sai pela melhor voz em português do celular, com tom e ritmo do perfil que você escolheu. Se essa voz falhar, outra diz a mesma frase.

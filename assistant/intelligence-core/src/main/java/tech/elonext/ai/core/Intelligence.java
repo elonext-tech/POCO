@@ -69,6 +69,10 @@ public final class Intelligence implements AutoCloseable {
 
     /** The owner's central on their own computer (docs/CENTRAL.md), asked when nothing on the phone answers. */
     private volatile tech.elonext.ai.knowledge.CentralSource central;
+    private volatile java.util.function.BooleanSupplier noticesShown = () -> true;
+    /** Whether the phone will show a reminder when its time comes; asked when one is created, so the answer does not promise in vain. */
+    public void setNoticesShown(java.util.function.BooleanSupplier s) { noticesShown = s; }
+    private String silent(boolean timed) { return !timed || noticesShown.getAsBoolean() ? "" : " Mas o Android ainda não me deixa mostrar avisos. Libere em Ajustes › Permissões, senão ele não aparece na hora."; }
     public void setCentral(tech.elonext.ai.knowledge.CentralSource c) { central = c; }
 
     /** The app's online source (etapa 53); null when the app has none. */
@@ -931,7 +935,7 @@ public final class Intelligence implements AutoCloseable {
             if (!o.ok()) return reply(req, t0, Response.Route.TOOL, "Não consegui criar o lembrete (" + o + ").", Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
             Matcher created = Pattern.compile("lembrete #(\\d+)").matcher(o.detail);
             if (created.find()) turn.reminderId = Long.parseLong(created.group(1));
-            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + args.get("title") + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + ".",
+            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + args.get("title") + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
                 Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
         }
 
@@ -2622,7 +2626,7 @@ public final class Intelligence implements AutoCloseable {
             if (!o.ok()) return reply(req, t0, Response.Route.TOOL, "Não consegui criar o lembrete (" + o + ").", Intents.REMINDER, conf, null, Collections.singletonList("reminder.create: " + o));
             Matcher created = Pattern.compile("lembrete #(\\d+)").matcher(o.detail);
             if (created.find()) turn.reminderId = Long.parseLong(created.group(1));
-            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + title + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + ".",
+            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + title + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
                 Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
         }
         if (Intents.GREETING.equals(intent) && conf >= 0.5 && norm.split(" ").length <= 4) {
@@ -3355,7 +3359,7 @@ public final class Intelligence implements AutoCloseable {
                     Outcome o = executor.execute(new ToolCall("reminder.create", args, req.id + ":" + k, ToolCall.Origin.USER_RULE), (a, b) -> false);
                     if (!o.ok()) return Outcome.of(Outcome.Status.FAILED, "não consegui criar (" + o + ")");
                     tools.add("reminder.create: " + o);
-                    done = s.due == null ? "Checklist anotado: " + s.text : "Lembrete criado: " + s.text + " — " + fmt(s.due);
+                    done = s.due == null ? "Checklist anotado: " + s.text : "Lembrete criado: " + s.text + " — " + fmt(s.due) + (noticesShown.getAsBoolean() ? "" : "." + silent(true));
                 }
                 sink.progress(finished.incrementAndGet() / (float) total);
                 return Outcome.of(Outcome.Status.COMPLETED, done);

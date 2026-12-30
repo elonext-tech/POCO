@@ -45,6 +45,47 @@ class NativeActionsTest {
         assertTrue(r.text, r.ok && r.text.contains("pelo navegador"))
     }
 
+    @Test fun `no HyperOS fora do aplicativo pede para abrir, manda o aviso e ensina uma vez`() {
+        org.robolectric.shadows.ShadowBuild.setManufacturer("Xiaomi"); org.robolectric.shadows.ShadowSettings.setCanDrawOverlays(true)
+        try {
+            MainActivity.visible = false     // only the listening, as outside the app
+            shadowOf(app.getSystemService(android.app.ActivityManager::class.java)).setProcesses(listOf(android.app.ActivityManager.RunningAppProcessInfo().apply {
+                pid = android.os.Process.myPid(); processName = app.packageName; importance = android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE }))
+            val nm = app.getSystemService(NotificationManager::class.java); shadowOf(nm).setNotificationsEnabled(true)
+            val r = run("procura receitas no instagram")
+            assertNotNull("também tenta abrir", opened())
+            assertEquals("Toque para continuar", shadowOf(nm).allNotifications.single().extras.getString(android.app.Notification.EXTRA_TITLE))
+            assertTrue(r.text, r.ok && !r.verified && r.text.startsWith("Pedi para ") && !r.text.contains("Abri ") && r.text.contains("toque no aviso") && r.text.contains("segundo plano"))
+            assertFalse(run("procura receitas no instagram").text.contains("segundo plano"))
+            shadowOf(nm).setNotificationsEnabled(false); assertFalse(run("procura receitas no instagram").text.contains("toque no aviso"))
+            nm.cancelAll(); MainActivity.visible = true
+            assertFalse(run("procura receitas no instagram").text.contains("aviso")); assertTrue(shadowOf(nm).allNotifications.isEmpty())
+        } finally { org.robolectric.shadows.ShadowBuild.setManufacturer("robolectric"); org.robolectric.shadows.ShadowSettings.setCanDrawOverlays(false) }
+    }
+
+    /** A phone that accepts the order and changes nothing, as with some external outputs. */
+    @org.robolectric.annotation.Implements(android.media.AudioManager::class)
+    class StuckVolume : org.robolectric.shadows.ShadowAudioManager() {
+        @org.robolectric.annotation.Implementation override fun adjustStreamVolume(stream: Int, direction: Int, flags: Int) {}
+        @org.robolectric.annotation.Implementation override fun isStreamMute(stream: Int) = muted
+    }
+
+    @Test @Config(shadows = [StuckVolume::class]) fun `silenciado so depois de conferir`() {
+        app.getSystemService(android.media.AudioManager::class.java).setStreamVolume(android.media.AudioManager.STREAM_MUSIC, 5, 0)
+        muted = false; val no = run("silencia o som")
+        assertTrue(no.text, !no.ok && no.text.contains("não deixou silenciar"))
+        muted = true; val yes = run("silencia o som")
+        assertTrue(yes.text, yes.verified && yes.text == "Som de mídia silenciado.")
+    }
+    private companion object { var muted = false }
+
+    @org.robolectric.annotation.Implements(android.media.AudioManager::class)
+    class FixedVolume : org.robolectric.shadows.ShadowAudioManager() { @org.robolectric.annotation.Implementation fun isVolumeFixed() = true }
+
+    @Test @Config(shadows = [FixedVolume::class]) fun `volume fixo tem resposta propria`() {
+        for (s in listOf("silencia o som", "aumenta o volume", "coloca o volume em 30%")) { val f = run(s); assertTrue(f.text, !f.ok && f.text.contains("fixo")) }
+    }
+
     @Test fun `brilho muda so com o acesso, e e lido de volta`() {
         writeSettings(false)
         val no = run("coloca o brilho em 40%")

@@ -391,6 +391,7 @@ final class PhoneEars {
     final class Turn extends Quiet {
         private final Live to; private final boolean device;
         private SpeechRecognizer r; private boolean over;
+        private String names;
         /** Android may never answer: without an end, the owner would wait in silence. */
         private final Runnable late = () -> { if (!isOver()) { end(); tell(); } };
         private boolean isOver() { return over; }
@@ -403,7 +404,9 @@ final class PhoneEars {
                 r = create(device);
                 if (r == null) { end(); to.failed("este celular não tem outro reconhecimento de voz"); return; }
                 r.setRecognitionListener(this);
-                r.startListening(intent(true));
+                Intent i = intent(true);
+                if (names != null && !names.isEmpty()) i.putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, split(names));
+                r.startListening(i);
                 within(OPEN_MS);
             } catch (RuntimeException e) { end(); if (device) deviceFailed(0, null); to.failed("o reconhecimento do celular não abriu"); }
         }
@@ -424,5 +427,14 @@ final class PhoneEars {
         }
     }
 
-    Turn listen(boolean device, Live to) { Turn t = new Turn(device, to); main.post(t::start); return t; }
+    /** Names of the owner, for the recognizer inside the phone only. */
+    volatile java.util.function.Supplier<String> names;
+
+    Turn listen(boolean device, Live to) {
+        Turn t = new Turn(device, to);
+        java.util.function.Supplier<String> n = names;
+        if (device && Build.VERSION.SDK_INT >= 33 && n != null) t.names = n.get();     // here, not on the screen's thread: it reads the list of apps
+        main.post(t::start);
+        return t;
+    }
 }

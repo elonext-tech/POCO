@@ -214,4 +214,13 @@ class PhoneEarsTest {
     @Test fun whoReadPartOfTheSoundDidHearIt() {
         assertTrue(PhoneEars.read(true, 10)); assertTrue(PhoneEars.read(false, 64 * 1024 + 4096)); assertFalse("só coube no cano", PhoneEars.read(false, 64 * 1024))
     }
+
+    @Test fun theOwnersNamesGoOnlyToTheRecognizerInsideThePhone() {
+        install("com.google.voz", true); ears.allow(true); ShadowSpeechRecognizer.setIsOnDeviceRecognitionAvailable(true)
+        ears.names = java.util.function.Supplier { "Aurora, Zé do Bar" }
+        val live = object : PhoneEars.Live { override fun ready() {}; override fun text(t: String) {}; override fun failed(w: String) {} }
+        fun names(device: Boolean): List<String>? { val t = ears.listen(device, live); val i = recognizer().lastRecognizerIntent; t.cancel(); idle(); return i.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_BIASING_STRINGS) }
+        assertTrue(names(true)!!.contains("Aurora"))
+        assertNull("pode sair do celular", names(false))
+    }
 }

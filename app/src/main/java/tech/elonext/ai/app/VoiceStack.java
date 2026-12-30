@@ -211,6 +211,7 @@ final class VoiceStack {
         ears = new EarLadder(this::toUs, android.os.SystemClock::elapsedRealtime, pack, phoneEars.ear(true), phoneEars.ear(false),
             new tech.elonext.ai.nexus.NexusEar(() -> core.nexus.client, () -> Nexus.voiceAllowed(prefs)));
         phoneEars.changed = ears::refresh;
+        phoneEars.names = this::spokenNames;
         core.ioThread.execute(this::checkPhone);
         diagnostics.restore(prefs.getString(TURNS, null));     // Android may have ended the app: what failed before is still explained
         String p = prefs.getString("voice_pron", "");
@@ -651,7 +652,7 @@ final class VoiceStack {
     private SpokenOutput phoneVoice() {
         synchronized (speechLock) {
             if (phone == null) phone = SystemVoice.create(core.context, phoneListener, this::cut, this::unheard,
-                () -> { tech.elonext.ai.voice.VoiceProfile t = trying; return VoiceManner.of(t != null ? t : profile(), core.ai.personality().profile); }, () -> prefs.getBoolean(NETWORK_VOICE, false));
+                () -> { tech.elonext.ai.voice.VoiceProfile t = trying; return VoiceManner.of(t != null ? t : profile(), core.ai.personality().profile); }, () -> prefs.getBoolean(NETWORK_VOICE, false), rms -> view.onSpeakLevel(rms));
             phone.setSpeed(prefs.getFloat("voice_speed", 1.0f));
             phone.setVolume(prefs.getFloat("voice_volume", 1.0f));
             return phone;
@@ -1525,7 +1526,7 @@ final class VoiceStack {
             } finally { synchronized (speechLock) { if (turns.get() == turn) busy = false; } }     // a newer request keeps it; after it was handed over: before, the service could end with the answer still on its way
             core.warm(false);                     // this turn is read now, while the answer is spoken
             if (!speaking()) settle(r != null ? "resposta entregue" : "falha ao responder");
-            Reminders.schedule(core.context);
+            Reminders.after(core.context);
         });
     }
 

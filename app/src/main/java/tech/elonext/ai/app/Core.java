@@ -47,6 +47,8 @@ final class Core {
     });
     final ClientRegistry clients;
     final ExecutorService aiThread = Executors.newSingleThreadExecutor(r -> new Thread(r, "elx-ai"));
+    /** Downloads take minutes, one at a time: they never hold the threads of the reminders and of the readings. */
+    final ExecutorService downloads = Executors.newSingleThreadExecutor(r -> new Thread(r, "elx-download"));
     final ExecutorService ioThread = Executors.newFixedThreadPool(2, r -> new Thread(r, "elx-io"));
     final SharedPreferences prefs;
     /** Crash history; in safe mode nothing heavy starts by itself (no packs, indexing or copies) until the owner leaves it. */
@@ -114,6 +116,7 @@ final class Core {
         ai.plugins.setAppVersion(BuildConfig.VERSION_NAME);
         executor = new AndroidDevice(c);
         ai.setDeviceExecutor(executor);
+        ai.setNoticesShown(() -> Reminders.shown(c));
         ai.setOtherWords(new InstantWords());
         // The names the owner calls the assistant by, also in typed text ("IT, abre o zap"); kept in step with Voz.
         ai.setWakeNames(prefs.getString("voice_wake", null));
