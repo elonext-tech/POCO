@@ -52,10 +52,12 @@ def pronto(a):
         a.abrir()
         a.tocar("Pular tudo", segundos=40)
         exigir(a.esperar(lambda: a.estado()["configurado"], 15), "a configuração não terminou")
-    if not a.estado()["ouve"]:
+    # "ouve" também vale pelo reconhecedor do próprio Android, que algumas imagens trazem: as provas precisam do detector e da voz de teste.
+    tem = lambda: (lambda x: x["ouve_o_nome"] and x["voz_propria"])(a.estado())
+    if not tem():
         por_modelos(a, a.modelos)
         a.abrir()
-        if not a.esperar(lambda: a.estado()["ouve"], 180, 3): raise SemProva("o reconhecedor de teste não foi aceito pelo aplicativo")
+        if not a.esperar(tem, 180, 3): raise SemProva("o reconhecedor de teste não foi aceito pelo aplicativo")
 
 
 def escutar(a):
@@ -364,11 +366,13 @@ def capsula(a):
         if not recortes: raise SemProva("o recorte foi ligado e o Android não o informou")
         for nome, extras in (("normal", ()), ("tela cheia", ("--ez", "cheia", "true"))):
             a.vizinho(*extras); a.calar(); time.sleep(3)
-            parada = a.capsula(); r = a.falar("que horas são"); a.foto("falando-" + nome.replace(" ", "-"))
+            # O resultado fica alguns segundos à vista; em repouso, na tela cheia, ela tem de sair.
+            saiu = nome == "normal" or a.esperar(lambda: not (a.capsula() or {"visivel": False})["visivel"], 15)
+            r = a.falar("que horas são"); a.foto("falando-" + nome.replace(" ", "-"))
             exigir(r["capsula"], nome + ": a cápsula não apareceu")
             bate = [x for x in recortes if L.cruza(r["moldura"], x)]
             exigir(not bate, "%s: a cápsula %s cobre o recorte %s" % (nome, r["moldura"], bate))
-            exigir(nome == "normal" or not parada or not parada["visivel"], "em repouso, a cápsula ficou sobre a tela cheia")
+            exigir(saiu, "em repouso, a cápsula ficou sobre a tela cheia por mais de 15 s")
             vistos.append("%s em %s" % (nome, r["moldura"]))
     finally: a.sh("cmd", "overlay", "disable", escolhido); time.sleep(3)
     return "recorte %s em %s; cápsula %s" % (escolhido.rsplit(".", 1)[1], recortes, ", ".join(vistos))
@@ -412,10 +416,10 @@ def abertura(a):
     pronto(a); desligar(a); tempos = []
     for _ in range(10):
         a.sh("am", "force-stop", PACOTE); a.inicio(); time.sleep(1)
-        ms = L.abertura_ms(a.abrir())
+        bruto = a.abrir(); ms = L.abertura_ms(bruto)
         if ms: tempos.append(ms)
         time.sleep(2)
-    if len(tempos) < 10: raise SemProva("só %d de 10 aberturas foram a frio" % len(tempos))
+    if len(tempos) < 10: raise SemProva("só %d de 10 aberturas foram a frio; a última: %s" % (len(tempos), " ".join(bruto.split())[-220:]))
     a.medidas["abertura_fria_ms"] = {"mediana": L.percentil(tempos, 50), "p95": L.percentil(tempos, 95), "todas": tempos}
     return "mediana %d ms, a mais lenta %d ms" % (L.percentil(tempos, 50), max(tempos)), "medido"
 

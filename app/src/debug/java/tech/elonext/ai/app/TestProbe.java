@@ -48,6 +48,7 @@ public final class TestProbe extends BroadcastReceiver {
         m.put("mudo", v.muted());
         m.put("falando", v.speaking());
         m.put("ouve", v.canHear());
+        m.put("ouve_o_nome", v.canBeCalled());
         m.put("voz_propria", v.speechInstalled());
         m.put("visivel", ElxApp.visible);
         m.put("assistente", AssistantService.active());

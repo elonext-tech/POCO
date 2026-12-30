@@ -45,6 +45,8 @@ public class AnswerIsHeardTest {
 
     /** The real path from the answer to the speaker, with a tone in place of the model, which an emulator without acceleration takes minutes to run. */
     @Test public void anAnswerIsPlayedAndNotMuted() throws Exception {
+        // Since Android 15 only the app on the screen, or with a service in front, is given the sound: this is the answer with the app open. The other one is proven with the screen off.
+        InstrumentationRegistry.getInstrumentation().startActivitySync(new android.content.Intent(c, MainActivity.class).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
         AtomicReference<Float> loudest = new AtomicReference<>(0f);
         AtomicReference<String> unheard = new AtomicReference<>(), handed = new AtomicReference<>();
         CountDownLatch over = new CountDownLatch(1);
