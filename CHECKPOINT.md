@@ -2,14 +2,15 @@
 
 ## Agora: 0.22.0, operação Premium 9,5 (atualizado em 2026-12-30)
 
-- **Branch:** `claude/beautiful-cannon-i7wcnt` (POCO). NEXUS: `main` em `7664039`, publicada.
+- **Branch:** `claude/beautiful-cannon-i7wcnt` (POCO). NEXUS: `main` em `920b22a`, publicada.
 - **Pronto e provado, não refazer:** APK completo com os modelos do Git LFS (execução 52655853269); atualização 0.13.3 → 0.21 sem perder dados, em emulador (52644552975); Windows sem rede, no Actions (NEXUS 52644548103); central publicada, com `/v1/transcribe` e `/v1/packs`.
 - **Unido neste branch:** APK leve de 46 MB; escada de reconhecimento (pacote, celular, central com permissão, teclado); detector leve de nome dentro do APK; nome gravado 3 vezes; confirmação por toque conferida onde o sim é consumido; teste guiado "Testar neste celular"; 23 provas em emulador do Android 9 ao 16 (`aparelhos.yml`, marca `[aparelhos]` no commit).
 - **Detector leve, voz sintética no computador:** Elonext 100%, Jarvis 88%, Assistente 97%, IT 69%, nome gravado 93%; 0,24 disparo falso por hora. Falta medir com pessoas e no celular.
 - **Revisão independente:** união e nove correções das áreas fracas aprovadas em `a2ed255`. Atualização 0.13.3, 0.17.0 e 0.20.3 → 0.22 verde (52689864351).
-- **Android 14 emulado, em `c1e2c81`:** 13 de 19 provas passaram (escuta com outro aplicativo e com a tela apagada, reinício, encerramento, confirmação). As seis falhas têm correção em `2b6d36e`, ainda sem repetição no emulador.
+- **Android emulado, em `201d970` (execução 52714663051), 0 falhas:** 9 com 17 provas aprovadas; 12, 14, 15 e 16 com 19 cada. Sem prova ali: ouvir de verdade (o microfone só entrega zeros) e, no 15 e no 16, a abertura a frio (o Android religa o assistente antes). Medido sem placa de vídeo: abertura a frio de 1,3 a 1,4 s (12 e 14) e 2,5 s (9); memória de 116 a 160 MB parado e 345 a 361 MB ouvindo.
+- **Corrigido em `201d970`:** o aplicativo fechava no Android 8.1 a 10 ao registrar um modelo (instrução que o SQLite desses Android não tem; `JdbcDb` dos testes agora a recusa); a cápsula ficava aberta depois da fala com o microfone mudo. Aplicativo 198 e núcleo 1.284 testes, 0 falhas, 23 pulados.
 - **Windows:** PR 33 da central integrado (`7664039`); o instalador não foi publicado.
-- **Falta, em ordem:** repetir as provas do emulador com `[aparelhos]` e deixá-las verdes; publicar os pacotes de voz em `/v1/packs` (repetir `verify` até `done`, respeitar 429); auditoria das 17 áreas por quem não executou; PR para a `main`; candidata; uma assinatura.
+- **Falta, em ordem:** auditoria das 17 áreas por quem não executou (em andamento) e o que ela apontar; PR para a `main`; candidata, com os pacotes de voz publicados pela tarefa `pacotes` de `versao.yml`; uma assinatura.
 - **Só com o proprietário:** atualizar o assinador do Termux uma vez, antes da 0.22 (o antigo recusa o APK leve); teste guiado no celular; computador com Windows; entrar com Google e conferir o painel.
 - **Régua:** `docs/app/AUDITORIA-95.md`. Emulador e simulação valem até 8,5; 9 ou mais exige o ambiente real.
 
