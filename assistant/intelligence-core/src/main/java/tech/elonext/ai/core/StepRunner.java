@@ -31,6 +31,9 @@ final class StepRunner {
     void forget(String client) { waiting.remove(client); }
     boolean waits(String client) { Wait w = waiting.get(client); return w != null && w.until >= ai.now(); }
 
+    /** The step that waits: {itself, until, true for a doubt}; null when none. */
+    Object[] waitsForYes(String client) { Wait w = waiting.get(client); return w == null ? null : new Object[] {w, w.until, w.doubt}; }
+
     /** @param asks the owner is here to confirm a sensitive step; false for a routine, where such a step fails */
     Response start(Request req, long t0, String what, String name, List<String> steps, Intelligence.Sink sink, boolean asks) {
         return run(req, t0, ai.openTasks.get(ai.openTasks.begin(what, name, steps)), -1, sink, asks);
@@ -70,11 +73,15 @@ final class StepRunner {
         if (w.doubt) {
             boolean again = norm.matches("^(?:sim |pode )?(?:faz|faca|fazer|refaz|refaca|repete|repita|tenta|tente)(?: isso)?(?: de novo| outra vez| novamente)?$|^de novo$");
             boolean skip = norm.matches("^(?:nao |pode )?(?:pula|pule|pular|segue|siga|ja (?:foi|fez|aconteceu|estava feito)|aconteceu)(?: esse| essa| isso| esse passo)?$|^nao$");
-            if (!again && !skip) { waiting.put(req.client, w); return norm.matches("^(?:sim|ok|pode)$") ? ai.reply(req, t0, Response.Route.CLARIFY, "Diga \"faz de novo\" ou \"pula\".", "task", 1, null, null) : drop(req); }
+            if (!again && !skip) {
+                if (!norm.matches("^(?:sim|ok|pode)$")) return drop(req);
+                waiting.put(req.client, new Wait(w.task, w.step, true, w.until));
+                return ai.reply(req, t0, Response.Route.CLARIFY, "Diga \"faz de novo\" ou \"pula\".", "task", 1, null, null);
+            }
             ai.openTasks.step(t.id, s.index, again ? OpenTasks.PENDING : OpenTasks.DONE, again ? "" : "o dono disse que já aconteceu");
             return resume(req, t0, ai.openTasks.get(t.id), sink);
         }
-        if (norm.equals("sim")) { waiting.put(req.client, w); return ai.reply(req, t0, Response.Route.CLARIFY, "Para " + s.describe() + ", diga \"confirmo\".", "task", 1, null, null); }
+        if (norm.equals("sim")) { waiting.put(req.client, new Wait(w.task, w.step, false, w.until)); return ai.reply(req, t0, Response.Route.CLARIFY, "Para " + s.describe() + ", diga \"confirmo\".", "task", 1, null, null); }
         if (norm.equals("nao")) {
             ai.openTasks.step(t.id, s.index, OpenTasks.SKIPPED, "não confirmado");
             ai.audit.record("device", req.client, "não confirmado: " + s.describe());

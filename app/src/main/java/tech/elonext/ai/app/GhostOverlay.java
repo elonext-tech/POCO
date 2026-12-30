@@ -76,7 +76,7 @@ final class GhostOverlay {
         if (reading && s != GhostState.THINKING && s != GhostState.CONFIRM) {   // the time to read counts from the end of the speech
             if (s == GhostState.RESPONDING) { leaving = false; main.removeCallbacks(read); }
             else if (!leaving) { leaving = true; main.postDelayed(read, LINGER); }
-        } else if (s != GhostState.CONFIRM) ask(null);
+        } else if (s != GhostState.CONFIRM) ask();
         place();
     }
 
@@ -178,7 +178,11 @@ final class GhostOverlay {
     }
 
     /** The only panel that opens by itself: something waits for a yes. {@code null} takes the question away. */
-    void ask(String text) {
+    void ask() { ask(null, "", "", "", ""); }
+    void ask(String text) { ask(text, "Confirmar", "confirmo", "Cancelar", "cancela"); }
+    void ask(tech.elonext.ai.core.Asked q) { ask(q.text, q.kind.yesLabel, q.kind.yes, q.kind.noLabel, q.kind.no); }
+
+    private void ask(String text, String yesLabel, String yesWord, String noLabel, String noWord) {
         if (root == null || !reading && java.util.Objects.equals(text, asked)) return;
         clear();
         asked = text;
@@ -187,7 +191,7 @@ final class GhostOverlay {
         android.widget.TextView words = Ui.text(c, Text.clip(text, 160), 14, Palette.IVORY, false);
         words.setMaxLines(4); words.setEllipsize(android.text.TextUtils.TruncateAt.END);
         card.addView(words);
-        Button yes = Ui.primary(c, "Confirmar", v -> touch.answer("confirmo")), no = dark("Cancelar", v -> touch.answer("cancela"));
+        Button yes = Ui.primary(c, yesLabel, v -> touch.answer(yesWord)), no = dark(noLabel, v -> touch.answer(noWord));
         yes.setBackground(Ui.pressable(c, Palette.ORANGE, 0)); yes.setTextColor(Palette.ON_ORANGE);
         // A window of another app over this one must not be able to steal the yes.
         yes.setFilterTouchesWhenObscured(true);

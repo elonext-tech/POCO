@@ -50,8 +50,8 @@ final class VoiceStack {
         default void onPartialAnswer(String text) {}
         default void onAnswer(Response r) {}
         default void onError(String message) {}
-        /** A yes was heard and whose voice it is was not checked: it takes a touch. {@code waiting} is the question, still open for {@code leftMs}; null when it is not known here. */
-        default void onTouchNeeded(String why, Response waiting, long leftMs) { onError(why); }
+        /** A yes was heard and whose voice it is was not checked: it takes a touch. {@code waiting} is the question, still open for {@code leftMs}. */
+        default void onTouchNeeded(String why, tech.elonext.ai.core.Asked waiting, long leftMs) { onError(why); }
         /** The answer is ready and was not heard (sound off or refused, taken by another app, no voice): it has to be read. */
         default void onUnheard(Response r) {}
         /** What the assistant is doing while it thinks, as {@link Intelligence.Sink#stage} reports it; "" when done. */
@@ -120,7 +120,7 @@ final class VoiceStack {
         @Override public void onPartialAnswer(String text) { all(v -> v.onPartialAnswer(text)); }
         @Override public void onAnswer(Response r) { all(v -> v.onAnswer(r)); }
         @Override public void onError(String message) { all(v -> v.onError(message)); }
-        @Override public void onTouchNeeded(String why, Response r, long left) { all(v -> v.onTouchNeeded(why, r, left)); }
+        @Override public void onTouchNeeded(String why, tech.elonext.ai.core.Asked r, long left) { all(v -> v.onTouchNeeded(why, r, left)); }
         @Override public void onUnheard(Response r) { all(v -> v.onUnheard(r)); }
         @Override public void onStage(String stage) { all(v -> v.onStage(stage)); }
     };
@@ -887,25 +887,16 @@ final class VoiceStack {
     private volatile boolean liveOnDevice;
     /** This request already moved between the phone's microphone and the ladder: it does not go back, so it always ends. */
     private volatile boolean fell;
-    /** The question that waits for the owner's yes, wherever it was asked, and until when. */
-    private Response waiting; private long waitingUntil;
+    /** How long a question on the screen lasts when the assistant did not say. */
     static final long WAITS_MS = 120_000;
-    synchronized Response waiting() { return waitingMs() > 0 ? waiting : null; }
-    synchronized long waitingMs() { return waiting == null ? 0 : Math.max(0, waitingUntil - android.os.SystemClock.elapsedRealtime()); }
-    /** The last answer given, here or in the conversation: a question that waits, or the end of the one that waited. */
-    synchronized void answered(Response r) {
-        if (r != null && r == waiting) return;
-        waiting = MainActivity.waits(r) ? r : null;
-        waitingUntil = android.os.SystemClock.elapsedRealtime() + WAITS_MS;
-    }
 
-    /** With "only my voice" on, a yes from a voice that was not compared does nothing; the question stays with its buttons. */
+    /** With "only my voice" on, a yes from a voice that was not compared does not act, erase or send; the question stays with its buttons. */
     private boolean needsTouch(String text, VoiceDiagnostics.Turn d) {
-        if (d.ownerChecked || !speakerFilterOn() || !core.ai.confirms(text)) return false;
+        if (d.ownerChecked || !speakerFilterOn()) return false;
+        tech.elonext.ai.core.Asked q = core.ai.touchFor(text);
+        if (q == null) return false;
         d.failedAt = VoiceDiagnostics.Stage.SPEAKER; d.reason = "confirmação pede toque";
-        Response r; long left;
-        synchronized (this) { r = waiting(); left = waitingMs(); }
-        view.onTouchNeeded(TOUCH, r, left);
+        view.onTouchNeeded(TOUCH, q, core.ai.left(q));
         return true;
     }
 
@@ -1214,7 +1205,7 @@ final class VoiceStack {
     /** One of the two answers to a question that waits, given by touch in the capsule: the same way as if it had been said. False while another request is being answered: the question stays. */
     boolean reply(String word) {
         if (busy) return false;
-        control(() -> answer(word, new VoiceDiagnostics.Turn()));
+        control(() -> answer(word, new VoiceDiagnostics.Turn(), true));
         return true;
     }
 
@@ -1345,7 +1336,10 @@ final class VoiceStack {
     }
     private String again() { return sessionOpen() ? "Não entendi. Pode repetir?" : "Não entendi. Toque e fale de novo."; }
 
-    private void answer(String text, VoiceDiagnostics.Turn d) {
+    private void answer(String text, VoiceDiagnostics.Turn d) { answer(text, d, false); }
+
+    /** @param touched the words came from a button: whose voice it is does not matter */
+    private void answer(String text, VoiceDiagnostics.Turn d, boolean touched) {
         askedAgain = fell = false;
         final long turn;
         synchronized (speechLock) {
@@ -1386,6 +1380,16 @@ final class VoiceStack {
         if (out != null) { timer.postDelayed(ack, backchannel.delayMs()); timer.postDelayed(still, backchannel.lateMs()); }
         core.aiThread.execute(() -> {
             if (turns.get() != turn) { endOfAnswer(ack, still); return; }     // the owner already asked something else
+            // Looked at again: what was being answered when the yes was heard may have ended in the question.
+            if (!touched && needsTouch(text, d)) {
+                keepTurns();
+                endOfAnswer(ack, still);
+                synchronized (speechLock) { if (turns.get() != turn) return; busy = false; }
+                stage = "";
+                view.onStage("");
+                settle("confirmação pede toque");
+                return;
+            }
             Response r;
             SpokenAnswer spoken = new SpokenAnswer();
             try {
@@ -1437,7 +1441,6 @@ final class VoiceStack {
                 view.onStage("");
                 if (r == null) view.onError(FAILED);
                 else {
-                    answered(r);
                     view.onAnswer(r);
                     synchronized (speechLock) { if (turns.get() == turn) told = r; }
                     if (lost || out == null) view.onUnheard(r);

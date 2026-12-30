@@ -194,12 +194,29 @@ class VoiceStatesTest {
         assertFalse(voice.phoneEars.allowed()); assertFalse(voice.canHear())
     }
 
+    /** A real question of the assistant: without one, a yes is only a word. */
+    private fun waitsToForget() {
+        for (t in listOf("lembra que minha vó se chama Rosa", "esquece tudo sobre a minha vó")) core.ai.handle(tech.elonext.ai.core.Request.text(t), null)
+        assertEquals(tech.elonext.ai.core.Asked.Kind.FORGET, core.ai.asked()?.kind)
+    }
+
+    @Test fun withOnlyMyVoiceAYesWithNothingWaitingIsAnsweredLikeAnyOther() {
+        phone(); install(VoiceStack.SPEAKER)
+        core.prefs.edit().putBoolean("voice_speaker_filter", true).commit()
+        assertTrue(core.ai.asked() == null); voice.control { voice.openSession() }
+        val r = recognizer(); r.triggerOnReadyForSpeech(Bundle())
+        r.triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf("sim")) })
+        until("sem resposta: $problems") { said.isNotEmpty() }
+        assertTrue("$problems", problems.none { it.contains("toque em Confirmar") })
+        voice.stop(); core.prefs.edit().remove("voice_speaker_filter").commit(); core.installer.remove(core.catalog.first { it.id == VoiceStack.SPEAKER })
+    }
+
     @Test fun withOnlyMyVoiceTheYesThatNobodyCheckedNeedsATouch() {
         phone(); install(VoiceStack.SPEAKER)
         core.prefs.edit().putBoolean("voice_speaker_filter", true).commit()
         assertTrue(voice.speakerFilterOn())
-        for (yes in listOf("sim", "Confirmo.", "pode apagar", "sim, pode enviar", "pode fazer")) {
-            problems.clear(); said.clear()
+        for (yes in listOf("Confirmo.", "pode apagar", "sim, confirmo")) {
+            waitsToForget(); problems.clear(); said.clear()
             voice.control { voice.openSession() }
             val r = recognizer(); r.triggerOnReadyForSpeech(Bundle())
             r.triggerOnResults(Bundle().apply { putStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION, arrayListOf(yes)) })
@@ -213,6 +230,7 @@ class VoiceStatesTest {
     @Test fun aShortYesHeardByThePackIsNotTakenWithoutKnowingWhoSaidIt() {
         install(PACK); install(VoiceStack.SPEAKER); level = 50; heard = "confirmo"
         core.prefs.edit().putBoolean("voice_speaker_filter", true).commit()
+        waitsToForget()
         voice.control { voice.openSession() }
         until("não ouviu") { core.background.state() == State.LISTENING }
         level = 9000; Thread.sleep(80); level = 50

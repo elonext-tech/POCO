@@ -42,7 +42,7 @@ public final class VoiceService extends Service {
     private final Runnable again = this::refresh;
     private GhostOverlay over;
     private boolean top;   // the last notification went to the top of the phone
-    private String question;
+    private tech.elonext.ai.core.Asked question;
     private boolean opened, ended;
     private int last;   // newest start: ending for an older one must not take down a start still on its way
     private Core core;
@@ -56,14 +56,13 @@ public final class VoiceService extends Service {
     private final VoiceStack.View view = new VoiceStack.View() {
         @Override public void onState(String st) { main.post(VoiceService.this::refresh); }
         @Override public void onStage(String s) { main.post(VoiceService.this::refresh); }
-        @Override public void onAnswer(tech.elonext.ai.core.Response r) { main.post(() -> { trouble = null; question = MainActivity.waits(r) ? r.text : null; card(r); }); outcome(tech.elonext.ai.design.RobotState.outcome(r)); }
+        @Override public void onAnswer(tech.elonext.ai.core.Response r) { main.post(() -> { trouble = null; question = r.asked; card(r); }); outcome(tech.elonext.ai.design.RobotState.outcome(r)); if (r.asked != null) main.post(() -> { island.waits(android.os.SystemClock.uptimeMillis(), core.ai.left(r.asked)); refresh(); }); }
         @Override public void onLevel(double db, boolean speech) { GhostOverlay o = over; if (o != null) o.level((float) ((db + 55) / 40) * (speech ? 1f : 0.35f)); }
         @Override public void onSpeakLevel(float rms) { GhostOverlay o = over; if (o != null) o.level(rms * 4); }
         @Override public void onError(String m) { outcome(tech.elonext.ai.design.RobotState.ERROR); main.post(() -> notice(m)); }
-        @Override public void onTouchNeeded(String why, tech.elonext.ai.core.Response r, long left) {
-            if (r == null) { onError(why); return; }
+        @Override public void onTouchNeeded(String why, tech.elonext.ai.core.Asked q, long left) {
             main.post(() -> {
-                trouble = why; question = r.text;
+                trouble = why; question = q;
                 island.waits(android.os.SystemClock.uptimeMillis(), left);
                 refresh();
                 if (over != null && over.asking()) toast(why); else notice(why);      // the card with the buttons is not covered by the reason
@@ -215,7 +214,7 @@ public final class VoiceService extends Service {
         if (!show) { if (over != null) over.show(null); return; }
         if (over == null) over = new GhostOverlay(this, touch);
         over.show(s);
-        if (s == GhostState.CONFIRM) over.ask(question);
+        if (s == GhostState.CONFIRM) { if (question == null) over.ask(); else over.ask(question); }
     }
 
     private final GhostOverlay.Touch touch = new GhostOverlay.Touch() {
@@ -230,7 +229,7 @@ public final class VoiceService extends Service {
             }
         }
         @Override public void closed() { refresh(); }
-        @Override public void answer(String word) { if (core.voice().reply(word)) { question = null; if (over != null) over.ask(null); } else toast("Ainda estou no pedido anterior. Toque de novo em instantes."); }
+        @Override public void answer(String word) { if (core.voice().reply(word)) { question = null; if (over != null) over.ask(); } else toast("Ainda estou no pedido anterior. Toque de novo em instantes."); }
     };
 
     /** What was asked, to read over the other app. Never over the lock screen. */
@@ -320,7 +319,6 @@ public final class VoiceService extends Service {
         show(new String[] {text, "Pensando…"});
         core.aiThread.execute(() -> {
             tech.elonext.ai.core.Response r = core.ai.handle(tech.elonext.ai.core.Request.text(text), null);
-            core.voice().answered(r);
             Reminders.schedule(this);
             main.post(() -> show(new String[] {text, r.text}));
         });

@@ -7,7 +7,8 @@
 - Mudou: quem atualiza precisa baixar os pacotes de novo se quiser as vozes próprias ou ser atendido pelo nome com a tela apagada. Um aviso explica isso na primeira abertura. Suas memórias, conversas, documentos, conta, ajustes e cadastro de voz continuam no celular.
 - Sem os pacotes, o ELONEXT ouve com o reconhecimento do Android. O que pode enviar som para fora do celular só é usado depois que você autoriza.
 - A autorização para usar o reconhecimento do celular é pedida de novo, porque agora vale também na bolha e na conversa. Dá para desligar quando quiser em Ajustes › Voz. O som de antes do toque não é aproveitado.
-- Com "Ignorar outras vozes" ligado, quando não dá para conferir de quem é a voz, confirmar uma ação pede o toque em Confirmar. A pergunta continua na tela até o fim do prazo dela.
+- Com "Ignorar outras vozes" ligado, quando não dá para conferir de quem é a voz, confirmar uma ação ou um envio pede o toque em Confirmar. A pergunta continua na tela até o fim do prazo dela.
+- Toda pergunta de sim ou não agora mostra os botões para responder: "Você quis dizer…?", pesquisa na internet, envio à NEXUS, guardar um comando e as confirmações.
 - Se um reconhecimento falhar, o ELONEXT tenta o próximo sozinho. Se nenhum conseguir, diz o motivo e você pode escrever o pedido.
 - Sem as vozes próprias, a resposta sai pela melhor voz em português do celular, com tom e ritmo do perfil que você escolheu. Se essa voz falhar, outra diz a mesma frase.
 - "Ouvindo" só aparece quando o som do microfone está chegando de verdade.

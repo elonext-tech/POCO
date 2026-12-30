@@ -93,7 +93,7 @@ public final class MainActivity extends Activity {
     private GhostCapsule capsule;
     /** Under the header: the question that waits for a yes, wherever the owner is. */
     private FrameLayout asking;
-    private Response pending;
+    private tech.elonext.ai.core.Asked pending;
     private boolean gaming, online = true;
     /** Ajustes › Movimento reduzido: the app's own switch, besides the one of Android. */
     static final String CALM = "reduce_motion";
@@ -230,7 +230,7 @@ public final class MainActivity extends Activity {
         if (java.util.Arrays.asList("Assistente do Android", PermissionCenter.SCREEN, Navigation.AGENDA, Navigation.TASKS, Navigation.MUSIC).contains(current)) refresh();
         motionChanged();   // the power saver or the animation scale may have changed meanwhile
         face();
-        if (pending == null && !busy) reopen(core.voice().waiting(), core.voice().waitingMs());
+        if (pending == null && !busy) reopen(core.ai.asked());
         twoOfUs();
     }
 
@@ -565,11 +565,12 @@ public final class MainActivity extends Activity {
         head.setGravity(Gravity.TOP);
         head.addView(bot, new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40)));
         words.setPadding(Ui.dp(this, 12), 0, 0, 0);
-        words.addView(Ui.text(this, "Confirmar", 15, tech.elonext.ai.design.Palette.IVORY, true));
+        words.addView(Ui.text(this, pending.kind.touch ? "Confirmar" : "Preciso de uma resposta", 15, tech.elonext.ai.design.Palette.IVORY, true));
         words.addView(Ui.text(this, Text.clip(pending.text, 240), 14, tech.elonext.ai.design.Palette.ASH, false));
         head.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         card.addView(head);
-        Button yes = Ui.primary(this, "Confirmar", v -> answerPending("confirmo")), no = Ui.secondary(this, "Cancelar", v -> answerPending("cancela"));
+        tech.elonext.ai.core.Asked.Kind k = pending.kind;
+        Button yes = Ui.primary(this, k.yesLabel, v -> answerPending(k.yes)), no = Ui.secondary(this, k.noLabel, v -> answerPending(k.no));
         yes.setBackground(Ui.pressable(this, tech.elonext.ai.design.Palette.ORANGE, 0)); yes.setTextColor(tech.elonext.ai.design.Palette.ON_ORANGE);
         no.setBackground(Ui.pressable(this, 0xFF222D27, 0xFF445149)); no.setTextColor(tech.elonext.ai.design.Palette.IVORY);
         card.addView(Ui.actions(this, yes, no));
@@ -586,7 +587,7 @@ public final class MainActivity extends Activity {
         ask(word);
     }
 
-    static boolean waits(Response r) { return r != null && r.route == Response.Route.CLARIFY && r.text.contains("\"confirmo\""); }
+    static boolean waits(Response r) { return r != null && r.asked != null; }
 
     private static String join(String... parts) {
         StringBuilder b = new StringBuilder();
@@ -597,19 +598,20 @@ public final class MainActivity extends Activity {
     /** A request ended: the character says how, once, and rests on it for a while. */
     private void ended(Response r) {
         tech.elonext.ai.design.RobotState o = tech.elonext.ai.design.RobotState.outcome(r);
-        pending = waits(r) ? r : null;
-        core.voice().answered(r);
-        ended(o, o == tech.elonext.ai.design.RobotState.ERROR ? Text.clip(r.text, 120) : null);
+        pending = r.asked;
+        if (pending != null) ended(o, null, core.ai.left(pending));
+        else ended(o, o == tech.elonext.ai.design.RobotState.ERROR ? Text.clip(r.text, 120) : null);
         asking();
     }
 
     /** A question asked by voice or before this screen opened: it comes back with its buttons, for the time it still has. */
-    private void reopen(Response r, long left) {
-        if (r == null || left <= 0) return;
-        pending = r;
+    private void reopen(tech.elonext.ai.core.Asked q) {
+        long left = core.ai.left(q);
+        if (left <= 0) return;
+        pending = q;
         ended(tech.elonext.ai.design.RobotState.ATTENTION, null, left);
         asking();
-        if (chatList != null && confirmation == null) confirmation(r);
+        if (chatList != null && confirmation == null) confirmation(q);
     }
 
     private void ended(tech.elonext.ai.design.RobotState o, String why) {
@@ -621,7 +623,7 @@ public final class MainActivity extends Activity {
         director.outcome(o, android.os.SystemClock.uptimeMillis());
         face();
         int event = director.serial();
-        later(() -> { if (director.serial() == event) { director.clear(); problem = null; pending = null; asking(); face(); } }, ms);
+        later(() -> { if (director.serial() == event) { director.clear(); problem = null; pending = null; asking(); face(); if (confirmation != null && core.ai.left(carded) <= 0) closeConfirmation(); } }, ms);
     }
 
     private TextView spokenAnswer;
@@ -651,9 +653,8 @@ public final class MainActivity extends Activity {
             spokenAnswer = null;
             ended(r);
         }); }
-        @Override public void onTouchNeeded(String why, Response r, long left) {
-            if (r == null) { onError(why); return; }
-            runOnUiThread(() -> reopen(r, left));
+        @Override public void onTouchNeeded(String why, tech.elonext.ai.core.Asked q, long left) {
+            runOnUiThread(() -> reopen(q));
             toast(why);
         }
         @Override public void onError(String m) {
@@ -931,7 +932,7 @@ public final class MainActivity extends Activity {
                 restoring = false;
                 // The question still open keeps its two buttons when the list is drawn again.
                 if (confirmation != null) {
-                    if (!ms.isEmpty() && ms.get(ms.size() - 1).text.contains("\"confirmo\"")) {
+                    if (core.ai.left(carded) > 0) {
                         chatList.addView(confirmation);
                         chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
                     } else confirmation = null;
@@ -1141,26 +1142,28 @@ public final class MainActivity extends Activity {
     }
 
     private View confirmation;
+    private tech.elonext.ai.core.Asked carded;     // the question of that card
 
     private void closeConfirmation() {
         if (confirmation != null && confirmation.getParent() instanceof ViewGroup) ((ViewGroup) confirmation.getParent()).removeView(confirmation);
         confirmation = null;
     }
 
-    /** What waits for a "confirmo" can also be answered by touch: the two buttons say exactly those words. */
-    private void confirmation(Response r) {
+    /** What waits for a yes can also be answered by touch: the two buttons say the words that question takes. */
+    private void confirmation(tech.elonext.ai.core.Asked q) {
         closeConfirmation();
-        if (!waits(r)) return;
+        if (q == null) return;
+        carded = q;
         LinearLayout head = Ui.row(this);
         LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(Ui.dp(this, 24), Ui.dp(this, 24));
         ip.setMarginEnd(Ui.dp(this, 12));
         head.addView(Ui.glyph(this, R.drawable.ic_shield, Ui.ACCENT), ip);
-        head.addView(Ui.label(this, "Revisar antes de continuar"));
-        TextView why = Ui.text(this, "Nada é feito antes da sua confirmação.", 15, Ui.MUTED, false);
+        head.addView(Ui.label(this, q.kind.touch ? "Revisar antes de continuar" : "Preciso de uma resposta"));
+        TextView why = Ui.text(this, q.kind.touch ? "Nada é feito antes da sua confirmação." : "Nada é feito antes de você responder.", 15, Ui.MUTED, false);
         why.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 14));
-        Button no = Ui.tertiary(this, "Cancelar", v -> { if (!busy) ask("cancela"); });
+        Button no = Ui.tertiary(this, q.kind.noLabel, v -> { if (!busy) ask(q.kind.no); });
         no.setTextColor(Ui.TEXT);
-        LinearLayout card = Ui.panel(this, head, why, Ui.wide(this, 0, "Confirmar", v -> { if (!busy) ask("confirmo"); }), no);
+        LinearLayout card = Ui.panel(this, head, why, Ui.wide(this, 0, q.kind.yesLabel, v -> { if (!busy) ask(q.kind.yes); }), no);
         no.setLayoutParams(Ui.full());
         LinearLayout.LayoutParams lp = Ui.full();
         lp.topMargin = Ui.dp(this, 8);
@@ -1185,7 +1188,7 @@ public final class MainActivity extends Activity {
             chatList.addView(Ui.button(this, "Conectar à NEXUS", true, v -> open(tech.elonext.ai.design.Navigation.NEXUS, false)), lp);
             chatScroll.post(() -> chatScroll.fullScroll(View.FOCUS_DOWN));
         }
-        confirmation(r);
+        confirmation(r.asked);
     }
 
     /** TalkBack names the long-press action of a message. */

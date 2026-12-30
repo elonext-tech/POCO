@@ -471,6 +471,7 @@ public final class Intelligence implements AutoCloseable {
         synchronized (lock) {
             long t0 = clock.getAsLong();
             turn = new TurnState();
+            List<Asked> before = req.owner() ? questions(req.client, "") : Collections.<Asked>emptyList();
             Response r;
             try {
                 r = afterDialogue(req, route(req, sink == null ? new Sink() {} : sink, t0));
@@ -481,7 +482,84 @@ public final class Intelligence implements AutoCloseable {
             askedBack = req.owner() && r.route == Response.Route.CLARIFY && pendingHeard == null && r.text.contains("?") && !r.text.endsWith("O que você quer fazer?");
             record(req, r);
             team.record(clock.getAsLong(), r, turn.dispatch);
-            return r;
+            if (!req.owner()) return r;
+            List<Asked> open = questions(req.client, r.text);
+            Asked mine = null;
+            for (Asked q : open) if (kept(before, q.held) == null) mine = q;
+            asked = open;
+            return r.withAsked(mine);
+        }
+    }
+
+    // ---- what waits for a yes or a no ----
+
+    /** Every question of the owner still open, the newest last. Read without the lock: a voice is checked while something is being answered. */
+    private volatile List<Asked> asked = Collections.emptyList();
+
+    private static Asked kept(List<Asked> l, Object held) { for (Asked q : l) if (q.held == held) return q; return null; }
+
+    /** The question that waits now, or null: nothing asked, already answered, or its time is over. */
+    public Asked asked() { List<Asked> l = asked; for (int i = l.size() - 1; i >= 0; i--) if (left(l.get(i)) > 0) return l.get(i); return null; }
+
+    /** How long, in milliseconds, the answer to this question still counts. */
+    public long left(Asked q) { return q == null || kept(asked, q.held) == null ? 0 : Math.max(0, q.until - clock.getAsLong()); }
+
+    /** The only list of what can wait for a yes: a new kind of question is added here, and every screen and the voice know it. */
+    private List<Asked> questions(String client, String text) {
+        List<Object[]> found = new ArrayList<>();   // {kind, held, until}
+        Object[] p = pendingAsk.get(client);
+        if (p != null && p[1] != null && ((Map<?, ?>) p[1]).size() == 1) found.add(new Object[] {Asked.Kind.APP, p, p[2]});
+        if ((p = pendingForget.get(client)) != null) found.add(new Object[] {Asked.Kind.FORGET, p, p[1]});
+        if ((p = pendingDevice.get(client)) != null) found.add(new Object[] {Asked.Kind.DEVICE, p, p[1]});
+        synchronized (pendingPlan) { p = pendingPlan.get(client); }
+        if (p != null) found.add(new Object[] {Asked.Kind.PLAN, p, p[1]});
+        if ((p = pendingOnline) != null) found.add(new Object[] {Asked.Kind.ONLINE, p, p[1]});
+        if ((p = pendingSend) != null) found.add(new Object[] {Asked.Kind.SEND, p, p[2]});
+        if ((p = owner.waitsForYes()) != null) found.add(new Object[] {Asked.Kind.LESSON, p[0], p[1]});
+        if ((p = owner.runner.waitsForYes(client)) != null) found.add(new Object[] {(Boolean) p[2] ? Asked.Kind.DOUBT : Asked.Kind.STEP, p[0], p[1]});
+        if ((p = pendingHeard) != null) found.add(new Object[] {Asked.Kind.HEARD, p, p[2]});
+        List<Asked> last = asked, old = new ArrayList<>(), fresh = new ArrayList<>();
+        for (Object[] f : found) {
+            Asked q = kept(last, f[1]);
+            if (q != null) old.add(q); else fresh.add(new Asked((Asked.Kind) f[0], text, (Long) f[2], f[1]));
+        }
+        old.sort(Comparator.comparingInt(last::indexOf));
+        old.addAll(fresh);
+        return old;
+    }
+
+    /**
+     * The open question to which these words would be a yes that acts, erases or sends; null when there is none. Fast: for
+     * a voice that nobody could check, before it is answered.
+     */
+    public Asked touchFor(String said) {
+        if (said == null || said.trim().isEmpty() || said.length() > 120) return null;
+        List<Asked> l = asked;
+        boolean any = false;
+        for (Asked q : l) any |= q.kind.touch && left(q) > 0;
+        if (!any) return null;
+        String named = withoutName(names, said), t = named == null ? said : named;
+        Set<String> ways = new LinkedHashSet<>(Arrays.asList(t, tech.elonext.ai.voice.HeardRepair.trimmed(t), String.valueOf(tech.elonext.ai.language.SaidOrders.heard(t)), String.valueOf(lexicon.heard(t))));
+        for (Asked q : l)   // "você quis dizer …?": the yes says that order
+            if (q.kind == Asked.Kind.HEARD && left(q) > 0 && HEARD_YES.matcher(tech.elonext.ai.language.SaidOrders.key(t)).matches()) { ways.clear(); ways.add((String) ((Object[]) q.held)[1]); }
+        for (int i = l.size() - 1; i >= 0; i--) {
+            Asked q = l.get(i);
+            if (!q.kind.touch || left(q) <= 0) continue;
+            Pattern yes = accepts(q.kind);
+            for (String w : ways) for (String v : new String[] {w, tech.elonext.ai.language.SaidOrders.canonical(tech.elonext.ai.language.Casual.core(w))})
+                if (yes.matcher(normalizer.normalize(normalizer.expandKeepingCase(v)).replaceAll("[\"“”?!.,;: ]+$", "").trim()).matches()) return q;
+        }
+        return null;
+    }
+
+    private static Pattern accepts(Asked.Kind k) {
+        switch (k) {
+            case FORGET: return CONFIRM;
+            case PLAN: return CONFIRM_PLAN;
+            case ONLINE: return ONLINE_YES;
+            case SEND: return SEND_YES;
+            case LESSON: return OwnerRequests.YES;
+            default: return CONFIRM_DEVICE;
         }
     }
 
@@ -605,16 +683,6 @@ public final class Intelligence implements AutoCloseable {
         DeviceCommands.Command c = DeviceCommands.parse(norm);
         if (c != null) return c.kind != DeviceCommands.Kind.OPEN_APP || deviceExec == null || DeviceCommands.matchApp(c.arg("app"), deviceExec.launchableApps()).found();
         return CONFIRM.matcher(norm).matches() || SHORT_REPLY.matcher(tech.elonext.ai.language.SaidOrders.key(t)).matches();
-    }
-    /** Whether a text alone is a yes to something that waits, whatever it is. Fast: for a voice that nobody could check, before it is answered. */
-    public boolean confirms(String said) {
-        if (said == null || said.trim().isEmpty() || said.length() > 120) return false;
-        String named = withoutName(names, said), t = named == null ? said : named;
-        for (String v : new String[] {t, tech.elonext.ai.language.SaidOrders.canonical(tech.elonext.ai.language.Casual.core(t))}) {
-            String norm = normalizer.normalize(v).replaceAll("[.!]+$", "").trim();
-            for (Pattern p : new Pattern[] {CONFIRM, CONFIRM_DEVICE, SEND_YES, CONFIRM_PLAN, ONLINE_YES, YES_THAT, HEARD_YES}) if (p.matcher(norm).matches()) return true;
-        }
-        return false;
     }
     /** People the owner told about ("minha irmã se chama Kauane"). They help hear a sentence and stay on the phone. */
     public List<String> taughtNames() {
@@ -1191,7 +1259,7 @@ public final class Intelligence implements AutoCloseable {
 
     /** Some question of the core still waits for this client's answer. */
     boolean asking(String client) {
-        synchronized (pendingPlan) { return pendingPlan.containsKey(client) || pendingDevice.containsKey(client) || pendingForget.containsKey(client) || pendingAsk.containsKey(client) || pendingGoal.containsKey(client) || pendingOnline != null; }
+        synchronized (pendingPlan) { return pendingPlan.containsKey(client) || pendingDevice.containsKey(client) || pendingForget.containsKey(client) || pendingAsk.containsKey(client) || pendingGoal.containsKey(client) || pendingOnline != null || pendingSend != null; }
     }
 
     /** The last turn, while it is recent, was free conversation: "continua" is about that answer. */

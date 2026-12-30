@@ -22,6 +22,7 @@ import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowSettings
 import org.robolectric.shadows.ShadowToast
 import org.robolectric.shadows.ShadowWindowManagerImpl
+import tech.elonext.ai.core.Asked
 import tech.elonext.ai.core.Response
 import tech.elonext.ai.governor.BackgroundEngine.State
 import tech.elonext.ai.voice.*
@@ -187,13 +188,21 @@ class VoiceOutcomeAppTest {
     }
 
     /** "Só a minha voz" ligado e um sim que ninguém conferiu: a pergunta que esperava continua, com os botões e o prazo dela. */
-    private fun asked(): Response {
+    private fun onlyMyVoice() {
         val id = VoiceStack.SPEAKER; val spec = core.catalog.first { it.id == id }; val f = core.installer.fileFor(spec)
         val parts = if (spec.isBundle) spec.files.map { java.io.File(f, it.path) to it.sizeBytes } else listOf(f to spec.sizeBytes)
         for ((x, n) in parts) { x.parentFile!!.mkdirs(); java.io.RandomAccessFile(x, "rw").use { it.setLength(n) } }
         core.db.exec("INSERT OR REPLACE INTO model_registry(id, manifest, state, path, installed) VALUES (?,?,?,?,?)", id, "{}", "INSTALLED", f.absolutePath, 1L)
         core.prefs.edit().putBoolean("voice_speaker_filter", true).putBoolean("voice_speak", false).commit()
         assertTrue(voice.speakerFilterOn())
+    }
+    /** The assistant's clock walks with the one of the screens, as on a phone. */
+    private fun oneClock() {
+        val start = 1_798_000_000_000L; val up = android.os.SystemClock.uptimeMillis()
+        core.ai.javaClass.getDeclaredField("clock").apply { isAccessible = true }.set(core.ai, java.util.function.LongSupplier { start + android.os.SystemClock.uptimeMillis() - up })
+    }
+    private fun asked(): Response {
+        onlyMyVoice(); oneClock()
         var r: Response? = null
         val v = object : VoiceStack.View { override fun onAnswer(a: Response) { r = a } }
         voice.addView(v)
@@ -203,7 +212,7 @@ class VoiceOutcomeAppTest {
         voice.removeView(v)
         return r!!
     }
-    private fun unchecked() = VoiceStack::class.java.getDeclaredMethod("liveHeard", String::class.java, Boolean::class.java, String::class.java, Boolean::class.java, Boolean::class.java).apply { isAccessible = true }.invoke(voice, "confirmo", false, null, false, true)
+    private fun unchecked(said: String = "confirmo") = VoiceStack::class.java.getDeclaredMethod("liveHeard", String::class.java, Boolean::class.java, String::class.java, Boolean::class.java, Boolean::class.java).apply { isAccessible = true }.invoke(voice, said, false, null, false, true)
     private fun buttons(v: View): List<View> = (if (v is android.widget.Button) listOf(v) else emptyList()) + (if (v is ViewGroup) (0 until v.childCount).flatMap { buttons(v.getChildAt(it)) } else emptyList())
     private fun confirm(all: List<View>) = all.flatMap { buttons(it) }.firstOrNull { (it as TextView).text.toString() == "Confirmar" && it.isShown }
 
@@ -222,11 +231,96 @@ class VoiceOutcomeAppTest {
         s.onDestroy()
     }
 
+    /** Every kind of question the assistant can leave open, asked for real; a new one has to be added here. */
+    private fun leaves(k: Asked.Kind) {
+        val ran = mutableListOf<String>()
+        core.ai.setDeviceExecutor(object : tech.elonext.ai.agent.DeviceCommands.Executor {
+            override fun launchableApps() = mapOf("Nubank Empresas" to "com.nu")
+            override fun execute(c: tech.elonext.ai.agent.DeviceCommands.Command, pkg: String?): tech.elonext.ai.agent.DeviceCommands.Result { ran += c.describe(); return tech.elonext.ai.agent.DeviceCommands.Result(true, "Feito.") }
+        })
+        fun typed(t: String) = core.ai.handle(tech.elonext.ai.core.Request.text(t), null)
+        val lesson = "quando eu disser aviso geral silencia o som e liga para 71 99999-1234"
+        val ask = when (k) {
+            Asked.Kind.HEARD -> { core.db.exec("DELETE FROM lexicon"); "Atuvar modos silencioso." }
+            Asked.Kind.APP -> "abre o nubanc empresaz"
+            Asked.Kind.DOUBT -> { val t = core.ai.openTasks.begin("comando", "foco", listOf("coloca um timer de 25 minutos", "silencia o som")); core.ai.openTasks.step(t, 0, "started", ""); core.ai.openTasks.recover(); "continua o que estava fazendo" }
+            Asked.Kind.FORGET -> { typed("lembra que minha vó se chama Rosa"); "esquece tudo sobre a minha vó" }
+            Asked.Kind.DEVICE -> "liga para 71 99999-1234"
+            Asked.Kind.STEP -> { typed(lesson); typed("sim"); "aviso geral" }
+            Asked.Kind.PLAN -> "silencia o som, depois coloca um timer de 25 minutos e depois liga a lanterna"
+            Asked.Kind.LESSON -> lesson
+            Asked.Kind.ONLINE -> {
+                core.ai.setOnlineSource(object : tech.elonext.ai.knowledge.OnlineSource { override fun name() = "Wikipédia"; override fun search(terms: String, k: Int): List<tech.elonext.ai.knowledge.OnlineSource.Page> = emptyList() })
+                core.ai.setOnlineSearch(true); "Qual é a capital da Groenlândia?"
+            }
+            Asked.Kind.SEND -> {
+                core.ai.setCentral(object : tech.elonext.ai.knowledge.CentralSource { override fun ready() = true; override fun ask(q: String, p: java.util.function.Consumer<String>?) = throw java.io.IOException(); override fun talk(q: String, b: List<Array<String>>, l: String) = throw java.io.IOException() })
+                "traduz para o inglês: meu e-mail é rosa@exemplo.com, me escreve"
+            }
+        }
+        var answered = ""
+        val v = object : VoiceStack.View { override fun onAnswer(r: Response) { answered = r.text } }
+        voice.addView(v); log.clear(); sink.onTurn(ask, turn())
+        until("$k não perguntou: $log") { log.contains("resposta") && answered.isNotEmpty() }; settle(); voice.removeView(v)
+        assertEquals("$k: $answered", k, core.ai.asked()?.kind)
+    }
+    private fun press(all: List<View>, label: String) = all.flatMap { buttons(it) }.first { (it as TextView).text.toString() == label && it.isShown }.performClick()
+
+    private fun everyOrigin(k: Asked.Kind, begin: () -> Unit, where: () -> List<View>) {
+        fun labels() = where().flatMap { buttons(it) }.filter { it.isShown }.map { (it as TextView).text.toString() }
+        begin(); leaves(k); val q = core.ai.asked()!!
+        until("$k sem os botões: ${labels()}") { labels().containsAll(listOf(k.yesLabel, k.noLabel)) }
+        for (byPackage in listOf(false, true)) {
+            log.clear(); open(State.LISTENING)
+            if (byPackage) sink.onTurn(k.yes, turn()) else unchecked(k.yes)
+            if (!k.touch) { until("$k: o sim falado não valeu: $log") { log.contains("resposta") }; settle(); assertEquals("$k", 0L, core.ai.left(q)); assertTrue("$k: $log", log.none { it.contains("toque em") }); begin(); leaves(k); continue }
+            until("$k: não pediu o toque: $log") { log.any { it.contains("toque em Confirmar") } }; settle()
+            assertTrue("$k: agiu sem o toque: $log", !log.contains("resposta") && core.ai.left(q) > 0)
+            assertTrue("$k: mandou tocar e não há botão: ${labels()}", labels().containsAll(listOf(k.yesLabel, k.noLabel)))
+        }
+        val last = core.ai.asked()!!
+        until("$k: sem botão para tocar: ${labels()} ${where().flatMap { texts(it) }}") { settle(); k.yesLabel in labels() }
+        log.clear(); press(where(), k.yesLabel)
+        until("$k: o botão não respondeu") { core.ai.left(last) == 0L }
+        settle()
+    }
+
+    @Test fun `na bolha, toda pergunta de sim ou nao tem botoes, e o aviso de tocar so existe com eles`() {
+        ShadowSettings.setCanDrawOverlays(true); onlyMyVoice()
+        var s = service()     // each conversation ends with its answer: the next one is another
+        for (k in Asked.Kind.values()) { everyOrigin(k, { s.onDestroy(); s = service() }) { windows() }; until("$k: ocupado") { !voice.inUse() || field("busy").get(voice) == false } }
+        s.onDestroy()
+    }
+
+    @Test @Config(qualifiers = "w393dp-h851dp-xhdpi") fun `no aplicativo, toda pergunta de sim ou nao tem botoes, e o aviso de tocar so existe com eles`() {
+        ElxApp.visible = true; onlyMyVoice()
+        core.prefs.edit().putBoolean("setup_done", true).commit()
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        for (k in Asked.Kind.values()) {
+            a.show(tech.elonext.ai.design.Navigation.MODULES); settle()
+            everyOrigin(k, { }) { listOf(a.window.decorView) }
+            until("$k: ocupado") { settle(); MainActivity::class.java.getDeclaredField("busy").apply { isAccessible = true }.get(a) == false }
+        }
+        a.finish()
+    }
+
+    @Test fun `o sim dito enquanto a pergunta ainda estava sendo feita tambem pede o toque`() {
+        onlyMyVoice(); open(State.LISTENING)
+        core.ai.handle(tech.elonext.ai.core.Request.text("lembra que minha vó se chama Rosa"), null)
+        val hold = java.util.concurrent.CountDownLatch(1)
+        core.aiThread.execute { hold.await(5, java.util.concurrent.TimeUnit.SECONDS); core.ai.handle(tech.elonext.ai.core.Request.text("esquece tudo sobre a minha vó"), null) }
+        sink.onTurn("confirmo", turn()); hold.countDown()
+        until("passou sem o toque: $log") { log.any { it.contains("toque em Confirmar") } }; settle()
+        assertEquals(Asked.Kind.FORGET, core.ai.asked()?.kind); assertFalse("$log", log.contains("resposta"))
+        assertEquals("ocupado para sempre", false, field("busy").get(voice))
+        assertTrue(voice.reply("confirmo")); until("o toque não valeu") { core.ai.asked() == null }
+    }
+
     @Test fun `o sim da voz que foi conferida continua valendo`() {
         asked(); log.clear()
         sink.onTurn("confirmo", turn().apply { ownerChecked = true })
         until("não aceitou") { log.contains("resposta") }
-        assertTrue("$log", log.none { it.contains("toque em Confirmar") }); assertNull(voice.waiting())
+        assertTrue("$log", log.none { it.contains("toque em Confirmar") }); assertNull(core.ai.asked())
     }
 
     @Test fun `na bolha, passado o prazo original, a pergunta sai`() {
