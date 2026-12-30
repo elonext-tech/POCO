@@ -47,6 +47,8 @@ final class Core {
     });
     final ClientRegistry clients;
     final ExecutorService aiThread = Executors.newSingleThreadExecutor(r -> new Thread(r, "elx-ai"));
+    /** Downloads take minutes, one at a time: they never hold the threads of the reminders and of the readings. */
+    final ExecutorService downloads = Executors.newSingleThreadExecutor(r -> new Thread(r, "elx-download"));
     final ExecutorService ioThread = Executors.newFixedThreadPool(2, r -> new Thread(r, "elx-io"));
     final SharedPreferences prefs;
     /** Crash history; in safe mode nothing heavy starts by itself (no packs, indexing or copies) until the owner leaves it. */
@@ -101,6 +103,7 @@ final class Core {
     private Core(Context c) {
         context = c;
         prefs = c.getSharedPreferences("elonext", Context.MODE_PRIVATE);
+        packsMoved();
         crashes = ElxApp.crashLoop(c);
         safeMode = crashes.safeMode();
         File dbFile = c.getDatabasePath("elonext.db");
@@ -113,6 +116,7 @@ final class Core {
         ai.plugins.setAppVersion(BuildConfig.VERSION_NAME);
         executor = new AndroidDevice(c);
         ai.setDeviceExecutor(executor);
+        ai.setNoticesShown(() -> Reminders.shown(c));
         ai.setOtherWords(new InstantWords());
         // The names the owner calls the assistant by, also in typed text ("IT, abre o zap"); kept in step with Voz.
         ai.setWakeNames(prefs.getString("voice_wake", null));
@@ -141,7 +145,7 @@ final class Core {
         fullCatalog.removeIf(s -> s.inApp && !carried.contains(s.fileName()));   // an edition without them does not offer what cannot be downloaded
         tech.elonext.ai.voice.sherpa.SherpaVoice.assets(c.getAssets());
         catalog = java.util.Collections.unmodifiableList(fullCatalog);
-        installer = new ModelInstaller(db, modelsDir(c, prefs.getString("models_dir", null)), System::currentTimeMillis);
+        installer = new ModelInstaller(db, modelsDir(c, prefs.getString("models_dir", null)), System::currentTimeMillis).packs(this::pack);
         engines = new Engines(c, catalog, installer, ai.guardian);
         device = new DeviceMonitor(c, new GameWatcher(c, prefs));
         device.conversation = this::conversing;
@@ -224,7 +228,7 @@ final class Core {
             try {
                 java.util.List<String> found = installer.recover(fullCatalog);
                 if (!found.isEmpty()) ai.audit.record("models", "app", "recuperados na pasta (SHA-256 conferido): " + String.join(", ", found));
-            } catch (java.io.IOException e) { ai.audit.record("models", "app", "recuperação na pasta falhou: " + e.getMessage()); }
+            } catch (java.io.IOException | RuntimeException e) { ai.audit.record("models", "app", "recuperação na pasta falhou: " + e.getMessage()); }
             Thread t = new Thread(this::unpack, "elx-fabrica");      // its own thread: copying the recognizer takes a while
             t.setPriority(Thread.MIN_PRIORITY + 1);
             t.start();
@@ -236,6 +240,20 @@ final class Core {
         ai.learning.setPaused(prefs.getBoolean("learning_paused", false));
         // Interrupted downloads are left PAUSED (resumable), never INSTALLED.
         for (ModelSpec s : fullCatalog) if (installer.state(s.id) == ModelInstaller.State.DOWNLOADING || installer.state(s.id) == ModelInstaller.State.VERIFYING) installer.markPaused(s);
+    }
+
+    /** An optional pack, only by a tap of the owner: data of the central, checked against the size and digest inside this app. */
+    private boolean pack(ModelSpec.Pack p, File target, ModelInstaller.PackSource.Progress progress) throws IOException {
+        if (!nexus.client.registered()) throw new IOException("conecte à NEXUS em Ajustes para baixar este pacote");
+        try { return nexus.client.pack(p.name, p.sha256, p.sizeBytes, target, progress::at); }
+        catch (tech.elonext.nexus.NexusException e) { throw new IOException(e.status == 404 ? "este pacote ainda não está na NEXUS" : Nexus.words(e), e); }
+    }
+
+    /** The voice used to come inside the app and now is optional: said once to whoever already used it, and nothing of theirs changed. */
+    static final String PACKS_MOVED = "voz_virou_pacote", PACKS_SEEN = "pacotes_conhecidos";
+    private void packsMoved() {
+        if (prefs.getBoolean(PACKS_SEEN, false)) return;
+        prefs.edit().putBoolean(PACKS_SEEN, true).putBoolean(PACKS_MOVED, prefs.getBoolean("setup_done", false) || prefs.contains("voice_last")).apply();
     }
 
     /** What came inside this app; empty in an edition without models. */

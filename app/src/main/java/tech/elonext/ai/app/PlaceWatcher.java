@@ -48,6 +48,9 @@ final class PlaceWatcher implements LocationListener {
 
     static boolean granted(Context c) { return c.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED; }
 
+    /** Only the approximate one was given: not enough for a place of 150 m. */
+    static boolean approximate(Context c) { return !granted(c) && c.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED; }
+
     static boolean enabled(Core core) { return core.prefs.getBoolean(PREF, true); }
 
     /** The core's view of location: permission, the request, and one fix for saving a place. */

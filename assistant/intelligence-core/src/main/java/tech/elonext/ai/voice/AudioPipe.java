@@ -64,6 +64,9 @@ public final class AudioPipe {
     /** Ends now: what was waiting is not delivered. Safe from any thread, more than once. */
     public void close() { synchronized (line) { closed = true; line.clear(); waiting = 0; line.notifyAll(); } }
 
+    /** The sound waiting is thrown away; what was to be done between the blocks still is. */
+    public void clear() { synchronized (line) { line.removeIf(o -> o instanceof float[]); waiting = dropped = 0; } }
+
     /** Samples written and not delivered yet. */
     public int waiting() { synchronized (line) { return waiting; } }
 

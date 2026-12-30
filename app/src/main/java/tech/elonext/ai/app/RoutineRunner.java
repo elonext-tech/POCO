@@ -91,11 +91,11 @@ public final class RoutineRunner extends BroadcastReceiver {
         List<String> steps = core.ai.routines.stepsOf(r);
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Rotinas", NotificationManager.IMPORTANCE_DEFAULT));
-        boolean notify = Reminders.canNotify(c);
+        boolean notify = Reminders.shown(c, CHANNEL);
         boolean onlyNotices = !steps.isEmpty();
         for (String s : steps) onlyNotices &= Routines.isNotice(s);
         if (onlyNotices && !notify) {
-            core.ai.routines.finished(r, false, "o ELONEXT está sem permissão de notificação");
+            core.ai.routines.finished(r, false, "os avisos das rotinas estão desligados no Android");
             return;
         }
         if (onlyNotices) {
@@ -113,8 +113,8 @@ public final class RoutineRunner extends BroadcastReceiver {
             return;
         }
         if (!notify) {
-            core.ai.routines.finished(r, false, "o ELONEXT está sem permissão de notificação");
-            core.ai.audit.record("routine", "sistema", "não avisada (sem permissão de notificação): " + r.describe());
+            core.ai.routines.finished(r, false, "os avisos das rotinas estão desligados no Android");
+            core.ai.audit.record("routine", "sistema", "não avisada (avisos desligados): " + r.describe());
             return;
         }
         PendingIntent run = PendingIntent.getActivity(c, 20_000 + (int) r.id,

@@ -109,7 +109,7 @@ final class VoiceScreen {
         switch (s) {
             case LISTENING: sub = "Fale naturalmente."; break;
             case ERROR: sub = problem == null ? "Toque no microfone para tentar de novo." : problem; break;
-            case ATTENTION: sub = "Diga \u201cconfirmo\u201d ou responda em Texto."; break;
+            case ATTENTION: sub = "Responda falando ou em Texto."; break;
             case RESPONDING: sub = muted ? "Resposta em texto" : "Apresentando a resposta"; break;
             case IDLE: case SILENT: sub = "Toque no microfone para falar."; break;
             default: sub = s.detail;

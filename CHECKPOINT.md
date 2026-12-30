@@ -1,5 +1,24 @@
 # Checkpoint do aplicativo
 
+## Agora: 0.22.0, operação Premium 9,5 (atualizado em 2026-12-30)
+
+- **Branch:** `claude/beautiful-cannon-i7wcnt` (POCO). NEXUS: `main` em `920b22a`, publicada.
+- **Pronto e provado, não refazer:** APK completo com os modelos do Git LFS (execução 52655853269); atualização 0.13.3 → 0.21 sem perder dados, em emulador (52644552975); Windows sem rede, no Actions (NEXUS 52644548103); central publicada, com `/v1/transcribe` e `/v1/packs`.
+- **Unido neste branch:** APK leve de 46 MB; escada de reconhecimento (pacote, celular, central com permissão, teclado); detector leve de nome dentro do APK; nome gravado 3 vezes; confirmação por toque conferida onde o sim é consumido; teste guiado "Testar neste celular"; 23 provas em emulador do Android 9 ao 16 (`aparelhos.yml`, marca `[aparelhos]` no commit).
+- **Detector leve, voz sintética no computador:** Elonext 100%, Jarvis 88%, Assistente 97%, IT 69%, nome gravado 93%; 0,24 disparo falso por hora. Falta medir com pessoas e no celular.
+- **Revisão independente:** união e nove correções das áreas fracas aprovadas em `a2ed255`. Atualização 0.13.3, 0.17.0 e 0.20.3 → 0.22 verde (52689864351).
+- **Android emulado, em `201d970` (execução 52714663051), 0 falhas:** 9 com 17 provas aprovadas; 12, 14, 15 e 16 com 19 cada. Sem prova ali: ouvir de verdade (o microfone só entrega zeros) e, no 15 e no 16, a abertura a frio (o Android religa o assistente antes). Medido sem placa de vídeo: abertura a frio de 1,3 a 1,4 s (12 e 14) e 2,5 s (9); memória de 116 a 160 MB parado e 345 a 361 MB ouvindo.
+- **Corrigido em `201d970`:** o aplicativo fechava no Android 8.1 a 10 ao registrar um modelo (instrução que o SQLite desses Android não tem; `JdbcDb` dos testes agora a recusa); a cápsula ficava aberta depois da fala com o microfone mudo. Aplicativo 198 e núcleo 1.284 testes, 0 falhas, 23 pulados.
+- **Windows:** PR 33 da central integrado (`7664039`); o instalador não foi publicado.
+- **Auditoria independente das 17 áreas (30/12/2026):** média 7,8; nenhuma área chega a 9 sem celular, computador e conta reais. Corrigido o que era código: aviso desligado no Android não conta mais como mostrado (rotinas, versão nova, sugestões, notícias); na central (PR 36), memória cheia aceita editar e apagar, e pausar no Windows não vira tocar. Aplicativo 199 e núcleo 1.284 testes, 0 falhas.
+- **Bloqueio externo (30/12/2026):** o GitHub não inicia mais o Actions deste repositório privado (cobrança: cota gratuita ou limite de gasto). Sem ele não há emulador, pacotes de voz em `/v1/packs` nem entrega ao assinador; a central, pública, continua. Última prova nas cinco versões: `201d970`; em `1f535f6` só a suíte local.
+- **ELONEXT TESTE 0.22.0 de `1f535f6`, montado e assinado fora do Actions com a chave de teste:** 46.167.374 bytes, SHA-256 `07c78fb61343b515be2b438c831ce88a353c0dc918aec316015d1e1c5bdd214e`. Aguarda o teste guiado do proprietário. PR 36 da central integrado (`051b5c8`).
+- **Falta, em ordem:** PR para a `main`; candidata, com os pacotes de voz publicados pela tarefa `pacotes` de `versao.yml`; uma assinatura.
+- **Só com o proprietário:** atualizar o assinador do Termux uma vez, antes da 0.22 (o antigo recusa o APK leve); teste guiado no celular; computador com Windows; entrar com Google e conferir o painel.
+- **Régua:** `docs/app/AUDITORIA-95.md`. Emulador e simulação valem até 8,5; 9 ou mais exige o ambiente real.
+
+## Histórico
+
 - **Atualizado:** 2026-12-29. Código em 0.21.0 (2100); a última instalação confirmada no celular é a 0.13.2.
 - **Objetivo:** ELONEXT como assistente para qualquer Android arm64, com o POCO X8 Pro só como primeiro aparelho de teste (`docs/app/APARELHOS.md`).
 - **Branch:** `claude/intelligent-wright-0x9t47`. O último commit é o topo do branch.

@@ -21,10 +21,10 @@ public final class BackgroundEngine {
     private static final Map<State, EnumSet<State>> ALLOWED = new EnumMap<>(State.class);
     static {
         allow(State.STOPPED, State.STARTING);
-        allow(State.STARTING, State.IDLE, State.LISTENING, State.RECOVERING, State.STOPPING);
+        allow(State.STARTING, State.IDLE, State.LISTENING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.IDLE, State.LISTENING, State.THINKING, State.SPEAKING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.LISTENING, State.IDLE, State.RECOGNIZING, State.THINKING, State.SPEAKING, State.PAUSED, State.RECOVERING, State.STOPPING);
-        allow(State.RECOGNIZING, State.IDLE, State.LISTENING, State.THINKING, State.PAUSED, State.RECOVERING, State.STOPPING);
+        allow(State.RECOGNIZING, State.IDLE, State.LISTENING, State.THINKING, State.SPEAKING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.THINKING, State.IDLE, State.LISTENING, State.SPEAKING, State.EXECUTING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.EXECUTING, State.THINKING, State.SPEAKING, State.IDLE, State.LISTENING, State.PAUSED, State.RECOVERING, State.STOPPING);
         allow(State.SPEAKING, State.IDLE, State.LISTENING, State.THINKING, State.PAUSED, State.RECOVERING, State.STOPPING);
@@ -87,12 +87,12 @@ public final class BackgroundEngine {
         Change c;
         List<Listener> ls;
         synchronized (this) {
-            if (state == State.STOPPED || state == State.STOPPING || state == State.STARTING) return false;
+            if (state == State.STOPPED || state == State.STOPPING) return false;
             boolean first = pausedBy.isEmpty();
             pausedBy.add(reason);
             if (!first || state == State.PAUSED) return true;
             // Work in progress ends where it is; listening comes back in the mode it had.
-            resumeTo = state == State.IDLE ? State.IDLE : State.LISTENING;
+            resumeTo = state == State.IDLE || state == State.STARTING ? State.IDLE : State.LISTENING;
             c = record(state, State.PAUSED, "pausa: " + reason);
             ls = new ArrayList<>(listeners);
         }
@@ -101,13 +101,16 @@ public final class BackgroundEngine {
     }
 
     /** Lifts one reason; returns the state the assistant resumed in, or PAUSED if another reason holds. */
-    public State resume(PauseReason reason) {
+    public State resume(PauseReason reason) { return resume(reason, null); }
+
+    /** Same, going first to {@code through}: with the microphone still closed, nobody is told that the assistant already hears. */
+    public State resume(PauseReason reason, State through) {
         Change c;
         List<Listener> ls;
         synchronized (this) {
             pausedBy.remove(reason);
             if (state != State.PAUSED || !pausedBy.isEmpty()) return state;
-            c = record(State.PAUSED, resumeTo, "fim da pausa: " + reason);
+            c = record(State.PAUSED, through != null && allowed(State.PAUSED, through) ? through : resumeTo, "fim da pausa: " + reason);
             ls = new ArrayList<>(listeners);
         }
         for (Listener l : ls) l.changed(c.from, c.to, c.why);

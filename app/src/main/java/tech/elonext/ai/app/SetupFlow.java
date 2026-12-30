@@ -120,16 +120,16 @@ final class SetupFlow {
             case 0: {
                 List<ModelSpec> missing = a.voiceParts();
                 if (core.factory.busy()) {
-                    question("Ouvir e falar", "As vozes e o reconhecimento já vieram no aplicativo. Estou colocando tudo no lugar, sem internet, e você pode seguir a configuração.");
+                    question("Ouvir e falar", "Estou colocando no lugar o que veio no aplicativo, sem internet. Você pode seguir a configuração.");
                     TextView done = Ui.muted(a, "");
                     Ui.add(box, done);
                     progress(done);
-                } else if (missing.isEmpty()) question("Ouvir e falar", "A voz já está instalada. Falta só você liberar o microfone; o som fica no aparelho.");
+                } else if (missing.isEmpty()) question("Ouvir e falar", "A voz sem internet já está instalada. Falta só você liberar o microfone; o som fica no aparelho.");
                 else {
-                    question("Ouvir e falar", "Para ouvir e falar sem internet, baixo as partes de voz uma vez (" + Ui.size(ModelPacks.bytes(missing)) + ").");
-                    Ui.add(box, Ui.button(a, "Baixar a voz", true, v -> { a.installAll(missing, "Voz"); a.toast("Baixando. Pode continuar a configuração."); }));
+                    question("Ouvir e falar", "Uso o reconhecimento e a voz do seu celular. Libere o microfone para falar comigo.");
+                    Ui.add(box, Ui.muted(a, "Se quiser, instale depois os pacotes de voz (" + Ui.size(MainActivity.downloads(missing)) + ") em Ajustes › Armazenamento: ouço os pedidos sem internet, atendo por qualquer nome e falo com as vozes próprias. São opcionais."));
                 }
-                if (!a.hasMic()) Ui.add(box, Ui.button(a, "Liberar o microfone", missing.isEmpty(), v -> a.withMic(this::draw)));
+                if (!a.hasMic()) Ui.add(box, Ui.button(a, "Liberar o microfone", true, v -> a.withMic(this::draw)));
                 break;
             }
             case 1: {
@@ -153,7 +153,7 @@ final class SetupFlow {
                 break;
             }
             case 2: {
-                question("Escolha a minha voz", "TITAN é grave e firme. NOVA é clara e acolhedora. As duas falam sem internet.");
+                question("Escolha a minha voz", core.voice().speechInstalled() ? "TITAN é grave e firme. NOVA é clara e acolhedora. As duas falam sem internet." : "Por enquanto falo com a voz do seu celular no jeito que você escolher. As vozes originais vêm no pacote Vozes TITAN e NOVA.");
                 VoiceProfile[] chosen = {core.voice().profile()};
                 float[] speed = {core.prefs.getFloat("voice_speed", 1f)};
                 TextView about = Ui.muted(a, chosen[0].detail);

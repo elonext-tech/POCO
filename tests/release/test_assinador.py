@@ -2,7 +2,7 @@
 
 Precisa do APK leve já compilado (ELX_APK), do apksigner.jar (ELX_APKSIGNER) e do JDK. Sem eles, os testes são pulados, e pulado não é aprovado.
 """
-import base64, hashlib, json, os, shutil, subprocess, tempfile, threading, time, unittest, zipfile
+import base64, hashlib, io, json, os, shutil, subprocess, tempfile, threading, time, unittest, zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -32,7 +32,7 @@ class Assinador(unittest.TestCase):
         c.cert_teste = sha(subprocess.run(["keytool", "-exportcert", "-keystore", d + "/teste.keystore", "-storepass", "android", "-alias", "androiddebugkey"], check=True, capture_output=True).stdout)
         # O mesmo teste serve às duas compilações: o canal vem do pacote de dentro do APK.
         with zipfile.ZipFile(APK) as z: c.canal = "beta" if "tech.elonext.ai.homologacao".encode("utf-16-le") in z.read("AndroidManifest.xml") else "stable"
-        c.ramo = "refs/heads/" + ("main" if c.canal == "stable" else "claude/intelligent-wright-0x9t47"); c.esperado = c.cert if c.canal == "stable" else c.cert_teste
+        c.ramo = "refs/heads/" + ("main" if c.canal == "stable" else "homologacao"); c.esperado = c.cert if c.canal == "stable" else c.cert_teste
         subprocess.run(["openssl", "genrsa", "-out", d + "/gh.pem", "2048"], check=True, capture_output=True)
         n = subprocess.run(["openssl", "rsa", "-in", d + "/gh.pem", "-noout", "-modulus"], check=True, capture_output=True, text=True).stdout.strip().split("=")[1]
         c.jwks = {"keys": [{"kid": "g1", "kty": "RSA", "n": b64(bytes.fromhex(n)), "e": "AQAB"}]}
@@ -79,11 +79,11 @@ class Assinador(unittest.TestCase):
 
     def leve_de_teste(s, extra=b""):
         """O APK de verdade com um catálogo de teste no lugar do dele, e a base completa que combina com ele."""
-        d = s.d.name; cat = json.dumps({"models": [{"id": "m1", "files": [{"path": "a.onnx", "sha256": sha(s.modelo), "sizeBytes": len(s.modelo)}]}]}).encode()
+        d = s.d.name; cat = json.dumps({"models": [{"id": "m1", "files": [{"path": "a.onnx", "sha256": sha(s.modelo), "sizeBytes": len(s.modelo)}]}, {"id": "p1", "pack": {"name": "p1"}, "files": [{"path": "a.onnx", "sha256": sha(s.modelo), "sizeBytes": len(s.modelo)}]}]}).encode()
         for nome, modelos in (("leve.apk", False), ("base.apk", True)):
             with zipfile.ZipFile(APK) as a, zipfile.ZipFile(f"{d}/{nome}", "w", zipfile.ZIP_DEFLATED) as z:
                 for i in a.infolist():
-                    if i.filename.startswith("assets/elonext") or i.filename.startswith("lib/") and "libelx" not in i.filename: continue
+                    if i.filename.startswith(("assets/elonext", "assets/modelos/")) or i.filename.startswith("lib/") and "libelx" not in i.filename: continue
                     z.writestr(i, cat if i.filename == "assets/models.json" else a.read(i))
                 z.writestr("assets/extra.bin", extra)
                 if modelos: z.writestr("assets/modelos/m1.d/a.onnx", s.modelo)
@@ -117,7 +117,7 @@ class Assinador(unittest.TestCase):
         s.poe(dado, version_code=99999); s.recusa("versão de dentro"); s.poe(dado); s.partes = {k: v[:-1] + b"?" for k, v in s.partes.items()}; s.recusa("pedaço chegou diferente")
 
     def test_um_aplicativo_nunca_sai_no_canal_do_outro(s):
-        dado = s.leve_de_teste(); s.java("preparar", s.d.name + "/base.apk", s.pasta); outro, ramo = ("beta", "refs/heads/claude/intelligent-wright-0x9t47") if s.canal == "stable" else ("stable", "refs/heads/main")
+        dado = s.leve_de_teste(); s.java("preparar", s.d.name + "/base.apk", s.pasta); outro, ramo = ("beta", "refs/heads/homologacao") if s.canal == "stable" else ("stable", "refs/heads/main")
         s.poe(dado, channel=outro); s.recusa("outra origem")
         s.poe(dado, s.prova(dado, ref=ramo, job_workflow_ref="elonext-tech/POCO/.github/workflows/versao.yml@" + ramo), channel=outro); s.recusa("não é o deste canal")
 
@@ -129,6 +129,20 @@ class Assinador(unittest.TestCase):
 
     def test_chave_ou_senha_errada_para_antes_de_baixar(s):
         s.poe(s.leve_de_teste()); os.makedirs(s.pasta, exist_ok=True); r = s.roda(cert="0" * 64); s.assertIn("não é a chave oficial", r.stderr); s.assertEqual(r.returncode, 1); r = s.roda(senha="errada"); s.assertIn("Confira o arquivo e a senha", r.stderr); s.assertEqual(s.publicadas, [])
+
+    def com_modelos(s, dado, extra=None):
+        """A compilação como sai desde a 0.22.0: o que é de dentro do aplicativo já veio nela."""
+        f = s.d.name + "/com.apk"
+        with open(f, "wb") as w: w.write(dado)
+        with zipfile.ZipFile(f, "a", zipfile.ZIP_DEFLATED) as z: z.writestr("assets/modelos/m1.d/a.onnx", s.modelo); [z.writestr(k, v) for k, v in (extra or {}).items()]
+        with open(f, "rb") as r: return r.read()
+
+    def test_a_compilacao_que_ja_traz_os_modelos_e_conferida_e_assinada_sem_configuracao(s):
+        dado = s.com_modelos(s.leve_de_teste()); os.makedirs(s.pasta, exist_ok=True); m = s.pasta + "/modelos.zip"; os.path.exists(m) and os.remove(m); s.poe(dado); r = s.roda(); s.assertEqual(r.returncode, 0, r.stderr); pronto = b"".join(s.envios[i] for i in sorted(s.envios))
+        with zipfile.ZipFile(io.BytesIO(pronto)) as z: s.assertEqual(z.read("assets/modelos/m1.d/a.onnx"), s.modelo); s.assertEqual(len(z.namelist()), len(set(z.namelist())))
+
+    def test_modelo_trocado_ou_pacote_opcional_dentro_da_compilacao_nao_passa(s):
+        dado = s.leve_de_teste(); certo, s.modelo = s.modelo, b"trocado"; s.poe(s.com_modelos(dado)); s.recusa("não é o do catálogo"); s.modelo = certo; s.poe(s.com_modelos(dado, {"assets/modelos/p1.d/a.onnx": certo})); s.recusa("não é o do catálogo")
 
     def test_modelo_diferente_do_catalogo_nao_entra(s):
         dado = s.leve_de_teste(); outro, s.modelo = s.modelo, b"trocado"; s.leve_de_teste(); r = s.java("preparar", s.d.name + "/base.apk", s.pasta); s.assertEqual(r.returncode, 0, r.stderr); s.modelo = outro; s.poe(dado); s.recusa("não é o do catálogo")
@@ -162,7 +176,7 @@ class Assinador(unittest.TestCase):
         with open(kit + "/SHA256SUMS", "w") as l: subprocess.run(["sha256sum", "assinador.jar", "apksigner.jar"], cwd=kit, check=True, stdout=l)
         env = {k: v for k, v in os.environ.items() if k not in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")} | {"HOME": casa, "ELX_SERVIDOR": s.url, "ELX_ALIAS": "teste", "ELX_OPCOES": f"-Delx.cert={s.cert} -Delx.cert.teste={s.cert_teste} -Delx.jwks={s.url}/jwks"}
         os.makedirs(casa + "/bin", exist_ok=True); agenda = casa + "/bin/termux-job-scheduler"; env["PATH"] = casa + "/bin:" + env["PATH"]
-        with open(agenda, "w") as l: l.write('#!/bin/bash\n[ -x "$4" ] && echo "Scheduling Job $2: $4 - response 1"\n')
+        with open(agenda, "w") as l: l.write('#!' + shutil.which("bash") + '\n[ -x "$4" ] && echo "Scheduling Job $2: $4 - response 1"\n')
         os.chmod(agenda, 0o700)
         def roda(*a, senha=SENHA): return subprocess.run(["bash", *a], input=senha + "\n", capture_output=True, text=True, env=env)
         r = roda(kit + "/configurar.sh", s.d.name + "/k.jks", s.d.name + "/base.apk", senha="errada"); s.assertNotEqual(r.returncode, 0); s.assertFalse(os.path.exists(casa + "/.elonext-assinador/senha"))

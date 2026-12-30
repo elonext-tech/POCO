@@ -43,6 +43,8 @@ public final class VoiceDiagnostics {
         public double wakeScore;
         /** Cosine against the enrolled owner; NaN when not measured (no enrollment, or too short to count). */
         public double speakerScore = Double.NaN;
+        /** The voice was compared with the owner's and matched. False also when nobody compared: too short, or heard by another recognizer. */
+        public boolean ownerChecked;
         public String intent = "";
         public double intentConfidence;
         public String result = "";
@@ -54,6 +56,8 @@ public final class VoiceDiagnostics {
         public boolean backchannel;
         public Stage failedAt = Stage.OK;
         public String reason = "";
+        /** No engine could listen to this turn, and why; empty when one did. Only for the screen of the moment. */
+        public String trouble = "";
 
         public double snrDb() { return speechDb - noiseDb; }
         public double realTimeFactor() { return speechMs <= 0 ? 0 : recognizeMs / (double) speechMs; }

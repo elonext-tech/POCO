@@ -69,6 +69,10 @@ public final class Intelligence implements AutoCloseable {
 
     /** The owner's central on their own computer (docs/CENTRAL.md), asked when nothing on the phone answers. */
     private volatile tech.elonext.ai.knowledge.CentralSource central;
+    private volatile java.util.function.BooleanSupplier noticesShown = () -> true;
+    /** Whether the phone will show a reminder when its time comes; asked when one is created, so the answer does not promise in vain. */
+    public void setNoticesShown(java.util.function.BooleanSupplier s) { noticesShown = s; }
+    private String silent(boolean timed) { return !timed || noticesShown.getAsBoolean() ? "" : " Mas o Android ainda não me deixa mostrar avisos. Libere em Ajustes › Permissões, senão ele não aparece na hora."; }
     public void setCentral(tech.elonext.ai.knowledge.CentralSource c) { central = c; }
 
     /** The app's online source (etapa 53); null when the app has none. */
@@ -471,19 +475,100 @@ public final class Intelligence implements AutoCloseable {
         synchronized (lock) {
             long t0 = clock.getAsLong();
             turn = new TurnState();
+            List<Asked> before = req.owner() ? questions(req.client, "") : Collections.<Asked>emptyList();
             Response r;
+            boolean outer = unchecked;
+            unchecked = outer || req.unchecked;
+            Runnable asItWas = unchecked && !outer ? waiting() : null;
             try {
                 r = afterDialogue(req, route(req, sink == null ? new Sink() {} : sink, t0));
+            } catch (NeedsTouch e) {
+                if (asItWas == null) throw e;     // the request that brought this one answers
+                asItWas.run();
+                asked = questions(req.client, "");
+                audit.record("voice", req.client, "o sim de uma voz não conferida pede toque");
+                return new Response(req.id, Response.Route.CLARIFY, "Para confirmar, toque em Confirmar na tela.", Response.TOUCH, 1, null, null, null, null, clock.getAsLong() - t0, null).withAsked(kept(asked, e.held));
             } catch (Exception e) {
                 guardian.failure("orchestrator", e.toString());
                 r = unable(req, t0, Answers.Unable.FAILED, "erro no processamento: " + e, normalizer.normalize(req.text), null, 0);
-            }
+            } finally { unchecked = outer; }
             askedBack = req.owner() && r.route == Response.Route.CLARIFY && pendingHeard == null && r.text.contains("?") && !r.text.endsWith("O que você quer fazer?");
             record(req, r);
             team.record(clock.getAsLong(), r, turn.dispatch);
-            return r;
+            if (!req.owner()) return r;
+            List<Asked> open = questions(req.client, r.text);
+            Asked mine = null;
+            for (Asked q : open) if (kept(before, q.held) == null) mine = q;
+            asked = open;
+            return r.withAsked(mine);
         }
     }
+
+    // ---- what waits for a yes or a no ----
+
+    /** Every question of the owner still open, the newest last. Read without the lock: a voice is checked while something is being answered. */
+    private volatile List<Asked> asked = Collections.emptyList();
+
+    private static Asked kept(List<Asked> l, Object held) { for (Asked q : l) if (q.held == held) return q; return null; }
+
+    /** The question that waits now, or null: nothing asked, already answered, or its time is over. */
+    public Asked asked() { List<Asked> l = asked; for (int i = l.size() - 1; i >= 0; i--) if (left(l.get(i)) > 0) return l.get(i); return null; }
+
+    /** How long, in milliseconds, the answer to this question still counts. */
+    public long left(Asked q) { return q == null || kept(asked, q.held) == null ? 0 : Math.max(0, q.until - clock.getAsLong()); }
+
+    /** The only list of what can wait for a yes: a new kind of question is added here, and every screen and the voice know it. */
+    private List<Asked> questions(String client, String text) {
+        List<Object[]> found = new ArrayList<>();   // {kind, held, until}
+        Object[] p = pendingAsk.get(client);
+        if (p != null && p[1] != null && ((Map<?, ?>) p[1]).size() == 1) found.add(new Object[] {Asked.Kind.APP, p, p[2]});
+        if ((p = pendingForget.get(client)) != null) found.add(new Object[] {Asked.Kind.FORGET, p, p[1]});
+        if ((p = pendingDevice.get(client)) != null) found.add(new Object[] {Asked.Kind.DEVICE, p, p[1]});
+        synchronized (pendingPlan) { p = pendingPlan.get(client); }
+        if (p != null) found.add(new Object[] {Asked.Kind.PLAN, p, p[1]});
+        if ((p = pendingOnline) != null) found.add(new Object[] {Asked.Kind.ONLINE, p, p[1]});
+        if ((p = pendingSend) != null) found.add(new Object[] {Asked.Kind.SEND, p, p[2]});
+        if ((p = owner.waitsForYes()) != null) found.add(new Object[] {Asked.Kind.LESSON, p[0], p[1]});
+        if ((p = owner.runner.waitsForYes(client)) != null) found.add(new Object[] {(Boolean) p[2] ? Asked.Kind.DOUBT : Asked.Kind.STEP, p[0], p[1]});
+        if ((p = pendingHeard) != null) found.add(new Object[] {Asked.Kind.HEARD, p, p[2]});
+        List<Asked> last = asked, old = new ArrayList<>(), fresh = new ArrayList<>();
+        for (Object[] f : found) {
+            Asked q = kept(last, f[1]);
+            if (q != null) old.add(q); else fresh.add(new Asked((Asked.Kind) f[0], text, (Long) f[2], f[1]));
+        }
+        old.sort(Comparator.comparingInt(last::indexOf));
+        old.addAll(fresh);
+        return old;
+    }
+
+    /** The request being handled, or the one that led to it, came from a voice nobody checked. */
+    private boolean unchecked;
+
+    /** Ends the turn at once and leaves every question as it was. Not an Exception: nothing on the way may take it for a failure. */
+    private static final class NeedsTouch extends Error {
+        private static final long serialVersionUID = 1;
+        final transient Object held;
+        NeedsTouch(Object held) { super("toque", null, false, false); this.held = held; }
+    }
+
+    /** Every yes that acts, erases or sends passes here, after the words were understood and before anything is done. */
+    void yesTo(Object held) { if (unchecked) throw new NeedsTouch(held); }
+
+    /** All that waits for an answer, to put back as it was. */
+    private Runnable waiting() {
+        Map<String, Object[]> ask = new HashMap<>(pendingAsk), forget = new HashMap<>(pendingForget), device = new HashMap<>(pendingDevice), goal = new HashMap<>(pendingGoal), plan;
+        synchronized (pendingPlan) { plan = new HashMap<>(pendingPlan); }
+        Object[] online = pendingOnline, send = pendingSend, heard = pendingHeard;
+        boolean back = askedBack;
+        Runnable steps = owner.runner.waiting(), lesson = owner.waiting();
+        return () -> {
+            again(pendingAsk, ask); again(pendingForget, forget); again(pendingDevice, device); again(pendingGoal, goal);
+            synchronized (pendingPlan) { again(pendingPlan, plan); }
+            pendingOnline = online; pendingSend = send; pendingHeard = heard; askedBack = back;
+            steps.run(); lesson.run();
+        };
+    }
+    private static <T> void again(Map<String, T> now, Map<String, T> before) { now.clear(); now.putAll(before); }
 
     /** Names the owner calls the assistant by ({@link WakeWord#DEFAULT_NAMES} until the app sets the chosen ones). */
     private volatile tech.elonext.ai.voice.WakeWord names = tech.elonext.ai.voice.WakeWord.fromList(null);
@@ -771,6 +856,7 @@ public final class Intelligence implements AutoCloseable {
             String said = normalizer.normalize(original);
             if ((Long) send[2] >= clock.getAsLong()) {
                 if (SEND_YES.matcher(said).matches()) {
+                    yesTo(send);
                     Response r = canTalk(req) ? send(req, sink, t0, (String) send[0], (String) send[1], Intents.CHAT, 1) : null;
                     return r != null ? r : needs(req, t0, Intents.CHAT, 1);
                 }
@@ -849,7 +935,7 @@ public final class Intelligence implements AutoCloseable {
             if (!o.ok()) return reply(req, t0, Response.Route.TOOL, "Não consegui criar o lembrete (" + o + ").", Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
             Matcher created = Pattern.compile("lembrete #(\\d+)").matcher(o.detail);
             if (created.find()) turn.reminderId = Long.parseLong(created.group(1));
-            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + args.get("title") + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + ".",
+            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + args.get("title") + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
                 Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
         }
 
@@ -906,6 +992,7 @@ public final class Intelligence implements AutoCloseable {
             Object[] p = pendingOnline;
             pendingOnline = null;
             if ((Long) p[1] >= clock.getAsLong() && ONLINE_YES.matcher(norm).matches()) {
+                yesTo(p);
                 audit.record("online", req.client, "pesquisa online autorizada pelo dono para esta pergunta");
                 onlineGrantOnce = true;
                 try { return handle(Request.text((String) p[0]), sink); } finally { onlineGrantOnce = false; }
@@ -1181,7 +1268,7 @@ public final class Intelligence implements AutoCloseable {
 
     /** Some question of the core still waits for this client's answer. */
     boolean asking(String client) {
-        synchronized (pendingPlan) { return pendingPlan.containsKey(client) || pendingDevice.containsKey(client) || pendingForget.containsKey(client) || pendingAsk.containsKey(client) || pendingGoal.containsKey(client) || pendingOnline != null; }
+        synchronized (pendingPlan) { return pendingPlan.containsKey(client) || pendingDevice.containsKey(client) || pendingForget.containsKey(client) || pendingAsk.containsKey(client) || pendingGoal.containsKey(client) || pendingOnline != null || pendingSend != null; }
     }
 
     /** The last turn, while it is recent, was free conversation: "continua" is about that answer. */
@@ -1516,6 +1603,7 @@ public final class Intelligence implements AutoCloseable {
             audit.record("device", req.client, "não confirmado: " + c.describe());
             return null;   // anything else (including "cancela") drops it
         }
+        yesTo(pending);
         return runDevice(req, t0, dx, c);
     }
 
@@ -2010,6 +2098,7 @@ public final class Intelligence implements AutoCloseable {
         Object[] pending = pendingForget.remove(who);
         if (pending != null && clock.getAsLong() <= (Long) pending[1] && CONFIRM.matcher(norm).matches()) {
             if (!req.can(Request.MEMORY_WRITE)) return denied(req, t0, "apagar memórias");
+            yesTo(pending);
             @SuppressWarnings("unchecked") List<Memory> list = (List<Memory>) pending[0];
             int n = memory.forgetAll(list);
             audit.record("memory", req.client, n + " memórias esquecidas em lote (confirmado)");
@@ -2537,7 +2626,7 @@ public final class Intelligence implements AutoCloseable {
             if (!o.ok()) return reply(req, t0, Response.Route.TOOL, "Não consegui criar o lembrete (" + o + ").", Intents.REMINDER, conf, null, Collections.singletonList("reminder.create: " + o));
             Matcher created = Pattern.compile("lembrete #(\\d+)").matcher(o.detail);
             if (created.find()) turn.reminderId = Long.parseLong(created.group(1));
-            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + title + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + ".",
+            return reply(req, t0, Response.Route.TOOL, "Lembrete criado: " + title + (when == null ? " (sem horário)" : " — " + fmt(when.toInstant().toEpochMilli())) + "." + silent(when != null),
                 Intents.REMINDER, 1, null, Collections.singletonList("reminder.create: " + o));
         }
         if (Intents.GREETING.equals(intent) && conf >= 0.5 && norm.split(" ").length <= 4) {
@@ -2687,7 +2776,7 @@ public final class Intelligence implements AutoCloseable {
         } finally { asking = null; }
     }
 
-    private static final Pattern SEND_YES = Pattern.compile("^(?:sim|pode|ok|certo|claro|envia|envie|manda|mande)(?:[, ]+(?:sim|pode|pode enviar|pode mandar|enviar|envia|envie|mandar|manda|mande|por favor))*$");
+    private static final Pattern SEND_YES = Pattern.compile("^(?:sim|confirmo|pode|ok|certo|claro|envia|envie|manda|mande)(?:[, ]+(?:sim|confirmo|pode|pode enviar|pode mandar|enviar|envia|envie|mandar|manda|mande|por favor))*$");
     /** The longest a written text may take: a translation of a page is slower than a lookup. */
     static final long TALK_MS = 30_000;
     /** Writing asked for by name: it is done, not looked up in the owner's passages. */
@@ -3145,6 +3234,7 @@ public final class Intelligence implements AutoCloseable {
             audit.record("plan", req.client, "não confirmado");
             return DECLINE_PLAN.matcher(norm).matches() ? reply(req, t0, Response.Route.RULE, "Tudo bem, não executei o plano.", "plan", 1, null, null) : null;
         }
+        yesTo(pending);
         if (pending[0] instanceof GoalPlanner.Goal) return runGoal(req, t0, (GoalPlanner.Goal) pending[0], sink);
         GoalPlanner.Plan gp = (GoalPlanner.Plan) pending[0];
         final DeviceCommands.Executor dx = deviceExec;
@@ -3269,7 +3359,7 @@ public final class Intelligence implements AutoCloseable {
                     Outcome o = executor.execute(new ToolCall("reminder.create", args, req.id + ":" + k, ToolCall.Origin.USER_RULE), (a, b) -> false);
                     if (!o.ok()) return Outcome.of(Outcome.Status.FAILED, "não consegui criar (" + o + ")");
                     tools.add("reminder.create: " + o);
-                    done = s.due == null ? "Checklist anotado: " + s.text : "Lembrete criado: " + s.text + " — " + fmt(s.due);
+                    done = s.due == null ? "Checklist anotado: " + s.text : "Lembrete criado: " + s.text + " — " + fmt(s.due) + (noticesShown.getAsBoolean() ? "" : "." + silent(true));
                 }
                 sink.progress(finished.incrementAndGet() / (float) total);
                 return Outcome.of(Outcome.Status.COMPLETED, done);

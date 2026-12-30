@@ -5,5 +5,7 @@
         <activity android:name=".TestEntry" android:exported="true" android:permission="android.permission.DUMP"
             android:excludeFromRecents="true" android:taskAffinity="" android:turnScreenOn="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Mesma proteção: o pedido falado e o estado, sem abrir tela. -->
+        <receiver android:name=".TestProbe" android:exported="true" android:permission="android.permission.DUMP" />
     </application>
 </manifest>

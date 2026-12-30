@@ -25,6 +25,9 @@ public final class Island {
         until = now + (r == RobotState.SUCCESS ? SUCCESS_MS : r == RobotState.ERROR ? ERROR_MS : 120_000);
     }
 
+    /** The question that waits is shown again, for the time it still has. */
+    public void waits(long now, long left) { outcome = RobotState.ATTENTION; until = now + left; }
+
     /** What to show now; IDLE means leave the top of the phone alone. */
     public GhostState now(long now) {
         if (outcome != null && now >= until) outcome = null;

@@ -45,6 +45,10 @@ public final class TestEntry extends Activity {
                 for (int n = 1; n < 30; n++) a.robot.postDelayed(() -> a.robot.level(level), 60L * n);
             }, 700);
         }
+        // A mesma chamada da chave "Segundo plano" e do robô: o Android só deixa abrir o microfone a partir de uma tela.
+        else if ("continua".equals(i.getStringExtra("escuta"))) then = MainActivity::activate;
+        else if ("conversa".equals(i.getStringExtra("escuta"))) then = a -> a.talk(true);
+        else if (i.getStringExtra("tela") != null) { String t = i.getStringExtra("tela"); then = a -> a.show(t); }
         else if (i.getBooleanExtra("rolar", false)) then = a -> { ScrollView s = scroll(a.getWindow().getDecorView()); if (s != null) s.scrollBy(0, s.getHeight() * 2 / 5); };
         else then = a -> { };
         MainActivity.onFront = a -> { a.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); then.accept(a); };

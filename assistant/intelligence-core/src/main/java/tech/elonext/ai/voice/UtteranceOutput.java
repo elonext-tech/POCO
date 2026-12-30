@@ -17,13 +17,15 @@ public final class UtteranceOutput implements SpokenOutput {
         /** Nothing left to say: give the audio focus back. */
         default void idle() {}
         default void close() {}
+        /** Whether it reports the start of each utterance ({@link UtteranceOutput#started}); otherwise being accepted counts as heard. */
+        default boolean tellsStart() { return false; }
     }
 
     private final Engine engine;
     private final SpeechOutput.Listener listener;
     private final Set<String> pending = new LinkedHashSet<>();
     private long generation, next;
-    private boolean speaking, closed, reported;
+    private boolean speaking, closed, reported, sounding, over;
     private final Object reports = new Object();
     private float speed = 1f, volume = 1f;
 
@@ -41,17 +43,23 @@ public final class UtteranceOutput implements SpokenOutput {
             String id = gen + ":" + next++;
             pending.add(id);
             accepted = engine.speak(id, c.text, c.pauseAfterMs, SpeechOutput.effectiveSpeed(speed, c.speedFactor), volume);
-            if (accepted) speaking = true; else pending.remove(id);
+            if (accepted) { speaking = true; if (!engine.tellsStart()) sounding = true; } else pending.remove(id);
         }
         report();
         if (!accepted) { listener.onError("a voz do aparelho não falou"); finished(""); }
+    }
+
+    /** The sound of this utterance began: until here the engine may still have been opening. */
+    public void started(String id) {
+        synchronized (this) { if (!pending.contains(id)) return; sounding = true; }
+        report();
     }
 
     /** The engine finished, dropped or failed this utterance. */
     public void finished(String id) {
         synchronized (this) {
             pending.remove(id);
-            if (speaking && pending.isEmpty()) { speaking = false; engine.idle(); }
+            if (speaking && pending.isEmpty()) { speaking = sounding = false; over = true; engine.idle(); }
         }
         report();
     }
@@ -59,8 +67,9 @@ public final class UtteranceOutput implements SpokenOutput {
     /** Tells the listener the state as it is now, one report at a time, so a late "started" never follows its "finished". */
     private void report() {
         synchronized (reports) {
-            boolean now = speaking();
-            if (now == reported) return;
+            boolean now, ended;
+            synchronized (this) { now = sounding; ended = over; over = false; }
+            if (now == reported && !(ended && !now)) return;     // an answer that ended before any sound also ends
             reported = now;
             listener.onSpeaking(now);
         }

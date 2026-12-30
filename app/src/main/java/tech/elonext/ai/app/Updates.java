@@ -187,7 +187,7 @@ final class Updates {
     }
     /** Each version is announced once. */
     void tell(NexusUpdate u) {
-        if (!Reminders.canNotify(app) || core.prefs.getLong(TOLD, 0) >= u.versionCode) return;
+        if (!Reminders.shown(app, CHANNEL) || core.prefs.getLong(TOLD, 0) >= u.versionCode) return;
         core.prefs.edit().putLong(TOLD, u.versionCode).apply();
         note(app, "ELONEXT " + u.versionName + " disponível", "Toque para ver as novidades e atualizar.", PendingIntent.getActivity(app, 14, new Intent(app, MainActivity.class).putExtra("screen", "atualizacoes"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
     }

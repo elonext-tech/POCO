@@ -16,7 +16,15 @@ public final class JdbcDb implements Db, AutoCloseable {
 
     public static JdbcDb memory() { return new JdbcDb("jdbc:sqlite::memory:"); }
 
+    /** The SQLite of Android 8.1 to 10 is 3.19 to 3.22: what came later works here and closes the app there. */
+    private static final java.util.regex.Pattern NEWER = java.util.regex.Pattern.compile(
+        "(?i)ON\\s+CONFLICT\\s*(\\([^)]*\\)\\s*)?DO\\b|\\bRETURNING\\b|\\bOVER\\s*\\(|\\bRENAME\\s+COLUMN\\b|\\bDROP\\s+COLUMN\\b|\\bNULLS\\s+(FIRST|LAST)\\b|\\bIIF\\s*\\(|\\bGENERATED\\s+ALWAYS\\b|\\bVACUUM\\s+INTO\\b|->>|\\bMATERIALIZED\\b|\\b(FULL|RIGHT)\\s+(OUTER\\s+)?JOIN\\b|\\bUPDATE\\s+\\w+\\s+SET\\b[^()]*\\bFROM\\b|\\bIS\\s+(NOT\\s+)?DISTINCT\\b");
+
+    /** Only to build an old database for a test: the app never says this. */
+    void workshop(String sql) { try (Statement s = c.createStatement()) { s.execute(sql); } catch (SQLException e) { throw new RuntimeException(e); } }
+
     private PreparedStatement prepare(String sql, Object... args) throws SQLException {
+        if (NEWER.matcher(sql).find()) throw new SQLException("o Android 10 ou anterior não entende");
         PreparedStatement s = c.prepareStatement(sql);
         for (int i = 0; i < args.length; i++) s.setObject(i + 1, args[i]);
         return s;

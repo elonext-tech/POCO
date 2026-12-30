@@ -84,7 +84,7 @@ public final class DeviceTools {
             ArgSpec.oneOf("action", true, "look", "read", "switch", "close", "gestures_on", "gestures_off", "presence"), ArgSpec.oneOf("lens", false, "front", "back"), ArgSpec.text("question", false, 200), ArgSpec.bool("vague", false));
         add(Kind.SCREEN_LOOK, "Ler a tela", Risk.READ_ONLY, "Lê a tela uma vez, com o pedido do Android a cada uso", "o que tem na minha tela", "Autorização do Android a cada uso", false, ArgSpec.oneOf("action", true, "look", "read"));
         add(Kind.SOUND, "Sons do ambiente", Risk.READ_ONLY, "Escuta alguns segundos, diz que som é e não guarda nada", "que barulho é esse?", "Microfone, só na hora", false, ArgSpec.text("about", false, 60));
-        add(Kind.SCREEN, "Telas do ELONEXT", Risk.REVERSIBLE, "Abre ou fecha uma tela do próprio aplicativo", "abre minhas memórias", "", true, ArgSpec.text("screen", true, 40));
+        add(Kind.SCREEN, "Telas do ELONEXT", Risk.REVERSIBLE, "Abre ou fecha uma tela do próprio aplicativo", "abre minhas memórias", "", true, ArgSpec.text("screen", true, 40), ArgSpec.oneOf("whose", false, "either"));
         add(Kind.PROFILE, "Perfil de desempenho", Risk.REVERSIBLE, "Troca o modo do ELONEXT", "modo economia", "", true, ArgSpec.text("profile", true, 16, "[A-Z]+"), ArgSpec.text("label", true, 24));
         add(Kind.HOME, "Casa inteligente", Risk.REVERSIBLE, "Luzes, tomadas, ventilador e cenas que você autorizou; portão, fechadura e alarme pedem confirmação", "acende a luz da sala", "", true,
             ArgSpec.oneOf("op", true, "on", "off", "state", "open", "close", "lock", "unlock", "arm", "disarm", "set"), ArgSpec.text("kind", true, 12, "[a-z]+"), ArgSpec.text("noun", false, 40),

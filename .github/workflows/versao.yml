@@ -1,11 +1,17 @@
-# Código aprovado → compilação → testes → central. A assinatura acontece no computador que guarda a chave (tools/release/assinador).
-# main gera o ELONEXT (canal Stable); o ramo de trabalho, o ELONEXT TESTE (canal Beta), que é outro aplicativo e tem outra chave. Um teste que falha para tudo: nada chega à central.
+# Código → testes → APK-base → APK completo, com os modelos de voz dentro → central. A assinatura acontece onde está a chave (tools/release/assinador).
+# main gera o ELONEXT; homologacao, o ELONEXT TESTE, que é outro aplicativo e tem outra chave. Os demais ramos só conferem: nada deles vai à central.
+# Entrar na main não entrega o oficial: isso só acontece por "Run workflow", com a aprovação marcada. Um teste que falha para tudo.
 name: Versão
 on:
   push:
-    branches: [main, claude/intelligent-wright-0x9t47]
-    paths: ['app/**', 'assistant/**', 'gradle/**', '*.gradle.kts', 'gradle.properties', 'tools/release/*.py', '.github/workflows/versao.yml']
+    branches: [main, homologacao, 'claude/**']
+    paths: ['app/**', 'assistant/**', 'gradle/**', '*.gradle.kts', 'gradle.properties', 'tools/release/**', 'tests/release/**', '.github/workflows/versao.yml']
   workflow_dispatch:
+    inputs:
+      oficial_aprovado:
+        description: Só na main. O dono aprovou esta versão para assinar com a chave oficial e publicar
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -32,7 +38,7 @@ jobs:
       - name: Testes e análise do aplicativo
         run: ./gradlew --console=plain :app:testDebugUnitTest :app:lintDebug
       - name: Compilação de entrega
-        run: ./gradlew --console=plain -PelonextUnsigned ":app:assemble${TIPO^}" && cp "app/build/outputs/apk/$TIPO/app-$TIPO-unsigned.apk" saida/elonext.apk
+        run: ./gradlew --console=plain -PelonextUnsigned ":app:assemble${TIPO^}" && python3 tools/release/completar.py "app/build/outputs/apk/$TIPO/app-$TIPO-unsigned.apk" build/modelos saida/elonext.apk --baixar
       - name: Conferência da entrega
         run: |
           "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging saida/elonext.apk | tee saida/badging.txt | head -3
@@ -41,11 +47,72 @@ jobs:
           "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump xmltree --file AndroidManifest.xml saida/elonext.apk > saida/manifesto.txt
           ! grep -E "BIND_NOTIFICATION_LISTENER_SERVICE|BIND_ACCESSIBILITY_SERVICE|READ_SMS|RECEIVE_SMS" saida/manifesto.txt
           ELX_APK=saida/elonext.apk python3 -m unittest discover -s tests/release
+      # O produto: leve, com o indispensável dentro. É ele que o assinador assina.
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with: { name: compilacao, path: saida/, retention-days: 7, if-no-files-found: error }
-  # Só este trabalho pode se identificar à central, e ele não roda nada da compilação.
-  entregar:
+        with: { name: apk-leve, path: saida/, retention-days: 7, if-no-files-found: error }
+  # Monta os pacotes opcionais que a NEXUS serve e confere cada um com o catálogo de dentro do APK. Os modelos vêm dos originais públicos e ficam em cache.
+  # No ramo de trabalho sai também um ELONEXT TESTE com tudo dentro, só para experimentar sem a NEXUS.
+  completo:
     needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        id: guardados
+        with: { path: modelos, key: "modelos-${{ hashFiles('app/src/main/assets/models.json', 'tools/release/modelos/refazer.py') }}" }
+      - name: Modelos conferidos com o catálogo
+        run: |
+          # Já medidos e guardados no LFS; o SHA-256 do catálogo confere cada um. Nada é refeito aqui.
+          git -c lfs.fetchexclude= lfs pull --include='tools/release/modelos/guardados/**'
+          python3 tools/release/modelos/refazer.py modelos obra && rm -rf obra
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: steps.guardados.outputs.cache-hit != 'true'
+        with: { path: modelos, key: "${{ steps.guardados.outputs.cache-primary-key }}" }
+      - name: Pacotes opcionais, iguais aos do catálogo
+        run: |
+          python3 tools/release/pacotes.py modelos pacotes; cd pacotes && sha256sum -- *.zip | tee SHA256SUMS
+          { echo "| Pacote | Bytes |"; echo "|---|---|"; for f in *.zip; do echo "| $f | $(stat -c %s "$f") |"; done; echo; cat SHA256SUMS; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: pacotes-opcionais, path: pacotes/, retention-days: 7, compression-level: 0, if-no-files-found: error }
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: { name: apk-leve, path: saida }
+      - name: APK leve alinhado e, no ramo de trabalho, o ELONEXT TESTE com tudo
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "build-tools;37.0.0" > /dev/null || true
+          b="$ANDROID_HOME/build-tools/37.0.0"; nome=ELONEXT; [ "$TIPO" = release ] || nome=ELONEXT-TESTE; mkdir prontos
+          python3 tools/release/completar.py --conferir saida/elonext.apk
+          "$b/zipalign" -P 16 4 saida/elonext.apk "prontos/$nome-sem-assinatura.apk"
+          if [ "$TIPO" = debug ]; then
+            python3 tools/release/completar.py saida/elonext.apk modelos junto.apk --tudo
+            python3 tools/release/completar.py --conferir junto.apk --tudo
+            "$b/zipalign" -P 16 4 junto.apk "prontos/$nome-completo-sem-assinatura.apk"; rm junto.apk
+          fi
+          for f in prontos/*.apk; do "$b/zipalign" -c -P 16 4 "$f"; done
+          cd prontos && sha256sum -- *.apk | tee SHA256SUMS && { echo "| Arquivo | Bytes |"; echo "|---|---|"; for f in *.apk; do echo "| $f | $(stat -c %s "$f") |"; done; echo; cat SHA256SUMS; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with: { name: apks-sem-assinatura, path: prontos/, retention-days: 5, compression-level: 0, if-no-files-found: error }
+  # Os pacotes sobem antes do aplicativo: ninguém recebe uma versão que oferece um download que a central não tem.
+  # Só este trabalho e o de baixo podem se identificar à central, e eles não rodam nada da compilação.
+  pacotes:
+    needs: completo
+    if: github.ref == 'refs/heads/homologacao' || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.oficial_aprovado)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
+        with: { name: pacotes-opcionais, path: pacotes }
+      - run: python3 tools/release/enviar_pacotes.py "$SERVIDOR" pacotes "$CANAL"
+        env: { CANAL: "${{ github.ref == 'refs/heads/main' && 'stable' || 'beta' }}" }
+  entregar:
+    needs: [compilar, completo, pacotes]
+    if: github.ref == 'refs/heads/homologacao' || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.oficial_aprovado)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -55,5 +122,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with: { persist-credentials: false }
       - uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3
-        with: { name: compilacao, path: saida }
+        with: { name: apk-leve, path: saida }
       - run: python3 tools/release/enviar.py "$SERVIDOR" saida/elonext.apk saida/versao.json

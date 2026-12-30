@@ -79,4 +79,16 @@ class AudioPipeTest {
         p.join(5000);
         assertEquals("[modelo]", why.toString());
     }
+
+    @Test void whatWaitsCanBeThrownAwayWithoutLosingWhatHadToBeDone() throws Exception {
+        CountDownLatch hold = new CountDownLatch(1), ran = new CountDownLatch(1);
+        Ear ear = new Ear(hold);
+        AudioPipe p = new AudioPipe(16000, ear);
+        p.write(block(100, 1), 100); assertTrue(ear.first.await(5, TimeUnit.SECONDS));
+        p.write(block(100, 2), 100); p.run(ran::countDown); p.clear(); p.write(block(100, 3), 100);
+        assertEquals(100, p.waiting());
+        hold.countDown(); assertTrue(ran.await(5, TimeUnit.SECONDS));
+        p.end(ear.end::countDown); assertTrue(ear.end.await(5, TimeUnit.SECONDS));
+        assertEquals(List.of("1x100", "3x100"), ear.got);
+    }
 }

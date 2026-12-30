@@ -15,10 +15,25 @@ final class Launcher {
 
     /** True when Android lets this app open a screen right now. */
     static boolean allowed(Context c) {
-        if (Build.VERSION.SDK_INT < 29 || MainActivity.visible || VisionActivity.open != null || AssistantService.active() || Settings.canDrawOverlays(c)) return true;
+        return Build.VERSION.SDK_INT < 29 || Settings.canDrawOverlays(c) || inFront(c);
+    }
+
+    private static boolean inFront(Context c) {
+        if (MainActivity.visible || VisionActivity.open != null || AssistantService.active()) return true;
         ActivityManager.RunningAppProcessInfo me = new ActivityManager.RunningAppProcessInfo();
         ActivityManager.getMyMemoryState(me);
         return me.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
+    }
+
+    /** Outside the app, HyperOS and MIUI also want their own "abrir janelas em segundo plano", and there is no public way to read it. */
+    static boolean mayBeDropped(Context c) { return PhoneRead.maker() == tech.elonext.ai.agent.PhoneMaker.XIAOMI && !inFront(c); }
+
+    /** Where to allow it, said once. */
+    static String windows(Context c) {
+        android.content.SharedPreferences p = c.getSharedPreferences("elonext", Context.MODE_PRIVATE);
+        if (p.getBoolean("told_windows", false)) return "";
+        p.edit().putBoolean("told_windows", true).apply();
+        return " Para eu abrir direto neste celular, vá em Configurações › Apps › ELONEXT › Outras permissões e libere abrir janelas em segundo plano.";
     }
 
     /** How the owner lets it open things directly, as the end of an answer; "" when there is nothing to offer. */

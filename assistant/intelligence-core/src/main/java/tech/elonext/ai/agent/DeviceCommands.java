@@ -391,11 +391,17 @@ public final class DeviceCommands {
     /** A request to the house; locks, gates, the garage and the alarm ask for the owner's confirmation. */
     public static Command home(Map<String, String> args) { return new Command(Kind.HOME, args, tech.elonext.ai.home.HomePhrases.sensitive(args)); }
 
+    /** "Abre as configurações", without saying whose: ELONEXT's inside it, the phone's when another app is in front. */
+    public static Command where(Command c, boolean inside) { return !inside && "either".equals(c.arg("whose")) ? of(Kind.SETTINGS, "panel", "geral") : c; }
+
     private static Command exact(String raw) {
         String t = Entities.digits(raw);
         Matcher m;
         if ((m = SCREEN.matcher(t)).matches())
-            return new Command(Kind.SCREEN, Collections.singletonMap("screen", m.group(2) != null ? "Início" : screen(m.group(1))), false);
+        {
+            Command own = new Command(Kind.SCREEN, Collections.singletonMap("screen", m.group(2) != null ? "Início" : screen(m.group(1))), false);
+            return "configuracoes".equals(m.group(1)) || "ajustes".equals(m.group(1)) ? own.with("whose", "either") : own;
+        }
         if ((m = PROFILE.matcher(t)).matches()) {
             String w = m.group(1), p = w.startsWith("trab") ? "WORK" : w.startsWith("desc") ? "REST" : w.startsWith("econ") ? "ECONOMIC"
                 : w.equals("gamer") || w.equals("jogo") ? "GAMER" : w.startsWith("auto") ? "AUTO" : w.startsWith("avanc") || w.equals("maximo") ? "ADVANCED" : "SMART";

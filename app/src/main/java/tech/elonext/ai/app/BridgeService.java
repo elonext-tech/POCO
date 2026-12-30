@@ -61,7 +61,7 @@ public final class BridgeService extends Service {
 
     /** The official JARVIS is waiting for the owner: say so instead of leaving the request hidden in Ajustes › Privacidade › Aplicativos conectados. */
     private synchronized void announceRequest(String pkg) {
-        if (announced || !Reminders.canNotify(this)) return;
+        if (announced || !Reminders.shown(this, CHANNEL)) return;
         announced = true;
         android.app.NotificationManager nm = getSystemService(android.app.NotificationManager.class);
         nm.createNotificationChannel(new android.app.NotificationChannel(CHANNEL, "Pedidos de conexão", android.app.NotificationManager.IMPORTANCE_DEFAULT));

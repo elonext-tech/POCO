@@ -21,7 +21,7 @@ import java.util.regex.*;
 final class OwnerRequests {
     private static final long ASK_MS = 180_000L;
     private static final String NOUN = "(?:comando|habilidade|atalho|procedimento)", ANY = "(?:comando|habilidade|atalho|procedimento|rotina)";
-    private static final Pattern YES = Pattern.compile("^(?:(?:sim|isso|pode|guarda|guarde|guardar|salva|salve|salvar|confirmo|confirmado|certo|ok|beleza|claro|aprende|aprenda|quero|troca|troque|trocar|mesmo|com certeza|por favor)(?: |$))+$");
+    static final Pattern YES = Pattern.compile("^(?:(?:sim|isso|pode|guarda|guarde|guardar|salva|salve|salvar|confirmo|confirmado|certo|ok|beleza|claro|aprende|aprenda|quero|troca|troque|trocar|mesmo|com certeza|por favor)(?: |$))+$");
     private static final Pattern NO = Pattern.compile("^(?:nao|cancela|cancelar|cancele|deixa(?: para la| quieto)?|esquece|nao precisa|nao quero|agora nao|melhor nao|para|pare)(?: (?:isso|obrigad[oa]|nao|guarda|guarde|agora|precisa))*$");
     private static final Pattern ALIAS = Pattern.compile("^(?:quando|se|sempre que) eu (?:disser|falar|escrever) \"?(.{1,40}?)\"?,? (?:é|eh)(?: igual a| o mesmo que)?(?: o| a| um| uma)? \"?([^\"]{2,60})\"?$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern ALIASES = Pattern.compile("^(?:quais|que|lista|liste|mostra|mostre)(?: sao)?(?: os| meus| os meus)? apelidos(?: (?:que )?(?:voce|eu) .*)?$");
@@ -72,6 +72,10 @@ final class OwnerRequests {
     private long diagnosedAt = Long.MIN_VALUE / 2;
 
     OwnerRequests(Intelligence ai) { this.ai = ai; runner = new StepRunner(ai); }
+
+    /** What was taught and waits only for the yes: {draft, until}; null while a part is still missing. */
+    Runnable waiting() { Draft d = draft; return () -> draft = d; }
+    Object[] waitsForYes() { Draft d = draft; return d == null || d.name == null || d.parts == null || d.gap() >= 0 ? null : new Object[] {d, d.until}; }
 
     private Response say(Request req, long t0, String intent, String text) { return ai.reply(req, t0, Response.Route.RULE, text, intent, 1, null, null); }
     private Response ask(Request req, long t0, String intent, String text) { return ai.reply(req, t0, Response.Route.CLARIFY, text, intent, 1, null, null); }
@@ -246,7 +250,9 @@ final class OwnerRequests {
             d.parts = new ArrayList<>(d.parts); d.parts.set(gap, full); d.tries = Math.max(1, d.tries);
             return next(req, t0, d);
         }
-        return YES.matcher(norm).matches() ? store(req, t0, d) : null;   // anything else is a new request; nothing was stored
+        if (!YES.matcher(norm).matches()) return null;   // anything else is a new request; nothing was stored
+        ai.yesTo(d);
+        return store(req, t0, d);
     }
 
     /** One more chance; a question or another command is not an answer and is attended instead. */

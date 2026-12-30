@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- O pacote de teste é outro aplicativo: serve de "aplicativo da frente", de vídeo em tela cheia e de tocador de música. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <application android:label="Vizinho" android:theme="@android:style/Theme.Material.Light.NoActionBar" tools:ignore="MissingApplicationIcon">
+        <activity android:name="tech.elonext.ai.app.Vizinho" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|screenLayout">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+    </application>
+</manifest>
