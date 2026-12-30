@@ -211,6 +211,7 @@ final class VoiceStack {
         ears = new EarLadder(this::toUs, android.os.SystemClock::elapsedRealtime, pack, phoneEars.ear(true), phoneEars.ear(false),
             new tech.elonext.ai.nexus.NexusEar(() -> core.nexus.client, () -> Nexus.voiceAllowed(prefs)));
         phoneEars.changed = ears::refresh;
+        phoneEars.names = this::spokenNames;
         core.ioThread.execute(this::checkPhone);
         diagnostics.restore(prefs.getString(TURNS, null));     // Android may have ended the app: what failed before is still explained
         String p = prefs.getString("voice_pron", "");
@@ -288,7 +289,7 @@ final class VoiceStack {
         String problem = null;
         recording = true;
         try {
-            stop();
+            makeRoom();
             for (int i = 1; i <= tech.elonext.ai.voice.WakeExamples.FEWEST; i++) {
                 ui.onStep("Gravação " + i + " de " + tech.elonext.ai.voice.WakeExamples.FEWEST + ". Quando o celular vibrar, diga “" + name + "”.", false);
                 Thread.sleep(prepareMs);
@@ -651,7 +652,7 @@ final class VoiceStack {
     private SpokenOutput phoneVoice() {
         synchronized (speechLock) {
             if (phone == null) phone = SystemVoice.create(core.context, phoneListener, this::cut, this::unheard,
-                () -> { tech.elonext.ai.voice.VoiceProfile t = trying; return VoiceManner.of(t != null ? t : profile(), core.ai.personality().profile); }, () -> prefs.getBoolean(NETWORK_VOICE, false));
+                () -> { tech.elonext.ai.voice.VoiceProfile t = trying; return VoiceManner.of(t != null ? t : profile(), core.ai.personality().profile); }, () -> prefs.getBoolean(NETWORK_VOICE, false), rms -> view.onSpeakLevel(rms));
             phone.setSpeed(prefs.getFloat("voice_speed", 1.0f));
             phone.setVolume(prefs.getFloat("voice_volume", 1.0f));
             return phone;
@@ -1243,6 +1244,8 @@ final class VoiceStack {
     boolean inUse() { return listening() || busy || speaking() || recording; }
     private volatile boolean recording;
 
+    /** Before a recording of its own. A pause of the owner already has the microphone closed and stays a pause: turned into "stopped", coming back to the app would open it. */
+    private void makeRoom() { if (pausedByOwner() && !listening()) silence(); else stop(); }
     /** A recording of its own ended. If the voice was turned off meanwhile, its notification must not say it still listens. */
     private void recorded() {
         recording = false;
@@ -1525,7 +1528,7 @@ final class VoiceStack {
             } finally { synchronized (speechLock) { if (turns.get() == turn) busy = false; } }     // a newer request keeps it; after it was handed over: before, the service could end with the answer still on its way
             core.warm(false);                     // this turn is read now, while the answer is spoken
             if (!speaking()) settle(r != null ? "resposta entregue" : "falha ao responder");
-            Reminders.schedule(core.context);
+            Reminders.after(core.context);
         });
     }
 
@@ -1654,7 +1657,7 @@ final class VoiceStack {
         boolean wasListening = listening() && handsFree;
         recording = true;
         try {
-            stop();
+            makeRoom();
             float[] take = recordTake(ui);
             VoiceEnrollment.Result r = VoiceEnrollment.enroll(take, embedder(), SPEAKER_THRESHOLD, SPEAKER);
             if (!r.ok()) { ui.onProblem(r.problem, r.quality); return; }
@@ -1708,7 +1711,7 @@ final class VoiceStack {
         Calibration c = null;
         recording = true;
         try {
-            stop();
+            makeRoom();
             float[] noise = record(3, "Fique em silêncio por 3 segundos…", ui::onStep);
             float[] speech = record(5, "Agora fale normalmente, da distância de costume: \"Elonext, qual é a previsão para amanhã?\"", ui::onStep);
             c = Calibration.measure(noise, speech);
@@ -1733,7 +1736,7 @@ final class VoiceStack {
         recording = true;
         try {
             for (int i = 0; i < 80 && speaking(); i++) Thread.sleep(100);
-            stop();
+            makeRoom();
             float[] pcm = record(tech.elonext.ai.voice.AmbientSounds.RECORD_SECONDS, "", s -> { });
             try (SpeechEngines.SoundTagger tagger = SherpaVoice.sounds(new File(dir), 2)) {
                 said = tech.elonext.ai.voice.AmbientSounds.answer(tagger.tag(pcm, 16000), Levels.rmsDb(pcm), about);

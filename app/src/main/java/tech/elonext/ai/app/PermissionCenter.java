@@ -52,7 +52,7 @@ final class PermissionCenter {
         boolean over = GhostOverlay.allowed(a);
         card(a, col, "Sobrepor a outros apps", over, "Mostrar a cápsula pequena do GHOST ONE enquanto a escuta está ligada. Não leio o que está embaixo.", "O robô animado fora do aplicativo", over ? "Mudar" : "Liberar", v -> open(a, GhostOverlay.settings(a), app(a)));
         card(a, col, "Assistente do celular", state(Build.VERSION.SDK_INT >= 29, assistant(a), true), assistant(a), "Chamar o ELONEXT pelo gesto ou botão do aparelho, mesmo em outro aplicativo.", "Abrir aplicativos por voz com a tela em outro lugar", "Abrir", v -> a.show("Assistente do Android"));
-        runtime(a, core, col, "Localização", Manifest.permission.ACCESS_COARSE_LOCATION, "Rotinas por lugar, como \"quando eu chegar em casa\".", "Só rotinas por lugar");
+        runtime(a, core, col, "Localização", Manifest.permission.ACCESS_FINE_LOCATION, "Rotinas por lugar, como \"quando eu chegar em casa\". Precisa da localização precisa: a aproximada erra por quilômetros.", "Só rotinas por lugar");
 
         boolean light = Settings.System.canWrite(a);
         card(a, col, "Ajustar o brilho", light, "Mudar o brilho da tela quando você pede. O Android chama este acesso de \"modificar configurações\"; eu só mexo no brilho.", "\"Coloca o brilho em 40%\"", light ? "Mudar" : "Liberar",
@@ -81,7 +81,7 @@ final class PermissionCenter {
 
     private static void runtime(MainActivity a, Core core, LinearLayout col, String name, String permission, String why, String uses) {
         boolean on = a.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
-        String state = permission.equals(Manifest.permission.CAMERA) && !a.getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) ? UNSUPPORTED : !on && !core.prefs.getBoolean("asked_" + permission, false) ? "Disponível" : state(true, on, true);
+        String state = permission.equals(Manifest.permission.CAMERA) && !a.getPackageManager().hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) ? UNSUPPORTED : !on && !core.prefs.getBoolean("asked_" + permission, false) ? "Disponível" : permission.equals(Manifest.permission.ACCESS_FINE_LOCATION) && PlaceWatcher.approximate(a) ? "Só aproximada" : state(true, on, true);
         card(a, col, name, state, on, why, uses, on ? "Retirar" : "Liberar", v -> { if (on) open(a, app(a)); else ask(a, core, permission); });
     }
 

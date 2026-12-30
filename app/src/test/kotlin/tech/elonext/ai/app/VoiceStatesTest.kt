@@ -341,6 +341,7 @@ class VoiceStatesTest {
             voice.recordName("Aurora", 0, object : VoiceStack.NameStep { override fun onStep(i: String, now: Boolean) {}; override fun goesOn() = stays; override fun onDone(p: String?) {} })
             repeat(30) { idle(); Thread.sleep(10) }
             assertFalse("a pausa do dono foi desfeita, ficou na tela: $stays", voice.listening())
+            assertEquals("voltar ao aplicativo reabriria o microfone", State.PAUSED, core.background.state()); assertTrue(voice.pausedByOwner())
         }
     }
 

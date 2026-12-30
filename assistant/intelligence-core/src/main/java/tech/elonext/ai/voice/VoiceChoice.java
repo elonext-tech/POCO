@@ -29,9 +29,21 @@ public final class VoiceChoice {
         return l;
     }
 
+    /**
+     * The same, with the voice the owner chose in Android first, when it can answer. One that is not Brazilian counts as
+     * chosen only on a phone of that country; elsewhere it is what the engine fell back to.
+     */
+    public static List<Voice> ranked(List<Voice> voices, boolean network, String chosen, String country) {
+        List<Voice> l = ranked(voices, network);
+        for (int i = 1; i < l.size(); i++) if (l.get(i).name.equals(chosen) && mine(l.get(i), country)) { l.add(0, l.remove(i)); break; }
+        return l;
+    }
+    public static boolean mine(Voice v, String country) { return brazilian(v) || v.country.equalsIgnoreCase(country); }
+    public static boolean brazilian(Voice v) { return "BR".equalsIgnoreCase(v.country) || "BRA".equalsIgnoreCase(v.country); }
+
     /** Portuguese exists here only through the network: the owner has to allow it or bring a voice to the device. */
     public static boolean onlyNetwork(List<Voice> voices) { return ranked(voices, false).isEmpty() && !ranked(voices, true).isEmpty(); }
 
     private static boolean portuguese(Voice v) { return "pt".equalsIgnoreCase(v.language) || "por".equalsIgnoreCase(v.language); }
-    private static int rank(Voice v) { return ("BR".equalsIgnoreCase(v.country) || "BRA".equalsIgnoreCase(v.country) ? 10_000 : 0) + v.quality; }
+    private static int rank(Voice v) { return (brazilian(v) ? 10_000 : 0) + v.quality; }
 }

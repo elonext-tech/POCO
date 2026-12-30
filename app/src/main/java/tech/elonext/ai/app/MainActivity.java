@@ -224,6 +224,7 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume(); visible = true;
         core.nexus.opened();
+        core.ioThread.execute(() -> Reminders.schedule(this));     // notices may have been allowed meanwhile: what waited appears
         VoiceService.back(this);     // the listening the owner had left on, if Android ended it meanwhile
         // T64: the core asks for location only when the owner saves a place or creates a place routine; the dialog needs this screen.
         PlaceWatcher.asker = () -> runOnUiThread(this::askLocation);
@@ -740,7 +741,7 @@ public final class MainActivity extends Activity {
         withMic(() -> {
             if (!core.voice().canBeCalled()) callNeedsPack();
             else if (core.voice().pausedByOwner()) core.voice().resume();
-            else { VoiceService.start(this, false); Launcher.offer(this, core.prefs); }
+            else { VoiceService.start(this, false); Launcher.offer(this, core.prefs); Reminders.ask(this); }
         });
     }
 
@@ -1272,7 +1273,7 @@ public final class MainActivity extends Activity {
                     runOnUiThread(() -> { synchronized (streamed) { answer.setText(streamed.toString()); } words(heard, answer.getText().toString()); chatScroll.fullScroll(View.FOCUS_DOWN); });
                 }
             });
-            Reminders.schedule(this);
+            Reminders.after(this);
             runOnUiThread(() -> {
                 busy = false;
                 finish(answer, meta, r);
@@ -1419,6 +1420,7 @@ public final class MainActivity extends Activity {
                     if (!core.voice().canBeCalled()) { callNeedsPack(); return; }
                     VoiceService.start(this, false);
                     Launcher.offer(this, core.prefs);
+                    Reminders.ask(this);     // without it, the offer to listen again would not appear either
                     voiceState.setText("Ligando o microfone…");
                 });
             })));
@@ -1801,11 +1803,11 @@ public final class MainActivity extends Activity {
         body.addView(sw);
         StringBuilder names = new StringBuilder();
         for (tech.elonext.ai.agent.PlaceTrigger.Place p : core.ai.routines.places()) names.append(names.length() == 0 ? "" : ", ").append(p.name);
-        body.addView(Ui.muted(this, (granted ? "Localização precisa liberada." : "Localização não liberada: as rotinas por lugar ficam pausadas. Ela é pedida quando você salva um lugar ou cria a primeira rotina por lugar.")
+        body.addView(Ui.muted(this, (granted ? "Localização precisa liberada." : PlaceWatcher.approximate(this) ? "Só a localização aproximada está liberada: ela erra por quilômetros, e as rotinas por lugar ficam pausadas até você liberar a precisa." : "Localização não liberada: as rotinas por lugar ficam pausadas. Ela é pedida quando você salva um lugar ou cria a primeira rotina por lugar.")
             + "\nLugares salvos: " + (names.length() == 0 ? "nenhum. Na conversa, no lugar: \"aqui é minha casa\" ou \"salva este lugar como trabalho\" (raio de 150 m)." : names + ". \"esquece o lugar …\" apaga um.")
             + "\nSó funciona com o ELONEXT aberto na tela e a escuta ligada: não peço sua localização em segundo plano."
             + "\nOs lugares ficam só neste celular, não entram nas cópias e somem em \"Apagar todos os meus dados\"." + (PlaceWatcher.watching() ? "\nAcompanhando a localização agora." : "")));
-        if (!granted) body.addView(Ui.button(this, "Liberar localização", false, v -> askLocation()));
+        if (!granted) body.addView(Ui.button(this, "Liberar localização", false, v -> PermissionCenter.ask(this, core, Manifest.permission.ACCESS_FINE_LOCATION)));
         }));
     }
 
@@ -2403,7 +2405,7 @@ public final class MainActivity extends Activity {
         Runnable go = () -> {
             for (ModelSpec s : chain) downloadStatus.put(s.id, "na fila");
             refresh();
-            core.ioThread.execute(() -> {
+            core.downloads.execute(() -> {
                 int done = 0;
                 for (ModelSpec s : chain) {
                     downloadStatus.put(s.id, "0% iniciando");

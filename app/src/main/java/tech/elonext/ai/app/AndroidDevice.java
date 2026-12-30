@@ -185,18 +185,38 @@ final class AndroidDevice implements DeviceCommands.Executor {
 
     private void start(Intent i) {
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        if (inFront()) { context.startActivity(i); return; }
+        boolean doubt = Launcher.mayBeDropped(context);
+        if (inFront()) {
+            context.startActivity(i);
+            if (doubt) dropped.set(ask(i, "Não abriu? Toque aqui"));     // this maker may have thrown it away without a word: a tap on the notice always works
+            return;
+        }
         // A notice for an app that is not installed would do nothing when tapped: the caller tries the next option.
         if (i.getPackage() != null && i.resolveActivity(context.getPackageManager()) == null) throw new ActivityNotFoundException(i.getPackage());
+        throw new InBackground(ask(i, "Toque para continuar"));
+    }
+
+    /** A notice to tap that opens it; false when notices are off. */
+    private boolean ask(Intent i, String title) {
         android.app.NotificationManager nm = context.getSystemService(android.app.NotificationManager.class);
         boolean can = nm.areNotificationsEnabled();
         if (can) {
             nm.createNotificationChannel(new android.app.NotificationChannel("pedidos", "Pedidos por voz", android.app.NotificationManager.IMPORTANCE_HIGH));
             android.app.PendingIntent tap = android.app.PendingIntent.getActivity(context, 12, i, android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT);
-            nm.notify(12, new android.app.Notification.Builder(context, "pedidos").setSmallIcon(R.drawable.ic_mark).setContentTitle("Toque para continuar")
+            nm.notify(12, new android.app.Notification.Builder(context, "pedidos").setSmallIcon(R.drawable.ic_mark).setContentTitle(title)
                 .setContentText("O ELONEXT vai " + asked.get() + ".").setContentIntent(tap).setAutoCancel(true).setTimeoutAfter(120_000).build());
         }
-        throw new InBackground(can);
+        return can;
+    }
+
+    /** Set when a screen was asked for and may not have opened; whether the notice went with it. */
+    private final ThreadLocal<Boolean> dropped = new ThreadLocal<>();
+
+    private DeviceCommands.Result honest(DeviceCommands.Command c, DeviceCommands.Result r) {
+        Boolean notice = dropped.get();
+        if (notice == null) return r;
+        String tap = notice ? " Se não abriu, toque no aviso que mandei." : " Se não abriu, abra o ELONEXT e peça de novo.";
+        return new DeviceCommands.Result(r.ok, (r.ok ? "Pedi para " + c.describe() + "." : r.text) + tap + Launcher.windows(context));
     }
 
     /** What the running command does, for the notification text. */
@@ -204,11 +224,11 @@ final class AndroidDevice implements DeviceCommands.Executor {
 
     @Override public DeviceCommands.Result execute(DeviceCommands.Command c, String pkg) {
         asked.set(c.describe());
-        try { return perform(c, pkg); }
+        try { return honest(c, perform(c, pkg)); }
         catch (InBackground e) {
             return new DeviceCommands.Result(false, e.notified ? "O Android não me deixa abrir telas em segundo plano. Toque no aviso que mandei para eu " + c.describe() + "." + Launcher.how(context)
                 : "O Android não me deixa abrir telas em segundo plano. Abra o ELONEXT e peça de novo." + Launcher.how(context));
-        } finally { asked.remove(); }
+        } finally { asked.remove(); dropped.remove(); }
     }
 
     private DeviceCommands.Result perform(DeviceCommands.Command c, String pkg) {
@@ -558,6 +578,7 @@ final class AndroidDevice implements DeviceCommands.Executor {
         android.media.AudioManager am = (android.media.AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
         if (am == null) return new DeviceCommands.Result(false, "O serviço de áudio não está disponível.");
         String d = c.arg("direction");
+        if (am.isVolumeFixed()) return new DeviceCommands.Result(false, "O volume deste aparelho é fixo. Mude no aparelho de som ligado a ele.");
         if (d.equals("set")) return volumeTo(am, Integer.parseInt(c.arg("percent")));
         if (c.arg("percent") != null && !d.equals("mute")) {
             int top = Math.max(1, am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC));
@@ -571,13 +592,14 @@ final class AndroidDevice implements DeviceCommands.Executor {
             return new DeviceCommands.Result(false, "O Android não deixou mudar o volume (modo Não perturbe?).");
         }
         int now = am.getStreamVolume(android.media.AudioManager.STREAM_MUSIC), max = am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC);
-        return new DeviceCommands.Result(true, d.equals("mute") ? "Som de mídia silenciado." : "Volume de mídia em " + now + " de " + max + ".");
+        if (d.equals("mute")) return am.isStreamMute(android.media.AudioManager.STREAM_MUSIC) || now == 0 ? new DeviceCommands.Result(true, "Som de mídia silenciado.", true)
+            : new DeviceCommands.Result(false, "O Android não deixou silenciar o som de mídia.");
+        return new DeviceCommands.Result(true, "Volume de mídia em " + now + " de " + max + ".");
     }
 
     private DeviceCommands.Result volumeTo(android.media.AudioManager am, int percent) {
         int stream = android.media.AudioManager.STREAM_MUSIC, max = am.getStreamMaxVolume(stream);
         int step = percent == 0 ? 0 : Math.max(1, Math.round(max * percent / 100f));
-        if (am.isVolumeFixed()) return new DeviceCommands.Result(false, "O volume deste aparelho é fixo.");
         try { am.setStreamVolume(stream, step, android.media.AudioManager.FLAG_SHOW_UI); }
         catch (SecurityException e) { return new DeviceCommands.Result(false, "O Android não deixou mudar o volume (modo Não perturbe?)."); }
         int now = am.getStreamVolume(stream);
